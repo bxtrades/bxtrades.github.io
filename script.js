@@ -84,10 +84,13 @@ const videoList = document.getElementById("videos");
 if (videoList) {
   const showAll = videoList.hasAttribute("data-all");
   const earlier = latestBox ? VIDEOS.slice(0, -1) : VIDEOS;
-  videoList.innerHTML = earlier.map((v, i) => ({ v, n: i + 1 })).reverse().map(({ v, n }, k) => `
+  // The full videos page lists the series in order (Part 1 first); short lists elsewhere show the newest first.
+  const ordered = earlier.map((v, i) => ({ v, n: i + 1 }));
+  if (!showAll) ordered.reverse();
+  videoList.innerHTML = ordered.map(({ v, n }, k) => `
   <li${k >= 3 && !showAll ? ' class="extra" hidden' : ""}><a href="${v.link}" target="_blank" rel="noopener">
     <span class="poster" aria-hidden="true">${v.thumb ? `<img src="${v.thumb}" alt="" loading="lazy" decoding="async">` : String(n).padStart(2, "0")}</span>
-    <h4>${v.title}</h4>
+    <h4 data-title="${v.title}"><span class="ep-part">Part ${n}${showAll && n === VIDEOS.length ? ' <b class="ep-new">New</b>' : ""}</span>${v.title}</h4>
     <p>${v.desc}</p>
     <span class="watch">Watch →</span>
   </a></li>`).join("");
@@ -721,7 +724,7 @@ if ("serviceWorker" in navigator) {
   document.querySelectorAll("#videos .poster").forEach(function (p) {
     if (p.querySelector("img")) return;
     const h = p.parentElement.querySelector("h4");
-    const file = h && VIDEO_PICS[h.textContent.trim()];
+    const file = h && VIDEO_PICS[(h.dataset.title || h.textContent).trim()];
     if (file) p.innerHTML = '<img src="images/videos/' + (/\.\w+$/.test(file) ? file : file + '.webp') + '" alt="" loading="lazy" decoding="async">';
   });
 
