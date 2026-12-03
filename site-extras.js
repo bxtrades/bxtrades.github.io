@@ -38,3 +38,45 @@
     }
   }
 })();
+
+// Explore mega menu (button lives in each page's top bar; the panel is built here).
+(function () {
+  var btn = document.querySelector(".nav-explore"), bar = document.querySelector(".topbar");
+  if (!btn || !bar) return;
+  var COLS = [
+    ["Before you trade", [["/calendar", "News calendar"], ["/sessions", "Session clock"], ["/prop-calculator", "Prop firm risk calculator"]]],
+    ["Your eval", [["/tracker", "Eval tracker"], ["/simulator", "Eval pass simulator"], ["/journal", "Backtesting journal"]]],
+    ["Practise", [["/replay", "Trade replay simulator"], ["/clash", "Candle Clash"]]],
+    ["Learn", [["/videos", "Trading Made Simple videos"], ["/glossary", "Glossary"], ["/cheatsheet", "Cheat sheet"], ["/backtests", "Backtest examples"]]],
+    ["Community", [["https://discord.gg/6UCdDEGptX", "BX Trading Floor Discord"], ["/community", "Community"], ["https://www.tiktok.com/@bxtrades_", "TikTok"], ["/#faq", "FAQ"], ["/media", "Media kit"]]]
+  ];
+  var here = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+  var panel = document.createElement("div");
+  panel.className = "mega"; panel.id = "mega"; panel.hidden = true;
+  panel.innerHTML = '<div class="mega-in"><div class="mega-cols">' + COLS.map(function (c) {
+    return '<div class="mega-col"><p class="mega-h">' + c[0] + "</p><ul>" + c[1].map(function (l) {
+      var ext = /^https?:/.test(l[0]);
+      return '<li><a href="' + l[0] + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + (l[0] === here ? ' aria-current="page"' : "") + ">" + l[1] + (ext ? ' <span aria-hidden="true">↗</span>' : "") + "</a></li>";
+    }).join("") + "</ul></div>";
+  }).join("") + '</div><div class="mega-foot"><span>Every tool is free, with no sign-up.</span><a href="/tools">All tools →</a></div></div>';
+  var mobile = window.matchMedia("(max-width: 900px)");
+  function place() {
+    if (mobile.matches) btn.insertAdjacentElement("afterend", panel);
+    else bar.appendChild(panel);
+  }
+  place(); mobile.addEventListener("change", place);
+  function setOpen(open) {
+    panel.hidden = !open; btn.setAttribute("aria-expanded", open); document.body.classList.toggle("mega-open", open);
+  }
+  btn.addEventListener("click", function (e) { e.stopPropagation(); setOpen(panel.hidden); });
+  var t;
+  bar.addEventListener("mouseover", function (e) {
+    if (mobile.matches || !window.matchMedia("(hover: hover)").matches) return;
+    if (btn.contains(e.target)) { clearTimeout(t); t = setTimeout(function () { setOpen(true); }, 120); }
+  });
+  bar.addEventListener("mouseleave", function () { if (!mobile.matches) { clearTimeout(t); t = setTimeout(function () { setOpen(false); }, 250); } });
+  panel.addEventListener("mouseenter", function () { clearTimeout(t); });
+  document.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target) && e.target !== btn) setOpen(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { setOpen(false); btn.focus(); } });
+  panel.addEventListener("focusout", function (e) { if (!mobile.matches && !panel.contains(e.relatedTarget) && e.relatedTarget !== btn) setOpen(false); });
+})();
