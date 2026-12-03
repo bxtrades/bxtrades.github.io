@@ -54,6 +54,24 @@
   };
   var SHORT = { cpi: "CPI", nfp: "NFP", fomc: "FOMC", presser: "Fed presser", pce: "PCE", retail: "Retail sales", ppi: "PPI", jolts: "JOLTS",
     gdp: "GDP", claims: "Jobless claims", durables: "Durables", trade: "Trade balance", productivity: "Productivity", earnings: "Real earnings", importprices: "Import prices" };
+  // One-line "what to look at" for the popup.
+  var WATCH = {
+    cpi: "Core CPI month-on-month versus the forecast. A 0.1% surprise is enough to move NQ hard.",
+    nfp: "The payrolls number, the unemployment rate and average hourly earnings. Revisions to last month matter too.",
+    fomc: "Whether rates change, and any new wording in the statement about future cuts or hikes.",
+    presser: "The chair's tone in the Q&A. Moves often reverse here, so the first reaction to the statement isn't always the real one.",
+    pce: "Core PCE month-on-month. It's the Fed's favourite inflation number.",
+    retail: "Retail sales excluding autos (the 'control group') versus the forecast.",
+    ppi: "Core PPI versus the forecast, as an early hint for the next CPI.",
+    jolts: "Job openings versus the forecast. It lands at 10:00 ET, half an hour after the cash open.",
+    gdp: "The headline growth rate and the inflation part (the price index) inside the report.",
+    claims: "Initial claims versus about 220,000. A jump towards 250,000+ points to a weakening jobs market.",
+    durables: "Core orders (excluding transport). The headline swings a lot because of aircraft orders.",
+    trade: "Usually little reaction. It only moves things in a quiet week.",
+    productivity: "Unit labour costs, which feed into inflation. Usually a small mover.",
+    earnings: "Comes out with CPI, so trade the CPI number, not this.",
+    importprices: "A small inflation input. Rarely moves ES and NQ on its own."
+  };
   var HOLIDAYS = ["2026-12-25","2027-01-01","2027-01-18","2027-02-15","2027-05-31","2027-06-18","2027-07-05","2027-09-06","2027-10-11","2027-11-11","2027-11-25","2027-12-24"];
 
   // ---------- time helpers ----------
@@ -163,7 +181,7 @@
         '<span class="cg-n">' + a[2] + (a[2] === 1 ? '<span class="cg-mo"> ' + dt.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" }) + "</span>" : "") + "</span>" +
         (mk ? '<span class="cg-mk" title="' + esc(mk[1]) + '">' + (mk[0] === "closed" ? "Market closed" : "Early close") + "</span>" : "");
       list.slice(0, 3).forEach(function (e) {
-        html += '<span class="cg-ev imp' + e.info.imp + '"><i>' + esc(fmtTime.format(new Date(e.ms))) + "</i> " + esc(SHORT[e.k] || e.info.name) + "</span>";
+        html += '<span class="cg-ev imp' + e.info.imp + '" data-ev="' + e.id + '" title="Click for details"><i>' + esc(fmtTime.format(new Date(e.ms))) + "</i> " + esc(SHORT[e.k] || e.info.name) + "</span>";
       });
       if (list.length > 3) html += '<span class="cg-more">+' + (list.length - 3) + " more</span>";
       if (list.length) html += '<span class="cg-dots" aria-hidden="true">' + list.slice(0, 4).map(function (e) { return '<i class="imp' + e.info.imp + '"></i>'; }).join("") + "</span>";
@@ -214,7 +232,7 @@
         '<td class="c-time"><b>' + esc(fmtTime.format(new Date(e.ms))) + "</b><span>" + esc(fmtET.format(new Date(e.ms))) + " ET</span></td>" +
         '<td class="c-imp"><span class="imp-ico imp' + e.info.imp + '" title="' + IMP[e.info.imp] + ' impact"><span class="sr">' + IMP[e.info.imp] + " impact</span></span></td>" +
         '<td class="c-cur">USD</td>' +
-        '<td class="c-ev"><button class="cal-more" type="button" aria-expanded="' + open + '" aria-controls="x-' + e.id + '">' + name + "</button>" + extra +
+        '<td class="c-ev"><button class="cal-more" type="button" aria-haspopup="dialog" aria-controls="x-' + e.id + '">' + name + "</button>" + extra +
           (live ? ' <span class="cal-soon" data-ms="' + e.ms + '"></span>' : past ? ' <span class="cal-done">Out</span>' : "") + "</td>" +
         '<td class="c-act"><a href="' + e.info.url + '" target="_blank" rel="noopener">' + (past ? "Results" : "Source") + ' <span aria-hidden="true">↗</span></a>' +
           (!past ? '<button class="cal-ics" type="button" data-ics="' + e.id + '" aria-label="Add ' + esc(e.info.name) + ' to your calendar" title="Add to calendar">+ Cal</button>' : "") + "</td></tr>" +
@@ -257,7 +275,53 @@
   }
 
   // ---------- controls ----------
+  // ---------- popup for a single release ----------
+  var pop = null, popFrom = null;
+  function closePop() { if (pop) { pop.remove(); pop = null; document.removeEventListener("keydown", popKey); if (popFrom && popFrom.isConnected) popFrom.focus(); } }
+  function popKey(e) { if (e.key === "Escape") closePop(); }
+  function openPop(id, anchor) {
+    closePop();
+    var e = events.filter(function (x) { return x.id === id; })[0]; if (!e) return;
+    var now = Date.now(), past = e.ms + 15 * 60e3 < now, k = dayKey(e.ms), mk = MARKET[k];
+    popFrom = anchor.closest("button") || anchor;
+    pop = document.createElement("div");
+    pop.className = "cal-pop imp" + e.info.imp; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", e.info.name);
+    pop.innerHTML =
+      '<button type="button" class="cp-x" aria-label="Close">×</button>' +
+      '<p class="cp-imp"><span class="imp-ico imp' + e.info.imp + '" aria-hidden="true"></span>' + IMP[e.info.imp] + " impact · USD</p>" +
+      '<h3>' + esc(e.info.name) + (e.p && e.p !== "weekly" ? ' <span class="cal-per">' + esc(e.p) + "</span>" : "") + "</h3>" +
+      '<p class="cp-when"><b>' + esc(fmtLong.format(new Date(e.ms))) + ", " + esc(fmtTime.format(new Date(e.ms))) + "</b> your time<span>" + esc(fmtET.format(new Date(e.ms))) + " in New York</span></p>" +
+      '<p class="cp-left" data-ms="' + e.ms + '"></p>' +
+      '<p class="cp-what">' + esc(e.info.what) + "</p>" +
+      (WATCH[e.k] ? '<p class="cp-watch"><b>What to watch:</b> ' + esc(WATCH[e.k]) + "</p>" : "") +
+      (e.sep ? '<p class="cp-note">This meeting comes with the Fed\'s new projections (the "dot plot"), so expect bigger moves.</p>' : "") +
+      (e.holiday ? '<p class="cp-note">Holiday week: this release can move to a different day.</p>' : "") +
+      (mk ? '<p class="cp-note">' + esc(mk[1]) + (mk[0] === "closed" ? ": US stock market closed." : ".") + "</p>" : "") +
+      (e.info.imp === 3 && !past ? '<p class="cp-tip">Spreads can widen and price can spike either way. Many traders stay flat a few minutes before and after, and some prop firms restrict news trading.</p>' : "") +
+      '<div class="cp-acts"><a href="' + e.info.url + '" target="_blank" rel="noopener">' + (past ? "See the results" : "Official source") + ' ↗</a>' +
+      (!past ? '<button type="button" class="cp-ics">+ Add to my calendar</button>' : "") + "</div>";
+    document.body.appendChild(pop);
+    function upd() { var l = pop && pop.querySelector(".cp-left"); if (!l) return; var d = e.ms - Date.now(); l.textContent = d > 0 ? "Starts in " + left(d) : d > -15 * 60e3 ? "Out now" : "Already out"; l.className = "cp-left" + (d > 0 && d < 3600e3 ? " is-soon" : ""); }
+    upd(); var iv = setInterval(function () { if (!pop) return clearInterval(iv); upd(); }, 1000);
+    pop.querySelector(".cp-x").onclick = closePop;
+    var ib = pop.querySelector(".cp-ics"); if (ib) ib.onclick = function () { ics(e); };
+    // place it next to the release on wide screens; as a bottom sheet on phones
+    if (window.innerWidth >= 700) {
+      var r = anchor.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+      var x = r.right + 10; if (x + pw > window.innerWidth - 12) x = r.left - pw - 10; if (x < 12) x = Math.max(12, Math.min(window.innerWidth - pw - 12, r.left));
+      var y = Math.max(12, Math.min(window.innerHeight - ph - 12, r.top - 20));
+      pop.style.left = x + "px"; pop.style.top = y + "px";
+    } else pop.classList.add("is-sheet");
+    document.addEventListener("keydown", popKey);
+    pop.querySelector(".cp-x").focus();
+  }
+  document.addEventListener("click", function (ev) { if (pop && !pop.contains(ev.target) && !ev.target.closest(".cg-ev,.cal-more")) closePop(); });
+  window.addEventListener("resize", closePop);
+  window.addEventListener("scroll", function () { if (pop && !pop.classList.contains("is-sheet")) closePop(); }, { passive: true });
+
   root.addEventListener("click", function (ev) {
+    var chip = ev.target.closest(".cg-ev");
+    if (chip) { var dayBtn = chip.closest("[data-day]"); if (dayBtn && state.sel !== dayBtn.dataset.day) { state.sel = dayBtn.dataset.day; render(); chip = root.querySelector('.cg-ev[data-ev="' + chip.dataset.ev + '"]'); } openPop(chip.dataset.ev, chip); return; }
     var t = ev.target.closest("button"); if (!t) return;
     if (t.dataset.day) { state.sel = t.dataset.day; render(); if (window.innerWidth < 760) { var w = $("cal-dayhead"); if (w) w.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" }); } return; }
     if (t.dataset.range) { state.range = t.dataset.range; state.offset = 0; state.sel = null; save(); render(); }
@@ -265,10 +329,7 @@
     else if (t.id === "cal-prev") { state.offset--; state.sel = null; render(); }
     else if (t.id === "cal-next") { state.offset++; state.sel = null; render(); }
     else if (t.id === "cal-today") { state.offset = 0; state.sel = null; render(); }
-    else if (t.classList.contains("cal-more")) {
-      var id = t.getAttribute("aria-controls").slice(2), row = $("x-" + id), open = t.getAttribute("aria-expanded") !== "true";
-      state.open[id] = open; t.setAttribute("aria-expanded", open); row.hidden = !open;
-    } else if (t.dataset.ics) { var e = events.filter(function (x) { return x.id === t.dataset.ics; })[0]; if (e) ics(e); }
+    else if (t.classList.contains("cal-more")) { openPop(t.getAttribute("aria-controls").slice(2), t); } else if (t.dataset.ics) { var e = events.filter(function (x) { return x.id === t.dataset.ics; })[0]; if (e) ics(e); }
   });
   $("cal-tz").textContent = TZ.replace(/_/g, " ");
 

@@ -108,5 +108,32 @@
   .cg-head span{padding:.45rem 0;text-align:center}
   .cg-day.is-today .cg-n{align-self:center}
 }
+
+/* Popup for one release */
+.cg-ev{cursor:pointer}
+.cg-ev:hover{outline:1.5px solid var(--ink);outline-offset:-1px}
+.cal-pop{position:fixed;z-index:300;width:min(340px,calc(100vw - 24px));background:var(--card);color:var(--body-ink);border:1.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:1rem 1.1rem 1rem;font:400 .88rem/1.5 var(--sans);border-top:6px solid var(--hi);animation:cp-in .15s ease-out}
+.cal-pop.imp3{border-top-color:var(--red)}.cal-pop.imp2{border-top-color:#e08a2c}
+@keyframes cp-in{from{opacity:0;transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.cal-pop{animation:none}}
+.cal-pop.is-sheet{left:12px;right:12px;bottom:12px;width:auto;max-height:75vh;overflow:auto}
+.cp-x{all:unset;cursor:pointer;position:absolute;right:.5rem;top:.3rem;font-size:1.5rem;line-height:1;padding:.2rem .4rem;color:var(--ink)}
+.cp-x:focus-visible{outline:3px solid var(--hi)}
+.cp-imp{display:flex;align-items:center;gap:.45rem;margin:0 0 .3rem;font:500 .74rem var(--mono);color:var(--muted)}
+.cal-pop h3{font:700 1.25rem/1.2 var(--serif);color:var(--ink);margin:0 1.5rem .5rem 0}
+.cp-when{margin:0;color:var(--ink)}
+.cp-when span{display:block;font:400 .76rem var(--mono);color:var(--muted)}
+.cp-left{display:inline-block;margin:.5rem 0 0;font:600 .8rem var(--mono);background:var(--paper-2);padding:.15rem .45rem}
+.cp-left.is-soon{background:var(--red);color:#fff}
+.cp-what{margin:.7rem 0 0}
+.cp-watch{margin:.6rem 0 0;padding:.5rem .6rem;background:color-mix(in srgb,var(--hi) 22%,transparent);border-left:3px solid var(--hi)}
+.cp-watch b{color:var(--ink)}
+.cp-note{margin:.5rem 0 0;font:500 .8rem var(--mono);color:var(--muted)}
+.cp-tip{margin:.6rem 0 0;font-size:.8rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:.5rem}
+.cp-acts{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:.8rem}
+.cp-acts a{font:600 .82rem var(--mono);color:var(--ink);text-underline-offset:3px}
+.cp-ics{all:unset;cursor:pointer;font:600 .8rem var(--mono);border:1.5px solid var(--ink);padding:.35rem .6rem;box-shadow:2px 2px 0 var(--ink);background:var(--paper)}
+.cp-ics:hover{background:var(--hi);color:var(--on-hi)}
+@media print{.cal-pop{display:none}}
 @media print{.cal-grid{break-inside:avoid}}
 @media print{.cal-bar,.cal-nav button,.cal-ics,.cal-next-tip{display:none!important}}
