@@ -9,6 +9,7 @@
 - [Trade replay simulator](https://bxtrades.com/replay): replay NQ candle by candle and practise entries
 - [Backtesting journal](https://bxtrades.com/journal): log backtests and see stats by setup
 - [Market session clock](https://bxtrades.com/sessions): market sessions in UK time
+- [US news calendar](https://bxtrades.com/calendar): CPI, jobs report, FOMC, PCE and retail sales dates from official US sources
 - [All tools](https://bxtrades.com/tools)
 
 ## Learn

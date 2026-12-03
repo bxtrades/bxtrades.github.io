@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>US economic news calendar | BXTrades</title>
+  <meta name="description" content="Free US economic news calendar for ES and NQ traders: CPI, jobs report (NFP), FOMC, PCE and retail sales from official sources, shown in your own time zone with countdowns.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BXTrades">
+  <meta property="og:title" content="US economic news calendar | BXTrades">
+  <meta property="og:description" content="Free US economic news calendar for ES and NQ traders: CPI, jobs report (NFP), FOMC, PCE and retail sales from official sources, shown in your own time zone with countdowns.">
+  <meta property="og:image" content="https://bxtrades.com/images/og-sessions.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="US economic news calendar from BXTrades">
+  <meta property="og:url" content="https://bxtrades.com/calendar">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bxtrades.com/images/og-sessions.jpg">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BXTrades">
+  <script>try{var t=localStorage.getItem("bxt-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <link rel="canonical" href="https://bxtrades.com/calendar">
+  <link rel="stylesheet" href="/site-extras.css">
+  <script src="/site-extras.js" defer></script>
+  <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://bxtrades.com/tools"}, {"@type": "ListItem", "position": 3, "name": "News calendar", "item": "https://bxtrades.com/calendar"}]}</script>
+  <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "US economic news calendar", "url": "https://bxtrades.com/calendar", "description": "Free US economic news calendar for ES and NQ traders: CPI, jobs report (NFP), FOMC, PCE and retail sales from official sources, shown in your own time zone with countdowns.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://bxtrades.com/#boris"}}</script>
+  <link rel="stylesheet" href="/calendar.css">
+</head>
+<body>
+  <!-- ===== TOP BAR (same on every page) ===== -->
+  <div class="topbar">
+    <header class="bar">
+      <a href="/" class="logo">BXTrades <span>by Boris</span></a>
+      <nav class="links" aria-label="Main">
+        <a href="/#about">About</a>
+        <a href="/videos">Videos</a>
+        <a href="/backtests">Backtests</a>
+        <a href="/tools">Tools</a>
+        <a href="/community">Community</a>
+      </nav>
+      <a class="nav-discord" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener" data-goatcounter-click="nav-discord-calendar" data-goatcounter-title="Top bar: Discord"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Discord</span></a>
+      <a class="nav-deal" href="/#deal">40% off evals</a>
+      <button class="theme-btn" type="button" aria-label="Switch dark mode" title="Dark / light mode" onclick="(function(){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('bxt-theme',d)}catch(e){}document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=d==='dark'?'#161719':'#f3efe6'});window.dispatchEvent(new Event('themechange'))})()"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <button class="menu-btn" aria-label="Open menu" onclick="document.body.classList.toggle('menu-open')">Menu</button>
+    </header>
+  </div>
+
+  <main class="page" id="cal">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">News calendar</li></ol></nav>
+    <p class="kicker">Free tool · by Boris</p>
+    <h1 class="page-title">US news calendar</h1>
+    <p class="lead">The US releases that move ES and NQ: CPI, the jobs report, the Fed and more. Dates come straight from the US government agencies, and every time is shown in <strong>your</strong> time zone (<span id="cal-tz"></span>).</p>
+
+    <section class="cal-next" id="cal-next-card" hidden aria-live="polite">
+      <div><span class="cal-next-k">Next high-impact release</span><b id="nx-name">–</b><span id="nx-when"></span></div>
+      <div class="cal-next-left"><span>Starts in</span><b id="nx-left">–</b></div>
+      <p class="cal-next-tip">Price can jump and spreads widen around high-impact news. Plenty of traders stay flat a few minutes either side, and some prop firms restrict news trading, so check your firm's rules.</p>
+    </section>
+
+    <div class="cal-bar">
+      <div class="cal-seg" role="group" aria-label="Range">
+        <button type="button" data-range="week">Week</button><button type="button" data-range="month">Month</button><button type="button" data-range="all">All upcoming</button>
+      </div>
+      <div class="cal-seg" role="group" aria-label="Impact">
+        <button type="button" data-imp="3"><span class="imp-ico imp3" aria-hidden="true"></span>High</button><button type="button" data-imp="2"><span class="imp-ico imp2" aria-hidden="true"></span>Medium</button><button type="button" data-imp="1"><span class="imp-ico imp1" aria-hidden="true"></span>Low</button>
+      </div>
+    </div>
+    <div class="cal-nav">
+      <button type="button" id="cal-prev" aria-label="Previous">←</button>
+      <h2 id="cal-label" aria-live="polite">–</h2>
+      <button type="button" id="cal-next" aria-label="Next">→</button>
+      <button type="button" id="cal-today" class="cal-todaybtn" hidden>Back to now</button>
+    </div>
+
+    <div class="cal-wrap">
+      <table class="cal-table">
+        <thead><tr><th scope="col">Your time</th><th scope="col"><span class="sr">Impact</span></th><th scope="col">Cur.</th><th scope="col">Event (tap for what it is)</th><th scope="col"><span class="sr">Links</span></th></tr></thead>
+        <tbody id="cal-body"><tr class="cal-empty"><td colspan="5">Loading the calendar…</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="cal-about">
+      <div>
+        <h2 class="gloss-group">Where the dates come from</h2>
+        <p>Every date comes from the agency that publishes the number: the <a href="https://www.bls.gov/schedule/" target="_blank" rel="noopener">Bureau of Labor Statistics</a>, the <a href="https://www.bea.gov/news/schedule" target="_blank" rel="noopener">Bureau of Economic Analysis</a>, the <a href="https://www.census.gov/economic-indicators/calendar-listview.html" target="_blank" rel="noopener">Census Bureau</a> and the <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener">Federal Reserve</a>. Weekly jobless claims come out every Thursday at 08:30 New York time. I only list dates that have been announced, so nothing here is a guess.</p>
+        <ul class="cal-confirmed" id="cal-confirmed"></ul>
+        <p class="small">Schedule last checked <span id="cal-updated">–</span>. Agencies occasionally move a release, so check the source link on the day.</p>
+      </div>
+      <div>
+        <h2 class="gloss-group">How to read it</h2>
+        <ul class="cal-key">
+          <li><span class="imp-ico imp3" aria-hidden="true"></span><b>High:</b> can move NQ and ES hard within seconds (CPI, jobs report, FOMC, PCE, retail sales).</li>
+          <li><span class="imp-ico imp2" aria-hidden="true"></span><b>Medium:</b> can move the market, especially if the number surprises.</li>
+          <li><span class="imp-ico imp1" aria-hidden="true"></span><b>Low:</b> rarely moves ES and NQ on its own.</li>
+        </ul>
+        <p class="small">Impact ratings are my own view for index futures, not a forecast. Tap any event to see what it measures, use <b>Source</b> to read the release, and <b>+ Cal</b> to add it to your phone's calendar with a 10-minute reminder. For the session times, see the <a href="/sessions">session clock</a>.</p>
+      </div>
+    </div>
+  </main>
+
+
+
+  <aside class="dc-cta" aria-label="Join the Discord">
+    <p><strong>Trading the New York open?</strong> Ask questions and share your progress in BX Trading Floor, my free Discord. There's a daily Candle Clash game, a ping when I go live, and plenty of chart chat.</p>
+    <a class="dc-cta-btn" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener" data-goatcounter-click="cta-discord-calendar" data-goatcounter-title="Tool page: Discord (News calendar)">Join the Discord</a>
+  </aside>
+
+  <aside class="feedback" aria-label="Feedback">
+    <p><strong>Something wrong, or got an idea?</strong> I built this myself, so tell me if anything breaks or you want a feature.</p>
+    <a class="feedback-btn" href="mailto:bxtrades1@gmail.com?subject=BXTrades%20News%20calendar%3A%20feedback&amp;body=What%20happened%2C%20or%20what%27s%20your%20idea%3F%0A%0A%0APhone%20or%20computer%20%28and%20which%20browser%29%3A%0A" data-goatcounter-click="feedback-session-clock" data-goatcounter-title="Feedback: Session clock">Send feedback</a>
+  </aside>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-links">
+      <a href="https://www.tiktok.com/@bxtrades_" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">Discord</a>
+      <a href="/tracker">Eval tracker</a>
+      <a href="/prop-calculator">Prop calculator</a>
+      <a href="/journal">Backtest journal</a>
+      <a href="/replay">Replay simulator</a>
+      <a href="/sessions">Session clock</a>
+      <a href="/calendar">News calendar</a>
+      <a href="/glossary">Glossary</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/#deal">TradersScale 40% off</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p class="not-broker"><strong>Not a broker.</strong> BXTrades is my personal education page. I'm not a broker or investment firm, I never manage anyone's money, and I'll never DM you asking you to invest.</p>
+    <p class="contact">Brand deals, collabs or questions: <a href="mailto:bxtrades1@gmail.com">bxtrades1@gmail.com</a></p>
+    <p class="disclaimer"><strong>Disclaimer:</strong> All content on this site is for educational and entertainment purposes only and is not financial advice. I am not a financial adviser. Results shown are from a paper (simulated) trading account or backtests. Trading futures carries a high risk of loss and is not suitable for everyone. Past performance does not guarantee future results.</p>
+    <p class="mono small">© <span id="year"></span> BXTrades</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="/calendar.js" defer></script>
+</body>
+</html>

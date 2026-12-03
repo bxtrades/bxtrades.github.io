@@ -1,0 +1,74 @@
+/* US news calendar page */
+#cal .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.imp-ico{display:inline-block;width:14px;height:11px;border:1.5px solid var(--ink);border-radius:1px 4px 1px 1px;vertical-align:-1px;position:relative}
+.imp-ico::before{content:"";position:absolute;left:-1.5px;top:-4px;width:6px;height:3px;border:1.5px solid var(--ink);border-bottom:0;border-radius:2px 2px 0 0;background:inherit}
+.imp-ico.imp3{background:var(--red)}.imp-ico.imp2{background:#e08a2c}.imp-ico.imp1{background:var(--hi)}
+.cal-next{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem 2rem;align-items:center;border:1.5px solid var(--ink);background:var(--card);box-shadow:4px 4px 0 var(--ink);padding:1.1rem 1.3rem;margin:1.5rem 0 2rem}
+.cal-next>div:first-child{display:flex;flex-direction:column;gap:.15rem}
+.cal-next-k{font:500 .78rem var(--mono);color:var(--muted)}
+.cal-next b{font:600 clamp(1.4rem,3vw,1.9rem)/1.15 var(--serif)}
+.cal-next-left{text-align:right}
+.cal-next-left span{display:block;font:500 .78rem var(--mono);color:var(--muted)}
+.cal-next-left b{font:600 clamp(1.6rem,4vw,2.4rem)/1 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cal-next-tip{grid-column:1/-1;margin:.2rem 0 0;font-size:.88rem;color:var(--body-ink);border-top:1px solid var(--rule);padding-top:.7rem}
+.cal-bar{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;justify-content:space-between;margin-bottom:1rem}
+.cal-seg{display:flex;flex-wrap:wrap;border:1.5px solid var(--ink);background:var(--card)}
+.cal-seg button{all:unset;cursor:pointer;display:flex;align-items:center;gap:.45rem;min-height:42px;padding:0 .95rem;font:600 .9rem var(--sans);color:var(--body-ink);border-right:1px solid var(--rule)}
+.cal-seg button:last-child{border-right:0}
+.cal-seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.cal-seg button[aria-pressed=false] .imp-ico{opacity:.45}
+.cal-seg button:focus-visible,.cal-nav button:focus-visible,.cal-more:focus-visible,.cal-ics:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.cal-nav{display:flex;align-items:center;gap:.8rem;margin:.4rem 0 .8rem}
+.cal-nav h2{font:600 1.35rem var(--serif);margin:0;min-width:0}
+.cal-nav button{all:unset;cursor:pointer;display:grid;place-items:center;min-width:40px;height:40px;border:1.5px solid var(--ink);background:var(--card);font:600 1.05rem var(--sans)}
+.cal-nav button:hover{background:var(--hi);color:var(--on-hi)}
+.cal-nav .cal-todaybtn{padding:0 .8rem;font-size:.85rem;margin-left:auto}
+.cal-wrap{overflow-x:auto;border:1.5px solid var(--ink);background:var(--card)}
+.cal-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.cal-table thead th{text-align:left;font:500 .75rem var(--mono);color:var(--muted);padding:.6rem .8rem;border-bottom:1.5px solid var(--ink);background:var(--paper-2)}
+.cal-day th{text-align:left;font:600 .85rem var(--mono);padding:.55rem .8rem;background:var(--paper-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.cal-day.is-today th{background:var(--hi);color:var(--on-hi)}
+.cal-tag{font:600 .72rem var(--mono);border:1px solid currentColor;padding:0 .35rem;margin-left:.4rem}
+.cal-row td{padding:.65rem .8rem;border-bottom:1px solid var(--rule);vertical-align:middle}
+.c-time{white-space:nowrap;width:1%}
+.c-time b{display:block;font:600 1rem var(--mono);font-variant-numeric:tabular-nums}
+.c-time span{font:400 .72rem var(--mono);color:var(--muted)}
+.c-imp,.c-cur{width:1%;white-space:nowrap}
+.c-cur{font:600 .8rem var(--mono);color:var(--muted)}
+.cal-more{all:unset;cursor:pointer;font-weight:600;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.cal-more:hover{text-decoration-color:var(--ink)}
+.cal-row.imp3 .cal-more{font-size:1.02rem}
+.cal-per{font:500 .78rem var(--mono);color:var(--muted);margin-left:.3rem}
+.cal-flag{display:inline-block;font:500 .7rem var(--mono);color:var(--muted);border:1px dashed var(--rule);padding:0 .35rem;margin-left:.3rem;white-space:nowrap}
+.cal-soon{display:inline-block;font:600 .75rem var(--mono);background:var(--red);color:#fff;padding:.1rem .4rem;margin-left:.4rem;white-space:nowrap}
+.cal-done{font:500 .72rem var(--mono);color:var(--muted);margin-left:.4rem}
+.c-act{white-space:nowrap;text-align:right;width:1%}
+.c-act a{font:500 .82rem var(--mono);color:var(--ink);text-underline-offset:3px}
+.cal-ics{all:unset;cursor:pointer;font:600 .75rem var(--mono);border:1.5px solid var(--ink);padding:.25rem .45rem;margin-left:.7rem;box-shadow:2px 2px 0 var(--ink)}
+.cal-ics:hover{background:var(--hi);color:var(--on-hi)}
+.cal-row.is-past{opacity:.55}
+.cal-row.is-soon{background:color-mix(in srgb,var(--red) 7%,transparent)}
+.cal-x td{padding:.2rem .8rem 1rem 6.2rem;border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--paper-2) 60%,transparent)}
+.cal-x p{margin:.6rem 0 0;max-width:46rem;color:var(--body-ink)}
+.cal-x .cal-src{font:400 .78rem var(--mono);color:var(--muted)}
+.cal-gap td{padding:.6rem .8rem;font:500 .8rem var(--mono);color:var(--body-ink);background:color-mix(in srgb,var(--hi) 25%,transparent);border-bottom:1px solid var(--rule)}
+.cal-empty td{padding:2rem 1rem;text-align:center;color:var(--muted)}
+.cal-about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 3rem}
+.cal-confirmed,.cal-key{list-style:none;padding:0;margin:1rem 0}
+.cal-confirmed li,.cal-key li{padding:.35rem 0;border-bottom:1px solid var(--rule);font-size:.92rem}
+.cal-key .imp-ico{margin-right:.5rem}
+@media(max-width:760px){
+  .cal-about{grid-template-columns:minmax(0,1fr)}
+  .cal-next{grid-template-columns:minmax(0,1fr)}.cal-next-left{text-align:left}
+  .cal-table thead{display:none}
+  .cal-row{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:.2rem .6rem;padding:.7rem .8rem;border-bottom:1px solid var(--rule)}
+  .cal-row td{padding:0;border:0;width:auto}
+  .cal-row .c-cur{display:none}
+  .cal-row .c-ev{grid-column:3}
+  .cal-row .c-act{grid-column:1/-1;text-align:left}
+  .cal-row .c-act a{margin-right:.4rem}
+  .cal-row .cal-ics{margin-left:.4rem}
+  .cal-x td{display:block;padding:.2rem .8rem 1rem}
+  .cal-day th{display:block}
+}
+@media print{.cal-bar,.cal-nav button,.cal-ics,.cal-next-tip{display:none!important}}
