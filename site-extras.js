@@ -90,3 +90,31 @@
 
 // Optional accounts (sign in to save progress across devices): see /account.js.
 (function () { var s = document.createElement("script"); s.src = "/account.js?v=2"; s.defer = true; document.head.appendChild(s); })();
+
+// Result numbers roll to their new value when you change an input (risk calculator, eval simulator),
+// so you can feel the result change. Always ends on the exact text the tool wrote.
+(function () {
+  if (!window.MutationObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var SEL = ["#contracts", "#lives", "#dailyLosses", "#winsNeeded", "#passPct"];
+  var RE = /^(\D*?)(-?[\d,]*\.?\d+)(\D*)$/;
+  SEL.forEach(function (s) {
+    var el = document.querySelector(s); if (!el) return;
+    var last = el.textContent.trim(), raf = 0, obs;
+    obs = new MutationObserver(function () {
+      var next = el.textContent.trim(), a = RE.exec(last), b = RE.exec(next);
+      var from = a ? parseFloat(a[2].replace(/,/g, "")) : NaN, to = b ? parseFloat(b[2].replace(/,/g, "")) : NaN;
+      last = next;
+      if (!b || isNaN(from) || isNaN(to) || from === to) return;
+      var dec = (b[2].split(".")[1] || "").length, comma = b[2].indexOf(",") > -1, t0 = performance.now(), dur = 380;
+      cancelAnimationFrame(raf);
+      function step(t) {
+        var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3), v = from + (to - from) * e;
+        var n = v.toFixed(dec); if (comma) n = Number(n).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+        el.textContent = p < 1 ? b[1] + n + b[3] : next; obs.takeRecords(); // ignore our own writes
+        if (p < 1) raf = requestAnimationFrame(step);
+      }
+      raf = requestAnimationFrame(step);
+    });
+    obs.observe(el, { childList: true, characterData: true, subtree: true });
+  });
+})();

@@ -56,7 +56,8 @@ Don't add Inter, Space Grotesk, Instrument Serif or any other font. Put numbers 
 - Movement is small and quick: 0.15 to 0.3 seconds, for hovers and popups only.
 - Nothing fades in on scroll.
 - Respect `prefers-reduced-motion`.
-- The 3D desk is the only big moving thing on the site.
+- Movement must mean something: live data ticking (the live strip, countdowns), the result of something the visitor did (numbers roll when an input changes), or a diagram they chose to play (hover or tap on the cheat sheet).
+- The 3D desk and the looping demo video in the featured tool card are the only things that move on their own. The video pauses when it's off screen.
 
 ## Accessibility basics
 
