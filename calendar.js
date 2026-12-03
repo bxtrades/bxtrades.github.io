@@ -42,6 +42,18 @@
   };
   var IMP = { 3: "High", 2: "Medium", 1: "Low" };
   // US federal holidays (weeks with one may see the jobless claims release moved)
+  // US stock market holidays and early closes (NYSE/Nasdaq). CME futures keep trading on most of them, with shorter hours.
+  var MARKET = {
+    "2026-12-24": ["early", "Early close, 1pm ET (Christmas Eve)"], "2026-12-25": ["closed", "Christmas Day"],
+    "2027-01-01": ["closed", "New Year's Day"], "2027-01-18": ["closed", "Martin Luther King Jr. Day"],
+    "2027-02-15": ["closed", "Presidents' Day"], "2027-03-26": ["closed", "Good Friday"],
+    "2027-05-31": ["closed", "Memorial Day"], "2027-06-18": ["closed", "Juneteenth (observed)"],
+    "2027-07-05": ["closed", "Independence Day (observed)"], "2027-09-06": ["closed", "Labor Day"],
+    "2027-11-25": ["closed", "Thanksgiving"], "2027-11-26": ["early", "Early close, 1pm ET (day after Thanksgiving)"],
+    "2027-12-24": ["closed", "Christmas Day (observed)"]
+  };
+  var SHORT = { cpi: "CPI", nfp: "NFP", fomc: "FOMC", presser: "Fed presser", pce: "PCE", retail: "Retail sales", ppi: "PPI", jolts: "JOLTS",
+    gdp: "GDP", claims: "Jobless claims", durables: "Durables", trade: "Trade balance", productivity: "Productivity", earnings: "Real earnings", importprices: "Import prices" };
   var HOLIDAYS = ["2026-12-25","2027-01-01","2027-01-18","2027-02-15","2027-05-31","2027-06-18","2027-07-05","2027-09-06","2027-10-11","2027-11-11","2027-11-25","2027-12-24"];
 
   // ---------- time helpers ----------
@@ -78,12 +90,16 @@
 
   // ---------- state ----------
   var events = [], data = null;
-  var state = { range: "week", offset: 0, imp: { 3: true, 2: true, 1: false }, open: {} };
-  try { var saved = JSON.parse(localStorage.getItem("bxt-cal") || "null"); if (saved && saved.imp) state.imp = saved.imp; if (saved && saved.range) state.range = saved.range; } catch (e) {}
-  function save() { try { localStorage.setItem("bxt-cal", JSON.stringify({ imp: state.imp, range: state.range })); } catch (e) {} }
+  var state = { range: "month", offset: 0, imp: { 3: true, 2: true, 1: false }, open: {}, sel: null };
+  try {
+    var saved = JSON.parse(localStorage.getItem("bxt-cal") || "null");
+    if (saved && saved.imp) state.imp = saved.imp;
+    if (saved && saved.range && saved.v === 2) state.range = saved.range; // the month grid is the new default
+  } catch (e) {}
+  function save() { try { localStorage.setItem("bxt-cal", JSON.stringify({ v: 2, imp: state.imp, range: state.range })); } catch (e) {} }
 
   var $ = function (id) { return document.getElementById(id); };
-  var tbody = $("cal-body"), label = $("cal-label");
+  var tbody = $("cal-body"), label = $("cal-label"), grid = $("cal-grid"), dayHead = $("cal-dayhead");
 
   function build(json) {
     data = json;
@@ -92,7 +108,7 @@
     });
     // weekly jobless claims: Thursdays 08:30 ET from 2 weeks ago to 10 weeks ahead
     var today = dayKey(Date.now()), start = mondayOf(today), thu = addDays(start, 3 - 14);
-    for (var w = 0; w < 13; w++) {
+    for (var w = 0; w < 70; w++) {
       var dkey = addDays(thu, w * 7), mon = addDays(dkey, -3), hol = false;
       for (var j = 0; j < 5; j++) if (HOLIDAYS.indexOf(addDays(mon, j)) >= 0) hol = true;
       events.push({ id: "c" + w, k: "claims", p: "weekly", ms: etToMs(dkey, "08:30"), info: INFO.claims, holiday: hol });
@@ -126,9 +142,48 @@
     return pre + s.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }) + " to " + e.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
   }
 
+  // ---------- month grid: every day of the month, like a wall calendar ----------
+  function renderGrid(b, today) {
+    var first = mondayOf(b[0]), last = addDays(mondayOf(b[1]), 6), byDay = {};
+    events.forEach(function (e) { if (!state.imp[e.info.imp]) return; var k = dayKey(e.ms); (byDay[k] = byDay[k] || []).push(e); });
+    if (!state.sel || state.sel < b[0] || state.sel > b[1]) {
+      var firstWith = null;
+      for (var d = b[0]; d <= b[1]; d = addDays(d, 1)) if (byDay[d] && d >= today) { firstWith = d; break; }
+      state.sel = today >= b[0] && today <= b[1] ? today : firstWith || b[0];
+    }
+    var html = '<div class="cg-head" aria-hidden="true">' + ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(function (n) { return "<span>" + n + "</span>"; }).join("") + "</div><div class=\"cg-days\">";
+    for (var k = first; k <= last; k = addDays(k, 1)) {
+      var list = byDay[k] || [], wd = weekday(k), out = k < b[0] || k > b[1], mk = MARKET[k];
+      var top = list.reduce(function (m, e) { return Math.max(m, e.info.imp); }, 0);
+      var a = k.split("-").map(Number), dt = new Date(Date.UTC(a[0], a[1] - 1, a[2]));
+      var nice = dt.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+      var aria = nice + (k === today ? ", today" : "") + (mk ? ", " + mk[1] + (mk[0] === "closed" ? ", US stock market closed" : "") : "") + (list.length ? ": " + list.map(function (e) { return SHORT[e.k] || e.info.name; }).join(", ") : ", no releases");
+      html += '<button type="button" class="cg-day' + (out ? " is-out" : "") + (wd === 0 || wd === 6 ? " is-wknd" : "") + (k === today ? " is-today" : "") + (k < today ? " is-gone" : "") +
+        (k === state.sel ? " is-sel" : "") + (top ? " top" + top : "") + (mk ? " mk-" + mk[0] : "") + '" data-day="' + k + '" aria-pressed="' + (k === state.sel) + '" aria-label="' + esc(aria) + '">' +
+        '<span class="cg-n">' + a[2] + (a[2] === 1 ? '<span class="cg-mo"> ' + dt.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" }) + "</span>" : "") + "</span>" +
+        (mk ? '<span class="cg-mk" title="' + esc(mk[1]) + '">' + (mk[0] === "closed" ? "Market closed" : "Early close") + "</span>" : "");
+      list.slice(0, 3).forEach(function (e) {
+        html += '<span class="cg-ev imp' + e.info.imp + '"><i>' + esc(fmtTime.format(new Date(e.ms))) + "</i> " + esc(SHORT[e.k] || e.info.name) + "</span>";
+      });
+      if (list.length > 3) html += '<span class="cg-more">+' + (list.length - 3) + " more</span>";
+      if (list.length) html += '<span class="cg-dots" aria-hidden="true">' + list.slice(0, 4).map(function (e) { return '<i class="imp' + e.info.imp + '"></i>'; }).join("") + "</span>";
+      html += "</button>";
+    }
+    grid.innerHTML = html + "</div>";
+    grid.hidden = false;
+    var s = state.sel.split("-").map(Number), sd = new Date(Date.UTC(s[0], s[1] - 1, s[2])), smk = MARKET[state.sel];
+    dayHead.hidden = false;
+    dayHead.innerHTML = "<b>" + esc(sd.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })) + "</b>" +
+      (state.sel === today ? ' <span class="cal-tag">Today</span>' : "") +
+      (smk ? ' <span class="cg-mkline">' + esc(smk[1]) + (smk[0] === "closed" ? ": US stock market closed. Futures trade shorter hours, so check your broker." : ". Futures may close early too.") + "</span>" : "");
+    return [state.sel, state.sel];
+  }
+
   function render() {
     var b = rangeBounds(), now = Date.now(), today = dayKey(now);
-    label.textContent = rangeLabel(b);
+    if (state.range === "month" && events.length) b = renderGrid(b, today);
+    else { grid.hidden = true; dayHead.hidden = true; }
+    label.textContent = rangeLabel(state.range === "month" ? rangeBounds() : b);
     document.querySelectorAll("[data-range]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.range === state.range); });
     document.querySelectorAll("[data-imp]").forEach(function (x) { x.setAttribute("aria-pressed", !!state.imp[x.dataset.imp]); });
     $("cal-prev").hidden = $("cal-next").hidden = state.range === "all";
@@ -137,6 +192,7 @@
     if (state.range === "all") list = list.filter(function (e) { return e.ms > now - 3600e3; });
     if (!list.length) {
       var lastConf = Object.keys(data.confirmedThrough).map(function (k) { return data.confirmedThrough[k]; }).sort()[0];
+      if (state.range === "month") { tbody.innerHTML = '<tr class="cal-empty"><td colspan="5">' + (b[0] > lastConf && weekday(b[0]) % 6 ? "No confirmed releases this day yet. Some 2027 dates aren't published by the agencies yet." : "No releases this day" + (state.imp[1] ? "." : " at these impact levels. Try switching on Low.")) + " Pick another day above.</td></tr>"; return; }
       tbody.innerHTML = '<tr class="cal-empty"><td colspan="5">' + (b[0] > lastConf
         ? "No confirmed releases here yet. The BLS and BEA publish their 2027 dates later, and they'll appear as soon as they do."
         : "Nothing at these impact levels in this range. Try switching on Medium or Low.") + "</td></tr>";
@@ -144,10 +200,10 @@
     }
     var html = "", lastDay = "";
     var firstGap = Object.keys(data.confirmedThrough).map(function (k) { return data.confirmedThrough[k]; }).sort()[0];
-    if (b[1] > firstGap) html += '<tr class="cal-gap"><td colspan="5">Some 2027 dates aren\'t out yet: CPI, the jobs report, PPI, JOLTS, GDP and PCE appear here as soon as the BLS and BEA publish them.</td></tr>';
+    if (b[1] > firstGap && state.range !== "month") html += '<tr class="cal-gap"><td colspan="5">Some 2027 dates aren\'t out yet: CPI, the jobs report, PPI, JOLTS, GDP and PCE appear here as soon as the BLS and BEA publish them.</td></tr>';
     list.forEach(function (e) {
       var k = dayKey(e.ms);
-      if (k !== lastDay) {
+      if (k !== lastDay && state.range !== "month") {
         lastDay = k;
         html += '<tr class="cal-day' + (k === today ? " is-today" : "") + '"><th colspan="5" scope="rowgroup">' + esc(fmtLong.format(new Date(e.ms))) + (k === today ? ' <span class="cal-tag">Today</span>' : "") + "</th></tr>";
       }
@@ -203,11 +259,12 @@
   // ---------- controls ----------
   root.addEventListener("click", function (ev) {
     var t = ev.target.closest("button"); if (!t) return;
-    if (t.dataset.range) { state.range = t.dataset.range; state.offset = 0; save(); render(); }
+    if (t.dataset.day) { state.sel = t.dataset.day; render(); if (window.innerWidth < 760) { var w = $("cal-dayhead"); if (w) w.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" }); } return; }
+    if (t.dataset.range) { state.range = t.dataset.range; state.offset = 0; state.sel = null; save(); render(); }
     else if (t.dataset.imp) { var k = t.dataset.imp; state.imp[k] = !state.imp[k]; save(); render(); }
-    else if (t.id === "cal-prev") { state.offset--; render(); }
-    else if (t.id === "cal-next") { state.offset++; render(); }
-    else if (t.id === "cal-today") { state.offset = 0; render(); }
+    else if (t.id === "cal-prev") { state.offset--; state.sel = null; render(); }
+    else if (t.id === "cal-next") { state.offset++; state.sel = null; render(); }
+    else if (t.id === "cal-today") { state.offset = 0; state.sel = null; render(); }
     else if (t.classList.contains("cal-more")) {
       var id = t.getAttribute("aria-controls").slice(2), row = $("x-" + id), open = t.getAttribute("aria-expanded") !== "true";
       state.open[id] = open; t.setAttribute("aria-expanded", open); row.hidden = !open;
