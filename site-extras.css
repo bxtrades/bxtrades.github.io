@@ -102,3 +102,12 @@ body{
 @media(max-width:900px){.nav-caret{display:none}}
 @media(prefers-reduced-motion:reduce){.mt-shot img{transition:none}}
 @media print{.nav-caret{display:none!important}}
+
+/* Top bar: keep every link on one line; tighten up on mid-size screens */
+.topbar .links a,.topbar .links .nav-explore{white-space:nowrap}
+.topbar .links{align-items:center}
+@media(min-width:901px) and (max-width:1120px){
+  .topbar .logo span{display:none}
+  .topbar .links{gap:1rem!important}
+  .topbar .links a,.topbar .links .nav-explore{font-size:.9rem}
+}
