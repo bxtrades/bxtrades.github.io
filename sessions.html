@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=35">
+  <link rel="stylesheet" href="style.css?v=36">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
   <meta name="theme-color" content="#f3efe6">
@@ -58,23 +58,31 @@
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">Session clock</li></ol></nav>
     <p class="kicker">Free tool · by Boris</p>
     <h1 class="page-title">Market session clock</h1>
-    <p class="lead">Which trading sessions are open right now, and how long until the next one starts. All times are shown in <strong>your</strong> time zone (<span id="tz-name"></span>), and daylight saving is handled for you.</p>
+    <p class="lead">Which markets are open right now. Every time is in <strong>your</strong> time zone (<span id="tz-name"></span>).</p>
 
-    <div class="clock-now">
-      <div><span>Your time</span><b id="now-local">--:--</b></div>
-      <div><span>New York</span><b id="now-ny">--:--</b></div>
-      <div><span>CME futures (ES/NQ)</span><b id="globex">–</b></div>
+    <!-- 1. The answer, in one sentence -->
+    <div class="sc-now" id="sc-now" role="status" aria-live="polite">
+      <p class="sc-head" id="countdown"><span class="sc-dot"></span><b>Loading…</b></p>
+      <p class="sc-sub" id="sc-sub"></p>
     </div>
 
+    <!-- 2. The three sessions -->
+    <div class="sessions sc-sessions" id="sessions"><!-- filled below --></div>
+
+    <!-- 3. Today at a glance -->
+    <div class="sc-day">
+      <p class="sc-day-h">Today in your time <span>The red line is now</span></p>
+      <div class="timeline" id="timeline" aria-hidden="true"><div class="tl-now" id="tl-now"></div></div>
+      <div class="tl-hours small" id="tl-hours"></div>
+    </div>
+
+    <!-- 4. Small print: clocks + news -->
+    <div class="clock-now sc-clocks">
+      <div><span>Your time</span><b id="now-local">--:--</b></div>
+      <div><span>New York time</span><b id="now-ny">--:--</b></div>
+      <div><span>ES and NQ futures</span><b id="globex">–</b></div>
+    </div>
     <div class="news-alert" id="news-alert" hidden role="status"></div>
-
-    <div class="countdown" id="countdown"><span class="small">Next up</span><b>–</b></div>
-
-    <div class="sessions" id="sessions"><!-- filled below --></div>
-
-    <h2 class="gloss-group">Today in your time</h2>
-    <div class="timeline" id="timeline" aria-hidden="true"><div class="tl-now" id="tl-now"></div></div>
-    <div class="tl-hours small" id="tl-hours"></div>
 
     <h2 class="gloss-group">This week's market-moving news</h2>
     <p class="small" style="margin-bottom:1rem">US economic events that move ES and NQ, like CPI, jobs numbers (NFP) and the Fed (FOMC). Times are in your time zone. High-impact events can cause huge, fast moves, so many traders sit out the minutes around them.</p>
@@ -196,32 +204,74 @@
   }
   document.getElementById("tl-hours").innerHTML = [0, 3, 6, 9, 12, 15, 18, 21, 24].map(h => `<span style="left:${h / 24 * 100}%">${String(h).padStart(2, "0")}:00</span>`).join("");
 
+  function hm(ms) { // "6h 19m" (no seconds: easier to read at a glance)
+    const t = Math.max(0, Math.round(ms / 60000)), d = Math.floor(t / 1440), h = Math.floor(t % 1440 / 60), m = t % 60;
+    return (d ? d + "d " : "") + (d || h ? h + "h " : "") + m + "m";
+  }
+  // When CME futures next reopen (Sunday 18:00 New York, or after the 17:00-18:00 daily break)
+  function globexReopen(now) {
+    for (let k = 0; k < 4; k++) {
+      const p = parts(new Date(now.getTime() + k * 864e5), "America/New_York");
+      const at = zoned(p.y, p.m, p.d, 18, 0, "America/New_York");
+      if (at > now && p.wd !== "Fri" && p.wd !== "Sat") return at;
+    }
+    return null;
+  }
+  const dayName = d => {
+    const lp = parts(new Date(), userTZ), dp = parts(d, userTZ);
+    if (lp.y === dp.y && lp.m === dp.m && lp.d === dp.d) return "today";
+    const tm = parts(new Date(Date.now() + 864e5), userTZ);
+    if (tm.y === dp.y && tm.m === dp.m && tm.d === dp.d) return "tomorrow";
+    return new Intl.DateTimeFormat(undefined, { weekday: "long" }).format(d);
+  };
   function tick() {
     const now = new Date();
     document.getElementById("now-local").textContent = fmt(now, { second: "2-digit" });
     document.getElementById("now-ny").textContent = fmt(now, { timeZone: "America/New_York" });
     const g = globexOpen(now);
-    document.getElementById("globex").innerHTML = g ? '<span class="green">● Open</span>' : '<span class="red">● Closed</span>';
+    document.getElementById("globex").innerHTML = g ? '<span class="green">● Trading</span>' : '<span class="red">● Closed</span>';
 
-    let next = null;
-    document.getElementById("sessions").innerHTML = SESSIONS.map(s => {
+    const st = SESSIONS.map(s => {
       const w = windows(s, now);
-      const cur = w.find(([a, b]) => now >= a && now < b);
-      const up = w.find(([a]) => a > now);
-      if (up && (!next || up[0] < next.at)) next = { name: s.name, at: up[0] };
-      const status = cur
-        ? `<b class="green">Open</b><span>closes in ${dur(cur[1] - now)}</span>`
-        : `<b class="muted">Closed</b><span>${up ? "opens in " + dur(up[0] - now) : ""}</span>`;
-      const hours = up || cur ? `${fmt((cur || up)[0])}–${fmt((cur || up)[1])} your time` : "";
+      return { s, cur: w.find(([a, b]) => now >= a && now < b), up: w.find(([a]) => a > now) };
+    });
+    document.getElementById("sessions").innerHTML = st.map(({ s, cur, up }) => {
+      const win = cur || up;
       return `<div class="sess ${cur ? "is-open" : ""}" style="--c:${s.colour}">
-        <h3>${s.name}</h3><div class="sess-status">${status}</div>
-        <p class="mono small">${hours}</p><p class="small">${s.note}</p></div>`;
+        <div class="sc-top"><h3>${s.name}</h3><span class="sc-pill">${cur ? "Open" : "Closed"}</span></div>
+        <p class="sc-big">${cur ? "closes in <b>" + hm(cur[1] - now) + "</b>" : up ? "opens in <b>" + hm(up[0] - now) + "</b>" : ""}</p>
+        <p class="mono small sc-hours">${win ? fmt(win[0]) + "–" + fmt(win[1]) + " your time" + (cur ? "" : ", " + dayName(win[0])) : ""}</p>
+        <p class="small sc-note">${s.note}</p></div>`;
     }).join("");
-    const ny = SESSIONS[2], nyNext = windows(ny, now).find(([a]) => a > now);
-    const cd = document.getElementById("countdown");
-    cd.innerHTML = nyNext
-      ? `<span class="small">New York open in</span><b>${dur(nyNext[0] - now)}</b><span class="small">${new Intl.DateTimeFormat(undefined, { weekday: "long" }).format(nyNext[0])} at ${fmt(nyNext[0])} your time</span>`
-      : "";
+    const nyU = st[2].up; document.getElementById("sessions").dataset.nyWait = nyU ? hm(nyU[0] - now) : "";
+
+    // The one-sentence answer
+    const [asia, lon, ny] = st, nextOf = x => x.up ? x.up[0] : Infinity;
+    let head, sub, cls;
+    if (!g) {
+      const r = globexReopen(now);
+      head = "Futures are closed"; cls = "closed";
+      sub = r ? `ES and NQ reopen ${dayName(r)} at ${fmt(r)} your time, in ${hm(r - now)}.` : "";
+    } else if (ny.cur && lon.cur) {
+      head = "London and New York are both open"; cls = "open";
+      sub = `The busiest part of the day. London closes in ${hm(lon.cur[1] - now)}, New York in ${hm(ny.cur[1] - now)}.`;
+    } else if (ny.cur) {
+      head = "New York is open"; cls = "open";
+      sub = `The main session for ES and NQ. It closes in ${hm(ny.cur[1] - now)}, at ${fmt(ny.cur[1])} your time.`;
+    } else if (lon.cur) {
+      head = "London is open"; cls = "open";
+      sub = `New York opens in ${hm(nextOf(ny) - now)}, at ${fmt(ny.up[0])} your time. That's usually when ES and NQ move most.`;
+    } else if (asia.cur) {
+      head = "Asia is open"; cls = "quiet";
+      sub = `Usually quiet for ES and NQ. London opens in ${hm(nextOf(lon) - now)}, New York in ${hm(nextOf(ny) - now)}.`;
+    } else {
+      const nx = st.filter(x => x.up).sort((a, b) => a.up[0] - b.up[0])[0];
+      head = "Between sessions"; cls = "quiet";
+      sub = nx ? `Futures are trading, but it's quiet. ${nx.s.short} opens next, in ${hm(nx.up[0] - now)} (${fmt(nx.up[0])} your time).` : "";
+    }
+    const box = document.getElementById("sc-now"); box.className = "sc-now is-" + cls;
+    document.getElementById("countdown").innerHTML = `<span class="sc-dot" aria-hidden="true"></span><b>${head}</b>`;
+    document.getElementById("sc-sub").textContent = sub;
     drawTimeline(now);
   }
   tick(); setInterval(tick, 1000);
@@ -271,7 +321,7 @@
   var ICONS = ["🌏", "🇬🇧", "🗽"];
   var m = BXShare.mount({
     name: "sessions",
-    after: document.getElementById("countdown"),
+    after: document.getElementById("news-alert"),
     label: "Share my session times",
     text: function () {
       var cards = document.querySelectorAll("#sessions .sess");
@@ -281,8 +331,7 @@
         var hrs = (c.querySelector("p.mono") || {}).textContent || "";
         return (ICONS[i] || "•") + " " + c.querySelector("h3").textContent + " " + hrs.replace(" your time", "");
       });
-      var cd = document.querySelector("#countdown b");
-      var wait = cd ? cd.textContent.replace(/\s*\d+s$/, "") : "";
+      var wait = document.getElementById("sessions").dataset.nyWait || "";
       return "🕐 The trading day in my time (" + tz + ")\n" + lines.join("\n") + "\n" +
         (wait ? "⏳ New York opens in " + wait + "\n" : "") +
         "Check yours 👉 bxtrades.com/sessions";
