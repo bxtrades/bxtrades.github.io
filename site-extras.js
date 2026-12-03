@@ -87,3 +87,6 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { setOpen(false); btn.focus(); } });
   panel.addEventListener("focusout", function (e) { if (!mobile.matches && !panel.contains(e.relatedTarget) && e.relatedTarget !== btn) setOpen(false); });
 })();
+
+// Optional accounts (sign in to save progress across devices): see /account.js.
+(function () { var s = document.createElement("script"); s.src = "/account.js?v=2"; s.defer = true; document.head.appendChild(s); })();

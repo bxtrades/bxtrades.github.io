@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy | BXTrades</title>
-  <meta name="description" content="How BXTrades handles your data: no cookies, no accounts, privacy-friendly visitor counts, and your trades stay in your own browser.">
+  <meta name="description" content="How BXTrades handles your data: no cookies, privacy-friendly visitor counts, optional accounts, and your trades stay in your browser unless you sign in.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BXTrades">
   <meta property="og:title" content="Privacy | BXTrades">
-  <meta property="og:description" content="How BXTrades handles your data: no cookies, no accounts, privacy-friendly visitor counts, and your trades stay in your own browser.">
+  <meta property="og:description" content="How BXTrades handles your data: no cookies, privacy-friendly visitor counts, optional accounts, and your trades stay in your browser unless you sign in.">
   <meta property="og:image" content="https://bxtrades.com/images/og-privacy.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
   <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <link rel="canonical" href="https://bxtrades.com/privacy">
   <link rel="stylesheet" href="/site-extras.css?v=28">
-  <script src="/site-extras.js?v=29" defer></script>
+  <script src="/site-extras.js?v=31" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Privacy", "item": "https://bxtrades.com/privacy"}]}</script>
 </head>
 <body>
@@ -56,8 +56,8 @@
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Privacy</li></ol></nav>
     <p class="kicker">Privacy · plain English</p>
     <h1 class="page-title">Privacy</h1>
-    <p class="lead">Short version: no cookies, no accounts, no selling your data. I count visitors without tracking who you are, and anything you type into the tools stays on your own device.</p>
-    <p class="small mono">Last updated 11 November 2026</p>
+    <p class="lead">Short version: no cookies, no selling your data, and accounts are optional. I count visitors without tracking who you are. Anything you type into the tools stays on your own device, unless you choose to sign in so it saves to your private account.</p>
+    <p class="small mono">Last updated 3 December 2026</p>
 
     <h2>Who runs this site</h2>
     <p>BXTrades is my personal education site. I'm Boris, an engineering student in the UK. If you have any question about your data, email me at <a href="mailto:bxtrades1@gmail.com">bxtrades1@gmail.com</a>.</p>
@@ -65,10 +65,11 @@
     <h2>What I collect</h2>
     <p><strong>Visitor counts.</strong> I use <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a> to see which pages get visited and roughly where visitors come from (for example TikTok or Google). It doesn't use cookies, doesn't follow you to other sites, and doesn't store your IP address. I only see totals, like "40 people opened the eval tracker today", never who you are.</p>
     <p><strong>Emails you send me.</strong> If you email me, I'll see your email address and what you wrote. I only use it to reply, and I don't add you to any list.</p>
-    <p>That's it. There are no accounts, no sign-ups, and no forms that send your details to me.</p>
+    <p><strong>Accounts, only if you sign in.</strong> Accounts are optional and every tool works without one. If you sign in, see "If you sign in" below for exactly what is saved.</p>
+    <p>That's it. There are no forms that send your details to me, and no mailing list.</p>
 
-    <h2>Your trades and settings stay on your device</h2>
-    <p>The eval tracker, risk calculator, backtest journal and Candle Clash save what you type in your browser's own storage (called <em>local storage</em>), on your phone or computer. It never gets sent to me, and I can't see it.</p>
+    <h2>If you don't sign in, your trades and settings stay on your device</h2>
+    <p>The eval tracker, risk calculator, backtest journal and Candle Clash save what you type in your browser's own storage (called <em>local storage</em>), on your phone or computer. It never gets sent to me, and I can't see it. (The one exception is Candle Clash: the nickname and score you choose are posted to the public leaderboard.)</p>
     <ul>
       <li>It's like writing in a notebook that stays in your bag. Nobody else can read it, but if you lose the bag (clear your browser data or switch phone), it's gone.</li>
       <li>Use the "Download backup" buttons in the tracker and journal now and then to keep a copy.</li>
@@ -76,9 +77,21 @@
       <li>The site also saves a copy of its own pages on your device, so the tools open offline. That copy holds no personal information.</li>
     </ul>
 
+    <h2>If you sign in</h2>
+    <p>Signing in lets your progress follow you to any device. It's like moving your notebook from your bag into a locker with your name on it.</p>
+    <ul>
+      <li><strong>What's saved:</strong> your account details (your email address, or your name, profile picture and email from the sign-in service you picked, such as Discord or Google) and the data the tools already keep in your browser: your journal trades and checklist, eval tracker, calculator settings, Candle Clash progress, news calendar filters and dark mode setting. Journal screenshots stay on your device and are not uploaded.</li>
+      <li><strong>Where:</strong> in a database run by <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase</a>, which stores it for me. It's locked so that only you, signed in, can read or change your saved data. I never look at individual users' trades.</li>
+      <li><strong>Why:</strong> only to give you the feature you asked for (your data on all your devices). The legal basis is that it's needed to provide the service you signed up for.</li>
+      <li><strong>Sign-in services:</strong> if you sign in with Discord, Google, Apple or another service, that company tells me who you are. It doesn't give me your password or access to your messages.</li>
+      <li><strong>Your control:</strong> open the account menu (top right) to download everything as a file, sign out, or <strong>delete your account</strong>, which permanently removes it and all your saved data straight away.</li>
+      <li><strong>How long:</strong> until you delete your account. I may delete accounts that haven't been used for 2 years.</li>
+    </ul>
+
     <h2>Other services the site uses</h2>
     <p>Some parts of the site load from other companies. When they do, your browser connects to them directly, and their own privacy policies apply:</p>
     <ul>
+      <li><strong>Supabase</strong> stores accounts and the Candle Clash leaderboard.</li>
       <li><strong>GitHub Pages</strong> hosts the site. Like any web host, it may keep short-term technical logs, such as IP addresses, for security.</li>
       <li><strong>Google Fonts</strong> supplies the lettering.</li>
       <li><strong>TradingView</strong> shows the live chart and news calendar on the home page. Their widgets may set their own cookies.</li>
@@ -95,7 +108,7 @@
     </ul>
 
     <h2>Your rights</h2>
-    <p>Under UK data protection law (UK GDPR) you can ask what data I hold about you, and ask me to correct or delete it. Because I barely collect anything, the answer will usually be "just your emails, if you sent any". Email <a href="mailto:bxtrades1@gmail.com">bxtrades1@gmail.com</a>. If you're unhappy with my answer, you can complain to the <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">Information Commissioner's Office (ICO)</a>.</p>
+    <p>Under UK data protection law (UK GDPR) you can ask what data I hold about you, and ask me to correct or delete it. You can download or delete your account data yourself from the account menu at any time, or email me and I'll do it for you. Email <a href="mailto:bxtrades1@gmail.com">bxtrades1@gmail.com</a>. If you're unhappy with my answer, you can complain to the <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">Information Commissioner's Office (ICO)</a>.</p>
 
     <h2>Changes</h2>
     <p>If I add something new, like an email newsletter, I'll update this page and the date at the top.</p>
