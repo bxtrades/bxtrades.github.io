@@ -69,13 +69,20 @@
     panel.hidden = !open; btn.setAttribute("aria-expanded", open); document.body.classList.toggle("mega-open", open);
   }
   btn.addEventListener("click", function (e) { e.stopPropagation(); setOpen(panel.hidden); });
-  var t;
-  bar.addEventListener("mouseover", function (e) {
-    if (mobile.matches || !window.matchMedia("(hover: hover)").matches) return;
-    if (btn.contains(e.target)) { clearTimeout(t); t = setTimeout(function () { setOpen(true); }, 120); }
+  // Hover: open over the Explore button, stay open over the menu box, close
+  // shortly after the mouse is anywhere else (other links, the page, off-window).
+  var t, box = panel.querySelector(".mega-in");
+  function hoverMode() { return !mobile.matches && window.matchMedia("(hover: hover)").matches; }
+  document.addEventListener("pointerover", function (e) {
+    if (e.pointerType !== "mouse" || !hoverMode()) return;
+    var onBtn = btn.contains(e.target), onBox = box.contains(e.target);
+    clearTimeout(t);
+    if (onBtn && panel.hidden) t = setTimeout(function () { setOpen(true); }, 120);
+    else if (!onBtn && !onBox && !panel.hidden) t = setTimeout(function () { setOpen(false); }, 200);
   });
-  bar.addEventListener("mouseleave", function () { if (!mobile.matches) { clearTimeout(t); t = setTimeout(function () { setOpen(false); }, 250); } });
-  panel.addEventListener("mouseenter", function () { clearTimeout(t); });
+  document.documentElement.addEventListener("mouseleave", function () {
+    if (hoverMode() && !panel.hidden) { clearTimeout(t); t = setTimeout(function () { setOpen(false); }, 200); }
+  });
   document.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target) && e.target !== btn) setOpen(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { setOpen(false); btn.focus(); } });
   panel.addEventListener("focusout", function (e) { if (!mobile.matches && !panel.contains(e.relatedTarget) && e.relatedTarget !== btn) setOpen(false); });
