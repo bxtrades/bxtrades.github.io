@@ -20,8 +20,9 @@
   <link rel="icon" href="/images/favicon-48.png" sizes="48x48" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="desk-hero.css">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <meta name="theme-color" content="#f3efe6">
@@ -60,10 +61,13 @@
   </div>
 
   <!-- ===== HERO ===== -->
-  <section class="hero">
+  <section class="hero has-desk">
     <div class="hero-content">
+      <div class="hc-left">
       <p class="kicker">ES &amp; NQ futures</p>
       <h1>Learning to trade futures, and writing it all down until I get <span class="hl">funded.</span></h1>
+      </div>
+      <div class="hc-right">
       <p class="sub">I'm an engineering student practising for a 50k prop firm evaluation. I explain each idea in plain English on TikTok, and I log my paper account here, losing days included.</p>
       <div class="buttons">
         <a class="btn primary" href="https://www.tiktok.com/@bxtrades_" target="_blank" rel="noopener">Watch on TikTok</a>
@@ -72,13 +76,92 @@
       <p class="social-proof"><span><b>1K+</b> on TikTok</span><span id="hero-dc" hidden><b id="hero-dc-n">–</b> in the Discord</span></p>
       <p class="nfa"><span>Education only.</span> Nothing on this site is financial advice. Trading futures is risky and most people lose money.</p>
       <p class="hero-deal"><a href="#deal">40% off TradersScale evals with code <strong class="mono">BXTRADES</strong> →</a></p>
+      </div>
     </div>
-    <figure class="chart-fig">
-      <div class="fig-head"><span>NAS100 · 5m · live</span><span>the chart I trade</span></div>
-      <div class="tv-chart" id="tv-chart" data-symbol="PEPPERSTONE:NAS100" data-interval="5"><canvas id="candles" aria-hidden="true"></canvas></div>
-      <figcaption><span>what I stare at most mornings</span><span>Chart by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></span></figcaption>
-    </figure>
   </section>
+
+  <!-- ===== DESK (3D monitors, see desk-hero.js) ===== -->
+  <div class="stage" id="bx-desk" aria-label="BX's desk: the left screen has a chart and links to tools, the right screen is the BX Trading Floor Discord">
+  <div class="loading" id="bxd-loading">Setting up the desk…</div>
+
+  <!-- LEFT SCREEN -->
+  <div class="scr" id="bxd-sL">
+    <div class="bar" role="tablist">
+      <span class="logo">BX</span>
+      <button class="tab" role="tab" aria-selected="true" data-pane="bxd-pChart">Chart</button>
+      <button class="tab" role="tab" aria-selected="false" data-pane="bxd-pTools">Tools</button>
+      <button class="tab" role="tab" aria-selected="false" data-pane="bxd-pJournal">Journal</button>
+      <span class="px" id="bxd-px">21,440.00</span>
+    </div>
+    <div class="pane on" id="bxd-pChart"><canvas id="bxd-cv" width="1280" height="552"></canvas></div>
+    <div class="pane" id="bxd-pTools"><div class="tools">
+      <a class="tool" href="/replay"><i>→</i><b>Trade replay</b><span>Replay NQ candle by candle</span></a>
+      <a class="tool" href="/prop-calculator"><i>→</i><b>Prop calculator</b><span>Size trades for your eval</span></a>
+      <a class="tool" href="/sessions"><i>→</i><b>Sessions</b><span>Market hours in UK time</span></a>
+      <a class="tool" href="/journal"><i>→</i><b>Journal</b><span>My paper account, every trade</span></a>
+    </div></div>
+    <div class="pane" id="bxd-pJournal"><div class="jr">
+      Wed 3 Dec · NQ long on the retest<br>Stop under the wick, target 2R ✓<br><mark>Rules kept.</mark> No revenge trades.<br>Tomorrow: CPI at 13:30, sit on hands.
+      <br><a href="/journal">Open the full journal →</a>
+    </div></div>
+    <nav class="dock" aria-label="BX tools">
+      <span class="lbl">TOOLS</span>
+      <a href="/replay">▶ Replay</a>
+      <a href="/prop-calculator">⊞ Prop calc</a>
+      <a href="/sessions">◷ Sessions</a>
+      <a href="/journal">✎ Journal</a>
+    </nav>
+  </div>
+
+  <!-- RIGHT SCREEN -->
+  <div class="scr" id="bxd-sR">
+    <div class="dc">
+      <div class="side">
+        <div class="srv">BX Trading Floor <small>● 500+</small></div>
+        <div class="cat">INFO</div>
+        <a class="chn" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener"># rules</a>
+        <a class="chn" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener"># announcements</a>
+        <a class="chn" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener"># us-futures-news</a>
+        <div class="cat">TEXT CHANNELS</div>
+        <a class="chn on" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener"># trading</a>
+        <a class="chn" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener"># ask-and-discuss</a>
+        <a class="chn" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener"># wins-and-losses</a>
+        <a class="chn" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener"># funded-and-payouts</a>
+        <div class="cat">VOICE</div>
+        <a class="chn" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">🔊 Live Floor</a>
+      </div>
+      <div class="main">
+        <div class="top" role="tablist">
+          <button class="tab" role="tab" aria-selected="true" data-pane="bxd-pFeed"># trading</button>
+          <button class="tab" role="tab" aria-selected="false" data-pane="bxd-pClash">Candle Clash</button>
+          <a class="join" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">Join the floor</a>
+        </div>
+        <div class="pane on" id="bxd-pFeed" style="position:relative;inset:auto;display:grid;grid-template-rows:auto 1fr auto">
+          <a class="banner" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener"><i class="dot"></i><div><b>Join BX Trading Floor</b><span>500+ traders · free · Candle Clash daily</span></div><span class="go">Join free →</span></a>
+          <a class="msgs" id="bxd-msgs" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener" aria-label="Open BX Trading Floor on Discord"></a>
+          <a class="input" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">Join to message #trading</a>
+        </div>
+        <div class="pane" id="bxd-pClash" style="position:relative;inset:auto"><div class="cc">
+          <h3>Candle Clash</h3>
+          <p>Will NQ close today's 1h candle up or down? One call a day, leaderboard every week.</p>
+          <div class="vote"><a class="up" href="/clash">▲ Up</a><a class="dn" href="/clash">▼ Down</a></div>
+          <a class="play" href="/clash">Play Candle Clash →</a>
+        </div></div>
+        <nav class="dock" aria-label="Community links">
+          <a class="pri" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">Join the Discord</a>
+          <a href="/clash">▲▼ Candle Clash</a>
+          <a href="https://www.tiktok.com/@bxtrades_" target="_blank" rel="noopener">♪ TikTok</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <div class="card c1">NY open in <b id="bxd-cd">--</b></div>
+  <a class="card c2" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener"><b>500+</b> on the floor →</a>
+  <a class="card c3" href="/clash">Candle Clash: <b>64%</b> say up</a>
+</div>
+<p class="desk-note">Tap the screens: the tabs and buttons work. Chart replay, journal entry and chat messages on the screens are examples.</p>
+
 
   <!-- ===== START HERE ===== -->
   <section class="start" aria-labelledby="start-title">
@@ -252,5 +335,7 @@
 
   <script src="/clash-config.js"></script>
   <script src="script.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="desk-hero.js" defer></script>
 </body>
 </html>
