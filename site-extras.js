@@ -39,53 +39,128 @@
   }
 })();
 
-// Explore mega menu (button lives in each page's top bar; the panel is built here).
+// Top bar dropdowns: Explore (everything), Tools (with screenshots) and News calendar (the next big releases, live).
+// Explore is a button in each page's top bar; Tools and News calendar stay normal links that also open a panel on hover.
 (function () {
-  var btn = document.querySelector(".nav-explore"), bar = document.querySelector(".topbar");
-  if (!btn || !bar) return;
-  var COLS = [
-    ["Before you trade", [["/calendar", "News calendar"], ["/sessions", "Session clock"], ["/prop-calculator", "Prop firm risk calculator"]]],
-    ["Your eval", [["/tracker", "Eval tracker"], ["/simulator", "Eval pass simulator"], ["/journal", "Backtesting journal"]]],
-    ["Practise", [["/replay", "Trade replay simulator"], ["/clash", "Candle Clash"]]],
-    ["Learn", [["/videos", "Trading Made Simple videos"], ["/glossary", "Glossary"], ["/cheatsheet", "Cheat sheet"], ["/backtests", "Backtest examples"]]],
-    ["Community", [["https://discord.gg/6UCdDEGptX", "BX Trading Floor Discord"], ["/community", "Community"], ["https://www.tiktok.com/@bxtrades_", "TikTok"], ["/#faq", "FAQ"], ["/media", "Media kit"]]]
-  ];
+  var bar = document.querySelector(".topbar"), links = document.querySelector(".topbar nav.links");
+  if (!bar || !links) return;
   var here = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
-  var panel = document.createElement("div");
-  panel.className = "mega"; panel.id = "mega"; panel.hidden = true;
-  panel.innerHTML = '<div class="mega-in"><div class="mega-cols">' + COLS.map(function (c) {
-    return '<div class="mega-col"><p class="mega-h">' + c[0] + "</p><ul>" + c[1].map(function (l) {
-      var ext = /^https?:/.test(l[0]);
-      return '<li><a href="' + l[0] + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + (l[0] === here ? ' aria-current="page"' : "") + ">" + l[1] + (ext ? ' <span aria-hidden="true">↗</span>' : "") + "</a></li>";
-    }).join("") + "</ul></div>";
-  }).join("") + '</div><div class="mega-foot"><span>Every tool is free, with no sign-up.</span><a href="/tools">All tools →</a></div></div>';
   var mobile = window.matchMedia("(max-width: 900px)");
-  function place() {
-    if (mobile.matches) btn.insertAdjacentElement("afterend", panel);
-    else bar.appendChild(panel);
-  }
-  place(); mobile.addEventListener("change", place);
-  function setOpen(open) {
-    panel.hidden = !open; btn.setAttribute("aria-expanded", open); document.body.classList.toggle("mega-open", open);
-  }
-  btn.addEventListener("click", function (e) { e.stopPropagation(); setOpen(panel.hidden); });
-  // Hover: open over the Explore button, stay open over the menu box, close
-  // shortly after the mouse is anywhere else (other links, the page, off-window).
-  var t, box = panel.querySelector(".mega-in");
   function hoverMode() { return !mobile.matches && window.matchMedia("(hover: hover)").matches; }
-  document.addEventListener("pointerover", function (e) {
-    if (e.pointerType !== "mouse" || !hoverMode()) return;
-    var onBtn = btn.contains(e.target), onBox = box.contains(e.target);
-    clearTimeout(t);
-    if (onBtn && panel.hidden) t = setTimeout(function () { setOpen(true); }, 120);
-    else if (!onBtn && !onBox && !panel.hidden) t = setTimeout(function () { setOpen(false); }, 200);
-  });
-  document.documentElement.addEventListener("mouseleave", function () {
-    if (hoverMode() && !panel.hidden) { clearTimeout(t); t = setTimeout(function () { setOpen(false); }, 200); }
-  });
-  document.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target) && e.target !== btn) setOpen(false); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { setOpen(false); btn.focus(); } });
-  panel.addEventListener("focusout", function (e) { if (!mobile.matches && !panel.contains(e.relatedTarget) && e.relatedTarget !== btn) setOpen(false); });
+  function a(href, text, cls) {
+    var ext = /^https?:/.test(href);
+    return '<a href="' + href + '"' + (cls ? ' class="' + cls + '"' : "") + (ext ? ' target="_blank" rel="noopener"' : "") + (href === here ? ' aria-current="page"' : "") + ">" + text + (ext ? ' <span aria-hidden="true">↗</span>' : "") + "</a>";
+  }
+  var menus = [];
+  function closeAll(except) { menus.forEach(function (m) { if (m !== except) m.set(false); }); }
+
+  function makeMenu(trigger, id, html, opts) {
+    opts = opts || {};
+    var panel = document.createElement("div");
+    panel.className = "mega" + (opts.cls ? " " + opts.cls : ""); panel.id = id; panel.hidden = true;
+    panel.innerHTML = '<div class="mega-in">' + html + "</div>";
+    var box = panel.firstChild, t, m = { panel: panel };
+    m.set = function (open) {
+      if (open === !panel.hidden) return;
+      if (open) { closeAll(m); if (opts.onOpen) opts.onOpen(panel); }
+      panel.hidden = !open; trigger.setAttribute("aria-expanded", open);
+      document.body.classList.toggle("mega-open", menus.some(function (x) { return !x.panel.hidden; }));
+    };
+    function place() {
+      if (opts.desktopOnly) { if (!panel.parentNode) bar.appendChild(panel); if (mobile.matches) m.set(false); return; }
+      if (mobile.matches) trigger.insertAdjacentElement("afterend", panel); else bar.appendChild(panel);
+    }
+    place(); mobile.addEventListener("change", place);
+    trigger.setAttribute("aria-controls", id); trigger.setAttribute("aria-expanded", "false");
+    if (opts.isButton) trigger.addEventListener("click", function (e) { e.stopPropagation(); m.set(panel.hidden); });
+    // Hover: open over the trigger, stay open over the menu box, close shortly after the mouse is anywhere else.
+    document.addEventListener("pointerover", function (e) {
+      if (e.pointerType !== "mouse" || !hoverMode()) return;
+      var onT = trigger.contains(e.target) || (opts.caret && opts.caret.contains(e.target)), onBox = box.contains(e.target);
+      if (onT || onBox) { clearTimeout(t); if (onT && panel.hidden) t = setTimeout(function () { m.set(true); }, 120); }
+      else if (!panel.hidden) { clearTimeout(t); t = setTimeout(function () { m.set(false); }, 200); }
+    });
+    document.documentElement.addEventListener("mouseleave", function () { if (hoverMode() && !panel.hidden) { clearTimeout(t); t = setTimeout(function () { m.set(false); }, 200); } });
+    document.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target) && !trigger.contains(e.target) && !(opts.caret && opts.caret.contains(e.target))) m.set(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { m.set(false); (opts.caret || trigger).focus(); } });
+    panel.addEventListener("focusout", function (e) { if (!mobile.matches && !panel.contains(e.relatedTarget) && e.relatedTarget !== trigger && e.relatedTarget !== opts.caret) m.set(false); });
+    menus.push(m); return m;
+  }
+  // a small ▾ inside the nav link (decorative; the link still goes to its page)
+  function caretFor(link) {
+    var c = document.createElement("span"); c.className = "nav-caret"; c.setAttribute("aria-hidden", "true"); c.textContent = "▾";
+    link.appendChild(c); return c;
+  }
+
+  // ----- Explore -----
+  var exp = document.querySelector(".nav-explore");
+  if (exp) {
+    var COLS = [
+      ["Before you trade", [["/calendar", "News calendar"], ["/sessions", "Session clock"], ["/prop-calculator", "Prop firm risk calculator"]]],
+      ["Your eval", [["/tracker", "Eval tracker"], ["/simulator", "Eval pass simulator"], ["/journal", "Backtesting journal"]]],
+      ["Practise", [["/replay", "Trade replay simulator"], ["/clash", "Candle Clash"]]],
+      ["Learn", [["/videos", "Trading Made Simple videos"], ["/glossary", "Glossary"], ["/cheatsheet", "Cheat sheet"], ["/backtests", "Backtest examples"]]],
+      ["Community", [["https://discord.gg/6UCdDEGptX", "BX Trading Floor Discord"], ["/community", "Community"], ["https://www.tiktok.com/@bxtrades_", "TikTok"], ["/#faq", "FAQ"], ["/media", "Media kit"]]]
+    ];
+    makeMenu(exp, "mega", '<div class="mega-cols">' + COLS.map(function (c) {
+      return '<div class="mega-col"><p class="mega-h">' + c[0] + "</p><ul>" + c[1].map(function (l) { return "<li>" + a(l[0], l[1]) + "</li>"; }).join("") + "</ul></div>";
+    }).join("") + '</div><div class="mega-foot"><span>Every tool is free, with no sign-up.</span><a href="/tools">All tools →</a></div>', { isButton: true });
+  }
+
+  // ----- Tools: three featured tools with screenshots, then the rest -----
+  var toolsLink = links.querySelector('a[href="/tools"]');
+  if (toolsLink) {
+    var shot = function (n) { return '<img src="/images/tools/shots/' + n + '.webp?v=2" alt="" width="960" height="600" loading="lazy" decoding="async">'; };
+    var FEAT = [["/prop-calculator", "prop-calculator", "Risk calculator", "How many contracts for your stop"], ["/tracker", "tracker", "Eval tracker", "Balance, drawdown and target"], ["/calendar", "calendar", "News calendar", "CPI, NFP and FOMC in your time"]];
+    var REST = [["/journal", "Backtesting journal", "Win rate and R from your checklist"], ["/replay", "Trade replay simulator", "Practise on real NQ charts"], ["/simulator", "Eval pass simulator", "Your odds across 10,000 evals"], ["/sessions", "Session clock", "What's open right now"], ["/clash", "Candle Clash", "One chart a day: higher or lower?"], ["/glossary", "Glossary and cheat sheet", "Every term in plain English"]];
+    caretFor(toolsLink);
+    var toolsMenu = makeMenu(toolsLink, "mega-tools",
+      '<div class="mt-feat">' + FEAT.map(function (f) {
+        return '<a class="mt-card" href="' + f[0] + '"' + (f[0] === here ? ' aria-current="page"' : "") + '><span class="mt-shot">' + shot(f[1]) + "</span><b>" + f[2] + "</b><span>" + f[3] + "</span></a>";
+      }).join("") + '</div><ul class="mt-list">' + REST.map(function (r) {
+        return "<li>" + a(r[0], "<b>" + r[1] + "</b><span>" + r[2] + "</span>") + "</li>";
+      }).join("") + '</ul><div class="mega-foot"><span>All free, no sign-up. Sign in only if you want your progress on every device.</span><a href="/tools">See every tool →</a></div>',
+      { desktopOnly: true, cls: "mega-tools" });
+  }
+
+  // ----- News calendar: the next high-impact releases, in your time, with a live countdown -----
+  var calLink = links.querySelector('a[href="/calendar"]');
+  if (calLink) {
+    var NAMES = { cpi: "CPI (inflation)", nfp: "Jobs report (NFP)", fomc: "FOMC rate decision", presser: "Fed press conference", pce: "PCE inflation", retail: "Retail sales", ppi: "PPI", jolts: "JOLTS job openings", gdp: "GDP" };
+    var HIGH = { cpi: 1, nfp: 1, fomc: 1, presser: 1, pce: 1, retail: 1 };
+    var TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/London";
+    var fDay = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "short", day: "numeric", month: "short" });
+    var fTime = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    var evs = null, iv = 0;
+    function nyToMs(d, t) {
+      var x = d.split("-").map(Number), y = t.split(":").map(Number), want = Date.UTC(x[0], x[1] - 1, x[2], y[0], y[1]), g = want;
+      for (var i = 0; i < 3; i++) {
+        var o = {}; new Intl.DateTimeFormat("en-GB", { timeZone: "America/New_York", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(g)).forEach(function (p) { o[p.type] = +p.value; });
+        g += want - Date.UTC(o.year, o.month - 1, o.day, o.hour, o.minute);
+      }
+      return g;
+    }
+    function left(ms) { var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return d ? d + "d " + h + "h" : h ? h + "h " + String(m).padStart(2, "0") + "m" : m + "m " + String(s % 60).padStart(2, "0") + "s"; }
+    function draw(panel) {
+      var list = panel.querySelector(".mn-list"); if (!list || !evs) return;
+      var now = Date.now(), up = evs.filter(function (e) { return e.ms > now - 15 * 60e3; }).slice(0, 6);
+      list.innerHTML = up.length ? up.map(function (e, i) {
+        return '<li class="' + (e.high ? "hi" : "md") + '"><a href="/calendar"><span class="mn-imp" aria-hidden="true"></span><span class="mn-when"><b>' + fDay.format(new Date(e.ms)) + "</b> " + fTime.format(new Date(e.ms)) + '</span><span class="mn-name">' + e.name + '</span><span class="mn-left">' + (e.ms <= now ? "out now" : "in " + left(e.ms - now)) + "</span></a></li>";
+      }).join("") : '<li class="mn-empty">No confirmed releases yet. Check the full calendar.</li>';
+    }
+    caretFor(calLink);
+    var calMenu = makeMenu(calLink, "mega-news",
+      '<div class="mn-grid"><div><p class="mega-h">Next big releases · your time (' + TZ.replace(/_/g, " ") + ')</p><ul class="mn-list"><li class="mn-empty">Loading…</li></ul></div>' +
+      '<div class="mn-side"><p class="mega-h">Calendar</p><ul><li>' + a("/calendar", "This month") + "</li><li>" + a("/sessions", "Session clock") + '</li></ul><p class="mn-tip">Spreads widen and price can spike around red news. Check if your prop firm restricts news trading.</p></div></div>' +
+      '<div class="mega-foot"><span>Dates from the BLS, BEA, Census Bureau and the Fed.</span><a href="/calendar">Open the full calendar →</a></div>',
+      { desktopOnly: true, cls: "mega-news", onOpen: function (panel) {
+        if (!evs) fetch("/data/us-calendar.json").then(function (r) { return r.json(); }).then(function (j) {
+          evs = j.events.filter(function (e) { return NAMES[e.k]; }).map(function (e) { return { name: NAMES[e.k] + (e.p ? " <i>" + e.p + "</i>" : ""), high: !!HIGH[e.k], ms: nyToMs(e.d, e.t) }; }).sort(function (x, y) { return x.ms - y.ms; });
+          draw(panel);
+        }).catch(function () {});
+        draw(panel); clearInterval(iv); iv = setInterval(function () { if (panel.hidden) clearInterval(iv); else draw(panel); }, 1000);
+      } });
+  }
 })();
 
 // Optional accounts (sign in to save progress across devices): see /account.js.
