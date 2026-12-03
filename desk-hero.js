@@ -22,7 +22,7 @@ function count(){
   const diff=add*1440+target-mins,H=Math.floor(diff/60),m=diff%60;
   cd.textContent=H>=24?Math.floor(H/24)+'d '+(H%24)+'h':H+'h '+String(m).padStart(2,'0')+'m';
 }
-count();setInterval(count,30000);
+if(cd){count();setInterval(count,30000);}
 
 // ---------- chart replay (left screen) ----------
 let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
@@ -169,7 +169,7 @@ function mapScreens(){const w=stage.clientWidth,h=stage.clientHeight,m=mons[0];
 let tx=0,ty=0,cx=0,cy=0,narrow=false;
 const DIST=1.9;
 function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
-  const fv=2*Math.atan(0.36/DIST),fh=2*Math.atan(0.53/(DIST*cam.aspect));cam.fov=Math.max(fv,fh)*180/Math.PI;cam.updateProjectionMatrix()}
+  const fv=2*Math.atan(0.31/DIST),fh=2*Math.atan(0.5/(DIST*cam.aspect));cam.fov=Math.max(fv,fh)*180/Math.PI;cam.updateProjectionMatrix()}
 const ro=new ResizeObserver(size);ro.observe(stage);size();
 stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5});
 stage.addEventListener('pointerleave',()=>{tx=ty=0});
@@ -187,7 +187,7 @@ function frame(t){
     if(t-lastMsg>2800){lastMsg=t;addMsg()}
     cx+=(tx-cx)*0.05;cy+=(ty-cy)*0.05;if(Math.abs(tx-cx)<2e-4)cx=tx;if(Math.abs(ty-cy)<2e-4)cy=ty;
   }
-  cam.position.set(cx*0.12,0.46-cy*0.05,DIST);cam.lookAt(cx*0.03,0.38,-0.22);
+  cam.position.set(cx*0.1,0.5-cy*0.04,DIST);cam.lookAt(cx*0.03,0.42,-0.22);
   renderer.render(scene,cam);mapScreens();
 }
 requestAnimationFrame(frame);

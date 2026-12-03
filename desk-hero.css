@@ -96,8 +96,8 @@
 @media(prefers-reduced-motion:reduce){#bx-desk .m,#bx-desk .dot{animation:none}
 }
 /* simple hero (kept last so it wins over the generated desk rules) */
-.hero.simple{align-items:center;padding-top:3.5rem;padding-bottom:3.5rem;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
-.hero.simple h1{font-size:clamp(2.3rem,4.3vw,3.7rem);line-height:1.02;margin:.8rem 0 1.2rem}
+.hero.simple{align-items:center;padding-top:3rem;padding-bottom:3rem;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);max-width:1320px;gap:2.5rem}
+.hero.simple h1{font-size:clamp(2.2rem,3.8vw,3.4rem);line-height:1.02;margin:.8rem 0 1.2rem}
 .hero.simple .sub{max-width:30rem}
 .hero.simple .buttons{gap:1rem 1.8rem;margin-top:1.8rem}
 .hero-link{font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--ink);padding-bottom:2px}
@@ -108,7 +108,7 @@
 .hero-nfa{margin-top:.8rem;font:500 .78rem var(--mono);color:var(--muted)}
 .hero-nfa a{color:inherit}
 .hero-visual{position:relative;min-width:0}
-#bx-desk{height:clamp(340px,36vw,520px)!important;overflow:visible!important}
+#bx-desk{height:clamp(360px,42vw,620px)!important;overflow:visible!important}
 #bx-desk::after{display:none}
 .hero-tabs{display:flex;align-items:flex-end;gap:1.2rem;justify-content:center;margin-top:.4rem}
 .hero-tabs button{all:unset;cursor:pointer;position:relative;padding:.8rem .1rem .2rem;min-width:64px;font:500 .9rem var(--sans);color:var(--muted)}
