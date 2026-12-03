@@ -66,3 +66,4 @@ body{
 /* Videos page: badge on the newest episode */
 .ep-new{font:600 .68rem var(--mono,monospace);background:var(--hi,#f6d64a);color:var(--on-hi,#1d1c1a);border:1px solid var(--ink,#1d1c1a);padding:0 .35rem;margin-left:.35rem}
 .ep-part{display:block;font:500 .74rem var(--mono,monospace);color:var(--muted,#6a645a);margin-bottom:.15rem}
+@media print{body{background-image:none!important}}

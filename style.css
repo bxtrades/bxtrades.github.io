@@ -700,3 +700,28 @@ footer { max-width: 1200px; margin: 0 auto; padding: 2.5rem 24px 3rem; border-to
 .explore-grid p { color: var(--muted); font-size: .93rem; margin: 0; }
 .explore-grid .go { margin-top: auto; padding-top: .5rem; font: 600 .85rem var(--mono); }
 @media (max-width: 640px) { .explore-grid { grid-template-columns: 1fr; } }
+
+/* ===== CHEAT SHEET DIAGRAMS (inline SVG so they stay sharp when printed) ===== */
+.cheat-grid section { display: flow-root; }
+.cs-fig { float: right; width: 42%; max-width: 230px; height: auto; margin: .2rem 0 .5rem 1rem; background: var(--paper); border: 1px solid var(--rule); padding: 6px; box-sizing: border-box; }
+.cs-fig .wk, .cs-fig .lead { stroke: var(--ink); stroke-width: 1.6; }
+.cs-fig .lead { stroke: var(--muted); stroke-width: 1; }
+.cs-fig .g, .cs-fig .gd { fill: var(--green); }
+.cs-fig .r, .cs-fig .rd { fill: var(--red); }
+.cs-fig .k { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.cs-fig .gk { stroke: var(--green); } .cs-fig .rk { stroke: var(--red); }
+.cs-fig .faint { opacity: .35; }
+.cs-fig .d { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.cs-fig .t { font: 600 9px var(--mono); fill: var(--ink); }
+.cs-fig .tm { font: 500 8.5px var(--mono); fill: var(--muted); }
+.cs-fig .gt { fill: var(--green); } .cs-fig .rt { fill: var(--red); }
+.cs-fig .hl { fill: var(--hi); opacity: .55; }
+.cs-fig .zg { fill: var(--green); opacity: .18; } .cs-fig .zr { fill: var(--red); opacity: .18; }
+.cs-fig .sa { fill: var(--paper-2); stroke: var(--rule); } .cs-fig .sl { fill: #3d6fb6; opacity: .35; } .cs-fig .sn { fill: var(--red); opacity: .3; }
+.cs-fig .ax { stroke: var(--muted); stroke-width: 1; }
+.cs-fig .sep { stroke: var(--rule); stroke-width: 1; }
+@media (max-width: 520px) { .cs-fig { float: none; width: 100%; max-width: 320px; margin: .4rem 0 .6rem; } }
+@media print {
+  .cs-fig { float: right; display: block; width: 46%; max-width: none; height: auto; margin: 0 0 2px 6px; padding: 0; border: 0; background: none; }
+  .cs-fig .hl { opacity: .45; }
+}

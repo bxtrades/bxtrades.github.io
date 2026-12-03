@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=34">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
   <meta name="theme-color" content="#f3efe6">
@@ -31,7 +31,7 @@
   <script>try{var t=localStorage.getItem("bxt-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <link rel="canonical" href="https://bxtrades.com/cheatsheet">
-  <link rel="stylesheet" href="/site-extras.css?v=29">
+  <link rel="stylesheet" href="/site-extras.css?v=30">
   <script src="/site-extras.js?v=31" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Cheat sheet", "item": "https://bxtrades.com/cheatsheet"}]}</script>
 </head>
@@ -66,16 +66,19 @@
     <div class="cheat-grid">
       <section>
         <h2><span>01</span>Candlesticks</h2>
+        <svg class="cs-fig" viewBox="0 0 220 120" role="img" aria-label="A green candle that closed higher and a red candle that closed lower, with the high, close, open and low labelled"><line class="wk" x1="40" y1="12" x2="40" y2="106"/><rect class="g" x="30.0" y="34" width="20" height="46"/><line class="lead" x1="52" y1="12" x2="62" y2="12"/><text class="t" x="65" y="15">High</text><line class="lead" x1="52" y1="34" x2="62" y2="34"/><text class="t" x="65" y="37">Close</text><line class="lead" x1="52" y1="80" x2="62" y2="80"/><text class="t" x="65" y="83">Open</text><line class="lead" x1="52" y1="106" x2="62" y2="106"/><text class="t" x="65" y="109">Low</text><line class="wk" x1="150" y1="16" x2="150" y2="100"/><rect class="r" x="140.0" y="30" width="20" height="44"/><line class="lead" x1="162" y1="30" x2="172" y2="30"/><text class="t" x="175" y="33">Open</text><line class="lead" x1="162" y1="74" x2="172" y2="74"/><text class="t" x="175" y="77">Close</text><text class="tm" x="40" y="119" text-anchor="middle">closed up</text><text class="tm" x="150" y="119" text-anchor="middle">closed down</text></svg>
         <p>Each candle is one chunk of time. The <strong>body</strong> runs from open to close. The <strong>wicks</strong> show the high and the low. Green means it closed higher than it opened, red means lower.</p>
         <a href="/glossary#candlestick">More →</a>
       </section>
       <section>
         <h2><span>02</span>Timeframes</h2>
+        <svg class="cs-fig" viewBox="0 0 220 120" role="img" aria-label="One 1-hour candle, and the same hour zoomed in as twelve 5-minute candles"><line class="wk" x1="38" y1="16" x2="38" y2="100"/><rect class="g" x="27.0" y="28" width="22" height="64"/><text class="tm" x="38" y="116" text-anchor="middle">1 hour</text><path class="d" d="M50 28 L98 20 M50 92 L98 104"/><rect class="d" x="98" y="18" width="110" height="88"/><line class="wk" x1="110" y1="76" x2="110" y2="99"/><rect class="g" x="105.0" y="80" width="10" height="15"/><line class="wk" x1="126" y1="64" x2="126" y2="90"/><rect class="g" x="121.0" y="70" width="10" height="15"/><line class="wk" x1="142" y1="66" x2="142" y2="84"/><rect class="r" x="137.0" y="72" width="10" height="8"/><line class="wk" x1="158" y1="50" x2="158" y2="78"/><rect class="g" x="153.0" y="55" width="10" height="19"/><line class="wk" x1="174" y1="40" x2="174" y2="64"/><rect class="g" x="169.0" y="44" width="10" height="16"/><line class="wk" x1="190" y1="26" x2="190" y2="50"/><rect class="g" x="185.0" y="32" width="10" height="15"/><text class="tm" x="153" y="116" text-anchor="middle">zoom in: 5 min</text></svg>
         <p>Use a <strong>higher timeframe</strong> (1h, 4h) for direction and a <strong>lower one</strong> (1m, 5m) to time the entry. Like using a map to choose the road, then the satnav for each turn.</p>
         <a href="/glossary#timeframe">More →</a>
       </section>
       <section>
         <h2><span>03</span>Trends and ranges</h2>
+        <svg class="cs-fig" viewBox="0 0 220 120" role="img" aria-label="Three mini charts: an uptrend with higher highs and higher lows, a downtrend with lower highs and lower lows, and a range bouncing between two levels"><polyline class="k gk" points="6,96 20,70 30,82 46,50 56,64 70,28"/><polyline class="k rk" points="78,28 92,54 102,42 118,74 128,62 142,96"/><line class="d" x1="150" y1="38" x2="216" y2="38"/><line class="d" x1="150" y1="84" x2="216" y2="84"/><polyline class="k" points="152,82 164,40 176,82 188,40 200,82 214,56"/><text class="tm" x="38" y="116" text-anchor="middle">uptrend</text><text class="tm" x="110" y="116" text-anchor="middle">downtrend</text><text class="tm" x="183" y="116" text-anchor="middle">range</text></svg>
         <ul>
           <li><strong>Uptrend:</strong> higher highs and higher lows</li>
           <li><strong>Downtrend:</strong> lower highs and lower lows</li>
@@ -85,26 +88,31 @@
       </section>
       <section>
         <h2><span>04</span>Support and resistance</h2>
+        <svg class="cs-fig" viewBox="0 0 220 120" role="img" aria-label="Price is rejected twice at a level from below, breaks through it, then comes back and bounces off it from above: the old ceiling became the new floor"><line class="d" x1="4" y1="60" x2="216" y2="60"/><polyline class="k" points="6,104 32,62 48,92 74,62 90,90 116,32 138,58 162,28 196,12"/><circle class="rd" cx="32" cy="62" r="4"/><circle class="rd" cx="74" cy="62" r="4"/><circle class="gd" cx="138" cy="58" r="4"/><text class="t" x="6" y="54">ceiling</text><text class="t" x="128" y="76">now a floor</text></svg>
         <p><strong>Support</strong> is a floor where buyers have stepped in before. <strong>Resistance</strong> is a ceiling where sellers have. When a level breaks, it often flips: an old ceiling becomes the new floor.</p>
         <a href="/glossary#support-resistance">More →</a>
       </section>
       <section>
         <h2><span>05</span>Liquidity and sweeps</h2>
+        <svg class="cs-fig" viewBox="0 0 220 120" role="img" aria-label="Two equal highs with stop losses resting above them; price pokes above, takes the stops, then reverses sharply"><line class="d" x1="4" y1="38" x2="216" y2="38"/><text class="t" x="6" y="30">equal highs</text><text class="tm" x="152" y="32">stops above</text><polyline class="k" points="6,104 36,40 56,74 88,40 108,66"/><polyline class="k rk" points="108,66 128,16 146,60 186,108"/><text class="t rt" x="134" y="14">sweep</text></svg>
         <p>Stop losses pile up just above highs and just below lows, especially <strong>equal highs and lows</strong>. A <strong>sweep</strong> is when price pokes through, takes those stops, and then turns around.</p>
         <a href="/glossary#liquidity-sweep">More →</a>
       </section>
       <section>
         <h2><span>06</span>Break of structure (BOS)</h2>
+        <svg class="cs-fig" viewBox="0 0 220 120" role="img" aria-label="Left: a candle whose wick pokes above the swing high but closes back below it, not a break of structure. Right: a candle whose body closes above the swing high, a break of structure"><line class="d" x1="4" y1="50" x2="104" y2="50"/><line class="d" x1="116" y1="50" x2="216" y2="50"/><polyline class="k faint" points="8,100 30,52 46,80"/><polyline class="k faint" points="120,100 142,52 158,80"/><line class="wk" x1="72" y1="38" x2="72" y2="90"/><rect class="g" x="64.0" y="58" width="16" height="26"/><line class="wk" x1="184" y1="30" x2="184" y2="90"/><rect class="g" x="176.0" y="36" width="16" height="48"/><text class="t" x="8" y="44">swing high</text><text class="tm" x="54" y="112" text-anchor="middle">wick only: no BOS</text><text class="tm gt" x="166" y="112" text-anchor="middle">closed above: BOS</text><line class="sep" x1="110" y1="8" x2="110" y2="100"/></svg>
         <p>Price <strong>closes</strong> past the last swing high (bullish) or swing low (bearish). It tells you the move has real strength, not just a wick poking through.</p>
         <a href="/glossary#bos">More →</a>
       </section>
       <section>
         <h2><span>07</span>Fair value gap (FVG)</h2>
+        <svg class="cs-fig" viewBox="0 0 220 120" role="img" aria-label="Three candles: a big middle candle leaves a gap between the high of candle 1 and the low of candle 3, shaded as the fair value gap"><rect class="hl" x="30" y="44" width="186" height="20"/><line class="wk" x1="55" y1="64" x2="55" y2="100"/><rect class="g" x="46.0" y="70" width="18" height="22"/><line class="wk" x1="105" y1="16" x2="105" y2="90"/><rect class="g" x="96.0" y="22" width="18" height="62"/><line class="wk" x1="155" y1="12" x2="155" y2="44"/><rect class="g" x="146.0" y="20" width="18" height="18"/><text class="tm" x="55" y="116" text-anchor="middle">1</text><text class="tm" x="105" y="116" text-anchor="middle">2</text><text class="tm" x="155" y="116" text-anchor="middle">3</text><text class="t" x="174" y="57">the gap</text></svg>
         <p>A three-candle pattern where the wicks of candle 1 and candle 3 <strong>don't overlap</strong>. The gap shows price moved too fast, and it often comes back to fill part of it.</p>
         <a href="/glossary#fvg">More →</a>
       </section>
       <section>
         <h2><span>08</span>Sessions (UK time)</h2>
+        <svg class="cs-fig" viewBox="0 0 220 120" role="img" aria-label="A 24-hour day in UK time: Asia overnight from 11pm to 8am, London from 8am to 4:30pm, New York from 2:30pm to 9pm, overlapping with London from 2:30pm to 4:30pm"><rect class="hl" x="130.8" y="6" width="16.7" height="74"/><rect class="sa" x="10.0" y="10" width="66.7" height="16"/><text class="t" x="13.0" y="22">Asia</text><rect class="sa" x="201.7" y="10" width="8.3" height="16"/><rect class="sl" x="76.7" y="34" width="70.8" height="16"/><text class="t" x="79.7" y="46">London</text><rect class="sn" x="130.8" y="58" width="54.2" height="16"/><text class="t" x="133.8" y="70">New York</text><line class="k" x1="130.8" y1="56" x2="130.8" y2="84"/><line class="ax" x1="10" y1="88" x2="210" y2="88"/><line class="ax" x1="10.0" y1="85" x2="10.0" y2="91"/><text class="tm" x="10.0" y="103" text-anchor="middle">00</text><line class="ax" x1="60.0" y1="85" x2="60.0" y2="91"/><text class="tm" x="60.0" y="103" text-anchor="middle">06</text><line class="ax" x1="110.0" y1="85" x2="110.0" y2="91"/><text class="tm" x="110.0" y="103" text-anchor="middle">12</text><line class="ax" x1="160.0" y1="85" x2="160.0" y2="91"/><text class="tm" x="160.0" y="103" text-anchor="middle">18</text><line class="ax" x1="210.0" y1="85" x2="210.0" y2="91"/><text class="tm" x="210.0" y="103" text-anchor="middle">24</text><text class="t" x="130.8" y="116" text-anchor="middle">2:30pm NY open</text></svg>
         <ul>
           <li><strong>Asia:</strong> overnight, usually quiet</li>
           <li><strong>London:</strong> opens 8am</li>
@@ -128,6 +136,7 @@
       </section>
       <section>
         <h2><span>10</span>Risk and R</h2>
+        <svg class="cs-fig" viewBox="0 0 220 120" role="img" aria-label="A trade with the stop 1R below the entry and the target 2R above it, twice as far away"><rect class="zg" x="20" y="16" width="90" height="54"/><rect class="zr" x="20" y="70" width="90" height="27"/><line class="k" x1="20" y1="70" x2="110" y2="70"/><text class="t gt" x="116" y="20">target +2R</text><text class="t" x="116" y="73">entry</text><text class="t rt" x="116" y="100">stop −1R</text><text class="tm" x="116" y="40">twice as far</text><text class="tm" x="116" y="50">as the stop</text><text class="tm" x="20" y="116">win 4 of 10: +8R − 6R = +2R</text></svg>
         <p><strong>1R</strong> is what you risk on a trade. A target twice as far as your stop is <strong>2R</strong>. With 2R trades you can be wrong more often than right and still come out ahead: win 4 out of 10 and you're up 2R (8R won, 6R lost).</p>
         <a href="/glossary#r">More →</a>
       </section>
