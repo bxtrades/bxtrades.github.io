@@ -214,3 +214,20 @@
 .tf-live{position:absolute;left:.7rem;top:.7rem;font:600 .68rem var(--mono);text-transform:uppercase;letter-spacing:.06em;background:var(--ink);color:var(--paper);padding:.15rem .45rem;display:flex;align-items:center;gap:.35rem}
 .tf-live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
 @media(max-width:900px){.tf-big .tf-shot{aspect-ratio:16/12}.tf-big .tf-shot video{position:absolute}}
+
+/* Live strip, softer: light card with hairlines instead of a solid black bar */
+.live-strip{background:var(--card);color:var(--ink);border:1px solid var(--rule);box-shadow:none}
+.ls-item{border-right-color:var(--rule)}
+.ls-item:hover{background:var(--paper-2)}
+.ls-k{opacity:1;color:var(--muted)}
+.ls-t{color:var(--ink)}
+.ls-news .ls-t{background:var(--hi);color:var(--on-hi);padding:.05rem .45rem}
+.ls-news.is-soon{background:color-mix(in srgb,var(--red) 10%,var(--card))}
+.ls-news.is-soon .ls-t{background:var(--red);color:#fff}
+.ls-state,.ls-news .ls-when{opacity:1;color:var(--muted)}
+.ls-sess .ls-t{color:var(--ink)}
+.ls-dot{background:var(--rule)}
+.ls-sess.is-open .ls-dot{background:var(--green)}
+.ls-open{color:var(--green)}
+:root[data-theme="dark"] .live-strip{background:var(--card);border-color:var(--rule)}
+@media(max-width:700px){.ls-news{border-bottom-color:var(--rule)}}
