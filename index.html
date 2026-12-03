@@ -64,27 +64,21 @@
   </div>
 
   <!-- ===== HERO ===== -->
-  <section class="hero has-desk">
+  <section class="hero simple">
     <div class="hero-content">
-      <div class="hc-left">
-      <p class="kicker">ES &amp; NQ futures</p>
-      <h1>Learning to trade futures, and writing it all down until I get <span class="hl">funded.</span></h1>
-      </div>
-      <div class="hc-right">
-      <p class="sub">I'm an engineering student practising for a 50k prop firm evaluation. I explain each idea in plain English on TikTok, and I log my paper account here, losing days included.</p>
+      <p class="kicker">ES &amp; NQ futures · by Boris</p>
+      <h1>Learning to trade futures.<br><span class="hl">Writing it all&nbsp;down.</span></h1>
+      <p class="sub">Plain-English trading videos, free prop firm tools and a daily game, from a student practising to get funded. Free.</p>
       <div class="buttons">
-        <a class="btn primary" href="https://www.tiktok.com/@bxtrades_" target="_blank" rel="noopener">Watch on TikTok</a>
-        <a class="btn" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener" data-goatcounter-click="hero-discord" data-goatcounter-title="Hero: Discord">Join the free Discord</a>
+        <a class="btn primary" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener" data-goatcounter-click="hero-discord" data-goatcounter-title="Hero: Discord">Join the free Discord →</a>
+        <a class="hero-link" href="https://www.tiktok.com/@bxtrades_" target="_blank" rel="noopener">Watch on TikTok →</a>
       </div>
-      <p class="social-proof"><span><b>1K+</b> on TikTok</span><span id="hero-dc" hidden><b id="hero-dc-n">–</b> in the Discord</span></p>
-      <p class="nfa"><span>Education only.</span> Nothing on this site is financial advice. Trading futures is risky and most people lose money.</p>
-      <p class="hero-deal"><a href="#deal">40% off TradersScale evals with code <strong class="mono">BXTRADES</strong> →</a></p>
-      </div>
+      <p class="hero-proof"><b id="hero-dc-n">500+</b> traders in the Discord, <b>1K+</b> on TikTok and <b>9</b> free tools, from the <a href="/prop-calculator">risk calculator</a> to the <a href="/calendar">news calendar</a>.</p>
+      <p class="hero-nfa">Education only, not financial advice. <a href="/terms">Risk disclaimer</a></p>
+      <span id="hero-dc" hidden></span>
     </div>
-  </section>
-
-  <!-- ===== DESK (3D monitors, see desk-hero.js) ===== -->
-  <div class="stage" id="bx-desk" aria-label="BX's desk: the left screen has a chart and links to tools, the right screen is the BX Trading Floor Discord">
+    <div class="hero-visual">
+  <div class="stage" id="bx-desk" aria-label="A monitor showing BXTrades: chart replay, tools, the Discord and Candle Clash">
   <div class="loading" id="bxd-loading">Setting up the desk…</div>
 
   <!-- LEFT SCREEN -->
@@ -160,10 +154,19 @@
   </div>
 
   <div class="card c1">NY open in <b id="bxd-cd">--</b></div>
-  <a class="card c2" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener"><b>500+</b> on the floor →</a>
+  <a class="card c2" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener"><b>500+</b> traders on the floor</a>
   <a class="card c3" href="/clash">Candle Clash: <b>64%</b> say up</a>
 </div>
-<p class="desk-note">Tap the screens: the tabs and buttons work. Chart replay, journal entry and chat messages on the screens are examples.</p>
+      <div class="hero-tabs" id="bxd-tabs" role="group" aria-label="What's on the screen">
+        <button type="button" data-go="chart" aria-selected="true">Chart</button>
+        <button type="button" data-go="tools" aria-selected="false">Tools</button>
+        <button type="button" data-go="discord" aria-selected="false">Discord</button>
+        <button type="button" data-go="clash" aria-selected="false">Clash</button>
+        <button type="button" class="pause" aria-label="Pause or play the tour"><span aria-hidden="true">❚❚</span></button>
+      </div>
+      <p class="hero-cap">Tap the screen, it works. Chart and messages are examples.</p>
+    </div>
+  </section>
 
 
   <!-- ===== START HERE ===== -->

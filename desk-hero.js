@@ -132,8 +132,10 @@ function monitor(x,ry,el){
   const corners=[[-MW/2,CY+MH/2],[MW/2,CY+MH/2],[MW/2,CY-MH/2],[-MW/2,CY-MH/2]].map(([a,b])=>new T.Vector3(a,b,0.0168));
   return {grp,spot,sg,corners,el};
 }
-const mons=[monitor(-0.468,0.1,document.getElementById('bxd-sL')),monitor(0.468,-0.1,document.getElementById('bxd-sR'))];
-glow(0x6f7dff,3.0,1.2,0,0.42,-0.6,0.28);
+const screens=[document.getElementById('bxd-sL'),document.getElementById('bxd-sR')];
+const mons=[monitor(0,-0.16,null)];
+window.bxdActive=0;
+glow(0x6f7dff,1.8,1.1,0,0.42,-0.6,0.28);
 
 // ambient + daylight key (used in light mode)
 const hemi=new T.HemisphereLight(0xfff6e6,0x6b4a2e,0.5);scene.add(hemi);
@@ -159,13 +161,15 @@ function solve(A,b){const n=8;for(let i=0;i<n;i++){let m=i;for(let r=i+1;r<n;r++
 function homo(dst){const src=[[0,0],[SW,0],[SW,SH],[0,SH]],A=[],b=[];for(let i=0;i<4;i++){const [x,y]=src[i],[u,v]=dst[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}const h=solve(A,b);
   return `matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,1)`}
 const v3=new T.Vector3();
-function mapScreens(){const w=stage.clientWidth,h=stage.clientHeight;
-  mons.forEach(m=>{m.grp.updateMatrixWorld();const d=m.corners.map(c=>{v3.copy(c).applyMatrix4(m.grp.matrixWorld).project(cam);return[(v3.x+1)/2*w,(1-v3.y)/2*h]});const tf=homo(d.map(([a,b])=>[Math.round(a*4)/4,Math.round(b*4)/4]));if(m.el.dataset.tf!==tf){m.el.dataset.tf=tf;m.el.style.transform=tf}m.el.classList.add('on')})}
+function mapScreens(){const w=stage.clientWidth,h=stage.clientHeight,m=mons[0];
+  m.grp.updateMatrixWorld();const d=m.corners.map(c=>{v3.copy(c).applyMatrix4(m.grp.matrixWorld).project(cam);return[(v3.x+1)/2*w,(1-v3.y)/2*h]});const tf=homo(d.map(([a,b])=>[Math.round(a*4)/4,Math.round(b*4)/4]));
+  screens.forEach((el,i)=>{if(el.dataset.tf!==tf){el.dataset.tf=tf;el.style.transform=tf}el.classList.toggle('on',i===window.bxdActive)})}
 
 // ---------- camera ----------
 let tx=0,ty=0,cx=0,cy=0,narrow=false;
-function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;narrow=cam.aspect<1.6;
-  cam.fov=narrow?Math.min(62,2*Math.atan(1.0/(1.85*cam.aspect))*180/Math.PI):30;cam.updateProjectionMatrix()}
+const DIST=1.9;
+function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+  const fv=2*Math.atan(0.36/DIST),fh=2*Math.atan(0.53/(DIST*cam.aspect));cam.fov=Math.max(fv,fh)*180/Math.PI;cam.updateProjectionMatrix()}
 const ro=new ResizeObserver(size);ro.observe(stage);size();
 stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5});
 stage.addEventListener('pointerleave',()=>{tx=ty=0});
@@ -183,10 +187,30 @@ function frame(t){
     if(t-lastMsg>2800){lastMsg=t;addMsg()}
     cx+=(tx-cx)*0.05;cy+=(ty-cy)*0.05;if(Math.abs(tx-cx)<2e-4)cx=tx;if(Math.abs(ty-cy)<2e-4)cy=ty;
   }
-  const dist=narrow?1.85:1.75,ht=narrow?0.5:0.46;
-  cam.position.set(cx*0.12,ht-cy*0.05,dist);cam.lookAt(cx*0.03,narrow?0.32:0.33,-0.18);
+  cam.position.set(cx*0.12,0.46-cy*0.05,DIST);cam.lookAt(cx*0.03,0.38,-0.22);
   renderer.render(scene,cam);mapScreens();
 }
 requestAnimationFrame(frame);
 }}
+
+// ---------- hero tabs under the monitor ----------
+{
+const bar=document.getElementById('bxd-tabs');
+if(bar){
+  const MAP={chart:[0,'bxd-pChart'],tools:[0,'bxd-pTools'],discord:[1,'bxd-pFeed'],clash:[1,'bxd-pClash']};
+  const btns=[...bar.querySelectorAll('[data-go]')];let idx=0,auto=!still,timer=null;
+  function go(i,user){
+    idx=i;const key=btns[i].dataset.go,[scr,pane]=MAP[key];
+    window.bxdActive=scr;
+    const inner=document.querySelector('#bx-desk [data-pane="'+pane+'"]');if(inner)inner.click();
+    btns.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.classList.remove('run');});
+    if(auto&&!user){void btns[i].offsetWidth;btns[i].classList.add('run');}
+    if(user){auto=false;clearInterval(timer);bar.classList.add('paused');}
+  }
+  btns.forEach((b,i)=>b.addEventListener('click',()=>go(i,true)));
+  document.getElementById('bx-desk').addEventListener('pointerdown',()=>{if(auto){auto=false;clearInterval(timer);bar.classList.add('paused');btns.forEach(b=>b.classList.remove('run'))}});
+  bar.querySelector('.pause')?.addEventListener('click',()=>{auto=!auto;bar.classList.toggle('paused',!auto);clearInterval(timer);btns.forEach(b=>b.classList.remove('run'));if(auto){go(idx);timer=setInterval(()=>go((idx+1)%btns.length),7000)}});
+  go(0);if(auto)timer=setInterval(()=>go((idx+1)%btns.length),7000);else bar.classList.add('paused');
+}
+}
 }
