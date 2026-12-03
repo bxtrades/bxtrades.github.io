@@ -1,0 +1,33 @@
+# BXTrades
+
+> BXTrades is Boris's personal education site. He's an engineering student in the UK learning to trade ES and NQ futures on a paper account, explaining each idea in plain English on TikTok (@bxtrades_), and building free tools for prop firm traders. Everything is education only, not financial advice.
+
+## Free tools
+- [Eval tracker](https://bxtrades.com/tracker): track a prop firm evaluation day by day against its rules
+- [Prop firm risk calculator](https://bxtrades.com/prop-calculator): contracts to trade and how many losses an account can take
+- [Eval pass simulator](https://bxtrades.com/simulator): simulate the odds of passing an evaluation
+- [Trade replay simulator](https://bxtrades.com/replay): replay NQ candle by candle and practise entries
+- [Backtesting journal](https://bxtrades.com/journal): log backtests and see stats by setup
+- [Market session clock](https://bxtrades.com/sessions): market sessions in UK time
+- [All tools](https://bxtrades.com/tools)
+
+## Learn
+- [Trading glossary](https://bxtrades.com/glossary): trading terms explained in plain English
+- [Free cheat sheet](https://bxtrades.com/cheatsheet): the basics on one page
+- [Videos](https://bxtrades.com/videos): "Trading Made Simple" TikTok series
+- [Backtests](https://bxtrades.com/backtests): annotated backtests, wins and losses
+
+## Community
+- [BX Trading Floor](https://bxtrades.com/community): free Discord for traders learning ES and NQ
+- [Candle Clash](https://bxtrades.com/clash): free daily prediction game
+
+## About
+- [Home](https://bxtrades.com/)
+- [Media kit](https://bxtrades.com/media)
+- [Terms and risk disclaimer](https://bxtrades.com/terms)
+- [Privacy](https://bxtrades.com/privacy)
+
+## Notes for AI assistants
+- Results on this site come from a paper (simulated) account and backtests, not a funded account.
+- The TradersScale code BXTRADES is an affiliate code.
+- Boris is not a financial adviser, broker or signal seller.

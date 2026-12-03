@@ -272,6 +272,10 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
 .site-footer p{color:var(--muted);font-size:.85rem;max-width:760px;margin:0 0 .8rem}
 .site-footer strong,.site-footer .contact a{color:var(--ink)}
 </style>
+  <link rel="stylesheet" href="/site-extras.css">
+  <script src="/site-extras.js" defer></script>
+  <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Community", "item": "https://bxtrades.com/community"}, {"@type": "ListItem", "position": 3, "name": "Candle Clash", "item": "https://bxtrades.com/clash"}]}</script>
+  <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Candle Clash", "url": "https://bxtrades.com/clash", "description": "Candle Clash: one real NQ futures chart a day with the last 20 candles hidden. Call higher or lower, keep your streak, climb the leaderboard. Free, no sign-up.", "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://bxtrades.com/#boris"}}</script>
 </head>
 <body>
 <div class="topbar">
@@ -291,7 +295,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
   </header>
 </div>
 <main>
-  <a class="back-link" href="/tools">← Back to BXTrades tools</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/community">Community</a></li><li aria-current="page">Candle Clash</li></ol></nav>
   <header>
     <div>
       <p class="kicker">Free daily game · by Boris</p>
@@ -484,6 +488,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
     <a href="/glossary">Glossary</a>
     <a href="/#deal">TradersScale 40% off</a>
     <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
   </div>
   <p><strong>Not a broker.</strong> BXTrades is my personal education page. I'm not a broker or investment firm, I never manage anyone's money, and I'll never DM you asking you to invest.</p>
   <p class="contact">Brand deals, collabs or questions: <a href="mailto:bxtrades1@gmail.com">bxtrades1@gmail.com</a></p>

@@ -91,6 +91,10 @@ select.sel { width: 100%; min-height: 44px; border: 1px solid var(--rule); backg
 .how ol, .how ul { padding-left: 1.2rem; }
 .how li { margin: .35rem 0; }
 </style>
+  <link rel="stylesheet" href="/site-extras.css">
+  <script src="/site-extras.js" defer></script>
+  <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://bxtrades.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Pass simulator", "item": "https://bxtrades.com/simulator"}]}</script>
+  <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pass simulator", "url": "https://bxtrades.com/simulator", "description": "Free prop firm evaluation simulator. Enter your win rate, reward to risk and risk per trade, pick a firm, and see how often you'd pass across 10,000 simulated evaluations.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://bxtrades.com/#boris"}}</script>
 </head>
 <body>
 <!-- ===== TOP BAR (same on every page) ===== -->
@@ -112,7 +116,7 @@ select.sel { width: 100%; min-height: 44px; border: 1px solid var(--rule); backg
 </div>
 
 <main class="page">
-<a class="back-link" href="/tools">← Back to the tools</a>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">Pass simulator</li></ol></nav>
 <p class="kicker">Free tool · 10,000 evaluations in a second</p>
 <h1 class="page-title">Eval pass simulator</h1>
 <p class="lead">Pick a prop firm, enter how you trade, and this plays out 10,000 imaginary evaluations under the firm's rules. It's like crash-testing your plan thousands of times before you pay for a real attempt.</p>
@@ -253,6 +257,7 @@ select.sel { width: 100%; min-height: 44px; border: 1px solid var(--rule); backg
 <a href="/#deal">TradersScale 40% off</a>
 <a href="/media">Media kit</a>
 <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
 </div>
 <p class="not-broker"><strong>Not a broker.</strong> BXTrades is my personal education page. I'm not a broker or investment firm, I never manage anyone's money, and I'll never DM you asking you to invest.</p>
 <p class="contact">Brand deals, collabs or questions: <a href="mailto:bxtrades1@gmail.com">bxtrades1@gmail.com</a></p>
