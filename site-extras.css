@@ -42,3 +42,9 @@
   .nav-explore:hover,.nav-explore[aria-expanded=true]{background:none}
 }
 @media print{.mega,.nav-explore{display:none!important}}
+
+/* top bar layout: logo hard left, menu hard right */
+.topbar .bar{max-width:none!important;padding-left:max(24px,3vw)!important;padding-right:max(24px,3vw)!important}
+.topbar .logo{display:inline-flex;align-items:center;gap:.55rem}
+.topbar .logo img{width:30px;height:30px;flex:none;border:1.5px solid var(--ink,#1d1c1a)}
+@media(max-width:900px){.topbar .theme-btn{margin-left:auto}}

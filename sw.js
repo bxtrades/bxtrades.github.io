@@ -2,12 +2,12 @@
 // Pages: try the network first (so updates show straight away), fall back to the saved copy.
 // Files like CSS, JS and images: show the saved copy instantly, refresh it in the background.
 // Change VERSION whenever you want every visitor to drop their old saved copies.
-const VERSION = "bxt-v24";
+const VERSION = "bxt-v25";
 const CORE = [
   "/", "/tracker", "/prop-calculator", "/journal",
-  "/sessions", "/calendar", "/calendar.css", "/calendar.js", "/data/us-calendar.json", "/glossary", "/cheatsheet", "/links", "/privacy", "/terms", "/404.html",
+  "/sessions", "/calendar", "/calendar.css?v=25", "/calendar.js?v=25", "/data/us-calendar.json", "/glossary", "/cheatsheet", "/links", "/privacy", "/terms", "/404.html",
   "/videos", "/backtests", "/tools", "/community", "/replay",
-  "/style.css", "/site-extras.css", "/site-extras.js", "/desk-hero.css", "/desk-hero.js", "/tools.css", "/script.js", "/share.js", "/manifest.webmanifest",
+  "/style.css", "/site-extras.css?v=25", "/site-extras.js?v=25", "/desk-hero.css?v=25", "/desk-hero.js?v=25", "/tools.css", "/script.js", "/share.js", "/manifest.webmanifest",
   "/images/icon-192.png", "/images/apple-touch-icon.png"
 ];
 
@@ -32,7 +32,7 @@ self.addEventListener("fetch", e => {
   const isPage = req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");
   if (isPage) {
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: "no-cache" })
         .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); return res; })
         .catch(() => caches.match(req, { ignoreSearch: true })
           .then(hit => hit || caches.match("/")))
