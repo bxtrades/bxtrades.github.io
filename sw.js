@@ -2,12 +2,12 @@
 // Pages: try the network first (so updates show straight away), fall back to the saved copy.
 // Files like CSS, JS and images: show the saved copy instantly, refresh it in the background.
 // Change VERSION whenever you want every visitor to drop their old saved copies.
-const VERSION = "bxt-v27";
+const VERSION = "bxt-v28";
 const CORE = [
   "/", "/tracker", "/prop-calculator", "/journal",
   "/sessions", "/calendar", "/calendar.css?v=25", "/calendar.js?v=25", "/data/us-calendar.json", "/glossary", "/cheatsheet", "/links", "/privacy", "/terms", "/404.html",
   "/videos", "/backtests", "/tools", "/community", "/replay",
-  "/style.css", "/site-extras.css?v=27", "/site-extras.js?v=27", "/desk-hero.css?v=26", "/desk-hero.js?v=26", "/tools.css", "/script.js", "/share.js", "/manifest.webmanifest",
+  "/style.css", "/site-extras.css?v=28", "/site-extras.js?v=28", "/desk-hero.css?v=26", "/desk-hero.js?v=26", "/tools.css", "/script.js", "/share.js", "/manifest.webmanifest",
   "/images/icon-192.png", "/images/apple-touch-icon.png"
 ];
 
