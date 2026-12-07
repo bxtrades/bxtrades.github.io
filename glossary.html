@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=39">
+  <link rel="stylesheet" href="style.css?v=40">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
   <meta name="theme-color" content="#f3efe6">
@@ -33,7 +33,7 @@
   <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <link rel="canonical" href="https://bxtrades.com/glossary">
   <link rel="stylesheet" href="/site-extras.css?v=40">
-  <script src="/site-extras.js?v=42" defer></script>
+  <script src="/site-extras.js?v=43" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Glossary", "item": "https://bxtrades.com/glossary"}]}</script>
 </head>
 <body>
@@ -62,7 +62,8 @@
     <p class="lead">73 trading terms in plain English, from candles to prop firm rules. Where I've made a video on it, there's a link, and every term links to its lesson.</p>
     <input class="gloss-search" id="gloss-search" type="search" placeholder="Search terms, e.g. FVG, liquidity, drawdown" aria-label="Search the glossary">
     <p class="gloss-empty" id="gloss-empty" hidden>No terms match that. Try a shorter word.</p>
-    <p class="jump small"><a href="#g-the-basics">The basics</a> · <a href="#g-orders-and-costs">Orders and costs</a> · <a href="#g-price-action-ideas">Price action ideas</a> · <a href="#g-indicators">Indicators</a> · <a href="#g-news-and-the-economy">News and the economy</a> · <a href="#g-risk-and-prop-firms">Risk and prop firms</a> · <a href="#g-habits-and-mindset">Habits and mindset</a></p>
+    <nav class="gl-tabs" aria-label="Glossary pages"><a href="#g-the-basics" data-g="the-basics">The basics<span>12</span></a><a href="#g-orders-and-costs" data-g="orders-and-costs">Orders and costs<span>10</span></a><a href="#g-price-action-ideas" data-g="price-action-ideas">Price action ideas<span>17</span></a><a href="#g-indicators" data-g="indicators">Indicators<span>9</span></a><a href="#g-news-and-the-economy" data-g="news-and-the-economy">News and the economy<span>8</span></a><a href="#g-risk-and-prop-firms" data-g="risk-and-prop-firms">Risk and prop firms<span>11</span></a><a href="#g-habits-and-mindset" data-g="habits-and-mindset">Habits and mindset<span>6</span></a></nav>
+    <section class="gl-grp" data-g="the-basics">
     <h2 class="gloss-group" id="g-the-basics">The basics</h2>
     <dl class="gloss">
       <div id="bid-ask"><dt>Bid and ask</dt><dd>The <strong>bid</strong> is the best price someone will buy at right now; the <strong>ask</strong> is the best price someone will sell at. You buy at the ask and sell at the bid. <a class="term-lesson" href="/learn/pips-lots-and-spreads">Lesson: Pips, lots and spreads ›</a></dd></div>
@@ -78,6 +79,9 @@
       <div id="volatility"><dt>Volatility</dt><dd>How much and how fast price is moving. High volatility means big, quick swings, which means bigger wins and bigger losses for the same position size.</dd></div>
       <div id="wick"><dt>Wick</dt><dd>The thin lines above and below a candle's body. They show the highest and lowest prices reached before the candle closed. <a class="term-lesson" href="/learn/candlesticks">Lesson: Candlesticks ›</a></dd></div>
     </dl>
+    <nav class="gl-pager" aria-label="More glossary pages"><span></span><a class="gl-next" href="#g-orders-and-costs">Orders and costs ›</a></nav>
+    </section>
+    <section class="gl-grp" data-g="orders-and-costs">
     <h2 class="gloss-group" id="g-orders-and-costs">Orders and costs</h2>
     <dl class="gloss">
       <div id="leverage"><dt>Leverage</dt><dd>Trading a bigger position than the cash in your account, using money borrowed from your broker. It makes wins and losses bigger. <a class="term-lesson" href="/learn/leverage">Lesson: Leverage ›</a></dd></div>
@@ -91,6 +95,9 @@
       <div id="stop-loss"><dt>Stop loss</dt><dd>An order that closes your trade automatically if price reaches a level you set, so a loss can't grow past what you planned. <a class="term-lesson" href="/learn/stop-loss-placement">Lesson: Where to put your stop loss ›</a></dd></div>
       <div id="take-profit"><dt>Take profit</dt><dd>An order that closes your trade automatically at your target price, locking in the profit. <a class="term-lesson" href="/learn/risk-to-reward">Lesson: Risk to reward ›</a></dd></div>
     </dl>
+    <nav class="gl-pager" aria-label="More glossary pages"><a class="gl-prev" href="#g-the-basics">‹ The basics</a><a class="gl-next" href="#g-price-action-ideas">Price action ideas ›</a></nav>
+    </section>
+    <section class="gl-grp" data-g="price-action-ideas">
     <h2 class="gloss-group" id="g-price-action-ideas">Price action ideas</h2>
     <dl class="gloss">
       <div id="amd"><dt>AMD</dt><dd>Accumulation, manipulation, distribution: a way of describing a session. Price builds a range (accumulation), fakes a move one way, often sweeping liquidity (manipulation), then makes the real move the other way (distribution). <a class="term-lesson" href="/learn/amd-daily-cycle">Lesson: AMD: the daily cycle ›</a></dd></div>
@@ -111,6 +118,9 @@
       <div id="retest"><dt>Retest</dt><dd>When price breaks a level, then comes back to touch it before carrying on. Many traders wait for the retest, and a rejection from it, before entering.</dd></div>
       <div id="smt"><dt>SMT divergence</dt><dd>When two markets that normally move together, like ES and NQ, disagree at a key point. For example, NQ makes a lower low but ES doesn't. It can be a hint that the move is running out of steam. <a class="term-lesson" href="/learn/smt-divergence">Lesson: SMT divergence ›</a></dd></div>
     </dl>
+    <nav class="gl-pager" aria-label="More glossary pages"><a class="gl-prev" href="#g-orders-and-costs">‹ Orders and costs</a><a class="gl-next" href="#g-indicators">Indicators ›</a></nav>
+    </section>
+    <section class="gl-grp" data-g="indicators">
     <h2 class="gloss-group" id="g-indicators">Indicators</h2>
     <dl class="gloss">
       <div id="atr"><dt>ATR</dt><dd>Average True Range: how far price typically moves in one candle. Traders use it to place stops that aren't too tight for the market.</dd></div>
@@ -123,6 +133,9 @@
       <div id="volume"><dt>Volume</dt><dd>How much was traded in a candle. A move on big volume usually has more conviction behind it than one on small volume.</dd></div>
       <div id="vwap"><dt>VWAP</dt><dd>Volume-weighted average price: the average price of the day, weighted by how much traded at each price. Many day traders treat it as fair value.</dd></div>
     </dl>
+    <nav class="gl-pager" aria-label="More glossary pages"><a class="gl-prev" href="#g-price-action-ideas">‹ Price action ideas</a><a class="gl-next" href="#g-news-and-the-economy">News and the economy ›</a></nav>
+    </section>
+    <section class="gl-grp" data-g="news-and-the-economy">
     <h2 class="gloss-group" id="g-news-and-the-economy">News and the economy</h2>
     <dl class="gloss">
       <div id="cpi"><dt>CPI</dt><dd>Consumer Price Index: the main US inflation number, out monthly. A surprise can move every market within seconds. <a class="term-lesson" href="/learn/trading-the-news">Lesson: Trading around the news ›</a></dd></div>
@@ -134,6 +147,9 @@
       <div id="nfp"><dt>NFP (jobs report)</dt><dd>Non-farm payrolls: how many jobs the US added last month, out on the first Friday of most months. One of the biggest market movers. <a class="term-lesson" href="/learn/trading-the-news">Lesson: Trading around the news ›</a></dd></div>
       <div id="risk-on-off"><dt>Risk-on and risk-off</dt><dd><strong>Risk-on</strong> is when traders feel confident and buy stocks and crypto; <strong>risk-off</strong> is when they get nervous and move into safer things like the dollar, yen and gold. <a class="term-lesson" href="/learn/risk-on-risk-off">Lesson: Risk-on and risk-off ›</a></dd></div>
     </dl>
+    <nav class="gl-pager" aria-label="More glossary pages"><a class="gl-prev" href="#g-indicators">‹ Indicators</a><a class="gl-next" href="#g-risk-and-prop-firms">Risk and prop firms ›</a></nav>
+    </section>
+    <section class="gl-grp" data-g="risk-and-prop-firms">
     <h2 class="gloss-group" id="g-risk-and-prop-firms">Risk and prop firms</h2>
     <dl class="gloss">
       <div id="daily-loss-limit"><dt>Daily loss limit</dt><dd>The most a prop firm (or your own plan) lets you lose in one day. Hit it and you stop trading until tomorrow. <a class="term-lesson" href="/learn/prop-firms-vs-live">Lesson: Prop firms vs a live account ›</a></dd></div>
@@ -148,6 +164,9 @@
       <div id="risk-per-trade"><dt>Risk per trade</dt><dd>How much of your account you're willing to lose on one trade, usually 0.5% to 1%. Keeping it small lets you survive losing streaks. <a class="term-lesson" href="/learn/position-sizing">Lesson: Position sizing ›</a></dd></div>
       <div id="win-rate"><dt>Win rate</dt><dd>The percentage of your trades that win. On its own it means little: a 40% win rate can be profitable if your winners are bigger than your losers. <a class="term-lesson" href="/learn/risk-to-reward">Lesson: Risk to reward ›</a></dd></div>
     </dl>
+    <nav class="gl-pager" aria-label="More glossary pages"><a class="gl-prev" href="#g-news-and-the-economy">‹ News and the economy</a><a class="gl-next" href="#g-habits-and-mindset">Habits and mindset ›</a></nav>
+    </section>
+    <section class="gl-grp" data-g="habits-and-mindset">
     <h2 class="gloss-group" id="g-habits-and-mindset">Habits and mindset</h2>
     <dl class="gloss">
       <div id="backtesting"><dt>Backtesting</dt><dd>Testing a strategy on past charts to see how it would have done, before risking real money. <a class="term-lesson" href="/learn/how-to-backtest">Lesson: How to backtest ›</a></dd></div>
@@ -157,6 +176,8 @@
       <div id="journal"><dt>Trading journal</dt><dd>A record of every trade with why you took it and how it went. Reviewing it is how you find what actually works for you. <a class="term-lesson" href="/learn/trading-journal">Lesson: Keeping a trading journal ›</a></dd></div>
       <div id="trading-plan"><dt>Trading plan</dt><dd>Your written rules: what you trade, when, your setup, your risk per trade and when you stop for the day. It's what keeps emotions out. <a class="term-lesson" href="/learn/trading-plan">Lesson: Following a trading plan ›</a></dd></div>
     </dl>
+    <nav class="gl-pager" aria-label="More glossary pages"><a class="gl-prev" href="#g-risk-and-prop-firms">‹ Risk and prop firms</a><span></span></nav>
+    </section>
   </main>
 
   <aside class="dc-cta" aria-label="Join the Discord">
@@ -192,6 +213,6 @@
     <p class="mono small">© <span id="year"></span> BXTrades</p>
   </footer>
 
-  <script src="script.js?v=34"></script>
+  <script src="script.js?v=35"></script>
 </body>
 </html>

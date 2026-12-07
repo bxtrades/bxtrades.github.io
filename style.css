@@ -772,3 +772,18 @@ footer { max-width: 1200px; margin: 0 auto; padding: 2.5rem 24px 3rem; border-to
 .sc-clocks { margin: 0 0 1rem !important; }
 .sc-clocks b { font-size: 1.15rem !important; }
 @media (prefers-reduced-motion: reduce) { .is-open .sc-dot { animation: none; } }
+/* Glossary pages: one group at a time */
+.gl-tabs { position: sticky; top: 0; z-index: 5; display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; padding: .7rem 0; margin: 0 0 .5rem; background: var(--paper); }
+.gl-tabs::-webkit-scrollbar { display: none; }
+.gl-tabs a { flex: none; display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .9rem; border-radius: 999px; border: 1px solid var(--soft-line-strong, rgba(29,28,26,.28)); background: var(--card); color: var(--ink); text-decoration: none; font-weight: 600; font-size: .92rem; }
+.gl-tabs a span { font: 500 .75rem var(--mono); color: var(--muted); }
+.gl-tabs a[aria-current="page"] { background: color-mix(in srgb, var(--hi) 45%, var(--card)); border-color: transparent; box-shadow: var(--shadow-sm); }
+.gl-searching .gl-tabs { opacity: .5; }
+.gl-grp { display: none; }
+.gl-grp.on { display: block; }
+.gl-grp .gloss-group { margin-top: 1.4rem; }
+.gl-pager { display: flex; justify-content: space-between; gap: 1rem; margin: 1.6rem 0 .5rem; }
+.gl-pager a { padding: .65rem 1.1rem; border-radius: 999px; border: 1px solid var(--soft-line-strong, rgba(29,28,26,.28)); background: var(--card); color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; }
+.gl-pager a.gl-next { background: var(--hi); color: var(--on-hi); border-color: transparent; }
+.gl-searching .gl-pager { display: none; }
+@media print { .gl-grp { display: block !important; } .gl-tabs, .gl-pager { display: none; } }

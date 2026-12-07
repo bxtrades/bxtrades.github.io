@@ -106,7 +106,7 @@ NEW = {
 }
 
 src = open(PAGE, encoding="utf-8").read()
-start = src.index('    <p class="jump small">')
+start = src.index('    <nav class="gl-tabs"') if '<nav class="gl-tabs"' in src else src.index('    <p class="jump small">')
 end = src.index("  </main>", start)
 body = src[start:end]
 
@@ -148,11 +148,21 @@ for gname, items in groups:
         rows.append(f'      <div id="{tid}"><dt>{term}</dt><dd>{d}</dd></div>')
         plain = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", strip_lesson_link(re.sub(r'<a class="term-vid".*?</a>', "", d))))).strip()
         data.append({"id": tid, "t": html.unescape(re.sub("<[^>]+>", "", term)), "d": plain, "m": aliases, "l": lesson})
-    out_groups.append(f'    <h2 class="gloss-group" id="g-{re.sub("[^a-z]+", "-", gname.lower()).strip("-")}">{gname}</h2>\n    <dl class="gloss">\n' + "\n".join(rows) + "\n    </dl>")
+    gid = re.sub("[^a-z]+", "-", gname.lower()).strip("-")
+    out_groups.append((gid, gname, len(rows), f'    <h2 class="gloss-group" id="g-{gid}">{gname}</h2>\n    <dl class="gloss">\n' + "\n".join(rows) + "\n    </dl>"))
 
-jump = '    <p class="jump small">' + " · ".join(
-    f'<a href="#g-{re.sub("[^a-z]+", "-", g[0].lower()).strip("-")}">{g[0]}</a>' for g in groups) + "</p>\n"
-new_body = jump + "\n".join(out_groups) + "\n"
+# One group per "page": tabs at the top, Previous / Next at the bottom (site-extras.js shows one group at a time)
+tabs = '    <nav class="gl-tabs" aria-label="Glossary pages">' + "".join(
+    f'<a href="#g-{gid}" data-g="{gid}">{name}<span>{n}</span></a>' for gid, name, n, _ in out_groups) + "</nav>\n"
+secs = []
+for i, (gid, name, n, block) in enumerate(out_groups):
+    prev = out_groups[i - 1] if i else None
+    nxt = out_groups[i + 1] if i + 1 < len(out_groups) else None
+    pager = '    <nav class="gl-pager" aria-label="More glossary pages">' + \
+        (f'<a class="gl-prev" href="#g-{prev[0]}">‹ {prev[1]}</a>' if prev else "<span></span>") + \
+        (f'<a class="gl-next" href="#g-{nxt[0]}">{nxt[1]} ›</a>' if nxt else "<span></span>") + "</nav>"
+    secs.append(f'    <section class="gl-grp" data-g="{gid}">\n{block}\n{pager}\n    </section>')
+new_body = tabs + "\n".join(secs) + "\n"
 src = src[:start] + new_body + src[end:]
 n = len(data)
 src = re.sub(r'(<p class="lead">)[^<]*(</p>)', r"\g<1>" + f"{n} trading terms in plain English, from candles to prop firm rules. Where I've made a video on it, there's a link, and every term links to its lesson." + r"\g<2>", src, count=1)

@@ -462,7 +462,7 @@ if (gSearch) {
       const vis = [...dl.children].some(d => !d.hidden);
       dl.hidden = !vis; dl.previousElementSibling.hidden = !vis;
     });
-    document.querySelector(".jump").hidden = !!q;
+    const jump = document.querySelector(".jump"); if (jump) jump.hidden = !!q;
     document.getElementById("gloss-empty").hidden = any;
   });
 }

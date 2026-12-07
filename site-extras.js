@@ -637,3 +637,47 @@ window.BX_PATHS = {
     });
   }
 })();
+
+// ----- Glossary: one group per page, with tabs and Previous / Next. Links to a term (/glossary#fvg) open its page. -----
+(function () {
+  var tabs = document.querySelector(".gl-tabs");
+  if (!tabs) return;
+  var secs = [].slice.call(document.querySelectorAll(".gl-grp")), search = document.getElementById("gloss-search");
+  function groupOf(hash) {
+    var id = (hash || "").replace(/^#/, ""); if (!id) return null;
+    var el = document.getElementById(id); if (!el) return null;
+    var sec = el.closest(".gl-grp"); return sec ? sec.dataset.g : null;
+  }
+  var cur = groupOf(location.hash) || secs[0].dataset.g;
+  var tb = document.querySelector(".topbar");
+  function stick() { tabs.style.top = (tb ? tb.offsetHeight : 0) + "px"; }
+  stick(); window.addEventListener("resize", stick);
+  function toList() {   // back to the top of the list, just under the tabs
+    var anchor = search || tabs, y = anchor.getBoundingClientRect().top + window.scrollY - (tb ? tb.offsetHeight : 0) - 12;
+    if (window.scrollY > y) window.scrollTo(0, y);
+  }
+  function show(g, scrollTo) {
+    cur = g;
+    var searching = search && search.value.trim();
+    secs.forEach(function (s) { s.classList.toggle("on", searching ? true : s.dataset.g === g); });
+    tabs.querySelectorAll("a").forEach(function (a) { a.setAttribute("aria-current", !searching && a.dataset.g === g ? "page" : "false"); });
+    document.body.classList.toggle("gl-searching", !!searching);
+    if (scrollTo) {
+      var t = document.getElementById(scrollTo);
+      if (t) setTimeout(function () { t.scrollIntoView({ block: scrollTo.indexOf("g-") === 0 ? "start" : "center" }); }, 0);
+    }
+    var on = tabs.querySelector('[aria-current="page"]'); if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "center" });
+  }
+  // Tabs and Previous / Next: switch page and go back to the top of the list
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest(".gl-tabs a, .gl-pager a"); if (!a) return;
+    e.preventDefault();
+    if (search && search.value) { search.value = ""; search.dispatchEvent(new Event("input")); }
+    var g = a.getAttribute("href").replace("#g-", "");
+    history.replaceState(null, "", "#g-" + g);
+    show(g); toList();
+  });
+  window.addEventListener("hashchange", function () { var g = groupOf(location.hash); if (g) show(g, location.hash.slice(1)); });
+  if (search) search.addEventListener("input", function () { show(cur); });
+  show(cur, location.hash ? location.hash.slice(1) : null);
+})();
