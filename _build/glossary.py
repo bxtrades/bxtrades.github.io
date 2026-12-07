@@ -161,7 +161,8 @@ for i, (gid, name, n, block) in enumerate(out_groups):
     pager = '    <nav class="gl-pager" aria-label="More glossary pages">' + \
         (f'<a class="gl-prev" href="#g-{prev[0]}">‹ {prev[1]}</a>' if prev else "<span></span>") + \
         (f'<a class="gl-next" href="#g-{nxt[0]}">{nxt[1]} ›</a>' if nxt else "<span></span>") + "</nav>"
-    secs.append(f'    <section class="gl-grp" data-g="{gid}">\n{block}\n{pager}\n    </section>')
+    page_no = f'    <p class="gl-page">Page {i + 1} of {len(out_groups)}</p>'
+    secs.append(f'    <section class="gl-grp" data-g="{gid}">\n{block}\n{page_no}\n{pager}\n    </section>')
 new_body = tabs + "\n".join(secs) + "\n"
 src = src[:start] + new_body + src[end:]
 n = len(data)
