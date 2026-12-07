@@ -22,7 +22,7 @@ def esc(s):
 
 def gen_candles(spec):
     if "candles" in spec:
-        return [list(c) if c else None for c in spec["candles"]]
+        return [list(c) if c else None for c in spec["candles"]] + [None] * spec.get("pad", 0)
     keys = sorted(spec["keys"])
     n = spec.get("n", keys[-1][0] + 1)
     rnd = random.Random(spec.get("seed", 1))
@@ -50,7 +50,7 @@ def gen_candles(spec):
         prev = c
     for k, v in spec.get("set", {}).items():
         out[int(k)] = list(v)
-    return out
+    return out + [None] * spec.get("pad", 0)
 
 
 def ref(v, cs):
@@ -134,6 +134,8 @@ def draw_candles(spec, x0, y0, w, h, label_room=True):
         for z in sp.get("zones", []):
             prices += [ref(z["y1"], cs), ref(z["y2"], cs)]
     lo, hi = min(prices), max(prices)
+    if spec.get("ylim"):
+        lo, hi = min(lo, spec["ylim"][0]), max(hi, spec["ylim"][1])
     span = (hi - lo) or 1
     lo -= span * 0.12
     hi += span * 0.14
