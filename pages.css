@@ -313,3 +313,22 @@
 .rk-mk button[aria-pressed="true"]{background:color-mix(in srgb,var(--hi) 35%,var(--card));color:var(--ink);box-shadow:inset 0 0 0 1px var(--soft-line, rgba(29,28,26,.14))}
 
 .qz-crowd{display:block;margin-top:.25rem;color:var(--muted);font-weight:500;font-size:.85rem}
+/* Learning path on /learn/ */
+.lpath{background:color-mix(in srgb,var(--hi) 20%,var(--card));border:1px solid var(--soft-line,rgba(29,28,26,.14));border-radius:var(--radius,14px);box-shadow:var(--shadow-sm);padding:1.2rem 1.3rem 1.1rem;margin:1.4rem 0 1.6rem}
+.lpath-k{margin:0;font:600 .74rem var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.lpath h2{margin:.2rem 0 .6rem;font:700 1.55rem/1.15 var(--serif)}
+.lpath>p{margin:0 0 .8rem;color:var(--body-ink)}
+.lpath-bar{height:8px;border-radius:99px;background:var(--paper-2);overflow:hidden;margin-bottom:.9rem}
+.lpath-bar i{display:block;height:100%;background:var(--hi);border-radius:99px}
+.lpath-list{list-style:none;counter-reset:lp;margin:0 0 1rem;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem 1rem}
+.lpath-list li{counter-increment:lp;display:flex;align-items:center;gap:.55rem;font-size:.95rem}
+.lpath-list li::before{content:counter(lp);flex:none;width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;font:600 .75rem var(--mono);background:var(--card);border:1px solid var(--soft-line,rgba(29,28,26,.14))}
+.lpath-list li.done::before{content:"✓";background:var(--green);color:#fff;border-color:transparent}
+.lpath-list li.next::before{background:var(--hi);color:var(--on-hi);border-color:transparent}
+.lpath-list li.done a{color:var(--muted)}
+.lpath-list a{color:var(--ink);text-decoration:none}
+.lpath-list a:hover{text-decoration:underline}
+.lpath-go{display:inline-block;font:600 .98rem var(--sans);padding:.65rem 1.15rem;border-radius:999px;background:var(--hi);color:var(--on-hi);text-decoration:none;box-shadow:var(--shadow-sm)}
+.lpath-small{margin:.8rem 0 0;font-size:.85rem;color:var(--muted)}
+.lpath-small a{color:var(--muted)}
+@media (max-width:560px){.lpath-list{grid-template-columns:1fr}}

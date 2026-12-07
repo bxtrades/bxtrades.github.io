@@ -58,28 +58,28 @@ TYPES = {
           "fits": ["Busy, fast markets like NQ and ES futures or the big forex pairs",
                    "The first hour of the London or New York session"],
           "watch": "Costs and overtrading. Small wins vanish fast if you take too many trades or let one loss run.",
-          "lessons": [("order-types", "Order types"), ("fomo-and-overtrading", "FOMO and overtrading"), ("pips-lots-and-spreads", "Pips, lots and spreads")],
+          "lessons": [("candlesticks", "Candlesticks"), ("timeframes", "Timeframes"), ("order-types", "Order types")],
           "tools": [("/risk", "Risk calculator"), ("/replay", "Replay simulator"), ("/journal", "Trade journal")]},
     "d": {"name": "Day trader", "title": "The Day Trader",
           "line": "You want the day's big move, then you're done. No trades kept open overnight.",
           "fits": ["Index futures (NQ, ES), gold and the big forex pairs",
                    "Trading the session opens and planning around big news"],
           "watch": "Trading every day just because the market's open. Some days the best trade is none.",
-          "lessons": [("trading-sessions", "Trading sessions"), ("trading-the-news", "Trading around the news"), ("a-full-trade", "A full trade, start to finish")],
+          "lessons": [("candlesticks", "Candlesticks"), ("trading-sessions", "Trading sessions"), ("support-and-resistance", "Support and resistance")],
           "tools": [("/today", "Today"), ("/calendar", "News calendar"), ("/risk", "Risk calculator")]},
     "w": {"name": "Swing trader", "title": "The Swing Trader",
           "line": "Patient and planned. You ride moves for days, and it fits around a busy life.",
           "fits": ["Forex, stocks, gold and crypto on the 4-hour and daily charts",
                    "Checking charts once or twice a day, not all day"],
           "watch": "Moving your stop because the trade needs \"a bit more room\". Plan it once and leave it.",
-          "lessons": [("trends-and-ranges", "Trends and ranges"), ("support-and-resistance", "Support and resistance"), ("timeframes", "Timeframes")],
+          "lessons": [("candlesticks", "Candlesticks"), ("timeframes", "Timeframes"), ("trends-and-ranges", "Trends and ranges")],
           "tools": [("/replay", "Replay simulator"), ("/journal", "Trade journal"), ("/risk", "Risk calculator")]},
     "p": {"name": "Position trader", "title": "The Position Trader",
           "line": "Big-picture and calm. You pick a strong idea and give it weeks or months.",
           "fits": ["Stocks, indices, gold and big currency trends on the daily and weekly charts",
                    "Following interest rates and the economy, not every candle"],
           "watch": "Using too much leverage. Holding for weeks means sizing small enough to sit through swings.",
-          "lessons": [("interest-rates", "Interest rates and central banks"), ("risk-on-risk-off", "Risk-on and risk-off"), ("what-you-can-trade", "What you can trade")],
+          "lessons": [("what-you-can-trade", "What you can trade"), ("how-the-market-moves", "How and why the market moves"), ("interest-rates", "Interest rates and central banks")],
           "tools": [("/calendar", "News calendar"), ("/risk", "Risk calculator"), ("/learn/", "Free course")]},
 }
 
@@ -209,7 +209,7 @@ JS = """
       '<p class="qz-small" id="qz-shmsg" aria-live="polite"></p>' +
       '<div class="qz-sec"><h3>What suits you</h3><ul>' + T.fits.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul></div>" +
       '<div class="qz-sec"><h3>Watch out for</h3><p>' + esc(T.watch) + "</p></div>" +
-      '<div class="qz-sec"><h3>Start with these lessons</h3><ul class="qz-links">' + T.lessons.map(function (l) { return '<li><a href="/learn/' + l[0] + '">' + esc(l[1]) + " ›</a></li>"; }).join("") + "</ul></div>" +
+      '<div class="qz-sec"><h3>Your learning path</h3><p>8 lessons picked for ' + esc(T.name.toLowerCase()) + 's, starting with:</p><ul class="qz-links">' + T.lessons.map(function (l) { return '<li><a href="/learn/' + l[0] + '">' + esc(l[1]) + " ›</a></li>"; }).join("") + '</ul><p style="margin-top:.8rem"><a class="qz-go" style="margin-top:0" href="/learn/#your-path">See your full path ›</a></p></div>' +
       '<div class="qz-sec"><h3>Tools for your style</h3><ul class="qz-links">' + T.tools.map(function (l) { return '<li><a href="' + l[0] + '">' + esc(l[1]) + " ›</a></li>"; }).join("") + "</ul></div>";
     $("qz-start").hidden = true; $("qz-play").hidden = true; $("qz-out").hidden = false;
     if (fresh) window.scrollTo(0, 0);

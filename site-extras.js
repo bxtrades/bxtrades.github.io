@@ -409,7 +409,13 @@
   }
   function nextStep(s) {
     if (!s.playedToday) return ["/clash", "Play today's Candle Clash", "+15 XP, +10 more if you're right"];
-    if (lessons) { var l = lessons.filter(function (x) { return !s.course[x[0]]; })[0]; if (l) return ["/learn/" + l[0], "Next lesson: " + l[1], "+30 XP when you pass its quiz"]; }
+    if (lessons) {
+      var tt = (get("bxt-trader-type", {}) || {}).t, path = window.BX_PATHS && BX_PATHS[tt], T = {};
+      lessons.forEach(function (x) { T[x[0]] = x[1]; });
+      var pid = path && path.filter(function (id) { return !s.course[id]; })[0];
+      if (pid) return ["/learn/" + pid, "Your path: " + (T[pid] || pid), "+30 XP when you pass its quiz"];
+      var l = lessons.filter(function (x) { return !s.course[x[0]]; })[0]; if (l) return ["/learn/" + l[0], "Next lesson: " + l[1], "+30 XP when you pass its quiz"];
+    }
     if (!s.quiz) return ["/quiz", "Take the trader style quiz", "+20 XP, takes a minute"];
     if (s.journal < 100) return ["/journal", "Log a trade in your journal", "+5 XP per trade"];
     return ["/replay", "Practise in the replay simulator", "Keep your skills sharp"];
@@ -486,4 +492,39 @@
     style: function (t) { return rpc("style_vote", { p_secret: secret(), p_style: t }).catch(function () {}); },
     styles: function () { return rpc("style_stats").catch(function () { return null; }); }
   };
+})();
+
+// ----- Learning paths: 8 lessons picked for each trading style (from the /quiz result) -----
+window.BX_PATHS = {
+  s: ["candlesticks", "timeframes", "order-types", "pips-lots-and-spreads", "position-sizing", "stop-loss-placement", "trading-sessions", "fomo-and-overtrading"],
+  d: ["candlesticks", "trading-sessions", "support-and-resistance", "liquidity", "break-of-structure", "trading-the-news", "position-sizing", "a-full-trade"],
+  w: ["candlesticks", "timeframes", "trends-and-ranges", "support-and-resistance", "trend-lines-and-channels", "fibonacci", "risk-to-reward", "trading-plan"],
+  p: ["what-you-can-trade", "how-the-market-moves", "interest-rates", "risk-on-risk-off", "moving-averages", "leverage", "position-sizing", "losing-streaks"]
+};
+(function () {
+  var anchor = document.querySelector("main.course .lts-h");
+  if (!anchor) return;
+  var NAMES = { s: "Scalper", d: "Day trader", w: "Swing trader", p: "Position trader" };
+  var type = null, done = {};
+  try { type = (JSON.parse(localStorage.getItem("bxt-trader-type")) || {}).t; } catch (e) {}
+  try { done = (JSON.parse(localStorage.getItem("bxt-course-v1")) || {}).done || {}; } catch (e) {}
+  var box = document.createElement("section");
+  box.className = "lpath"; box.id = "your-path";
+  anchor.parentNode.insertBefore(box, anchor);
+  if (!type || !BX_PATHS[type]) {
+    box.innerHTML = '<p class="lpath-k">Not sure where to start?</p><h2>Get your own learning path</h2><p>Take the 1-minute quiz and get 8 lessons picked for the way you trade.</p><a class="lpath-go" href="/quiz">Take the quiz ›</a>';
+    return;
+  }
+  var ids = BX_PATHS[type];
+  fetch("/data/lessons.json?v=1").then(function (r) { return r.json(); }).then(function (all) {
+    var T = {}; all.forEach(function (l) { T[l[0]] = l[1]; });
+    var n = ids.filter(function (id) { return done[id]; }).length, next = ids.filter(function (id) { return !done[id]; })[0];
+    box.innerHTML = '<p class="lpath-k">Your path · ' + NAMES[type] + '</p><h2>' + (next ? n + " of 8 done" : "Path complete 🎉") + "</h2>" +
+      '<div class="lpath-bar"><i style="width:' + (100 * n / 8) + '%"></i></div>' +
+      '<ol class="lpath-list">' + ids.map(function (id) {
+        return '<li class="' + (done[id] ? "done" : id === next ? "next" : "") + '"><a href="/learn/' + id + '">' + (T[id] || id) + "</a></li>";
+      }).join("") + "</ol>" +
+      (next ? '<a class="lpath-go" href="/learn/' + next + '">' + (n ? "Carry on: " : "Start: ") + (T[next] || next) + " ›</a>" : '<a class="lpath-go" href="/quiz">Retake the quiz for a new path ›</a>') +
+      '<p class="lpath-small">Not your style? <a href="/quiz">Retake the quiz</a> or pick any level below.</p>';
+  }).catch(function () { box.remove(); });
 })();

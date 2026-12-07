@@ -79,6 +79,7 @@ Don't add Inter, Space Grotesk, Instrument Serif or any other font. Put numbers 
 - **Trader style quiz** (`/quiz`): edit questions and results in `_build/quiz.py`, then run `python3 _build/quiz.py`.
 - **Candle Clash challenges:** the "Challenge a friend" link carries the sender's name and call; the friend only sees it after making their own call, and right/wrong is worked out from the real chart.
 - **"How you compare"** stats need the database functions in `_build/quiz-stats.sql` (run once in Supabase). Until then they simply don't show.
+- **Learning paths:** 8 lessons per trading style in `BX_PATHS` (`site-extras.js`). They show on /learn/ once someone has taken /quiz, and steer the XP panel's next step. Keep the first three in step with each style's `lessons` in `_build/quiz.py`.
 - **Raise `VERSION` in `sw.js`** whenever any cached file changes.
 - **Visitor counts:** every page has a tiny script just before the GoatCounter tag that labels visits from inside the TikTok, Instagram and Snapchat apps (those apps hide where visitors came from). Copy it onto new pages; course pages get it from `_build/shell.py`.
 - **New pages must load** `/style.css`, `/site-extras.css` and `/site-extras.js`. These provide the top bar menu, accounts, the back-to-top button and the grid background.
