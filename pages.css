@@ -245,3 +245,19 @@
 .l-novid .nv-t{font:700 1.35rem/1.15 var(--serif);margin-top:.6rem}
 .l-novid .nv-s{font:500 .75rem var(--mono);opacity:.7}
 @media (max-width:700px){.l-novid{aspect-ratio:auto;min-height:8rem}}
+
+/* Wider lessons: video further left, more room for the text */
+.lesson{max-width:1280px}
+.lesson .l-grid{grid-template-columns:minmax(0,13.5rem) minmax(0,1fr);gap:3rem}
+.lesson .l-body{max-width:58rem}
+.lesson .qz,.lesson .dr{max-width:none;margin-left:calc(13.5rem + 3rem)}
+.lesson .l-nav{margin-left:calc(13.5rem + 3rem)}
+@media (max-width:900px){.lesson .l-grid{grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:1.8rem}.lesson .qz,.lesson .dr,.lesson .l-nav{margin-left:calc(11rem + 1.8rem)}}
+@media (max-width:700px){.lesson .l-grid{grid-template-columns:minmax(0,1fr);gap:1.2rem}.lesson .qz,.lesson .dr,.lesson .l-nav{margin-left:0}}
+.lesson .l-body .ch,.lesson .dr .ch{max-width:780px}
+.chs .ov{fill:none;stroke-width:2}
+.chs .ov.k{stroke:var(--ink)} .chs .ov.g{stroke:var(--green)} .chs .ov.r{stroke:var(--red)} .chs .ov.h{stroke:#c9a21a} .chs .ov.m{stroke:var(--muted)}
+.chs .bbfill{fill:var(--muted);opacity:.1;stroke:none}
+.chs .subbg{fill:var(--paper);stroke:var(--rule)}
+.chs .hist.g{fill:var(--green);opacity:.55;stroke:none} .chs .hist.r{fill:var(--red);opacity:.55;stroke:none}
+.chs .tl{stroke-width:2.2;fill:none}

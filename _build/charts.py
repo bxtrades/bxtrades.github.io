@@ -60,6 +60,55 @@ def ref(v, cs):
     return v
 
 
+
+def sma(v, n):
+    out = []
+    for i in range(len(v)):
+        out.append(sum(v[i - n + 1:i + 1]) / n if i >= n - 1 else None)
+    return out
+
+
+def ema(v, n):
+    k, out, e = 2 / (n + 1), [], None
+    for i, x in enumerate(v):
+        if x is None:
+            out.append(None); continue
+        e = x if e is None else x * k + e * (1 - k)
+        out.append(e)
+    return out
+
+
+def rsi(v, n=14):
+    out = [None] * len(v)
+    if len(v) <= n:
+        return out
+    g = [max(0, v[i] - v[i - 1]) for i in range(1, len(v))]
+    l = [max(0, v[i - 1] - v[i]) for i in range(1, len(v))]
+    ag, al = sum(g[:n]) / n, sum(l[:n]) / n
+    for i in range(n, len(v)):
+        if i > n:
+            ag = (ag * (n - 1) + g[i - 1]) / n
+            al = (al * (n - 1) + l[i - 1]) / n
+        out[i] = 100 if al == 0 else 100 - 100 / (1 + ag / al)
+    return out
+
+
+def bands(v, n=20, k=2):
+    mid = sma(v, n)
+    up, lo = [], []
+    for i in range(len(v)):
+        if mid[i] is None:
+            up.append(None); lo.append(None); continue
+        w = v[i - n + 1:i + 1]
+        sd = (sum((x - mid[i]) ** 2 for x in w) / n) ** 0.5
+        up.append(mid[i] + k * sd); lo.append(mid[i] - k * sd)
+    return mid, up, lo
+
+
+def series_pts(f, vals, fy):
+    return " ".join(f"{f.x(i):.1f},{fy(v):.1f}" for i, v in enumerate(vals) if v is not None)
+
+
 class Frame:
     def __init__(self, x0, y0, w, h, lo, hi, n):
         self.x0, self.y0, self.w, self.h, self.lo, self.hi, self.n = x0, y0, w, h, lo, hi, n
@@ -140,8 +189,25 @@ def draw_candles(spec, x0, y0, w, h, label_room=True):
     lo -= span * 0.12
     hi += span * 0.14
     labs = [len(str(ln.get("label", ""))) for sp in (spec, rv) for ln in sp.get("lines", []) if ln.get("label") and ln.get("to", n - 1) >= n - 2]
+    labs += [len(x["label"]) for x in spec.get("overlays", []) + spec.get("tlines", []) if x.get("label")]
     pr = (max(labs) * 7.8 + 16) if labs else 12
-    f = Frame(x0 + PAD_L, y0 + PAD_T, w - PAD_L - pr, h - PAD_T - PAD_B, lo, hi, n)
+    if spec.get("sub"):
+        pr = max(pr, 30)
+    sub = spec.get("sub")
+    ch_h = (h - PAD_T - PAD_B) * (0.64 if sub else 1)
+    closes = [c[3] if c else None for c in cs]
+    ovs = []
+    for ov in spec.get("overlays", []):
+        if ov["type"] in ("sma", "ema"):
+            vals = (sma if ov["type"] == "sma" else ema)([c for c in closes if c is not None], ov["len"])
+            ovs.append((ov, [vals], None))
+        elif ov["type"] == "bb":
+            ovs.append((ov, list(bands([c for c in closes if c is not None], ov.get("len", 20), ov.get("k", 2))), "bb"))
+    for ov, vs, kind in ovs:
+        for vv in vs:
+            prices += [x for x in vv if x is not None]
+    lo, hi = min(lo, min(prices) - (max(prices) - min(prices)) * 0.05), max(hi, max(prices) + (max(prices) - min(prices)) * 0.05)
+    f = Frame(x0 + PAD_L, y0 + PAD_T, w - PAD_L - pr, ch_h, lo, hi, n)
     o = [f'<g class="meta" data-x0="{f.x0:.2f}" data-w="{f.w:.2f}" data-n="{n}" data-y0="{f.y0:.2f}" data-h="{f.h:.2f}" data-lo="{lo:.4f}" data-hi="{hi:.4f}"></g>']
     if spec.get("title"):
         o.append(f'<text class="tt" x="{x0 + PAD_L}" y="{y0 + 15}">{esc(spec["title"])}</text>')
@@ -163,6 +229,64 @@ def draw_candles(spec, x0, y0, w, h, label_room=True):
         top = f.y(max(op, cl))
         bh = max(1.5, abs(f.y(op) - f.y(cl)))
         o.append(f'<g class="{cls}" data-i="{i}"><line x1="{x:.1f}" y1="{f.y(hi_):.1f}" x2="{x:.1f}" y2="{f.y(lo_):.1f}"/><rect x="{x - cw / 2:.1f}" y="{top:.1f}" width="{cw:.1f}" height="{bh:.1f}"/></g>')
+    for ov, vs, kind in ovs:
+        c = COLS[ov.get("c", "k")]
+        if kind == "bb":
+            mid, up, lw = vs
+            pu = [(f.x(i), f.y(v)) for i, v in enumerate(up) if v is not None]
+            pl = [(f.x(i), f.y(v)) for i, v in enumerate(lw) if v is not None]
+            poly = " ".join(f"{a:.1f},{b:.1f}" for a, b in pu + pl[::-1])
+            o.append(f'<polygon class="bbfill" points="{poly}"/>')
+            for vv, cl in ((up, c), (mid, "m"), (lw, c)):
+                o.append(f'<polyline class="ov {cl}" points="{series_pts(f, vv, f.y)}"/>')
+        else:
+            o.append(f'<polyline class="ov {c}" points="{series_pts(f, vs[0], f.y)}"/>')
+        if ov.get("label"):
+            last = [(i, v) for i, v in enumerate(vs[0]) if v is not None][-1]
+            o.append(f'<text class="ll {c}" x="{f.x(last[0]) + 8:.1f}" y="{f.y(last[1]) + 4:.1f}">{esc(ov["label"])}</text>')
+    for t in spec.get("tlines", []):
+        ia, pa = t["a"]["i"], ref(t["a"], cs)
+        ib, pb = t["b"]["i"], ref(t["b"], cs)
+        ie = t.get("ext", ib)
+        pe = pa + (pb - pa) * (ie - ia) / (ib - ia)
+        c = COLS[t.get("c", "k")]
+        o.append(f'<line class="tl {c}" x1="{f.x(ia):.1f}" y1="{f.y(pa):.1f}" x2="{f.x(ie):.1f}" y2="{f.y(pe):.1f}" stroke="currentColor"/>')
+        if t.get("label"):
+            o.append(f'<text class="ll {c}" x="{f.x(ie) + 8:.1f}" y="{f.y(pe) + 4:.1f}">{esc(t["label"])}</text>')
+    if sub:
+        sy0 = f.y0 + ch_h + 14
+        sh = (h - PAD_T - PAD_B) - ch_h - 14
+        o.append(f'<rect class="subbg" x="{f.x0:.1f}" y="{sy0:.1f}" width="{f.w:.1f}" height="{sh:.1f}"/>')
+        cl = [c for c in closes if c is not None]
+        if sub["type"] == "rsi":
+            vals = rsi(cl, sub.get("len", 14))
+            fy = lambda v: sy0 + (100 - v) / 100 * sh
+            for lv, lab in ((70, "70"), (30, "30")):
+                o.append(f'<line class="ln m" x1="{f.x0:.1f}" y1="{fy(lv):.1f}" x2="{f.x0 + f.w:.1f}" y2="{fy(lv):.1f}" stroke-dasharray="4 4"/>')
+                o.append(f'<text class="vt" x="{f.x0 + f.w + 6:.1f}" y="{fy(lv) + 4:.1f}">{lab}</text>')
+            o.append(f'<polyline class="ov k" points="{series_pts(f, vals, fy)}"/>')
+            o.append(f'<text class="vt" x="{f.x0 + 6:.1f}" y="{sy0 + 13:.1f}">RSI</text>')
+        elif sub["type"] == "macd":
+            a_, b_, c_ = sub.get("p", [12, 26, 9])
+            ef, es = ema(cl, a_), ema(cl, b_)
+            m = [x - y for x, y in zip(ef, es)]
+            m = [None if i < b_ - 1 else v for i, v in enumerate(m)]
+            sg = ema(m, c_)
+            sg = [None if (v is None or i < b_ + c_ - 2) else v for i, v in enumerate(sg)]
+            allv = [abs(v) for v in m + sg if v is not None] or [1]
+            mx = max(allv) * 1.15
+            fy = lambda v: sy0 + sh / 2 - v / mx * sh / 2
+            bw = f.w / n * 0.5
+            for i, (mv, sv) in enumerate(zip(m, sg)):
+                if mv is not None and sv is not None:
+                    hv = mv - sv
+                    o.append(f'<rect class="hist {"g" if hv >= 0 else "r"}" x="{f.x(i) - bw / 2:.1f}" y="{min(fy(hv), fy(0)):.1f}" width="{bw:.1f}" height="{abs(fy(hv) - fy(0)):.1f}"/>')
+            o.append(f'<line class="ln m" x1="{f.x0:.1f}" y1="{fy(0):.1f}" x2="{f.x0 + f.w:.1f}" y2="{fy(0):.1f}"/>')
+            o.append(f'<polyline class="ov k" points="{series_pts(f, m, fy)}"/>')
+            o.append(f'<polyline class="ov h" points="{series_pts(f, sg, fy)}"/>')
+            o.append(f'<text class="vt" x="{f.x0 + 6:.1f}" y="{sy0 + 13:.1f}">MACD</text>')
+        for nt in sub.get("notes", []):
+            o.append(f'<text class="nt {COLS[nt.get("c","ink")]}" x="{f.x(nt["i"]):.1f}" y="{sy0 + nt.get("dy", 14):.1f}" text-anchor="middle">{esc(nt["text"])}</text>')
     o += overlay(spec, cs, f, n, ("path", "notes", "vlines"))
     if rv:
         o.append('<g class="rv">' + "".join(overlay(rv, cs, f, n, ("zones", "lines", "path", "notes", "vlines"))) + "</g>")
@@ -225,11 +349,13 @@ def draw_bars(spec, x0, y0, w, h):
         o.append(f'<text class="tt" x="{x0 + PAD_L}" y="{y0 + 15}">{esc(spec["title"])}</text>')
     top, bot = y0 + 40, y0 + h - 34
     bw = (w - 2 * PAD_L) / len(bars)
-    for k, (lab, val, c) in enumerate(bars):
+    for k, bar in enumerate(bars):
+        lab, val, c = bar[:3]
+        shown = bar[3] if len(bar) > 3 else f'{esc(spec.get("unit", ""))}{val:,}{esc(spec.get("suffix", ""))}'
         bh = max(3, (bot - top) * val / mx)
         x = x0 + PAD_L + k * bw + bw * 0.2
         o.append(f'<rect class="bar {COLS[c]}" x="{x:.1f}" y="{bot - bh:.1f}" width="{bw * 0.6:.1f}" height="{bh:.1f}"/>')
-        o.append(f'<text class="bv" x="{x + bw * 0.3:.1f}" y="{bot - bh - 8:.1f}" text-anchor="middle">{esc(spec.get("unit", ""))}{val:,}{esc(spec.get("suffix", ""))}</text>')
+        o.append(f'<text class="bv" x="{x + bw * 0.3:.1f}" y="{bot - bh - 8:.1f}" text-anchor="middle">{shown}</text>')
         o.append(f'<text class="bl" x="{x + bw * 0.3:.1f}" y="{bot + 20:.1f}" text-anchor="middle">{esc(lab)}</text>')
     o.append(f'<line class="axis" x1="{x0 + PAD_L}" y1="{bot}" x2="{x0 + w - PAD_L}" y2="{bot}"/>')
     return o

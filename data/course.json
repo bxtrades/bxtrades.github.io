@@ -808,6 +808,162 @@
      }
     },
     {
+     "id": "pips-lots-and-spreads",
+     "title": "Pips, lots and spreads",
+     "idea": "A pip is the small unit forex prices move in. A lot is the size of your trade. The spread is the small cost you pay every time you trade.",
+     "picture": "Pips are like pennies, lots are like how many items you're buying, and the spread is the shop's small mark-up on every purchase.",
+     "why": "These three words come up on every forex platform. Understanding them means you know what a price move is worth to you before you click buy.",
+     "sections": [
+      {
+       "h": "Pips: how prices move",
+       "p": [
+        "Most currency pairs are quoted to four decimal places, like 1.1000. A move of 0.0001 is one pip. So EUR/USD going from 1.1000 to 1.1025 is a 25-pip move.",
+        "Pairs with the Japanese yen are different: they're quoted to two decimal places, so one pip is 0.01. Many brokers also show a fifth decimal, a tenth of a pip, called a pipette."
+       ],
+       "table": {
+        "head": [
+         "Pair",
+         "From",
+         "To",
+         "Move"
+        ],
+        "rows": [
+         [
+          "EUR/USD",
+          "1.1000",
+          "1.1025",
+          "25 pips"
+         ],
+         [
+          "GBP/USD",
+          "1.2650",
+          "1.2600",
+          "50 pips"
+         ],
+         [
+          "USD/JPY",
+          "150.00",
+          "150.40",
+          "40 pips"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "Lots: how big your trade is",
+       "p": [
+        "Forex is traded in lots. A standard lot is 100,000 units of the first currency. On pairs that end in USD, like EUR/USD, each pip is worth about $10 on a standard lot.",
+        "Smaller lots exist so you can trade small. A mini lot (0.10) is a tenth of that, and a micro lot (0.01) is a hundredth."
+       ],
+       "chart": {
+        "type": "bars",
+        "h": 240,
+        "unit": "$",
+        "title": "What one pip is worth on EUR/USD",
+        "bars": [
+         [
+          "Standard lot (1.00)",
+          10,
+          "k",
+          "$10"
+         ],
+         [
+          "Mini lot (0.10)",
+          1,
+          "g",
+          "$1"
+         ],
+         [
+          "Micro lot (0.01)",
+          0.1,
+          "g",
+          "$0.10"
+         ]
+        ]
+       },
+       "cap": "The same 20-pip stop costs $200 on a standard lot, $20 on a mini and $2 on a micro."
+      },
+      {
+       "h": "The spread: the cost of trading",
+       "p": [
+        "There are always two prices: the bid (what you can sell at) and the ask (what you can buy at). The gap between them is the spread. If EUR/USD is 1.1000 / 1.1001, the spread is 1 pip.",
+        "That means every trade starts slightly negative. The spread is usually tightest when markets are busy, like London and New York, and widest when they're quiet or right around big news."
+       ]
+      }
+     ],
+     "steps": [
+      "Count pips by looking at the 4th decimal (2nd for yen pairs).",
+      "Check the lot size before you trade: 1.00, 0.10 or 0.01?",
+      "Know roughly what one pip is worth at that size.",
+      "Check the spread, especially near news or in quiet hours."
+     ],
+     "mistake": "Opening a 1.00 lot by accident when you meant 0.01. That's a trade 100 times bigger than planned.",
+     "words": [
+      [
+       "Pip",
+       "The standard unit of a forex price move: 0.0001 on most pairs."
+      ],
+      [
+       "Lot",
+       "A unit of trade size. Standard 1.00, mini 0.10, micro 0.01."
+      ],
+      [
+       "Spread",
+       "The gap between the buy and sell price. A cost on every trade."
+      ]
+     ],
+     "points": [
+      "1 pip is 0.0001 on most pairs, and 0.01 on yen pairs.",
+      "A standard lot is about $10 a pip on pairs ending in USD.",
+      "The spread is the cost you pay on every trade."
+     ],
+     "try": [
+      "/risk",
+      "See lots and pips worked out in the risk calculator"
+     ],
+     "quiz": [
+      {
+       "q": "EUR/USD moves from 1.1000 to 1.1040. How many pips is that?",
+       "a": [
+        "40",
+        "4",
+        "400"
+       ],
+       "c": 0
+      },
+      {
+       "q": "On EUR/USD, roughly what is one pip worth on a standard lot?",
+       "a": [
+        "$10",
+        "$1",
+        "$100"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What is the spread?",
+       "a": [
+        "The gap between the buy and sell price",
+        "The daily range",
+        "Your profit target"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "EUR/USD moves from 1.1050 to 1.1080. How many pips is that?",
+      "options": [
+       "3 pips",
+       "30 pips",
+       "300 pips"
+      ],
+      "answer": 1,
+      "hint": "Look at the 4th decimal place: 1.1050 to 1.1080.",
+      "explain": "0.0030 is 30 pips. On a standard lot that's about $300, on a micro lot about $3."
+     }
+    },
+    {
      "id": "order-types",
      "title": "Order types",
      "idea": "An order is how you tell your broker what to do. You can buy or sell right now, or set an order that only fills if price reaches a level you choose.",
@@ -4113,6 +4269,3475 @@
         ]
        }
       }
+     }
+    }
+   ]
+  },
+  {
+   "id": "chart-patterns",
+   "title": "Chart patterns",
+   "blurb": "The shapes traders look for, and what they mean.",
+   "lessons": [
+    {
+     "id": "candlestick-patterns",
+     "title": "Candlestick patterns",
+     "idea": "Some candles, or small groups of candles, show a clear shift between buyers and sellers. The most useful ones are engulfing candles, hammers and shooting stars.",
+     "picture": "It's like body language. One look at someone's face doesn't tell you everything, but a frown at the right moment says a lot.",
+     "why": "At a key level, the right candle can be the confirmation you're waiting for. In the middle of nowhere, it means very little.",
+     "sections": [
+      {
+       "h": "Three patterns worth knowing",
+       "p": [
+        "A bullish engulfing candle is a big green candle whose body completely covers the red candle before it. Buyers took over in one go.",
+        "A hammer has a small body near the top and a long wick underneath: sellers pushed down, buyers pushed it all the way back. A shooting star is the opposite, with a long wick on top."
+       ],
+       "chart": {
+        "type": "panels",
+        "h": 250,
+        "panels": [
+         {
+          "title": "Bullish engulfing",
+          "candles": [
+           [
+            104,
+            104.5,
+            101.5,
+            102
+           ],
+           [
+            102,
+            102.6,
+            101.2,
+            101.5
+           ],
+           [
+            101.4,
+            105.4,
+            101,
+            105
+           ]
+          ],
+          "cwf": 0.3,
+          "mark": {
+           "2": "focus"
+          }
+         },
+         {
+          "title": "Hammer",
+          "candles": [
+           [
+            106,
+            106.4,
+            104,
+            104.4
+           ],
+           [
+            104.4,
+            104.8,
+            102.6,
+            103
+           ],
+           [
+            103,
+            103.6,
+            98.6,
+            103.4
+           ]
+          ],
+          "cwf": 0.3,
+          "mark": {
+           "2": "focus"
+          }
+         },
+         {
+          "title": "Shooting star",
+          "candles": [
+           [
+            100,
+            101.8,
+            99.8,
+            101.6
+           ],
+           [
+            101.6,
+            103.4,
+            101.4,
+            103.2
+           ],
+           [
+            103.2,
+            107.4,
+            103,
+            103.4
+           ]
+          ],
+          "cwf": 0.3,
+          "mark": {
+           "2": "focus"
+          }
+         }
+        ]
+       },
+       "cap": "The outlined candle in each panel is the pattern."
+      },
+      {
+       "h": "Location is everything",
+       "p": [
+        "A hammer after a long fall, right at support, is a strong clue that buyers are stepping in. The same hammer in the middle of a range is just noise.",
+        "So find the level first, then wait for a pattern there. Not the other way round."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          112
+         ],
+         [
+          10,
+          103.4
+         ],
+         [
+          11,
+          102.6
+         ],
+         [
+          12,
+          105.6
+         ],
+         [
+          20,
+          112
+         ]
+        ],
+        "n": 21,
+        "seed": 181,
+        "noise": 0.4,
+        "wick": 0.4,
+        "set": {
+         "11": [
+          103.4,
+          103.6,
+          102.2,
+          102.6
+         ],
+         "12": [
+          102.4,
+          106,
+          102.1,
+          105.6
+         ]
+        },
+        "mark": {
+         "12": "focus"
+        },
+        "lines": [
+         {
+          "y": 102,
+          "label": "Support",
+          "c": "g"
+         }
+        ],
+        "notes": [
+         {
+          "i": 12,
+          "at": "low",
+          "text": "Engulfing at support",
+          "c": "g",
+          "dx": 110,
+          "dy": 4
+         }
+        ]
+       },
+       "cap": "A bullish engulfing candle right at support: the level and the pattern agree."
+      },
+      {
+       "h": "Other names you'll hear",
+       "p": [],
+       "table": {
+        "head": [
+         "Pattern",
+         "What it looks like",
+         "What it suggests"
+        ],
+        "rows": [
+         [
+          "Doji",
+          "Almost no body",
+          "Indecision"
+         ],
+         [
+          "Pin bar",
+          "Long wick one side, small body",
+          "Rejection of a price"
+         ],
+         [
+          "Inside bar",
+          "Fits entirely inside the candle before",
+          "A pause before the next move"
+         ],
+         [
+          "Morning star",
+          "Big red, small candle, big green",
+          "A possible bottom"
+         ],
+         [
+          "Evening star",
+          "Big green, small candle, big red",
+          "A possible top"
+         ]
+        ]
+       }
+      }
+     ],
+     "steps": [
+      "Mark your key levels first.",
+      "Wait for price to reach one.",
+      "Look for a pattern there: engulfing, hammer or shooting star.",
+      "Use it as confirmation, with your stop beyond the pattern's wick."
+     ],
+     "mistake": "Trading every hammer or engulfing candle you see, wherever it is on the chart.",
+     "words": [
+      [
+       "Engulfing",
+       "A candle whose body completely covers the one before it."
+      ],
+      [
+       "Hammer",
+       "Small body at the top, long wick below. Buyers pushed back."
+      ],
+      [
+       "Shooting star",
+       "Small body at the bottom, long wick above. Sellers pushed back."
+      ]
+     ],
+     "points": [
+      "Engulfing, hammer and shooting star show a shift in control.",
+      "A pattern at a key level means much more.",
+      "Use patterns to confirm a plan, not as the whole plan."
+     ],
+     "try": [
+      "/clash",
+      "Practise reading candles in Candle Clash"
+     ],
+     "quiz": [
+      {
+       "q": "A big green candle whose body covers the previous red candle is…",
+       "a": [
+        "a bullish engulfing",
+        "a shooting star",
+        "a doji"
+       ],
+       "c": 0
+      },
+      {
+       "q": "A hammer has…",
+       "a": [
+        "a small body near the top and a long lower wick",
+        "a long upper wick",
+        "no wicks at all"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Where do candlestick patterns matter most?",
+       "a": [
+        "At key levels like support and resistance",
+        "In the middle of a range",
+        "Anywhere equally"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "candle",
+      "task": "Price has fallen to support. Click the bullish engulfing candle.",
+      "answer": [
+       12
+      ],
+      "hint": "Look for a big green candle whose body covers the red one right before it.",
+      "explain": "That green candle's body swallowed the red candle before it, right at support. Buyers took control.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         112
+        ],
+        [
+         10,
+         103.4
+        ],
+        [
+         11,
+         102.6
+        ],
+        [
+         12,
+         105.6
+        ],
+        [
+         20,
+         112
+        ]
+       ],
+       "n": 21,
+       "seed": 181,
+       "noise": 0.4,
+       "wick": 0.4,
+       "set": {
+        "11": [
+         103.4,
+         103.6,
+         102.2,
+         102.6
+        ],
+        "12": [
+         102.4,
+         106,
+         102.1,
+         105.6
+        ]
+       },
+       "lines": [
+        {
+         "y": 102,
+         "label": "Support",
+         "c": "g"
+        }
+       ],
+       "reveal": {
+        "notes": [
+         {
+          "i": 12,
+          "at": "low",
+          "text": "Bullish engulfing",
+          "c": "g",
+          "dx": 100,
+          "dy": 4
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "id": "trend-lines-and-channels",
+     "title": "Trend lines and channels",
+     "idea": "A trend line connects the lows of an uptrend (or the highs of a downtrend). A channel adds a parallel line on the other side, so price moves between the two.",
+     "picture": "It's like the banks of a river. The water wanders about, but it keeps flowing between the same two banks, until it floods over one of them.",
+     "why": "Trend lines show the angle of a trend and give you sloping support and resistance to plan around.",
+     "sections": [
+      {
+       "h": "Drawing a trend line",
+       "p": [
+        "In an uptrend, connect two clear higher lows with a straight line and extend it to the right. Each time price comes back to it and bounces, the line gets more respected.",
+        "You need two points to draw a line, and a third touch to confirm it."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          5,
+          106.4
+         ],
+         [
+          8,
+          103.2
+         ],
+         [
+          13,
+          110
+         ],
+         [
+          16,
+          106.8
+         ],
+         [
+          21,
+          113.6
+         ],
+         [
+          24,
+          110.4
+         ],
+         [
+          29,
+          117
+         ]
+        ],
+        "n": 30,
+        "seed": 191,
+        "noise": 0.4,
+        "wick": 0.4,
+        "set": {
+         "5": [
+          105.8,
+          106.9,
+          105.4,
+          106.4
+         ],
+         "8": [
+          103.6,
+          104,
+          102.6,
+          103.2
+         ],
+         "13": [
+          109.4,
+          110.5,
+          109,
+          110
+         ],
+         "16": [
+          107.4,
+          107.8,
+          106.2,
+          106.8
+         ],
+         "21": [
+          113,
+          114.1,
+          112.6,
+          113.6
+         ],
+         "24": [
+          110.9,
+          111.3,
+          109.8,
+          110.4
+         ]
+        },
+        "tlines": [
+         {
+          "a": {
+           "i": 8,
+           "at": "low"
+          },
+          "b": {
+           "i": 16,
+           "at": "low"
+          },
+          "ext": 29,
+          "c": "g",
+          "label": "Trend line"
+         },
+         {
+          "a": {
+           "i": 5,
+           "at": "high"
+          },
+          "b": {
+           "i": 13,
+           "at": "high"
+          },
+          "ext": 29,
+          "c": "m",
+          "label": "Channel"
+         }
+        ],
+        "notes": [
+         {
+          "i": 8,
+          "at": "low",
+          "text": "1",
+          "dy": 8,
+          "arrow": false
+         },
+         {
+          "i": 16,
+          "at": "low",
+          "text": "2",
+          "dy": 8,
+          "arrow": false
+         },
+         {
+          "i": 24,
+          "at": "low",
+          "text": "3",
+          "dy": 8,
+          "arrow": false
+         }
+        ]
+       },
+       "cap": "Two lows draw the line. The third touch confirms it. The parallel line on top makes a channel."
+      },
+      {
+       "h": "When the line breaks",
+       "p": [
+        "A clean close through the trend line is an early warning that the trend is slowing or changing. It isn't a sell signal on its own. Combine it with a break of structure before acting.",
+        "Trend lines are a bit subjective: two traders might draw slightly different lines. Treat them as zones, like support and resistance."
+       ]
+      },
+      {
+       "h": "Tips for drawing them",
+       "p": [],
+       "table": {
+        "head": [
+         "Do",
+         "Don't"
+        ],
+        "rows": [
+         [
+          "Use clear, obvious swing points",
+          "Force a line through every wiggle"
+         ],
+         [
+          "Connect wicks or bodies, but be consistent",
+          "Redraw the line every time price breaks it"
+         ],
+         [
+          "Prefer lines with 3 or more touches",
+          "Trust a line that's very steep"
+         ]
+        ]
+       }
+      }
+     ],
+     "steps": [
+      "Find two clear higher lows (or lower highs in a downtrend).",
+      "Connect them and extend the line to the right.",
+      "Wait for a third touch to confirm it.",
+      "Optionally add a parallel line on the other side to make a channel."
+     ],
+     "mistake": "Drawing a line through any two points and treating it as gospel.",
+     "words": [
+      [
+       "Trend line",
+       "A sloping line connecting the lows of an uptrend or the highs of a downtrend."
+      ],
+      [
+       "Channel",
+       "Two parallel lines that price moves between."
+      ],
+      [
+       "Touch",
+       "When price comes back to a line and reacts."
+      ]
+     ],
+     "points": [
+      "Two points draw a trend line. A third confirms it.",
+      "A channel is a trend line plus a parallel line.",
+      "A break of the line is a warning, not a signal on its own."
+     ],
+     "try": [
+      "/replay",
+      "Draw trend lines in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "In an uptrend, a trend line connects…",
+       "a": [
+        "the higher lows",
+        "the highs",
+        "random candles"
+       ],
+       "c": 0
+      },
+      {
+       "q": "How many touches confirm a trend line?",
+       "a": [
+        "Three",
+        "One",
+        "Ten"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Price closes through the trend line. That's…",
+       "a": [
+        "an early warning the trend may be changing",
+        "a guaranteed reversal",
+        "meaningless"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "candle",
+      "task": "The trend line is drawn through two lows. Click the candle where price touches it for the third time.",
+      "answer": [
+       24
+      ],
+      "hint": "Follow the line to the right and find where price comes back down to it.",
+      "explain": "Price dipped to the line and bounced. That third touch confirms the trend line.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         100
+        ],
+        [
+         5,
+         106.4
+        ],
+        [
+         8,
+         103.2
+        ],
+        [
+         13,
+         110
+        ],
+        [
+         16,
+         106.8
+        ],
+        [
+         21,
+         113.6
+        ],
+        [
+         24,
+         110.4
+        ],
+        [
+         29,
+         117
+        ]
+       ],
+       "n": 30,
+       "seed": 191,
+       "noise": 0.4,
+       "wick": 0.4,
+       "set": {
+        "5": [
+         105.8,
+         106.9,
+         105.4,
+         106.4
+        ],
+        "8": [
+         103.6,
+         104,
+         102.6,
+         103.2
+        ],
+        "13": [
+         109.4,
+         110.5,
+         109,
+         110
+        ],
+        "16": [
+         107.4,
+         107.8,
+         106.2,
+         106.8
+        ],
+        "21": [
+         113,
+         114.1,
+         112.6,
+         113.6
+        ],
+        "24": [
+         110.9,
+         111.3,
+         109.8,
+         110.4
+        ]
+       },
+       "tlines": [
+        {
+         "a": {
+          "i": 8,
+          "at": "low"
+         },
+         "b": {
+          "i": 16,
+          "at": "low"
+         },
+         "ext": 29,
+         "c": "g",
+         "label": "Trend line"
+        }
+       ],
+       "reveal": {
+        "notes": [
+         {
+          "i": 24,
+          "at": "low",
+          "text": "Touch 3",
+          "c": "g"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "id": "double-tops-and-head-and-shoulders",
+     "title": "Double tops and head and shoulders",
+     "idea": "Double tops, double bottoms and head and shoulders are reversal patterns. They show a trend trying to continue, failing, and then breaking a key level called the neckline.",
+     "picture": "It's like a climber trying to get over a wall twice and failing both times. After the second try, they give up and head back down.",
+     "why": "These patterns give a clear line in the sand (the neckline), a clear stop (above the tops) and a rough target.",
+     "sections": [
+      {
+       "h": "Double top",
+       "p": [
+        "Price makes a high, pulls back, then rallies to roughly the same high again and fails. The low between the two tops is the neckline.",
+        "The pattern is only complete when a candle closes below the neckline. Until then, it's just two highs."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          6,
+          109.6
+         ],
+         [
+          10,
+          104.2
+         ],
+         [
+          15,
+          109.4
+         ],
+         [
+          18,
+          105
+         ],
+         [
+          19,
+          103.2
+         ],
+         [
+          24,
+          98
+         ]
+        ],
+        "n": 25,
+        "seed": 201,
+        "noise": 0.4,
+        "wick": 0.4,
+        "set": {
+         "6": [
+          108.8,
+          110.3,
+          108.4,
+          109.6
+         ],
+         "10": [
+          104.6,
+          105,
+          103.8,
+          104.2
+         ],
+         "15": [
+          109,
+          110.25,
+          108.6,
+          109.4
+         ],
+         "19": [
+          105,
+          105.2,
+          102.9,
+          103.2
+         ]
+        },
+        "lines": [
+         {
+          "y": 103.8,
+          "from": 6,
+          "to": 24,
+          "label": "Neckline",
+          "c": "k"
+         }
+        ],
+        "notes": [
+         {
+          "i": 6,
+          "at": "high",
+          "text": "Top 1"
+         },
+         {
+          "i": 15,
+          "at": "high",
+          "text": "Top 2"
+         },
+         {
+          "i": 19,
+          "at": "low",
+          "text": "Breaks the neckline",
+          "c": "r",
+          "dx": -110,
+          "dy": 70
+         }
+        ]
+       },
+       "cap": "Two tries at the same high, then a close below the neckline. A double bottom is the same, upside down."
+      },
+      {
+       "h": "Head and shoulders",
+       "p": [
+        "Three peaks: a high (left shoulder), a higher high (the head), then a lower high (right shoulder). The lows between them form the neckline.",
+        "The lower right shoulder shows buyers getting weaker. A close below the neckline completes the pattern."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          5,
+          108
+         ],
+         [
+          8,
+          104.2
+         ],
+         [
+          13,
+          113
+         ],
+         [
+          17,
+          104.4
+         ],
+         [
+          22,
+          108.4
+         ],
+         [
+          26,
+          104.6
+         ],
+         [
+          27,
+          102.6
+         ],
+         [
+          31,
+          97
+         ]
+        ],
+        "n": 32,
+        "seed": 202,
+        "noise": 0.4,
+        "wick": 0.4,
+        "set": {
+         "8": [
+          104.8,
+          105.2,
+          104,
+          104.2
+         ],
+         "17": [
+          105,
+          105.4,
+          104,
+          104.4
+         ],
+         "27": [
+          104.6,
+          104.8,
+          102.3,
+          102.6
+         ]
+        },
+        "lines": [
+         {
+          "y": 104,
+          "from": 5,
+          "to": 31,
+          "label": "Neckline",
+          "c": "k"
+         }
+        ],
+        "notes": [
+         {
+          "i": 5,
+          "at": "high",
+          "text": "Left shoulder"
+         },
+         {
+          "i": 13,
+          "at": "high",
+          "text": "Head"
+         },
+         {
+          "i": 22,
+          "at": "high",
+          "text": "Right shoulder"
+         }
+        ]
+       },
+       "cap": "Higher high, then a lower high, then a break of the neckline."
+      },
+      {
+       "h": "Trading them sensibly",
+       "p": [
+        "Many traders wait for the neckline to break, then for price to retest it from the other side, before entering. The stop goes above the last top or the right shoulder.",
+        "A rough target is the height of the pattern, measured down from the neckline. These patterns fail too, so treat the target as a guide, not a promise."
+       ]
+      }
+     ],
+     "steps": [
+      "Spot two equal highs (double top) or three peaks with a higher middle one (head and shoulders).",
+      "Draw the neckline through the low(s) between them.",
+      "Wait for a candle to close below the neckline.",
+      "Look for a retest of the neckline, with your stop above the last top."
+     ],
+     "mistake": "Selling the second top before the neckline breaks. Plenty of 'double tops' turn into breakouts.",
+     "words": [
+      [
+       "Neckline",
+       "The level the pattern has to break to be complete."
+      ],
+      [
+       "Double top / bottom",
+       "Two failed tries at the same high or low."
+      ],
+      [
+       "Head and shoulders",
+       "Three peaks with the middle one highest."
+      ]
+     ],
+     "points": [
+      "Reversal patterns show a trend failing.",
+      "They're only complete once price closes through the neckline.",
+      "Stop above the last top, and treat the target as a guide."
+     ],
+     "try": [
+      "/replay",
+      "Hunt for these patterns in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "When is a double top complete?",
+       "a": [
+        "When price closes below the neckline",
+        "As soon as the second top forms",
+        "When price makes a third top"
+       ],
+       "c": 0
+      },
+      {
+       "q": "In a head and shoulders, the head is…",
+       "a": [
+        "the highest peak, in the middle",
+        "the first peak",
+        "the neckline"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Where does the stop usually go on a double top trade?",
+       "a": [
+        "Above the tops",
+        "Below the neckline",
+        "At the entry"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "candle",
+      "task": "Click the first candle that closes below the neckline, completing the double top.",
+      "answer": [
+       19
+      ],
+      "hint": "Wicks don't count. Find the first body that finishes under the line.",
+      "explain": "That candle closed below the neckline, so the double top is complete.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         100
+        ],
+        [
+         6,
+         109.6
+        ],
+        [
+         10,
+         104.2
+        ],
+        [
+         15,
+         109.4
+        ],
+        [
+         18,
+         105
+        ],
+        [
+         19,
+         103.2
+        ],
+        [
+         24,
+         98
+        ]
+       ],
+       "n": 25,
+       "seed": 201,
+       "noise": 0.4,
+       "wick": 0.4,
+       "set": {
+        "6": [
+         108.8,
+         110.3,
+         108.4,
+         109.6
+        ],
+        "10": [
+         104.6,
+         105,
+         103.8,
+         104.2
+        ],
+        "15": [
+         109,
+         110.25,
+         108.6,
+         109.4
+        ],
+        "19": [
+         105,
+         105.2,
+         102.9,
+         103.2
+        ]
+       },
+       "lines": [
+        {
+         "y": 103.8,
+         "from": 6,
+         "to": 24,
+         "label": "Neckline",
+         "c": "k"
+        }
+       ],
+       "reveal": {
+        "notes": [
+         {
+          "i": 19,
+          "at": "low",
+          "text": "Neckline break",
+          "c": "r",
+          "dx": -110,
+          "dy": 70
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "id": "triangles-and-flags",
+     "title": "Triangles and flags",
+     "idea": "Triangles and flags are pauses in a trend. Price squeezes or drifts for a while, then usually carries on in the same direction.",
+     "picture": "It's like a runner stopping to catch their breath. They're not turning back, they're just resting before the next sprint.",
+     "why": "Spotting a pause helps you join a trend at a sensible point, instead of chasing it or calling the top too early.",
+     "sections": [
+      {
+       "h": "Flags",
+       "p": [
+        "A bull flag starts with a strong move up (the pole). Then price drifts slightly lower in a small, tidy channel (the flag). When price breaks out of the top of the flag, the trend often continues.",
+        "A bear flag is the same, upside down: a sharp drop, a small drift up, then another leg down."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          6,
+          112
+         ],
+         [
+          7,
+          111.2
+         ],
+         [
+          9,
+          109.8
+         ],
+         [
+          10,
+          110.6
+         ],
+         [
+          12,
+          109
+         ],
+         [
+          13,
+          109.8
+         ],
+         [
+          15,
+          108.6
+         ],
+         [
+          16,
+          111.4
+         ],
+         [
+          22,
+          120
+         ]
+        ],
+        "n": 23,
+        "seed": 211,
+        "noise": 0.3,
+        "wick": 0.4,
+        "bands": [
+         {
+          "from": 0,
+          "to": 6,
+          "label": "Pole",
+          "c": "g"
+         },
+         {
+          "from": 7,
+          "to": 15,
+          "label": "Flag",
+          "c": "hi"
+         },
+         {
+          "from": 16,
+          "to": 22,
+          "label": "Breakout",
+          "c": "g"
+         }
+        ]
+       },
+       "cap": "A strong move, a gentle drift, then the trend carries on."
+      },
+      {
+       "h": "Triangles",
+       "p": [
+        "In an ascending triangle, price keeps hitting the same high, but each dip stops a bit higher. Buyers are getting more eager. A break above the flat top often leads to a move up.",
+        "A descending triangle is the opposite. A symmetrical triangle has lower highs and higher lows, and can break either way."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          102
+         ],
+         [
+          3,
+          109.8
+         ],
+         [
+          6,
+          101.2
+         ],
+         [
+          10,
+          109.8
+         ],
+         [
+          13,
+          104.2
+         ],
+         [
+          16,
+          109.8
+         ],
+         [
+          18,
+          107.2
+         ],
+         [
+          20,
+          112.4
+         ],
+         [
+          24,
+          117
+         ]
+        ],
+        "n": 25,
+        "seed": 212,
+        "noise": 0.3,
+        "wick": 0.3,
+        "set": {
+         "3": [
+          109.2,
+          110.2,
+          109,
+          109.8
+         ],
+         "10": [
+          109.2,
+          110.2,
+          109,
+          109.8
+         ],
+         "16": [
+          109.2,
+          110.2,
+          109,
+          109.8
+         ],
+         "6": [
+          101.8,
+          102,
+          100.8,
+          101.2
+         ],
+         "13": [
+          104.8,
+          105,
+          103.8,
+          104.2
+         ],
+         "18": [
+          107.6,
+          107.8,
+          106.8,
+          107.2
+         ]
+        },
+        "lines": [
+         {
+          "y": 110.2,
+          "from": 3,
+          "to": 24,
+          "label": "Flat top",
+          "c": "k"
+         }
+        ],
+        "tlines": [
+         {
+          "a": {
+           "i": 6,
+           "at": "low"
+          },
+          "b": {
+           "i": 13,
+           "at": "low"
+          },
+          "ext": 20,
+          "c": "g"
+         }
+        ],
+        "notes": [
+         {
+          "i": 20,
+          "at": "high",
+          "text": "Breaks out",
+          "c": "g"
+         }
+        ]
+       },
+       "cap": "The same ceiling, with higher and higher floors. Something has to give."
+      },
+      {
+       "h": "Patterns work best with the trend",
+       "p": [
+        "Flags and triangles that point the same way as the bigger trend work far more often than ones that fight it. And as with every pattern, wait for the breakout candle to close, not just a wick."
+       ]
+      }
+     ],
+     "steps": [
+      "Check the trend first.",
+      "Spot the pause: a tidy drift (flag) or a squeeze (triangle).",
+      "Wait for a candle to close outside the pattern, in the trend's direction.",
+      "Put your stop on the other side of the pattern."
+     ],
+     "mistake": "Entering in the middle of the pattern, before it has broken out.",
+     "words": [
+      [
+       "Flag",
+       "A short, tidy drift against a strong move."
+      ],
+      [
+       "Ascending triangle",
+       "A flat top with rising lows."
+      ],
+      [
+       "Continuation pattern",
+       "A pause before the trend carries on."
+      ]
+     ],
+     "points": [
+      "Flags and triangles are usually pauses, not reversals.",
+      "Wait for a close outside the pattern.",
+      "They work best in the direction of the trend."
+     ],
+     "try": [
+      "/replay",
+      "Find flags in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "What is the 'pole' in a bull flag?",
+       "a": [
+        "The strong move up before the flag",
+        "The breakout",
+        "The stop loss"
+       ],
+       "c": 0
+      },
+      {
+       "q": "An ascending triangle has…",
+       "a": [
+        "a flat top and rising lows",
+        "a flat bottom and falling highs",
+        "no pattern at all"
+       ],
+       "c": 0
+      },
+      {
+       "q": "When should you act on a flag?",
+       "a": [
+        "When a candle closes outside it, with the trend",
+        "In the middle of the flag",
+        "Before the pole forms"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "Price shoots up, then drifts slightly lower in a small, tidy channel. What is this most likely to be?",
+      "options": [
+       "A bull flag: a pause before more upside",
+       "A double top",
+       "A head and shoulders"
+      ],
+      "answer": 0,
+      "hint": "A strong move, then a gentle drift the other way.",
+      "explain": "A sharp rise (the pole) followed by a tidy drift lower is a bull flag. Wait for a close above the flag before acting.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         100
+        ],
+        [
+         6,
+         112
+        ],
+        [
+         7,
+         111.2
+        ],
+        [
+         9,
+         109.8
+        ],
+        [
+         10,
+         110.6
+        ],
+        [
+         12,
+         109
+        ],
+        [
+         13,
+         109.8
+        ],
+        [
+         15,
+         108.6
+        ]
+       ],
+       "n": 16,
+       "pad": 5,
+       "seed": 211,
+       "noise": 0.3,
+       "wick": 0.4
+      }
+     }
+    },
+    {
+     "id": "breakouts-and-fakeouts",
+     "title": "Breakouts and fakeouts",
+     "idea": "A breakout is price moving through a level and carrying on. A fakeout is price poking through a level, then snapping back. Telling them apart is a big part of trading.",
+     "picture": "It's like someone stepping out of a queue. Sometimes they're leaving for good. Sometimes they just leaned out to look, and they're straight back in.",
+     "why": "Most levels break eventually, but many 'breaks' are fake. Chasing every one gets you caught on the wrong side again and again.",
+     "sections": [
+      {
+       "h": "What a fakeout looks like",
+       "p": [
+        "Price pushes above resistance, traders buy the 'breakout', and then the candle closes back below the level. Those buyers are now trapped, and their stop losses add fuel to the move down.",
+        "You might recognise this from the liquidity lesson: a fakeout is often a sweep."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          102
+         ],
+         [
+          3,
+          109.6
+         ],
+         [
+          6,
+          104
+         ],
+         [
+          9,
+          109.6
+         ],
+         [
+          12,
+          106
+         ],
+         [
+          13,
+          108.6
+         ],
+         [
+          14,
+          109.2
+         ],
+         [
+          20,
+          101
+         ]
+        ],
+        "n": 21,
+        "seed": 221,
+        "noise": 0.4,
+        "wick": 0.4,
+        "set": {
+         "3": [
+          109,
+          110.2,
+          108.6,
+          109.6
+         ],
+         "9": [
+          109,
+          110.1,
+          108.6,
+          109.6
+         ],
+         "14": [
+          108.6,
+          112.2,
+          108.4,
+          109.2
+         ]
+        },
+        "lines": [
+         {
+          "y": 110.2,
+          "from": 3,
+          "to": 20,
+          "label": "Resistance",
+          "c": "k"
+         }
+        ],
+        "notes": [
+         {
+          "i": 14,
+          "at": "high",
+          "text": "Pokes above, closes back below",
+          "c": "r",
+          "dy": 14
+         }
+        ]
+       },
+       "cap": "The breakout buyers got trapped. Price then fell hard."
+      },
+      {
+       "h": "What a real breakout looks like",
+       "p": [
+        "A real breakout usually closes firmly beyond the level, often with a big candle. Then price comes back to test the level from the other side, holds, and carries on."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          102
+         ],
+         [
+          3,
+          109.6
+         ],
+         [
+          6,
+          104
+         ],
+         [
+          9,
+          109.6
+         ],
+         [
+          12,
+          106
+         ],
+         [
+          13,
+          109
+         ],
+         [
+          14,
+          112.6
+         ],
+         [
+          16,
+          111.2
+         ],
+         [
+          17,
+          110.8
+         ],
+         [
+          23,
+          118
+         ]
+        ],
+        "n": 24,
+        "seed": 222,
+        "noise": 0.4,
+        "wick": 0.4,
+        "set": {
+         "3": [
+          109,
+          110.2,
+          108.6,
+          109.6
+         ],
+         "9": [
+          109,
+          110.1,
+          108.6,
+          109.6
+         ],
+         "14": [
+          109,
+          113,
+          108.8,
+          112.6
+         ],
+         "17": [
+          111.2,
+          111.6,
+          110.4,
+          110.8
+         ]
+        },
+        "lines": [
+         {
+          "y": 110.2,
+          "from": 3,
+          "to": 23,
+          "label": "Old resistance",
+          "c": "k"
+         }
+        ],
+        "notes": [
+         {
+          "i": 14,
+          "at": "high",
+          "text": "Closes well above",
+          "c": "g",
+          "dy": 14
+         },
+         {
+          "i": 17,
+          "at": "low",
+          "text": "Retest holds",
+          "c": "g"
+         }
+        ]
+       },
+       "cap": "Close above, come back, hold, carry on."
+      },
+      {
+       "h": "How to tell them apart",
+       "p": [],
+       "table": {
+        "head": [
+         "Fakeout",
+         "Real breakout"
+        ],
+        "rows": [
+         [
+          "Closes back inside the range",
+          "Closes clearly beyond the level"
+         ],
+         [
+          "Long wick through the level",
+          "Strong body through the level"
+         ],
+         [
+          "Against the bigger trend",
+          "With the bigger trend"
+         ],
+         [
+          "Often in quiet hours",
+          "Often in busy sessions or after news"
+         ]
+        ]
+       },
+       "after": "The safest approach: don't buy the break itself. Wait for the close, then the retest."
+      }
+     ],
+     "steps": [
+      "Mark the level.",
+      "When price breaks it, wait for the candle to close.",
+      "Closed back inside? Treat it as a possible fakeout.",
+      "Closed beyond? Wait for a retest that holds before entering."
+     ],
+     "mistake": "Buying the instant price pokes above a level, before the candle has even closed.",
+     "words": [
+      [
+       "Breakout",
+       "Price moving through a level and carrying on."
+      ],
+      [
+       "Fakeout",
+       "Price poking through a level, then snapping back."
+      ],
+      [
+       "Trapped traders",
+       "People caught on the wrong side of a fakeout."
+      ]
+     ],
+     "points": [
+      "Many breakouts are fake.",
+      "Wait for the candle to close, then for a retest.",
+      "A fakeout can be a trade the other way."
+     ],
+     "try": [
+      "/replay",
+      "Practise breakouts in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "Price pokes above resistance, then closes back below. That's…",
+       "a": [
+        "a fakeout",
+        "a confirmed breakout",
+        "a flag"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What often follows a real breakout?",
+       "a": [
+        "A retest of the level from the other side",
+        "Nothing",
+        "An immediate reversal"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What's the safest way to trade a breakout?",
+       "a": [
+        "Wait for the close and a retest",
+        "Buy the moment it breaks",
+        "Sell the break"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "candle",
+      "task": "Click the fakeout candle: the one that pokes above resistance but closes back below.",
+      "answer": [
+       14
+      ],
+      "hint": "Look for a long wick above the line, with the body still under it.",
+      "explain": "It traded above resistance, trapped the breakout buyers, then closed back below. Price fell straight after.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         102
+        ],
+        [
+         3,
+         109.6
+        ],
+        [
+         6,
+         104
+        ],
+        [
+         9,
+         109.6
+        ],
+        [
+         12,
+         106
+        ],
+        [
+         13,
+         108.6
+        ],
+        [
+         14,
+         109.2
+        ],
+        [
+         20,
+         101
+        ]
+       ],
+       "n": 21,
+       "seed": 221,
+       "noise": 0.4,
+       "wick": 0.4,
+       "set": {
+        "3": [
+         109,
+         110.2,
+         108.6,
+         109.6
+        ],
+        "9": [
+         109,
+         110.1,
+         108.6,
+         109.6
+        ],
+        "14": [
+         108.6,
+         112.2,
+         108.4,
+         109.2
+        ]
+       },
+       "lines": [
+        {
+         "y": 110.2,
+         "from": 3,
+         "to": 20,
+         "label": "Resistance",
+         "c": "k"
+        }
+       ],
+       "reveal": {
+        "notes": [
+         {
+          "i": 14,
+          "at": "high",
+          "text": "Fakeout",
+          "c": "r",
+          "dy": 14
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "id": "fibonacci",
+     "title": "Fibonacci retracements",
+     "idea": "Fibonacci retracements are levels drawn between a swing low and a swing high (or the other way round). Traders use them to guess how far a pullback might go before the trend carries on.",
+     "picture": "It's like a bouncing ball. After each bounce it doesn't come all the way back down, just part of the way. Fibonacci levels are common 'part of the way' points.",
+     "why": "Pullbacks often pause at the 50% or 61.8% levels. Combined with support or a fair value gap, they help you pick a better entry.",
+     "sections": [
+      {
+       "h": "The levels",
+       "p": [
+        "Draw from the swing low to the swing high in an uptrend. The tool marks the main levels: 23.6%, 38.2%, 50% and 61.8%. (50% isn't strictly a Fibonacci number, but everyone uses it.)",
+        "Shallow pullbacks often stop around 38.2%. Deeper ones often reach 50% to 61.8%. This is the same idea as premium and discount, with more lines."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          104
+         ],
+         [
+          3,
+          100.6
+         ],
+         [
+          14,
+          119.6
+         ],
+         [
+          20,
+          108.2
+         ],
+         [
+          21,
+          109
+         ],
+         [
+          28,
+          124
+         ]
+        ],
+        "n": 29,
+        "seed": 231,
+        "noise": 0.5,
+        "wick": 0.5,
+        "set": {
+         "3": [
+          101,
+          101.4,
+          100,
+          100.6
+         ],
+         "14": [
+          119,
+          120,
+          118.6,
+          119.6
+         ],
+         "20": [
+          108.8,
+          109.2,
+          107.5,
+          108.2
+         ]
+        },
+        "lines": [
+         {
+          "y": 115.28,
+          "from": 14,
+          "to": 28,
+          "label": "23.6%",
+          "c": "m"
+         },
+         {
+          "y": 112.36,
+          "from": 14,
+          "to": 28,
+          "label": "38.2%",
+          "c": "m"
+         },
+         {
+          "y": 110,
+          "from": 14,
+          "to": 28,
+          "label": "50%",
+          "c": "k"
+         },
+         {
+          "y": 107.64,
+          "from": 14,
+          "to": 28,
+          "label": "61.8%",
+          "c": "g"
+         }
+        ],
+        "notes": [
+         {
+          "i": 20,
+          "at": "low",
+          "text": "Bounces at 61.8%",
+          "c": "g"
+         }
+        ]
+       },
+       "cap": "The pullback stopped near 61.8%, then the trend carried on."
+      },
+      {
+       "h": "Work out a level by hand",
+       "p": [],
+       "example": [
+        "Swing low 100, swing high 120. The move is 20 points.",
+        "38.2% retracement: 120 − (20 × 0.382) = 112.36.",
+        "50%: 120 − 10 = 110.",
+        "61.8%: 120 − (20 × 0.618) = 107.64."
+       ],
+       "after": "In practice, the Fib tool in your charting app does this for you."
+      },
+      {
+       "h": "Don't rely on it alone",
+       "p": [
+        "Fibonacci levels are popular, so lots of traders watch them, which helps them work. But price can stop anywhere. They're strongest when they line up with something else: support, a fair value gap, or the discount zone in a trend."
+       ]
+      }
+     ],
+     "steps": [
+      "Find a clear swing low and swing high.",
+      "Draw the Fib tool from low to high (uptrend) or high to low (downtrend).",
+      "Watch the 50% to 61.8% area for a reaction.",
+      "Look for another reason there too, like support or a gap."
+     ],
+     "mistake": "Drawing Fib levels on tiny, unclear swings and expecting price to respect every line.",
+     "words": [
+      [
+       "Retracement",
+       "A pullback against the trend before it carries on."
+      ],
+      [
+       "Golden ratio",
+       "61.8%, the most watched Fibonacci level."
+      ],
+      [
+       "Confluence",
+       "Several reasons lining up at the same price."
+      ]
+     ],
+     "points": [
+      "Fib levels mark common pullback points.",
+      "50% to 61.8% is the most watched area.",
+      "Use them with other levels, not on their own."
+     ],
+     "try": [
+      "/replay",
+      "Practise pullbacks in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "Swing low 100, swing high 120. Where's the 50% retracement?",
+       "a": [
+        "110",
+        "105",
+        "115"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Which Fibonacci level is most watched?",
+       "a": [
+        "61.8%",
+        "10%",
+        "99%"
+       ],
+       "c": 0
+      },
+      {
+       "q": "When are Fib levels strongest?",
+       "a": [
+        "When they line up with other levels",
+        "On their own",
+        "On a 1-second chart"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "level",
+      "task": "The swing low (100) and swing high (120) are marked. Click where the 61.8% retracement level is.",
+      "answer": [
+       107,
+       108.3
+      ],
+      "hint": "61.8% of 20 points is about 12.4. Count down from the high.",
+      "explain": "120 − 12.36 = 107.64. That's the 61.8% level.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         104
+        ],
+        [
+         3,
+         100.6
+        ],
+        [
+         14,
+         119.6
+        ],
+        [
+         20,
+         112
+        ]
+       ],
+       "n": 21,
+       "seed": 232,
+       "noise": 0.5,
+       "wick": 0.5,
+       "set": {
+        "3": [
+         101,
+         101.4,
+         100,
+         100.6
+        ],
+        "14": [
+         119,
+         120,
+         118.6,
+         119.6
+        ]
+       },
+       "lines": [
+        {
+         "y": 120,
+         "from": 3,
+         "to": 20,
+         "label": "Swing high",
+         "c": "k"
+        },
+        {
+         "y": 100,
+         "from": 3,
+         "to": 20,
+         "label": "Swing low",
+         "c": "k"
+        }
+       ],
+       "reveal": {
+        "lines": [
+         {
+          "y": 107.64,
+          "from": 3,
+          "to": 20,
+          "label": "61.8%",
+          "c": "g"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "indicators",
+   "title": "Indicators",
+   "blurb": "Tools that do maths on price for you.",
+   "lessons": [
+    {
+     "id": "moving-averages",
+     "title": "Moving averages",
+     "idea": "A moving average is the average price over the last few candles, drawn as a smooth line. It shows the direction of the trend without all the noise.",
+     "picture": "It's like your average speed on a journey. Your speed jumps around all the time, but the average shows whether you're generally going fast or slow.",
+     "why": "Moving averages are the simplest way to see the trend at a glance, and many traders use them as moving support and resistance.",
+     "sections": [
+      {
+       "h": "Leading and lagging indicators",
+       "p": [
+        "Indicators are just maths done on price. Some try to warn you before a move (leading indicators, like RSI). Others confirm a move after it's started (lagging indicators, like moving averages).",
+        "Lagging indicators are slower but make fewer false calls. Leading ones are quicker but get it wrong more often. No indicator can see the future."
+       ]
+      },
+      {
+       "h": "Reading a moving average",
+       "p": [
+        "A 20-period moving average is the average close of the last 20 candles. When price stays above a rising average, the trend is up. When price falls below it and the line turns down, the trend may be changing.",
+        "In strong trends, price often pulls back to the average and bounces, like support that moves."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          25,
+          120
+         ],
+         [
+          32,
+          115
+         ],
+         [
+          40,
+          122
+         ],
+         [
+          59,
+          104
+         ]
+        ],
+        "n": 60,
+        "seed": 9,
+        "noise": 0.6,
+        "wick": 0.6,
+        "overlays": [
+         {
+          "type": "sma",
+          "len": 20,
+          "c": "h",
+          "label": "20 MA"
+         }
+        ],
+        "notes": [
+         {
+          "i": 35,
+          "at": "low",
+          "text": "Pulls back to the MA",
+          "c": "g",
+          "dy": 50,
+          "dx": -120,
+          "pos": "below"
+         },
+         {
+          "i": 44,
+          "at": "high",
+          "text": "Closes below: trend turning",
+          "c": "r",
+          "dx": 90,
+          "dy": 60,
+          "pos": "above"
+         }
+        ]
+       },
+       "cap": "Above the line and rising: uptrend. Below it and falling: downtrend."
+      },
+      {
+       "h": "Fast and slow averages",
+       "p": [
+        "Many traders use two: a fast one (like 20) and a slow one (like 50). When the fast crosses above the slow, it's a sign the trend is turning up. When it crosses below, the trend is turning down.",
+        "Because they lag, crossovers come late. They're better for confirming the trend than for timing an exact entry."
+       ],
+       "table": {
+        "head": [
+         "Type",
+         "What it does"
+        ],
+        "rows": [
+         [
+          "SMA (simple)",
+          "Treats every candle in the period the same"
+         ],
+         [
+          "EMA (exponential)",
+          "Gives more weight to recent candles, so it reacts faster"
+         ]
+        ]
+       }
+      }
+     ],
+     "steps": [
+      "Add a 20 and a 50 moving average to your chart.",
+      "Price above both, and both rising? Uptrend.",
+      "In an uptrend, watch for pullbacks to the average.",
+      "Use crossovers to confirm, not to time entries."
+     ],
+     "mistake": "Buying every time price touches the average, even when the average is flat and price is ranging.",
+     "words": [
+      [
+       "Moving average (MA)",
+       "The average price over a set number of candles."
+      ],
+      [
+       "Lagging indicator",
+       "Confirms a move after it starts."
+      ],
+      [
+       "Crossover",
+       "When a fast average crosses a slow one."
+      ]
+     ],
+     "points": [
+      "A moving average smooths out the noise.",
+      "Above a rising average: uptrend.",
+      "Averages lag, so use them to confirm, not predict."
+     ],
+     "try": [
+      "/replay",
+      "Practise reading trends in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "A 20-period moving average is…",
+       "a": [
+        "the average close of the last 20 candles",
+        "the highest price in 20 days",
+        "20% of the price"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Price is above a rising moving average. That suggests…",
+       "a": [
+        "an uptrend",
+        "a downtrend",
+        "a range"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Why are moving average crossovers often late?",
+       "a": [
+        "They're lagging indicators",
+        "They're broken",
+        "They only work on Fridays"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "Price has stayed above a rising 20 moving average for weeks, bouncing off it each time it pulls back. What does that suggest?",
+      "options": [
+       "A healthy uptrend",
+       "A downtrend",
+       "A range"
+      ],
+      "answer": 0,
+      "hint": "Which way is the average pointing, and which side is price on?",
+      "explain": "Price above a rising average, bouncing off it, is a classic healthy uptrend. Pullbacks to the average can be buying areas."
+     }
+    },
+    {
+     "id": "rsi",
+     "title": "RSI: overbought and oversold",
+     "idea": "RSI (relative strength index) measures how strong recent moves have been, on a scale from 0 to 100. Above 70 is called overbought. Below 30 is called oversold.",
+     "picture": "It's like a car's rev counter. Revving into the red doesn't mean the car will stop, but it does mean the engine is working very hard.",
+     "why": "RSI helps you spot when a move is stretched, and when momentum is fading. It's one of the most popular indicators in the world.",
+     "sections": [
+      {
+       "h": "Reading RSI",
+       "p": [
+        "RSI sits in a panel under the chart. When price rises fast, RSI climbs towards 100. When it falls fast, RSI drops towards 0.",
+        "Overbought doesn't mean 'sell now'. In a strong uptrend, RSI can stay above 70 for a long time. It means the move is stretched, so chasing it is risky."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          18,
+          118
+         ],
+         [
+          24,
+          112
+         ],
+         [
+          34,
+          100
+         ],
+         [
+          44,
+          104
+         ],
+         [
+          59,
+          112
+         ]
+        ],
+        "n": 60,
+        "seed": 5,
+        "noise": 0.5,
+        "wick": 0.5,
+        "sub": {
+         "type": "rsi",
+         "notes": [
+          {
+           "i": 14,
+           "text": "Overbought",
+           "c": "r",
+           "dy": 13
+          },
+          {
+           "i": 34,
+           "text": "Oversold",
+           "c": "g",
+           "dy": 72
+          }
+         ]
+        }
+       },
+       "cap": "RSI hit 100 near the top of the rally and dropped below 30 near the bottom of the fall."
+      },
+      {
+       "h": "How traders use it",
+       "p": [
+        "Some traders look for RSI to drop into oversold during an uptrend, then turn back up, as a sign the pullback is ending. Others use it to avoid chasing: if RSI is above 80, they wait for a pullback.",
+        "The default setting is 14 candles. You rarely need to change it."
+       ],
+       "table": {
+        "head": [
+         "RSI",
+         "What it means",
+         "What it doesn't mean"
+        ],
+        "rows": [
+         [
+          "Above 70",
+          "The move up is stretched",
+          "Price must fall now"
+         ],
+         [
+          "Below 30",
+          "The move down is stretched",
+          "Price must rise now"
+         ],
+         [
+          "Around 50",
+          "No strong momentum either way",
+          "Nothing to see"
+         ]
+        ]
+       }
+      }
+     ],
+     "steps": [
+      "Add RSI (14) under your chart.",
+      "Above 70 or below 30? The move is stretched.",
+      "In a trend, use oversold or overbought for pullback timing, with the trend.",
+      "Never trade RSI on its own."
+     ],
+     "mistake": "Selling every time RSI goes above 70 in a strong uptrend. That's how you fight the trend.",
+     "words": [
+      [
+       "RSI",
+       "Relative strength index: momentum on a 0 to 100 scale."
+      ],
+      [
+       "Overbought",
+       "RSI above 70. The move up is stretched."
+      ],
+      [
+       "Oversold",
+       "RSI below 30. The move down is stretched."
+      ]
+     ],
+     "points": [
+      "RSI measures momentum from 0 to 100.",
+      "Above 70 is overbought, below 30 is oversold.",
+      "Stretched isn't the same as finished."
+     ],
+     "try": [
+      "/replay",
+      "Practise spotting stretched moves in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "RSI is at 82. What does that tell you?",
+       "a": [
+        "The move up is stretched",
+        "Price must fall immediately",
+        "The market is closed"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What RSI level is usually called oversold?",
+       "a": [
+        "Below 30",
+        "Above 70",
+        "Exactly 50"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What's the default RSI setting?",
+       "a": [
+        "14",
+        "2",
+        "200"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "The market is in a strong uptrend and RSI has just hit 85. What's the most sensible reading?",
+      "options": [
+       "The move is stretched, so avoid chasing it",
+       "Sell now, it must reverse",
+       "RSI is broken"
+      ],
+      "answer": 0,
+      "hint": "Overbought means stretched, not finished.",
+      "explain": "In a strong trend, RSI can stay high for a long time. Chasing at 85 is risky, but shorting against the trend is riskier. Waiting for a pullback is the calm option."
+     }
+    },
+    {
+     "id": "macd",
+     "title": "MACD",
+     "idea": "MACD compares a fast moving average with a slow one to show momentum. When its two lines cross, momentum is shifting.",
+     "picture": "It's like comparing your speed this minute with your speed over the last ten. If you're suddenly faster than your average, you're speeding up.",
+     "why": "MACD helps you see whether a trend is gaining or losing strength, and it's built into almost every charting app.",
+     "sections": [
+      {
+       "h": "The parts of MACD",
+       "p": [
+        "The MACD line is the gap between a 12-period and a 26-period exponential moving average. The signal line is a 9-period average of the MACD line. The histogram (the bars) shows the gap between the two.",
+        "MACD crossing above the signal line suggests momentum is turning up. Crossing below suggests it's turning down."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          112
+         ],
+         [
+          36,
+          100
+         ],
+         [
+          50,
+          114
+         ],
+         [
+          59,
+          108
+         ]
+        ],
+        "n": 60,
+        "seed": 7,
+        "noise": 0.5,
+        "wick": 0.5,
+        "sub": {
+         "type": "macd",
+         "notes": [
+          {
+           "i": 38,
+           "text": "Cross up",
+           "c": "g",
+           "dy": 14
+          },
+          {
+           "i": 57,
+           "text": "Cross down",
+           "c": "r",
+           "dy": 14
+          }
+         ]
+        }
+       },
+       "cap": "The black line is MACD, the yellow line is the signal. Green bars: upward momentum. Red bars: downward."
+      },
+      {
+       "h": "Zero line and histogram",
+       "p": [
+        "When MACD is above zero, the fast average is above the slow one, which usually means an uptrend. Below zero usually means a downtrend.",
+        "Shrinking histogram bars mean momentum is fading, even if price is still moving the same way. That can be an early warning."
+       ]
+      },
+      {
+       "h": "Keep it in its place",
+       "p": [
+        "MACD is built from moving averages, so it lags. Crossovers in a choppy, sideways market produce lots of false signals. It works best for confirming the direction of a clear trend."
+       ]
+      }
+     ],
+     "steps": [
+      "Add MACD (12, 26, 9) under your chart.",
+      "Above zero: bias up. Below zero: bias down.",
+      "Watch crossovers in the direction of the trend.",
+      "Shrinking bars warn that momentum is fading."
+     ],
+     "mistake": "Taking every MACD crossover in a sideways market.",
+     "words": [
+      [
+       "MACD",
+       "Moving average convergence divergence: a momentum indicator."
+      ],
+      [
+       "Signal line",
+       "A slower average of the MACD line."
+      ],
+      [
+       "Histogram",
+       "Bars showing the gap between MACD and its signal line."
+      ]
+     ],
+     "points": [
+      "MACD compares fast and slow averages to show momentum.",
+      "Crossovers suggest momentum is shifting.",
+      "It lags, so use it to confirm trends."
+     ],
+     "try": [
+      "/replay",
+      "Practise reading momentum in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "MACD crosses above its signal line. That suggests…",
+       "a": [
+        "momentum turning up",
+        "momentum turning down",
+        "nothing"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What are the default MACD settings?",
+       "a": [
+        "12, 26, 9",
+        "1, 2, 3",
+        "50, 100, 200"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Where does MACD give lots of false signals?",
+       "a": [
+        "In sideways, choppy markets",
+        "In strong trends",
+        "On weekends"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "MACD is above zero, but the green histogram bars are getting smaller each candle. What does that suggest?",
+      "options": [
+       "Upward momentum is fading",
+       "Momentum is getting stronger",
+       "The trend has already reversed"
+      ],
+      "answer": 0,
+      "hint": "The bars show the gap between MACD and its signal.",
+      "explain": "Shrinking bars mean the gap is closing: the move up is losing steam. It's a warning, not a reversal on its own."
+     }
+    },
+    {
+     "id": "bollinger-bands",
+     "title": "Bollinger Bands",
+     "idea": "Bollinger Bands are three lines: a 20-period moving average in the middle, and a band above and below it. The bands widen when price is moving a lot and squeeze together when it's quiet.",
+     "picture": "It's like a lift's doors. When they're squeezed shut, it's calm. When they open wide, something's moving.",
+     "why": "The bands show you how much price is moving (volatility) at a glance, and quiet squeezes often come right before big moves.",
+     "sections": [
+      {
+       "h": "Squeeze, then expansion",
+       "p": [
+        "The outer bands sit two standard deviations from the average. You don't need the maths: just know that wide bands mean a busy market and narrow bands mean a quiet one.",
+        "Quiet periods don't last forever. A tight squeeze is often followed by a strong breakout, though the bands don't tell you which way."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          8,
+          106
+         ],
+         [
+          16,
+          101
+         ],
+         [
+          24,
+          104
+         ],
+         [
+          30,
+          102.6
+         ],
+         [
+          38,
+          103.2
+         ],
+         [
+          42,
+          102.8
+         ],
+         [
+          43,
+          104
+         ],
+         [
+          50,
+          111
+         ],
+         [
+          59,
+          109
+         ]
+        ],
+        "n": 60,
+        "seed": 241,
+        "noise": 0.35,
+        "wick": 0.35,
+        "overlays": [
+         {
+          "type": "bb",
+          "c": "m"
+         }
+        ],
+        "notes": [
+         {
+          "i": 37,
+          "at": "low",
+          "text": "Squeeze: bands narrow",
+          "c": "k",
+          "dy": 30
+         },
+         {
+          "i": 50,
+          "at": "high",
+          "text": "Breakout: bands widen",
+          "c": "g",
+          "dx": -40
+         }
+        ]
+       },
+       "cap": "The bands pinched together during the quiet spell, then blew open on the breakout."
+      },
+      {
+       "h": "Walking the bands",
+       "p": [
+        "In a strong trend, price can ride along the upper band (or lower band in a downtrend) for a long time. Touching the outer band isn't automatically a reversal signal.",
+        "In a range, though, the outer bands often act like the edges, and price tends to drift back to the middle line."
+       ],
+       "table": {
+        "head": [
+         "Market",
+         "What the bands often do"
+        ],
+        "rows": [
+         [
+          "Quiet",
+          "Squeeze together"
+         ],
+         [
+          "Trending",
+          "Price rides one band"
+         ],
+         [
+          "Ranging",
+          "Outer bands act as edges, middle line as a magnet"
+         ]
+        ]
+       }
+      }
+     ],
+     "steps": [
+      "Add Bollinger Bands (20, 2) to your chart.",
+      "Narrow bands? Expect a bigger move soon.",
+      "Wait for price to break out of the squeeze, ideally with the trend.",
+      "In a range, watch the outer bands as edges."
+     ],
+     "mistake": "Selling just because price touched the upper band in a strong uptrend.",
+     "words": [
+      [
+       "Bollinger Bands",
+       "A moving average with a band above and below, based on volatility."
+      ],
+      [
+       "Squeeze",
+       "When the bands get very narrow. A quiet market."
+      ],
+      [
+       "Volatility",
+       "How much price is moving."
+      ]
+     ],
+     "points": [
+      "Wide bands mean a busy market. Narrow bands mean a quiet one.",
+      "Squeezes often come before big moves.",
+      "In trends, price can ride a band for a long time."
+     ],
+     "try": [
+      "/replay",
+      "Spot quiet and busy periods in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "The bands squeeze very close together. What often comes next?",
+       "a": [
+        "A bigger move",
+        "The market closes",
+        "Nothing ever"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What's the middle line of Bollinger Bands?",
+       "a": [
+        "A 20-period moving average",
+        "The day's open",
+        "The spread"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Price keeps touching the upper band in a strong uptrend. That means…",
+       "a": [
+        "the trend is strong, not necessarily reversing",
+        "sell immediately",
+        "the bands are broken"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "The bands have been squeezing tighter for hours. What's the most sensible expectation?",
+      "options": [
+       "A bigger move is likely soon, direction unknown",
+       "Price will definitely go up",
+       "The market will stay quiet forever"
+      ],
+      "answer": 0,
+      "hint": "Do the bands tell you the direction?",
+      "explain": "Squeezes often come before big moves, but the bands don't say which way. Wait for the breakout, ideally in the direction of the trend.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         100
+        ],
+        [
+         8,
+         106
+        ],
+        [
+         16,
+         101
+        ],
+        [
+         24,
+         104
+        ],
+        [
+         30,
+         102.6
+        ],
+        [
+         38,
+         103.2
+        ],
+        [
+         42,
+         102.8
+        ]
+       ],
+       "n": 43,
+       "pad": 6,
+       "seed": 241,
+       "noise": 0.35,
+       "wick": 0.35,
+       "overlays": [
+        {
+         "type": "bb",
+         "c": "m"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "divergence",
+     "title": "Divergence",
+     "idea": "Divergence is when price and an indicator disagree. Price makes a higher high, but RSI makes a lower high. The move is still going, but with less strength behind it.",
+     "picture": "It's like a runner still moving forward, but each stride getting shorter. They haven't stopped yet, but they're tiring.",
+     "why": "Divergence is one of the best early warnings that a trend is running out of steam, especially at a key level.",
+     "sections": [
+      {
+       "h": "Bearish divergence",
+       "p": [
+        "Here, price makes a new high, slightly above the last one. But RSI, which measures momentum, makes a much lower high. The buyers pushed price up, but with far less force.",
+        "Shortly after, price rolls over."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          16,
+          114
+         ],
+         [
+          22,
+          108
+         ],
+         [
+          34,
+          115.2
+         ],
+         [
+          42,
+          108
+         ],
+         [
+          49,
+          104
+         ]
+        ],
+        "n": 50,
+        "seed": 1,
+        "noise": 0.5,
+        "wick": 0.5,
+        "path": [
+         {
+          "pts": [
+           {
+            "i": 16,
+            "at": "high"
+           },
+           {
+            "i": 35,
+            "at": "high"
+           }
+          ],
+          "c": "g"
+         }
+        ],
+        "notes": [
+         {
+          "i": 35,
+          "at": "high",
+          "text": "Higher high",
+          "c": "g",
+          "dy": 14
+         }
+        ],
+        "sub": {
+         "type": "rsi",
+         "notes": [
+          {
+           "i": 16,
+           "text": "RSI high",
+           "c": "k",
+           "dy": 13
+          },
+          {
+           "i": 35,
+           "text": "Lower RSI high",
+           "c": "r",
+           "dy": 13
+          }
+         ]
+        }
+       },
+       "cap": "Price: higher high. RSI: lower high. The trend is tiring."
+      },
+      {
+       "h": "The four types",
+       "p": [],
+       "table": {
+        "head": [
+         "Type",
+         "Price",
+         "Indicator",
+         "Suggests"
+        ],
+        "rows": [
+         [
+          "Bearish",
+          "Higher high",
+          "Lower high",
+          "Uptrend weakening"
+         ],
+         [
+          "Bullish",
+          "Lower low",
+          "Higher low",
+          "Downtrend weakening"
+         ],
+         [
+          "Hidden bullish",
+          "Higher low",
+          "Lower low",
+          "Uptrend likely to continue"
+         ],
+         [
+          "Hidden bearish",
+          "Lower high",
+          "Higher high",
+          "Downtrend likely to continue"
+         ]
+        ]
+       },
+       "after": "The first two are warnings of a possible reversal. The hidden ones suggest the trend will carry on."
+      },
+      {
+       "h": "Divergence can last",
+       "p": [
+        "Divergence can build for a long time before price actually turns, sometimes over several highs. Don't sell just because you see it. Wait for price to confirm: a break of structure or a close below a key level."
+       ]
+      }
+     ],
+     "steps": [
+      "Add RSI (or MACD) under your chart.",
+      "Compare the last two highs (or lows) on price and on the indicator.",
+      "If they disagree, that's divergence.",
+      "Wait for a break of structure before acting on it."
+     ],
+     "mistake": "Trading divergence on its own, without waiting for price to confirm.",
+     "words": [
+      [
+       "Divergence",
+       "Price and an indicator disagreeing."
+      ],
+      [
+       "Bearish divergence",
+       "Price makes a higher high, the indicator a lower high."
+      ],
+      [
+       "Bullish divergence",
+       "Price makes a lower low, the indicator a higher low."
+      ]
+     ],
+     "points": [
+      "Divergence means momentum is fading.",
+      "Bearish: higher high on price, lower high on RSI.",
+      "Wait for a break of structure to confirm."
+     ],
+     "try": [
+      "/replay",
+      "Look for divergence in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "Price makes a higher high, RSI makes a lower high. That's…",
+       "a": [
+        "bearish divergence",
+        "bullish divergence",
+        "a fair value gap"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What does divergence suggest?",
+       "a": [
+        "Momentum behind the move is fading",
+        "The trend is getting stronger",
+        "The market is closed"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What should you wait for before acting on divergence?",
+       "a": [
+        "A break of structure or a close below a key level",
+        "Nothing, act immediately",
+        "A news release"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "Price makes a lower low, but RSI makes a higher low at the same time. What kind of divergence is this?",
+      "options": [
+       "Bullish divergence",
+       "Bearish divergence",
+       "No divergence"
+      ],
+      "answer": 0,
+      "hint": "Which way is the move tiring?",
+      "explain": "Price pushed lower, but with less downward momentum. That's bullish divergence: the downtrend may be running out of steam."
+     }
+    }
+   ]
+  },
+  {
+   "id": "news-and-economy",
+   "title": "News and the economy",
+   "blurb": "What moves whole markets, and how to handle it.",
+   "lessons": [
+    {
+     "id": "trading-the-news",
+     "title": "Trading around the news",
+     "idea": "Big economic news, like inflation figures, the jobs report and interest rate decisions, can move markets more in a minute than in a whole day. Knowing when it's due keeps you out of trouble.",
+     "picture": "It's like a weather warning. You don't have to stay indoors, but you'd be silly to go sailing without checking it first.",
+     "why": "News spikes trigger stops on both sides, widen spreads and cause slippage. Many beginners lose money not from bad analysis, but from being in a trade when news hits.",
+     "sections": [
+      {
+       "h": "What a news spike looks like",
+       "p": [
+        "Before the release, price often goes quiet. The moment the number comes out, price can jump one way, then snap back the other, sometimes within the same candle.",
+        "Spreads widen and orders can fill at worse prices than you asked for. Stops on both sides get hit."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          13,
+          100.4
+         ],
+         [
+          14,
+          98.6
+         ],
+         [
+          15,
+          101.6
+         ],
+         [
+          16,
+          100.6
+         ],
+         [
+          24,
+          103
+         ]
+        ],
+        "n": 25,
+        "seed": 251,
+        "noise": 0.3,
+        "wick": 0.3,
+        "set": {
+         "14": [
+          100.4,
+          104.2,
+          96.6,
+          98.6
+         ]
+        },
+        "mark": {
+         "14": "focus"
+        },
+        "vlines": [
+         {
+          "i": 14,
+          "label": "CPI at 13:30"
+         }
+        ],
+        "notes": [
+         {
+          "i": 14,
+          "at": "low",
+          "text": "Up and down in seconds",
+          "c": "r",
+          "dx": 100,
+          "dy": 6
+         }
+        ]
+       },
+       "cap": "One candle, long wicks both ways: stops above and below got hit."
+      },
+      {
+       "h": "The big US releases",
+       "p": [
+        "US news moves almost every market, not just US ones. These are the ones to know, in UK time:"
+       ],
+       "table": {
+        "head": [
+         "Release",
+         "What it is",
+         "When (UK time)"
+        ],
+        "rows": [
+         [
+          "CPI",
+          "Inflation: how fast prices are rising",
+          "Monthly, usually 13:30"
+         ],
+         [
+          "NFP (jobs report)",
+          "How many jobs the US added",
+          "Usually the first Friday, 13:30"
+         ],
+         [
+          "FOMC",
+          "The US interest rate decision",
+          "8 times a year, usually 19:00"
+         ],
+         [
+          "Retail sales",
+          "How much shoppers spent",
+          "Monthly, usually 13:30"
+         ]
+        ]
+       },
+       "after": "When the US and UK clocks change on different weeks, these times can shift by an hour. The news calendar on this site shows them in your time zone."
+      },
+      {
+       "h": "A simple news plan",
+       "p": [
+        "Check the calendar every morning. Then pick a rule and stick to it. A common one: no new trades from 15 minutes before high-impact news until 15 minutes after.",
+        "If you already have a trade open, decide in advance: close it, take partial profit, or make sure your stop is somewhere you're happy with. Don't decide in the panic of the spike."
+       ]
+      }
+     ],
+     "steps": [
+      "Check the news calendar before every session.",
+      "Mark the high-impact releases.",
+      "Stay out from 15 minutes before until 15 minutes after.",
+      "Decide what to do with open trades before the news, not during it."
+     ],
+     "mistake": "Opening a trade a minute before CPI because the setup looked good.",
+     "words": [
+      [
+       "High-impact news",
+       "Releases that often move markets sharply, like CPI and NFP."
+      ],
+      [
+       "CPI",
+       "Consumer price index: a measure of inflation."
+      ],
+      [
+       "NFP",
+       "Non-farm payrolls: the monthly US jobs report."
+      ]
+     ],
+     "points": [
+      "Big news can move price wildly in seconds.",
+      "Check the calendar every day.",
+      "Stay out around high-impact releases unless news trading is your plan."
+     ],
+     "try": [
+      "/calendar",
+      "Check this week's news in the calendar"
+     ],
+     "quiz": [
+      {
+       "q": "What tends to happen to spreads during big news?",
+       "a": [
+        "They widen",
+        "They disappear",
+        "Nothing"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What is NFP?",
+       "a": [
+        "The monthly US jobs report",
+        "A type of candle",
+        "A prop firm"
+       ],
+       "c": 0
+      },
+      {
+       "q": "A common rule around high-impact news is…",
+       "a": [
+        "no new trades shortly before and after",
+        "double your size",
+        "only trade during the release"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "You have no trades open. CPI comes out in 5 minutes. What's the safest plan?",
+      "options": [
+       "Wait until the dust settles after the release",
+       "Jump in now so you don't miss the move",
+       "Place orders on both sides of the price"
+      ],
+      "answer": 0,
+      "hint": "What happens to spreads and wicks at the release?",
+      "explain": "The first minutes after big news are the wildest: wide spreads, slippage and wicks both ways. Waiting costs you nothing."
+     }
+    },
+    {
+     "id": "interest-rates",
+     "title": "Interest rates and central banks",
+     "idea": "Central banks set interest rates. Higher rates tend to make a currency more attractive, and lower rates less so. That's why rate decisions move markets so much.",
+     "picture": "It's like savings accounts. If one bank suddenly pays much more interest, money flows towards it. Currencies work in a similar way.",
+     "why": "Interest rates are one of the biggest long-term drivers of currencies, and they affect stocks, gold and crypto too.",
+     "sections": [
+      {
+       "h": "Who sets the rates",
+       "p": [],
+       "table": {
+        "head": [
+         "Central bank",
+         "Currency",
+         "Decides rates"
+        ],
+        "rows": [
+         [
+          "Federal Reserve (the Fed)",
+          "US dollar (USD)",
+          "8 times a year"
+         ],
+         [
+          "Bank of England",
+          "British pound (GBP)",
+          "8 times a year"
+         ],
+         [
+          "European Central Bank",
+          "Euro (EUR)",
+          "8 times a year"
+         ],
+         [
+          "Bank of Japan",
+          "Japanese yen (JPY)",
+          "8 times a year"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "Why rates move markets",
+       "p": [
+        "When a central bank raises rates, holding that currency earns more, so demand for it tends to rise. Higher rates also make borrowing more expensive, which can weigh on stock markets.",
+        "Central banks raise rates to cool inflation and cut them to support a weak economy. That's why inflation and jobs data matter so much: they hint at what the bank will do next."
+       ]
+      },
+      {
+       "h": "It's the surprise that matters",
+       "p": [
+        "Markets usually expect a decision in advance. If the bank does exactly what everyone expected, the reaction can be small. The big moves come from surprises: a bigger hike than expected, a cut nobody saw coming, or a change in tone about the future.",
+        "That's also why price sometimes moves the 'wrong' way. A rate rise that was smaller than hoped can make a currency fall."
+       ]
+      }
+     ],
+     "steps": [
+      "Know which central bank controls the currencies you trade.",
+      "Mark their decision dates on your calendar.",
+      "Notice what the market expects before the decision.",
+      "Stay careful around the decision and the press conference after it."
+     ],
+     "mistake": "Assuming 'rates up means currency up' every time, without checking what the market already expected.",
+     "words": [
+      [
+       "Central bank",
+       "The bank that sets a country's interest rates."
+      ],
+      [
+       "Rate hike / cut",
+       "Raising or lowering interest rates."
+      ],
+      [
+       "Hawkish / dovish",
+       "Leaning towards higher rates (hawkish) or lower rates (dovish)."
+      ]
+     ],
+     "points": [
+      "Central banks set interest rates.",
+      "Higher rates tend to support a currency.",
+      "Surprises move markets more than expected decisions."
+     ],
+     "try": [
+      "/calendar",
+      "See upcoming rate decisions in the news calendar"
+     ],
+     "quiz": [
+      {
+       "q": "Which bank sets interest rates for the British pound?",
+       "a": [
+        "The Bank of England",
+        "The Federal Reserve",
+        "The Bank of Japan"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Higher interest rates tend to make a currency…",
+       "a": [
+        "more attractive",
+        "less attractive",
+        "illegal"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What tends to cause the biggest moves on decision day?",
+       "a": [
+        "A surprise compared with what was expected",
+        "The exact expected decision",
+        "The weather"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "The Bank of England raises rates by more than anyone expected. What usually happens to the pound straight away?",
+      "options": [
+       "It tends to rise",
+       "It tends to fall",
+       "Nothing, rate decisions don't matter"
+      ],
+      "answer": 0,
+      "hint": "A bigger surprise hike makes holding pounds more attractive.",
+      "explain": "An unexpectedly big hike makes the pound more attractive, so it usually jumps. Expect volatility, and remember the press conference can change the mood again."
+     }
+    },
+    {
+     "id": "risk-on-risk-off",
+     "title": "Risk-on and risk-off",
+     "idea": "When investors feel confident, money flows into riskier things like stocks and crypto (risk-on). When they get scared, it flows into safer things like gold, the yen and government bonds (risk-off).",
+     "picture": "It's like the mood at a party. When everyone's relaxed, they're up dancing. When something goes wrong, they all head for the exits at once.",
+     "why": "Knowing the market's mood helps you understand why lots of different markets move together on the same day.",
+     "sections": [
+      {
+       "h": "What tends to move together",
+       "p": [],
+       "table": {
+        "head": [
+         "",
+         "Risk-on (confident)",
+         "Risk-off (scared)"
+        ],
+        "rows": [
+         [
+          "Stock indices",
+          "Tend to rise",
+          "Tend to fall"
+         ],
+         [
+          "Gold",
+          "Often flat or down",
+          "Tends to rise"
+         ],
+         [
+          "Japanese yen and Swiss franc",
+          "Tend to weaken",
+          "Tend to strengthen"
+         ],
+         [
+          "Australian dollar",
+          "Tends to strengthen",
+          "Tends to weaken"
+         ],
+         [
+          "Crypto",
+          "Tends to rise",
+          "Usually falls"
+         ]
+        ]
+       },
+       "after": "These are tendencies, not rules. Relationships can change, especially when one market has its own big news."
+      },
+      {
+       "h": "A risk-off day",
+       "p": [
+        "Something scary hits the headlines. Stock indices drop as investors sell. At the same time, gold rises as money looks for safety. Two very different markets, moving opposite ways for the same reason."
+       ],
+       "chart": {
+        "type": "panels",
+        "h": 260,
+        "panels": [
+         {
+          "title": "Stock index: sold off",
+          "keys": [
+           [
+            0,
+            112
+           ],
+           [
+            8,
+            112.6
+           ],
+           [
+            9,
+            109
+           ],
+           [
+            20,
+            100
+           ]
+          ],
+          "n": 21,
+          "seed": 261,
+          "noise": 0.4,
+          "wick": 0.4,
+          "vlines": [
+           {
+            "i": 9,
+            "label": "Bad news"
+           }
+          ]
+         },
+         {
+          "title": "Gold: bought for safety",
+          "keys": [
+           [
+            0,
+            100
+           ],
+           [
+            8,
+            99.6
+           ],
+           [
+            9,
+            103
+           ],
+           [
+            20,
+            111
+           ]
+          ],
+          "n": 21,
+          "seed": 262,
+          "noise": 0.4,
+          "wick": 0.4,
+          "vlines": [
+           {
+            "i": 9,
+            "label": "Bad news"
+           }
+          ]
+         }
+        ]
+       },
+       "cap": "Same news, opposite moves."
+      },
+      {
+       "h": "How to use it",
+       "p": [
+        "If you trade one market, glance at a couple of others before you start. If stocks are falling hard and gold is rising, the mood is risk-off, so buying a risky market is swimming against the tide.",
+        "It also explains surprises: your EUR/USD trade might move because of a stock market panic, not anything to do with Europe."
+       ]
+      }
+     ],
+     "steps": [
+      "Before trading, check a stock index and gold.",
+      "Stocks up, safe havens down? Risk-on.",
+      "Stocks down, safe havens up? Risk-off.",
+      "Be careful taking trades against the mood."
+     ],
+     "mistake": "Looking only at your own chart and being surprised when a global panic moves it.",
+     "words": [
+      [
+       "Risk-on",
+       "A confident market mood. Money flows to riskier assets."
+      ],
+      [
+       "Risk-off",
+       "A fearful mood. Money flows to safe havens."
+      ],
+      [
+       "Safe haven",
+       "Something people buy for safety, like gold or the yen."
+      ]
+     ],
+     "points": [
+      "Confidence: money goes into stocks and crypto.",
+      "Fear: money goes into gold, the yen and bonds.",
+      "Check the mood before you trade."
+     ],
+     "try": [
+      "/today",
+      "Check today's news on the Today page"
+     ],
+     "quiz": [
+      {
+       "q": "In a risk-off mood, gold tends to…",
+       "a": [
+        "rise",
+        "fall",
+        "stop trading"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Which of these is a safe haven?",
+       "a": [
+        "The Japanese yen",
+        "Small company stocks",
+        "A meme coin"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Stocks are rising and gold is falling. The mood is probably…",
+       "a": [
+        "risk-on",
+        "risk-off",
+        "closed"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "Shocking news hits the headlines and investors get scared. Which is more likely to rise?",
+      "options": [
+       "Gold and the Japanese yen",
+       "Small company stocks",
+       "Bitcoin"
+      ],
+      "answer": 0,
+      "hint": "Where does money go when people want safety?",
+      "explain": "In a risk-off panic, money flows to safe havens like gold and the yen, while stocks and crypto usually fall."
      }
     }
    ]
