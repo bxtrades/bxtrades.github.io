@@ -127,7 +127,14 @@ async def render(jobs):
             print("image", out)
         await b.close()
 
-jobs = [("og-quiz.jpg", QUIZ), ("og-clash-challenge.jpg", CHALLENGE), ("og-links.jpg", LINKS)]
+CERT = page("<p class='k'>Free trading course</p><h1 style='font-size:76px'>🎓 I passed <span class='hl'>Trading Made Simple</span></h1>"
+            "<p class='line'>45 short lessons and 8 level tests, from reading a candle to your own trading plan. All free.</p>"
+            "<div class='foot'><span class='cta'>Start the course ›</span><span class='url'>bxtrades.com/learn</span></div>")
+PLAN = page("<p class='k'>Free tool</p><h1 style='font-size:80px'>Build your <span class='hl'>trading plan</span> in 5 minutes</h1>"
+            "<p class='line'>Markets, setup, entry checklist, risk rules and when not to trade. Print it or use it in your journal.</p>"
+            "<div class='foot'><span class='cta'>Build mine ›</span><span class='url'>bxtrades.com/plan</span></div>")
+
+jobs = [("og-certificate.jpg", CERT), ("og-plan.jpg", PLAN), ("og-quiz.jpg", QUIZ), ("og-clash-challenge.jpg", CHALLENGE), ("og-links.jpg", LINKS)]
 os.makedirs(os.path.join(ROOT, "style"), exist_ok=True)
 for k, (slug, name, line) in STYLES.items():
     jobs.append((f"og-style-{slug}.jpg", style_card(name, line)))
@@ -140,4 +147,8 @@ open(os.path.join(ROOT, "challenge.html"), "w", encoding="utf-8").write(share_pa
     "/challenge", "⚔️ Candle Clash challenge: can you beat my call?",
     "One real NQ chart a day. Higher or lower? Make your call, then see who was right.",
     "og-clash-challenge.jpg", '"/clash" + location.search', "/clash"))
+open(os.path.join(ROOT, "certified.html"), "w", encoding="utf-8").write(share_page(
+    "/certified", "🎓 I passed Trading Made Simple, a free trading course",
+    "45 short lessons and 8 level tests, from reading a candle to your own trading plan. All free.",
+    "og-certificate.jpg", '"/learn/"', "/learn/"))
 asyncio.run(render(jobs))

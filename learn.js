@@ -85,6 +85,14 @@
       if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "course-done-" + id, title: "Course: lesson done", event: true });
     } else { again.hidden = false; }
   }
+  // Review pile: wrong answers come back on /review, about a day later (shared format with the level tests)
+  function bxReviewAdd(it) {
+    try {
+      var K = "bxt-review-v1", s = JSON.parse(localStorage.getItem(K)) || {}, k = it.l + "|" + it.q, due = Date.now() + 20 * 3600e3;
+      if (!s[k]) s[k] = { q: it.q, a: it.a, c: it.c, l: it.l, t: it.t, box: 0, due: due }; else { s[k].box = 0; s[k].due = due; }
+      localStorage.setItem(K, JSON.stringify(s));
+    } catch (e) {}
+  }
   var asked = {};  // first try only, once per page view
   qsEls.forEach(function (q, qi) {
     var c = +q.dataset.c, f = q.querySelector(".qz-f");
@@ -97,6 +105,8 @@
         q.querySelectorAll(".qz-o").forEach(function (x) { x.setAttribute("aria-disabled", "true"); });
         f.textContent = ok ? "✓ Right" : "✗ Not quite. The answer is: " + right.textContent;
         check();
+        if (!ok) bxReviewAdd({ q: q.querySelector(".qz-t").textContent.replace(/^\d+\.\s*/, ""), a: [].map.call(q.querySelectorAll(".qz-o"), function (x) { return x.textContent; }),
+          c: c, l: id, t: ((document.querySelector("main h1") || {}).textContent || "").trim() });
         // How everyone else did on this question (shown once 10+ people have answered it)
         if (window.BXStats && !asked[qi]) {
           asked[qi] = 1;

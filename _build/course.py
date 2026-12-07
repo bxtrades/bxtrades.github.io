@@ -97,7 +97,7 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free beginner trading course in {TOTAL} short lessons: candlesticks, timeframes, support and resistance, liquidity, fair value gaps, sessions, risk to reward and leverage.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    scripts='<script src="/learn.js?v=4"></script>'))
+    scripts='<script src="/learn.js?v=5"></script>'))
 
 # ---------- lesson pages ----------
 for i, le in enumerate(flat):
@@ -205,7 +205,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        scripts='<script src="/learn.js?v=4"></script>'))
+        scripts='<script src="/learn.js?v=5"></script>'))
 
 # Remove pages for lessons that no longer exist
 for f in os.listdir(os.path.join(ROOT, "learn")):
@@ -217,7 +217,7 @@ for li, lv in enumerate(C["levels"]):
     lv_lessons = [x for x in flat if x["level"] is lv]
     qs = [{"q": q["q"], "a": q["a"], "c": q["c"], "l": x["id"], "t": x["title"]} for x in lv_lessons for q in x.get("quiz", [])]
     nxt_lv = C["levels"][li + 1] if li + 1 < len(C["levels"]) else None
-    data = json.dumps({"id": lv["id"], "n": li + 1, "title": lv["title"], "qs": qs,
+    data = json.dumps({"id": lv["id"], "n": li + 1, "title": lv["title"], "qs": qs, "levels": [x["id"] for x in C["levels"]],
                        "next": ({"id": nxt_lv["id"], "n": li + 2, "title": nxt_lv["title"], "first": [x for x in flat if x["level"] is nxt_lv][0]["id"]} if nxt_lv else None)}, ensure_ascii=False)
     tmain = f'''  <main class="page tst" id="main">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">Level {li + 1} test</li></ol></nav>

@@ -96,8 +96,8 @@
   var exp = document.querySelector(".nav-explore");
   if (exp) {
     var COLS = [
-      ["Start here", [["/quiz", "What kind of trader are you?"], ["/today", "Today's market brief"], ["/learn/", "Free course"], ["/glossary", "Glossary"], ["/cheatsheet", "Cheat sheet"]]],
-      ["Plan a trade", [["/risk", "Risk calculator"], ["/calendar", "News calendar"], ["/sessions", "Session clock"]]],
+      ["Start here", [["/quiz", "What kind of trader are you?"], ["/today", "Today's market brief"], ["/learn/", "Free course"], ["/review", "Review my mistakes"], ["/glossary", "Glossary"], ["/cheatsheet", "Cheat sheet"]]],
+      ["Plan a trade", [["/plan", "Trading plan builder"], ["/risk", "Risk calculator"], ["/calendar", "News calendar"], ["/sessions", "Session clock"]]],
       ["Practise and review", [["/replay", "Replay simulator"], ["/clash", "Candle Clash"], ["/journal", "Trade journal"], ["/backtests", "Backtest examples"]]],
       ["Prop firm evals", [["/tracker", "Eval tracker"], ["/prop-calculator", "Prop firm calculator"], ["/simulator", "Pass simulator"]]],
       ["Community", [["https://discord.gg/6UCdDEGptX", "BX Trading Floor Discord"], ["/community", "Community"], ["/videos", "Videos"], ["https://www.tiktok.com/@bxtrades_", "TikTok"], ["/#faq", "FAQ"]]]
@@ -192,7 +192,7 @@
 })();
 
 // Optional accounts (sign in to save progress across devices): see /account.js.
-(function () { var s = document.createElement("script"); s.src = "/account.js?v=5"; s.defer = true; document.head.appendChild(s); })();
+(function () { var s = document.createElement("script"); s.src = "/account.js?v=6"; s.defer = true; document.head.appendChild(s); })();
 
 // Result numbers roll to their new value when you change an input (risk calculator, eval simulator),
 // so you can feel the result change. Always ends on the exact text the tool wrote.
@@ -242,7 +242,7 @@
 
   function load() {
     if (data) return Promise.resolve(data);
-    return fetch("/data/search.json?v=4").then(function (r) { return r.json(); }).then(function (j) { data = j; return j; });
+    return fetch("/data/search.json?v=5").then(function (r) { return r.json(); }).then(function (j) { data = j; return j; });
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function score(e, q, words) {
@@ -341,10 +341,11 @@
     "prop-calculator": ["Prop calculator", "How many contracts your eval allows."],
     simulator: ["Pass simulator", "Your odds of passing, from 10,000 tries."],
     learn: ["Free course", "Short lessons with charts and drills."],
+    plan: ["Trading plan", "Write your rules down before you trade."],
     glossary: ["Glossary", "Every trading word in plain English."]
   };
   var NEXT = {
-    "/risk": ["journal", "calendar"], "/journal": ["replay", "risk"], "/replay": ["journal", "clash"],
+    "/risk": ["journal", "calendar"], "/plan": ["journal", "risk"], "/journal": ["replay", "risk"], "/replay": ["journal", "clash"],
     "/clash": ["replay", "learn"], "/today": ["calendar", "risk"], "/calendar": ["today", "sessions"],
     "/sessions": ["calendar", "today"], "/tracker": ["prop-calculator", "simulator"],
     "/prop-calculator": ["simulator", "tracker"], "/simulator": ["tracker", "risk"],
@@ -380,6 +381,9 @@
     var journal = get("bxt-journal-v1", []); if (!Array.isArray(journal)) journal = [];
     var lessons = Object.keys(course).length, days = Object.keys(daily).length;
     var tst = get("bxt-tests-v1", {}) || {}, tests = Object.keys(tst).filter(function (k) { return tst[k] >= 80; }).length;
+    var rv = get("bxt-review-v1", {}) || {}, mast = rv._m || 0, now = Date.now();
+    var due = Object.keys(rv).filter(function (k) { return k.charAt(0) !== "_" && rv[k].due <= now; }).length;
+    var pl = get("bxt-plan-v1", null), planDone = !!(pl && pl.setup && pl.markets && pl.markets.length);
     var right = Object.keys(daily).filter(function (k) { return daily[k] && daily[k].correct; }).length;
     var rows = [
       ["Lessons finished", lessons, lessons * 30, "30 each"],
@@ -387,11 +391,13 @@
       ["Clash practice rounds", Math.min(prac, 50), Math.min(prac, 50) * 2, "2 each, up to 50"],
       ["Trades in your journal", Math.min(journal.length, 100), Math.min(journal.length, 100) * 5, "5 each, up to 100"],
       ["Trader style quiz", get("bxt-trader-type", null) ? 1 : 0, get("bxt-trader-type", null) ? 20 : 0, "20 once"],
-      ["Level tests passed", tests, tests * 50, "50 each"]
+      ["Level tests passed", tests, tests * 50, "50 each"],
+      ["Mistakes mastered", mast, mast * 5, "5 each"],
+      ["Trading plan written", planDone ? 1 : 0, planDone ? 30 : 0, "30 once"]
     ];
     var xp = rows.reduce(function (s, r) { return s + r[2]; }, 0), lv = 0;
     while (lv + 1 < LEVELS.length && xp >= LEVELS[lv + 1][0]) lv++;
-    return { xp: xp, lv: lv, rows: rows, playedToday: !!daily[todayKey()], course: course, quiz: !!get("bxt-trader-type", null), journal: journal.length };
+    return { xp: xp, lv: lv, rows: rows, playedToday: !!daily[todayKey()], course: course, quiz: !!get("bxt-trader-type", null), journal: journal.length, due: due, plan: planDone };
   }
 
   var chip = document.createElement("button");
@@ -411,6 +417,7 @@
   }
   function nextStep(s) {
     if (!s.playedToday) return ["/clash", "Play today's Candle Clash", "+15 XP, +10 more if you're right"];
+    if (s.due) return ["/review", "Review " + s.due + " mistake" + (s.due === 1 ? "" : "s"), "+5 XP for each one you master"];
     if (lessons) {
       var tt = (get("bxt-trader-type", {}) || {}).t, path = window.BX_PATHS && BX_PATHS[tt], T = {};
       lessons.forEach(function (x) { T[x[0]] = x[1]; });
@@ -419,6 +426,7 @@
       var l = lessons.filter(function (x) { return !s.course[x[0]]; })[0]; if (l) return ["/learn/" + l[0], "Next lesson: " + l[1], "+30 XP when you pass its quiz"];
     }
     if (!s.quiz) return ["/quiz", "Take the trader style quiz", "+20 XP, takes a minute"];
+    if (!s.plan && Object.keys(s.course).length >= 5) return ["/plan", "Write your trading plan", "+30 XP, takes 5 minutes"];
     if (s.journal < 100) return ["/journal", "Log a trade in your journal", "+5 XP per trade"];
     return ["/replay", "Practise in the replay simulator", "Keep your skills sharp"];
   }
@@ -464,7 +472,7 @@
   }
   checkUp();
   // Update straight away when a tool saves progress on this page, or another tab does
-  var WATCH = ["bxt-course-v1", "daily-direction-v1", "bxt-journal-v1", "bxt-trader-type", "bxt-tests-v1"], timer = null;
+  var WATCH = ["bxt-course-v1", "daily-direction-v1", "bxt-journal-v1", "bxt-trader-type", "bxt-tests-v1", "bxt-review-v1", "bxt-plan-v1"], timer = null;
   var rawSet = Storage.prototype.setItem;
   Storage.prototype.setItem = function (k, v) { rawSet.apply(this, arguments); if (this === localStorage && WATCH.indexOf(k) > -1) { clearTimeout(timer); timer = setTimeout(checkUp, 300); } };
   window.addEventListener("storage", function (e) { if (WATCH.indexOf(e.key) > -1) checkUp(); });
@@ -696,4 +704,21 @@ window.BX_PATHS = {
     var tile = document.getElementById("lt-" + a.dataset.test);
     if (tile && best >= 80) tile.classList.add("tested");
   });
+})();
+
+// ----- Course page: mistakes ready to review, and the certificate -----
+(function () {
+  var main = document.querySelector("main.course"), anchor = main && (document.getElementById("your-path") || main.querySelector(".lts-h"));
+  if (!anchor) return;
+  var rv = {}, t = {}; try { rv = JSON.parse(localStorage.getItem("bxt-review-v1")) || {}; t = JSON.parse(localStorage.getItem("bxt-tests-v1")) || {}; } catch (e) {}
+  var now = Date.now(), keys = Object.keys(rv).filter(function (k) { return k.charAt(0) !== "_"; }), due = keys.filter(function (k) { return rv[k].due <= now; }).length;
+  if (keys.length) {
+    var a = document.createElement("a"); a.className = "lv-review"; a.href = "/review";
+    a.innerHTML = due ? "🔁 " + due + " mistake" + (due === 1 ? "" : "s") + " ready to review <span>· a few minutes ›</span>" : "🔁 Review my mistakes <span>· " + keys.length + " in your pile, next one due soon ›</span>";
+    anchor.parentNode.insertBefore(a, anchor);
+  }
+  var passed = Object.keys(t).filter(function (k) { return t[k] >= 80; }).length, total = document.querySelectorAll(".lv-test").length || 8;
+  var c = document.createElement("a"); c.className = "lv-review lv-cert"; c.href = "/certificate";
+  c.innerHTML = passed >= total ? "🎓 Your certificate is ready <span>· download and share it ›</span>" : "🎓 Course certificate <span>· pass all " + total + " level tests to unlock it (" + passed + " of " + total + " so far) ›</span>";
+  var note = main.querySelector(".c-note"); main.insertBefore(c, note || null);
 })();

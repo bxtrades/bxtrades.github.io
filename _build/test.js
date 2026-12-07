@@ -6,6 +6,14 @@
   var KEY = "bxt-tests-v1", N = Math.min(10, T.qs.length), PASS = Math.ceil(N * 0.8);
   var picked = [], i = 0, right = 0, missed = [];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  // Review pile: wrong answers come back on /review, about a day later (shared format with the level tests)
+  function bxReviewAdd(it) {
+    try {
+      var K = "bxt-review-v1", s = JSON.parse(localStorage.getItem(K)) || {}, k = it.l + "|" + it.q, due = Date.now() + 20 * 3600e3;
+      if (!s[k]) s[k] = { q: it.q, a: it.a, c: it.c, l: it.l, t: it.t, box: 0, due: due }; else { s[k].box = 0; s[k].due = due; }
+      localStorage.setItem(K, JSON.stringify(s));
+    } catch (e) {}
+  }
   function store() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function shuffle(a) { for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
 
@@ -41,7 +49,7 @@
       var b = e.target.closest("button"); if (!b || opts.dataset.done) return;
       opts.dataset.done = "1";
       var k = +b.dataset.k, ok = k === q.c;
-      if (ok) right++; else missed.push(q);
+      if (ok) right++; else { missed.push(q); bxReviewAdd(q); }
       opts.querySelectorAll("button").forEach(function (x, j) { x.disabled = true; if (j === q.c) x.classList.add("ok"); });
       if (!ok) b.classList.add("bad");
       f.innerHTML = ok ? "✓ Right" : "✗ Not quite. It's: <b>" + esc(q.a[q.c]) + '</b> <a href="/learn/' + q.l + '">Lesson ›</a>';
@@ -61,7 +69,8 @@
       '<div class="tst-res ' + (passed ? "pass" : "fail") + '"><p class="tst-big">' + right + "<span>/" + N + "</span></p>" +
       "<h2>" + (passed ? (right === N ? "Perfect score! Level " + T.n + " passed." : "Passed! Level " + T.n + " done.") : "Not quite. You need " + PASS + " to pass.") + "</h2>" +
       "<p>" + (passed ? (firstPass ? "+50 XP. " : "") + (T.next ? "On to Level " + T.next.n + ": " + esc(T.next.title) + "." : "That's the whole course. Brilliant work.") : "Have another look at the lessons below, then try again. You'll get different questions.") + "</p></div>" +
-      (missed.length ? '<div class="tst-miss"><h3>Worth another look</h3><ul>' + Object.keys(lessons).map(function (id) { return '<li><a href="/learn/' + id + '">' + esc(lessons[id]) + " ›</a></li>"; }).join("") + "</ul></div>" : "") +
+      (missed.length ? '<div class="tst-miss"><h3>Worth another look</h3><ul>' + Object.keys(lessons).map(function (id) { return '<li><a href="/learn/' + id + '">' + esc(lessons[id]) + " ›</a></li>"; }).join("") + '</ul><p class="tst-rev">The ' + (missed.length === 1 ? "question you missed is" : missed.length + " questions you missed are") + ' in your <a href="/review">review pile</a>. They\'ll come back tomorrow so they stick.</p></div>' : "") +
+      (passed && (function () { var all = store(); return (T.levels || []).every(function (id) { return all[id] >= 80; }); })() ? '<a class="l-test" href="/certificate"><span>Every level passed</span><b>🎓 Get your certificate ›</b><small>Download it with your name on, and share it</small></a>' : "") +
       '<div class="tst-acts">' +
       (passed && T.next ? '<a class="tst-go" href="/learn/' + T.next.first + '">Start Level ' + T.next.n + " ›</a>" : "") +
       '<button type="button" class="tst-again" id="tst-again">' + (passed ? "Try for a better score" : "Try again") + "</button>" +

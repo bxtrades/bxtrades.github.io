@@ -5,7 +5,7 @@ Each entry: t = title, d = short description, u = link, k = kind (Tool, Lesson, 
 import glob, html, json, re, pathlib
 
 SKIP = {"404.html", "bio-banner.html", "live-banner.html", "new-home.html", "links.html"}
-TOOLS = {"quiz", "risk", "today", "calendar", "sessions", "replay", "journal", "clash", "tracker",
+TOOLS = {"plan", "review", "certificate", "quiz", "risk", "today", "calendar", "sessions", "replay", "journal", "clash", "tracker",
          "prop-calculator", "simulator", "cheatsheet", "backtests", "glossary", "tools"}
 
 def clean(s):
