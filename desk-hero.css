@@ -267,3 +267,5 @@
 /* The live strip repeats the Today screen, so on big screens it only shows if the 3D desk couldn't load */
 @media(min-width:901px){body.desk-ok .live-strip{display:none!important}}
 @media(max-width:520px){.hero-tabs{gap:.7rem}.hero-tabs button{min-width:0;font-size:.82rem;padding-left:.15rem;padding-right:.15rem}#bx-desk{height:min(78vw,400px)!important}}
+/* Hero text sits a little higher than the middle, in line with the top of the screen */
+@media(min-width:901px){.hero.simple .hero-content{align-self:start;margin-top:clamp(2rem,5vw,5rem)}}
