@@ -221,3 +221,107 @@
     obs.observe(el, { childList: true, characterData: true, subtree: true });
   });
 })();
+
+// ----- Site search: a magnifier in the top bar (or press "/") searches every tool, lesson and glossary term -----
+(function () {
+  var bar = document.querySelector(".topbar .bar");
+  if (!bar) return;
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "srch-btn"; btn.setAttribute("aria-label", "Search the site"); btn.title = "Search (/)";
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  var theme = bar.querySelector(".theme-btn");
+  theme ? bar.insertBefore(btn, theme) : bar.appendChild(btn);
+
+  var box = document.createElement("div");
+  box.className = "srch"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Search");
+  box.innerHTML = '<div class="srch-in"><div class="srch-top"><input type="search" placeholder="Search tools, lessons and terms" aria-label="Search" autocomplete="off"><button type="button" class="srch-x">Close</button></div><ul class="srch-res" role="listbox"></ul><p class="srch-tip"></p></div>';
+  document.body.appendChild(box);
+  var input = box.querySelector("input"), list = box.querySelector(".srch-res"), tip = box.querySelector(".srch-tip");
+  var data = null, sel = 0, items = [];
+  var POPULAR = ["/risk", "/learn/", "/today", "/calendar", "/journal", "/clash"];
+
+  function load() {
+    if (data) return Promise.resolve(data);
+    return fetch("/data/search.json?v=1").then(function (r) { return r.json(); }).then(function (j) { data = j; return j; });
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function score(e, q, words) {
+    var t = e.t.toLowerCase(), d = e.d.toLowerCase(), s = 0;
+    if (t === q) s += 100; else if (t.indexOf(q) === 0) s += 60; else if (t.indexOf(q) > -1) s += 40;
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (t.indexOf(w) > -1) s += 12; else if (d.indexOf(w) > -1) s += 4; else return 0;
+    }
+    if (e.k === "Tool") s += 3;
+    return s;
+  }
+  function render() {
+    var q = input.value.trim().toLowerCase();
+    if (!data) { list.innerHTML = ""; tip.textContent = "Loading…"; return; }
+    if (!q) {
+      items = POPULAR.map(function (u) { return data.filter(function (e) { return e.u === u; })[0]; }).filter(Boolean);
+      tip.textContent = "Popular. Try “risk”, “FVG” or “CPI”.";
+    } else {
+      var words = q.split(/\s+/);
+      items = data.map(function (e) { return [score(e, q, words), e]; }).filter(function (x) { return x[0] > 0; })
+        .sort(function (a, b) { return b[0] - a[0]; }).slice(0, 8).map(function (x) { return x[1]; });
+      tip.textContent = items.length ? "" : "Nothing matches that. Try a shorter word.";
+    }
+    sel = 0;
+    list.innerHTML = items.map(function (e, i) {
+      return '<li role="option"' + (i === 0 ? ' aria-selected="true"' : "") + '><a href="' + esc(e.u) + '"><span class="srch-k">' + esc(e.k) + "</span><b>" + esc(e.t) + "</b><small>" + esc(e.d) + "</small></a></li>";
+    }).join("");
+  }
+  function mark() { [].forEach.call(list.children, function (li, i) { li.setAttribute("aria-selected", i === sel ? "true" : "false"); if (i === sel) li.scrollIntoView({ block: "nearest" }); }); }
+  function open() {
+    box.hidden = false; document.body.classList.add("srch-open"); input.value = ""; render();
+    load().then(render).catch(function () { tip.textContent = "Search couldn't load. Check your connection."; });
+    setTimeout(function () { input.focus(); }, 20);
+    if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "search-open", title: "Search opened", event: true });
+  }
+  function close() { box.hidden = true; document.body.classList.remove("srch-open"); btn.focus(); }
+  btn.addEventListener("click", open);
+  box.querySelector(".srch-x").addEventListener("click", close);
+  box.addEventListener("click", function (e) { if (e.target === box) close(); });
+  input.addEventListener("input", render);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown") { sel = Math.min(sel + 1, items.length - 1); mark(); e.preventDefault(); }
+    else if (e.key === "ArrowUp") { sel = Math.max(sel - 1, 0); mark(); e.preventDefault(); }
+    else if (e.key === "Enter" && items[sel]) { location.href = items[sel].u; }
+    else if (e.key === "Escape") close();
+  });
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (e.key === "/" && box.hidden && tag !== "input" && tag !== "textarea" && tag !== "select" && !e.target.isContentEditable) { e.preventDefault(); open(); }
+    else if (e.key === "Escape" && !box.hidden) close();
+  });
+})();
+
+// ----- Phone tab bar: Home, Tools, Learn, Clash, Discord, always one tap away (phones only, not on /links) -----
+(function () {
+  var path = location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/") || "/";
+  if (path === "/links" || !document.querySelector(".topbar")) return;
+  var I = {
+    home: '<path d="M4 11 12 4l8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    tools: '<rect x="4" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>',
+    learn: '<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/>',
+    clash: '<path d="M8 3v3M8 17v4M16 5v3M16 15v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="5.5" y="6" width="5" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="8" width="5" height="7" rx="1" fill="currentColor"/>',
+    discord: '<path d="M18.6 5.6A15 15 0 0 0 14.9 4.5l-.5 1a13.8 13.8 0 0 0-4.8 0l-.5-1a15 15 0 0 0-3.7 1.1C3.1 9.2 2.5 12.7 2.8 16.2a15 15 0 0 0 4.6 2.3l1-1.6a9.8 9.8 0 0 1-1.6-.8l.4-.3a10.7 10.7 0 0 0 9.4 0l.4.3c-.5.3-1 .6-1.6.8l1 1.6a15 15 0 0 0 4.6-2.3c.4-4-.7-7.5-2.4-10.6zM9.3 14c-.9 0-1.7-.8-1.7-1.9s.7-1.9 1.7-1.9 1.7.9 1.7 1.9-.8 1.9-1.7 1.9zm5.4 0c-.9 0-1.7-.8-1.7-1.9s.7-1.9 1.7-1.9 1.7.9 1.7 1.9-.8 1.9-1.7 1.9z" fill="currentColor"/>'
+  };
+  var TABS = [
+    ["home", "Home", "/", function (p) { return p === "/"; }],
+    ["tools", "Tools", "/tools", function (p) { return /^\/(tools|risk|today|calendar|sessions|replay|journal|tracker|prop-calculator|simulator|backtests|cheatsheet)$/.test(p); }],
+    ["learn", "Learn", "/learn/", function (p) { return p.indexOf("/learn") === 0 || p === "/glossary" || p === "/videos"; }],
+    ["clash", "Clash", "/clash", function (p) { return p === "/clash"; }],
+    ["discord", "Discord", "https://discord.gg/6UCdDEGptX", function (p) { return p === "/community"; }]
+  ];
+  var nav = document.createElement("nav");
+  nav.className = "tabbar"; nav.setAttribute("aria-label", "Quick links");
+  nav.innerHTML = TABS.map(function (t) {
+    var ext = t[2].indexOf("http") === 0, on = t[3](path);
+    return '<a href="' + t[2] + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + (on ? ' aria-current="page"' : "") +
+      ' data-goatcounter-click="tabbar-' + t[0] + '"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' + I[t[0]] + "</svg><span>" + t[1] + "</span></a>";
+  }).join("");
+  document.body.appendChild(nav);
+  document.body.classList.add("has-tabbar");
+})();

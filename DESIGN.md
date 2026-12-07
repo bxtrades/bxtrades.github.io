@@ -71,6 +71,10 @@ Don't add Inter, Space Grotesk, Instrument Serif or any other font. Put numbers 
 ## Technical rules (so visitors see updates)
 
 - **CSS and JS links carry a version number,** for example `site-extras.js?v=31`. When you change a file, raise its number everywhere it's linked, and in `CORE` in `sw.js`.
+- **Site search:** the magnifier in the top bar (and the "/" key) searches `data/search.json`. After adding a page, lesson or glossary term, run `python3 _build/search_index.py` to rebuild it.
+- **Phone tab bar:** Home, Tools, Learn, Clash, Discord, added to every page by `site-extras.js` (phones only, not on /links). Anything fixed to the bottom of the screen must sit above it (see the `.has-tabbar` rules in `site-extras.css`).
+- **Homepage layout:** Apple-style. One idea per section (big headline, one line, one yellow button plus one "›" link, one big screenshot), then a tile grid that becomes a swipe row on phones, then a site-map footer. Keep the discount code to one quiet line.
+- **Tool screenshots** in `images/tools/shots/` are 1440x900 WebP pictures of the real pages in light mode. Retake them after a page changes its look, and raise their `?v=` number.
 - **Raise `VERSION` in `sw.js`** whenever any cached file changes.
 - **Visitor counts:** every page has a tiny script just before the GoatCounter tag that labels visits from inside the TikTok, Instagram and Snapchat apps (those apps hide where visitors came from). Copy it onto new pages; course pages get it from `_build/shell.py`.
 - **New pages must load** `/style.css`, `/site-extras.css` and `/site-extras.js`. These provide the top bar menu, accounts, the back-to-top button and the grid background.

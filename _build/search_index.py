@@ -1,0 +1,44 @@
+"""Build data/search.json for the site search box.
+Run from the repo root after adding pages, lessons or glossary terms:
+    python3 _build/search_index.py
+Each entry: t = title, d = short description, u = link, k = kind (Tool, Lesson, Glossary, Page)."""
+import glob, html, json, re, pathlib
+
+SKIP = {"404.html", "bio-banner.html", "live-banner.html", "new-home.html", "links.html"}
+TOOLS = {"risk", "today", "calendar", "sessions", "replay", "journal", "clash", "tracker",
+         "prop-calculator", "simulator", "cheatsheet", "backtests", "glossary", "tools"}
+
+def clean(s):
+    return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
+
+def meta(s, name):
+    m = re.search(r'<meta name="%s" content="([^"]*)"' % name, s)
+    return clean(m.group(1)) if m else ""
+
+out = []
+for f in sorted(glob.glob("*.html") + glob.glob("learn/*.html")):
+    if pathlib.Path(f).name in SKIP:
+        continue
+    s = open(f, encoding="utf-8").read()
+    if 'name="robots" content="noindex' in s:
+        continue
+    t = clean(re.search(r"<title>(.*?)</title>", s, re.S).group(1))
+    t = re.split(r"\s+[|·]\s+BXTrades.*$", t)[0].strip() or "BXTrades"
+    t = re.sub(r":\s*free trading lesson \d+$", "", t, flags=re.I)
+    stem = f[:-5]
+    if stem == "index":
+        u, k, t = "/", "Page", "Home"
+    elif stem == "learn/index":
+        u, k = "/learn/", "Course"
+    elif stem.startswith("learn/"):
+        u, k = "/" + stem, "Lesson"
+    else:
+        u, k = "/" + stem, "Tool" if stem in TOOLS else "Page"
+    out.append({"t": t, "d": meta(s, "description")[:160], "u": u, "k": k})
+
+g = open("glossary.html", encoding="utf-8").read()
+for gid, term, dd in re.findall(r'<div id="([^"]+)"><dt>(.*?)</dt><dd>(.*?)</dd>', g, re.S):
+    out.append({"t": clean(term), "d": clean(dd)[:160], "u": "/glossary#" + gid, "k": "Glossary"})
+
+json.dump(out, open("data/search.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+print(len(out), "entries")
