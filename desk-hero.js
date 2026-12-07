@@ -8,7 +8,7 @@ const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='d
 // ---------- tabs ----------
 document.querySelectorAll('#bx-desk [role=tablist]').forEach(list=>{
   const tabs=[...list.querySelectorAll('.tab')];
-  tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(o=>{o.setAttribute('aria-selected',o===t);const p=document.getElementById(o.dataset.pane);p.classList.toggle('on',o===t);if(p.style.display!==undefined&&p.id!=='bxd-pChart'&&p.id!=='bxd-pTools'&&p.id!=='bxd-pJournal')p.style.display=o===t?(p.id==='bxd-pFeed'?'grid':'block'):'none'});drawChart()}));
+  tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(o=>{o.setAttribute('aria-selected',o===t);const p=document.getElementById(o.dataset.pane);p.classList.toggle('on',o===t);if(p.style.display!==undefined&&p.id!=='bxd-pChart'&&p.id!=='bxd-pTools'&&p.id!=='bxd-pJournal'&&p.id!=='bxd-pToday')p.style.display=o===t?(p.id==='bxd-pFeed'?'grid':'block'):'none'});drawChart()}));
 });
 document.getElementById('bxd-pClash').style.display='none';
 
@@ -69,7 +69,7 @@ if(!window.THREE){loading.textContent='The 3D desk needs WebGL to show.'}else{
 const T=THREE;let renderer;
 try{renderer=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){loading.textContent='The 3D desk needs WebGL to show.'}
 if(renderer){
-loading.remove();
+loading.remove();document.body.classList.add('desk-ok');
 renderer.setClearColor(0x000000,0);
 renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
@@ -135,6 +135,7 @@ function monitor(x,ry,el){
 const screens=[document.getElementById('bxd-sL'),document.getElementById('bxd-sR')];
 const mons=[monitor(0,-0.16,null)];
 window.bxdActive=0;
+
 glow(0x6f7dff,1.8,1.1,0,0.42,-0.6,0.28);
 
 // ambient + daylight key (used in light mode)
@@ -156,7 +157,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)
 document.fonts&&document.fonts.ready.then(()=>{[mugTex,page].forEach(redraw);drawChart()});
 
 // ---------- map the HTML screens onto the monitors ----------
-const SW=640,SH=368;
+const SW=1280,SH=736; // the screen HTML is 640×368, rendered at 2× for sharp text
 function solve(A,b){const n=8;for(let i=0;i<n;i++){let m=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[m][i]))m=r;[A[i],A[m]]=[A[m],A[i]];[b[i],b[m]]=[b[m],b[i]];for(let r=i+1;r<n;r++){const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}const x=Array(n).fill(0);for(let i=n-1;i>=0;i--){let s=b[i];for(let c=i+1;c<n;c++)s-=A[i][c]*x[c];x[i]=s/A[i][i]}return x}
 function homo(dst){const src=[[0,0],[SW,0],[SW,SH],[0,SH]],A=[],b=[];for(let i=0;i<4;i++){const [x,y]=src[i],[u,v]=dst[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}const h=solve(A,b);
   return `matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,1)`}
@@ -169,7 +170,7 @@ function mapScreens(){const w=stage.clientWidth,h=stage.clientHeight,m=mons[0];
 let tx=0,ty=0,cx=0,cy=0,narrow=false;
 const DIST=1.9;
 function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
-  const fv=2*Math.atan(0.31/DIST),fh=2*Math.atan(0.5/(DIST*cam.aspect));cam.fov=Math.max(fv,fh)*180/Math.PI;cam.updateProjectionMatrix()}
+  const fv=2*Math.atan(0.36/DIST),fh=2*Math.atan((cam.aspect<1.3?0.45:0.5)/(DIST*cam.aspect));cam.fov=Math.max(fv,fh)*180/Math.PI;cam.updateProjectionMatrix()}
 const ro=new ResizeObserver(size);ro.observe(stage);size();
 stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5});
 stage.addEventListener('pointerleave',()=>{tx=ty=0});
@@ -187,17 +188,50 @@ function frame(t){
     if(t-lastMsg>2800){lastMsg=t;addMsg()}
     cx+=(tx-cx)*0.05;cy+=(ty-cy)*0.05;if(Math.abs(tx-cx)<2e-4)cx=tx;if(Math.abs(ty-cy)<2e-4)cy=ty;
   }
-  cam.position.set(cx*0.1,0.5-cy*0.04,DIST);cam.lookAt(cx*0.03,0.42,-0.22);
+  cam.position.set(cx*0.1,0.66-cy*0.04,DIST);cam.lookAt(cx*0.03,0.35,-0.1);
   renderer.render(scene,cam);mapScreens();
 }
 requestAnimationFrame(frame);
 }}
 
+// ---------- Today screen: real info, from the same data as /today ----------
+{
+const el=id=>document.getElementById(id);
+if(el('bxd-pToday')){
+  const TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||'Europe/London';
+  const BIG={cpi:'CPI (inflation)',nfp:'Jobs report (NFP)',fomc:'Fed rate decision',presser:'Fed press conference',pce:'PCE inflation',retail:'Retail sales'};
+  const MARKET={'2026-12-24':'early','2026-12-25':'Christmas Day','2027-01-01':"New Year's Day",'2027-01-18':'Martin Luther King Jr. Day','2027-02-15':"Presidents' Day",'2027-03-26':'Good Friday','2027-05-31':'Memorial Day','2027-06-18':'Juneteenth','2027-07-05':'Independence Day','2027-09-06':'Labor Day','2027-11-25':'Thanksgiving','2027-11-26':'early','2027-12-24':'Christmas (observed)'};
+  const SES=[['Asia','Asia/Tokyo',[9,0],[18,0]],['London','Europe/London',[8,0],[16,30]],['New York','America/New_York',[9,30],[16,0]]];
+  const parts=(ms,tz)=>{const o={};new Intl.DateTimeFormat('en-GB',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(ms)).forEach(x=>o[x.type]=x.value);return o};
+  const zoned=(y,m,d,h,mi,tz)=>{const want=Date.UTC(y,m-1,d,h,mi);let g=want;for(let i=0;i<3;i++){const q=parts(g,tz);g+=want-Date.UTC(+q.year,+q.month-1,+q.day,+q.hour,+q.minute)}return g};
+  const key=(ms,tz)=>{const q=parts(ms,tz||TZ);return q.year+'-'+q.month+'-'+q.day};
+  const wd=k=>{const a=k.split('-').map(Number);return new Date(Date.UTC(a[0],a[1]-1,a[2])).getUTCDay()};
+  const left=ms=>{const s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;return d?d+'d '+h+'h':h?h+'h '+String(m).padStart(2,'0')+'m':m+'m '+String(x).padStart(2,'0')+'s'};
+  const fT=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),fD=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,weekday:'short',day:'numeric',month:'short'}),fL=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'});
+  function sess(s,now){let best=null;for(let k=-1;k<8;k++){const q=parts(now+k*864e5,s[1]),kk=q.year+'-'+q.month+'-'+q.day;if(wd(kk)%6===0||(s[1]==='America/New_York'&&MARKET[kk]&&MARKET[kk]!=='early'))continue;const o=zoned(+q.year,+q.month,+q.day,s[2][0],s[2][1],s[1]),c=zoned(+q.year,+q.month,+q.day,s[3][0],s[3][1],s[1]);if(now>=o&&now<c)return{open:1,at:c};if(o>now&&(!best||o<best.at))best={open:0,at:o}}return best||{open:0,at:now}}
+  let ev=[];
+  function paint(){
+    const now=Date.now(),today=key(now),us=MARKET[key(now,'America/New_York')],w=wd(today);
+    el('bxd-tdate').textContent='Today · '+fL.format(new Date(now));
+    const todays=ev.filter(e=>key(e.ms)===today),next=ev.find(e=>e.ms>now-10*60e3);
+    let cls='',txt='Normal day: no big US news';
+    if(w===0||w===6){cls='closed';txt='Weekend: markets closed, crypto open'}
+    else if(us&&us!=='early'){cls='closed';txt='US holiday: '+us+'. Expect a quiet day'}
+    else if(todays.length){cls='news';txt='Big news day: '+todays[0].n+' at '+fT.format(new Date(todays[0].ms))}
+    const t=el('bxd-ttype');t.className='td-type '+cls;t.querySelector('b').textContent=txt;
+    if(next){el('bxd-tname').textContent=next.n;el('bxd-twhen').textContent=fD.format(new Date(next.ms))+', '+fT.format(new Date(next.ms));el('bxd-tcd').textContent=next.ms<=now?'out now':left(next.ms-now)}
+    el('bxd-tsess').innerHTML=SES.map(s=>{const r=sess(s,now);return '<span class="'+(r.open?'open':'')+'"><i></i><b>'+s[0]+'</b>'+(r.open?'open':left(r.at-now))+'</span>'}).join('')+'<span class="open"><i></i><b>Crypto</b>24/7</span>';
+  }
+  fetch('/data/us-calendar.json').then(r=>r.json()).then(j=>{ev=j.events.filter(e=>BIG[e.k]).map(e=>{const a=e.d.split('-').map(Number),b=e.t.split(':').map(Number);return{n:BIG[e.k],ms:zoned(a[0],a[1],a[2],b[0],b[1],'America/New_York')}}).sort((a,b)=>a.ms-b.ms);paint();setInterval(paint,1000)}).catch(()=>{});
+  paint();
+}
+}
+
 // ---------- hero tabs under the monitor ----------
 {
 const bar=document.getElementById('bxd-tabs');
 if(bar){
-  const MAP={chart:[0,'bxd-pChart'],tools:[0,'bxd-pTools'],discord:[1,'bxd-pFeed'],clash:[1,'bxd-pClash']};
+  const MAP={today:[0,'bxd-pToday'],chart:[0,'bxd-pChart'],tools:[0,'bxd-pTools'],discord:[1,'bxd-pFeed'],clash:[1,'bxd-pClash']};
   const btns=[...bar.querySelectorAll('[data-go]')];let idx=0,auto=!still,timer=null;
   function go(i,user){
     idx=i;const key=btns[i].dataset.go,[scr,pane]=MAP[key];
