@@ -302,7 +302,7 @@ def draw_line(spec, x0, y0, w, h):
     span = (hi - lo) or 1
     lo -= span * 0.1
     hi += span * 0.12
-    xmax = max(p[0] for p in pts)
+    xmax = max([p[0] for p in pts] + [q[0] for m in spec.get("more", []) for q in m["series"]])
     labs = [len(ln["label"]) for ln in spec.get("lines", []) + spec.get("more", []) + [spec] if ln.get("label")]
     pr = (max(labs) * 7.8 + 16) if labs else 16
     f = Frame(x0 + PAD_L, y0 + PAD_T, w - PAD_L - pr, h - PAD_T - PAD_B, lo, hi, 1)

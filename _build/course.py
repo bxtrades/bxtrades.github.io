@@ -97,10 +97,10 @@ for i, le in enumerate(flat):
       </a>'''
     else:
         vid_html = f'''<div class="l-vid l-novid" aria-hidden="true"><span class="nv-k">Free course</span><span class="nv-n">{le["lnum"]}.{[x["id"] for x in flat if x["level"] is lv].index(le["id"]) + 1}</span><span class="nv-t">{esc(le["title"])}</span><span class="nv-s">Video coming soon</span></div>'''
-    # practice drill
-    dr = le.get("drill")
-    drill_html = ""
-    if dr:
+    # practice drills: the main one plus any extras
+    all_dr = ([le["drill"]] if le.get("drill") else []) + le.get("drills", [])
+    parts = []
+    for di, dr in enumerate(all_dr):
         ans = ",".join(str(a) for a in dr["answer"]) if isinstance(dr["answer"], list) else str(dr["answer"])
         body = ""
         if dr.get("chart"):
@@ -108,8 +108,10 @@ for i, le in enumerate(flat):
         if dr["type"] == "choice":
             body += '<div class="dr-os">' + "".join(f'<button type="button" class="qz-o" data-i="{k}">{esc(o)}</button>' for k, o in enumerate(dr["options"])) + "</div>"
         how = {"candle": "Tap or click a candle on the chart.", "level": "Tap or click a price level on the chart.", "choice": "Pick an answer."}[dr["type"]]
-        drill_html = f'''<section class="dr" data-type="{dr["type"]}" data-ans="{ans}" aria-labelledby="dr-h">
-      <h2 id="dr-h">Try it yourself</h2>
+        count = f'<span class="dr-n">{di + 1} of {len(all_dr)}</span>' if len(all_dr) > 1 else ""
+        title = "Try it yourself" if di == 0 else "Practice"
+        parts.append(f'''<section class="dr{" dr-more" if di else ""}" data-type="{dr["type"]}" data-ans="{ans}" aria-labelledby="dr-h{di}">
+      <h2 id="dr-h{di}">{title} {count}</h2>
       <p class="dr-task">{esc(dr["task"])}</p>
       <p class="dr-how muted">{how}</p>
       {body}
@@ -117,7 +119,8 @@ for i, le in enumerate(flat):
       <div class="dr-ex" hidden><p>{esc(dr["explain"])}</p></div>
       <div class="dr-hint" hidden>{esc(dr["hint"])}</div>
       <button type="button" class="dr-show" hidden>Show me the answer</button>
-    </section>'''
+    </section>''')
+    drill_html = "\n    ".join(parts)
     why_html = f'<p class="l-why"><b>Why it matters.</b> {esc(le["why"])}</p>' if le.get("why") else ""
     qs = []
     for qi, q in enumerate(le["quiz"]):

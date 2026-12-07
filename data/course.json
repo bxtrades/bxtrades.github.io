@@ -363,7 +363,83 @@
         ]
        }
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        8
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          8,
+          93.0203953177926
+         ],
+         [
+          13,
+          100.33459082001714
+         ]
+        ],
+        "n": 14,
+        "seed": 301,
+        "noise": 0.6,
+        "wick": 0.5,
+        "set": {
+         "8": [
+          94.26762765457946,
+          94.56762765457945,
+          87.0203953177926,
+          93.0203953177926
+         ]
+        }
+       },
+       "task": "Click the candle with the longest bottom wick.",
+       "hint": "Look for the longest thin line below a body.",
+       "explain": "Buyers pushed price back up from down there."
+      },
+      {
+       "type": "candle",
+       "answer": [
+        9
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          9,
+          93.87171320783422
+         ],
+         [
+          13,
+          99.79879927273637
+         ]
+        ],
+        "n": 14,
+        "seed": 302,
+        "noise": 0.6,
+        "wick": 0.5,
+        "set": {
+         "9": [
+          94.30066076149883,
+          100.30066076149883,
+          93.57171320783422,
+          93.87171320783422
+         ]
+        }
+       },
+       "task": "Click the candle with the longest top wick.",
+       "hint": "Look for the longest thin line above a body.",
+       "explain": "Sellers pushed price back down from up there."
+      }
+     ]
     },
     {
      "id": "how-the-market-moves",
@@ -638,7 +714,98 @@
         ]
        }
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        10
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          9,
+          100.45010970638657
+         ],
+         [
+          10,
+          93
+         ],
+         [
+          17,
+          92
+         ]
+        ],
+        "n": 18,
+        "seed": 311,
+        "noise": 0.4,
+        "wick": 0.4,
+        "set": {
+         "10": [
+          100.45010970638657,
+          100.85010970638658,
+          92.6,
+          93.0
+         ]
+        }
+       },
+       "task": "Big news came out during one of these candles. Click it.",
+       "hint": "News makes lots of people act at once. Find the candle much bigger than the rest.",
+       "explain": "Hours of small candles, then one huge one: that's what a big news release usually looks like."
+      },
+      {
+       "type": "choice",
+       "answer": 1,
+       "options": [
+        "Uptrend",
+        "Downtrend",
+        "Range"
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          4,
+          92
+         ],
+         [
+          7,
+          96
+         ],
+         [
+          11,
+          86
+         ],
+         [
+          14,
+          91
+         ],
+         [
+          18,
+          80
+         ],
+         [
+          22,
+          83
+         ]
+        ],
+        "n": 23,
+        "seed": 313,
+        "noise": 0.4,
+        "wick": 0.4
+       },
+       "task": "Is this market trending up, trending down, or ranging?",
+       "hint": "Compare the peaks and dips from left to right.",
+       "explain": "Lower highs and lower lows: a downtrend."
+      }
+     ]
     },
     {
      "id": "what-you-can-trade",
@@ -888,7 +1055,70 @@
        "p": [
         "There are always two prices: the bid (what you can sell at) and the ask (what you can buy at). The gap between them is the spread. If EUR/USD is 1.1000 / 1.1001, the spread is 1 pip.",
         "That means every trade starts slightly negative. The spread is usually tightest when markets are busy, like London and New York, and widest when they're quiet or right around big news."
-       ]
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          1.0996
+         ],
+         [
+          6,
+          1.1003
+         ],
+         [
+          12,
+          1.0998
+         ],
+         [
+          16,
+          1.10005
+         ]
+        ],
+        "n": 17,
+        "pad": 5,
+        "seed": 601,
+        "noise": 0.00015,
+        "wick": 0.0001,
+        "zones": [
+         {
+          "y1": 1.1,
+          "y2": 1.1001,
+          "from": 16,
+          "to": 21,
+          "c": "hi"
+         }
+        ],
+        "lines": [
+         {
+          "y": 1.1001,
+          "from": 16,
+          "to": 21,
+          "label": "Ask 1.1001 (buy)",
+          "c": "g",
+          "dash": false
+         },
+         {
+          "y": 1.1,
+          "from": 16,
+          "to": 21,
+          "label": "Bid 1.1000 (sell)",
+          "c": "r",
+          "dash": false
+         }
+        ],
+        "notes": [
+         {
+          "i": 19,
+          "y": 1.10005,
+          "text": "Spread: 1 pip",
+          "pos": "above",
+          "dy": 26,
+          "arrow": false
+         }
+        ]
+       },
+       "cap": "You buy at the higher price and sell at the lower one. That 1-pip gap is the cost."
       }
      ],
      "steps": [
@@ -1106,7 +1336,62 @@
        "h": "Slippage",
        "p": [
         "When price moves very fast, like during big news, your order can fill at a worse price than you asked for. That's slippage. It's one reason many traders avoid having trades open right as big news comes out."
-       ]
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          103
+         ],
+         [
+          10,
+          102.4
+         ],
+         [
+          11,
+          98.4
+         ],
+         [
+          16,
+          99
+         ]
+        ],
+        "n": 17,
+        "seed": 602,
+        "noise": 0.3,
+        "wick": 0.3,
+        "set": {
+         "11": [
+          102.2,
+          102.4,
+          98,
+          98.6
+         ]
+        },
+        "lines": [
+         {
+          "y": 100.5,
+          "from": 4,
+          "to": 16,
+          "label": "Your stop: 100.50",
+          "c": "r"
+         },
+         {
+          "y": 99.6,
+          "from": 11,
+          "to": 16,
+          "label": "Filled: 99.60",
+          "c": "k"
+         }
+        ],
+        "vlines": [
+         {
+          "i": 11,
+          "label": "News"
+         }
+        ]
+       },
+       "cap": "Price jumped straight past the stop, so it filled at the next available price: about 90 cents worse."
       }
      ],
      "steps": [
@@ -1227,7 +1512,129 @@
         ]
        }
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "level",
+       "answer": [
+        107.3,
+        109.7
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          101.5
+         ],
+         [
+          4,
+          108.5
+         ],
+         [
+          8,
+          101.5
+         ],
+         [
+          12,
+          108.1
+         ],
+         [
+          14,
+          105
+         ]
+        ],
+        "n": 15,
+        "pad": 8,
+        "seed": 321,
+        "noise": 0.4,
+        "wick": 0.4,
+        "lines": [
+         {
+          "y": 105,
+          "from": 14,
+          "to": 22,
+          "label": "Price now",
+          "c": "m",
+          "dash": false
+         }
+        ],
+        "reveal": {
+         "lines": [
+          {
+           "y": 108.5,
+           "from": 14,
+           "to": 22,
+           "label": "Sell limit",
+           "c": "r"
+          }
+         ]
+        }
+       },
+       "task": "You only want to sell if price rallies back to resistance. Click where your sell limit goes.",
+       "hint": "A sell limit sits above the price, at resistance.",
+       "explain": "Your sell limit sits at resistance, where price turned down before."
+      },
+      {
+       "type": "level",
+       "answer": [
+        100.3,
+        102.7
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          108
+         ],
+         [
+          4,
+          101.5
+         ],
+         [
+          8,
+          108
+         ],
+         [
+          12,
+          101.9
+         ],
+         [
+          14,
+          105
+         ]
+        ],
+        "n": 15,
+        "pad": 8,
+        "seed": 322,
+        "noise": 0.4,
+        "wick": 0.4,
+        "lines": [
+         {
+          "y": 105,
+          "from": 14,
+          "to": 22,
+          "label": "Price now",
+          "c": "m",
+          "dash": false
+         }
+        ],
+        "reveal": {
+         "lines": [
+          {
+           "y": 101.5,
+           "from": 14,
+           "to": 22,
+           "label": "Buy limit",
+           "c": "g"
+          }
+         ]
+        }
+       },
+       "task": "You only want to buy if price dips back to support. Click where your buy limit goes.",
+       "hint": "A buy limit sits below the price, at support.",
+       "explain": "Your buy limit sits at support, where price bounced before."
+      }
+     ]
     },
     {
      "id": "timeframes",
@@ -1514,7 +1921,108 @@
         ]
        }
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        22,
+        23,
+        24
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          4,
+          107.61
+         ],
+         [
+          7,
+          103.68
+         ],
+         [
+          11,
+          110.43
+         ],
+         [
+          15,
+          105.79
+         ],
+         [
+          19,
+          110.91
+         ],
+         [
+          23,
+          106.83
+         ],
+         [
+          26,
+          114.07
+         ]
+        ],
+        "n": 27,
+        "seed": 331,
+        "noise": 0.3,
+        "wick": 0.3
+       },
+       "task": "This is an uptrend. Click the most recent higher low.",
+       "hint": "Swing lows are the dips. Find the last clear one on the right.",
+       "explain": "That's the last swing low. The trend is healthy while price stays above it."
+      },
+      {
+       "type": "choice",
+       "answer": 2,
+       "options": [
+        "Uptrend",
+        "Downtrend",
+        "Range"
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          105
+         ],
+         [
+          3,
+          110
+         ],
+         [
+          7,
+          100
+         ],
+         [
+          11,
+          110
+         ],
+         [
+          15,
+          100.5
+         ],
+         [
+          19,
+          109.5
+         ],
+         [
+          22,
+          104
+         ]
+        ],
+        "n": 23,
+        "seed": 332,
+        "noise": 0.4,
+        "wick": 0.4
+       },
+       "task": "Is this market trending up, trending down, or ranging?",
+       "hint": "Compare the peaks and dips from left to right.",
+       "explain": "The same top and bottom over and over: a range."
+      }
+     ]
     },
     {
      "id": "trends-and-ranges",
@@ -2089,7 +2597,167 @@
         ]
        }
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        22,
+        23,
+        24
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          4,
+          93.3
+         ],
+         [
+          7,
+          97.42
+         ],
+         [
+          10,
+          91.66
+         ],
+         [
+          14,
+          95.11
+         ],
+         [
+          17,
+          87.93
+         ],
+         [
+          20,
+          92.51
+         ],
+         [
+          23,
+          86.67
+         ],
+         [
+          26,
+          89.7
+         ]
+        ],
+        "n": 27,
+        "seed": 341,
+        "noise": 0.3,
+        "wick": 0.3
+       },
+       "task": "This is a downtrend. Click the most recent lower low.",
+       "hint": "Swing lows are the dips. Find the last clear one on the right.",
+       "explain": "That's the latest lower low in the downtrend."
+      },
+      {
+       "type": "candle",
+       "answer": [
+        23,
+        24,
+        25
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          3,
+          105.63
+         ],
+         [
+          6,
+          101.12
+         ],
+         [
+          10,
+          109.11
+         ],
+         [
+          14,
+          106.05
+         ],
+         [
+          17,
+          113.1
+         ],
+         [
+          20,
+          108.58
+         ],
+         [
+          24,
+          114.48
+         ],
+         [
+          28,
+          111.45
+         ]
+        ],
+        "n": 29,
+        "seed": 342,
+        "noise": 0.3,
+        "wick": 0.3
+       },
+       "task": "This is an uptrend. Click the most recent higher high.",
+       "hint": "Swing highs are the peaks. Find the last clear one.",
+       "explain": "That's the most recent swing high."
+      },
+      {
+       "type": "choice",
+       "answer": 0,
+       "options": [
+        "Uptrend",
+        "Downtrend",
+        "Range"
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          4,
+          108
+         ],
+         [
+          7,
+          104
+         ],
+         [
+          11,
+          114
+         ],
+         [
+          14,
+          109
+         ],
+         [
+          18,
+          120
+         ],
+         [
+          22,
+          117
+         ]
+        ],
+        "n": 23,
+        "seed": 345,
+        "noise": 0.4,
+        "wick": 0.4
+       },
+       "task": "Is this market trending up, trending down, or ranging?",
+       "hint": "Compare the peaks and dips from left to right.",
+       "explain": "Higher highs and higher lows: an uptrend."
+      }
+     ]
     },
     {
      "id": "support-and-resistance",
@@ -2295,7 +2963,91 @@
        "p": [
         "Not every wiggle is a level. The ones worth drawing are the obvious turning points that anyone would spot: big highs and lows, round numbers, and yesterday's high and low.",
         "Less is more. Three or four clear levels beat twenty messy lines you can't read."
-       ]
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          98.2
+         ],
+         [
+          5,
+          101.6
+         ],
+         [
+          8,
+          99.4
+         ],
+         [
+          12,
+          104.2
+         ],
+         [
+          15,
+          102.6
+         ],
+         [
+          19,
+          104.4
+         ],
+         [
+          22,
+          100.2
+         ],
+         [
+          26,
+          103
+         ]
+        ],
+        "n": 27,
+        "seed": 603,
+        "noise": 0.4,
+        "wick": 0.4,
+        "set": {
+         "8": [
+          99.9,
+          100.2,
+          99.95,
+          100.1
+         ],
+         "22": [
+          100.8,
+          101,
+          100.05,
+          100.3
+         ]
+        },
+        "lines": [
+         {
+          "y": 104.6,
+          "label": "Yesterday's high",
+          "c": "r"
+         },
+         {
+          "y": 100,
+          "label": "Round number 100.00",
+          "c": "g"
+         }
+        ],
+        "notes": [
+         {
+          "i": 8,
+          "at": "low",
+          "text": "Holds at 100.00",
+          "c": "g",
+          "dy": 20
+         },
+         {
+          "i": 19,
+          "at": "high",
+          "text": "Stalls at yesterday's high",
+          "c": "r",
+          "dy": 14,
+          "dx": -40
+         }
+        ]
+       },
+       "cap": "Obvious levels, like round numbers and yesterday's high and low, are watched by everyone, so price often reacts there."
       }
      ],
      "steps": [
@@ -2372,7 +3124,169 @@
         ]
        }
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "level",
+       "answer": [
+        108.7,
+        111.4
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          105.0
+         ],
+         [
+          1,
+          100.71589251771739
+         ],
+         [
+          4,
+          109.4
+         ],
+         [
+          8,
+          100.15134931127325
+         ],
+         [
+          11,
+          109.4
+         ],
+         [
+          15,
+          99.64420151305826
+         ],
+         [
+          18,
+          109.4
+         ],
+         [
+          22,
+          105.0
+         ]
+        ],
+        "n": 23,
+        "seed": 351,
+        "noise": 0.4,
+        "wick": 0.3,
+        "set": {
+         "4": [
+          106.28044657950898,
+          110.08150010850824,
+          106.07173457835593,
+          109.4
+         ],
+         "11": [
+          106.26601945008863,
+          110.29961838139532,
+          106.0234300551627,
+          109.4
+         ],
+         "18": [
+          106.12072200396226,
+          110.08869815458198,
+          106.07713066568927,
+          109.4
+         ]
+        },
+        "reveal": {
+         "zones": [
+          {
+           "y1": 109.3,
+           "y2": 110.7,
+           "c": "r",
+           "label": "Resistance"
+          }
+         ]
+        }
+       },
+       "task": "Click on the chart where the resistance level is.",
+       "hint": "Where has price turned down from more than once?",
+       "explain": "Price turned down from the same area three times. That's resistance."
+      },
+      {
+       "type": "level",
+       "answer": [
+        98.6,
+        101.3
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          105.0
+         ],
+         [
+          1,
+          110.77679995126051
+         ],
+         [
+          4,
+          100.6
+         ],
+         [
+          8,
+          109.28664274129326
+         ],
+         [
+          11,
+          100.6
+         ],
+         [
+          15,
+          109.12681374941481
+         ],
+         [
+          18,
+          100.6
+         ],
+         [
+          22,
+          105.0
+         ]
+        ],
+        "n": 23,
+        "seed": 352,
+        "noise": 0.4,
+        "wick": 0.3,
+        "set": {
+         "4": [
+          103.76191238027724,
+          103.81033885871567,
+          99.70786596848558,
+          100.6
+         ],
+         "11": [
+          103.43811557240845,
+          103.70482387352709,
+          99.9582965010626,
+          100.6
+         ],
+         "18": [
+          103.6133453341501,
+          103.87787199612148,
+          99.70130588666645,
+          100.6
+         ]
+        },
+        "reveal": {
+         "zones": [
+          {
+           "y1": 99.3,
+           "y2": 100.7,
+           "c": "g",
+           "label": "Support"
+          }
+         ]
+        }
+       },
+       "task": "Click on the chart where the support level is.",
+       "hint": "Where has price bounced up from more than once?",
+       "explain": "Price bounced from the same area three times. That's support."
+      }
+     ]
     }
    ]
   },
@@ -2767,7 +3681,181 @@
         }
        ]
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        18
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          103
+         ],
+         [
+          4,
+          109.2
+         ],
+         [
+          7,
+          105
+         ],
+         [
+          11,
+          109.2
+         ],
+         [
+          16,
+          106
+         ],
+         [
+          18,
+          108.6
+         ],
+         [
+          24,
+          100
+         ]
+        ],
+        "n": 25,
+        "seed": 361,
+        "noise": 0.4,
+        "wick": 0.3,
+        "set": {
+         "4": [
+          107.38269217384034,
+          110,
+          107.19398147568843,
+          109.2
+         ],
+         "11": [
+          107.9221206066729,
+          110,
+          107.76063996975019,
+          109.2
+         ],
+         "18": [
+          107.10396781306656,
+          112.2,
+          106.8421756338822,
+          108.6
+         ]
+        },
+        "lines": [
+         {
+          "y": 110,
+          "from": 4,
+          "to": 18,
+          "label": "Equal highs",
+          "c": "k"
+         }
+        ],
+        "reveal": {
+         "notes": [
+          {
+           "i": 18,
+           "at": "high",
+           "text": "Sweep",
+           "c": "r",
+           "dy": 8,
+           "arrow": false
+          }
+         ]
+        }
+       },
+       "task": "Click the candle that swept the stop losses above the equal highs.",
+       "hint": "Look for a wick that pokes past the line, then closes back on the other side.",
+       "explain": "It poked past the equal highs, triggered the stops there, and turned around."
+      },
+      {
+       "type": "candle",
+       "answer": [
+        18
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          107
+         ],
+         [
+          4,
+          100.8
+         ],
+         [
+          7,
+          105
+         ],
+         [
+          11,
+          100.8
+         ],
+         [
+          16,
+          104
+         ],
+         [
+          18,
+          101.4
+         ],
+         [
+          24,
+          110
+         ]
+        ],
+        "n": 25,
+        "seed": 362,
+        "noise": 0.4,
+        "wick": 0.3,
+        "set": {
+         "4": [
+          102.45786647767862,
+          102.72809426124118,
+          100,
+          100.8
+         ],
+         "11": [
+          102.22724864710037,
+          102.29332532093234,
+          100,
+          100.8
+         ],
+         "18": [
+          102.45014895404013,
+          102.57720803167554,
+          97.8,
+          101.4
+         ]
+        },
+        "lines": [
+         {
+          "y": 100,
+          "from": 4,
+          "to": 18,
+          "label": "Equal lows",
+          "c": "k"
+         }
+        ],
+        "reveal": {
+         "notes": [
+          {
+           "i": 18,
+           "at": "low",
+           "text": "Sweep",
+           "c": "r",
+           "dy": 8,
+           "arrow": false
+          }
+         ]
+        }
+       },
+       "task": "Click the candle that swept the stop losses below the equal lows.",
+       "hint": "Look for a wick that pokes past the line, then closes back on the other side.",
+       "explain": "It poked past the equal lows, triggered the stops there, and turned around."
+      }
+     ]
     },
     {
      "id": "break-of-structure",
@@ -3208,7 +4296,147 @@
         ]
        }
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        12
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          5,
+          92.5
+         ],
+         [
+          8,
+          96
+         ],
+         [
+          11,
+          93.2
+         ],
+         [
+          12,
+          90.4
+         ],
+         [
+          17,
+          86
+         ]
+        ],
+        "n": 18,
+        "seed": 371,
+        "noise": 0.35,
+        "wick": 0.35,
+        "set": {
+         "5": [
+          94.17737625713445,
+          94.21425960534239,
+          92,
+          92.5
+         ]
+        },
+        "lines": [
+         {
+          "y": 92,
+          "from": 5,
+          "to": 17,
+          "label": "Last low",
+          "c": "k"
+         }
+        ],
+        "reveal": {
+         "notes": [
+          {
+           "i": 12,
+           "at": "low",
+           "text": "BOS",
+           "c": "r",
+           "dy": 14
+          }
+         ]
+        }
+       },
+       "task": "Click the first candle that closes below the last low.",
+       "hint": "Wicks don't count. You need the body to finish past the dashed line.",
+       "explain": "That candle closed past the level: a break of structure."
+      },
+      {
+       "type": "candle",
+       "answer": [
+        11
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          5,
+          107.5
+         ],
+         [
+          8,
+          104
+         ],
+         [
+          10,
+          106.8
+         ],
+         [
+          11,
+          109.6
+         ],
+         [
+          16,
+          114
+         ]
+        ],
+        "n": 17,
+        "seed": 372,
+        "noise": 0.35,
+        "wick": 0.35,
+        "set": {
+         "5": [
+          105.85861496456042,
+          108,
+          105.59077681126864,
+          107.5
+         ]
+        },
+        "lines": [
+         {
+          "y": 108,
+          "from": 5,
+          "to": 16,
+          "label": "Last high",
+          "c": "k"
+         }
+        ],
+        "reveal": {
+         "notes": [
+          {
+           "i": 11,
+           "at": "high",
+           "text": "BOS",
+           "c": "g",
+           "dy": 14
+          }
+         ]
+        }
+       },
+       "task": "Click the first candle that closes above the last high.",
+       "hint": "Wicks don't count. You need the body to finish past the dashed line.",
+       "explain": "That candle closed past the level: a break of structure."
+      }
+     ]
     },
     {
      "id": "fair-value-gaps",
@@ -3625,7 +4853,158 @@
         ]
        }
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        9
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          103
+         ],
+         [
+          8,
+          100
+         ],
+         [
+          9,
+          93
+         ],
+         [
+          10,
+          92
+         ],
+         [
+          15,
+          95
+         ],
+         [
+          19,
+          88
+         ]
+        ],
+        "n": 20,
+        "seed": 381,
+        "noise": 0.35,
+        "wick": 0.35,
+        "set": {
+         "8": [
+          100.58189300304487,
+          100.65745886120281,
+          99.7,
+          100
+         ],
+         "9": [
+          100,
+          100.2,
+          92.7,
+          93
+         ],
+         "10": [
+          93,
+          96.6,
+          91.6,
+          92
+         ]
+        },
+        "reveal": {
+         "zones": [
+          {
+           "y1": 96.6,
+           "y2": 99.7,
+           "from": 8,
+           "to": 19,
+           "c": "hi",
+           "label": "Gap",
+           "lx": 12
+          }
+         ]
+        }
+       },
+       "task": "Click the big middle candle that left a fair value gap.",
+       "hint": "Find the fastest candle, then check the wicks either side don't overlap.",
+       "explain": "That fast candle left a gap between the candles either side of it."
+      },
+      {
+       "type": "level",
+       "answer": [
+        100.1,
+        103.60000000000001
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          97
+         ],
+         [
+          5,
+          100
+         ],
+         [
+          6,
+          107
+         ],
+         [
+          7,
+          108
+         ],
+         [
+          12,
+          105
+         ],
+         [
+          16,
+          112
+         ]
+        ],
+        "n": 17,
+        "seed": 382,
+        "noise": 0.35,
+        "wick": 0.35,
+        "set": {
+         "5": [
+          99.55049584077996,
+          100.3,
+          99.4592296469358,
+          100
+         ],
+         "6": [
+          100,
+          107.3,
+          99.8,
+          107
+         ],
+         "7": [
+          107,
+          108.4,
+          103.4,
+          108
+         ]
+        },
+        "reveal": {
+         "zones": [
+          {
+           "y1": 100.3,
+           "y2": 103.4,
+           "from": 5,
+           "to": 16,
+           "c": "hi",
+           "label": "Gap",
+           "lx": 9
+          }
+         ]
+        }
+       },
+       "task": "Click inside the fair value gap.",
+       "hint": "Find the big candle, then the space between the wick of the candle before it and the candle after it.",
+       "explain": "The gap sits between candle 1's wick and candle 3's wick. Price often comes back to fill it."
+      }
+     ]
     },
     {
      "id": "premium-and-discount",
@@ -3899,7 +5278,177 @@
         ]
        }
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "level",
+       "answer": [
+        100.3,
+        109.7
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          104
+         ],
+         [
+          3,
+          100.6
+         ],
+         [
+          14,
+          119.6
+         ],
+         [
+          20,
+          113
+         ]
+        ],
+        "n": 21,
+        "seed": 391,
+        "noise": 0.5,
+        "wick": 0.5,
+        "set": {
+         "3": [
+          101,
+          101.4,
+          100,
+          100.6
+         ],
+         "14": [
+          119,
+          120,
+          118.6,
+          119.6
+         ]
+        },
+        "lines": [
+         {
+          "y": 120,
+          "from": 3,
+          "to": 20,
+          "label": "Swing high",
+          "c": "k"
+         },
+         {
+          "y": 100,
+          "from": 3,
+          "to": 20,
+          "label": "Swing low",
+          "c": "k"
+         }
+        ],
+        "reveal": {
+         "zones": [
+          {
+           "y1": 100,
+           "y2": 110,
+           "from": 3,
+           "to": 20,
+           "c": "g",
+           "label": "Discount"
+          },
+          {
+           "y1": 110,
+           "y2": 120,
+           "from": 3,
+           "to": 20,
+           "c": "r",
+           "label": "Premium"
+          }
+         ]
+        }
+       },
+       "task": "Click anywhere in the discount zone.",
+       "hint": "Discount is below the halfway point of the move.",
+       "explain": "Anything below 110, the 50% level, is discount: the cheap half for buyers."
+      },
+      {
+       "type": "level",
+       "answer": [
+        110.3,
+        119.7
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          104
+         ],
+         [
+          3,
+          100.6
+         ],
+         [
+          14,
+          119.6
+         ],
+         [
+          20,
+          113
+         ]
+        ],
+        "n": 21,
+        "seed": 392,
+        "noise": 0.5,
+        "wick": 0.5,
+        "set": {
+         "3": [
+          101,
+          101.4,
+          100,
+          100.6
+         ],
+         "14": [
+          119,
+          120,
+          118.6,
+          119.6
+         ]
+        },
+        "lines": [
+         {
+          "y": 120,
+          "from": 3,
+          "to": 20,
+          "label": "Swing high",
+          "c": "k"
+         },
+         {
+          "y": 100,
+          "from": 3,
+          "to": 20,
+          "label": "Swing low",
+          "c": "k"
+         }
+        ],
+        "reveal": {
+         "zones": [
+          {
+           "y1": 100,
+           "y2": 110,
+           "from": 3,
+           "to": 20,
+           "c": "g",
+           "label": "Discount"
+          },
+          {
+           "y1": 110,
+           "y2": 120,
+           "from": 3,
+           "to": 20,
+           "c": "r",
+           "label": "Premium"
+          }
+         ]
+        }
+       },
+       "task": "Click anywhere in the premium zone.",
+       "hint": "Premium is above the halfway point of the move.",
+       "explain": "Anything above 110, the 50% level, is premium: the expensive half."
+      }
+     ]
     },
     {
      "id": "trading-sessions",
@@ -4269,7 +5818,126 @@
         ]
        }
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        9
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          101
+         ],
+         [
+          3,
+          102
+         ],
+         [
+          6,
+          100
+         ],
+         [
+          8,
+          101
+         ],
+         [
+          9,
+          103.1
+         ],
+         [
+          12,
+          100.5
+         ],
+         [
+          14,
+          101
+         ],
+         [
+          18,
+          94.5
+         ],
+         [
+          23,
+          94.6
+         ]
+        ],
+        "n": 24,
+        "seed": 401,
+        "noise": 0.3,
+        "wick": 0.3,
+        "set": {
+         "3": [
+          101.6,
+          102.5,
+          101.4,
+          102
+         ],
+         "6": [
+          100.6,
+          100.8,
+          99.6,
+          100
+         ],
+         "9": [
+          101.6,
+          103.4,
+          101.4,
+          103
+         ]
+        },
+        "band_top": true,
+        "bands": [
+         {
+          "from": 0,
+          "to": 7,
+          "label": "Asia",
+          "c": "m"
+         },
+         {
+          "from": 8,
+          "to": 13,
+          "label": "London",
+          "c": "hi"
+         },
+         {
+          "from": 14,
+          "to": 20,
+          "label": "New York",
+          "c": "g"
+         }
+        ],
+        "lines": [
+         {
+          "y": 102.5,
+          "label": "Asia high",
+          "c": "m"
+         },
+         {
+          "y": 99.6,
+          "label": "Asia low",
+          "c": "m"
+         }
+        ],
+        "reveal": {
+         "notes": [
+          {
+           "i": 9,
+           "at": "high",
+           "text": "Sweep of the Asia high",
+           "c": "r",
+           "dx": 60
+          }
+         ]
+        }
+       },
+       "task": "Click the candle where London swept the Asia high.",
+       "hint": "In the London part of the chart, find the candle that pokes above the Asia high.",
+       "explain": "Early London grabbed the stops beyond the Asia range, then price reversed."
+      }
+     ]
     }
    ]
   },
@@ -4617,7 +6285,100 @@
         ]
        }
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        10
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          91
+         ],
+         [
+          9,
+          99.2
+         ],
+         [
+          10,
+          97
+         ],
+         [
+          17,
+          92
+         ]
+        ],
+        "n": 18,
+        "seed": 411,
+        "noise": 0.35,
+        "wick": 0.35,
+        "set": {
+         "9": [
+          98.31979834025185,
+          99.8,
+          98.11979834025185,
+          99.4
+         ],
+         "10": [
+          99.6,
+          100,
+          96.5,
+          96.8
+         ]
+        },
+        "lines": [
+         {
+          "y": 100,
+          "label": "Resistance",
+          "c": "r"
+         }
+        ]
+       },
+       "task": "Click the bearish engulfing candle.",
+       "hint": "Find a big red candle whose body swallows the candle before it.",
+       "explain": "Its body completely covers the previous candle's body, at resistance."
+      },
+      {
+       "type": "candle",
+       "answer": [
+        7
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          7,
+          93.30664848581493
+         ],
+         [
+          13,
+          96.85225415198617
+         ]
+        ],
+        "n": 14,
+        "seed": 412,
+        "noise": 0.6,
+        "wick": 0.5,
+        "set": {
+         "7": [
+          94.75978548250639,
+          95.05978548250638,
+          87.30664848581493,
+          93.30664848581493
+         ]
+        }
+       },
+       "task": "Click the candle with the longest bottom wick.",
+       "hint": "Look for the longest thin line below a body.",
+       "explain": "Buyers pushed price back up from down there."
+      }
+     ]
     },
     {
      "id": "trend-lines-and-channels",
@@ -4768,7 +6529,108 @@
        "p": [
         "A clean close through the trend line is an early warning that the trend is slowing or changing. It isn't a sell signal on its own. Combine it with a break of structure before acting.",
         "Trend lines are a bit subjective: two traders might draw slightly different lines. Treat them as zones, like support and resistance."
-       ]
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          5,
+          106.4
+         ],
+         [
+          8,
+          103.2
+         ],
+         [
+          13,
+          110
+         ],
+         [
+          16,
+          106.8
+         ],
+         [
+          21,
+          111.6
+         ],
+         [
+          23,
+          108.6
+         ],
+         [
+          24,
+          105.6
+         ],
+         [
+          27,
+          108.4
+         ],
+         [
+          31,
+          102
+         ]
+        ],
+        "n": 32,
+        "seed": 604,
+        "noise": 0.4,
+        "wick": 0.4,
+        "set": {
+         "8": [
+          103.6,
+          104,
+          102.6,
+          103.2
+         ],
+         "16": [
+          107.4,
+          107.8,
+          106.2,
+          106.8
+         ],
+         "24": [
+          108.4,
+          108.6,
+          105.2,
+          105.6
+         ]
+        },
+        "tlines": [
+         {
+          "a": {
+           "i": 8,
+           "at": "low"
+          },
+          "b": {
+           "i": 16,
+           "at": "low"
+          },
+          "ext": 31,
+          "c": "g",
+          "label": "Trend line"
+         }
+        ],
+        "notes": [
+         {
+          "i": 24,
+          "at": "low",
+          "text": "Closes through the line",
+          "c": "r",
+          "dx": -60,
+          "dy": 30
+         },
+         {
+          "i": 27,
+          "at": "high",
+          "text": "Lower high",
+          "c": "r",
+          "dy": 14
+         }
+        ]
+       },
+       "cap": "A close through the line, then a lower high: the uptrend is losing its grip."
       },
       {
        "h": "Tips for drawing them",
@@ -4965,7 +6827,201 @@
         ]
        }
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        23,
+        24,
+        25
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          5,
+          106.0573361086229
+         ],
+         [
+          8,
+          103.6
+         ],
+         [
+          13,
+          111.40443981896182
+         ],
+         [
+          16,
+          107.44710371033891
+         ],
+         [
+          21,
+          115.75154352930073
+         ],
+         [
+          24,
+          111.29420742067782
+         ],
+         [
+          29,
+          119.09864723963966
+         ]
+        ],
+        "n": 30,
+        "seed": 421,
+        "noise": 0.35,
+        "wick": 0.3,
+        "set": {
+         "8": [
+          104.51794176107826,
+          104.78553835446655,
+          103.0,
+          103.6
+         ],
+         "16": [
+          109.10625394015905,
+          109.29632375764565,
+          106.84710371033891,
+          107.44710371033891
+         ],
+         "24": [
+          112.71687820990223,
+          112.8861523954954,
+          110.69420742067783,
+          111.29420742067782
+         ]
+        },
+        "tlines": [
+         {
+          "a": {
+           "i": 8,
+           "at": "low"
+          },
+          "b": {
+           "i": 16,
+           "at": "low"
+          },
+          "ext": 29,
+          "c": "g",
+          "label": "Trend line"
+         }
+        ],
+        "reveal": {
+         "notes": [
+          {
+           "i": 24,
+           "at": "low",
+           "text": "Touch 3",
+           "c": "g"
+          }
+         ]
+        }
+       },
+       "task": "Click where price touches the trend line for the third time.",
+       "hint": "Follow the line to the right.",
+       "explain": "Price came back to the line and bounced: the third touch."
+      },
+      {
+       "type": "candle",
+       "answer": [
+        23,
+        24,
+        25
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          5,
+          106.2184266777688
+         ],
+         [
+          8,
+          103.6
+         ],
+         [
+          13,
+          111.135955537052
+         ],
+         [
+          16,
+          107.0175288592832
+         ],
+         [
+          21,
+          115.05348439633521
+         ],
+         [
+          24,
+          110.43505771856641
+         ],
+         [
+          29,
+          117.97101325561842
+         ]
+        ],
+        "n": 30,
+        "seed": 422,
+        "noise": 0.35,
+        "wick": 0.3,
+        "set": {
+         "8": [
+          104.31396156308809,
+          104.52008406313617,
+          103.0,
+          103.6
+         ],
+         "16": [
+          108.2610463215958,
+          108.4592066115782,
+          106.41752885928321,
+          107.0175288592832
+         ],
+         "24": [
+          112.16027266235,
+          112.39925015513124,
+          109.83505771856642,
+          110.43505771856641
+         ]
+        },
+        "tlines": [
+         {
+          "a": {
+           "i": 8,
+           "at": "low"
+          },
+          "b": {
+           "i": 16,
+           "at": "low"
+          },
+          "ext": 29,
+          "c": "g",
+          "label": "Trend line"
+         }
+        ],
+        "reveal": {
+         "notes": [
+          {
+           "i": 24,
+           "at": "low",
+           "text": "Touch 3",
+           "c": "g"
+          }
+         ]
+        }
+       },
+       "task": "Click where price touches the trend line for the third time.",
+       "hint": "Follow the line to the right.",
+       "explain": "Price came back to the line and bounced: the third touch."
+      }
+     ]
     },
     {
      "id": "double-tops-and-head-and-shoulders",
@@ -5176,7 +7232,123 @@
        "p": [
         "Many traders wait for the neckline to break, then for price to retest it from the other side, before entering. The stop goes above the last top or the right shoulder.",
         "A rough target is the height of the pattern, measured down from the neckline. These patterns fail too, so treat the target as a guide, not a promise."
-       ]
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          6,
+          109.6
+         ],
+         [
+          10,
+          104.2
+         ],
+         [
+          15,
+          109.4
+         ],
+         [
+          18,
+          105
+         ],
+         [
+          19,
+          103.2
+         ],
+         [
+          22,
+          104
+         ],
+         [
+          23,
+          103.6
+         ],
+         [
+          30,
+          97
+         ]
+        ],
+        "n": 31,
+        "seed": 605,
+        "noise": 0.35,
+        "wick": 0.35,
+        "set": {
+         "6": [
+          108.8,
+          110.3,
+          108.4,
+          109.6
+         ],
+         "10": [
+          104.6,
+          105,
+          103.8,
+          104.2
+         ],
+         "15": [
+          109,
+          110.25,
+          108.6,
+          109.4
+         ],
+         "19": [
+          105,
+          105.2,
+          102.9,
+          103.2
+         ],
+         "22": [
+          103.4,
+          103.9,
+          103.2,
+          103.6
+         ]
+        },
+        "lines": [
+         {
+          "y": 110.8,
+          "from": 19,
+          "to": 30,
+          "label": "Stop",
+          "c": "r"
+         },
+         {
+          "y": 103.6,
+          "from": 22,
+          "to": 30,
+          "label": "Entry",
+          "c": "k"
+         },
+         {
+          "y": 97.6,
+          "from": 22,
+          "to": 30,
+          "label": "Target",
+          "c": "g"
+         },
+         {
+          "y": 103.8,
+          "from": 6,
+          "to": 19,
+          "c": "m"
+         }
+        ],
+        "notes": [
+         {
+          "i": 22,
+          "at": "high",
+          "text": "Retest of the neckline",
+          "c": "k",
+          "dy": 40,
+          "dx": 70
+         }
+        ]
+       },
+       "cap": "Break, retest, entry. Stop above the tops, target about the height of the pattern below the neckline."
       }
      ],
      "steps": [
@@ -5329,7 +7501,169 @@
         ]
        }
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        19
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          6,
+          90.4
+         ],
+         [
+          10,
+          95.8
+         ],
+         [
+          15,
+          90.6
+         ],
+         [
+          18,
+          95
+         ],
+         [
+          19,
+          96.8
+         ],
+         [
+          24,
+          102
+         ]
+        ],
+        "n": 25,
+        "seed": 431,
+        "noise": 0.35,
+        "wick": 0.35,
+        "set": {
+         "10": [
+          94.77713859065288,
+          96.2,
+          94.4436933087276,
+          95.8
+         ],
+         "19": [
+          95,
+          97.0,
+          94.8,
+          96.8
+         ]
+        },
+        "lines": [
+         {
+          "y": 96.2,
+          "from": 6,
+          "to": 24,
+          "label": "Neckline",
+          "c": "k"
+         }
+        ],
+        "reveal": {
+         "notes": [
+          {
+           "i": 19,
+           "at": "high",
+           "text": "Neckline break",
+           "c": "g",
+           "dx": -100,
+           "dy": 50
+          }
+         ]
+        }
+       },
+       "task": "Click the first candle that closes above the neckline, completing the double bottom.",
+       "hint": "Bodies, not wicks.",
+       "explain": "That candle closed through the neckline, so the pattern is complete."
+      },
+      {
+       "type": "candle",
+       "answer": [
+        19
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          6,
+          109.6
+         ],
+         [
+          10,
+          104.2
+         ],
+         [
+          15,
+          109.4
+         ],
+         [
+          18,
+          105
+         ],
+         [
+          19,
+          103.2
+         ],
+         [
+          24,
+          98
+         ]
+        ],
+        "n": 25,
+        "seed": 432,
+        "noise": 0.35,
+        "wick": 0.35,
+        "set": {
+         "10": [
+          105.35873826832588,
+          105.42989311643962,
+          103.8,
+          104.2
+         ],
+         "19": [
+          105,
+          105.2,
+          103.0,
+          103.2
+         ]
+        },
+        "lines": [
+         {
+          "y": 103.8,
+          "from": 6,
+          "to": 24,
+          "label": "Neckline",
+          "c": "k"
+         }
+        ],
+        "reveal": {
+         "notes": [
+          {
+           "i": 19,
+           "at": "low",
+           "text": "Neckline break",
+           "c": "r",
+           "dx": -100,
+           "dy": 50
+          }
+         ]
+        }
+       },
+       "task": "Click the first candle that closes below the neckline, completing the double top.",
+       "hint": "Bodies, not wicks.",
+       "explain": "That candle closed through the neckline, so the pattern is complete."
+      }
+     ]
     },
     {
      "id": "triangles-and-flags",
@@ -5653,7 +7987,86 @@
        "noise": 0.3,
        "wick": 0.4
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        16
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          6,
+          112
+         ],
+         [
+          7,
+          111.2
+         ],
+         [
+          9,
+          109.8
+         ],
+         [
+          10,
+          110.6
+         ],
+         [
+          12,
+          109
+         ],
+         [
+          13,
+          109.8
+         ],
+         [
+          15,
+          108.6
+         ],
+         [
+          16,
+          112.4
+         ],
+         [
+          22,
+          120
+         ]
+        ],
+        "n": 23,
+        "seed": 441,
+        "noise": 0.25,
+        "wick": 0.3,
+        "lines": [
+         {
+          "y": 112.03381105897432,
+          "from": 7,
+          "to": 22,
+          "label": "Flag high",
+          "c": "k"
+         }
+        ],
+        "reveal": {
+         "notes": [
+          {
+           "i": 16,
+           "at": "high",
+           "text": "Breakout",
+           "c": "g",
+           "dy": 14
+          }
+         ]
+        }
+       },
+       "task": "Click the candle that breaks out of the flag: the first close above the flag's high.",
+       "hint": "Find the first body that finishes above the dashed line.",
+       "explain": "That close above the flag confirmed the pause was over."
+      }
+     ]
     },
     {
      "id": "breakouts-and-fakeouts",
@@ -6030,7 +8443,187 @@
         ]
        }
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        14
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          98
+         ],
+         [
+          3,
+          90.6
+         ],
+         [
+          6,
+          96
+         ],
+         [
+          9,
+          90.6
+         ],
+         [
+          12,
+          94
+         ],
+         [
+          13,
+          91.4
+         ],
+         [
+          14,
+          90.8
+         ],
+         [
+          20,
+          99
+         ]
+        ],
+        "n": 21,
+        "seed": 451,
+        "noise": 0.35,
+        "wick": 0.3,
+        "set": {
+         "3": [
+          93.2610679061669,
+          93.33714417471758,
+          90,
+          90.6
+         ],
+         "9": [
+          92.60745047444189,
+          92.68288039199288,
+          90,
+          90.6
+         ],
+         "14": [
+          91.4,
+          91.6324003198649,
+          88,
+          90.8
+         ]
+        },
+        "lines": [
+         {
+          "y": 90,
+          "from": 3,
+          "to": 20,
+          "label": "Support",
+          "c": "k"
+         }
+        ],
+        "reveal": {
+         "notes": [
+          {
+           "i": 14,
+           "at": "low",
+           "text": "Fakeout",
+           "c": "r",
+           "dy": 12
+          }
+         ]
+        }
+       },
+       "task": "Click the fakeout: the candle that pokes below support but closes back above it.",
+       "hint": "A long wick through the line, with the body still on the other side.",
+       "explain": "It went through the level, trapped the breakout traders, and closed back inside."
+      },
+      {
+       "type": "candle",
+       "answer": [
+        14
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          102
+         ],
+         [
+          3,
+          109.4
+         ],
+         [
+          6,
+          104
+         ],
+         [
+          9,
+          109.4
+         ],
+         [
+          12,
+          106
+         ],
+         [
+          13,
+          108.6
+         ],
+         [
+          14,
+          109.2
+         ],
+         [
+          20,
+          101
+         ]
+        ],
+        "n": 21,
+        "seed": 452,
+        "noise": 0.35,
+        "wick": 0.3,
+        "set": {
+         "3": [
+          107.22447468156126,
+          110,
+          107.00659952173102,
+          109.4
+         ],
+         "9": [
+          107.4353248688037,
+          110,
+          107.20193207425224,
+          109.4
+         ],
+         "14": [
+          108.6,
+          112,
+          108.51750187817738,
+          109.2
+         ]
+        },
+        "lines": [
+         {
+          "y": 110,
+          "from": 3,
+          "to": 20,
+          "label": "Resistance",
+          "c": "k"
+         }
+        ],
+        "reveal": {
+         "notes": [
+          {
+           "i": 14,
+           "at": "high",
+           "text": "Fakeout",
+           "c": "r",
+           "dy": 12
+          }
+         ]
+        }
+       },
+       "task": "Click the fakeout: the candle that pokes above resistance but closes back below it.",
+       "hint": "A long wick through the line, with the body still on the other side.",
+       "explain": "It went through the level, trapped the breakout traders, and closed back inside."
+      }
+     ]
     },
     {
      "id": "fibonacci",
@@ -6152,7 +8745,101 @@
        "h": "Don't rely on it alone",
        "p": [
         "Fibonacci levels are popular, so lots of traders watch them, which helps them work. But price can stop anywhere. They're strongest when they line up with something else: support, a fair value gap, or the discount zone in a trend."
-       ]
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          104
+         ],
+         [
+          3,
+          100.6
+         ],
+         [
+          8,
+          108
+         ],
+         [
+          10,
+          106.6
+         ],
+         [
+          14,
+          119.6
+         ],
+         [
+          20,
+          108.2
+         ],
+         [
+          21,
+          109
+         ],
+         [
+          28,
+          124
+         ]
+        ],
+        "n": 29,
+        "seed": 606,
+        "noise": 0.5,
+        "wick": 0.5,
+        "set": {
+         "3": [
+          101,
+          101.4,
+          100,
+          100.6
+         ],
+         "14": [
+          119,
+          120,
+          118.6,
+          119.6
+         ],
+         "20": [
+          108.8,
+          109.2,
+          107.5,
+          108.2
+         ],
+         "8": [
+          107.4,
+          108.4,
+          107.2,
+          108
+         ]
+        },
+        "zones": [
+         {
+          "y1": 107.2,
+          "y2": 108.4,
+          "from": 8,
+          "to": 28,
+          "c": "g",
+          "lx": 22
+         }
+        ],
+        "lines": [
+         {
+          "y": 107.64,
+          "from": 14,
+          "to": 28,
+          "label": "61.8%",
+          "c": "g"
+         }
+        ],
+        "notes": [
+         {
+          "i": 20,
+          "at": "low",
+          "text": "Two reasons, one place",
+          "c": "k"
+         }
+        ]
+       },
+       "cap": "The 61.8% level lined up with an old level (the green band) that had flipped from resistance to support. That's confluence."
       }
      ],
      "steps": [
@@ -6288,7 +8975,159 @@
         ]
        }
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "level",
+       "answer": [
+        109.3,
+        110.7
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          104
+         ],
+         [
+          3,
+          100.6
+         ],
+         [
+          14,
+          119.6
+         ],
+         [
+          20,
+          113
+         ]
+        ],
+        "n": 21,
+        "seed": 461,
+        "noise": 0.5,
+        "wick": 0.5,
+        "set": {
+         "3": [
+          101,
+          101.4,
+          100,
+          100.6
+         ],
+         "14": [
+          119,
+          120,
+          118.6,
+          119.6
+         ]
+        },
+        "lines": [
+         {
+          "y": 120,
+          "from": 3,
+          "to": 20,
+          "label": "Swing high",
+          "c": "k"
+         },
+         {
+          "y": 100,
+          "from": 3,
+          "to": 20,
+          "label": "Swing low",
+          "c": "k"
+         }
+        ],
+        "reveal": {
+         "lines": [
+          {
+           "y": 110.0,
+           "from": 3,
+           "to": 20,
+           "label": "50%",
+           "c": "g"
+          }
+         ]
+        }
+       },
+       "task": "Click where the 50% retracement level is.",
+       "hint": "50% of the 20-point move is 10.0. Count down from the high.",
+       "explain": "120 − 10.00 = 110.00."
+      },
+      {
+       "type": "level",
+       "answer": [
+        111.66,
+        113.06
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          104
+         ],
+         [
+          3,
+          100.6
+         ],
+         [
+          14,
+          119.6
+         ],
+         [
+          20,
+          113
+         ]
+        ],
+        "n": 21,
+        "seed": 462,
+        "noise": 0.5,
+        "wick": 0.5,
+        "set": {
+         "3": [
+          101,
+          101.4,
+          100,
+          100.6
+         ],
+         "14": [
+          119,
+          120,
+          118.6,
+          119.6
+         ]
+        },
+        "lines": [
+         {
+          "y": 120,
+          "from": 3,
+          "to": 20,
+          "label": "Swing high",
+          "c": "k"
+         },
+         {
+          "y": 100,
+          "from": 3,
+          "to": 20,
+          "label": "Swing low",
+          "c": "k"
+         }
+        ],
+        "reveal": {
+         "lines": [
+          {
+           "y": 112.36,
+           "from": 3,
+           "to": 20,
+           "label": "38.2%",
+           "c": "g"
+          }
+         ]
+        }
+       },
+       "task": "Click where the 38.2% retracement level is.",
+       "hint": "38.2% of the 20-point move is 7.6. Count down from the high.",
+       "explain": "120 − 7.64 = 112.36."
+      }
+     ]
     }
    ]
   },
@@ -6469,7 +9308,121 @@
       "answer": 0,
       "hint": "Which way is the average pointing, and which side is price on?",
       "explain": "Price above a rising average, bouncing off it, is a classic healthy uptrend. Pullbacks to the average can be buying areas."
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        44
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          25,
+          118
+         ],
+         [
+          32,
+          113
+         ],
+         [
+          40,
+          120
+         ],
+         [
+          59,
+          102
+         ]
+        ],
+        "n": 60,
+        "seed": 471,
+        "noise": 0.6,
+        "wick": 0.6,
+        "overlays": [
+         {
+          "type": "sma",
+          "len": 20,
+          "c": "h",
+          "label": "20 MA"
+         }
+        ],
+        "reveal": {
+         "notes": [
+          {
+           "i": 44,
+           "at": "low",
+           "text": "First close below",
+           "c": "r",
+           "dy": 40
+          }
+         ]
+        }
+       },
+       "task": "Click the first candle that closes below the 20 MA after the last peak.",
+       "hint": "Follow price as it turns. Find the first body that finishes on the other side of the yellow line.",
+       "explain": "That close through the moving average was the first sign the trend was turning."
+      },
+      {
+       "type": "candle",
+       "answer": [
+        45
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          25,
+          82
+         ],
+         [
+          32,
+          87
+         ],
+         [
+          40,
+          80
+         ],
+         [
+          59,
+          98
+         ]
+        ],
+        "n": 60,
+        "seed": 472,
+        "noise": 0.6,
+        "wick": 0.6,
+        "overlays": [
+         {
+          "type": "sma",
+          "len": 20,
+          "c": "h",
+          "label": "20 MA"
+         }
+        ],
+        "reveal": {
+         "notes": [
+          {
+           "i": 45,
+           "at": "high",
+           "text": "First close above",
+           "c": "g",
+           "dy": 40
+          }
+         ]
+        }
+       },
+       "task": "Click the first candle that closes above the 20 MA after the last peak.",
+       "hint": "Follow price as it turns. Find the first body that finishes on the other side of the yellow line.",
+       "explain": "That close through the moving average was the first sign the trend was turning."
+      }
+     ]
     },
     {
      "id": "rsi",
@@ -6637,7 +9590,135 @@
       "answer": 0,
       "hint": "Overbought means stretched, not finished.",
       "explain": "In a strong trend, RSI can stay high for a long time. Chasing at 85 is risky, but shorting against the trend is riskier. Waiting for a pullback is the calm option."
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        21,
+        22,
+        23
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          8,
+          101
+         ],
+         [
+          14,
+          99.5
+         ],
+         [
+          20,
+          100.5
+         ],
+         [
+          30,
+          114
+         ],
+         [
+          37,
+          109
+         ],
+         [
+          46,
+          98
+         ],
+         [
+          55,
+          103
+         ]
+        ],
+        "n": 56,
+        "seed": 481,
+        "noise": 0.6,
+        "wick": 0.5,
+        "sub": {
+         "type": "rsi"
+        },
+        "reveal": {
+         "vlines": [
+          {
+           "i": 22,
+           "label": "RSI above 70",
+           "c": "r"
+          }
+         ]
+        }
+       },
+       "task": "Click the candle where RSI first goes above 70 (overbought).",
+       "hint": "Look at the RSI panel underneath, find where the line first crosses the dashed level, then click the candle above it.",
+       "explain": "That's where the move first got stretched. It's a warning, not a signal on its own."
+      },
+      {
+       "type": "candle",
+       "answer": [
+        22,
+        23,
+        24
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          8,
+          101
+         ],
+         [
+          14,
+          99.5
+         ],
+         [
+          20,
+          100.5
+         ],
+         [
+          30,
+          86
+         ],
+         [
+          37,
+          91
+         ],
+         [
+          46,
+          102
+         ],
+         [
+          55,
+          97
+         ]
+        ],
+        "n": 56,
+        "seed": 482,
+        "noise": 0.6,
+        "wick": 0.5,
+        "sub": {
+         "type": "rsi"
+        },
+        "reveal": {
+         "vlines": [
+          {
+           "i": 23,
+           "label": "RSI below 30",
+           "c": "g"
+          }
+         ]
+        }
+       },
+       "task": "Click the candle where RSI first goes below 30 (oversold).",
+       "hint": "Look at the RSI panel underneath, find where the line first crosses the dashed level, then click the candle above it.",
+       "explain": "That's where the move first got stretched. It's a warning, not a signal on its own."
+      }
+     ]
     },
     {
      "id": "macd",
@@ -6779,7 +9860,56 @@
       "answer": 0,
       "hint": "The bars show the gap between MACD and its signal.",
       "explain": "Shrinking bars mean the gap is closing: the move up is losing steam. It's a warning, not a reversal on its own."
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        34,
+        35,
+        36
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          112
+         ],
+         [
+          34,
+          100
+         ],
+         [
+          48,
+          116
+         ],
+         [
+          59,
+          109
+         ]
+        ],
+        "n": 60,
+        "seed": 491,
+        "noise": 0.5,
+        "wick": 0.5,
+        "sub": {
+         "type": "macd"
+        },
+        "reveal": {
+         "vlines": [
+          {
+           "i": 35,
+           "label": "Cross up",
+           "c": "g"
+          }
+         ]
+        }
+       },
+       "task": "Click the candle where the MACD line crosses up through its signal line.",
+       "hint": "In the bottom panel, find where the black line moves above the yellow line.",
+       "explain": "That cross up was the shift in momentum, near the start of the rally."
+      }
+     ]
     },
     {
      "id": "bollinger-bands",
@@ -7007,7 +10137,84 @@
         }
        ]
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        38,
+        39,
+        40,
+        41,
+        42
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          8,
+          107
+         ],
+         [
+          16,
+          100.5
+         ],
+         [
+          24,
+          104
+         ],
+         [
+          30,
+          102.6
+         ],
+         [
+          38,
+          103.2
+         ],
+         [
+          42,
+          102.8
+         ],
+         [
+          43,
+          104
+         ],
+         [
+          50,
+          111
+         ],
+         [
+          59,
+          109
+         ]
+        ],
+        "n": 60,
+        "seed": 501,
+        "noise": 0.3,
+        "wick": 0.3,
+        "overlays": [
+         {
+          "type": "bb",
+          "c": "m"
+         }
+        ],
+        "reveal": {
+         "vlines": [
+          {
+           "i": 40,
+           "label": "Tightest squeeze"
+          }
+         ]
+        }
+       },
+       "task": "Click where the Bollinger Bands are squeezed tightest.",
+       "hint": "Find where the top and bottom bands come closest together.",
+       "explain": "The tightest squeeze often comes just before a big move, as it did here."
+      }
+     ]
     },
     {
      "id": "divergence",
@@ -7213,7 +10420,81 @@
       "answer": 0,
       "hint": "Which way is the move tiring?",
       "explain": "Price pushed lower, but with less downward momentum. That's bullish divergence: the downtrend may be running out of steam."
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        34,
+        35,
+        36
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          16,
+          114
+         ],
+         [
+          22,
+          108
+         ],
+         [
+          34,
+          115.2
+         ],
+         [
+          42,
+          108
+         ],
+         [
+          49,
+          104
+         ]
+        ],
+        "n": 50,
+        "seed": 1,
+        "noise": 0.5,
+        "wick": 0.5,
+        "sub": {
+         "type": "rsi"
+        },
+        "reveal": {
+         "path": [
+          {
+           "pts": [
+            {
+             "i": 16,
+             "at": "high"
+            },
+            {
+             "i": 35,
+             "at": "high"
+            }
+           ],
+           "c": "g"
+          }
+         ],
+         "notes": [
+          {
+           "i": 35,
+           "at": "high",
+           "text": "Higher high, weaker RSI",
+           "c": "r",
+           "dy": 14
+          }
+         ]
+        }
+       },
+       "task": "Click the price high that shows bearish divergence with RSI.",
+       "hint": "Find the second peak: higher on the price chart, but lower on the RSI panel.",
+       "explain": "Price made a higher high, but RSI made a lower high. Momentum was fading."
+      }
+     ]
     }
    ]
   },
@@ -7337,7 +10618,62 @@
        "p": [
         "Check the calendar every morning. Then pick a rule and stick to it. A common one: no new trades from 15 minutes before high-impact news until 15 minutes after.",
         "If you already have a trade open, decide in advance: close it, take partial profit, or make sure your stop is somewhere you're happy with. Don't decide in the panic of the spike."
-       ]
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          13,
+          100.4
+         ],
+         [
+          14,
+          98.6
+         ],
+         [
+          15,
+          101.6
+         ],
+         [
+          16,
+          100.6
+         ],
+         [
+          24,
+          103
+         ]
+        ],
+        "n": 25,
+        "seed": 251,
+        "noise": 0.3,
+        "wick": 0.3,
+        "set": {
+         "14": [
+          100.4,
+          104.2,
+          96.6,
+          98.6
+         ]
+        },
+        "bands": [
+         {
+          "from": 11,
+          "to": 17,
+          "label": "No new trades",
+          "c": "r"
+         }
+        ],
+        "vlines": [
+         {
+          "i": 14,
+          "label": "News"
+         }
+        ]
+       },
+       "cap": "Stay out from a little before to a little after high-impact news. The plan is made in advance."
       }
      ],
      "steps": [
@@ -7410,7 +10746,50 @@
       "answer": 0,
       "hint": "What happens to spreads and wicks at the release?",
       "explain": "The first minutes after big news are the wildest: wide spreads, slippage and wicks both ways. Waiting costs you nothing."
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        8
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          7,
+          100.71672451956319
+         ],
+         [
+          8,
+          107
+         ],
+         [
+          17,
+          108
+         ]
+        ],
+        "n": 18,
+        "seed": 521,
+        "noise": 0.4,
+        "wick": 0.4,
+        "set": {
+         "8": [
+          100.71672451956319,
+          107.4,
+          100.31672451956318,
+          107.0
+         ]
+        }
+       },
+       "task": "Big news came out during one of these candles. Click it.",
+       "hint": "News makes lots of people act at once. Find the candle much bigger than the rest.",
+       "explain": "Hours of small candles, then one huge one: that's what a big news release usually looks like."
+      }
+     ]
     },
     {
      "id": "interest-rates",
@@ -8045,7 +11424,147 @@
         ]
        }
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "level",
+       "answer": [
+        106.625,
+        108.375
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          97
+         ],
+         [
+          6,
+          101.5
+         ],
+         [
+          10,
+          99.2
+         ],
+         [
+          11,
+          100
+         ],
+         [
+          20,
+          101.2
+         ]
+        ],
+        "n": 21,
+        "seed": 531,
+        "noise": 0.3,
+        "wick": 0.3,
+        "ylim": [
+         97.0,
+         108.3
+        ],
+        "lines": [
+         {
+          "y": 100,
+          "from": 11,
+          "to": 20,
+          "label": "Entry",
+          "c": "k"
+         },
+         {
+          "y": 97.5,
+          "from": 11,
+          "to": 20,
+          "label": "Stop",
+          "c": "r"
+         }
+        ],
+        "reveal": {
+         "lines": [
+          {
+           "y": 107.5,
+           "from": 11,
+           "to": 20,
+           "label": "Target 1:3",
+           "c": "g"
+          }
+         ]
+        }
+       },
+       "task": "You're buying at the black line with your stop at the red line. Click where a 1:3 target would go.",
+       "hint": "Measure entry to stop, then go 3 times that distance the other way.",
+       "explain": "The stop is 2.5 away, so a 1:3 target is 7.5 away on the other side."
+      },
+      {
+       "type": "level",
+       "answer": [
+        96.475,
+        97.525
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          103
+         ],
+         [
+          6,
+          98.5
+         ],
+         [
+          10,
+          100.8
+         ],
+         [
+          11,
+          100
+         ],
+         [
+          20,
+          98.8
+         ]
+        ],
+        "n": 21,
+        "seed": 532,
+        "noise": 0.3,
+        "wick": 0.3,
+        "ylim": [
+         96.2,
+         102.0
+        ],
+        "lines": [
+         {
+          "y": 100,
+          "from": 11,
+          "to": 20,
+          "label": "Entry",
+          "c": "k"
+         },
+         {
+          "y": 101.5,
+          "from": 11,
+          "to": 20,
+          "label": "Stop",
+          "c": "r"
+         }
+        ],
+        "reveal": {
+         "lines": [
+          {
+           "y": 97.0,
+           "from": 11,
+           "to": 20,
+           "label": "Target 1:2",
+           "c": "g"
+          }
+         ]
+        }
+       },
+       "task": "You're selling at the black line with your stop at the red line. Click where a 1:2 target would go.",
+       "hint": "Measure entry to stop, then go 2 times that distance the other way.",
+       "explain": "The stop is 1.5 away, so a 1:2 target is 3 away on the other side."
+      }
+     ]
     },
     {
      "id": "position-sizing",
@@ -8278,7 +11797,90 @@
       "answer": 0,
       "hint": "1% of £5,000 is £50. How far away is the stop, per share?",
       "explain": "Risk is £50. The stop is £2 away per share. £50 ÷ £2 = 25 shares."
-     }
+     },
+     "drills": [
+      {
+       "type": "level",
+       "answer": [
+        96.4,
+        97.95
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          106
+         ],
+         [
+          7,
+          100
+         ],
+         [
+          8,
+          99.4
+         ],
+         [
+          9,
+          102
+         ],
+         [
+          10,
+          103
+         ]
+        ],
+        "n": 11,
+        "pad": 6,
+        "seed": 541,
+        "noise": 0.4,
+        "wick": 0.4,
+        "set": {
+         "8": [
+          100.0,
+          100.07966915778873,
+          98,
+          99.4
+         ]
+        },
+        "ylim": [
+         95.5,
+         106
+        ],
+        "lines": [
+         {
+          "y": 103,
+          "from": 10,
+          "to": 16,
+          "label": "Entry",
+          "c": "k"
+         }
+        ],
+        "notes": [
+         {
+          "i": 8,
+          "at": "low",
+          "text": "Sweep",
+          "c": "k",
+          "dx": -40,
+          "dy": 8
+         }
+        ],
+        "reveal": {
+         "lines": [
+          {
+           "y": 97.4,
+           "from": 10,
+           "to": 16,
+           "label": "Stop",
+           "c": "r"
+          }
+         ]
+        }
+       },
+       "task": "You're buying at the black line after a sweep. Click a sensible place for your stop.",
+       "hint": "Your idea is wrong if price goes back past the sweep. Go a little beyond it.",
+       "explain": "Just past the sweep, with a small buffer."
+      }
+     ]
     },
     {
      "id": "stop-loss-placement",
@@ -8399,7 +12001,132 @@
        "p": [
         "Don't put your stop exactly on the low. Lots of other traders do that, and that's where liquidity sits. Give it a bit of room beyond the level.",
         "Then use position sizing to keep the money at risk the same. A wider stop just means a smaller trade."
-       ]
+       ],
+       "chart": {
+        "type": "panels",
+        "h": 250,
+        "panels": [
+         {
+          "title": "Stop exactly on the low: swept",
+          "candles": [
+           [
+            104,
+            104.4,
+            102.4,
+            102.8
+           ],
+           [
+            102.8,
+            103,
+            100.2,
+            100.6
+           ],
+           [
+            100.6,
+            102.6,
+            100.4,
+            102.2
+           ],
+           [
+            102.2,
+            103,
+            101.4,
+            102.8
+           ],
+           [
+            102.8,
+            103,
+            99.7,
+            102.4
+           ],
+           [
+            102.4,
+            105,
+            102.2,
+            104.6
+           ]
+          ],
+          "lines": [
+           {
+            "y": 100.2,
+            "from": 1,
+            "to": 5,
+            "label": "Stop",
+            "c": "r"
+           }
+          ],
+          "notes": [
+           {
+            "i": 4,
+            "at": "low",
+            "text": "Wick takes it out",
+            "c": "r",
+            "dy": 10
+           }
+          ]
+         },
+         {
+          "title": "Stop with a buffer: survives",
+          "candles": [
+           [
+            104,
+            104.4,
+            102.4,
+            102.8
+           ],
+           [
+            102.8,
+            103,
+            100.2,
+            100.6
+           ],
+           [
+            100.6,
+            102.6,
+            100.4,
+            102.2
+           ],
+           [
+            102.2,
+            103,
+            101.4,
+            102.8
+           ],
+           [
+            102.8,
+            103,
+            99.7,
+            102.4
+           ],
+           [
+            102.4,
+            105,
+            102.2,
+            104.6
+           ]
+          ],
+          "lines": [
+           {
+            "y": 99.2,
+            "from": 1,
+            "to": 5,
+            "label": "Stop",
+            "c": "g"
+           }
+          ],
+          "notes": [
+           {
+            "i": 5,
+            "at": "high",
+            "text": "Trade works",
+            "c": "g",
+            "dy": 10
+           }
+          ]
+         }
+        ]
+       },
+       "cap": "Same trade. A small buffer past the low was the difference between a loss and a win."
       },
       {
        "h": "Good and bad places",
@@ -8568,7 +12295,171 @@
         ]
        }
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "level",
+       "answer": [
+        102.05,
+        103.6
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          94
+         ],
+         [
+          8,
+          100
+         ],
+         [
+          9,
+          100.6
+         ],
+         [
+          10,
+          98
+         ],
+         [
+          11,
+          97
+         ]
+        ],
+        "n": 12,
+        "pad": 6,
+        "seed": 551,
+        "noise": 0.4,
+        "wick": 0.4,
+        "set": {
+         "9": [
+          100.0,
+          102,
+          99.78933848509459,
+          100.6
+         ]
+        },
+        "ylim": [
+         94,
+         104.5
+        ],
+        "lines": [
+         {
+          "y": 97,
+          "from": 11,
+          "to": 17,
+          "label": "Entry",
+          "c": "k"
+         }
+        ],
+        "notes": [
+         {
+          "i": 9,
+          "at": "high",
+          "text": "Sweep",
+          "c": "k",
+          "dx": -40,
+          "dy": 8
+         }
+        ],
+        "reveal": {
+         "lines": [
+          {
+           "y": 102.6,
+           "from": 11,
+           "to": 17,
+           "label": "Stop",
+           "c": "r"
+          }
+         ]
+        }
+       },
+       "task": "You're selling at the black line after a sweep. Click a sensible place for your stop.",
+       "hint": "Your idea is wrong if price goes back past the sweep. Go a little beyond it.",
+       "explain": "Just past the sweep, with a small buffer."
+      },
+      {
+       "type": "level",
+       "answer": [
+        96.4,
+        97.95
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          106
+         ],
+         [
+          6,
+          100
+         ],
+         [
+          7,
+          99.4
+         ],
+         [
+          8,
+          102
+         ],
+         [
+          9,
+          103
+         ]
+        ],
+        "n": 10,
+        "pad": 6,
+        "seed": 552,
+        "noise": 0.4,
+        "wick": 0.4,
+        "set": {
+         "7": [
+          100.0,
+          100.18172369912563,
+          98,
+          99.4
+         ]
+        },
+        "ylim": [
+         95.5,
+         106
+        ],
+        "lines": [
+         {
+          "y": 103,
+          "from": 9,
+          "to": 15,
+          "label": "Entry",
+          "c": "k"
+         }
+        ],
+        "notes": [
+         {
+          "i": 7,
+          "at": "low",
+          "text": "Sweep",
+          "c": "k",
+          "dx": -40,
+          "dy": 8
+         }
+        ],
+        "reveal": {
+         "lines": [
+          {
+           "y": 97.4,
+           "from": 9,
+           "to": 15,
+           "label": "Stop",
+           "c": "r"
+          }
+         ]
+        }
+       },
+       "task": "You're buying at the black line after a sweep. Click a sensible place for your stop.",
+       "hint": "Your idea is wrong if price goes back past the sweep. Go a little beyond it.",
+       "explain": "Just past the sweep, with a small buffer."
+      }
+     ]
     },
     {
      "id": "leverage",
@@ -8686,7 +12577,70 @@
        "p": [
         "The money your broker holds to keep a leveraged trade open is called margin. If the trade goes against you and your account gets too low to cover it, the broker can close your trade for you. That's a margin call, or stop out.",
         "It's like a car loan with no room for missed payments: fall behind, and the car gets taken back straight away."
-       ]
+       ],
+       "chart": {
+        "type": "line",
+        "h": 250,
+        "title": "A £500 account in an oversized trade",
+        "series": [
+         [
+          0,
+          500
+         ],
+         [
+          1,
+          470
+         ],
+         [
+          2,
+          430
+         ],
+         [
+          3,
+          450
+         ],
+         [
+          4,
+          390
+         ],
+         [
+          5,
+          330
+         ],
+         [
+          6,
+          260
+         ],
+         [
+          7,
+          200
+         ],
+         [
+          8,
+          150
+         ]
+        ],
+        "lines": [
+         {
+          "y": 150,
+          "label": "Stop-out level",
+          "c": "r"
+         }
+        ],
+        "notes": [
+         {
+          "at": [
+           8,
+           150
+          ],
+          "text": "Broker closes the trade",
+          "c": "r",
+          "anchor": "end",
+          "pos": "above"
+         }
+        ]
+       },
+       "cap": "The trade went against them, the account hit the broker's stop-out level, and the position was closed for them."
       },
       {
        "h": "Think in risk, not leverage",
@@ -9194,7 +13148,71 @@
        "p": [
         "A fuse box cuts the power before a fault burns the house down. A trading circuit breaker does the same for your account.",
         "Set it before you start trading, while you're calm: for example, stop for the day after 2 losses or after losing 2% of your account. And after any loss, stand up and walk away for 15 minutes before the next trade."
-       ]
+       ],
+       "chart": {
+        "type": "line",
+        "h": 250,
+        "title": "One day's results, in R",
+        "series": [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          -1
+         ],
+         [
+          2,
+          -2
+         ]
+        ],
+        "c": "r",
+        "more": [
+         {
+          "series": [
+           [
+            2,
+            -2
+           ],
+           [
+            3,
+            -4
+           ],
+           [
+            4,
+            -7
+           ],
+           [
+            5,
+            -11
+           ]
+          ],
+          "c": "m",
+          "label": "Without a limit"
+         }
+        ],
+        "lines": [
+         {
+          "y": -2,
+          "label": "Daily limit: −2R",
+          "c": "k"
+         }
+        ],
+        "notes": [
+         {
+          "at": [
+           2,
+           -2
+          ],
+          "text": "Limit hit: stop for the day",
+          "c": "k",
+          "pos": "below",
+          "anchor": "start"
+         }
+        ]
+       },
+       "cap": "Hitting the limit cost 2R. Without it, a run of angry, bigger trades could have cost far more."
       }
      ],
      "steps": [
@@ -9468,7 +13486,76 @@
        "noise": 0.3,
        "wick": 0.5
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        9,
+        10,
+        11
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          5,
+          106
+         ],
+         [
+          8,
+          103.2
+         ],
+         [
+          9,
+          103
+         ],
+         [
+          10,
+          104
+         ],
+         [
+          16,
+          112
+         ],
+         [
+          17,
+          112.4
+         ],
+         [
+          21,
+          108
+         ]
+        ],
+        "n": 22,
+        "seed": 561,
+        "noise": 0.3,
+        "wick": 0.3,
+        "reveal": {
+         "notes": [
+          {
+           "i": 10,
+           "at": "low",
+           "text": "Patient entry: the pullback",
+           "c": "g"
+          },
+          {
+           "i": 17,
+           "at": "high",
+           "text": "FOMO entry",
+           "c": "r"
+          }
+         ]
+        }
+       },
+       "task": "A trader wants to buy this uptrend. Click where a patient trader would buy: on a pullback, not at the top.",
+       "hint": "Look for the dip before the big push, not the peak.",
+       "explain": "Buying the pullback gives a better price and a tighter stop. Buying near the top is the FOMO entry."
+      }
+     ]
     },
     {
      "id": "losing-streaks",
@@ -10062,7 +14149,34 @@
        "h": "Review every week",
        "p": [
         "Writing it down is half the job. Once a week, read back through your trades. Look for the rule you broke most, your best setup, and your worst time of day. Then change one thing."
-       ]
+       ],
+       "chart": {
+        "type": "bars",
+        "h": 240,
+        "suffix": "R",
+        "title": "Example: total R by setup over a month",
+        "bars": [
+         [
+          "Sweep + BOS",
+          14,
+          "g",
+          "+14R"
+         ],
+         [
+          "Breakout retest",
+          5,
+          "g",
+          "+5R"
+         ],
+         [
+          "Range fade",
+          6,
+          "r",
+          "−6R"
+         ]
+        ]
+       },
+       "cap": "An example. The red bar is a loss: one setup made most of the money, and one lost it. The review tells you which to keep."
       }
      ],
      "steps": [
@@ -10456,7 +14570,223 @@
         ]
        }
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        14
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          88
+         ],
+         [
+          3,
+          89.4
+         ],
+         [
+          4,
+          90.6
+         ],
+         [
+          5,
+          96.6
+         ],
+         [
+          6,
+          97.4
+         ],
+         [
+          10,
+          99
+         ],
+         [
+          13,
+          91.4
+         ],
+         [
+          14,
+          89.6
+         ],
+         [
+          17,
+          88.4
+         ]
+        ],
+        "n": 18,
+        "seed": 571,
+        "noise": 0.4,
+        "wick": 0.4,
+        "set": {
+         "4": [
+          89.4,
+          91,
+          89,
+          90.6
+         ],
+         "5": [
+          90.6,
+          97,
+          90.4,
+          96.6
+         ],
+         "6": [
+          96.6,
+          98,
+          94.2,
+          97.4
+         ],
+         "13": [
+          92.6,
+          93,
+          90.6,
+          91.4
+         ],
+         "14": [
+          91.4,
+          91.8,
+          89.2,
+          89.6
+         ]
+        },
+        "zones": [
+         {
+          "y1": 94.2,
+          "y2": 91,
+          "from": 4,
+          "to": 17,
+          "c": "hi",
+          "label": "Bullish gap",
+          "lx": 7
+         }
+        ],
+        "reveal": {
+         "notes": [
+          {
+           "i": 14,
+           "at": "low",
+           "text": "Inversion",
+           "c": "r",
+           "dy": 14
+          }
+         ]
+        }
+       },
+       "task": "Click the first candle that closes below the gap, turning it into an inversion.",
+       "hint": "A wick doesn't count. Find the first body that finishes beyond the yellow zone.",
+       "explain": "That close through the gap flipped its role."
+      },
+      {
+       "type": "candle",
+       "answer": [
+        14
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          112
+         ],
+         [
+          3,
+          110.6
+         ],
+         [
+          4,
+          109.4
+         ],
+         [
+          5,
+          103.4
+         ],
+         [
+          6,
+          102.6
+         ],
+         [
+          10,
+          101
+         ],
+         [
+          13,
+          108.6
+         ],
+         [
+          14,
+          110.4
+         ],
+         [
+          17,
+          111.6
+         ]
+        ],
+        "n": 18,
+        "seed": 572,
+        "noise": 0.4,
+        "wick": 0.4,
+        "set": {
+         "4": [
+          110.6,
+          111,
+          109,
+          109.4
+         ],
+         "5": [
+          109.4,
+          109.6,
+          103,
+          103.4
+         ],
+         "6": [
+          103.4,
+          105.8,
+          102,
+          102.6
+         ],
+         "13": [
+          107.4,
+          109.4,
+          107,
+          108.6
+         ],
+         "14": [
+          108.6,
+          110.8,
+          108.2,
+          110.4
+         ]
+        },
+        "zones": [
+         {
+          "y1": 105.8,
+          "y2": 109,
+          "from": 4,
+          "to": 17,
+          "c": "hi",
+          "label": "Bearish gap",
+          "lx": 7
+         }
+        ],
+        "reveal": {
+         "notes": [
+          {
+           "i": 14,
+           "at": "high",
+           "text": "Inversion",
+           "c": "g",
+           "dy": 14
+          }
+         ]
+        }
+       },
+       "task": "Click the first candle that closes above the gap, turning it into an inversion.",
+       "hint": "A wick doesn't count. Find the first body that finishes beyond the yellow zone.",
+       "explain": "That close through the gap flipped its role."
+      }
+     ]
     },
     {
      "id": "smt-divergence",
@@ -11021,7 +15351,205 @@
         ]
        }
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        10
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          99
+         ],
+         [
+          3,
+          98
+         ],
+         [
+          6,
+          99.6
+         ],
+         [
+          8,
+          98.8
+         ],
+         [
+          10,
+          101.4
+         ],
+         [
+          11,
+          100.6
+         ],
+         [
+          13,
+          98.2
+         ],
+         [
+          19,
+          91
+         ],
+         [
+          23,
+          91.4
+         ]
+        ],
+        "n": 24,
+        "seed": 581,
+        "noise": 0.3,
+        "wick": 0.3,
+        "set": {
+         "3": [
+          98.4,
+          98.7,
+          97.6,
+          98
+         ],
+         "6": [
+          99.1,
+          99.8,
+          98.9,
+          99.6
+         ],
+         "10": [
+          99.6,
+          101.8,
+          99.4,
+          101.4
+         ]
+        },
+        "lines": [
+         {
+          "y": 97.6,
+          "from": 0,
+          "to": 12,
+          "c": "m"
+         },
+         {
+          "y": 99.8,
+          "from": 0,
+          "to": 12,
+          "c": "m"
+         }
+        ],
+        "reveal": {
+         "notes": [
+          {
+           "i": 10,
+           "at": "high",
+           "text": "Manipulation",
+           "c": "r",
+           "dx": 30
+          }
+         ]
+        }
+       },
+       "task": "Click the manipulation candle: the fake move above the range.",
+       "hint": "Find the candle that pokes furthest outside the range, just before the real move the other way.",
+       "explain": "That fake move swept the stops, then the real move went the other way."
+      },
+      {
+       "type": "candle",
+       "answer": [
+        10
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          101
+         ],
+         [
+          3,
+          102
+         ],
+         [
+          6,
+          100.4
+         ],
+         [
+          8,
+          101.2
+         ],
+         [
+          10,
+          98.6
+         ],
+         [
+          11,
+          99.4
+         ],
+         [
+          13,
+          101.8
+         ],
+         [
+          19,
+          109
+         ],
+         [
+          23,
+          108.6
+         ]
+        ],
+        "n": 24,
+        "seed": 582,
+        "noise": 0.3,
+        "wick": 0.3,
+        "set": {
+         "3": [
+          101.6,
+          102.4,
+          101.3,
+          102
+         ],
+         "6": [
+          100.9,
+          101.1,
+          100.2,
+          100.4
+         ],
+         "10": [
+          100.4,
+          100.6,
+          98.2,
+          98.6
+         ]
+        },
+        "lines": [
+         {
+          "y": 102.4,
+          "from": 0,
+          "to": 12,
+          "c": "m"
+         },
+         {
+          "y": 100.2,
+          "from": 0,
+          "to": 12,
+          "c": "m"
+         }
+        ],
+        "reveal": {
+         "notes": [
+          {
+           "i": 10,
+           "at": "low",
+           "text": "Manipulation",
+           "c": "r",
+           "dx": 30
+          }
+         ]
+        }
+       },
+       "task": "Click the manipulation candle: the fake move below the range.",
+       "hint": "Find the candle that pokes furthest outside the range, just before the real move the other way.",
+       "explain": "That fake move swept the stops, then the real move went the other way."
+      }
+     ]
     },
     {
      "id": "a-full-trade",
@@ -11280,7 +15808,157 @@
        "h": "And if it hadn't worked?",
        "p": [
         "If price had fallen back below the sweep low, the stop would have closed the trade for a 1% loss. That's fine. A good trade is one that follows the plan, whether it wins or loses. Write it in your journal either way."
-       ]
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          101
+         ],
+         [
+          3,
+          102
+         ],
+         [
+          6,
+          100.4
+         ],
+         [
+          8,
+          101.2
+         ],
+         [
+          9,
+          100.4
+         ],
+         [
+          10,
+          98.6
+         ],
+         [
+          11,
+          99.6
+         ],
+         [
+          12,
+          100
+         ],
+         [
+          13,
+          102.4
+         ],
+         [
+          14,
+          103
+         ],
+         [
+          15,
+          101.2
+         ],
+         [
+          16,
+          100.4
+         ],
+         [
+          18,
+          98.8
+         ],
+         [
+          19,
+          97.4
+         ],
+         [
+          23,
+          95.6
+         ]
+        ],
+        "n": 24,
+        "seed": 171,
+        "noise": 0.4,
+        "wick": 0.4,
+        "set": {
+         "3": [
+          101.6,
+          102.4,
+          101.3,
+          102
+         ],
+         "6": [
+          100.9,
+          101.1,
+          100.2,
+          100.4
+         ],
+         "8": [
+          100.8,
+          101.6,
+          100.6,
+          101.2
+         ],
+         "10": [
+          100.4,
+          100.6,
+          98.2,
+          98.6
+         ],
+         "11": [
+          98.6,
+          99.8,
+          98.4,
+          99.6
+         ],
+         "12": [
+          99.6,
+          100.2,
+          99.3,
+          100
+         ],
+         "13": [
+          100,
+          102.6,
+          99.9,
+          102.4
+         ],
+         "14": [
+          102.4,
+          103.2,
+          101,
+          103
+         ],
+         "15": [
+          103,
+          103.1,
+          100.6,
+          101.2
+         ]
+        },
+        "lines": [
+         {
+          "y": 100.8,
+          "from": 15,
+          "to": 23,
+          "label": "Entry",
+          "c": "k"
+         },
+         {
+          "y": 97.8,
+          "from": 15,
+          "to": 23,
+          "label": "Stop",
+          "c": "r"
+         }
+        ],
+        "notes": [
+         {
+          "i": 19,
+          "at": "low",
+          "text": "Stop hit: −1R, as planned",
+          "c": "r",
+          "dx": -40
+         }
+        ]
+       },
+       "cap": "Same setup, different day. The stop did its job: a small, planned loss."
       }
      ],
      "steps": [
@@ -11472,7 +16150,165 @@
         ]
        }
       }
-     }
+     },
+     "drills": [
+      {
+       "type": "level",
+       "answer": [
+        100.1,
+        103.60000000000001
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          97
+         ],
+         [
+          8,
+          100
+         ],
+         [
+          9,
+          107
+         ],
+         [
+          10,
+          108
+         ],
+         [
+          15,
+          105
+         ],
+         [
+          19,
+          112
+         ]
+        ],
+        "n": 20,
+        "seed": 591,
+        "noise": 0.35,
+        "wick": 0.35,
+        "set": {
+         "8": [
+          99.40403951857817,
+          100.3,
+          99.2752800890783,
+          100
+         ],
+         "9": [
+          100,
+          107.3,
+          99.8,
+          107
+         ],
+         "10": [
+          107,
+          108.4,
+          103.4,
+          108
+         ]
+        },
+        "reveal": {
+         "zones": [
+          {
+           "y1": 100.3,
+           "y2": 103.4,
+           "from": 8,
+           "to": 19,
+           "c": "hi",
+           "label": "Gap",
+           "lx": 12
+          }
+         ]
+        }
+       },
+       "task": "Click inside the fair value gap.",
+       "hint": "Find the big candle, then the space between the wick of the candle before it and the candle after it.",
+       "explain": "The gap sits between candle 1's wick and candle 3's wick. Price often comes back to fill it."
+      },
+      {
+       "type": "level",
+       "answer": [
+        96.4,
+        97.95
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          106
+         ],
+         [
+          6,
+          100
+         ],
+         [
+          7,
+          99.4
+         ],
+         [
+          8,
+          102
+         ],
+         [
+          9,
+          103
+         ]
+        ],
+        "n": 10,
+        "pad": 6,
+        "seed": 592,
+        "noise": 0.4,
+        "wick": 0.4,
+        "set": {
+         "7": [
+          100.0,
+          100.26826118649846,
+          98,
+          99.4
+         ]
+        },
+        "ylim": [
+         95.5,
+         106
+        ],
+        "lines": [
+         {
+          "y": 103,
+          "from": 9,
+          "to": 15,
+          "label": "Entry",
+          "c": "k"
+         }
+        ],
+        "notes": [
+         {
+          "i": 7,
+          "at": "low",
+          "text": "Sweep",
+          "c": "k",
+          "dx": -40,
+          "dy": 8
+         }
+        ],
+        "reveal": {
+         "lines": [
+          {
+           "y": 97.4,
+           "from": 9,
+           "to": 15,
+           "label": "Stop",
+           "c": "r"
+          }
+         ]
+        }
+       },
+       "task": "You're buying at the black line after a sweep. Click a sensible place for your stop.",
+       "hint": "Your idea is wrong if price goes back past the sweep. Go a little beyond it.",
+       "explain": "Just past the sweep, with a small buffer."
+      }
+     ]
     },
     {
      "id": "how-to-backtest",

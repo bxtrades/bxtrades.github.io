@@ -261,3 +261,6 @@
 .chs .subbg{fill:var(--paper);stroke:var(--rule)}
 .chs .hist.g{fill:var(--green);opacity:.55;stroke:none} .chs .hist.r{fill:var(--red);opacity:.55;stroke:none}
 .chs .tl{stroke-width:2.2;fill:none}
+.dr-n{font:600 .8rem var(--mono);color:var(--muted);margin-left:.4rem;vertical-align:middle}
+.dr.dr-more{margin-top:2rem;border-top:1px solid var(--rule)}
+.chs .series.r{stroke:var(--red)} .chs .series.g{stroke:var(--green)} .chs .series.m{stroke:var(--muted);stroke-dasharray:6 5} .chs .series.k{stroke:var(--ink)}
