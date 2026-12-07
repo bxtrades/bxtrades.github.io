@@ -66,6 +66,27 @@ hub_main = f'''  <main class="page course" data-total="{TOTAL}" data-ids="{" ".j
     <p class="small muted c-note">Your progress saves in this browser. Use <b>Sign in</b> at the top if you want it on every device.</p>
   </main>'''
 
+SEO_TITLES = {  # lesson titles that don't read well with "explained simply" on the end
+    "A full trade, start to finish": "A full trade from start to finish, step by step",
+    "How and why the market moves": "Why does the market move? A simple explanation",
+    "How to backtest": "How to backtest a trading strategy, step by step",
+    "Following a trading plan": "How to make and follow a trading plan",
+    "Keeping a trading journal": "How to keep a trading journal that helps",
+    "Losing streaks are normal": "Losing streaks in trading: why they're normal",
+    "What you can trade": "What can you trade? Forex, stocks, futures, crypto",
+    "Where to put your stop loss": "Where to put your stop loss, with charts",
+    "AMD: the daily cycle": "AMD (accumulation, manipulation, distribution) explained",
+    "RSI: overbought and oversold": "RSI explained: overbought and oversold, with charts",
+    "Trading around the news": "How to trade around the news (CPI, NFP, FOMC)",
+}
+
+def seo_title(t):
+    """Lesson page titles worded the way people search ("fair value gaps explained")."""
+    if t in SEO_TITLES:
+        return SEO_TITLES[t] + " | BXTrades"
+    long = f"{t} explained simply, with charts | BXTrades"
+    return long if len(long) <= 62 else f"{t} explained simply | BXTrades"
+
 open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free beginner trading course in {TOTAL} short lessons: candlesticks, timeframes, support and resistance, liquidity, fair value gaps, sessions, risk to reward and leverage.",
@@ -173,7 +194,7 @@ for i, le in enumerate(flat):
     {nav}
   </main>'''
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
-        f'/learn/{le["id"]}', f'{le["title"]}: free trading lesson {le["n"]} | BXTrades', le["idea"], main,
+        f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
         scripts='<script src="/learn.js?v=3"></script>'))
 

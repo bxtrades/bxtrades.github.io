@@ -242,7 +242,7 @@
 
   function load() {
     if (data) return Promise.resolve(data);
-    return fetch("/data/search.json?v=1").then(function (r) { return r.json(); }).then(function (j) { data = j; return j; });
+    return fetch("/data/search.json?v=2").then(function (r) { return r.json(); }).then(function (j) { data = j; return j; });
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function score(e, q, words) {
@@ -324,4 +324,41 @@
   }).join("");
   document.body.appendChild(nav);
   document.body.classList.add("has-tabbar");
+})();
+
+// ----- "What's next?" at the bottom of each tool: two tools that naturally come after this one -----
+(function () {
+  var path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+  var T = {
+    risk: ["Risk calculator", "Size your trade from your stop."],
+    journal: ["Trade journal", "Log the trade and watch your stats build."],
+    replay: ["Replay simulator", "Practise the setup on real past charts."],
+    clash: ["Candle Clash", "Today's chart: higher or lower?"],
+    today: ["Today", "What moves the market today."],
+    calendar: ["News calendar", "Check when the big news hits."],
+    sessions: ["Session clock", "Which markets are open right now."],
+    tracker: ["Eval tracker", "See how close you are to passing."],
+    "prop-calculator": ["Prop calculator", "How many contracts your eval allows."],
+    simulator: ["Pass simulator", "Your odds of passing, from 10,000 tries."],
+    learn: ["Free course", "Short lessons with charts and drills."],
+    glossary: ["Glossary", "Every trading word in plain English."]
+  };
+  var NEXT = {
+    "/risk": ["journal", "calendar"], "/journal": ["replay", "risk"], "/replay": ["journal", "clash"],
+    "/clash": ["replay", "learn"], "/today": ["calendar", "risk"], "/calendar": ["today", "sessions"],
+    "/sessions": ["calendar", "today"], "/tracker": ["prop-calculator", "simulator"],
+    "/prop-calculator": ["simulator", "tracker"], "/simulator": ["tracker", "risk"],
+    "/glossary": ["learn", "clash"], "/cheatsheet": ["learn", "glossary"], "/backtests": ["journal", "replay"]
+  };
+  var picks = NEXT[path], foot = document.querySelector("body > footer, footer");
+  if (!picks || !foot) return;
+  var sec = document.createElement("section");
+  sec.className = "nx"; sec.setAttribute("aria-labelledby", "nx-h");
+  sec.innerHTML = '<h2 id="nx-h">What’s next?</h2><div class="nx-row">' + picks.map(function (k) {
+    var href = k === "learn" ? "/learn/" : "/" + k, shot = k === "learn" ? "learn" : k;
+    return '<a class="nx-card" href="' + href + '" data-goatcounter-click="next-' + path.slice(1) + "-" + k + '">' +
+      '<img src="/images/tools/shots/' + shot + '.webp?v=4" alt="" width="960" height="600" loading="lazy" decoding="async">' +
+      "<span><b>" + T[k][0] + " ›</b><small>" + T[k][1] + "</small></span></a>";
+  }).join("") + "</div>";
+  foot.parentNode.insertBefore(sec, foot);
 })();

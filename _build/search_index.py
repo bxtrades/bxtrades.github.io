@@ -24,7 +24,7 @@ for f in sorted(glob.glob("*.html") + glob.glob("learn/*.html")):
         continue
     t = clean(re.search(r"<title>(.*?)</title>", s, re.S).group(1))
     t = re.split(r"\s+[|·]\s+BXTrades.*$", t)[0].strip() or "BXTrades"
-    t = re.sub(r":\s*free trading lesson \d+$", "", t, flags=re.I)
+    t = re.sub(r"(:\s*free trading lesson \d+| explained simply.*)$", "", t, flags=re.I)
     stem = f[:-5]
     if stem == "index":
         u, k, t = "/", "Page", "Home"
@@ -32,6 +32,8 @@ for f in sorted(glob.glob("*.html") + glob.glob("learn/*.html")):
         u, k = "/learn/", "Course"
     elif stem.startswith("learn/"):
         u, k = "/" + stem, "Lesson"
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
+        if h1: t = clean(h1.group(1))
     else:
         u, k = "/" + stem, "Tool" if stem in TOOLS else "Page"
     out.append({"t": t, "d": meta(s, "description")[:160], "u": u, "k": k})
