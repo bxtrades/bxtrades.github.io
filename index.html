@@ -80,7 +80,7 @@
 .ah-tile .pic img { display: block; width: 100%; height: auto; border-radius: 10px 10px 0 0; border: 1px solid var(--soft-line); border-bottom: 0; box-shadow: var(--shadow); }
 .ah-tile.wide { grid-column: 1 / -1; min-height: 0; }
 .ah-tile.dc { background: color-mix(in srgb, var(--hi) 22%, var(--card)); justify-content: center; padding-bottom: clamp(2rem, 5vw, 3rem); }
-.ah-tile .big { font: 700 clamp(3rem, 10vw, 5.5rem)/1 var(--serif); letter-spacing: -.03em; margin: .2rem 0 .3rem; }
+.ah-tile .big { font: 700 clamp(3rem, 10vw, 5.5rem)/1 var(--serif); letter-spacing: -.03em; margin: .2rem 0 .3rem; max-width: none; white-space: nowrap; }
 .ah-row { display: contents; }
 .ah-row-h { display: none; }
 .ah-proof { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1.1rem; }
@@ -297,8 +297,8 @@
     </div>
     <div class="ah-tile wide dc">
       <p class="k">BX Trading Floor · free Discord</p>
-      <p class="big"><span data-dc="members">660+</span></p>
-      <h3>traders. Don't trade on your own.</h3>
+      <p class="big"><span data-dc="members">660+</span> traders</p>
+      <h3>Don't trade on your own.</h3>
       <p>Daily Candle Clash, live stream pings and chart reviews. Beginners welcome, nobody's selling signals.</p>
       <div class="go"><a class="pill" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener" data-goatcounter-click="nh-discord">Join the Discord</a></div>
     </div>
