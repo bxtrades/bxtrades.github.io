@@ -4,7 +4,7 @@ The house style for bxtrades.com. Read this before changing or adding anything, 
 
 ## The idea: a trader's notebook
 
-Cream paper, black ink, a yellow highlighter, and a red and a green pen. Everything should look like it could be drawn in that notebook, with flat colour, hard edges and printed type. It should never look like a glossy app template.
+Cream paper, black ink, a yellow highlighter, and a red and a green pen. Everything should look like it could be drawn in that notebook, with flat colour and printed type, but kept soft and calm: thin light lines, gentle shadows and rounded corners (changed Dec 2026, because the old hard black edges felt harsh). It should never look like a glossy app template.
 
 **Voice:** plain English, like explaining it to a mate, for traders in any market and at any level. Write for a beginner: one idea per sentence, few words, no jargon without explaining it. Prop firm tools are labelled as such. Short sentences, no hype, no buzzwords ("unlock", "seamless", "elevate", "game-changer"), and no em dashes in the copy.
 
@@ -15,7 +15,7 @@ Cream paper, black ink, a yellow highlighter, and a red and a green pen. Everyth
 | `--paper` | `#f3efe6` | `#161719` | page background |
 | `--paper-2` | `#ebe5d8` | `#1f2023` | table heads, shaded strips |
 | `--card` | `#fbf9f4` | `#1c1d20` | cards, panels, popups |
-| `--ink` | `#1d1c1a` | `#ece6d8` | text, borders, shadows |
+| `--ink` | `#1d1c1a` | `#ece6d8` | text (not borders or shadows any more) |
 | `--body-ink` | `#3b3832` | `#cfc8b9` | paragraphs |
 | `--muted` | `#6a645a` | `#9d978a` | labels, captions |
 | `--rule` | `#cfc7b6` | `#34332f` | hairlines |
@@ -25,7 +25,9 @@ Cream paper, black ink, a yellow highlighter, and a red and a green pen. Everyth
 
 There's also one extra colour: orange `#e08a2c`, used only for medium-impact news.
 
-**Never:** purple, blue-to-purple gradients, neon glows, glassmorphism or blur.
+Soft-look tokens live at the top of `site-extras.css` (loaded on every page): `--soft-line` and `--soft-line-strong` (borders), `--shadow-sm`, `--shadow`, `--shadow-lg`, `--radius` (14px), `--radius-sm` (8px) and `--solid` (warm charcoal `#34312d` for the few filled buttons, instead of pure black).
+
+**Never:** purple, blue-to-purple gradients, neon glows, glassmorphism or blur. The one exception is another brand's own logo colour inside its icon, like the Discord logo's blue circle on the links page.
 
 ## Type (Google Fonts)
 
@@ -37,10 +39,10 @@ Don't add Inter, Space Grotesk, Instrument Serif or any other font. Put numbers 
 
 ## Shapes and components
 
-- **Borders:** a `1.5px solid var(--ink)` line, with square corners. The only round things are avatars and status dots.
-- **Cards:** `--card` background with the ink border. On hover they move by `translate(-2px,-2px)` and get a hard offset shadow, `box-shadow: 6px 6px 0 var(--ink)`. Never use soft or blurred shadows.
-- **Primary button:** highlighter yellow with ink text and the ink border (like Sign in). The secondary option is a text link with an underline and a "→".
-- **No big solid black blocks.** Boris finds them harsh. Selected or featured things get a soft yellow tint (`color-mix(in srgb, var(--hi) 30%, var(--card))`) with the ink border, not an ink fill.
+- **Borders:** `1px solid var(--soft-line)`, with rounded corners (`--radius` for cards, `--radius-sm` for buttons, inputs and chips). Never thick black borders.
+- **Cards:** `--card` background, the soft line and `box-shadow: var(--shadow)`. On hover they lift by `translateY(-2px)` and get `var(--shadow-lg)`. Never hard offset shadows like `6px 6px 0 var(--ink)`.
+- **Primary button:** highlighter yellow with ink text (like Sign in). The secondary option is a text link with an underline and a "→".
+- **No big solid black blocks.** Boris finds them harsh. Selected or featured things get a soft yellow tint (`color-mix(in srgb, var(--hi) 30%, var(--card))`) with a soft shadow, not an ink fill. Hovers use `--paper-2`, not black.
 - **Highlighter:** `.hl` puts a yellow band behind one key phrase per heading, at most.
 - **Kicker line** (small mono text above a title): use it on tool pages, but not on the homepage hero.
 - **Icons:** draw real trading shapes instead, such as candles, levels and charts. No emoji in headings, and no generic icon packs in rows of three.
@@ -70,6 +72,7 @@ Don't add Inter, Space Grotesk, Instrument Serif or any other font. Put numbers 
 
 - **CSS and JS links carry a version number,** for example `site-extras.js?v=31`. When you change a file, raise its number everywhere it's linked, and in `CORE` in `sw.js`.
 - **Raise `VERSION` in `sw.js`** whenever any cached file changes.
+- **Visitor counts:** every page has a tiny script just before the GoatCounter tag that labels visits from inside the TikTok, Instagram and Snapchat apps (those apps hide where visitors came from). Copy it onto new pages; course pages get it from `_build/shell.py`.
 - **New pages must load** `/style.css`, `/site-extras.css` and `/site-extras.js`. These provide the top bar menu, accounts, the back-to-top button and the grid background.
 - **Tools save to localStorage under a `bxt-…` key.** Add the key to `KEYS` in `account.js` so it syncs to signed-in users' accounts.
 

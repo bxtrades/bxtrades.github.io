@@ -192,7 +192,7 @@
 })();
 
 // Optional accounts (sign in to save progress across devices): see /account.js.
-(function () { var s = document.createElement("script"); s.src = "/account.js?v=3"; s.defer = true; document.head.appendChild(s); })();
+(function () { var s = document.createElement("script"); s.src = "/account.js?v=4"; s.defer = true; document.head.appendChild(s); })();
 
 // Result numbers roll to their new value when you change an input (risk calculator, eval simulator),
 // so you can feel the result change. Always ends on the exact text the tool wrote.

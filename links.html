@@ -25,28 +25,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=37">
+  <link rel="stylesheet" href="/style.css?v=38">
   <style>
     .lk { max-width: 480px; margin: 0 auto; padding: 2.2rem 16px 3rem; text-align: center; }
-    .lk-logo { width: 84px; height: 84px; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); margin: 0 auto 1rem; display: block; }
+    .lk-logo { width: 84px; height: 84px; border: 1px solid var(--soft-line, rgba(29,28,26,.14)); box-shadow: var(--shadow); margin: 0 auto 1rem; display: block; border-radius: var(--radius, 12px)}
     .lk h1 { font-family: var(--serif); font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
-    .lk h1 span { font-weight: 400; font-style: italic; color: var(--muted); }
+    .lk h1 span { font-weight: 400; color: var(--muted); }
     .lk .tagline { color: var(--body-ink); margin: .5rem 0 .3rem; }
     .lk .dc-count { justify-content: center; margin-bottom: 1.4rem; }
     .lk-list { display: flex; flex-direction: column; gap: .85rem; text-align: left; }
     .lk-btn {
       display: flex; align-items: center; gap: .9rem; text-decoration: none; color: var(--ink);
-      background: var(--card); border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
-      padding: .85rem 1rem; transition: transform .1s, box-shadow .1s; font: inherit; width: 100%; cursor: pointer; text-align: left;
-    }
-    .lk-btn:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
-    .lk-btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
-    .lk-btn.main { background: #e9ebfd; color: #1d1c1a; border-color: #5865f2; box-shadow: 3px 3px 0 #5865f2; }
-    .lk-btn.main:hover { box-shadow: 2px 2px 0 #5865f2; }
+      background: var(--card); border: 1px solid var(--soft-line, rgba(29,28,26,.14)); box-shadow: var(--shadow);
+      padding: .85rem 1rem; transition: transform .1s, box-shadow .1s; font: inherit; width: 100%; cursor: pointer; text-align: left; border-radius: var(--radius, 12px)}
+    .lk-btn:hover { transform: translateY(1px); box-shadow: var(--shadow-sm); }
+    .lk-btn:active { transform: translateY(1px); box-shadow: 0 0 0 var(--ink); }
+    .lk-btn.main { background: #fbf1c4; color: var(--ink); }
     .lk-btn.main .lk-ico { background: #5865f2; color: #fff; border-color: #5865f2; }
-    .lk-btn.main .lk-tag { color: #4752c4; }
-    :root[data-theme="dark"] .lk-btn.main { background: #262a4a; color: var(--ink); }
-    :root[data-theme="dark"] .lk-btn.main .lk-tag { color: #aab1ff; }
+    :root[data-theme="dark"] .lk-btn.main { background: #2b2816; }
     .lk-btn.lk-yellow { background: var(--hi); color: var(--on-hi); }
     .lk-ico { flex: none; width: 2.3rem; height: 2.3rem; border: 1.5px solid currentColor; border-radius: 50%; display: grid; place-items: center; }
     .lk-ico svg { width: 55%; height: 55%; }
@@ -57,18 +53,19 @@
     .lk-foot { margin-top: 2rem; font-size: .78rem; color: var(--muted); }
     .lk-foot a { color: var(--muted); }
     .lk-theme { position: absolute; top: 14px; right: 14px; }
-    .mail-box { border: 1.5px solid var(--ink); background: var(--card); padding: 1rem; margin-top: -.35rem; text-align: left; }
+    .mail-box { border: 1px solid var(--soft-line, rgba(29,28,26,.14)); background: var(--card); padding: 1rem; margin-top: -.35rem; text-align: left; border-radius: var(--radius, 12px)}
     .mail-box[hidden] { display: none; }
     .mail-box p { margin: 0 0 .7rem; font-size: .95rem; overflow-wrap: anywhere; }
     .mail-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .mail-act { flex: 1 1 auto; text-align: center; font: 600 .9rem var(--sans); padding: .65rem .8rem; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); text-decoration: none; cursor: pointer; }
-    .mail-act.primary { background: var(--ink); color: var(--paper); }
+    .mail-act { flex: 1 1 auto; text-align: center; font: 600 .9rem var(--sans); padding: .65rem .8rem; border: 1px solid var(--soft-line, rgba(29,28,26,.14)); background: var(--paper); color: var(--ink); text-decoration: none; cursor: pointer; border-radius: var(--radius, 12px)}
+    .mail-act.primary { background:var(--solid, #34312d); color: var(--paper); }
     .mail-box .mail-tip { margin: .7rem 0 0; font-size: .78rem; color: var(--muted); }
   </style>
+  <script>window.goatcounter={referrer:function(){var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}</script>
   <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <link rel="canonical" href="https://bxtrades.com/links">
-  <link rel="stylesheet" href="/site-extras.css?v=34">
-  <script src="/site-extras.js?v=36" defer></script>
+  <link rel="stylesheet" href="/site-extras.css?v=35">
+  <script src="/site-extras.js?v=37" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Links", "item": "https://bxtrades.com/links"}]}</script>
 </head>
 <body>

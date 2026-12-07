@@ -18,7 +18,7 @@
   var SB_URL = "https://slodbtbaxiibgvtggasj.supabase.co";
   var SB_KEY = "sb_publishable_Uh1EFWACwfNcZf9eVfhkZA_umjcXy_r"; // public by design
   var LIB = "/vendor/supabase-2.120.0.js";
-  var CSS = "/account.css?v=2";
+  var CSS = "/account.css?v=4";
   var TOKEN_KEY = "sb-slodbtbaxiibgvtggasj-auth-token";
   var META_KEY = "bxt-sync-meta";
 
@@ -433,4 +433,22 @@
   }
   window.BXAccount = { open: function () { openModal("signin"); }, sync: function () { return sync(false); }, keys: KEYS };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+
+// Show / hide password: adds an eye button to every password box the sign-in popup draws.
+(function () {
+  function eye(inp) {
+    if (inp.dataset.eye) return; inp.dataset.eye = "1";
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "ac-eye"; b.textContent = "Show"; b.setAttribute("aria-label", "Show password");
+    b.addEventListener("click", function () {
+      var show = inp.type === "password"; inp.type = show ? "text" : "password";
+      b.textContent = show ? "Hide" : "Show"; b.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
+    var wrap = document.createElement("span"); wrap.className = "ac-pw";
+    inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp); wrap.appendChild(b);
+  }
+  function scan() { document.querySelectorAll('input[type="password"]').forEach(eye); }
+  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+  scan();
 })();

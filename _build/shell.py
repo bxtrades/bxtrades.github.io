@@ -2,7 +2,7 @@
 Keeps the head, top bar and footer the same as the rest of the site."""
 import html, json
 
-V = {"style": 37, "extras_css": 34, "extras_js": 36, "script": 34, "pages_css": 8}
+V = {"style": 38, "extras_css": 35, "extras_js": 37, "script": 34, "pages_css": 9}
 
 NAV = [("/", "Home", "nav-home"), ("EXPLORE", "", ""), ("/today", "Today", ""), ("/learn/", "Learn", ""),
        ("/tools", "Tools", ""), ("/calendar", "News calendar", ""), ("/community", "Community", "")]
@@ -58,6 +58,7 @@ def page(path, title, desc, main, current="", og="og-home.jpg", crumbs=None, hea
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="BXTrades">
   <script>try{{var t=localStorage.getItem("bxt-theme");if(t)document.documentElement.setAttribute("data-theme",t);}}catch(e){{}}</script>
+  <script>window.goatcounter={{referrer:function(){{var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}}}</script>
   <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <link rel="canonical" href="{url}">
   <link rel="stylesheet" href="/site-extras.css?v={V['extras_css']}">
