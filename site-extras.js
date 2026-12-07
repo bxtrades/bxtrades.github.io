@@ -123,6 +123,34 @@
       { desktopOnly: true, cls: "mega-tools" });
   }
 
+  // ----- Learn: your next lesson, plus every level with your progress -----
+  var learnLink = links.querySelector('a[href="/learn/"]');
+  if (learnLink) {
+    var course = null;
+    function drawLearn(panel) {
+      if (!course) return;
+      var done = {}; try { done = (JSON.parse(localStorage.getItem("bxt-course-v1")) || {}).done || {}; } catch (e) {}
+      var all = [], n = 0;
+      course.levels.forEach(function (lv) { lv.lessons.forEach(function (l) { all.push(l); }); });
+      var finished = all.filter(function (l) { return done[l.id]; }).length, next = all.filter(function (l) { return !done[l.id]; })[0];
+      var go = panel.querySelector(".ml-go");
+      go.innerHTML = '<p class="mega-h">Free course</p><div class="ml-bar"><i style="width:' + (100 * finished / all.length) + '%"></i></div><p class="mono">' + finished + " of " + all.length + " lessons done</p>" +
+        (next ? '<a class="ml-next" href="/learn/' + next.id + '"><small>' + (finished ? "Carry on" : "Start here") + "</small>" + next.title + " →</a>" : '<a class="ml-next" href="/learn/">Course complete ✓</a>');
+      panel.querySelector(".ml-lvls").innerHTML = course.levels.map(function (lv, i) {
+        var c = lv.lessons.filter(function (l) { return done[l.id]; }).length;
+        return '<a class="ml-lv" href="/learn/#' + lv.id + '"><span>Level ' + (i + 1) + "</span><b>" + lv.title + "</b><em>" + c + "/" + lv.lessons.length + ' done</em><i><u style="width:' + (100 * c / lv.lessons.length) + '%"></u></i></a>';
+      }).join("");
+    }
+    caretFor(learnLink);
+    makeMenu(learnLink, "mega-learn",
+      '<div class="ml-grid"><div class="ml-go"><p class="mega-h">Free course</p><p class="mono">Loading…</p></div><div><p class="mega-h">Levels</p><div class="ml-lvls"></div></div></div>' +
+      '<div class="mega-foot"><span>Lessons with charts, practice and quizzes. Free, no sign-up.</span><a href="/learn/">Open the course →</a></div>',
+      { desktopOnly: true, cls: "mega-learn", onOpen: function (panel) {
+        if (!course) fetch("/data/course.json").then(function (r) { return r.json(); }).then(function (j) { course = j; drawLearn(panel); }).catch(function () {});
+        drawLearn(panel);
+      } });
+  }
+
   // ----- News calendar: the next high-impact releases, in your time, with a live countdown -----
   var calLink = links.querySelector('a[href="/calendar"]');
   if (calLink) {

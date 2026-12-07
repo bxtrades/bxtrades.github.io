@@ -17,8 +17,14 @@
       var sr = li.querySelector(".ls-sr"); if (sr) sr.textContent = ok ? "(done)" : "";
     });
     document.querySelectorAll(".lv").forEach(function (lv) {
-      var c = lv.querySelectorAll(".ls li.ok").length, el = lv.querySelector("[data-lv-done]");
+      var c = lv.querySelectorAll(".ls li.ok").length, t = lv.querySelectorAll(".ls li").length, el = lv.querySelector("[data-lv-done]");
       if (el) el.textContent = c;
+      var tile = document.getElementById("lt-" + lv.dataset.level);
+      if (tile) {
+        tile.querySelector("[data-lv-done]").textContent = c;
+        tile.querySelector(".lt-p i").style.width = (100 * c / t) + "%";
+        tile.classList.toggle("done", c === t);
+      }
     });
     var bar = document.querySelector(".cprog-bar");
     if (bar) {
@@ -30,7 +36,7 @@
         if (!done.length) { go.textContent = "Start lesson 1 →"; go.href = "/learn/" + ids[0]; }
         else if (next) {
           var row = document.querySelector('.ls li[data-id="' + next + '"]');
-          go.textContent = "Carry on: " + (row ? row.querySelector(".ls-t").textContent : "next lesson") + " →"; go.href = "/learn/" + next;
+          go.textContent = "Carry on: " + (row ? row.dataset.title : "next lesson") + " →"; go.href = "/learn/" + next;
         } else { go.textContent = "Course complete ✓ Start again →"; go.href = "/learn/" + ids[0]; }
       }
     }
@@ -39,6 +45,32 @@
   }
   paint();
   window.addEventListener("storage", paint);
+
+  // Course page: level tiles work as tabs (one level's lessons at a time)
+  var tiles = Array.prototype.slice.call(document.querySelectorAll(".lt"));
+  if (tiles.length) {
+    main.classList.add("js-tabs");
+    var pick = function (id, focus) {
+      tiles.forEach(function (t) { var on = t.dataset.level === id; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+      document.querySelectorAll(".lv").forEach(function (p) { p.hidden = p.dataset.level !== id; });
+      try { history.replaceState(null, "", "#" + id); } catch (e) {}
+    };
+    tiles.forEach(function (t, i) {
+      t.addEventListener("click", function () { pick(t.dataset.level); if (window.innerWidth < 900) { var pn = document.getElementById("lv-" + t.dataset.level); if (pn) pn.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); } });
+      t.addEventListener("keydown", function (e) {
+        var j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : -1;
+        if (j < 0 && e.key !== "ArrowLeft") return; e.preventDefault();
+        pick(tiles[(j + tiles.length) % tiles.length].dataset.level, true);
+      });
+    });
+    // Start on the level in the address (#price-action), else the level with your next lesson
+    var d0 = load(), nextId = ids.filter(function (id) { return !d0.done[id]; })[0] || ids[0];
+    var nextRow = document.querySelector('.ls li[data-id="' + nextId + '"]');
+    var start = location.hash.slice(1);
+    if (!document.getElementById("lt-" + start)) start = nextRow ? nextRow.closest(".lv").dataset.level : tiles[0].dataset.level;
+    pick(start);
+    window.addEventListener("hashchange", function () { if (document.getElementById("lt-" + location.hash.slice(1))) pick(location.hash.slice(1)); });
+  }
 
   // Quiz
   var qz = document.querySelector(".qz");

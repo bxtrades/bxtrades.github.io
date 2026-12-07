@@ -32,17 +32,24 @@ def thumb(le):
 
 
 # ---------- course page ----------
-levels_html = []
+# Level tiles act as tabs: pick a level, see its lessons. Without JavaScript every level shows.
+tiles, panels = [], []
 for li, lv in enumerate(C["levels"]):
     rows = []
-    for le in [x for x in flat if x["level"] is lv]:
-        rows.append(f'''<li data-id="{le["id"]}"><a href="/learn/{le["id"]}"><span class="ls-n">{le["n"]:02d}</span><span class="ls-t">{esc(le["title"])}</span><span class="ls-s" aria-hidden="true"></span><span class="sr-only ls-sr"></span></a></li>''')
+    lv_lessons = [x for x in flat if x["level"] is lv]
+    for le in lv_lessons:
+        vid = '<span class="ls-v" title="Has a video">▶</span>' if le.get("video") else ""
+        rows.append(f'''<li data-id="{le["id"]}" data-title="{esc(le["title"])}"><a href="/learn/{le["id"]}"><span class="ls-n">{le["n"]:02d}</span><span class="ls-t">{esc(le["title"])}<small>{esc(le["idea"][:96].rsplit(" ", 1)[0] + ("…" if len(le["idea"]) > 96 else ""))}</small></span>{vid}<span class="ls-s" aria-hidden="true"></span><span class="sr-only ls-sr"></span></a></li>''')
     n = len(rows)
-    levels_html.append(f'''
-    <section class="lv" data-level="{lv["id"]}">
-      <header class="lv-head"><p class="lv-k">Level {li + 1}</p><h2>{esc(lv["title"])}</h2><p class="lv-b">{esc(lv["blurb"])}</p><p class="lv-p mono"><span data-lv-done>0</span> of {n} done</p></header>
+    tiles.append(f'''<button type="button" class="lt" role="tab" id="lt-{lv["id"]}" aria-controls="lv-{lv["id"]}" aria-selected="false" data-level="{lv["id"]}">
+        <span class="lt-k">Level {li + 1}</span><b>{esc(lv["title"])}</b><span class="lt-b">{esc(lv["blurb"])}</span>
+        <span class="lt-p"><i style="width:0"></i></span><span class="lt-c mono"><span data-lv-done>0</span>/{n} done</span></button>''')
+    panels.append(f'''
+    <section class="lv" id="lv-{lv["id"]}" role="tabpanel" aria-labelledby="lt-{lv["id"]}" data-level="{lv["id"]}">
+      <header class="lv-head"><p class="lv-k">Level {li + 1} of {len(C["levels"])}</p><h2>{esc(lv["title"])}</h2><p class="lv-b">{esc(lv["blurb"])}</p><p class="lv-p mono"><span data-lv-done>0</span> of {n} done</p></header>
       <ol class="ls">{"".join(rows)}</ol>
     </section>''')
+levels_html = ['<div class="lts" role="tablist" aria-label="Course levels">' + "".join(tiles) + '</div>'] + panels
 
 hub_main = f'''  <main class="page course" data-total="{TOTAL}" data-ids="{" ".join(ids)}">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Free course</li></ol></nav>
@@ -54,6 +61,7 @@ hub_main = f'''  <main class="page course" data-total="{TOTAL}" data-ids="{" ".j
       <p class="mono"><b data-done>0</b> of {TOTAL} lessons done</p>
       <a class="btn primary" id="c-go" href="/learn/{ids[0]}">Start lesson 1 →</a>
     </div>
+    <p class="lts-h mega-h">Pick a level</p>
     {"".join(levels_html)}
     <p class="small muted c-note">Your progress saves in this browser. Use <b>Sign in</b> at the top if you want it on every device.</p>
   </main>'''
@@ -62,7 +70,7 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free beginner trading course in {TOTAL} short lessons: candlesticks, timeframes, support and resistance, liquidity, fair value gaps, sessions, risk to reward and leverage.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    scripts='<script src="/learn.js?v=2"></script>'))
+    scripts='<script src="/learn.js?v=3"></script>'))
 
 # ---------- lesson pages ----------
 for i, le in enumerate(flat):
@@ -167,7 +175,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', f'{le["title"]}: free trading lesson {le["n"]} | BXTrades', le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        scripts='<script src="/learn.js?v=2"></script>'))
+        scripts='<script src="/learn.js?v=3"></script>'))
 
 # Remove pages for lessons that no longer exist
 for f in os.listdir(os.path.join(ROOT, "learn")):
