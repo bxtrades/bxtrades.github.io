@@ -719,7 +719,8 @@ if ("serviceWorker" in navigator) {
     "Fair value gaps": "08-fair-value-gaps",
     "Trading sessions": "09-trading-sessions",
     "Risk to reward": "10-risk-to-reward.svg",
-    "Leverage": "11-leverage.svg"
+    "Leverage": "11-leverage.svg",
+    "Prop firms vs a live account": "12-prop-firms-vs-live"
   };
   document.querySelectorAll("#videos .poster").forEach(function (p) {
     if (p.querySelector("img")) return;
