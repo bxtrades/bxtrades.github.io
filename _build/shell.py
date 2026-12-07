@@ -1,0 +1,112 @@
+"""Shared page shell for pages built by scripts in _build/ (course, Today, risk calculator).
+Keeps the head, top bar and footer the same as the rest of the site."""
+import html, json
+
+V = {"style": 36, "extras_css": 32, "extras_js": 34, "script": 34, "pages_css": 1}
+
+NAV = [("/", "Home", "nav-home"), ("EXPLORE", "", ""), ("/today", "Today", ""), ("/learn/", "Learn", ""),
+       ("/tools", "Tools", ""), ("/calendar", "News calendar", ""), ("/community", "Community", "")]
+
+
+def nav_html(current):
+    out = []
+    for href, text, cls in NAV:
+        if href == "EXPLORE":
+            out.append('<button class="nav-explore" type="button" aria-expanded="false" aria-controls="mega">Explore <span aria-hidden="true">▾</span></button>')
+            continue
+        cur = ' aria-current="page"' if href == current else ""
+        c = f' class="{cls}"' if cls else ""
+        out.append(f'<a href="{href}"{c}{cur}>{text}</a>')
+    return "\n        ".join(out)
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def page(path, title, desc, main, current="", og="og-home.jpg", crumbs=None, head_extra="", scripts="", body_class="subpage"):
+    url = "https://bxtrades.com" + path
+    ld = ""
+    if crumbs:
+        items = [{"@type": "ListItem", "position": i + 1, "name": n, "item": "https://bxtrades.com" + h} for i, (n, h) in enumerate(crumbs)]
+        ld = '<script type="application/ld+json" data-extras="ld">' + json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}) + "</script>"
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(desc)}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BXTrades">
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:description" content="{esc(desc)}">
+  <meta property="og:image" content="https://bxtrades.com/images/{og}">
+  <meta property="og:url" content="{url}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bxtrades.com/images/{og}">
+  <link rel="icon" href="/images/bx-icon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/images/bx-icon-48.png?v=2" sizes="48x48" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v={V['style']}">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BXTrades">
+  <script>try{{var t=localStorage.getItem("bxt-theme");if(t)document.documentElement.setAttribute("data-theme",t);}}catch(e){{}}</script>
+  <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <link rel="canonical" href="{url}">
+  <link rel="stylesheet" href="/site-extras.css?v={V['extras_css']}">
+  <link rel="stylesheet" href="/pages.css?v={V['pages_css']}">
+  <script src="/site-extras.js?v={V['extras_js']}" defer></script>
+  {ld}
+  {head_extra}
+</head>
+<body id="top" class="{body_class}">
+  <!-- ===== TOP BAR (same on every page) ===== -->
+  <div class="topbar">
+    <header class="bar">
+      <a href="/" class="logo"><img src="/images/logo-bx.png" alt="" width="36" height="36">BXTrades <span>by Boris</span></a>
+      <nav class="links" aria-label="Main">
+        {nav_html(current)}
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Switch dark mode" title="Dark / light mode" onclick="(function(){{var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{{localStorage.setItem('bxt-theme',d)}}catch(e){{}}document.querySelectorAll('meta[name=theme-color]').forEach(function(m){{m.content=d==='dark'?'#161719':'#f3efe6'}});window.dispatchEvent(new Event('themechange'))}})()"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <button class="menu-btn" aria-label="Open menu" onclick="document.body.classList.toggle('menu-open')">Menu</button>
+    </header>
+  </div>
+
+{main}
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-links">
+      <a href="https://www.tiktok.com/@bxtrades_" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">Discord</a>
+      <a href="/today">Today</a>
+      <a href="/learn/">Free course</a>
+      <a href="/risk">Risk calculator</a>
+      <a href="/journal">Backtest journal</a>
+      <a href="/replay">Replay simulator</a>
+      <a href="/sessions">Session clock</a>
+      <a href="/calendar">News calendar</a>
+      <a href="/tracker">Eval tracker</a>
+      <a href="/glossary">Glossary</a>
+      <a href="/cheatsheet">Cheat sheet</a>
+      <a href="/clash">Candle Clash</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p class="not-broker"><strong>Not a broker.</strong> BXTrades is my personal education page. I'm not a broker or investment firm, I never manage anyone's money, and I'll never DM you asking you to invest.</p>
+    <p class="disclaimer"><strong>Disclaimer:</strong> All content on this site is for educational and entertainment purposes only and is not financial advice. I am not a financial adviser. Trading carries a high risk of loss and is not suitable for everyone.</p>
+    <p class="mono small">© <span id="year"></span> BXTrades</p>
+  </footer>
+
+  <script src="/script.js?v={V['script']}"></script>
+  {scripts}
+</body>
+</html>
+"""

@@ -243,7 +243,7 @@ tr.chosen td{background:var(--soft)}
   <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <link rel="canonical" href="https://bxtrades.com/journal">
   <link rel="stylesheet" href="/site-extras.css?v=32">
-  <script src="/site-extras.js?v=33" defer></script>
+  <script src="/site-extras.js?v=34" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://bxtrades.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Backtest journal", "item": "https://bxtrades.com/journal"}]}</script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Backtest journal", "url": "https://bxtrades.com/journal", "description": "A free backtesting and paper trading journal. Log trades, tick your setup checklist and see your win rate, average R and equity curve.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://bxtrades.com/#boris"}}</script>
 </head>
@@ -254,9 +254,10 @@ tr.chosen td{background:var(--soft)}
       <nav class="links" aria-label="Main">
         <a href="/" class="nav-home">Home</a>
         <button class="nav-explore" type="button" aria-expanded="false" aria-controls="mega">Explore <span aria-hidden="true">▾</span></button>
+        <a href="/today">Today</a>
+        <a href="/learn/">Learn</a>
         <a href="/tools">Tools</a>
         <a href="/calendar">News calendar</a>
-        <a href="/videos">Videos</a>
         <a href="/community">Community</a>
       </nav>
       <button class="theme-btn" type="button" aria-label="Switch dark mode" title="Dark / light mode" onclick="(function(){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('bxt-theme',d)}catch(e){}document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=d==='dark'?'#161719':'#f3efe6'});window.dispatchEvent(new Event('themechange'))})()"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
@@ -277,7 +278,7 @@ tr.chosen td{background:var(--soft)}
   <header class="top">
     <p class="eyebrow">Free tool · by Boris</p>
     <h1>Backtesting journal</h1>
-    <p class="lead">Set up your own checklist, log each trade and tick off your setup. Your stats build themselves, so you can see what’s actually working.</p>
+    <p class="lead">Log each trade. Your stats build themselves, so you can see what works. Works for any market.</p>
   </header>
 
   <nav class="jump" aria-label="Journal sections">
@@ -453,7 +454,7 @@ tr.chosen td{background:var(--soft)}
   var DEFAULTS = {
     steps:["Higher timeframe bias is clear","Price is at a key level","Entry signal confirmed","Stop loss and target set before entry","Risk is within my plan"],
     question:"Did you follow your plan?",
-    instruments:["NQ","MNQ","ES","MES","NAS100","US500"]
+    instruments:["EUR/USD","GBP/USD","Gold","NAS100","US500","BTC","NQ","ES"]
   };
   var cfg;
   try{ cfg = JSON.parse(localStorage.getItem(SKEY) || "null"); }catch(e){ cfg = null; }

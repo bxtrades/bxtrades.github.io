@@ -32,7 +32,7 @@
   <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <link rel="canonical" href="https://bxtrades.com/sessions">
   <link rel="stylesheet" href="/site-extras.css?v=32">
-  <script src="/site-extras.js?v=33" defer></script>
+  <script src="/site-extras.js?v=34" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://bxtrades.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Session clock", "item": "https://bxtrades.com/sessions"}]}</script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Session clock", "url": "https://bxtrades.com/sessions", "description": "Free market session clock: see which trading sessions (Asia, London, New York) are open now and the countdown to the New York open, in your own time zone.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://bxtrades.com/#boris"}}</script>
 </head>
@@ -44,9 +44,10 @@
       <nav class="links" aria-label="Main">
         <a href="/" class="nav-home">Home</a>
         <button class="nav-explore" type="button" aria-expanded="false" aria-controls="mega">Explore <span aria-hidden="true">▾</span></button>
+        <a href="/today">Today</a>
+        <a href="/learn/">Learn</a>
         <a href="/tools">Tools</a>
         <a href="/calendar">News calendar</a>
-        <a href="/videos">Videos</a>
         <a href="/community">Community</a>
       </nav>
       <button class="theme-btn" type="button" aria-label="Switch dark mode" title="Dark / light mode" onclick="(function(){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('bxt-theme',d)}catch(e){}document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=d==='dark'?'#161719':'#f3efe6'});window.dispatchEvent(new Event('themechange'))})()"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
@@ -80,12 +81,13 @@
     <div class="clock-now sc-clocks">
       <div><span>Your time</span><b id="now-local">--:--</b></div>
       <div><span>New York time</span><b id="now-ny">--:--</b></div>
-      <div><span>ES and NQ futures</span><b id="globex">–</b></div>
+      <div><span>US futures</span><b id="globex">–</b></div>
+      <div><span>Crypto</span><b><span class="green">● Always open</span></b></div>
     </div>
     <div class="news-alert" id="news-alert" hidden role="status"></div>
 
     <h2 class="gloss-group">This week's market-moving news</h2>
-    <p class="small" style="margin-bottom:1rem">US economic events that move ES and NQ, like CPI, jobs numbers (NFP) and the Fed (FOMC). Times are in your time zone. High-impact events can cause huge, fast moves, so many traders sit out the minutes around them.</p>
+    <p class="small" style="margin-bottom:1rem">Big US news like CPI, the jobs report and the Fed moves every market. High-impact news can cause huge, fast moves, so many traders sit out the minutes around it.</p>
     <p class="small" style="margin:-.4rem 0 1rem"><a href="/calendar">Open the full US news calendar →</a></p>
     <div class="tv-news" id="tv-news"></div>
 
@@ -129,9 +131,9 @@
   <script>
   // ---- Session clock ----
   const SESSIONS = [
-    { name: "Asia (Tokyo)", short: "Asia", tz: "Asia/Tokyo",       open: [9, 0],  close: [18, 0],  colour: "#8a6fb3", note: "Usually quiet on ES/NQ. Its high and low become targets later." },
+    { name: "Asia (Tokyo)", short: "Asia", tz: "Asia/Tokyo",       open: [9, 0],  close: [18, 0],  colour: "#8a6fb3", note: "Usually quiet for US markets. Its high and low become targets later." },
     { name: "London", short: "London", tz: "Europe/London",    open: [8, 0],  close: [16, 30], colour: "#2f6fa8", note: "Volume picks up. Often sweeps the Asia high or low." },
-    { name: "New York", short: "New York", tz: "America/New_York", open: [9, 30], close: [16, 0],  colour: "#1f7a4d", note: "The cash open. The biggest moves on ES and NQ usually happen here." }
+    { name: "New York", short: "New York", tz: "America/New_York", open: [9, 30], close: [16, 0],  colour: "#1f7a4d", note: "The cash open. The biggest moves in US markets usually happen here." }
   ];
   const userTZ = Intl.DateTimeFormat().resolvedOptions().timeZone || "your local time";
   document.getElementById("tz-name").textContent = userTZ.replace(/_/g, " ");
@@ -251,19 +253,19 @@
     if (!g) {
       const r = globexReopen(now);
       head = "Futures are closed"; cls = "closed";
-      sub = r ? `ES and NQ reopen ${dayName(r)} at ${fmt(r)} your time, in ${hm(r - now)}.` : "";
+      sub = r ? `US futures reopen ${dayName(r)} at ${fmt(r)} your time, in ${hm(r - now)}.` : "";
     } else if (ny.cur && lon.cur) {
       head = "London and New York are both open"; cls = "open";
       sub = `The busiest part of the day. London closes in ${hm(lon.cur[1] - now)}, New York in ${hm(ny.cur[1] - now)}.`;
     } else if (ny.cur) {
       head = "New York is open"; cls = "open";
-      sub = `The main session for ES and NQ. It closes in ${hm(ny.cur[1] - now)}, at ${fmt(ny.cur[1])} your time.`;
+      sub = `The main session for US markets. It closes in ${hm(ny.cur[1] - now)}, at ${fmt(ny.cur[1])} your time.`;
     } else if (lon.cur) {
       head = "London is open"; cls = "open";
-      sub = `New York opens in ${hm(nextOf(ny) - now)}, at ${fmt(ny.up[0])} your time. That's usually when ES and NQ move most.`;
+      sub = `New York opens in ${hm(nextOf(ny) - now)}, at ${fmt(ny.up[0])} your time. That's usually when US markets move most.`;
     } else if (asia.cur) {
       head = "Asia is open"; cls = "quiet";
-      sub = `Usually quiet for ES and NQ. London opens in ${hm(nextOf(lon) - now)}, New York in ${hm(nextOf(ny) - now)}.`;
+      sub = `Usually quiet for US markets. London opens in ${hm(nextOf(lon) - now)}, New York in ${hm(nextOf(ny) - now)}.`;
     } else {
       const nx = st.filter(x => x.up).sort((a, b) => a.up[0] - b.up[0])[0];
       head = "Between sessions"; cls = "quiet";

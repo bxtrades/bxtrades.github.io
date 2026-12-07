@@ -1,0 +1,51 @@
+  <main class="page rk" id="rk">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">Risk calculator</li></ol></nav>
+    <p class="kicker">Tool · any market</p>
+    <h1 class="page-title">Risk calculator</h1>
+    <p class="lead">How big should your trade be? Pick your market, fill in three boxes, done.</p>
+
+    <div class="rk-mk" role="group" aria-label="Market">
+      <button type="button" data-m="forex">Forex</button>
+      <button type="button" data-m="gold">Gold</button>
+      <button type="button" data-m="stocks">Stocks</button>
+      <button type="button" data-m="crypto">Crypto</button>
+      <button type="button" data-m="futures">Futures</button>
+    </div>
+
+    <div class="rk-grid">
+      <div class="rk-in">
+        <div class="rk-row">
+          <label class="rk-f">Account size<input id="rk-acc" type="number" inputmode="decimal" min="0" step="any"></label>
+          <label class="rk-f">Currency<select id="rk-ccy"><option>GBP</option><option>USD</option><option>EUR</option></select></label>
+        </div>
+        <div class="rk-f" id="rk-risk-f">Risk per trade <small>How much of your account you're OK losing if the stop is hit. Most traders use 1% or less.</small>
+          <div class="rk-chips" role="group" aria-label="Risk per trade">
+            <button type="button" data-r="0.5">0.5%</button><button type="button" data-r="1">1%</button><button type="button" data-r="2">2%</button>
+          </div>
+          <input id="rk-pct" type="number" inputmode="decimal" min="0" step="0.1" aria-label="Risk per trade in percent">
+        </div>
+        <label class="rk-f" data-only="forex">Pair<select id="rk-pair"></select></label>
+        <label class="rk-f" data-only="futures">Contract<select id="rk-fut"></select></label>
+        <div class="rk-row">
+          <label class="rk-f">Entry price<small>Where you get in</small><input id="rk-entry" type="number" inputmode="decimal" step="any"></label>
+          <label class="rk-f">Stop loss<small>Your exit if wrong</small><input id="rk-stop" type="number" inputmode="decimal" step="any"></label>
+        </div>
+        <label class="rk-f" id="rk-fx-f" hidden><span id="rk-fx-l">Exchange rate</span><small>A rough rate is filled in. Use today's rate for an exact answer.</small><input id="rk-fx" type="number" inputmode="decimal" step="any"></label>
+      </div>
+
+      <div class="rk-out" aria-live="polite">
+        <p class="k">Trade</p>
+        <p class="rk-big" id="rk-big">–</p>
+        <p class="rk-unit" id="rk-unit">Fill in your trade</p>
+        <ul class="rk-lines" id="rk-lines"></ul>
+        <p class="rk-warn" id="rk-warn" hidden></p>
+        <p class="rk-note" id="rk-note"></p>
+      </div>
+    </div>
+
+    <details class="rk-how">
+      <summary>How it works</summary>
+      <p>Size = the money you're willing to lose ÷ the distance to your stop. A wider stop means a smaller trade, so you lose the same amount either way. New to this? Start with the <a href="/learn/risk-to-reward">risk to reward lesson</a>.</p>
+      <p>On a prop firm eval? The <a href="/prop-calculator">prop firm calculator</a> also checks your firm's rules.</p>
+    </details>
+  </main>

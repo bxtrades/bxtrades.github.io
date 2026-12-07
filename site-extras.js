@@ -96,11 +96,11 @@
   var exp = document.querySelector(".nav-explore");
   if (exp) {
     var COLS = [
-      ["Before you trade", [["/calendar", "News calendar"], ["/sessions", "Session clock"], ["/prop-calculator", "Prop firm risk calculator"]]],
-      ["Your eval", [["/tracker", "Eval tracker"], ["/simulator", "Eval pass simulator"], ["/journal", "Backtesting journal"]]],
-      ["Practise", [["/replay", "Trade replay simulator"], ["/clash", "Candle Clash"]]],
-      ["Learn", [["/videos", "Trading Made Simple videos"], ["/glossary", "Glossary"], ["/cheatsheet", "Cheat sheet"], ["/backtests", "Backtest examples"]]],
-      ["Community", [["https://discord.gg/6UCdDEGptX", "BX Trading Floor Discord"], ["/community", "Community"], ["https://www.tiktok.com/@bxtrades_", "TikTok"], ["/#faq", "FAQ"], ["/media", "Media kit"]]]
+      ["Start here", [["/today", "Today's market brief"], ["/learn/", "Free course"], ["/glossary", "Glossary"], ["/cheatsheet", "Cheat sheet"]]],
+      ["Plan a trade", [["/risk", "Risk calculator"], ["/calendar", "News calendar"], ["/sessions", "Session clock"]]],
+      ["Practise and review", [["/replay", "Replay simulator"], ["/clash", "Candle Clash"], ["/journal", "Trade journal"], ["/backtests", "Backtest examples"]]],
+      ["Prop firm evals", [["/tracker", "Eval tracker"], ["/prop-calculator", "Prop firm calculator"], ["/simulator", "Pass simulator"]]],
+      ["Community", [["https://discord.gg/6UCdDEGptX", "BX Trading Floor Discord"], ["/community", "Community"], ["/videos", "Videos"], ["https://www.tiktok.com/@bxtrades_", "TikTok"], ["/#faq", "FAQ"]]]
     ];
     makeMenu(exp, "mega", '<div class="mega-cols">' + COLS.map(function (c) {
       return '<div class="mega-col"><p class="mega-h">' + c[0] + "</p><ul>" + c[1].map(function (l) { return "<li>" + a(l[0], l[1]) + "</li>"; }).join("") + "</ul></div>";
@@ -110,9 +110,9 @@
   // ----- Tools: three featured tools with screenshots, then the rest -----
   var toolsLink = links.querySelector('a[href="/tools"]');
   if (toolsLink) {
-    var shot = function (n) { return '<img src="/images/tools/shots/' + n + '.webp?v=2" alt="" width="960" height="600" loading="lazy" decoding="async">'; };
-    var FEAT = [["/prop-calculator", "prop-calculator", "Risk calculator", "How many contracts for your stop"], ["/tracker", "tracker", "Eval tracker", "Balance, drawdown and target"], ["/calendar", "calendar", "News calendar", "CPI, NFP and FOMC in your time"]];
-    var REST = [["/journal", "Backtesting journal", "Win rate and R from your checklist"], ["/replay", "Trade replay simulator", "Practise on real NQ charts"], ["/simulator", "Eval pass simulator", "Your odds across 10,000 evals"], ["/sessions", "Session clock", "What's open right now"], ["/clash", "Candle Clash", "One chart a day: higher or lower?"], ["/glossary", "Glossary and cheat sheet", "Every term in plain English"]];
+    var shot = function (n) { return '<img src="/images/tools/shots/' + n + '.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async">'; };
+    var FEAT = [["/risk", "risk", "Risk calculator", "How big to trade, any market"], ["/today", "today", "Today", "What's happening today"], ["/calendar", "calendar", "News calendar", "Big news, in your time"]];
+    var REST = [["/journal", "Trade journal", "See what works"], ["/replay", "Replay simulator", "Practise on old charts"], ["/sessions", "Session clock", "What's open now"], ["/clash", "Candle Clash", "Higher or lower?"], ["/tracker", "Eval tracker", "Prop firm evals"], ["/learn/", "Free course", "12 short lessons"]];
     caretFor(toolsLink);
     var toolsMenu = makeMenu(toolsLink, "mega-tools",
       '<div class="mt-feat">' + FEAT.map(function (f) {
@@ -164,7 +164,7 @@
 })();
 
 // Optional accounts (sign in to save progress across devices): see /account.js.
-(function () { var s = document.createElement("script"); s.src = "/account.js?v=2"; s.defer = true; document.head.appendChild(s); })();
+(function () { var s = document.createElement("script"); s.src = "/account.js?v=3"; s.defer = true; document.head.appendChild(s); })();
 
 // Result numbers roll to their new value when you change an input (risk calculator, eval simulator),
 // so you can feel the result change. Always ends on the exact text the tool wrote.

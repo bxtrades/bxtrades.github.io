@@ -1,0 +1,611 @@
+{
+ "note": "THE COURSE LIST. Lessons show in this order. To add a lesson, add an entry in the right level (anywhere in its list) and run: python3 _build/course.py. Lesson numbers, next/previous buttons and progress all update by themselves. Never change an existing id: it's the lesson's web address and what saves people's progress.",
+ "levels": [
+  {
+   "id": "foundations",
+   "title": "Foundations",
+   "blurb": "How to read a chart.",
+   "lessons": [
+    {
+     "id": "candlesticks",
+     "title": "Candlesticks",
+     "ep": 1,
+     "video": "https://www.tiktok.com/@bxtrades_/video/7695536751363853600",
+     "thumb": "01-candlesticks.webp",
+     "pic": "candlestick.webp",
+     "idea": "Each candle shows four prices for a slice of time: where price opened, where it closed, and the highest and lowest it reached.",
+     "picture": "Think of a candle as a one-line diary entry for that minute, hour or day. The body is where the day started and finished. The wicks are how far it wandered.",
+     "points": [
+      "Green (or hollow) means price closed higher than it opened.",
+      "Red (or filled) means price closed lower than it opened.",
+      "A long wick means price went there but got pushed back."
+     ],
+     "mistake": "Reading one candle on its own. A candle means more when you look at where it sits on the chart.",
+     "try": [
+      "/clash",
+      "Read today's chart in Candle Clash"
+     ],
+     "quiz": [
+      {
+       "q": "A green candle means price…",
+       "a": [
+        "closed higher than it opened",
+        "closed lower than it opened",
+        "didn't move"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What does a long wick on top of a candle show?",
+       "a": [
+        "Price went up there but got pushed back down",
+        "Price closed at the top",
+        "Lots of people bought at the close"
+       ],
+       "c": 0
+      },
+      {
+       "q": "How many prices does one candle show?",
+       "a": [
+        "Two",
+        "Four",
+        "One"
+       ],
+       "c": 1
+      }
+     ]
+    },
+    {
+     "id": "how-the-market-moves",
+     "title": "How and why the market moves",
+     "ep": 2,
+     "video": "https://www.tiktok.com/@bxtrades_/video/7695926986182561057",
+     "thumb": "02-how-the-market-moves.webp",
+     "idea": "Price moves when buyers or sellers are more eager than the other side. More eager buyers push it up. More eager sellers push it down.",
+     "picture": "It works like an auction. If lots of people want the last concert ticket, the price climbs. If nobody wants it, the seller has to drop the price to sell.",
+     "points": [
+      "Every trade needs a buyer and a seller. Price is just where they last agreed.",
+      "News changes how eager people are, which is why prices jump on big announcements.",
+      "Big players (banks and funds) move price the most because their orders are the biggest."
+     ],
+     "mistake": "Thinking price goes up just because 'it's due'. It only moves when someone is willing to pay more.",
+     "try": [
+      "/today",
+      "See today's news on the Today page"
+     ],
+     "quiz": [
+      {
+       "q": "Why does price go up?",
+       "a": [
+        "Buyers are more eager than sellers",
+        "It's been going down for a while",
+        "The chart says so"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Why do prices often jump when big news comes out?",
+       "a": [
+        "The news changes how eager buyers and sellers are",
+        "Markets close during news",
+        "Brokers set the price"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Which orders move the market the most?",
+       "a": [
+        "Small traders' orders",
+        "Big players' orders, like banks and funds",
+        "Orders placed at night"
+       ],
+       "c": 1
+      }
+     ]
+    },
+    {
+     "id": "timeframes",
+     "title": "Timeframes",
+     "ep": 3,
+     "video": "https://www.tiktok.com/@bxtrades_/video/7696507411435113760",
+     "thumb": "03-timeframes.webp",
+     "pic": "timeframe.webp",
+     "idea": "The timeframe is how much time each candle covers: 1 minute, 1 hour, 1 day. Same market, different zoom.",
+     "picture": "It's like Google Maps. Zoomed out you see the whole route (the daily chart). Zoomed in you see the next turning (the 1-minute chart).",
+     "points": [
+      "Higher timeframes (daily, 4 hour) show the big direction.",
+      "Lower timeframes (15, 5, 1 minute) help you time the entry.",
+      "Most traders check a higher timeframe first, then zoom in."
+     ],
+     "mistake": "Only ever looking at the 1-minute chart and missing that the daily chart is heading the other way.",
+     "try": [
+      "/replay",
+      "Switch timeframes in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "On a 1-hour chart, each candle shows…",
+       "a": [
+        "one hour of price",
+        "one minute of price",
+        "one day of price"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Which timeframe shows the bigger picture?",
+       "a": [
+        "1 minute",
+        "Daily",
+        "5 minute"
+       ],
+       "c": 1
+      },
+      {
+       "q": "A common way to use timeframes is to…",
+       "a": [
+        "check the big picture first, then zoom in to time the entry",
+        "only use the 1-minute chart",
+        "pick a different timeframe every trade"
+       ],
+       "c": 0
+      }
+     ]
+    },
+    {
+     "id": "trends-and-ranges",
+     "title": "Trends and ranges",
+     "ep": 4,
+     "video": "https://www.tiktok.com/@bxtrades_/video/7696940688981773600",
+     "thumb": "04-trends-and-ranges.webp",
+     "pic": "trend-range.webp",
+     "idea": "Price is either trending (making a staircase up or down) or ranging (bouncing sideways between a floor and a ceiling).",
+     "picture": "A trend is climbing stairs: each step a bit higher than the last. A range is a ball bouncing between two walls.",
+     "points": [
+      "Uptrend: higher highs and higher lows.",
+      "Downtrend: lower highs and lower lows.",
+      "Range: price keeps turning at roughly the same top and bottom."
+     ],
+     "mistake": "Trading a range like a trend. In a range, buying the top usually means buying right before it bounces down.",
+     "try": [
+      "/replay",
+      "Spot trends and ranges in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "Higher highs and higher lows is…",
+       "a": [
+        "an uptrend",
+        "a downtrend",
+        "a range"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Price keeps bouncing between the same top and bottom. That's…",
+       "a": [
+        "an uptrend",
+        "a range",
+        "a downtrend"
+       ],
+       "c": 1
+      },
+      {
+       "q": "In a downtrend, price makes…",
+       "a": [
+        "higher highs and higher lows",
+        "lower highs and lower lows",
+        "the same highs and lows"
+       ],
+       "c": 1
+      }
+     ]
+    },
+    {
+     "id": "support-and-resistance",
+     "title": "Support and resistance",
+     "ep": 5,
+     "video": "https://www.tiktok.com/@bxtrades_/video/7697252144562326816",
+     "thumb": "05-support-and-resistance.webp",
+     "pic": "support-resistance.webp",
+     "idea": "Support is a price where buyers have stepped in before (a floor). Resistance is a price where sellers have stepped in before (a ceiling).",
+     "picture": "Think of a floor and ceiling in a room. Price bounces off them, but a hard enough hit can break through.",
+     "points": [
+      "The more times a level has held, the more people are watching it.",
+      "When resistance breaks, it often turns into support, and the other way round.",
+      "Levels are zones, not exact prices."
+     ],
+     "mistake": "Expecting a level to hold forever. Every floor breaks eventually.",
+     "try": [
+      "/replay",
+      "Draw levels in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "Support is a level where…",
+       "a": [
+        "buyers have stepped in before",
+        "sellers have stepped in before",
+        "the market closes"
+       ],
+       "c": 0
+      },
+      {
+       "q": "After resistance breaks, it often becomes…",
+       "a": [
+        "support",
+        "useless",
+        "a trend"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Is a level an exact price?",
+       "a": [
+        "Yes, always to the penny",
+        "No, it's more of a zone",
+        "Only on the daily chart"
+       ],
+       "c": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "price-action",
+   "title": "Price action",
+   "blurb": "Why price goes where it goes.",
+   "lessons": [
+    {
+     "id": "liquidity",
+     "title": "Liquidity",
+     "ep": 6,
+     "video": "https://www.tiktok.com/@bxtrades_/video/7697676474819677472",
+     "thumb": "06-liquidity.webp",
+     "pic": "liquidity.webp",
+     "idea": "Liquidity is where lots of orders are waiting, mostly stop losses sitting just above obvious highs and just below obvious lows.",
+     "picture": "It's like a crowded bus stop. Big players need lots of orders to fill their trades, so price is drawn to where the crowd is waiting.",
+     "points": [
+      "Obvious highs and lows have stop losses resting just beyond them.",
+      "Price often pokes past them to trigger those stops, then turns. That's called a sweep.",
+      "Equal highs or equal lows are extra obvious, so they attract extra stops."
+     ],
+     "mistake": "Putting your stop loss exactly where everyone else puts theirs, just past the obvious high or low.",
+     "try": [
+      "/replay",
+      "Find the swept highs in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "Where do lots of stop losses usually sit?",
+       "a": [
+        "Just past obvious highs and lows",
+        "In the middle of a range",
+        "Exactly at the open"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Price pokes just above a high, triggers stops, then drops. That's called…",
+       "a": [
+        "a sweep",
+        "a trend",
+        "a gap"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Why is price drawn to liquidity?",
+       "a": [
+        "Big players need lots of orders to fill their trades",
+        "Charts always go back to the middle",
+        "Brokers move it there"
+       ],
+       "c": 0
+      }
+     ]
+    },
+    {
+     "id": "break-of-structure",
+     "title": "Break of structure",
+     "ep": 7,
+     "video": "https://www.tiktok.com/@bxtrades_/video/7698082653949414688",
+     "thumb": "07-break-of-structure.webp",
+     "pic": "bos.webp",
+     "idea": "A break of structure is when price closes past the last important high (in an uptrend) or low (in a downtrend). It says the trend is carrying on.",
+     "picture": "It's like a runner beating their personal best. Each new best shows they're still getting faster.",
+     "points": [
+      "In an uptrend, look for price breaking the last high.",
+      "If price instead breaks the last low, the trend might be changing.",
+      "A candle closing past the level counts for more than a wick poking through."
+     ],
+     "mistake": "Calling every small wiggle a break. Use the clear, obvious highs and lows.",
+     "try": [
+      "/replay",
+      "Mark structure in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "In an uptrend, a break of structure is price breaking…",
+       "a": [
+        "the last high",
+        "the last low",
+        "the open"
+       ],
+       "c": 0
+      },
+      {
+       "q": "In an uptrend, price breaks below the last low instead. That could mean…",
+       "a": [
+        "the trend might be changing",
+        "the trend is stronger",
+        "nothing at all"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Which counts for more?",
+       "a": [
+        "A candle closing past the level",
+        "A wick poking through and coming back",
+        "Both are the same"
+       ],
+       "c": 0
+      }
+     ]
+    },
+    {
+     "id": "fair-value-gaps",
+     "title": "Fair value gaps",
+     "ep": 8,
+     "video": "https://www.tiktok.com/@bxtrades_/video/7699208707934145824",
+     "thumb": "08-fair-value-gaps.webp",
+     "pic": "fvg.webp",
+     "idea": "A fair value gap is a space a fast move leaves behind: across three candles, the first and third candles' wicks don't overlap.",
+     "picture": "It's like running up the stairs two at a time. You skipped a step, and price often comes back to step on it.",
+     "points": [
+      "Look for one big candle with a gap between the wicks either side of it.",
+      "Price often comes back into the gap before carrying on.",
+      "Gaps in the direction of the trend tend to matter more."
+     ],
+     "mistake": "Treating every gap as a guaranteed bounce. Some get filled and price keeps going straight through.",
+     "try": [
+      "/replay",
+      "Spot gaps in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "A fair value gap is made of how many candles?",
+       "a": [
+        "One",
+        "Three",
+        "Ten"
+       ],
+       "c": 1
+      },
+      {
+       "q": "What often happens after a gap forms?",
+       "a": [
+        "Price comes back into it",
+        "The market closes",
+        "Price never returns"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Does price always bounce from a gap?",
+       "a": [
+        "Yes, every time",
+        "No, sometimes it goes straight through",
+        "Only on Fridays"
+       ],
+       "c": 1
+      }
+     ]
+    },
+    {
+     "id": "trading-sessions",
+     "title": "Trading sessions",
+     "ep": 9,
+     "video": "https://www.tiktok.com/@bxtrades_/video/7700027724538055958",
+     "thumb": "09-trading-sessions.webp",
+     "pic": "sessions.webp",
+     "idea": "The trading day has three main sessions: Asia, London and New York. Each one has its own mood.",
+     "picture": "It's like shifts at a 24-hour shop. The night shift is quiet, and it gets busy when the morning and lunch crowds arrive.",
+     "points": [
+      "Asia is usually the quietest and often builds a range.",
+      "London opens at 8am UK time and often makes the first big move.",
+      "New York stocks open at 14:30 UK time for most of the year. When London and New York overlap is often the busiest time."
+     ],
+     "mistake": "Trading the quiet hours and wondering why nothing moves.",
+     "try": [
+      "/sessions",
+      "See what's open now on the session clock"
+     ],
+     "quiz": [
+      {
+       "q": "Which session is usually the quietest?",
+       "a": [
+        "Asia",
+        "London",
+        "New York"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What time does London open, UK time?",
+       "a": [
+        "8am",
+        "2:30pm",
+        "Midnight"
+       ],
+       "c": 0
+      },
+      {
+       "q": "When is the market often busiest?",
+       "a": [
+        "When London and New York overlap",
+        "Late at night",
+        "At the weekend"
+       ],
+       "c": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "risk",
+   "title": "Risk and money",
+   "blurb": "How to stay in the game.",
+   "lessons": [
+    {
+     "id": "risk-to-reward",
+     "title": "Risk to reward",
+     "ep": 10,
+     "video": "https://www.tiktok.com/@bxtrades_/video/7708205611623795990",
+     "thumb": "10-risk-to-reward.svg",
+     "pic": "r.webp",
+     "idea": "Risk to reward compares how much you could lose on a trade with how much you aim to make.",
+     "picture": "Risk £1 to make £3 and you can be wrong more often than right and still come out ahead, like a striker who misses most shots but scores the ones that count.",
+     "points": [
+      "1R is the amount you risk. Making 3R means you made three times your risk.",
+      "At 1:3, winning just 3 trades out of 10 still puts you up: +9R won, −7R lost.",
+      "Decide your stop and target before you enter, not during the trade."
+     ],
+     "mistake": "Moving your stop further away when price comes close to it. That quietly makes your risk bigger.",
+     "try": [
+      "/risk",
+      "Size a trade with the risk calculator"
+     ],
+     "quiz": [
+      {
+       "q": "You risk £50 and make £150. How many R is that?",
+       "a": [
+        "1R",
+        "3R",
+        "150R"
+       ],
+       "c": 1
+      },
+      {
+       "q": "With 1:3 risk to reward, you win 3 trades and lose 7. Overall you are…",
+       "a": [
+        "up 2R",
+        "down 4R",
+        "exactly even"
+       ],
+       "c": 0
+      },
+      {
+       "q": "When should you set your stop and target?",
+       "a": [
+        "Before you enter",
+        "After the trade goes against you",
+        "Never"
+       ],
+       "c": 0
+      }
+     ]
+    },
+    {
+     "id": "leverage",
+     "title": "Leverage",
+     "ep": 11,
+     "video": "https://www.tiktok.com/@bxtrades_/video/7708366449433201942",
+     "thumb": "11-leverage.svg",
+     "idea": "Leverage lets you control a bigger position than the money in your account. It makes your wins bigger, and your losses grow just as fast.",
+     "picture": "It's like a see-saw. Your small deposit on one end can lift something much heavier on the other, but if it tips the wrong way, it tips hard.",
+     "points": [
+      "With 1:100 leverage, £100 controls a £10,000 position.",
+      "A 1% move against a £10,000 position is £100: your whole deposit.",
+      "Leverage isn't the danger on its own. Trading too big a position is."
+     ],
+     "mistake": "Using all the leverage your broker offers because it's there.",
+     "try": [
+      "/risk",
+      "Check your position size with the risk calculator"
+     ],
+     "quiz": [
+      {
+       "q": "With 1:100 leverage, £100 controls…",
+       "a": [
+        "£100",
+        "£1,000",
+        "£10,000"
+       ],
+       "c": 2
+      },
+      {
+       "q": "A £10,000 position moves 1% against you. You lose…",
+       "a": [
+        "£1",
+        "£100",
+        "£10,000"
+       ],
+       "c": 1
+      },
+      {
+       "q": "Leverage makes your losses…",
+       "a": [
+        "grow just as fast as your wins",
+        "smaller",
+        "disappear"
+       ],
+       "c": 0
+      }
+     ]
+    },
+    {
+     "id": "prop-firms-vs-live",
+     "title": "Prop firms vs a live account",
+     "ep": 12,
+     "video": "https://www.tiktok.com/@bxtrades_/video/7708756144600190230",
+     "thumb": "12-prop-firms-vs-live.webp",
+     "idea": "A prop firm lets you trade its money if you pass a test. A live account means trading your own money.",
+     "picture": "A prop firm is a big garden with a fence: lots of room, but you have to stay inside its rules. A live account is a smaller garden with no fence: it's all yours, including the losses.",
+     "points": [
+      "Prop firm: you pay a fee for an evaluation, hit a profit target without breaking the loss limits, then keep a share of the profits.",
+      "Live account: no rules from anyone else, you keep all the profit, and every loss is your own money.",
+      "Most people fail evaluations, so only pay for one you can afford to lose."
+     ],
+     "mistake": "Buying evaluation after evaluation instead of practising on a free paper account first.",
+     "try": [
+      "/tracker",
+      "Track an evaluation with the eval tracker"
+     ],
+     "quiz": [
+      {
+       "q": "In a prop firm evaluation, whose money do you trade once you pass?",
+       "a": [
+        "Your own",
+        "The prop firm's",
+        "Your broker's"
+       ],
+       "c": 1
+      },
+      {
+       "q": "What happens if you break a prop firm's loss limit?",
+       "a": [
+        "You fail the evaluation",
+        "Nothing",
+        "You get a bonus"
+       ],
+       "c": 0
+      },
+      {
+       "q": "On a live account, who keeps the profit?",
+       "a": [
+        "You keep all of it",
+        "The prop firm",
+        "It's split 50/50"
+       ],
+       "c": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

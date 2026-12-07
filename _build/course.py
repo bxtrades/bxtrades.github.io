@@ -1,0 +1,123 @@
+"""Builds the free course from data/course.json.
+
+  python3 _build/course.py
+
+Writes learn/index.html (the course page) and learn/<id>.html (one page per lesson).
+Add or move lessons in data/course.json, run this, and everything renumbers itself.
+"""
+import json, os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from shell import page, esc  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+C = json.load(open(os.path.join(ROOT, "data/course.json"), encoding="utf-8"))
+
+# Flatten into one numbered list
+flat = []
+for li, lv in enumerate(C["levels"]):
+    for le in lv["lessons"]:
+        flat.append(dict(le, level=lv, lnum=li + 1))
+for i, le in enumerate(flat):
+    le["n"] = i + 1
+ids = [le["id"] for le in flat]
+assert len(ids) == len(set(ids)), "Two lessons share an id"
+TOTAL = len(flat)
+os.makedirs(os.path.join(ROOT, "learn"), exist_ok=True)
+
+
+def thumb(le):
+    t = le["thumb"]
+    return f'/images/videos/{t}'
+
+
+# ---------- course page ----------
+levels_html = []
+for li, lv in enumerate(C["levels"]):
+    rows = []
+    for le in [x for x in flat if x["level"] is lv]:
+        rows.append(f'''<li data-id="{le["id"]}"><a href="/learn/{le["id"]}"><span class="ls-n">{le["n"]:02d}</span><span class="ls-t">{esc(le["title"])}</span><span class="ls-s" aria-hidden="true"></span><span class="sr-only ls-sr"></span></a></li>''')
+    n = len(rows)
+    levels_html.append(f'''
+    <section class="lv" data-level="{lv["id"]}">
+      <header class="lv-head"><p class="lv-k">Level {li + 1}</p><h2>{esc(lv["title"])}</h2><p class="lv-b">{esc(lv["blurb"])}</p><p class="lv-p mono"><span data-lv-done>0</span> of {n} done</p></header>
+      <ol class="ls">{"".join(rows)}</ol>
+    </section>''')
+
+hub_main = f'''  <main class="page course" data-total="{TOTAL}" data-ids="{" ".join(ids)}">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Free course</li></ol></nav>
+    <p class="kicker">Free course · by Boris</p>
+    <h1 class="page-title">Trading Made <span class="hl">Simple</span></h1>
+    <p class="lead">{TOTAL} short lessons, from reading a candle to managing risk. Each one has a video, a 2-minute read and a 3-question quiz.</p>
+    <div class="cprog">
+      <div class="cprog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="{TOTAL}" aria-valuenow="0" aria-label="Course progress"><i style="width:0"></i></div>
+      <p class="mono"><b data-done>0</b> of {TOTAL} lessons done</p>
+      <a class="btn primary" id="c-go" href="/learn/{ids[0]}">Start lesson 1 →</a>
+    </div>
+    {"".join(levels_html)}
+    <p class="small muted c-note">Your progress saves in this browser. Use <b>Sign in</b> at the top if you want it on every device.</p>
+  </main>'''
+
+open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
+    "/learn/", "Free trading course: Trading Made Simple | BXTrades",
+    f"A free beginner trading course in {TOTAL} short lessons: candlesticks, timeframes, support and resistance, liquidity, fair value gaps, sessions, risk to reward and leverage.",
+    hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
+    scripts='<script src="/learn.js?v=1"></script>'))
+
+# ---------- lesson pages ----------
+for i, le in enumerate(flat):
+    lv = le["level"]
+    prev = flat[i - 1] if i > 0 else None
+    nxt = flat[i + 1] if i + 1 < TOTAL else None
+    pic = f'<figure class="l-pic"><img src="/images/glossary/{le["pic"]}" alt="Diagram: {esc(le["title"].lower())}" loading="lazy" decoding="async"></figure>' if le.get("pic") else ""
+    pts = "".join(f"<li>{esc(p)}</li>" for p in le["points"])
+    qs = []
+    for qi, q in enumerate(le["quiz"]):
+        # Mix up the answer order (the same way every build) so the right answer isn't always first
+        k = (le["n"] + qi) % len(q["a"])
+        order = list(range(len(q["a"])))[k:] + list(range(len(q["a"])))[:k]
+        opts = "".join(f'<button type="button" class="qz-o" data-i="{pos}">{esc(q["a"][oi])}</button>' for pos, oi in enumerate(order))
+        qs.append(f'<li class="qz-q" data-c="{order.index(q["c"])}"><p class="qz-t">{qi + 1}. {esc(q["q"])}</p><div class="qz-os">{opts}</div><p class="qz-f" role="status"></p></li>')
+    steps = "".join(f'<a href="/learn/{x["id"]}" data-id="{x["id"]}" class="st{" here" if x is le else ""}" title="{esc(x["title"])}"{" aria-current=\"page\"" if x is le else ""}><span class="sr-only">Lesson {x["n"]}: {esc(x["title"])}</span></a>' for x in flat)
+    nav = '<nav class="l-nav" aria-label="Lessons">'
+    nav += f'<a class="l-prev" href="/learn/{prev["id"]}">← <span>{esc(prev["title"])}</span></a>' if prev else '<a class="l-prev" href="/learn/">← <span>All lessons</span></a>'
+    nav += f'<a class="l-next btn primary" href="/learn/{nxt["id"]}">Next: {esc(nxt["title"])} →</a>' if nxt else '<a class="l-next btn primary" href="/learn/">Finish the course →</a>'
+    nav += "</nav>"
+    main = f'''  <main class="page lesson" data-id="{le["id"]}" data-total="{TOTAL}" data-ids="{" ".join(ids)}">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">{esc(le["title"])}</li></ol></nav>
+    <div class="cdots" aria-label="Course progress">{steps}</div>
+    <p class="kicker">Level {le["lnum"]}: {esc(lv["title"])} · Lesson {le["n"]} of {TOTAL}</p>
+    <h1 class="page-title">{esc(le["title"])}</h1>
+    <div class="l-grid">
+      <a class="l-vid" href="{le["video"]}" target="_blank" rel="noopener" data-goatcounter-click="course-video-{le["id"]}">
+        <img src="{thumb(le)}" alt="" width="540" height="960" loading="lazy" decoding="async">
+        <span>▶ Watch on TikTok <small>Trading Made Simple #{le["ep"]}</small></span>
+      </a>
+      <div class="l-body">
+        <p class="l-idea">{esc(le["idea"])}</p>
+        <div class="l-box"><p class="l-h">Picture it</p><p>{esc(le["picture"])}</p></div>
+        {pic}
+        <p class="l-h">On a chart</p>
+        <ul class="l-pts">{pts}</ul>
+        <div class="l-box warn"><p class="l-h">Watch out</p><p>{esc(le["mistake"])}</p></div>
+        <a class="l-try" href="{le["try"][0]}">{esc(le["try"][1])} →</a>
+      </div>
+    </div>
+    <section class="qz" aria-labelledby="qz-h">
+      <h2 id="qz-h">Quick check</h2>
+      <p class="muted">Get all three right and the lesson is ticked off.</p>
+      <ol class="qz-list">{"".join(qs)}</ol>
+      <p class="qz-done" role="status" hidden>✓ Lesson done. Nice one.</p>
+      <button type="button" class="qz-again" hidden>Try again</button>
+    </section>
+    {nav}
+  </main>'''
+    open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
+        f'/learn/{le["id"]}', f'{le["title"]}: free trading lesson {le["n"]} | BXTrades', le["idea"], main,
+        current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
+        scripts='<script src="/learn.js?v=1"></script>'))
+
+# Remove pages for lessons that no longer exist
+for f in os.listdir(os.path.join(ROOT, "learn")):
+    if f.endswith(".html") and f != "index.html" and f[:-5] not in ids:
+        os.remove(os.path.join(ROOT, "learn", f))
+print(f"Built the course: {TOTAL} lessons in {len(C['levels'])} levels")

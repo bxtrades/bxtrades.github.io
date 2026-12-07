@@ -26,7 +26,7 @@
   var KEYS = [
     "bxt-journal-v1", "bxt-journal-settings-v1", "bxt-journal-last-v1",
     "bxt-eval-tracker-v1",
-    "bxt-risk-calc-v2", "bxt-risk-presets-v1",
+    "bxt-risk-calc-v2", "bxt-risk-presets-v1", "bxt-risk-any-v1", "bxt-course-v1",
     "bxt-sim-v1", "bxt-converter-v1",
     "bxt-cal",
     "bxt-candle-clash", "daily-direction-v1", "cc-nick", "cc-player-key",

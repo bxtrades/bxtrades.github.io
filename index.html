@@ -42,7 +42,7 @@
   <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <link rel="stylesheet" href="/site-extras.css?v=32">
   <script src="/live-strip.js?v=2" defer></script>
-  <script src="/site-extras.js?v=33" defer></script>
+  <script src="/site-extras.js?v=34" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are the tools really free? Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, they're free and you don't need an account. Everything you type is saved in your browser on your device. If you want it on your phone and laptop too, sign in (Discord, Google, email and more) and it saves to your own private account. See the privacy page for details."}}, {"@type": "Question", "name": "Which tool should I use first?", "acceptedAnswer": {"@type": "Answer", "text": "Start with the risk calculator to size every trade from your stop, and the backtest journal to see which setups actually work. Check the news calendar before each session. On a prop firm evaluation? Add the eval tracker to follow its rules."}}, {"@type": "Question", "name": "Do I need money to start?", "acceptedAnswer": {"@type": "Answer", "text": "No. You can practise for free on a paper account. I use TradingView's paper trading. Only think about paying for an evaluation once you're consistent on paper."}}, {"@type": "Question", "name": "Which prop firm should I pick?", "acceptedAnswer": {"@type": "Answer", "text": "The one whose rules you can actually live with. Compare the profit target, the max drawdown (and whether it trails), any daily loss limit, and the price. My risk calculator has common firms built in. I have a 40% off code for TradersScale, but that's an affiliate code, so don't pick a firm just because of a discount."}}, {"@type": "Question", "name": "What are ES and NQ?", "acceptedAnswer": {"@type": "Answer", "text": "Futures contracts on the US stock market. ES follows the S&P 500 and NQ follows the Nasdaq-100. One point on NQ is worth $20 per contract and on ES $50. The micro versions, MNQ and MES, are a tenth of the size, which is why beginners often start with them."}}, {"@type": "Question", "name": "What do FVG, SMT and the other terms mean?", "acceptedAnswer": {"@type": "Answer", "text": "FVG, SMT, AMD, liquidity sweep and the rest are all explained in plain English in the glossary, with links to my videos where I've made one."}}, {"@type": "Question", "name": "How do I play Candle Clash?", "acceptedAnswer": {"@type": "Answer", "text": "Open bxtrades.com/clash. Each day there's one real NQ chart with the last 20 candles hidden: call higher or lower, then watch the reveal. Pick a name once and your streak shows on the leaderboard, here and in the game. No account needed. There's a reminder in the Discord every weekday morning."}}, {"@type": "Question", "name": "Are you a broker? Can I invest with you?", "acceptedAnswer": {"@type": "Answer", "text": "No. BXTrades is an education site: free tools and plain-English videos. I'm not a broker or investment firm, I never manage anyone's money, and I'll never DM you asking you to invest. If anyone messages you claiming to be me and offering to trade for you, it's a scam. Please report it and let me know in the Discord."}}, {"@type": "Question", "name": "Is any of this financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything here is education and entertainment. I'm a student, not a financial adviser. Futures are risky and most people who try to trade them lose money."}}]}</script>
 </head>
 <body id="top">
@@ -53,9 +53,10 @@
       <nav class="links" aria-label="Main">
         <a href="/" class="nav-home" aria-current="page">Home</a>
         <button class="nav-explore" type="button" aria-expanded="false" aria-controls="mega">Explore <span aria-hidden="true">▾</span></button>
+        <a href="/today">Today</a>
+        <a href="/learn/">Learn</a>
         <a href="/tools">Tools</a>
         <a href="/calendar">News calendar</a>
-        <a href="/videos">Videos</a>
         <a href="/community">Community</a>
       </nav>
       <button class="theme-btn" type="button" aria-label="Switch dark mode" title="Dark / light mode" onclick="(function(){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('bxt-theme',d)}catch(e){}document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=d==='dark'?'#161719':'#f3efe6'});window.dispatchEvent(new Event('themechange'))})()"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
@@ -90,7 +91,7 @@
     <div class="pane on" id="bxd-pChart"><canvas id="bxd-cv" width="1280" height="552"></canvas></div>
     <div class="pane" id="bxd-pTools"><div class="tools">
       <a class="tool" href="/replay"><i>→</i><b>Trade replay</b><span>Replay NQ candle by candle</span></a>
-      <a class="tool" href="/prop-calculator"><i>→</i><b>Prop calculator</b><span>Size trades for your eval</span></a>
+      <a class="tool" href="/risk"><i>→</i><b>Risk calculator</b><span>How big to trade, any market</span></a>
       <a class="tool" href="/calendar"><i>→</i><b>News calendar</b><span>CPI, NFP and FOMC times</span></a>
       <a class="tool" href="/journal"><i>→</i><b>Journal</b><span>Log trades, see your stats</span></a>
     </div></div>
@@ -101,7 +102,7 @@
     <nav class="dock" aria-label="BX tools">
       <span class="lbl">TOOLS</span>
       <a href="/replay">▶ Replay</a>
-      <a href="/prop-calculator">⊞ Prop calc</a>
+      <a href="/risk">⊞ Risk calc</a>
       <a href="/calendar">◷ News</a>
       <a href="/journal">✎ Journal</a>
     </nav>
@@ -168,30 +169,31 @@
     <header><h2 id="tools-title">Free tools for your trading</h2><p>For any market you trade, on your own account or a prop firm eval. No sign-up needed, nothing to install.</p></header>
     <div class="body">
       <div class="tf">
-        <a class="tf-card tf-big" href="/prop-calculator"><span class="tf-shot"><video class="tf-vid" src="/images/tools/video/prop-calculator.mp4?v=1" poster="/images/tools/video/prop-calculator-poster.webp?v=1" width="774" height="730" muted loop playsinline preload="none" aria-label="Demo: changing the account size, stop and contract in the risk calculator updates the position size and losses allowed"></video><span class="tf-live" aria-hidden="true">Live demo</span></span><span class="tf-txt"><span class="tf-k">Start here · before every trade</span><h3>Prop firm risk calculator</h3><p>Pick your firm and account, enter your stop, and it tells you how many contracts to trade and how many losses your account can take.</p><span class="go">Size a trade →</span></span></a>
-        <a class="tf-card" href="/tracker"><span class="tf-shot"><img src="/images/tools/shots/tracker.webp?v=2" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="tf-txt"><span class="tf-k">During your eval</span><h3>Eval tracker</h3><p>Log each day and see your balance, drawdown and distance to the target.</p><span class="go">Track my eval →</span></span></a>
-        <a class="tf-card" href="/calendar"><span class="tf-shot"><img src="/images/tools/shots/calendar.webp?v=2" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="tf-txt"><span class="tf-k">Every morning</span><h3>US news calendar</h3><p>CPI, NFP and FOMC in your time zone, with a countdown to the next one.</p><span class="go">Check this week →</span></span></a>
+        <a class="tf-card tf-big" href="/risk"><span class="tf-shot"><img src="/images/tools/shots/risk.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="tf-txt"><span class="tf-k">Before every trade</span><h3>Risk calculator</h3><p>Forex, gold, stocks, crypto or futures. Enter your stop and see exactly how big to trade.</p></span></a>
+        <a class="tf-card" href="/today"><span class="tf-shot"><img src="/images/tools/shots/today.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="tf-txt"><span class="tf-k">Every morning</span><h3>Today</h3><p>Today's news, what's open and a 2-minute lesson.</p></span></a>
+        <a class="tf-card" href="/learn/"><span class="tf-shot"><img src="/images/tools/shots/learn.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="tf-txt"><span class="tf-k">New to trading</span><h3>Free course</h3><p>12 short lessons with videos and quizzes.</p></span></a>
       </div>
       <h3 class="tf-more-h">More free tools</h3>
       <ul class="tf-list">
-        <li><a href="/journal"><span class="tf-th"><img src="/images/tools/shots/journal.webp?v=2" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span><b>Backtesting journal</b><span>Log trades against your checklist. Win rate, average R and your equity curve fill in by themselves.</span></span><span class="tf-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="/replay"><span class="tf-th"><img src="/images/tools/shots/replay.webp?v=2" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span><b>Trade replay simulator</b><span>Step through real NQ charts candle by candle and practise against prop firm rules.</span></span><span class="tf-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="/simulator"><span class="tf-th"><img src="/images/tools/shots/simulator.webp?v=2" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span><b>Eval pass simulator</b><span>Your win rate and risk, run through 10,000 evals: how often would you pass?</span></span><span class="tf-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="/sessions"><span class="tf-th"><img src="/images/tools/shots/sessions.webp?v=2" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span><b>Session clock</b><span>Which markets are open right now, and how long until the New York open.</span></span><span class="tf-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="/clash"><span class="tf-th"><img src="/images/tools/shots/clash.webp?v=2" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span><b>Candle Clash</b><span>One real NQ chart a day. Call higher or lower and keep your streak.</span></span><span class="tf-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="/glossary"><span class="tf-th"><img src="/images/tools/shots/glossary.webp?v=2" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span><b>Glossary and cheat sheet</b><span>FVG, SMT, sweeps and the rest in plain English, plus a printable one-pager.</span></span><span class="tf-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="/calendar"><span class="tf-th"><img src="/images/tools/shots/calendar.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span><b>News calendar</b><span>Big US news in your time zone, with a countdown.</span></span><span class="tf-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="/journal"><span class="tf-th"><img src="/images/tools/shots/journal.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span><b>Trade journal</b><span>Log your trades and see what works.</span></span><span class="tf-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="/replay"><span class="tf-th"><img src="/images/tools/shots/replay.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span><b>Replay simulator</b><span>Practise on old charts, candle by candle.</span></span><span class="tf-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="/sessions"><span class="tf-th"><img src="/images/tools/shots/sessions.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span><b>Session clock</b><span>Which markets are open right now.</span></span><span class="tf-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="/clash"><span class="tf-th"><img src="/images/tools/shots/clash.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span><b>Candle Clash</b><span>One chart a day. Higher or lower?</span></span><span class="tf-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="/tracker"><span class="tf-th"><img src="/images/tools/shots/tracker.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span><b>Prop firm tools</b><span>Eval tracker, prop calculator and pass simulator.</span></span><span class="tf-arrow" aria-hidden="true">→</span></a></li>
       </ul>
+      <p class="tf-all"><a href="/tools">See every tool →</a></p>
     </div>
   </section>
 
   <!-- ===== START HERE ===== -->
   <section class="start" aria-labelledby="start-title">
-    <h2 id="start-title">New to futures? Start here.</h2>
+    <h2 id="start-title">New to trading? Start here.</h2>
     <ol class="steps">
-      <li><span class="step-n">1</span><h3>Learn the basics</h3><p>Short <a href="/videos">plain-English videos</a> on candlesticks, timeframes and trends, about a minute each.</p></li>
+      <li><span class="step-n">1</span><h3>Learn the basics</h3><p>Take the <a href="/learn/">free course</a>: 12 short lessons, each with a video and a quick quiz.</p></li>
       <li><span class="step-n">2</span><h3>Learn the words</h3><p>The <a href="/glossary">glossary</a> explains every term, and the <a href="/cheatsheet">cheat sheet</a> fits the basics on one page.</p></li>
-      <li><span class="step-n">3</span><h3>Practise for free</h3><p>Paper trade first. Use the <a href="/tracker">eval tracker</a> and <a href="/prop-calculator">risk calculator</a> as if it's a real account.</p></li>
-      <li><span class="step-n">4</span><h3>Check the news</h3><p>Look at the <a href="/calendar">news calendar</a> before every session so CPI or the Fed never catches you in a trade.</p></li>
+      <li><span class="step-n">3</span><h3>Practise for free</h3><p>Paper trade first. Size every trade with the <a href="/risk">risk calculator</a> and log it in your <a href="/journal">journal</a>.</p></li>
+      <li><span class="step-n">4</span><h3>Check Today</h3><p>Open <a href="/today">Today</a> before you trade so big news never catches you out.</p></li>
     </ol>
   </section>
 
@@ -239,7 +241,7 @@
     <header><h2>FAQ</h2><p>The questions traders ask most.</p></header>
     <div class="body faq">
       <details><summary>Are the tools really free? Do I need an account?</summary><p>Yes, they're free and you don't need an account. Everything you type is saved in your browser on your device. If you want it on your phone and laptop too, sign in (Discord, Google, email and more) and it saves to your own private account. See the <a href="/privacy">privacy page</a> for details.</p></details>
-      <details><summary>Which tool should I use first?</summary><p>Start with the <a href="/prop-calculator">risk calculator</a> to size every trade from your stop, and the <a href="/journal">backtest journal</a> to see which setups actually work. Check the <a href="/calendar">news calendar</a> before each session. On a prop firm evaluation? Add the <a href="/tracker">eval tracker</a> to follow its rules.</p></details>
+      <details><summary>Which tool should I use first?</summary><p>Start with the <a href="/risk">risk calculator</a> to size every trade from your stop, and the <a href="/journal">backtest journal</a> to see which setups actually work. Check the <a href="/calendar">news calendar</a> before each session. On a prop firm evaluation? Add the <a href="/tracker">eval tracker</a> to follow its rules.</p></details>
       <details><summary>Do I need money to start?</summary><p>No. You can practise for free on a paper account. I use TradingView's paper trading. Only think about paying for an evaluation once you're consistent on paper.</p></details>
       <details><summary>Which prop firm should I pick?</summary><p>The one whose rules you can actually live with. Compare the profit target, the max drawdown (and whether it trails), any daily loss limit, and the price. My <a href="/prop-calculator">risk calculator</a> has common firms built in. I have a 40% off code for <a href="#deal">TradersScale</a>, but that's an affiliate code, so don't pick a firm just because of a discount.</p></details>
       <details><summary>What are ES and NQ?</summary><p>Futures contracts on the US stock market. <strong>ES</strong> follows the S&amp;P 500 and <strong>NQ</strong> follows the Nasdaq-100. One point on NQ is worth $20 per contract and on ES $50. The micro versions, <strong>MNQ</strong> and <strong>MES</strong>, are a tenth of the size, which is why beginners often start with them.</p></details>

@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free trading tools | BXTrades</title>
-  <meta name="description" content="Free prop firm and trading tools: eval tracker, risk calculator, backtesting journal, session clock, glossary, pass simulator, cheat sheet and trade replay simulator.">
+  <meta name="description" content="Free trading tools for any market: risk calculator, news calendar, session clock, trade journal, replay simulator, free course and prop firm tools. No sign-up.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BXTrades">
   <meta property="og:title" content="Free trading tools | BXTrades">
-  <meta property="og:description" content="Free prop firm and trading tools: eval tracker, risk calculator, backtesting journal, session clock, glossary, pass simulator, cheat sheet and trade replay simulator.">
+  <meta property="og:description" content="Free trading tools for any market: risk calculator, news calendar, session clock, trade journal, replay simulator, free course and prop firm tools. No sign-up.">
   <meta property="og:image" content="https://bxtrades.com/images/og-home.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -32,7 +32,8 @@
   <link rel="canonical" href="https://bxtrades.com/tools">
   <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <link rel="stylesheet" href="/site-extras.css?v=32">
-  <script src="/site-extras.js?v=33" defer></script>
+  <link rel="stylesheet" href="/pages.css?v=1">
+  <script src="/site-extras.js?v=34" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://bxtrades.com/tools"}]}</script>
 </head>
 <body id="top" class="subpage">
@@ -43,9 +44,10 @@
       <nav class="links" aria-label="Main">
         <a href="/" class="nav-home">Home</a>
         <button class="nav-explore" type="button" aria-expanded="false" aria-controls="mega">Explore <span aria-hidden="true">▾</span></button>
+        <a href="/today">Today</a>
+        <a href="/learn/">Learn</a>
         <a href="/tools" aria-current="page">Tools</a>
         <a href="/calendar">News calendar</a>
-        <a href="/videos">Videos</a>
         <a href="/community">Community</a>
       </nav>
       <button class="theme-btn" type="button" aria-label="Switch dark mode" title="Dark / light mode" onclick="(function(){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('bxt-theme',d)}catch(e){}document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=d==='dark'?'#161719':'#f3efe6'});window.dispatchEvent(new Event('themechange'))})()"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
@@ -55,20 +57,14 @@
 
   <main>
   <section id="tools" class="section">
-    <header><a class="crumb" href="/">← Home</a><h1>Free tools</h1><p>Things I built for myself and the Discord. They work on your phone, and your data stays in your browser.</p></header>
+    <header><a class="crumb" href="/">← Home</a><h1>Free tools</h1><p>Pick what you want to do. Everything is free, works on your phone and needs no sign-up.</p></header>
     <div class="body">
-      <ol class="episodes tool-grid">
-        <li><a href="/tracker"><span class="tool-shot"><span class="tool-bar" aria-hidden="true"><i></i><i></i><i></i><span>bxtrades.com/tracker</span></span><img src="images/tools/shots/tracker.webp?v=2" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="ep">Tool 01</span><h4>Eval tracker</h4><p>Set your own account size, target and drawdown, log trades, and watch your progress towards passing.</p><span class="watch">Open →</span></a></li>
-        <li><a href="/prop-calculator"><span class="tool-shot"><span class="tool-bar" aria-hidden="true"><i></i><i></i><i></i><span>bxtrades.com/prop-calculator</span></span><img src="images/tools/shots/prop-calculator.webp?v=2" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="ep">Tool 02</span><h4>Prop firm risk calculator</h4><p>Pick a firm and account size, enter your stop, and see how many contracts to trade and how many losses you can take before the account fails. Plus a points-to-dollars converter.</p><span class="watch">Open →</span></a></li>
-        <li><a href="/journal"><span class="tool-shot"><span class="tool-bar" aria-hidden="true"><i></i><i></i><i></i><span>bxtrades.com/journal</span></span><img src="images/tools/shots/journal.webp?v=2" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="ep">Tool 03</span><h4>Backtesting journal</h4><p>Log trades, tick off your EXPO checklist, and your win rate, average R and equity curve fill themselves in.</p><span class="watch">Open →</span></a></li>
-        <li><a href="/sessions"><span class="tool-shot"><span class="tool-bar" aria-hidden="true"><i></i><i></i><i></i><span>bxtrades.com/sessions</span></span><img src="images/tools/shots/sessions.webp?v=2" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="ep">Tool 04</span><h4>Market session clock</h4><p>Which sessions are open right now, the countdown to the New York open, and a warning on big news days like CPI and FOMC.</p><span class="watch">Open →</span></a></li>
-        <li><a href="/glossary"><span class="tool-shot"><span class="tool-bar" aria-hidden="true"><i></i><i></i><i></i><span>bxtrades.com/glossary</span></span><img src="images/tools/shots/glossary.webp?v=2" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="ep">Tool 05</span><h4>Trading glossary</h4><p>Every term from my videos and annotations in plain English: FVGs, SMT, AMD, liquidity sweeps, R and more.</p><span class="watch">Open →</span></a></li>
-        <li><a href="/simulator"><span class="tool-shot"><span class="tool-bar" aria-hidden="true"><i></i><i></i><i></i><span>bxtrades.com/simulator</span></span><img src="images/tools/shots/simulator.webp?v=2" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="ep">Tool 06</span><h4>Eval pass simulator</h4><p>Pick a prop firm, enter your win rate, R and risk, and see how often you'd pass across 10,000 simulated evaluations, plus what changing your risk would do.</p><span class="watch">Open →</span></a></li>
-        <li><a href="/cheatsheet"><span class="tool-shot"><span class="tool-bar" aria-hidden="true"><i></i><i></i><i></i><span>bxtrades.com/cheatsheet</span></span><img src="images/tools/shots/cheatsheet.webp?v=2" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="ep">Tool 07</span><h4>Free cheat sheet</h4><p>Everything from Trading Made Simple on one printable page: candles, sessions, liquidity, FVGs, contract values and the risk rules I follow. Save it as a PDF or stick it by your desk.</p><span class="watch">Open →</span></a></li>
-        <li><a href="/replay"><span class="tool-shot"><span class="tool-bar" aria-hidden="true"><i></i><i></i><i></i><span>bxtrades.com/replay</span></span><img src="images/tools/shots/replay.webp?v=2" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="ep">Tool 08</span><h4>Trade replay simulator</h4><p>Step through real NQ charts candle by candle, draw your levels, place practice trades and see how you'd do against prop firm rules.</p><span class="watch">Open →</span></a></li>
-        <li><a href="/calendar"><span class="tool-shot"><span class="tool-bar" aria-hidden="true"><i></i><i></i><i></i><span>bxtrades.com/calendar</span></span><img src="images/tools/shots/calendar.webp?v=2" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="ep">Tool 09</span><h4>US news calendar</h4><p>CPI, the jobs report, FOMC, PCE and retail sales from official US sources, in your time zone, with a countdown to the next big release.</p><span class="watch">Open →</span></a></li>
-      </ol>
-
+      <section class="tg"><h2>Start here</h2><p>New to trading? Begin with these.</p><ul class="tl"><li><a href="/today"><img src="/images/tools/shots/today.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"><span><b>Today</b><span>What's happening in the markets today</span></span></a></li><li><a href="/learn/"><img src="/images/tools/shots/learn.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"><span><b>Free course</b><span>12 short lessons with quizzes</span></span></a></li></ul></section>
+      <section class="tg"><h2>Plan a trade</h2><p>Before you click buy or sell.</p><ul class="tl"><li><a href="/risk"><img src="/images/tools/shots/risk.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"><span><b>Risk calculator</b><span>How big to trade, for any market</span></span></a></li><li><a href="/calendar"><img src="/images/tools/shots/calendar.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"><span><b>News calendar</b><span>When the big news drops, in your time</span></span></a></li><li><a href="/sessions"><img src="/images/tools/shots/sessions.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"><span><b>Session clock</b><span>Which markets are open right now</span></span></a></li></ul></section>
+      <section class="tg"><h2>Practise</h2><p>Get better without risking money.</p><ul class="tl"><li><a href="/replay"><img src="/images/tools/shots/replay.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"><span><b>Replay simulator<span class="tag">NQ charts</span></b><span>Trade old charts candle by candle</span></span></a></li><li><a href="/clash"><img src="/images/tools/shots/clash.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"><span><b>Candle Clash</b><span>One chart a day: higher or lower?</span></span></a></li></ul></section>
+      <section class="tg"><h2>Review</h2><p>Learn from your own trades.</p><ul class="tl"><li><a href="/journal"><img src="/images/tools/shots/journal.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"><span><b>Trade journal</b><span>Log trades and see what works</span></span></a></li></ul></section>
+      <section class="tg"><h2>Prop firm evals</h2><p>Only if you're doing a prop firm challenge.</p><ul class="tl"><li><a href="/tracker"><img src="/images/tools/shots/tracker.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"><span><b>Eval tracker</b><span>Your progress towards passing</span></span></a></li><li><a href="/prop-calculator"><img src="/images/tools/shots/prop-calculator.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"><span><b>Prop firm calculator</b><span>Size trades inside your firm's rules</span></span></a></li><li><a href="/simulator"><img src="/images/tools/shots/simulator.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"><span><b>Pass simulator</b><span>Your odds of passing</span></span></a></li></ul></section>
+      <section class="tg"><h2>Look it up</h2><p>Stuck on a word?</p><ul class="tl"><li><a href="/glossary"><img src="/images/tools/shots/glossary.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"><span><b>Glossary</b><span>Trading words in plain English</span></span></a></li><li><a href="/cheatsheet"><img src="/images/tools/shots/cheatsheet.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async"><span><b>Cheat sheet</b><span>The basics on one page</span></span></a></li></ul></section>
       <div class="install" id="install" hidden>
         <p><strong>Use the tools like an app.</strong> Add BXTrades to your home screen and the tracker, calculator and journal open in one tap, even with no signal.</p>
         <button class="btn small-btn" id="install-btn" type="button">Install as an app</button>
