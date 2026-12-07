@@ -75,7 +75,7 @@ html { scroll-padding-top: 76px; }
 .links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .nav-deal { font: 600 .82rem var(--sans); text-decoration: none; background: var(--hi); border: 1px solid var(--soft-line, rgba(29,28,26,.14)); padding: .35rem .7rem; white-space: nowrap; border-radius: var(--radius, 12px)}
 .nav-deal:hover { background:var(--paper-2, var(--line, #ebe5d8)); color: var(--hi); }
-.menu-btn { display: none; background: none; border: 1px solid var(--soft-line, rgba(29,28,26,.14)); color: var(--ink); font: 600 .85rem var(--sans); padding: .35rem .7rem; cursor: pointer; border-radius: var(--radius, 12px)}
+.menu-btn { display: none; background: none; border: 1px solid var(--soft-line-strong, rgba(29,28,26,.28)); color: var(--ink); font: 600 .85rem var(--sans); padding: .35rem .7rem; cursor: pointer; border-radius: var(--radius, 12px)}
 :focus-visible { outline: 2px solid #c9a400; outline-offset: 2px; }
 
 /* ===== HERO ===== */
@@ -103,7 +103,7 @@ html { scroll-padding-top: 76px; }
 
 /* ===== BUTTONS ===== */
 .btn {
-  display: inline-block; padding: .75rem 1.3rem; border: 1px solid var(--soft-line, rgba(29,28,26,.14)); border-radius: var(--radius-sm, 8px);
+  display: inline-block; padding: .75rem 1.3rem; border: 1px solid var(--soft-line-strong, rgba(29,28,26,.28)); border-radius: var(--radius-sm, 8px);
   font: 600 .95rem var(--sans); text-decoration: none; background: transparent; color: var(--ink);
   box-shadow: var(--shadow); transition: transform .1s, box-shadow .1s;
 }
@@ -195,9 +195,9 @@ html { scroll-padding-top: 76px; }
 .form-grid .wide { grid-column: 1 / -1; }
 .form-grid input, .form-grid select, .form-grid textarea {
   font: inherit; font-size: .95rem; color: var(--ink); background: var(--paper);
-  border: 0; border-bottom: 1px solid var(--soft-line, rgba(29,28,26,.14)); border-radius: var(--radius-sm, 8px); padding: .55rem .4rem; min-height: 44px; width: 100%;
+  border: 0; border-bottom: 1px solid var(--soft-line-strong, rgba(29,28,26,.28)); border-radius: var(--radius-sm, 8px); padding: .55rem .4rem; min-height: 44px; width: 100%;
 }
-.form-grid textarea { border: 1px solid var(--soft-line, rgba(29,28,26,.14)); border-radius: var(--radius, 12px)}
+.form-grid textarea { border: 1px solid var(--soft-line-strong, rgba(29,28,26,.28)); border-radius: var(--radius, 12px)}
 .form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus { outline: 2px solid var(--hi); outline-offset: 1px; }
 .small-btn { padding: .55rem 1.1rem; cursor: pointer; font-size: .9rem; }
 
@@ -354,6 +354,7 @@ footer { max-width: 1200px; margin: 0 auto; padding: 2.5rem 24px 3rem; border-to
 .gloss dt { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; }
 .gloss dd { color: var(--body-ink); max-width: 46rem; }
 .term-vid { display: inline-block; margin-left: .4rem; font: 500 .8rem var(--mono); white-space: nowrap; text-underline-offset: 3px; }
+.term-lesson { display: inline-block; margin-left: .4rem; font: 500 .8rem var(--mono); white-space: nowrap; text-underline-offset: 3px; color: var(--muted); }
 
 @media (max-width: 900px) {
   .steps { grid-template-columns: 1fr 1fr; }
@@ -411,7 +412,7 @@ footer { max-width: 1200px; margin: 0 auto; padding: 2.5rem 24px 3rem; border-to
 .nfa span { font-weight: 600; color: var(--ink); }
 
 /* ===== THEME TOGGLE ===== */
-.theme-btn { background: none; border: 1px solid var(--soft-line, rgba(29,28,26,.14)); color: var(--ink); width: 2rem; height: 2rem; display: inline-grid; place-items: center; cursor: pointer; font-size: .95rem; line-height: 1; flex: none; border-radius: var(--radius, 12px)}
+.theme-btn { background: none; border: 1px solid var(--soft-line-strong, rgba(29,28,26,.28)); color: var(--ink); width: 2rem; height: 2rem; display: inline-grid; place-items: center; cursor: pointer; font-size: .95rem; line-height: 1; flex: none; border-radius: var(--radius, 12px)}
 .theme-btn:hover { background:var(--paper-2, var(--line, #ebe5d8)); color:var(--ink); }
 
 /* ===== VIDEO POSTERS ===== */
@@ -424,11 +425,11 @@ footer { max-width: 1200px; margin: 0 auto; padding: 2.5rem 24px 3rem; border-to
 
 /* ===== BACKTEST FILTERS + SHARE ===== */
 .bt-tools { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: 1.2rem; }
-.chip-btn { font: 600 .85rem var(--sans); background: transparent; color: var(--ink); border: 1px solid var(--soft-line, rgba(29,28,26,.14)); padding: .4rem .85rem; cursor: pointer; border-radius: var(--radius, 12px)}
+.chip-btn { font: 600 .85rem var(--sans); background: transparent; color: var(--ink); border: 1px solid var(--soft-line-strong, rgba(29,28,26,.28)); padding: .4rem .85rem; cursor: pointer; border-radius: var(--radius, 12px)}
 .chip-btn[aria-pressed="true"] { background:color-mix(in srgb, var(--hi, #f6d64a) 30%, var(--card, var(--surface, #fbf9f4))); color:var(--ink);box-shadow:var(--shadow-sm)}
 .bt-more { margin-top: .5rem; }
 .share-row { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; }
-.share-btn { font: 600 .8rem var(--sans); background: transparent; color: var(--ink); border: 1px solid var(--soft-line, rgba(29,28,26,.14)); padding: .35rem .7rem; cursor: pointer; text-decoration: none; border-radius: var(--radius, 12px)}
+.share-btn { font: 600 .8rem var(--sans); background: transparent; color: var(--ink); border: 1px solid var(--soft-line-strong, rgba(29,28,26,.28)); padding: .35rem .7rem; cursor: pointer; text-decoration: none; border-radius: var(--radius, 12px)}
 .share-btn:hover { background:var(--paper-2, var(--line, #ebe5d8)); color:var(--ink); }
 .term-link { margin-left: .5rem; font: 500 .75rem var(--mono); color: var(--muted); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 
@@ -499,7 +500,7 @@ footer { max-width: 1200px; margin: 0 auto; padding: 2.5rem 24px 3rem; border-to
 /* ===== Feedback box at the bottom of each tool ===== */
 .feedback { max-width: 1200px; margin: 0 auto 2.5rem; padding: 1.1rem 1.3rem; border: 1.5px dashed var(--rule, var(--line)); display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; }
 .feedback p { flex: 1 1 300px; margin: 0; font-size: .95rem; line-height: 1.5; }
-.feedback-btn { display: inline-block; padding: .6rem 1.1rem; border: 1px solid var(--soft-line, rgba(29,28,26,.14)); color: var(--ink); text-decoration: none; font-weight: 600; font-size: .92rem; border-radius: var(--radius, 12px)}
+.feedback-btn { display: inline-block; padding: .6rem 1.1rem; border: 1px solid var(--soft-line-strong, rgba(29,28,26,.28)); color: var(--ink); text-decoration: none; font-weight: 600; font-size: .92rem; border-radius: var(--radius, 12px)}
 .feedback-btn:hover { background:var(--paper-2, var(--line, #ebe5d8)); color:var(--ink); }
 @media (max-width: 760px) { .feedback { margin: 0 16px 2rem; } }
 
@@ -540,7 +541,7 @@ footer { max-width: 1200px; margin: 0 auto; padding: 2.5rem 24px 3rem; border-to
 
 /* ===== DISCORD: make it easy to find =====
    Top-bar button, banner under "Start here", leaderboard, mobile join bar, tool-page prompt. */
-.nav-discord { font: 600 .82rem var(--sans); text-decoration: none; background:var(--solid, #34312d); color: var(--paper); border: 1px solid var(--soft-line, rgba(29,28,26,.14)); padding: .35rem .7rem; white-space: nowrap; display: inline-flex; align-items: center; gap: .4rem; border-radius: var(--radius, 12px)}
+.nav-discord { font: 600 .82rem var(--sans); text-decoration: none; background:var(--solid, #34312d); color: var(--paper); border: 1px solid var(--soft-line-strong, rgba(29,28,26,.28)); padding: .35rem .7rem; white-space: nowrap; display: inline-flex; align-items: center; gap: .4rem; border-radius: var(--radius, 12px)}
 .nav-discord:hover { background: var(--paper); color: var(--ink); }
 .nav-discord svg { flex: none; }
 .dot-live { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: var(--green); vertical-align: middle; margin-right: .35rem; }
@@ -644,7 +645,7 @@ footer { max-width: 1200px; margin: 0 auto; padding: 2.5rem 24px 3rem; border-to
 /* ===== LATEST TIKTOK: newest video plays on the page ===== */
 .latest-tt { display: grid; grid-template-columns: 250px 1fr; gap: 2rem; align-items: center; margin-bottom: 3rem; }
 .latest-tt[hidden] { display: none; }
-.lt-cover { aspect-ratio: 9 / 14; display: flex; flex-direction: column; gap: .6rem; padding: 1.1rem; background: #1d1c1a; color: #f4efe6; text-decoration: none; border: 1px solid var(--soft-line, rgba(29,28,26,.14)); box-shadow: var(--shadow); transition: transform .1s, box-shadow .1s; border-radius: var(--radius, 12px)}
+.lt-cover { aspect-ratio: 9 / 14; display: flex; flex-direction: column; gap: .6rem; padding: 1.1rem; background: #1d1c1a; color: #f4efe6; text-decoration: none; border: 1px solid var(--soft-line-strong, rgba(29,28,26,.28)); box-shadow: var(--shadow); transition: transform .1s, box-shadow .1s; border-radius: var(--radius, 12px)}
 .lt-cover:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
 .lt-series { font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; opacity: .75; }
 .lt-num { align-self: flex-start; background: var(--hi, #f6d64a); color: #1d1c1a; font: 700 2rem/1 var(--mono); padding: .25rem .5rem; }

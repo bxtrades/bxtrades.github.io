@@ -38,6 +38,10 @@ for f in sorted(glob.glob("*.html") + glob.glob("learn/*.html")):
         u, k = "/" + stem, "Tool" if stem in TOOLS else "Page"
     out.append({"t": t, "d": meta(s, "description")[:160], "u": u, "k": k})
 
+home = open("index.html", encoding="utf-8").read()
+for q, a in re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>", home, re.S):
+    out.append({"t": clean(q), "d": clean(a)[:160], "u": "/#faq", "k": "FAQ"})
+
 g = open("glossary.html", encoding="utf-8").read()
 for gid, term, dd in re.findall(r'<div id="([^"]+)"><dt>(.*?)</dt><dd>(.*?)</dd>', g, re.S):
     out.append({"t": clean(term), "d": clean(dd)[:160], "u": "/glossary#" + gid, "k": "Glossary"})

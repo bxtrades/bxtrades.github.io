@@ -242,7 +242,7 @@
 
   function load() {
     if (data) return Promise.resolve(data);
-    return fetch("/data/search.json?v=2").then(function (r) { return r.json(); }).then(function (j) { data = j; return j; });
+    return fetch("/data/search.json?v=3").then(function (r) { return r.json(); }).then(function (j) { data = j; return j; });
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function score(e, q, words) {
@@ -527,4 +527,113 @@ window.BX_PATHS = {
       (next ? '<a class="lpath-go" href="/learn/' + next + '">' + (n ? "Carry on: " : "Start: ") + (T[next] || next) + " ›</a>" : '<a class="lpath-go" href="/quiz">Retake the quiz for a new path ›</a>') +
       '<p class="lpath-small">Not your style? <a href="/quiz">Retake the quiz</a> or pick any level below.</p>';
   }).catch(function () { box.remove(); });
+})();
+
+// ----- Tap a word in a lesson to see what it means (terms from data/glossary.json) -----
+(function () {
+  var main = document.querySelector("main.lesson");
+  if (!main) return;
+  var SEL = ".l-idea, .l-box p:not(.l-h), .l-why, .l-sec > p, .l-sec li";
+  fetch("/data/glossary.json?v=1").then(function (r) { return r.json(); }).then(function (terms) {
+    var here = (main.dataset.id || "");
+    var title = ((main.querySelector("h1") || {}).textContent || "").toLowerCase();
+    // Longest phrases first, so "fair value gap" wins over "gap"; skip very short or generic words
+    var list = [];
+    terms.forEach(function (t) { (t.m || []).forEach(function (w) {
+      if (w.length < 3 && !/^[A-Z]{2}$/.test(w)) return;
+      if (/^(range|size|plan|journal|target|stops|short|long|contract|edge|session|candle|candles|1%|ES|NQ|index|ask|bid)$/i.test(w)) return;
+      list.push([w, t]);
+    }); });
+    list.sort(function (a, b) { return b[0].length - a[0].length; });
+    var used = {}, count = 0, MAX = 10;
+    var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); };
+    main.querySelectorAll(SEL).forEach(function (el) {
+      if (count >= MAX || el.closest(".qz, .dr, figure, a")) return;
+      list.forEach(function (pair) {
+        var w = pair[0], t = pair[1];
+        if (count >= MAX || used[t.id] || t.l === here || title.indexOf(t.t.toLowerCase()) > -1) return;
+        var caseSens = /^[A-Z0-9]{2,5}s?$/.test(w);   // FVG, RSI, NFP: match capitals only
+        var re = new RegExp("(^|[^\\w-])(" + esc(w) + ")(?![\\w-])", caseSens ? "" : "i");
+        var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+          return n.parentNode.closest("a, button, .gl-term, code") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+        var node;
+        while ((node = walker.nextNode())) {
+          var m = re.exec(node.nodeValue);
+          if (!m) continue;
+          var start = m.index + m[1].length, word = m[2];
+          var after = node.splitText(start); after.nodeValue = after.nodeValue.slice(word.length);
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "gl-term"; b.textContent = word; b.dataset.term = t.id;
+          b.setAttribute("aria-label", word + ": what does it mean?");
+          after.parentNode.insertBefore(b, after);
+          used[t.id] = 1; count++;
+          break;
+        }
+      });
+    });
+    if (!count) return;
+    var byId = {}; terms.forEach(function (t) { byId[t.id] = t; });
+    var pop = document.createElement("div");
+    pop.className = "gl-pop"; pop.hidden = true; pop.setAttribute("role", "dialog");
+    document.body.appendChild(pop);
+    var cur = null;
+    function close() { pop.hidden = true; if (cur) cur.setAttribute("aria-expanded", "false"); cur = null; }
+    main.addEventListener("click", function (e) {
+      var b = e.target.closest(".gl-term"); if (!b) return;
+      e.stopPropagation();
+      if (cur === b) { close(); return; }
+      var t = byId[b.dataset.term]; if (!t) return;
+      cur = b; b.setAttribute("aria-expanded", "true");
+      pop.innerHTML = "<b>" + t.t.replace(/</g, "&lt;") + "</b><p>" + t.d.replace(/</g, "&lt;") + "</p><p class=\"gl-links\">" +
+        (t.l && t.l !== here ? '<a href="/learn/' + t.l + '">Lesson ›</a>' : "") + '<a href="/glossary#' + t.id + '">Glossary ›</a></p>';
+      pop.hidden = false;
+      var r = b.getBoundingClientRect(), w = Math.min(320, window.innerWidth - 24);
+      pop.style.width = w + "px";
+      pop.style.left = Math.max(12, Math.min(window.innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + "px";
+      pop.style.top = (r.bottom + window.scrollY + 8) + "px";
+      if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "term-" + t.id, title: "Term tapped: " + t.t, event: true });
+    });
+    document.addEventListener("click", function (e) { if (!pop.hidden && !pop.contains(e.target)) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  }).catch(function () {});
+})();
+
+// ----- Lessons: reading time, a thin reading-progress bar, and a share button -----
+(function () {
+  var main = document.querySelector("main.lesson");
+  if (!main) return;
+  // Reading time from the lesson text (not the quiz, drills or charts), at ~200 words a minute
+  var words = 0;
+  main.querySelectorAll(".l-idea, .l-box p, .l-why, .l-sec > p, .l-sec li").forEach(function (el) { words += (el.textContent.match(/\S+/g) || []).length; });
+  var mins = Math.max(1, Math.round(words / 200));
+  var kick = main.querySelector(".kicker");
+  if (kick) kick.appendChild(document.createTextNode(" · " + mins + " min read"));
+  // Reading progress bar under the top bar
+  var bar = document.createElement("div");
+  bar.className = "read-prog"; bar.setAttribute("aria-hidden", "true"); bar.innerHTML = "<i></i>";
+  document.body.appendChild(bar);
+  var fill = bar.firstChild, ticking = false;
+  function upd() {
+    ticking = false;
+    var r = main.getBoundingClientRect(), total = r.height - window.innerHeight * 0.6;
+    var pc = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+    fill.style.transform = "scaleX(" + pc + ")";
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+  // Share this lesson, just above the previous / next lesson links
+  var nav = main.querySelector(".l-nav");
+  if (nav) {
+    var title = ((main.querySelector("h1") || {}).textContent || "this lesson").trim();
+    var p = document.createElement("p"); p.className = "l-share";
+    p.innerHTML = '<button type="button">Share this lesson</button><span aria-live="polite"></span>';
+    nav.parentNode.insertBefore(p, nav);
+    var b = p.querySelector("button"), msg = p.querySelector("span");
+    b.addEventListener("click", function () {
+      var url = location.origin + location.pathname, text = title + ", explained simply with charts. Free lesson from BXTrades:";
+      if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "share-lesson-" + (main.dataset.id || ""), title: "Lesson shared", event: true });
+      if (navigator.share) { navigator.share({ title: title, text: text, url: url }).catch(function () {}); return; }
+      if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(function () { msg.textContent = "Link copied"; setTimeout(function () { msg.textContent = ""; }, 2200); });
+    });
+  }
 })();

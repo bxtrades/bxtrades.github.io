@@ -18,7 +18,7 @@
   var SB_URL = "https://slodbtbaxiibgvtggasj.supabase.co";
   var SB_KEY = "sb_publishable_Uh1EFWACwfNcZf9eVfhkZA_umjcXy_r"; // public by design
   var LIB = "/vendor/supabase-2.120.0.js";
-  var CSS = "/account.css?v=4";
+  var CSS = "/account.css?v=5";
   var TOKEN_KEY = "sb-slodbtbaxiibgvtggasj-auth-token";
   var META_KEY = "bxt-sync-meta";
 

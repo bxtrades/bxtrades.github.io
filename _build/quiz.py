@@ -98,7 +98,7 @@ CSS = """
 .qz-bar i { display: block; height: 100%; width: 0; background: var(--hi); border-radius: 99px; transition: width .3s; }
 .qz-q { font: 700 clamp(1.6rem, 5.5vw, 2.4rem)/1.12 var(--serif); letter-spacing: -.01em; margin: .5rem auto 1.4rem; max-width: 20ch; }
 .qz-opts { display: grid; gap: 10px; max-width: 520px; margin: 0 auto; text-align: left; }
-.qz-opts button { font: 500 1.05rem var(--sans); text-align: left; padding: 1rem 1.1rem; border-radius: var(--radius); border: 1px solid var(--soft-line); background: var(--card); color: var(--ink); cursor: pointer; box-shadow: var(--shadow-sm); transition: transform .12s, box-shadow .12s, background .12s; }
+.qz-opts button { font: 500 1.05rem var(--sans); text-align: left; padding: 1rem 1.1rem; border-radius: var(--radius); border: 1px solid var(--soft-line-strong); background: var(--card); color: var(--ink); cursor: pointer; box-shadow: var(--shadow-sm); transition: transform .12s, box-shadow .12s, background .12s; }
 .qz-opts button:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
 .qz-opts button.picked { background: color-mix(in srgb, var(--hi) 40%, var(--card)); }
 .qz-back { margin-top: 1.2rem; background: none; border: 0; color: var(--muted); font: 600 .9rem var(--sans); cursor: pointer; }
@@ -114,7 +114,7 @@ CSS = """
 .qz-mix div.top span i { background: var(--hi); opacity: 1; }
 .qz-mix b { font: 600 .85rem var(--mono); text-align: right; }
 .qz-share { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin: 1.2rem 0 .4rem; }
-.qz-share button, .qz-share a { font: 600 .95rem var(--sans); padding: .65rem 1.1rem; border-radius: 999px; border: 1px solid var(--soft-line); background: var(--card); color: var(--ink); cursor: pointer; text-decoration: none; }
+.qz-share button, .qz-share a { font: 600 .95rem var(--sans); padding: .65rem 1.1rem; border-radius: 999px; border: 1px solid var(--soft-line-strong); background: var(--card); color: var(--ink); cursor: pointer; text-decoration: none; }
 .qz-share .pri { background: var(--hi); color: var(--on-hi); border-color: transparent; }
 .qz-sec { text-align: left; background: var(--card); border: 1px solid var(--soft-line); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 1.2rem 1.3rem; margin-top: 12px; }
 .qz-sec h3 { font: 700 1.25rem var(--serif); margin: 0 0 .5rem; }
@@ -215,7 +215,7 @@ JS = """
     if (fresh) window.scrollTo(0, 0);
     $("qz-again").addEventListener("click", function () { $("qz-begin").click(); });
     $("qz-sh").addEventListener("click", function () {
-      var url = "https://bxtrades.com/quiz?r=" + t, text = "I'm " + T.title.replace(/^The /, "a ") + " \\ud83d\\udcc8 What kind of trader are you?";
+      var url = "https://bxtrades.com/style/" + { s: "scalper", d: "day-trader", w: "swing-trader", p: "position-trader" }[t], text = "I'm " + T.title.replace(/^The /, "a ") + " \\ud83d\\udcc8 What kind of trader are you?";
       if (navigator.share) { navigator.share({ title: "What kind of trader are you?", text: text, url: url }).catch(function () {}); return; }
       var done = function () { $("qz-shmsg").textContent = "Copied. Paste it anywhere to share."; };
       if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(done, function () { $("qz-shmsg").textContent = url; });
@@ -228,7 +228,7 @@ JS = """
 
 out = page("/quiz", "What kind of trader are you? Free trading style quiz | BXTrades",
            "Scalper, day trader, swing trader or position trader? Take the free 1-minute quiz and get the trading style that fits your life, plus where to start.",
-           MAIN, current="", crumbs=[("Home", "/"), ("Trader style quiz", "/quiz")],
+           MAIN, current="", og="og-quiz.jpg", crumbs=[("Home", "/"), ("Trader style quiz", "/quiz")],
            head_extra=CSS, scripts=JS.replace("__DATA__", DATA))
 open(os.path.join(ROOT, "quiz.html"), "w", encoding="utf-8").write(out)
 print("quiz.html written")

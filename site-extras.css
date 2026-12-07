@@ -135,7 +135,7 @@ body{
 .mega .ml-next{background:color-mix(in srgb,var(--hi,#f6d64a) 35%,var(--card,#fbf9f4));color:var(--ink,#1d1c1a)!important;border: 1px solid var(--soft-line, rgba(29,28,26,.14)); border-radius: var(--radius, 12px) }
 .mega .ml-next small{opacity:1;color:var(--muted,#6a645a)}
 /* ----- Site search ----- */
-.srch-btn{display:grid;place-items:center;width:38px;height:38px;border-radius:999px;background:none;border:1px solid var(--soft-line,rgba(29,28,26,.14));color:var(--ink,#1d1c1a);cursor:pointer;flex:none}
+.srch-btn{display:grid;place-items:center;width:38px;height:38px;border-radius:999px;background:none;border:1px solid var(--soft-line-strong, rgba(29,28,26,.28));color:var(--ink,#1d1c1a);cursor:pointer;flex:none}
 .srch-btn:hover{background:var(--paper-2,#ebe5d8)}
 .srch{position:fixed;inset:0;z-index:1200;background:rgba(20,19,17,.38);display:flex;justify-content:center;align-items:flex-start;padding:clamp(12px,8vh,90px) 12px 12px}
 .srch[hidden]{display:none}
@@ -231,3 +231,21 @@ body{
   .xp-theme{display:block}
 }
 @media print{.xp-chip,.xp-pop,.xp-toast{display:none!important}}
+/* ----- Tap a word for its meaning (lessons) ----- */
+.gl-term{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--ink,#1d1c1a) 45%,transparent);text-underline-offset:3px;text-decoration-thickness:1.5px}
+.gl-term:hover,.gl-term[aria-expanded="true"]{background:color-mix(in srgb,var(--hi,#f6d64a) 45%,transparent);border-radius:3px;text-decoration-color:transparent}
+.gl-pop{position:absolute;z-index:1050;background:var(--card,#fbf9f4);border:1px solid var(--soft-line,rgba(29,28,26,.14));border-radius:var(--radius,14px);box-shadow:var(--shadow-lg);padding:.85rem 1rem;font-size:.92rem;line-height:1.45;color:var(--ink,#1d1c1a)}
+.gl-pop[hidden]{display:none}
+.gl-pop b{font:700 1.05rem var(--serif,Georgia,serif)}
+.gl-pop p{margin:.3rem 0 0;color:var(--body-ink,#3b3832)}
+.gl-pop .gl-links{display:flex;gap:1rem;margin-top:.55rem;font-weight:600;font-size:.85rem}
+.gl-pop .gl-links a{color:var(--ink,#1d1c1a)}
+@media print{.gl-pop{display:none!important}.gl-term{text-decoration:none}}
+/* ----- Lesson reading progress and share ----- */
+.read-prog{position:fixed;left:0;right:0;top:0;height:3px;z-index:1000;pointer-events:none}
+.read-prog i{display:block;height:100%;background:var(--hi,#f6d64a);transform-origin:0 50%;transform:scaleX(0);transition:transform .1s linear}
+.l-share{display:flex;align-items:center;gap:.8rem;margin:1.6rem 0 .6rem}
+.l-share button{font:600 .92rem var(--sans,system-ui);padding:.6rem 1.05rem;border-radius:999px;border:1px solid var(--soft-line-strong,rgba(29,28,26,.28));background:var(--card,#fbf9f4);color:var(--ink,#1d1c1a);cursor:pointer}
+.l-share button:hover{background:var(--paper-2,#ebe5d8)}
+.l-share span{font-size:.85rem;color:var(--muted,#6a645a)}
+@media print{.read-prog,.l-share{display:none!important}}

@@ -20,7 +20,7 @@
 .cal-seg button:focus-visible,.cal-nav button:focus-visible,.cal-more:focus-visible,.cal-ics:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 .cal-nav{display:flex;align-items:center;gap:.8rem;margin:.4rem 0 .8rem}
 .cal-nav h2{font:600 1.35rem var(--serif);margin:0;min-width:0}
-.cal-nav button{all:unset;cursor:pointer;display:grid;place-items:center;min-width:40px;height:40px;border: 1px solid var(--soft-line, rgba(29,28,26,.14));background:var(--card);font:600 1.05rem var(--sans); border-radius: var(--radius, 12px) }
+.cal-nav button{all:unset;cursor:pointer;display:grid;place-items:center;min-width:40px;height:40px;border: 1px solid var(--soft-line-strong, rgba(29,28,26,.28));background:var(--card);font:600 1.05rem var(--sans); border-radius: var(--radius, 12px) }
 .cal-nav button:hover{background:var(--hi);color:var(--on-hi)}
 .cal-nav .cal-todaybtn{padding:0 .8rem;font-size:.85rem;margin-left:auto}
 .cal-wrap{overflow-x:auto;border: 1px solid var(--soft-line, rgba(29,28,26,.14));background:var(--card); border-radius: var(--radius, 12px) }
