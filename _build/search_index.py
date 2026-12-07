@@ -30,6 +30,8 @@ for f in sorted(glob.glob("*.html") + glob.glob("learn/*.html")):
         u, k, t = "/", "Page", "Home"
     elif stem == "learn/index":
         u, k = "/learn/", "Course"
+    elif stem.startswith("learn/test-"):
+        u, k = "/" + stem, "Test"
     elif stem.startswith("learn/"):
         u, k = "/" + stem, "Lesson"
         h1 = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)

@@ -53,6 +53,32 @@ def gen_candles(spec):
     return out + [None] * spec.get("pad", 0)
 
 
+def volumes(spec, cs):
+    """Volume per candle: spec["vol"] (list), else bigger bodies get bigger volume, with "spikes": {"i": x} multipliers."""
+    if spec.get("vol"):
+        return list(spec["vol"]) + [None] * (len(cs) - len(spec["vol"]))
+    rnd = random.Random(spec.get("seed", 1) * 7 + 3)
+    out = []
+    for i, c in enumerate(cs):
+        if not c:
+            out.append(None); continue
+        v = (abs(c[3] - c[0]) + (c[1] - c[2]) * 0.4) * rnd.uniform(0.8, 1.25) + 0.4
+        out.append(v * spec.get("spikes", {}).get(str(i), 1))
+    return out
+
+
+def vwap(cs, vols, start=0):
+    num = den = 0.0
+    out = []
+    for i, c in enumerate(cs):
+        if not c or i < start or vols[i] is None:
+            out.append(None); continue
+        tp = (c[1] + c[2] + c[3]) / 3
+        num += tp * vols[i]; den += vols[i]
+        out.append(num / den)
+    return out
+
+
 def ref(v, cs):
     if isinstance(v, dict):
         c = cs[v["i"]]
@@ -203,6 +229,8 @@ def draw_candles(spec, x0, y0, w, h, label_room=True):
             ovs.append((ov, [vals], None))
         elif ov["type"] == "bb":
             ovs.append((ov, list(bands([c for c in closes if c is not None], ov.get("len", 20), ov.get("k", 2))), "bb"))
+        elif ov["type"] == "vwap":
+            ovs.append((ov, [vwap(cs, volumes(spec, cs), ov.get("start", 0))], None))
     for ov, vs, kind in ovs:
         for vv in vs:
             prices += [x for x in vv if x is not None]
@@ -258,7 +286,18 @@ def draw_candles(spec, x0, y0, w, h, label_room=True):
         sh = (h - PAD_T - PAD_B) - ch_h - 14
         o.append(f'<rect class="subbg" x="{f.x0:.1f}" y="{sy0:.1f}" width="{f.w:.1f}" height="{sh:.1f}"/>')
         cl = [c for c in closes if c is not None]
-        if sub["type"] == "rsi":
+        if sub["type"] == "volume":
+            vols = volumes(spec, cs)
+            mx = max(v for v in vols if v is not None) or 1
+            bw = f.w / n * 0.6
+            for i, v in enumerate(vols):
+                if v is None or not cs[i]:
+                    continue
+                bh = v / mx * (sh - 18)
+                up = cs[i][3] >= cs[i][0]
+                o.append(f'<rect class="hist {"g" if up else "r"}" x="{f.x(i) - bw / 2:.1f}" y="{sy0 + sh - bh:.1f}" width="{bw:.1f}" height="{bh:.1f}"/>')
+            o.append(f'<text class="vt" x="{f.x0 + 6:.1f}" y="{sy0 + 13:.1f}">Volume</text>')
+        elif sub["type"] == "rsi":
             vals = rsi(cl, sub.get("len", 14))
             fy = lambda v: sy0 + (100 - v) / 100 * sh
             for lv, lab in ((70, "70"), (30, "30")):

@@ -192,7 +192,7 @@
 })();
 
 // Optional accounts (sign in to save progress across devices): see /account.js.
-(function () { var s = document.createElement("script"); s.src = "/account.js?v=4"; s.defer = true; document.head.appendChild(s); })();
+(function () { var s = document.createElement("script"); s.src = "/account.js?v=5"; s.defer = true; document.head.appendChild(s); })();
 
 // Result numbers roll to their new value when you change an input (risk calculator, eval simulator),
 // so you can feel the result change. Always ends on the exact text the tool wrote.
@@ -242,7 +242,7 @@
 
   function load() {
     if (data) return Promise.resolve(data);
-    return fetch("/data/search.json?v=3").then(function (r) { return r.json(); }).then(function (j) { data = j; return j; });
+    return fetch("/data/search.json?v=4").then(function (r) { return r.json(); }).then(function (j) { data = j; return j; });
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function score(e, q, words) {
@@ -379,13 +379,15 @@
     var clash = get("daily-direction-v1", {}) || {}, daily = clash.daily || {}, prac = (clash.practice || {}).played || 0;
     var journal = get("bxt-journal-v1", []); if (!Array.isArray(journal)) journal = [];
     var lessons = Object.keys(course).length, days = Object.keys(daily).length;
+    var tst = get("bxt-tests-v1", {}) || {}, tests = Object.keys(tst).filter(function (k) { return tst[k] >= 80; }).length;
     var right = Object.keys(daily).filter(function (k) { return daily[k] && daily[k].correct; }).length;
     var rows = [
       ["Lessons finished", lessons, lessons * 30, "30 each"],
       ["Candle Clash days played", days, days * 15 + right * 10, "15 a day, +10 if right"],
       ["Clash practice rounds", Math.min(prac, 50), Math.min(prac, 50) * 2, "2 each, up to 50"],
       ["Trades in your journal", Math.min(journal.length, 100), Math.min(journal.length, 100) * 5, "5 each, up to 100"],
-      ["Trader style quiz", get("bxt-trader-type", null) ? 1 : 0, get("bxt-trader-type", null) ? 20 : 0, "20 once"]
+      ["Trader style quiz", get("bxt-trader-type", null) ? 1 : 0, get("bxt-trader-type", null) ? 20 : 0, "20 once"],
+      ["Level tests passed", tests, tests * 50, "50 each"]
     ];
     var xp = rows.reduce(function (s, r) { return s + r[2]; }, 0), lv = 0;
     while (lv + 1 < LEVELS.length && xp >= LEVELS[lv + 1][0]) lv++;
@@ -438,7 +440,7 @@
   function refresh() { var s = compute(); paintChip(s); if (!panel.hidden) paintPanel(s); return s; }
   function open() {
     var s = refresh(); paintPanel(s); panel.hidden = false; place(); chip.setAttribute("aria-expanded", "true");
-    if (!lessons) fetch("/data/lessons.json?v=1").then(function (r) { return r.json(); }).then(function (j) { lessons = j; if (!panel.hidden) paintPanel(compute()); }).catch(function () {});
+    if (!lessons) fetch("/data/lessons.json?v=2").then(function (r) { return r.json(); }).then(function (j) { lessons = j; if (!panel.hidden) paintPanel(compute()); }).catch(function () {});
     if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "xp-open", title: "XP panel opened", event: true });
   }
   function close() { panel.hidden = true; chip.setAttribute("aria-expanded", "false"); }
@@ -462,7 +464,7 @@
   }
   checkUp();
   // Update straight away when a tool saves progress on this page, or another tab does
-  var WATCH = ["bxt-course-v1", "daily-direction-v1", "bxt-journal-v1", "bxt-trader-type"], timer = null;
+  var WATCH = ["bxt-course-v1", "daily-direction-v1", "bxt-journal-v1", "bxt-trader-type", "bxt-tests-v1"], timer = null;
   var rawSet = Storage.prototype.setItem;
   Storage.prototype.setItem = function (k, v) { rawSet.apply(this, arguments); if (this === localStorage && WATCH.indexOf(k) > -1) { clearTimeout(timer); timer = setTimeout(checkUp, 300); } };
   window.addEventListener("storage", function (e) { if (WATCH.indexOf(e.key) > -1) checkUp(); });
@@ -516,7 +518,7 @@ window.BX_PATHS = {
     return;
   }
   var ids = BX_PATHS[type];
-  fetch("/data/lessons.json?v=1").then(function (r) { return r.json(); }).then(function (all) {
+  fetch("/data/lessons.json?v=2").then(function (r) { return r.json(); }).then(function (all) {
     var T = {}; all.forEach(function (l) { T[l[0]] = l[1]; });
     var n = ids.filter(function (id) { return done[id]; }).length, next = ids.filter(function (id) { return !done[id]; })[0];
     box.innerHTML = '<p class="lpath-k">Your path · ' + NAMES[type] + '</p><h2>' + (next ? n + " of 8 done" : "Path complete 🎉") + "</h2>" +
@@ -534,7 +536,7 @@ window.BX_PATHS = {
   var main = document.querySelector("main.lesson");
   if (!main) return;
   var SEL = ".l-idea, .l-box p:not(.l-h), .l-why, .l-sec > p, .l-sec li";
-  fetch("/data/glossary.json?v=1").then(function (r) { return r.json(); }).then(function (terms) {
+  fetch("/data/glossary.json?v=2").then(function (r) { return r.json(); }).then(function (terms) {
     var here = (main.dataset.id || "");
     var title = ((main.querySelector("h1") || {}).textContent || "").toLowerCase();
     // Longest phrases first, so "fair value gap" wins over "gap"; skip very short or generic words
@@ -680,4 +682,18 @@ window.BX_PATHS = {
   window.addEventListener("hashchange", function () { var g = groupOf(location.hash); if (g) show(g, location.hash.slice(1)); });
   if (search) search.addEventListener("input", function () { show(cur); });
   show(cur, location.hash ? location.hash.slice(1) : null);
+})();
+
+// ----- Level tests: show passed tests and best scores on the course page and lesson links -----
+(function () {
+  var links = document.querySelectorAll("[data-test]");
+  if (!links.length) return;
+  var t = {}; try { t = JSON.parse(localStorage.getItem("bxt-tests-v1")) || {}; } catch (e) {}
+  links.forEach(function (a) {
+    var best = t[a.dataset.test]; if (best == null) return;
+    var res = a.querySelector("[data-test-res]");
+    if (res) res.textContent = best >= 80 ? "✓ Passed · best " + best + "%" : "Best so far: " + best + "%";
+    var tile = document.getElementById("lt-" + a.dataset.test);
+    if (tile && best >= 80) tile.classList.add("tested");
+  });
 })();

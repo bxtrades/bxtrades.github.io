@@ -9518,6 +9518,90 @@
          ]
         ]
        }
+      },
+      {
+       "h": "Overbought can stay overbought",
+       "p": [
+        "In a strong trend, RSI can sit above 70 for a long time while price keeps climbing. Selling just because RSI says overbought is one of the most common beginner mistakes.",
+        "Treat 70 and 30 as a warning to pay attention, not as a signal on their own. Wait for price itself to show a turn, like a break of structure."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          8,
+          104
+         ],
+         [
+          11,
+          102.6
+         ],
+         [
+          18,
+          108.5
+         ],
+         [
+          21,
+          107
+         ],
+         [
+          28,
+          113
+         ],
+         [
+          31,
+          111.2
+         ],
+         [
+          38,
+          117
+         ],
+         [
+          41,
+          115.4
+         ],
+         [
+          48,
+          121.5
+         ],
+         [
+          51,
+          119.8
+         ],
+         [
+          59,
+          125
+         ]
+        ],
+        "n": 60,
+        "seed": 21,
+        "noise": 0.7,
+        "wick": 0.6,
+        "notes": [
+         {
+          "i": 38,
+          "at": "high",
+          "text": "Still rising",
+          "c": "g",
+          "dy": 30
+         }
+        ],
+        "sub": {
+         "type": "rsi",
+         "notes": [
+          {
+           "i": 30,
+           "text": "Above 70 the whole way",
+           "c": "r",
+           "dy": 40
+          }
+         ]
+        }
+       },
+       "cap": "RSI stayed overbought the whole way up. Shorting at the first 70 would have meant fighting the trend."
       }
      ],
      "steps": [
@@ -9781,7 +9865,52 @@
        "p": [
         "When MACD is above zero, the fast average is above the slow one, which usually means an uptrend. Below zero usually means a downtrend.",
         "Shrinking histogram bars mean momentum is fading, even if price is still moving the same way. That can be an early warning."
-       ]
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          110
+         ],
+         [
+          22,
+          98
+         ],
+         [
+          28,
+          100
+         ],
+         [
+          59,
+          114
+         ]
+        ],
+        "n": 60,
+        "seed": 33,
+        "noise": 0.45,
+        "wick": 0.5,
+        "notes": [
+         {
+          "i": 25,
+          "at": "low",
+          "text": "Downtrend fading",
+          "c": "m",
+          "dy": 30
+         }
+        ],
+        "sub": {
+         "type": "macd",
+         "notes": [
+          {
+           "i": 40,
+           "text": "Above zero: uptrend",
+           "c": "g",
+           "dy": 14
+          }
+         ]
+        }
+       },
+       "cap": "As the fall slows, the bars shrink, the lines cross up, then MACD moves above zero."
       },
       {
        "h": "Keep it in its place",
@@ -10021,7 +10150,53 @@
           "Outer bands act as edges, middle line as a magnet"
          ]
         ]
-       }
+       },
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          12,
+          102
+         ],
+         [
+          20,
+          100
+         ],
+         [
+          50,
+          122
+         ],
+         [
+          59,
+          124
+         ]
+        ],
+        "n": 60,
+        "seed": 44,
+        "noise": 0.35,
+        "wick": 0.45,
+        "overlays": [
+         {
+          "type": "bb",
+          "len": 20,
+          "c": "h",
+          "label": "Bands"
+         }
+        ],
+        "notes": [
+         {
+          "i": 40,
+          "at": "high",
+          "text": "Walking the upper band",
+          "c": "g",
+          "dy": 30
+         }
+        ]
+       },
+       "cap": "In a strong trend, price can hug the upper band for a long time. Touching it isn't a reason to sell."
       }
      ],
      "steps": [
@@ -10217,6 +10392,284 @@
      ]
     },
     {
+     "id": "volume-and-vwap",
+     "title": "Volume and VWAP",
+     "idea": "Volume is how much was traded in each candle. VWAP is the day's average price, weighted by that volume. Together they show how much conviction is behind a move.",
+     "picture": "Volume is like the crowd at a football match. A goal in a full stadium is loud and hard to ignore. The same goal in an empty one barely gets noticed.",
+     "why": "A breakout on big volume is far more believable than one on a trickle. And because big traders measure their fills against VWAP, price often reacts around it.",
+     "sections": [
+      {
+       "h": "Reading volume",
+       "p": [
+        "Volume shows as bars under the chart. Tall bars mean lots of trading; short bars mean very little.",
+        "Volume tends to jump at the session opens and when big news comes out, and dries up at lunchtime and late in the day. A move on rising volume has more behind it than one on falling volume.",
+        "In forex there's no central exchange, so your platform shows tick volume, which counts price changes rather than contracts. It's still a decent guide to how busy the market is."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          30,
+          102
+         ],
+         [
+          36,
+          101.5
+         ],
+         [
+          44,
+          106
+         ],
+         [
+          59,
+          108
+         ]
+        ],
+        "n": 60,
+        "seed": 61,
+        "noise": 0.4,
+        "wick": 0.5,
+        "spikes": {
+         "44": 3.2,
+         "45": 2.4,
+         "43": 1.8
+        },
+        "lines": [
+         {
+          "y": 103.2,
+          "from": 0,
+          "to": 42,
+          "label": "Range high",
+          "c": "k"
+         }
+        ],
+        "notes": [
+         {
+          "i": 44,
+          "at": "high",
+          "text": "Breakout on big volume",
+          "c": "g",
+          "dy": 30
+         }
+        ],
+        "sub": {
+         "type": "volume"
+        }
+       },
+       "cap": "The break above the range came with the biggest volume of the day. That's the kind of breakout worth trusting more."
+      },
+      {
+       "h": "What VWAP is",
+       "p": [
+        "VWAP (volume-weighted average price) is the average price of the day, where prices that traded a lot count for more. It starts again every session.",
+        "When price is above VWAP, buyers have been in control today. Below it, sellers have. Many day traders treat VWAP as fair value: price often comes back to test it."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          18,
+          104
+         ],
+         [
+          26,
+          102.2
+         ],
+         [
+          42,
+          106
+         ],
+         [
+          50,
+          104.8
+         ],
+         [
+          59,
+          107
+         ]
+        ],
+        "n": 60,
+        "seed": 62,
+        "noise": 0.4,
+        "wick": 0.5,
+        "overlays": [
+         {
+          "type": "vwap",
+          "c": "h",
+          "label": "VWAP"
+         }
+        ],
+        "notes": [
+         {
+          "i": 26,
+          "at": "low",
+          "text": "Pulls back to VWAP",
+          "c": "g",
+          "dy": 28
+         }
+        ],
+        "sub": {
+         "type": "volume"
+        }
+       },
+       "cap": "Price stayed above VWAP all day: buyers in control. The pullback to VWAP was where buyers stepped back in."
+      },
+      {
+       "h": "Putting them together",
+       "p": [
+        "A good long often looks like this: price above VWAP, a pullback to it on falling volume (sellers aren't keen), then a push away from it on rising volume.",
+        "Be careful when price breaks a level on tiny volume. That's how fakeouts often look."
+       ],
+       "table": {
+        "head": [
+         "What you see",
+         "What it suggests"
+        ],
+        "rows": [
+         [
+          "Break of a level on big volume",
+          "Real interest behind the move"
+         ],
+         [
+          "Break on tiny volume",
+          "Weak move, fakeout risk"
+         ],
+         [
+          "Price above VWAP all day",
+          "Buyers in control"
+         ],
+         [
+          "Price chopping around VWAP",
+          "No one in control, often a range day"
+         ]
+        ]
+       }
+      }
+     ],
+     "steps": [
+      "Add volume and VWAP to your intraday chart.",
+      "Note whether price is above or below VWAP.",
+      "Check volume on any breakout before trusting it.",
+      "Look for pullbacks to VWAP in the direction of the day's trend."
+     ],
+     "mistake": "Treating every touch of VWAP as a trade. On choppy, range days price crosses it again and again.",
+     "words": [
+      [
+       "Volume",
+       "How much was traded in a candle."
+      ],
+      [
+       "VWAP",
+       "The day's average price, weighted by volume."
+      ],
+      [
+       "Tick volume",
+       "Forex's stand-in for volume: how often price changed."
+      ]
+     ],
+     "points": [
+      "Big volume means conviction behind a move.",
+      "Above VWAP: buyers in control today. Below: sellers.",
+      "Be wary of breakouts on low volume."
+     ],
+     "try": [
+      "/replay",
+      "Practise reading volume in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "A breakout happens on the biggest volume of the day. That suggests…",
+       "a": [
+        "real interest behind the move",
+        "the move will definitely continue",
+        "volume doesn't matter"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Price has stayed above VWAP all session. Who's been in control?",
+       "a": [
+        "Buyers",
+        "Sellers",
+        "Nobody"
+       ],
+       "c": 0
+      },
+      {
+       "q": "When does VWAP start again?",
+       "a": [
+        "At the start of each session",
+        "Every hour",
+        "It never resets"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "Price breaks above a range high, but volume is the lowest it's been all day. What's the main risk?",
+      "options": [
+       "It's a fakeout and falls back into the range",
+       "It will definitely keep rising",
+       "Volume can't affect price"
+      ],
+      "answer": 0,
+      "hint": "How much interest is behind a move on tiny volume?",
+      "explain": "Breaks on very low volume often fail and snap back into the range. Waiting for a retest, or for volume to pick up, filters many of them out."
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        44
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          30,
+          102
+         ],
+         [
+          36,
+          101.5
+         ],
+         [
+          44,
+          106
+         ],
+         [
+          59,
+          108
+         ]
+        ],
+        "n": 60,
+        "seed": 63,
+        "noise": 0.4,
+        "wick": 0.5,
+        "spikes": {
+         "44": 4
+        },
+        "sub": {
+         "type": "volume"
+        }
+       },
+       "task": "Click the candle that had the biggest volume.",
+       "hint": "Look at the tallest bar in the volume panel underneath.",
+       "explain": "The tallest volume bar lines up with the breakout candle. The biggest volume often comes with the most important move."
+      }
+     ]
+    },
+    {
      "id": "divergence",
      "title": "Divergence",
      "idea": "Divergence is when price and an indicator disagree. Price makes a higher high, but RSI makes a lower high. The move is still going, but with less strength behind it.",
@@ -10347,7 +10800,78 @@
        "h": "Divergence can last",
        "p": [
         "Divergence can build for a long time before price actually turns, sometimes over several highs. Don't sell just because you see it. Wait for price to confirm: a break of structure or a close below a key level."
-       ]
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          14,
+          112
+         ],
+         [
+          20,
+          108
+         ],
+         [
+          32,
+          115
+         ],
+         [
+          38,
+          111
+         ],
+         [
+          48,
+          117
+         ],
+         [
+          59,
+          104
+         ]
+        ],
+        "n": 60,
+        "seed": 55,
+        "noise": 0.35,
+        "wick": 0.5,
+        "notes": [
+         {
+          "i": 14,
+          "at": "high",
+          "text": "High 1",
+          "c": "m",
+          "dy": 20
+         },
+         {
+          "i": 32,
+          "at": "high",
+          "text": "Higher",
+          "c": "m",
+          "dy": 20
+         },
+         {
+          "i": 48,
+          "at": "high",
+          "text": "Higher again",
+          "c": "r",
+          "dy": 20
+         }
+        ],
+        "sub": {
+         "type": "rsi",
+         "notes": [
+          {
+           "i": 40,
+           "text": "RSI lower each time",
+           "c": "r",
+           "dy": 12
+          }
+         ]
+        }
+       },
+       "cap": "Price made two more highs while RSI weakened before it finally fell. Divergence warned early, not on the exact top."
       }
      ],
      "steps": [
@@ -10836,7 +11360,90 @@
        "p": [
         "When a central bank raises rates, holding that currency earns more, so demand for it tends to rise. Higher rates also make borrowing more expensive, which can weigh on stock markets.",
         "Central banks raise rates to cool inflation and cut them to support a weak economy. That's why inflation and jobs data matter so much: they hint at what the bank will do next."
-       ]
+       ],
+       "chart": {
+        "type": "line",
+        "title": "Illustration: a currency as its central bank keeps raising rates",
+        "series": [
+         [
+          0,
+          100
+         ],
+         [
+          4,
+          100.4
+         ],
+         [
+          5,
+          101.6
+         ],
+         [
+          9,
+          101.2
+         ],
+         [
+          10,
+          102.6
+         ],
+         [
+          14,
+          102.3
+         ],
+         [
+          15,
+          103.8
+         ],
+         [
+          19,
+          103.5
+         ],
+         [
+          20,
+          104.6
+         ],
+         [
+          24,
+          104.9
+         ]
+        ],
+        "c": "g",
+        "label": "Currency",
+        "notes": [
+         {
+          "at": [
+           5,
+           101.6
+          ],
+          "text": "Rate rise",
+          "c": "g"
+         },
+         {
+          "at": [
+           10,
+           102.6
+          ],
+          "text": "Rate rise",
+          "c": "g"
+         },
+         {
+          "at": [
+           15,
+           103.8
+          ],
+          "text": "Rate rise",
+          "c": "g"
+         },
+         {
+          "at": [
+           20,
+           104.6
+          ],
+          "text": "Rate rise",
+          "c": "g"
+         }
+        ]
+       },
+       "cap": "Higher rates make holding a currency pay more, so money tends to flow in. Illustration, not real data."
       },
       {
        "h": "It's the surprise that matters",
@@ -11044,7 +11651,76 @@
        "p": [
         "If you trade one market, glance at a couple of others before you start. If stocks are falling hard and gold is rising, the mood is risk-off, so buying a risky market is swimming against the tide.",
         "It also explains surprises: your EUR/USD trade might move because of a stock market panic, not anything to do with Europe."
-       ]
+       ],
+       "chart": {
+        "type": "panels",
+        "h": 260,
+        "panels": [
+         {
+          "title": "Stock index: bought",
+          "keys": [
+           [
+            0,
+            100
+           ],
+           [
+            8,
+            100.4
+           ],
+           [
+            9,
+            103
+           ],
+           [
+            20,
+            110
+           ]
+          ],
+          "n": 21,
+          "seed": 271,
+          "noise": 0.4,
+          "wick": 0.4,
+          "vlines": [
+           {
+            "i": 9,
+            "label": "Good news"
+           }
+          ]
+         },
+         {
+          "title": "Gold: sold",
+          "keys": [
+           [
+            0,
+            110
+           ],
+           [
+            8,
+            110.3
+           ],
+           [
+            9,
+            107.5
+           ],
+           [
+            20,
+            102
+           ]
+          ],
+          "n": 21,
+          "seed": 272,
+          "noise": 0.4,
+          "wick": 0.4,
+          "vlines": [
+           {
+            "i": 9,
+            "label": "Good news"
+           }
+          ]
+         }
+        ]
+       },
+       "cap": "A risk-on day is the mirror image: stocks and crypto up, safe places like gold, the yen and the dollar sold."
       }
      ],
      "steps": [
@@ -12460,6 +13136,227 @@
        "explain": "Just past the sweep, with a small buffer."
       }
      ]
+    },
+    {
+     "id": "managing-a-trade",
+     "title": "Managing a trade",
+     "idea": "Once you're in, you can protect the trade by moving your stop to breakeven, take some profit early, or trail your stop behind price. Decide which before you enter.",
+     "picture": "It's like climbing with a safety rope. Each time you reach a ledge, you clip in higher, so a slip only drops you to the last ledge, not the ground.",
+     "why": "Good entries don't help if you give the profit back, or cut winners too early out of nerves. A simple, planned way to manage trades keeps emotions out of it.",
+     "sections": [
+      {
+       "h": "Breakeven, partials and trailing",
+       "p": [
+        "Breakeven: once price has moved about 1R in your favour, move your stop to your entry. Now the worst case is a scratch, not a loss.",
+        "Partials: take part of the position off at a first target, like half at 1R or 2R, and let the rest run.",
+        "Trailing stop: move your stop under each new higher low (or above each lower high when short), so the trade has room but locks in more as it goes."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          98
+         ],
+         [
+          10,
+          100
+         ],
+         [
+          24,
+          106.5
+         ],
+         [
+          30,
+          104.6
+         ],
+         [
+          44,
+          111
+         ],
+         [
+          50,
+          109.4
+         ],
+         [
+          59,
+          115
+         ]
+        ],
+        "n": 60,
+        "seed": 71,
+        "noise": 0.35,
+        "wick": 0.45,
+        "lines": [
+         {
+          "y": 100,
+          "from": 10,
+          "to": 59,
+          "label": "Entry",
+          "c": "k",
+          "dash": false
+         },
+         {
+          "y": 97,
+          "from": 10,
+          "to": 23,
+          "c": "r"
+         },
+         {
+          "y": 100.1,
+          "from": 24,
+          "to": 31,
+          "c": "m"
+         },
+         {
+          "y": 104,
+          "from": 32,
+          "to": 51,
+          "c": "g"
+         },
+         {
+          "y": 108.8,
+          "from": 52,
+          "to": 59,
+          "label": "Stop now",
+          "c": "g"
+         }
+        ],
+        "notes": [
+         {
+          "i": 16,
+          "at": "low",
+          "text": "First stop",
+          "c": "r",
+          "dy": 34
+         },
+         {
+          "i": 24,
+          "at": "high",
+          "text": "+1R: stop to breakeven",
+          "c": "m",
+          "dy": 26
+         },
+         {
+          "i": 44,
+          "at": "high",
+          "text": "Trailed under each higher low",
+          "c": "g",
+          "dy": 34
+         }
+        ]
+       },
+       "cap": "The stop moved up in steps: first to breakeven, then under each new higher low. A reversal now only gives back a little."
+      },
+      {
+       "h": "The catch with each one",
+       "p": [
+        "Moving to breakeven too early gets you stopped out by normal wiggles, often just before the move you wanted.",
+        "Partials lower your stress, but they also shrink your best wins. Trailing too tightly turns big winners into small ones."
+       ],
+       "table": {
+        "head": [
+         "Method",
+         "Good for",
+         "Watch out for"
+        ],
+        "rows": [
+         [
+          "Breakeven stop",
+          "Taking the fear out of a trade",
+          "Being stopped out by normal pullbacks"
+         ],
+         [
+          "Partial profits",
+          "Banking something on every winner",
+          "Smaller big wins"
+         ],
+         [
+          "Trailing stop",
+          "Riding trends",
+          "Trailing so tight you get shaken out"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "Plan it before you click",
+       "p": [
+        "Write down how you'll manage the trade before you enter: for example, \"breakeven at +1R, take half at 2R, trail the rest under 15-minute higher lows\".",
+        "Then follow it. Changing the plan mid-trade is usually fear or greed talking. The one rule that never changes: you never move your stop further away."
+       ]
+      }
+     ],
+     "steps": [
+      "Pick one management style and write it in your plan.",
+      "Only move a stop towards profit, never away.",
+      "Use the same method for at least 20 trades before judging it.",
+      "Log in your journal how each trade was managed."
+     ],
+     "mistake": "Moving the stop further away to \"give it room\" when price comes close. That turns a planned small loss into a big one.",
+     "words": [
+      [
+       "Breakeven",
+       "Moving your stop to your entry price."
+      ],
+      [
+       "Partial profit",
+       "Closing part of a trade at a first target."
+      ],
+      [
+       "Trailing stop",
+       "A stop you move behind price as the trade goes your way."
+      ]
+     ],
+     "points": [
+      "Decide how you'll manage the trade before you enter.",
+      "Stops only ever move towards profit.",
+      "Every method has a cost. Pick one and stick to it."
+     ],
+     "try": [
+      "/journal",
+      "Log how you manage each trade in your journal"
+     ],
+     "quiz": [
+      {
+       "q": "Price has moved 1R in your favour. Moving your stop to your entry is called…",
+       "a": [
+        "moving to breakeven",
+        "a partial",
+        "widening the stop"
+       ],
+       "c": 0
+      },
+      {
+       "q": "In a long trade, a trailing stop usually goes…",
+       "a": [
+        "under each new higher low",
+        "above each new high",
+        "wherever feels safe"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Price is getting close to your stop. What should you never do?",
+       "a": [
+        "Move the stop further away",
+        "Leave the stop where it is",
+        "Let the stop do its job"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "You're long. Price made a new higher low at 104.6 and then pushed higher. Where would a trailing stop go?",
+      "options": [
+       "Just under 104.6",
+       "Just above the latest high",
+       "Further below your original stop"
+      ],
+      "answer": 0,
+      "hint": "In an uptrend, what does price have to break to show the trend is over?",
+      "explain": "Trailing under the latest higher low keeps you in while the uptrend holds and gets you out if it breaks."
+     }
     },
     {
      "id": "leverage",
@@ -15550,6 +16447,247 @@
        "explain": "That fake move swept the stops, then the real move went the other way."
       }
      ]
+    },
+    {
+     "id": "top-down-analysis",
+     "title": "Top-down analysis",
+     "idea": "Top-down analysis means starting on a big timeframe to find the trend and key levels, then zooming in to smaller timeframes to time your entry.",
+     "picture": "It's like using a map app: first the whole country to pick your route, then the town, then street view to find the exact door.",
+     "why": "Most bad trades come from trading a 5-minute signal straight into a daily level. Checking the bigger picture first keeps you on the right side of the market.",
+     "sections": [
+      {
+       "h": "Three timeframes, three jobs",
+       "p": [
+        "Daily chart: what's the trend, and where are the big levels? This gives you your bias.",
+        "1-hour chart: where is price now within that trend? Look for a pullback into a level or zone.",
+        "5 or 15-minute chart: when the 1-hour reaches your zone, wait for a sign on the small chart, like a break of structure, to get in."
+       ],
+       "chart": {
+        "type": "panels",
+        "h": 260,
+        "panels": [
+         {
+          "title": "Daily: uptrend",
+          "keys": [
+           [
+            0,
+            100
+           ],
+           [
+            6,
+            106
+           ],
+           [
+            9,
+            103
+           ],
+           [
+            15,
+            110
+           ],
+           [
+            18,
+            107.5
+           ],
+           [
+            21,
+            112
+           ]
+          ],
+          "n": 22,
+          "seed": 81,
+          "noise": 0.4,
+          "wick": 0.5
+         },
+         {
+          "title": "1 hour: pullback to support",
+          "keys": [
+           [
+            0,
+            112
+           ],
+           [
+            10,
+            108
+           ],
+           [
+            14,
+            107.2
+           ],
+           [
+            21,
+            108.4
+           ]
+          ],
+          "n": 22,
+          "seed": 82,
+          "noise": 0.25,
+          "wick": 0.35,
+          "zones": [
+           {
+            "y1": 106.8,
+            "y2": 107.8,
+            "c": "g",
+            "label": "Support"
+           }
+          ]
+         },
+         {
+          "title": "5 min: break up = entry",
+          "keys": [
+           [
+            0,
+            108
+           ],
+           [
+            8,
+            107.2
+           ],
+           [
+            12,
+            107.9
+           ],
+           [
+            15,
+            107.4
+           ],
+           [
+            21,
+            108.8
+           ]
+          ],
+          "n": 22,
+          "seed": 83,
+          "noise": 0.12,
+          "wick": 0.15,
+          "lines": [
+           {
+            "y": 107.95,
+            "from": 8,
+            "to": 21,
+            "c": "g"
+           }
+          ],
+          "notes": [
+           {
+            "i": 17,
+            "at": "high",
+            "text": "BOS",
+            "c": "g",
+            "dy": 18
+           }
+          ]
+         }
+        ]
+       },
+       "cap": "The daily says up, the 1-hour brings price to support, and the 5-minute break shows buyers are back. All three agree."
+      },
+      {
+       "h": "When the timeframes disagree",
+       "p": [
+        "Sometimes the daily is up but the 1-hour is clearly falling. That's normal: it's often just a pullback. The question is whether it's reached a level where the bigger trend is likely to resume.",
+        "If the timeframes don't line up, the simplest choice is to wait. Missing a trade costs nothing; forcing one costs money."
+       ]
+      },
+      {
+       "h": "A simple routine",
+       "p": [
+        "Before the session: mark the daily trend and the 2 or 3 nearest big levels. Check the news calendar.",
+        "During the session: only look for trades in the direction of your daily bias, at your marked levels, with an entry signal on the small chart."
+       ],
+       "table": {
+        "head": [
+         "Timeframe",
+         "Question to answer"
+        ],
+        "rows": [
+         [
+          "Daily",
+          "Which way is the trend, and where are the big levels?"
+         ],
+         [
+          "1 hour",
+          "Has price pulled back to one of those levels?"
+         ],
+         [
+          "5 or 15 minute",
+          "Is there a clear entry signal right now?"
+         ]
+        ]
+       }
+      }
+     ],
+     "steps": [
+      "Start every session on the daily chart.",
+      "Mark the trend and 2 or 3 big levels.",
+      "Drop to the 1-hour and wait for price to reach a level.",
+      "Only then look at the 5 or 15-minute chart for an entry."
+     ],
+     "mistake": "Taking a short on the 5-minute chart while the daily is in a strong uptrend, right into daily support.",
+     "words": [
+      [
+       "Top-down analysis",
+       "Working from big timeframes to small ones."
+      ],
+      [
+       "Bias",
+       "Which direction you expect the market to move, from the higher timeframe."
+      ],
+      [
+       "Alignment",
+       "When all your timeframes point the same way."
+      ]
+     ],
+     "points": [
+      "Big timeframe for direction, small one for timing.",
+      "Trade in the direction of your daily bias.",
+      "If the timeframes disagree, waiting is a valid choice."
+     ],
+     "try": [
+      "/replay",
+      "Practise top-down analysis in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "In top-down analysis, which chart do you look at first?",
+       "a": [
+        "The biggest timeframe, like the daily",
+        "The 1-minute chart",
+        "Whichever is moving most"
+       ],
+       "c": 0
+      },
+      {
+       "q": "The daily is in an uptrend. Which trades suit that best?",
+       "a": [
+        "Longs after pullbacks to support",
+        "Shorts at every high",
+        "Any trade, the daily doesn't matter"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Your timeframes disagree and nothing lines up. A good choice is to…",
+       "a": [
+        "wait for them to line up",
+        "trade bigger to make up for it",
+        "pick the timeframe you like best"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "The daily chart is in a clear downtrend. The 1-hour has just rallied up into a daily resistance level. What are you looking for on the 5-minute chart?",
+      "options": [
+       "A break of structure down, to go short",
+       "A break up, to go long",
+       "Nothing, the 5-minute chart doesn't matter"
+      ],
+      "answer": 0,
+      "hint": "Which way does the daily trend point, and what is price doing at the level?",
+      "explain": "The daily says down and price has pulled back into resistance, so you want the small chart to show sellers taking over before going short."
+     }
     },
     {
      "id": "a-full-trade",

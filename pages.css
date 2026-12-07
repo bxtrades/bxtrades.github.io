@@ -332,3 +332,52 @@
 .lpath-small{margin:.8rem 0 0;font-size:.85rem;color:var(--muted)}
 .lpath-small a{color:var(--muted)}
 @media (max-width:560px){.lpath-list{grid-template-columns:1fr}}
+/* ----- Level tests ----- */
+.tst{max-width:720px;margin:0 auto;padding-bottom:3rem}
+.tst #tst{text-align:center}
+.tst h1{font:700 clamp(2.1rem,6.5vw,3.2rem)/1.05 var(--serif);letter-spacing:-.02em;margin:.4rem 0 .8rem}
+.tst-k{font:600 .78rem var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0}
+.tst-lead{font-size:1.1rem;color:var(--body-ink);max-width:32rem;margin:0 auto}
+.tst-best{margin:1rem 0 0;font-weight:600}
+.tst-go{display:inline-block;margin-top:1.4rem;font:600 1.02rem var(--sans);padding:.8rem 1.5rem;border-radius:999px;background:var(--hi);color:var(--on-hi);border:0;cursor:pointer;text-decoration:none;box-shadow:var(--shadow-sm)}
+.tst-go:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
+.tst-small{margin-top:1rem;font-size:.9rem}
+.tst-small a{color:var(--muted)}
+.tst-bar{height:6px;border-radius:99px;background:var(--paper-2);overflow:hidden;max-width:420px;margin:0 auto 1.3rem}
+.tst-bar i{display:block;height:100%;background:var(--hi);border-radius:99px}
+.tst-score{color:var(--green)}
+.tst-q{font:700 clamp(1.45rem,5vw,2.1rem)/1.15 var(--serif);margin:.5rem auto 1.3rem;max-width:22ch}
+.tst-opts{display:grid;gap:10px;max-width:520px;margin:0 auto;text-align:left}
+.tst-opts button{font:500 1.02rem var(--sans);padding:.95rem 1.1rem;border-radius:var(--radius);border:1px solid var(--soft-line-strong,rgba(29,28,26,.28));background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--shadow-sm);text-align:left}
+.tst-opts button:not(:disabled):hover{box-shadow:var(--shadow);transform:translateY(-1px)}
+.tst-opts button.ok{background:color-mix(in srgb,var(--green) 18%,var(--card));border-color:var(--green)}
+.tst-opts button.bad{background:color-mix(in srgb,var(--red) 14%,var(--card));border-color:var(--red)}
+.tst-opts button:disabled{cursor:default;color:var(--ink)}
+.tst-f{min-height:1.5rem;margin:1rem 0 0;font-weight:600}
+.tst-f.ok{color:var(--green)}
+.tst-f a{margin-left:.4rem;color:var(--ink)}
+.tst-next{margin-top:.6rem}
+.tst-res{border-radius:var(--radius);padding:1.6rem 1.2rem;margin:.8rem 0 1rem;border:1px solid var(--soft-line)}
+.tst-res.pass{background:color-mix(in srgb,var(--hi) 26%,var(--card))}
+.tst-res.fail{background:var(--card)}
+.tst-big{font:700 clamp(3.5rem,13vw,5.5rem)/1 var(--serif);margin:0}
+.tst-big span{font-size:.45em;color:var(--muted)}
+.tst-res h2{font:700 1.5rem/1.2 var(--serif);margin:.6rem 0 .4rem}
+.tst-res p{margin:0;color:var(--body-ink)}
+.tst-miss{text-align:left;background:var(--card);border:1px solid var(--soft-line);border-radius:var(--radius);padding:1rem 1.2rem;margin-bottom:1rem}
+.tst-miss h3{font:700 1.15rem var(--serif);margin:0 0 .4rem}
+.tst-miss ul{margin:0;padding-left:1.1rem}
+.tst-miss a{color:var(--ink)}
+.tst-acts{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;align-items:center}
+.tst-acts .tst-go{margin-top:0}
+.tst-again{font:600 .95rem var(--sans);padding:.7rem 1.15rem;border-radius:999px;border:1px solid var(--soft-line-strong,rgba(29,28,26,.28));background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
+/* Test links in lessons and on the course page */
+.l-test{display:block;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--hi) 26%,var(--card));border:1px solid var(--soft-line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:1rem 1.2rem;margin:1.6rem 0 1rem}
+.l-test span{display:block;font:600 .75rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.l-test b{display:block;font:700 1.3rem var(--serif);margin:.2rem 0}
+.l-test small{color:var(--muted)}
+.lv-test{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--hi) 22%,var(--card));border:1px dashed var(--soft-line-strong,rgba(29,28,26,.28));border-radius:var(--radius);padding:.85rem 1.1rem;margin-top:.8rem}
+.lv-test b{font:700 1.1rem var(--serif)}
+.lv-test span{color:var(--muted);font-size:.9rem}
+.lv-test em{font-style:normal;font-weight:600;color:var(--green);margin-left:auto}
+.lt.tested .lt-k::after{content:" · ✓ test passed";color:var(--green)}

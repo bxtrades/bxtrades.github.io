@@ -13,6 +13,11 @@ from charts import svg as chart_svg  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = json.load(open(os.path.join(ROOT, "data/course.json"), encoding="utf-8"))
 
+import math
+def test_size(lv):
+    nq = min(10, sum(len(x.get("quiz", [])) for x in lv["lessons"]))
+    return nq, math.ceil(nq * 0.8)
+
 # Flatten into one numbered list
 flat = []
 for li, lv in enumerate(C["levels"]):
@@ -48,6 +53,7 @@ for li, lv in enumerate(C["levels"]):
     <section class="lv" id="lv-{lv["id"]}" role="tabpanel" aria-labelledby="lt-{lv["id"]}" data-level="{lv["id"]}">
       <header class="lv-head"><p class="lv-k">Level {li + 1} of {len(C["levels"])}</p><h2>{esc(lv["title"])}</h2><p class="lv-b">{esc(lv["blurb"])}</p><p class="lv-p mono"><span data-lv-done>0</span> of {n} done</p></header>
       <ol class="ls">{"".join(rows)}</ol>
+      <a class="lv-test" href="/learn/test-{lv["id"]}" data-test="{lv["id"]}"><b>Level {li + 1} test</b><span>{test_size(lv)[0]} questions · get {test_size(lv)[1]} right to pass</span><em data-test-res></em></a>
     </section>''')
 levels_html = ['<div class="lts" role="tablist" aria-label="Course levels">' + "".join(tiles) + '</div>'] + panels
 
@@ -163,6 +169,9 @@ for i, le in enumerate(flat):
     nav += f'<a class="l-prev" href="/learn/{prev["id"]}">← <span>{esc(prev["title"])}</span></a>' if prev else '<a class="l-prev" href="/learn/">← <span>All lessons</span></a>'
     nav += f'<a class="l-next btn primary" href="/learn/{nxt["id"]}">Next: {esc(nxt["title"])} →</a>' if nxt else '<a class="l-next btn primary" href="/learn/">Finish the course →</a>'
     nav += "</nav>"
+    if not nxt or nxt["level"] is not lv:
+        nav = (f'<a class="l-test" href="/learn/test-{lv["id"]}" data-test="{lv["id"]}"><span>You\'ve reached the end of Level {le["lnum"]}</span>'
+               f'<b>Take the Level {le["lnum"]} test ›</b><small>{test_size(lv)[0]} questions from this level · get {test_size(lv)[1]} right to pass</small></a>') + nav
     main = f'''  <main class="page lesson" data-id="{le["id"]}" data-total="{TOTAL}" data-ids="{" ".join(ids)}">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">{esc(le["title"])}</li></ol></nav>
     <div class="cdots" aria-label="Course progress">{steps}</div>
@@ -200,6 +209,24 @@ for i, le in enumerate(flat):
 
 # Remove pages for lessons that no longer exist
 for f in os.listdir(os.path.join(ROOT, "learn")):
-    if f.endswith(".html") and f != "index.html" and f[:-5] not in ids:
+    if f.endswith(".html") and f != "index.html" and not f.startswith("test-") and f[:-5] not in ids:
         os.remove(os.path.join(ROOT, "learn", f))
-print(f"Built the course: {TOTAL} lessons in {len(C['levels'])} levels")
+# ---------- level tests: 10 random questions from the level's lesson quizzes, pass with 8 ----------
+TEST_JS = open(os.path.join(os.path.dirname(__file__), "test.js"), encoding="utf-8").read()
+for li, lv in enumerate(C["levels"]):
+    lv_lessons = [x for x in flat if x["level"] is lv]
+    qs = [{"q": q["q"], "a": q["a"], "c": q["c"], "l": x["id"], "t": x["title"]} for x in lv_lessons for q in x.get("quiz", [])]
+    nxt_lv = C["levels"][li + 1] if li + 1 < len(C["levels"]) else None
+    data = json.dumps({"id": lv["id"], "n": li + 1, "title": lv["title"], "qs": qs,
+                       "next": ({"id": nxt_lv["id"], "n": li + 2, "title": nxt_lv["title"], "first": [x for x in flat if x["level"] is nxt_lv][0]["id"]} if nxt_lv else None)}, ensure_ascii=False)
+    tmain = f'''  <main class="page tst" id="main">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">Level {li + 1} test</li></ol></nav>
+    <div id="tst" aria-live="polite"></div>
+  </main>'''
+    open(os.path.join(ROOT, f'learn/test-{lv["id"]}.html'), "w", encoding="utf-8").write(page(
+        f'/learn/test-{lv["id"]}', f'Level {li + 1} test: {lv["title"]} | Free trading course | BXTrades',
+        f'Test yourself on Level {li + 1} of the free trading course: {lv["title"].lower()}. 10 quick questions, get 8 right to pass.', tmain,
+        current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (f"Level {li + 1} test", f'/learn/test-{lv["id"]}')],
+        scripts=f'<script>window.BX_TEST = {data};</script>\n<script>{TEST_JS}</script>'))
+
+print(f"Built the course: {TOTAL} lessons in {len(C['levels'])} levels, plus {len(C['levels'])} level tests")

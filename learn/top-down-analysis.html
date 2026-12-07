@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top-down analysis explained simply, with charts | BXTrades</title>
+  <meta name="description" content="Top-down analysis means starting on a big timeframe to find the trend and key levels, then zooming in to smaller timeframes to time your entry.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BXTrades">
+  <meta property="og:title" content="Top-down analysis explained simply, with charts | BXTrades">
+  <meta property="og:description" content="Top-down analysis means starting on a big timeframe to find the trend and key levels, then zooming in to smaller timeframes to time your entry.">
+  <meta property="og:image" content="https://bxtrades.com/images/og-home.jpg">
+  <meta property="og:url" content="https://bxtrades.com/learn/top-down-analysis">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bxtrades.com/images/og-home.jpg">
+  <link rel="icon" href="/images/bx-icon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/images/bx-icon-48.png?v=2" sizes="48x48" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=41">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BXTrades">
+  <script>try{var t=localStorage.getItem("bxt-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <script>window.goatcounter={referrer:function(){var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}</script>
+  <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <link rel="canonical" href="https://bxtrades.com/learn/top-down-analysis">
+  <link rel="stylesheet" href="/site-extras.css?v=40">
+  <link rel="stylesheet" href="/pages.css?v=13">
+  <script src="/site-extras.js?v=44" defer></script>
+  <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Free course", "item": "https://bxtrades.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "Top-down analysis", "item": "https://bxtrades.com/learn/top-down-analysis"}]}</script>
+  
+</head>
+<body id="top" class="subpage">
+  <!-- ===== TOP BAR (same on every page) ===== -->
+  <div class="topbar">
+    <header class="bar">
+      <a href="/" class="logo"><img src="/images/logo-bx.png" alt="" width="36" height="36">BXTrades <span>by Boris</span></a>
+      <nav class="links" aria-label="Main">
+        <a href="/" class="nav-home">Home</a>
+        <button class="nav-explore" type="button" aria-expanded="false" aria-controls="mega">Explore <span aria-hidden="true">▾</span></button>
+        <a href="/today">Today</a>
+        <a href="/learn/" aria-current="page">Learn</a>
+        <a href="/tools">Tools</a>
+        <a href="/calendar">News calendar</a>
+        <a href="/community">Community</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Switch dark mode" title="Dark / light mode" onclick="(function(){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('bxt-theme',d)}catch(e){}document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=d==='dark'?'#161719':'#f3efe6'});window.dispatchEvent(new Event('themechange'))})()"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <button class="menu-btn" aria-label="Open menu" onclick="document.body.classList.toggle('menu-open')">Menu</button>
+    </header>
+  </div>
+
+  <main class="page lesson" data-id="top-down-analysis" data-total="45" data-ids="candlesticks how-the-market-moves what-you-can-trade pips-lots-and-spreads order-types timeframes trends-and-ranges support-and-resistance liquidity break-of-structure fair-value-gaps premium-and-discount trading-sessions candlestick-patterns trend-lines-and-channels double-tops-and-head-and-shoulders triangles-and-flags breakouts-and-fakeouts fibonacci moving-averages rsi macd bollinger-bands volume-and-vwap divergence trading-the-news interest-rates risk-on-risk-off risk-to-reward position-sizing stop-loss-placement managing-a-trade leverage prop-firms-vs-live revenge-trading fomo-and-overtrading losing-streaks trading-plan trading-journal inversion-fvg smt-divergence amd-daily-cycle top-down-analysis a-full-trade how-to-backtest">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">Top-down analysis</li></ol></nav>
+    <div class="cdots" aria-label="Course progress"><a href="/learn/candlesticks" data-id="candlesticks" class="st" title="Candlesticks"><span class="sr-only">Lesson 1: Candlesticks</span></a><a href="/learn/how-the-market-moves" data-id="how-the-market-moves" class="st" title="How and why the market moves"><span class="sr-only">Lesson 2: How and why the market moves</span></a><a href="/learn/what-you-can-trade" data-id="what-you-can-trade" class="st" title="What you can trade"><span class="sr-only">Lesson 3: What you can trade</span></a><a href="/learn/pips-lots-and-spreads" data-id="pips-lots-and-spreads" class="st" title="Pips, lots and spreads"><span class="sr-only">Lesson 4: Pips, lots and spreads</span></a><a href="/learn/order-types" data-id="order-types" class="st" title="Order types"><span class="sr-only">Lesson 5: Order types</span></a><a href="/learn/timeframes" data-id="timeframes" class="st" title="Timeframes"><span class="sr-only">Lesson 6: Timeframes</span></a><a href="/learn/trends-and-ranges" data-id="trends-and-ranges" class="st" title="Trends and ranges"><span class="sr-only">Lesson 7: Trends and ranges</span></a><a href="/learn/support-and-resistance" data-id="support-and-resistance" class="st" title="Support and resistance"><span class="sr-only">Lesson 8: Support and resistance</span></a><a href="/learn/liquidity" data-id="liquidity" class="st" title="Liquidity"><span class="sr-only">Lesson 9: Liquidity</span></a><a href="/learn/break-of-structure" data-id="break-of-structure" class="st" title="Break of structure"><span class="sr-only">Lesson 10: Break of structure</span></a><a href="/learn/fair-value-gaps" data-id="fair-value-gaps" class="st" title="Fair value gaps"><span class="sr-only">Lesson 11: Fair value gaps</span></a><a href="/learn/premium-and-discount" data-id="premium-and-discount" class="st" title="Premium and discount"><span class="sr-only">Lesson 12: Premium and discount</span></a><a href="/learn/trading-sessions" data-id="trading-sessions" class="st" title="Trading sessions"><span class="sr-only">Lesson 13: Trading sessions</span></a><a href="/learn/candlestick-patterns" data-id="candlestick-patterns" class="st" title="Candlestick patterns"><span class="sr-only">Lesson 14: Candlestick patterns</span></a><a href="/learn/trend-lines-and-channels" data-id="trend-lines-and-channels" class="st" title="Trend lines and channels"><span class="sr-only">Lesson 15: Trend lines and channels</span></a><a href="/learn/double-tops-and-head-and-shoulders" data-id="double-tops-and-head-and-shoulders" class="st" title="Double tops and head and shoulders"><span class="sr-only">Lesson 16: Double tops and head and shoulders</span></a><a href="/learn/triangles-and-flags" data-id="triangles-and-flags" class="st" title="Triangles and flags"><span class="sr-only">Lesson 17: Triangles and flags</span></a><a href="/learn/breakouts-and-fakeouts" data-id="breakouts-and-fakeouts" class="st" title="Breakouts and fakeouts"><span class="sr-only">Lesson 18: Breakouts and fakeouts</span></a><a href="/learn/fibonacci" data-id="fibonacci" class="st" title="Fibonacci retracements"><span class="sr-only">Lesson 19: Fibonacci retracements</span></a><a href="/learn/moving-averages" data-id="moving-averages" class="st" title="Moving averages"><span class="sr-only">Lesson 20: Moving averages</span></a><a href="/learn/rsi" data-id="rsi" class="st" title="RSI: overbought and oversold"><span class="sr-only">Lesson 21: RSI: overbought and oversold</span></a><a href="/learn/macd" data-id="macd" class="st" title="MACD"><span class="sr-only">Lesson 22: MACD</span></a><a href="/learn/bollinger-bands" data-id="bollinger-bands" class="st" title="Bollinger Bands"><span class="sr-only">Lesson 23: Bollinger Bands</span></a><a href="/learn/volume-and-vwap" data-id="volume-and-vwap" class="st" title="Volume and VWAP"><span class="sr-only">Lesson 24: Volume and VWAP</span></a><a href="/learn/divergence" data-id="divergence" class="st" title="Divergence"><span class="sr-only">Lesson 25: Divergence</span></a><a href="/learn/trading-the-news" data-id="trading-the-news" class="st" title="Trading around the news"><span class="sr-only">Lesson 26: Trading around the news</span></a><a href="/learn/interest-rates" data-id="interest-rates" class="st" title="Interest rates and central banks"><span class="sr-only">Lesson 27: Interest rates and central banks</span></a><a href="/learn/risk-on-risk-off" data-id="risk-on-risk-off" class="st" title="Risk-on and risk-off"><span class="sr-only">Lesson 28: Risk-on and risk-off</span></a><a href="/learn/risk-to-reward" data-id="risk-to-reward" class="st" title="Risk to reward"><span class="sr-only">Lesson 29: Risk to reward</span></a><a href="/learn/position-sizing" data-id="position-sizing" class="st" title="Position sizing"><span class="sr-only">Lesson 30: Position sizing</span></a><a href="/learn/stop-loss-placement" data-id="stop-loss-placement" class="st" title="Where to put your stop loss"><span class="sr-only">Lesson 31: Where to put your stop loss</span></a><a href="/learn/managing-a-trade" data-id="managing-a-trade" class="st" title="Managing a trade"><span class="sr-only">Lesson 32: Managing a trade</span></a><a href="/learn/leverage" data-id="leverage" class="st" title="Leverage"><span class="sr-only">Lesson 33: Leverage</span></a><a href="/learn/prop-firms-vs-live" data-id="prop-firms-vs-live" class="st" title="Prop firms vs a live account"><span class="sr-only">Lesson 34: Prop firms vs a live account</span></a><a href="/learn/revenge-trading" data-id="revenge-trading" class="st" title="Revenge trading"><span class="sr-only">Lesson 35: Revenge trading</span></a><a href="/learn/fomo-and-overtrading" data-id="fomo-and-overtrading" class="st" title="FOMO and overtrading"><span class="sr-only">Lesson 36: FOMO and overtrading</span></a><a href="/learn/losing-streaks" data-id="losing-streaks" class="st" title="Losing streaks are normal"><span class="sr-only">Lesson 37: Losing streaks are normal</span></a><a href="/learn/trading-plan" data-id="trading-plan" class="st" title="Following a trading plan"><span class="sr-only">Lesson 38: Following a trading plan</span></a><a href="/learn/trading-journal" data-id="trading-journal" class="st" title="Keeping a trading journal"><span class="sr-only">Lesson 39: Keeping a trading journal</span></a><a href="/learn/inversion-fvg" data-id="inversion-fvg" class="st" title="Inversion fair value gaps"><span class="sr-only">Lesson 40: Inversion fair value gaps</span></a><a href="/learn/smt-divergence" data-id="smt-divergence" class="st" title="SMT divergence"><span class="sr-only">Lesson 41: SMT divergence</span></a><a href="/learn/amd-daily-cycle" data-id="amd-daily-cycle" class="st" title="AMD: the daily cycle"><span class="sr-only">Lesson 42: AMD: the daily cycle</span></a><a href="/learn/top-down-analysis" data-id="top-down-analysis" class="st here" title="Top-down analysis" aria-current="page"><span class="sr-only">Lesson 43: Top-down analysis</span></a><a href="/learn/a-full-trade" data-id="a-full-trade" class="st" title="A full trade, start to finish"><span class="sr-only">Lesson 44: A full trade, start to finish</span></a><a href="/learn/how-to-backtest" data-id="how-to-backtest" class="st" title="How to backtest"><span class="sr-only">Lesson 45: How to backtest</span></a></div>
+    <p class="kicker">Level 8: Putting it together · Lesson 43 of 45</p>
+    <h1 class="page-title">Top-down analysis</h1>
+    <div class="l-grid">
+      <div class="l-vid l-novid" aria-hidden="true"><span class="nv-k">Free course</span><span class="nv-n">8.4</span><span class="nv-t">Top-down analysis</span><span class="nv-s">Video coming soon</span></div>
+      <div class="l-body">
+        <p class="l-idea">Top-down analysis means starting on a big timeframe to find the trend and key levels, then zooming in to smaller timeframes to time your entry.</p>
+        <div class="l-box"><p class="l-h">Picture it</p><p>It&#x27;s like using a map app: first the whole country to pick your route, then the town, then street view to find the exact door.</p></div>
+        <p class="l-why"><b>Why it matters.</b> Most bad trades come from trading a 5-minute signal straight into a daily level. Checking the bigger picture first keeps you on the right side of the market.</p>
+        
+        <section class="l-sec"><h2>Three timeframes, three jobs</h2><p>Daily chart: what&#x27;s the trend, and where are the big levels? This gives you your bias.</p><p>1-hour chart: where is price now within that trend? Look for a pullback into a level or zone.</p><p>5 or 15-minute chart: when the 1-hour reaches your zone, wait for a sign on the small chart, like a break of structure, to get in.</p><figure class="ch"><svg class="chs" viewBox="0 0 640 260" role="img" aria-label="The daily says up, the 1-hour brings price to support, and the 5-minute break shows buyers are back. All three agree." xmlns="http://www.w3.org/2000/svg"><rect class="pbg" x="0.0" y="0" width="204.0" height="260"/>
+<g class="meta" data-x0="14.00" data-w="178.00" data-n="22" data-y0="22.00" data-h="212.00" data-lo="97.1024" data-hi="114.3602"></g>
+<text class="tt" x="14.0" y="15">Daily: uptrend</text>
+<g class="up" data-i="0"><line x1="18.0" y1="195.0" x2="18.0" y2="213.8"/><rect x="15.5" y="198.4" width="5.0" height="12.3"/></g>
+<g class="up" data-i="1"><line x1="26.1" y1="182.8" x2="26.1" y2="203.6"/><rect x="23.6" y="185.6" width="5.0" height="12.9"/></g>
+<g class="up" data-i="2"><line x1="34.2" y1="174.1" x2="34.2" y2="190.4"/><rect x="31.7" y="177.2" width="5.0" height="8.4"/></g>
+<g class="up" data-i="3"><line x1="42.3" y1="154.9" x2="42.3" y2="179.4"/><rect x="39.8" y="160.5" width="5.0" height="16.7"/></g>
+<g class="up" data-i="4"><line x1="50.4" y1="148.4" x2="50.4" y2="161.9"/><rect x="47.9" y="150.7" width="5.0" height="9.8"/></g>
+<g class="up" data-i="5"><line x1="58.5" y1="137.7" x2="58.5" y2="152.9"/><rect x="56.0" y="141.2" width="5.0" height="9.5"/></g>
+<g class="up" data-i="6"><line x1="66.6" y1="120.9" x2="66.6" y2="147.1"/><rect x="64.1" y="124.7" width="5.0" height="16.5"/></g>
+<g class="dn" data-i="7"><line x1="74.7" y1="119.8" x2="74.7" y2="134.6"/><rect x="72.2" y="124.7" width="5.0" height="7.4"/></g>
+<g class="dn" data-i="8"><line x1="82.8" y1="126.5" x2="82.8" y2="152.3"/><rect x="80.3" y="132.1" width="5.0" height="18.3"/></g>
+<g class="dn" data-i="9"><line x1="90.9" y1="145.2" x2="90.9" y2="163.5"/><rect x="88.4" y="150.4" width="5.0" height="11.1"/></g>
+<g class="up" data-i="10"><line x1="99.0" y1="144.0" x2="99.0" y2="167.5"/><rect x="96.4" y="147.7" width="5.0" height="13.8"/></g>
+<g class="up" data-i="11"><line x1="107.0" y1="125.4" x2="107.0" y2="150.3"/><rect x="104.5" y="130.6" width="5.0" height="17.1"/></g>
+<g class="up" data-i="12"><line x1="115.1" y1="114.6" x2="115.1" y2="134.5"/><rect x="112.6" y="120.0" width="5.0" height="10.6"/></g>
+<g class="up" data-i="13"><line x1="123.2" y1="100.9" x2="123.2" y2="121.0"/><rect x="120.7" y="102.1" width="5.0" height="18.0"/></g>
+<g class="up" data-i="14"><line x1="131.3" y1="88.3" x2="131.3" y2="104.2"/><rect x="128.8" y="90.6" width="5.0" height="11.5"/></g>
+<g class="up" data-i="15"><line x1="139.4" y1="70.4" x2="139.4" y2="96.3"/><rect x="136.9" y="75.6" width="5.0" height="15.0"/></g>
+<g class="dn" data-i="16"><line x1="147.5" y1="74.4" x2="147.5" y2="90.2"/><rect x="145.0" y="75.6" width="5.0" height="12.9"/></g>
+<g class="dn" data-i="17"><line x1="155.6" y1="83.9" x2="155.6" y2="101.9"/><rect x="153.1" y="88.5" width="5.0" height="10.6"/></g>
+<g class="dn" data-i="18"><line x1="163.7" y1="93.1" x2="163.7" y2="107.0"/><rect x="161.2" y="99.1" width="5.0" height="7.1"/></g>
+<g class="up" data-i="19"><line x1="171.8" y1="86.2" x2="171.8" y2="111.6"/><rect x="169.3" y="87.5" width="5.0" height="18.8"/></g>
+<g class="up" data-i="20"><line x1="179.9" y1="68.6" x2="179.9" y2="91.3"/><rect x="177.4" y="70.6" width="5.0" height="16.9"/></g>
+<g class="up" data-i="21"><line x1="188.0" y1="45.6" x2="188.0" y2="71.3"/><rect x="185.4" y="51.0" width="5.0" height="19.6"/></g>
+<rect class="pbg" x="218.0" y="0" width="204.0" height="260"/>
+<g class="meta" data-x0="232.00" data-w="178.00" data-n="22" data-y0="22.00" data-h="212.00" data-lo="106.1183" data-hi="113.2759"></g>
+<text class="tt" x="232.0" y="15">1 hour: pullback to support</text>
+<rect class="zone g" x="232.0" y="184.2" width="178.0" height="29.6"/>
+<text class="zl g" x="238.0" y="198.2">Support</text>
+<g class="dn" data-i="0"><line x1="236.0" y1="45.6" x2="236.0" y2="65.4"/><rect x="233.5" y="47.9" width="5.0" height="11.8"/></g>
+<g class="dn" data-i="1"><line x1="244.1" y1="49.7" x2="244.1" y2="80.2"/><rect x="241.6" y="59.8" width="5.0" height="11.8"/></g>
+<g class="dn" data-i="2"><line x1="252.2" y1="64.2" x2="252.2" y2="81.7"/><rect x="249.7" y="71.6" width="5.0" height="7.6"/></g>
+<g class="dn" data-i="3"><line x1="260.3" y1="74.1" x2="260.3" y2="95.7"/><rect x="257.8" y="79.2" width="5.0" height="10.0"/></g>
+<g class="dn" data-i="4"><line x1="268.4" y1="85.3" x2="268.4" y2="122.0"/><rect x="265.9" y="89.2" width="5.0" height="23.9"/></g>
+<g class="dn" data-i="5"><line x1="276.5" y1="111.3" x2="276.5" y2="128.7"/><rect x="274.0" y="113.1" width="5.0" height="11.5"/></g>
+<g class="dn" data-i="6"><line x1="284.6" y1="119.0" x2="284.6" y2="138.7"/><rect x="282.1" y="124.6" width="5.0" height="8.5"/></g>
+<g class="dn" data-i="7"><line x1="292.7" y1="132.1" x2="292.7" y2="151.8"/><rect x="290.2" y="133.1" width="5.0" height="14.3"/></g>
+<g class="dn" data-i="8"><line x1="300.8" y1="141.4" x2="300.8" y2="163.7"/><rect x="298.3" y="147.4" width="5.0" height="10.0"/></g>
+<g class="dn" data-i="9"><line x1="308.9" y1="152.3" x2="308.9" y2="167.9"/><rect x="306.4" y="157.5" width="5.0" height="5.7"/></g>
+<g class="dn" data-i="10"><line x1="317.0" y1="156.2" x2="317.0" y2="187.8"/><rect x="314.4" y="163.2" width="5.0" height="15.0"/></g>
+<g class="dn" data-i="11"><line x1="325.0" y1="177.0" x2="325.0" y2="185.6"/><rect x="322.5" y="178.3" width="5.0" height="3.5"/></g>
+<g class="dn" data-i="12"><line x1="333.1" y1="171.8" x2="333.1" y2="187.1"/><rect x="330.6" y="181.8" width="5.0" height="1.5"/></g>
+<g class="dn" data-i="13"><line x1="341.2" y1="182.2" x2="341.2" y2="202.5"/><rect x="338.7" y="183.2" width="5.0" height="17.0"/></g>
+<g class="dn" data-i="14"><line x1="349.3" y1="198.6" x2="349.3" y2="212.2"/><rect x="346.8" y="200.3" width="5.0" height="1.7"/></g>
+<g class="up" data-i="15"><line x1="357.4" y1="186.1" x2="357.4" y2="203.2"/><rect x="354.9" y="190.3" width="5.0" height="11.7"/></g>
+<g class="up" data-i="16"><line x1="365.5" y1="178.8" x2="365.5" y2="199.7"/><rect x="363.0" y="185.6" width="5.0" height="4.6"/></g>
+<g class="dn" data-i="17"><line x1="373.6" y1="176.6" x2="373.6" y2="198.2"/><rect x="371.1" y="185.6" width="5.0" height="4.0"/></g>
+<g class="up" data-i="18"><line x1="381.7" y1="171.8" x2="381.7" y2="197.3"/><rect x="379.2" y="179.1" width="5.0" height="10.6"/></g>
+<g class="up" data-i="19"><line x1="389.8" y1="167.2" x2="389.8" y2="181.1"/><rect x="387.3" y="177.2" width="5.0" height="2.0"/></g>
+<g class="up" data-i="20"><line x1="397.9" y1="168.4" x2="397.9" y2="182.7"/><rect x="395.4" y="172.9" width="5.0" height="4.3"/></g>
+<g class="up" data-i="21"><line x1="406.0" y1="157.5" x2="406.0" y2="174.6"/><rect x="403.4" y="166.4" width="5.0" height="6.4"/></g>
+<rect class="pbg" x="436.0" y="0" width="204.0" height="260"/>
+<g class="meta" data-x0="450.00" data-w="178.00" data-n="22" data-y0="22.00" data-h="212.00" data-lo="106.9169" data-hi="109.0767"></g>
+<text class="tt" x="450.0" y="15">5 min: break up = entry</text>
+<line class="ln g" x1="514.7" y1="132.6" x2="628.0" y2="132.6" stroke-dasharray="7 5"/>
+<g class="dn" data-i="0"><line x1="454.0" y1="109.8" x2="454.0" y2="140.5"/><rect x="451.5" y="117.9" width="5.0" height="9.8"/></g>
+<g class="dn" data-i="1"><line x1="462.1" y1="121.2" x2="462.1" y2="149.3"/><rect x="459.6" y="127.7" width="5.0" height="19.5"/></g>
+<g class="up" data-i="2"><line x1="470.2" y1="139.8" x2="470.2" y2="152.8"/><rect x="467.7" y="143.8" width="5.0" height="3.4"/></g>
+<g class="dn" data-i="3"><line x1="478.3" y1="141.6" x2="478.3" y2="153.1"/><rect x="475.8" y="143.8" width="5.0" height="5.8"/></g>
+<g class="dn" data-i="4"><line x1="486.4" y1="137.4" x2="486.4" y2="179.4"/><rect x="483.9" y="149.6" width="5.0" height="22.0"/></g>
+<g class="dn" data-i="5"><line x1="494.5" y1="158.2" x2="494.5" y2="178.3"/><rect x="492.0" y="171.6" width="5.0" height="2.2"/></g>
+<g class="dn" data-i="6"><line x1="502.6" y1="170.1" x2="502.6" y2="199.7"/><rect x="500.1" y="173.8" width="5.0" height="14.1"/></g>
+<g class="dn" data-i="7"><line x1="510.7" y1="176.4" x2="510.7" y2="213.8"/><rect x="508.2" y="187.9" width="5.0" height="19.9"/></g>
+<g class="up" data-i="8"><line x1="518.8" y1="197.1" x2="518.8" y2="211.7"/><rect x="516.3" y="206.2" width="5.0" height="1.5"/></g>
+<g class="up" data-i="9"><line x1="526.9" y1="173.2" x2="526.9" y2="213.7"/><rect x="524.4" y="178.9" width="5.0" height="27.3"/></g>
+<g class="up" data-i="10"><line x1="535.0" y1="152.2" x2="535.0" y2="184.6"/><rect x="532.4" y="161.5" width="5.0" height="17.3"/></g>
+<g class="up" data-i="11"><line x1="543.0" y1="147.5" x2="543.0" y2="172.5"/><rect x="540.5" y="161.0" width="5.0" height="1.5"/></g>
+<g class="up" data-i="12"><line x1="551.1" y1="127.7" x2="551.1" y2="169.9"/><rect x="548.6" y="137.5" width="5.0" height="23.5"/></g>
+<g class="dn" data-i="13"><line x1="559.2" y1="134.3" x2="559.2" y2="150.3"/><rect x="556.7" y="137.5" width="5.0" height="6.4"/></g>
+<g class="dn" data-i="14"><line x1="567.3" y1="133.8" x2="567.3" y2="172.6"/><rect x="564.8" y="143.9" width="5.0" height="18.9"/></g>
+<g class="dn" data-i="15"><line x1="575.4" y1="152.7" x2="575.4" y2="194.3"/><rect x="572.9" y="162.9" width="5.0" height="23.7"/></g>
+<g class="up" data-i="16"><line x1="583.5" y1="155.1" x2="583.5" y2="200.6"/><rect x="581.0" y="162.3" width="5.0" height="24.3"/></g>
+<g class="up" data-i="17"><line x1="591.6" y1="141.3" x2="591.6" y2="167.9"/><rect x="589.1" y="146.1" width="5.0" height="16.1"/></g>
+<g class="up" data-i="18"><line x1="599.7" y1="116.3" x2="599.7" y2="155.3"/><rect x="597.2" y="125.9" width="5.0" height="20.2"/></g>
+<g class="up" data-i="19"><line x1="607.8" y1="100.3" x2="607.8" y2="139.1"/><rect x="605.3" y="105.1" width="5.0" height="20.8"/></g>
+<g class="up" data-i="20"><line x1="615.9" y1="67.1" x2="615.9" y2="112.1"/><rect x="613.4" y="77.5" width="5.0" height="27.6"/></g>
+<g class="up" data-i="21"><line x1="624.0" y1="45.6" x2="624.0" y2="91.8"/><rect x="621.4" y="49.2" width="5.0" height="28.3"/></g>
+<line class="ar g" x1="591.6" y1="128.3" x2="591.6" y2="136.3"/>
+<text class="nt g" x="591.6" y="123.3" text-anchor="middle">BOS</text></svg><figcaption>The daily says up, the 1-hour brings price to support, and the 5-minute break shows buyers are back. All three agree.</figcaption></figure></section><section class="l-sec"><h2>When the timeframes disagree</h2><p>Sometimes the daily is up but the 1-hour is clearly falling. That&#x27;s normal: it&#x27;s often just a pullback. The question is whether it&#x27;s reached a level where the bigger trend is likely to resume.</p><p>If the timeframes don&#x27;t line up, the simplest choice is to wait. Missing a trade costs nothing; forcing one costs money.</p></section><section class="l-sec"><h2>A simple routine</h2><p>Before the session: mark the daily trend and the 2 or 3 nearest big levels. Check the news calendar.</p><p>During the session: only look for trades in the direction of your daily bias, at your marked levels, with an entry signal on the small chart.</p><div class="l-tabwrap"><table class="l-tab"><thead><tr><th>Timeframe</th><th>Question to answer</th></tr></thead><tbody><tr><td>Daily</td><td>Which way is the trend, and where are the big levels?</td></tr><tr><td>1 hour</td><td>Has price pulled back to one of those levels?</td></tr><tr><td>5 or 15 minute</td><td>Is there a clear entry signal right now?</td></tr></tbody></table></div></section>
+        <section class="l-sec"><h2>Step by step</h2><ol class="l-steps"><li>Start every session on the daily chart.</li><li>Mark the trend and 2 or 3 big levels.</li><li>Drop to the 1-hour and wait for price to reach a level.</li><li>Only then look at the 5 or 15-minute chart for an entry.</li></ol></section>
+        <div class="l-box warn"><p class="l-h">Watch out</p><p>Taking a short on the 5-minute chart while the daily is in a strong uptrend, right into daily support.</p></div>
+        <section class="l-sec"><h2>Key words</h2><div class="l-words"><div><b>Top-down analysis</b><span>Working from big timeframes to small ones.</span></div><div><b>Bias</b><span>Which direction you expect the market to move, from the higher timeframe.</span></div><div><b>Alignment</b><span>When all your timeframes point the same way.</span></div></div></section>
+        <div class="l-recap"><p class="l-h">Remember</p><ul><li>Big timeframe for direction, small one for timing.</li><li>Trade in the direction of your daily bias.</li><li>If the timeframes disagree, waiting is a valid choice.</li></ul></div>
+        <a class="l-try" href="/replay">Practise top-down analysis in the replay simulator →</a>
+      </div>
+    </div>
+    <section class="dr" data-type="choice" data-ans="0" aria-labelledby="dr-h0">
+      <h2 id="dr-h0">Try it yourself </h2>
+      <p class="dr-task">The daily chart is in a clear downtrend. The 1-hour has just rallied up into a daily resistance level. What are you looking for on the 5-minute chart?</p>
+      <p class="dr-how muted">Pick an answer.</p>
+      <div class="dr-os"><button type="button" class="qz-o" data-i="0">A break of structure down, to go short</button><button type="button" class="qz-o" data-i="1">A break up, to go long</button><button type="button" class="qz-o" data-i="2">Nothing, the 5-minute chart doesn&#x27;t matter</button></div>
+      <p class="dr-f" role="status"></p>
+      <div class="dr-ex" hidden><p>The daily says down and price has pulled back into resistance, so you want the small chart to show sellers taking over before going short.</p></div>
+      <div class="dr-hint" hidden>Which way does the daily trend point, and what is price doing at the level?</div>
+      <button type="button" class="dr-show" hidden>Show me the answer</button>
+    </section>
+    <section class="qz" aria-labelledby="qz-h">
+      <h2 id="qz-h">Quick check</h2>
+      <p class="muted">Get all three right and the lesson is ticked off.</p>
+      <ol class="qz-list"><li class="qz-q" data-c="2"><p class="qz-t">1. In top-down analysis, which chart do you look at first?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">The 1-minute chart</button><button type="button" class="qz-o" data-i="1">Whichever is moving most</button><button type="button" class="qz-o" data-i="2">The biggest timeframe, like the daily</button></div><p class="qz-f" role="status"></p></li><li class="qz-q" data-c="1"><p class="qz-t">2. The daily is in an uptrend. Which trades suit that best?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">Any trade, the daily doesn&#x27;t matter</button><button type="button" class="qz-o" data-i="1">Longs after pullbacks to support</button><button type="button" class="qz-o" data-i="2">Shorts at every high</button></div><p class="qz-f" role="status"></p></li><li class="qz-q" data-c="0"><p class="qz-t">3. Your timeframes disagree and nothing lines up. A good choice is to…</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">wait for them to line up</button><button type="button" class="qz-o" data-i="1">trade bigger to make up for it</button><button type="button" class="qz-o" data-i="2">pick the timeframe you like best</button></div><p class="qz-f" role="status"></p></li></ol>
+      <p class="qz-done" role="status" hidden>✓ Lesson done. Nice one.</p>
+      <button type="button" class="qz-again" hidden>Try again</button>
+    </section>
+    <nav class="l-nav" aria-label="Lessons"><a class="l-prev" href="/learn/amd-daily-cycle">← <span>AMD: the daily cycle</span></a><a class="l-next btn primary" href="/learn/a-full-trade">Next: A full trade, start to finish →</a></nav>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-links">
+      <a href="https://www.tiktok.com/@bxtrades_" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">Discord</a>
+      <a href="/today">Today</a>
+      <a href="/learn/">Free course</a>
+      <a href="/risk">Risk calculator</a>
+      <a href="/journal">Backtest journal</a>
+      <a href="/replay">Replay simulator</a>
+      <a href="/sessions">Session clock</a>
+      <a href="/calendar">News calendar</a>
+      <a href="/tracker">Eval tracker</a>
+      <a href="/glossary">Glossary</a>
+      <a href="/cheatsheet">Cheat sheet</a>
+      <a href="/clash">Candle Clash</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p class="not-broker"><strong>Not a broker.</strong> BXTrades is my personal education page. I'm not a broker or investment firm, I never manage anyone's money, and I'll never DM you asking you to invest.</p>
+    <p class="disclaimer"><strong>Disclaimer:</strong> All content on this site is for educational and entertainment purposes only and is not financial advice. I am not a financial adviser. Trading carries a high risk of loss and is not suitable for everyone.</p>
+    <p class="mono small">© <span id="year"></span> BXTrades</p>
+  </footer>
+
+  <script src="/script.js?v=35"></script>
+  <script src="/learn.js?v=4"></script>
+</body>
+</html>
