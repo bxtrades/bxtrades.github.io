@@ -21,6 +21,10 @@
   var st = { m: "forex", acc: 10000, ccy: "GBP", pct: 1, pair: "EUR/USD", fut: "MNQ", entry: "", stop: "", fx: {} };
   try { var s = JSON.parse(localStorage.getItem(KEY)); if (s) for (var k in s) st[k] = s[k]; } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  // A link like /risk?m=gold opens straight on that market
+  var qm = new URLSearchParams(location.search).get("m");
+  if (qm === "indices") qm = "futures";
+  if (qm && PH[qm] && qm !== st.m) { st.m = qm; st.entry = ""; st.stop = ""; }
 
   function money(v, c) {
     try { return new Intl.NumberFormat("en-GB", { style: "currency", currency: c, currencyDisplay: "narrowSymbol", maximumFractionDigits: v < 100 ? 2 : 0 }).format(v); }
