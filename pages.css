@@ -67,7 +67,7 @@
 .l-prev{color:var(--muted);text-decoration:none;font-weight:600}
 .l-prev:hover{color:var(--ink)}
 @media (max-width:700px){
-  .l-grid{grid-template-columns:1fr;gap:1.2rem}
+  .l-grid{grid-template-columns:minmax(0,1fr);gap:1.2rem}
   .l-vid{position:static;display:flex;align-items:stretch;max-width:none}
   .l-vid img{width:96px;flex:none}
   .l-vid span{display:flex;flex-direction:column;justify-content:center}
@@ -154,3 +154,62 @@
 .tl.feature img{width:150px}
 @media (max-width:640px){.tl{grid-template-columns:1fr}.tl img{width:64px}.tl.feature img{width:96px}}
 @media (prefers-reduced-motion:reduce){.tl a,.cprog-bar i{transition:none}}
+
+/* ---------- Lesson charts (drawn by _build/charts.py) ---------- */
+.ch{margin:1.1rem 0 1.4rem;border:1.5px solid var(--ink);background:var(--card)}
+.ch svg{display:block;width:100%;height:auto}
+.ch figcaption{font-size:.86rem;color:var(--body-ink);padding:.55rem .8rem;border-top:1px solid var(--rule);background:var(--paper)}
+.chs .bg,.chs .pbg{fill:var(--card)}
+.chs .pbg{stroke:var(--rule)}
+.chs .up line,.chs .up rect{stroke:var(--green);fill:var(--green);stroke-width:1.6}
+.chs .dn line,.chs .dn rect{stroke:var(--red);fill:var(--red);stroke-width:1.6}
+.chs .up.focus rect,.chs .dn.focus rect{stroke:var(--ink);stroke-width:2}
+.chs .up.fade,.chs .dn.fade{opacity:.35}
+.chs text{font-family:var(--mono);font-size:12.5px;font-weight:600;fill:var(--ink)}
+.chs .tt{font-family:var(--sans);font-size:13px;fill:var(--muted)}
+.chs .ln{stroke-width:2;fill:none}
+.chs polyline.ln{fill:none!important}
+.chs .k{stroke:var(--ink);fill:var(--ink)} .chs text.k{fill:var(--ink)}
+.chs .g{stroke:var(--green);fill:var(--green)} .chs .r{stroke:var(--red);fill:var(--red)}
+.chs .m{stroke:var(--muted);fill:var(--muted)} .chs .h{stroke:#c9a21a;fill:#b38f0f}
+:root[data-theme="dark"] .chs .h{stroke:var(--hi);fill:var(--hi)}
+.chs text.g,.chs text.r,.chs text.m,.chs text.h,.chs text.k{stroke:none}
+.chs .zone{stroke:none;opacity:.16}
+.chs .zone.h{fill:var(--hi);opacity:.45}
+.chs .zl{font-size:11.5px}
+.chs .band{stroke:none;opacity:.08}
+.chs .band.h{fill:var(--hi);opacity:.25}
+.chs .bl,.chs .vt{font-size:11.5px;fill:var(--muted)}
+.chs .ar{stroke-width:1.5}
+.chs .pth{fill:none;stroke-width:1.6;stroke-dasharray:3 4}
+.chs .series{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.chs .dot{stroke:none}
+.chs .bar{stroke:none}
+.chs .bar.k{fill:var(--ink)}
+.chs .bv{font-size:14px}
+.chs .axis{stroke:var(--rule);stroke-width:1.5}
+.chs .vl{stroke-width:1.5;fill:none}
+
+/* ---------- Fuller lessons ---------- */
+.l-sec{margin:2.2rem 0 0}
+.l-sec h2{font-family:var(--serif);font-size:1.45rem;margin:0 0 .5rem}
+.l-sec p{margin:0 0 .8rem;color:var(--body-ink);line-height:1.6}
+.l-why{font-size:1.02rem;color:var(--body-ink);line-height:1.6}
+.l-steps{counter-reset:s;list-style:none;padding:0;margin:.6rem 0 1.2rem}
+.l-steps li{counter-increment:s;position:relative;padding:.55rem 0 .55rem 2.6rem;border-top:1px solid var(--rule)}
+.l-steps li:first-child{border-top:0}
+.l-steps li::before{content:counter(s);position:absolute;left:0;top:.5rem;width:1.7rem;height:1.7rem;display:grid;place-items:center;font:600 .85rem var(--mono);background:var(--hi);color:var(--on-hi)}
+.l-words{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem;margin:.6rem 0 1.2rem}
+.l-words div{border:1.5px solid var(--ink);background:var(--card);padding:.6rem .8rem}
+.l-words b{display:block;font-family:var(--serif);font-size:1.05rem}
+.l-words span{font-size:.9rem;color:var(--body-ink)}
+.l-tab{width:100%;border-collapse:collapse;margin:.6rem 0 1.2rem;font-size:.92rem;background:var(--card);border:1.5px solid var(--ink)}
+.l-tab th,.l-tab td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--rule);vertical-align:top}
+.l-tab th{background:var(--paper-2);font:600 .8rem var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.l-tab td:first-child{font-weight:600}
+.l-recap{border:1.5px solid var(--ink);background:var(--card);padding:.3rem 1.1rem .4rem;margin:2rem 0 1rem}
+.l-recap ul{margin:.2rem 0 .8rem;padding-left:1.2rem}
+.l-recap li{margin:.35rem 0}
+.l-ex{border-left:4px solid var(--hi);background:var(--card);padding:.7rem 1rem;margin:.6rem 0 1.2rem}
+.l-ex p:last-child{margin-bottom:0}
+.l-tabwrap{overflow-x:auto}

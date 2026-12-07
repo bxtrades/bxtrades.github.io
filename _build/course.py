@@ -8,6 +8,7 @@ Add or move lessons in data/course.json, run this, and everything renumbers itse
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from shell import page, esc  # noqa: E402
+from charts import svg as chart_svg  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = json.load(open(os.path.join(ROOT, "data/course.json"), encoding="utf-8"))
@@ -47,7 +48,7 @@ hub_main = f'''  <main class="page course" data-total="{TOTAL}" data-ids="{" ".j
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Free course</li></ol></nav>
     <p class="kicker">Free course · by Boris</p>
     <h1 class="page-title">Trading Made <span class="hl">Simple</span></h1>
-    <p class="lead">{TOTAL} short lessons, from reading a candle to managing risk. Each one has a video, a 2-minute read and a 3-question quiz.</p>
+    <p class="lead">{TOTAL} short lessons, from reading a candle to managing risk. Each one has a video, simple explanations with charts, and a 3-question quiz.</p>
     <div class="cprog">
       <div class="cprog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="{TOTAL}" aria-valuenow="0" aria-label="Course progress"><i style="width:0"></i></div>
       <p class="mono"><b data-done>0</b> of {TOTAL} lessons done</p>
@@ -68,8 +69,28 @@ for i, le in enumerate(flat):
     lv = le["level"]
     prev = flat[i - 1] if i > 0 else None
     nxt = flat[i + 1] if i + 1 < TOTAL else None
-    pic = f'<figure class="l-pic"><img src="/images/glossary/{le["pic"]}" alt="Diagram: {esc(le["title"].lower())}" loading="lazy" decoding="async"></figure>' if le.get("pic") else ""
+    pic = f'<figure class="l-pic"><img src="/images/glossary/{le["pic"]}" alt="Diagram: {esc(le["title"].lower())}" loading="lazy" decoding="async"></figure>' if le.get("pic") and not le.get("sections") else ""
     pts = "".join(f"<li>{esc(p)}</li>" for p in le["points"])
+    secs = []
+    for sec in le.get("sections", []):
+        h = [f'<section class="l-sec"><h2>{esc(sec["h"])}</h2>']
+        h += [f"<p>{esc(p)}</p>" for p in sec.get("p", [])]
+        if sec.get("chart"):
+            cap = f'<figcaption>{esc(sec["cap"])}</figcaption>' if sec.get("cap") else ""
+            h.append(f'<figure class="ch">{chart_svg(sec["chart"], sec.get("cap") or sec["h"])}{cap}</figure>')
+        if sec.get("table"):
+            t = sec["table"]
+            h.append('<div class="l-tabwrap"><table class="l-tab"><thead><tr>' + "".join(f"<th>{esc(x)}</th>" for x in t["head"]) + "</tr></thead><tbody>" +
+                     "".join("<tr>" + "".join(f"<td>{esc(x)}</td>" for x in r) + "</tr>" for r in t["rows"]) + "</tbody></table></div>")
+        if sec.get("after"):
+            h.append(f'<p>{esc(sec["after"])}</p>')
+        if sec.get("example"):
+            h.append('<div class="l-ex"><p class="l-h" style="margin-top:.2rem">Example</p>' + "".join(f"<p>{esc(x)}</p>" for x in sec["example"]) + "</div>")
+        h.append("</section>")
+        secs.append("".join(h))
+    steps_html = ('<section class="l-sec"><h2>Step by step</h2><ol class="l-steps">' + "".join(f"<li>{esc(x)}</li>" for x in le["steps"]) + "</ol></section>") if le.get("steps") else ""
+    words_html = ('<section class="l-sec"><h2>Key words</h2><div class="l-words">' + "".join(f"<div><b>{esc(w)}</b><span>{esc(d)}</span></div>" for w, d in le["words"]) + "</div></section>") if le.get("words") else ""
+    why_html = f'<p class="l-why"><b>Why it matters.</b> {esc(le["why"])}</p>' if le.get("why") else ""
     qs = []
     for qi, q in enumerate(le["quiz"]):
         # Mix up the answer order (the same way every build) so the right answer isn't always first
@@ -95,10 +116,13 @@ for i, le in enumerate(flat):
       <div class="l-body">
         <p class="l-idea">{esc(le["idea"])}</p>
         <div class="l-box"><p class="l-h">Picture it</p><p>{esc(le["picture"])}</p></div>
+        {why_html}
         {pic}
-        <p class="l-h">On a chart</p>
-        <ul class="l-pts">{pts}</ul>
+        {"".join(secs)}
+        {steps_html}
         <div class="l-box warn"><p class="l-h">Watch out</p><p>{esc(le["mistake"])}</p></div>
+        {words_html}
+        <div class="l-recap"><p class="l-h">Remember</p><ul>{pts}</ul></div>
         <a class="l-try" href="{le["try"][0]}">{esc(le["try"][1])} →</a>
       </div>
     </div>

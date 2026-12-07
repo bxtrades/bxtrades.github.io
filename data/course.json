@@ -1,5 +1,5 @@
 {
- "note": "THE COURSE LIST. Lessons show in this order. To add a lesson, add an entry in the right level (anywhere in its list) and run: python3 _build/course.py. Lesson numbers, next/previous buttons and progress all update by themselves. Never change an existing id: it's the lesson's web address and what saves people's progress.",
+ "note": "THE COURSE LIST. Lessons show in this order. To add a lesson, add an entry in the right level (anywhere in its list) and run: python3 _build/course.py. Lesson numbers, next/previous buttons and progress all update by themselves. Never change an existing id: it's the lesson's web address and what saves people's progress. Each lesson can have: why, sections (h, p, chart, cap, table, after, example), steps, words, points (the recap), mistake, try and quiz. Charts are described in _build/charts.py.",
  "levels": [
   {
    "id": "foundations",
@@ -53,6 +53,259 @@
        ],
        "c": 1
       }
+     ],
+     "why": "Every chart you'll ever look at is built from candles. Learning to read them is like learning the alphabet before you read a book: once it clicks, the rest of trading makes a lot more sense.",
+     "sections": [
+      {
+       "h": "The four prices in every candle",
+       "p": [
+        "A candle covers one slice of time. On a 1-hour chart, each candle is one hour. In that hour, price starts somewhere (the open), finishes somewhere (the close), and wanders up and down in between.",
+        "The thick part is the body. It runs from the open to the close. The thin lines above and below are the wicks. They show the highest and lowest price reached, even if price didn't stay there."
+       ],
+       "chart": {
+        "candles": [
+         null,
+         [
+          100,
+          113,
+          95,
+          109
+         ],
+         null,
+         [
+          109,
+          112,
+          94,
+          98
+         ],
+         null
+        ],
+        "cwf": 0.42,
+        "lines": [
+         {
+          "y": 113,
+          "from": 1,
+          "to": 1,
+          "label": "High",
+          "c": "m"
+         },
+         {
+          "y": 109,
+          "from": 1,
+          "to": 1,
+          "label": "Close",
+          "c": "g"
+         },
+         {
+          "y": 100,
+          "from": 1,
+          "to": 1,
+          "label": "Open",
+          "c": "g"
+         },
+         {
+          "y": 95,
+          "from": 1,
+          "to": 1,
+          "label": "Low",
+          "c": "m"
+         },
+         {
+          "y": 112,
+          "from": 3,
+          "to": 3,
+          "label": "High",
+          "c": "m"
+         },
+         {
+          "y": 109,
+          "from": 3,
+          "to": 3,
+          "label": "Open",
+          "c": "r"
+         },
+         {
+          "y": 98,
+          "from": 3,
+          "to": 3,
+          "label": "Close",
+          "c": "r"
+         },
+         {
+          "y": 94,
+          "from": 3,
+          "to": 3,
+          "label": "Low",
+          "c": "m"
+         }
+        ],
+        "bands": [
+         {
+          "from": 1,
+          "to": 1,
+          "label": "Green: closed higher",
+          "c": "g"
+         },
+         {
+          "from": 3,
+          "to": 3,
+          "label": "Red: closed lower",
+          "c": "r"
+         }
+        ]
+       },
+       "cap": "Green candle: price opened at the bottom of the body and closed at the top. Red candle: the other way round."
+      },
+      {
+       "h": "What the shape tells you",
+       "p": [
+        "The size of the body shows how strong the move was. A big body means one side was firmly in charge. A tiny body means buyers and sellers ended up roughly even.",
+        "Long wicks show a fight. A long wick underneath means sellers pushed price down, but buyers pushed it back up before the candle closed. A long wick on top means the opposite."
+       ],
+       "chart": {
+        "candles": [
+         [
+          100,
+          121,
+          99,
+          120
+         ],
+         [
+          110,
+          116,
+          104,
+          110.3
+         ],
+         [
+          110,
+          112,
+          96,
+          111
+         ],
+         [
+          110,
+          124,
+          109,
+          109.4
+         ]
+        ],
+        "cwf": 0.16,
+        "notes": [
+         {
+          "i": 0,
+          "at": "low",
+          "text": "Strong buyers",
+          "arrow": false,
+          "dy": 6
+         },
+         {
+          "i": 1,
+          "at": "low",
+          "text": "Undecided",
+          "arrow": false,
+          "dy": 6
+         },
+         {
+          "i": 2,
+          "at": "low",
+          "text": "Buyers fought back",
+          "arrow": false,
+          "dy": 6
+         },
+         {
+          "i": 3,
+          "at": "low",
+          "text": "Sellers fought back",
+          "arrow": false,
+          "dy": 6
+         }
+        ]
+       },
+       "cap": "Four common shapes. The second one, with almost no body, is called a doji."
+      },
+      {
+       "h": "Read candles as a story",
+       "p": [
+        "One candle on its own doesn't tell you much. A group of candles tells a story. Here, a run of green candles shows buyers in control. Then a candle with a long top wick shows sellers pushing back hard. After that, red candles take over.",
+        "That's how traders read a chart: not one candle at a time, but who's winning and when that changes."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          10,
+          118
+         ],
+         [
+          11,
+          117.2
+         ],
+         [
+          20,
+          104
+         ]
+        ],
+        "n": 21,
+        "seed": 3,
+        "noise": 0.7,
+        "set": {
+         "11": [
+          118,
+          126,
+          117,
+          117.2
+         ]
+        },
+        "mark": {
+         "11": "focus"
+        },
+        "notes": [
+         {
+          "i": 5,
+          "at": "high",
+          "text": "Buyers in control",
+          "c": "g"
+         },
+         {
+          "i": 11,
+          "at": "high",
+          "text": "Long top wick: sellers push back",
+          "dy": 14,
+          "anchor": "middle"
+         },
+         {
+          "i": 16,
+          "at": "low",
+          "text": "Sellers take over",
+          "c": "r"
+         }
+        ]
+       },
+       "cap": "The long top wick was the first sign the buyers were running out of steam."
+      }
+     ],
+     "steps": [
+      "Look at the colour: did it close higher (green) or lower (red)?",
+      "Look at the body: big means strong, tiny means undecided.",
+      "Look at the wicks: a long wick shows where price got pushed back.",
+      "Look at where it is: a candle at a key level means more than one in the middle of nowhere."
+     ],
+     "words": [
+      [
+       "Body",
+       "The thick part, from the open to the close."
+      ],
+      [
+       "Wick",
+       "The thin line showing the highest or lowest price. Also called a shadow."
+      ],
+      [
+       "Doji",
+       "A candle with almost no body. Buyers and sellers ended up even."
+      ]
      ]
     },
     {
@@ -101,6 +354,184 @@
        ],
        "c": 1
       }
+     ],
+     "why": "If you know why price moves, charts stop looking random. Every candle is just the result of buyers and sellers pushing against each other.",
+     "sections": [
+      {
+       "h": "Buyers vs sellers",
+       "p": [
+        "Think of a tug of war. When buyers pull harder, meaning they're willing to pay more to get in, price goes up. When sellers pull harder, meaning they're willing to accept less to get out, price goes down.",
+        "Price doesn't move because of a pattern on a chart. Patterns just show us where this tug of war has happened before."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          14,
+          118
+         ],
+         [
+          28,
+          102
+         ]
+        ],
+        "n": 29,
+        "seed": 5,
+        "noise": 0.8,
+        "bands": [
+         {
+          "from": 0,
+          "to": 14,
+          "label": "Buyers pull harder",
+          "c": "g"
+         },
+         {
+          "from": 15,
+          "to": 28,
+          "label": "Sellers pull harder",
+          "c": "r"
+         }
+        ]
+       },
+       "cap": "The same market, two different moods. Price climbs while buyers are keener, and falls when sellers are."
+      },
+      {
+       "h": "The queue of orders",
+       "p": [
+        "At any moment, there's a queue of people waiting to buy just below the current price and a queue waiting to sell just above it. This is called the order book.",
+        "The best price someone will buy at is the bid. The best price someone will sell at is the ask. The small gap between them is the spread, and it's one of the costs you pay to trade."
+       ],
+       "table": {
+        "head": [
+         "Price",
+         "Waiting to sell",
+         "Waiting to buy"
+        ],
+        "rows": [
+         [
+          "1.1003",
+          "40",
+          ""
+         ],
+         [
+          "1.1002",
+          "25",
+          ""
+         ],
+         [
+          "1.1001 (ask)",
+          "12",
+          ""
+         ],
+         [
+          "1.1000 (bid)",
+          "",
+          "18"
+         ],
+         [
+          "1.0999",
+          "",
+          "30"
+         ],
+         [
+          "1.0998",
+          "",
+          "45"
+         ]
+        ]
+       },
+       "after": "If lots of buyers rush in and buy up all 12 orders at 1.1001, the next cheapest seller is at 1.1002. Price ticks up. That's all a price move is: orders being used up."
+      },
+      {
+       "h": "News changes the mood",
+       "p": [
+        "Big news, like inflation figures or an interest rate decision, changes what people think something is worth. When it lands, lots of traders act at the same time, so price can jump in seconds.",
+        "Before big news, markets often go quiet, because people are waiting. Right after, they can move more in one minute than in the whole morning."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          15,
+          101
+         ],
+         [
+          16,
+          108.5
+         ],
+         [
+          26,
+          110
+         ]
+        ],
+        "n": 27,
+        "seed": 2,
+        "noise": 0.5,
+        "wick": 0.6,
+        "set": {
+         "16": [
+          100.8,
+          109.4,
+          100.3,
+          108.5
+         ]
+        },
+        "mark": {
+         "16": "focus"
+        },
+        "vlines": [
+         {
+          "i": 16,
+          "label": "News at 13:30"
+         }
+        ],
+        "notes": [
+         {
+          "i": 7,
+          "at": "high",
+          "text": "Quiet: everyone's waiting",
+          "c": "m"
+         },
+         {
+          "i": 16,
+          "at": "high",
+          "text": "Jumps in seconds",
+          "dx": -60,
+          "anchor": "middle"
+         }
+        ]
+       },
+       "cap": "Hours of small candles, then one huge candle the moment the news comes out."
+      }
+     ],
+     "steps": [
+      "Ask who's in charge right now: buyers or sellers?",
+      "Check if any big news is due today. The Today page shows it.",
+      "Remember there's a real person (or computer) on the other side of every trade."
+     ],
+     "words": [
+      [
+       "Bid",
+       "The highest price someone will pay right now."
+      ],
+      [
+       "Ask",
+       "The lowest price someone will sell for right now."
+      ],
+      [
+       "Spread",
+       "The gap between the bid and the ask. A small cost on every trade."
+      ],
+      [
+       "Volatility",
+       "How much and how fast price moves."
+      ]
      ]
     },
     {
@@ -150,6 +581,185 @@
        ],
        "c": 0
       }
+     ],
+     "why": "The same market can look like it's going up and down at the same time, depending on how far you zoom in. Knowing which timeframe you're on stops you getting confused, and stops you trading against the bigger move.",
+     "sections": [
+      {
+       "h": "Same market, different zoom",
+       "p": [
+        "On the left is a daily chart. Each candle is one day, and price has been climbing for weeks. On the right is a 15-minute chart of just the last day. Zoomed in like this, it looks like price is falling.",
+        "Both are true. The small drop on the right is just one dip inside the big climb on the left. Like a hill walk: you might go downhill for a few steps, but the path is still heading up."
+       ],
+       "chart": {
+        "type": "panels",
+        "h": 290,
+        "panels": [
+         {
+          "title": "Daily chart: zoomed out",
+          "keys": [
+           [
+            0,
+            100
+           ],
+           [
+            13,
+            130
+           ],
+           [
+            14,
+            128
+           ]
+          ],
+          "n": 15,
+          "seed": 4,
+          "noise": 1.4,
+          "wick": 1.5,
+          "notes": [
+           {
+            "i": 14,
+            "at": "high",
+            "text": "Today",
+            "dx": -14
+           }
+          ]
+         },
+         {
+          "title": "15-minute chart: today only",
+          "keys": [
+           [
+            0,
+            130.5
+           ],
+           [
+            20,
+            127.8
+           ]
+          ],
+          "n": 21,
+          "seed": 9,
+          "noise": 0.35,
+          "wick": 0.25,
+          "notes": [
+           {
+            "i": 7,
+            "at": "low",
+            "text": "Looks like it's falling",
+            "c": "r",
+            "dy": 48,
+            "arrow": false
+           }
+          ]
+         }
+        ]
+       },
+       "cap": "Zoomed out it's a strong climb. Zoomed in, today's dip looks scary, but it's small in the bigger picture."
+      },
+      {
+       "h": "Top-down: big picture first",
+       "p": [
+        "Most traders start on a higher timeframe to see the direction, then zoom in to time their entry. It's like checking the whole route on a map, then looking at the next turning.",
+        "In this 1-hour chart, the daily trend is up. Price dips back to a level that held before, bounces, and that bounce is where a trader would look to buy."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          6,
+          108
+         ],
+         [
+          12,
+          103.2
+         ],
+         [
+          13,
+          103.6
+         ],
+         [
+          22,
+          112
+         ]
+        ],
+        "n": 23,
+        "seed": 8,
+        "noise": 0.6,
+        "lines": [
+         {
+          "y": 102.6,
+          "from": 0,
+          "to": 22,
+          "label": "Support",
+          "c": "g"
+         }
+        ],
+        "notes": [
+         {
+          "i": 13,
+          "at": "low",
+          "text": "Bounce: the entry",
+          "c": "g"
+         }
+        ]
+       },
+       "cap": "Direction from the bigger timeframe, timing from the smaller one."
+      },
+      {
+       "h": "Which timeframes should I use?",
+       "p": [
+        "There's no single right answer. It depends how long you want to hold your trades. As a rule of thumb, look for direction on a timeframe 4 to 6 times bigger than the one you enter on."
+       ],
+       "table": {
+        "head": [
+         "Style",
+         "Holds trades for",
+         "Direction from",
+         "Entry on"
+        ],
+        "rows": [
+         [
+          "Scalper",
+          "Minutes",
+          "15 minute",
+          "1 minute"
+         ],
+         [
+          "Day trader",
+          "Minutes to hours",
+          "1 hour or 4 hour",
+          "5 or 15 minute"
+         ],
+         [
+          "Swing trader",
+          "Days to weeks",
+          "Daily or weekly",
+          "1 hour or 4 hour"
+         ]
+        ]
+       }
+      }
+     ],
+     "steps": [
+      "Open the daily or 4-hour chart. Is price going up, down or sideways?",
+      "Mark the big levels you can see there.",
+      "Zoom in to your entry timeframe.",
+      "Only take trades in the same direction as the bigger picture."
+     ],
+     "words": [
+      [
+       "HTF",
+       "Higher timeframe: the zoomed-out view used for direction."
+      ],
+      [
+       "LTF",
+       "Lower timeframe: the zoomed-in view used to time an entry."
+      ],
+      [
+       "Bias",
+       "Which way you expect price to go, based on the bigger picture."
+      ]
      ]
     },
     {
@@ -199,6 +809,433 @@
        ],
        "c": 1
       }
+     ],
+     "why": "Before you do anything else on a chart, ask: is it trending or ranging? The answer changes how you trade it, like knowing whether a road is a motorway or a roundabout.",
+     "sections": [
+      {
+       "h": "An uptrend is a staircase",
+       "p": [
+        "In an uptrend, each peak is higher than the last (a higher high, or HH) and each dip stops higher than the last (a higher low, or HL).",
+        "As long as that keeps happening, buyers are in control. The dips are where traders who follow the trend look to buy."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          4,
+          108
+         ],
+         [
+          7,
+          104
+         ],
+         [
+          11,
+          114
+         ],
+         [
+          14,
+          109
+         ],
+         [
+          18,
+          120
+         ],
+         [
+          21,
+          115
+         ],
+         [
+          25,
+          126
+         ]
+        ],
+        "n": 26,
+        "seed": 11,
+        "noise": 0.5,
+        "path": [
+         {
+          "pts": [
+           {
+            "i": 0,
+            "at": "low"
+           },
+           {
+            "i": 4,
+            "at": "high"
+           },
+           {
+            "i": 7,
+            "at": "low"
+           },
+           {
+            "i": 11,
+            "at": "high"
+           },
+           {
+            "i": 14,
+            "at": "low"
+           },
+           {
+            "i": 18,
+            "at": "high"
+           },
+           {
+            "i": 21,
+            "at": "low"
+           },
+           {
+            "i": 25,
+            "at": "high"
+           }
+          ],
+          "c": "g"
+         }
+        ],
+        "notes": [
+         {
+          "i": 7,
+          "at": "low",
+          "text": "HL",
+          "c": "g",
+          "dy": 14,
+          "arrow": false
+         },
+         {
+          "i": 11,
+          "at": "high",
+          "text": "HH",
+          "c": "g",
+          "dy": 12,
+          "arrow": false
+         },
+         {
+          "i": 14,
+          "at": "low",
+          "text": "HL",
+          "c": "g",
+          "dy": 14,
+          "arrow": false
+         },
+         {
+          "i": 18,
+          "at": "high",
+          "text": "HH",
+          "c": "g",
+          "dy": 12,
+          "arrow": false
+         },
+         {
+          "i": 21,
+          "at": "low",
+          "text": "HL",
+          "c": "g",
+          "dy": 14,
+          "arrow": false
+         },
+         {
+          "i": 25,
+          "at": "high",
+          "text": "HH",
+          "c": "g",
+          "dy": 12,
+          "arrow": false
+         }
+        ]
+       },
+       "cap": "Higher highs and higher lows: a staircase going up."
+      },
+      {
+       "h": "A downtrend is the same, upside down",
+       "p": [
+        "In a downtrend, each peak is lower than the last (a lower high, LH) and each dip goes lower too (a lower low, LL). Sellers are in control, and the bounces are where trend traders look to sell."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          126
+         ],
+         [
+          4,
+          118
+         ],
+         [
+          7,
+          122
+         ],
+         [
+          11,
+          112
+         ],
+         [
+          14,
+          117
+         ],
+         [
+          18,
+          106
+         ],
+         [
+          21,
+          111
+         ],
+         [
+          25,
+          100
+         ]
+        ],
+        "n": 26,
+        "seed": 12,
+        "noise": 0.5,
+        "path": [
+         {
+          "pts": [
+           {
+            "i": 0,
+            "at": "high"
+           },
+           {
+            "i": 4,
+            "at": "low"
+           },
+           {
+            "i": 7,
+            "at": "high"
+           },
+           {
+            "i": 11,
+            "at": "low"
+           },
+           {
+            "i": 14,
+            "at": "high"
+           },
+           {
+            "i": 18,
+            "at": "low"
+           },
+           {
+            "i": 21,
+            "at": "high"
+           },
+           {
+            "i": 25,
+            "at": "low"
+           }
+          ],
+          "c": "r"
+         }
+        ],
+        "notes": [
+         {
+          "i": 7,
+          "at": "high",
+          "text": "LH",
+          "c": "r",
+          "dy": 12,
+          "arrow": false
+         },
+         {
+          "i": 11,
+          "at": "low",
+          "text": "LL",
+          "c": "r",
+          "dy": 14,
+          "arrow": false
+         },
+         {
+          "i": 14,
+          "at": "high",
+          "text": "LH",
+          "c": "r",
+          "dy": 12,
+          "arrow": false
+         },
+         {
+          "i": 18,
+          "at": "low",
+          "text": "LL",
+          "c": "r",
+          "dy": 14,
+          "arrow": false
+         },
+         {
+          "i": 21,
+          "at": "high",
+          "text": "LH",
+          "c": "r",
+          "dy": 12,
+          "arrow": false
+         },
+         {
+          "i": 25,
+          "at": "low",
+          "text": "LL",
+          "c": "r",
+          "dy": 14,
+          "arrow": false
+         }
+        ]
+       },
+       "cap": "Lower highs and lower lows: a staircase going down."
+      },
+      {
+       "h": "A range goes nowhere",
+       "p": [
+        "Sometimes price isn't trending at all. It bounces between a ceiling and a floor, like a ball between two walls. This is a range.",
+        "In a range, buying near the top is a bad idea, because that's exactly where price has turned down before. Many traders either trade the bounces at the edges or wait for price to break out."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          105
+         ],
+         [
+          3,
+          110
+         ],
+         [
+          7,
+          100
+         ],
+         [
+          11,
+          110
+         ],
+         [
+          15,
+          100
+         ],
+         [
+          19,
+          110
+         ],
+         [
+          23,
+          100.5
+         ],
+         [
+          26,
+          106
+         ]
+        ],
+        "n": 27,
+        "seed": 14,
+        "noise": 0.5,
+        "lines": [
+         {
+          "y": 111.7,
+          "label": "Ceiling",
+          "c": "r"
+         },
+         {
+          "y": 98.4,
+          "label": "Floor",
+          "c": "g"
+         }
+        ]
+       },
+       "cap": "Price keeps turning at the same top and bottom."
+      },
+      {
+       "h": "How a trend ends",
+       "p": [
+        "Trends don't last forever. The first warning is when price fails to make a new higher high. The bigger warning is when it then falls below the last higher low. The staircase is broken."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          5,
+          112
+         ],
+         [
+          8,
+          107
+         ],
+         [
+          13,
+          116
+         ],
+         [
+          16,
+          110
+         ],
+         [
+          19,
+          114
+         ],
+         [
+          24,
+          103
+         ]
+        ],
+        "n": 25,
+        "seed": 15,
+        "noise": 0.5,
+        "lines": [
+         {
+          "y": {
+           "i": 16,
+           "at": "low"
+          },
+          "from": 16,
+          "to": 24,
+          "label": "Last HL",
+          "c": "r"
+         }
+        ],
+        "notes": [
+         {
+          "i": 13,
+          "at": "high",
+          "text": "Last higher high",
+          "c": "g"
+         },
+         {
+          "i": 19,
+          "at": "high",
+          "text": "Lower high: warning",
+          "c": "m"
+         },
+         {
+          "i": 23,
+          "at": "low",
+          "text": "Breaks the HL",
+          "c": "r"
+         }
+        ]
+       },
+       "cap": "A lower high, then a break of the last higher low: the uptrend is in trouble."
+      }
+     ],
+     "steps": [
+      "Find the last few peaks and dips.",
+      "Peaks and dips both rising? Uptrend.",
+      "Both falling? Downtrend.",
+      "Turning at the same levels? Range."
+     ],
+     "words": [
+      [
+       "HH / HL",
+       "Higher high and higher low: the signs of an uptrend."
+      ],
+      [
+       "LH / LL",
+       "Lower high and lower low: the signs of a downtrend."
+      ],
+      [
+       "Range",
+       "Price moving sideways between a ceiling and a floor."
+      ]
      ]
     },
     {
@@ -248,6 +1285,185 @@
        ],
        "c": 1
       }
+     ],
+     "why": "Support and resistance are where price is most likely to react. They're where most traders plan their entries, stops and targets, so learning to spot them is one of the most useful skills on a chart.",
+     "sections": [
+      {
+       "h": "Support: a floor",
+       "p": [
+        "Support is a price area where buyers have stepped in before. Each time price falls to it, it bounces. The more times it holds, the more traders notice it, which can make it even stronger.",
+        "Draw it as a zone, not a thin line. Price rarely turns at the exact same penny, so a zone matches what really happens."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          112
+         ],
+         [
+          4,
+          101.2
+         ],
+         [
+          8,
+          110
+         ],
+         [
+          12,
+          101.5
+         ],
+         [
+          16,
+          109
+         ],
+         [
+          20,
+          101
+         ],
+         [
+          24,
+          111
+         ]
+        ],
+        "n": 25,
+        "seed": 21,
+        "noise": 0.5,
+        "zones": [
+         {
+          "y1": 99.6,
+          "y2": 101.4,
+          "c": "g",
+          "label": "Support zone"
+         }
+        ],
+        "notes": [
+         {
+          "i": 4,
+          "at": "low",
+          "text": "1",
+          "dy": 10,
+          "arrow": false
+         },
+         {
+          "i": 12,
+          "at": "low",
+          "text": "2",
+          "dy": 10,
+          "arrow": false
+         },
+         {
+          "i": 20,
+          "at": "low",
+          "text": "3",
+          "dy": 10,
+          "arrow": false
+         }
+        ]
+       },
+       "cap": "Three bounces from the same area. That's a support zone."
+      },
+      {
+       "h": "Resistance: a ceiling, until it breaks",
+       "p": [
+        "Resistance is the opposite: a price area where sellers have stepped in before, so price struggles to get above it.",
+        "When price finally breaks through, something useful often happens. The old ceiling turns into a new floor. Traders who missed the break wait for price to come back to it, then buy. This is called a retest, or a flip."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          4,
+          108.2
+         ],
+         [
+          7,
+          102
+         ],
+         [
+          10,
+          108.4
+         ],
+         [
+          13,
+          103
+         ],
+         [
+          16,
+          113
+         ],
+         [
+          19,
+          110.2
+         ],
+         [
+          23,
+          118
+         ]
+        ],
+        "n": 24,
+        "seed": 22,
+        "noise": 0.5,
+        "lines": [
+         {
+          "y": 109.2,
+          "label": "Old ceiling",
+          "c": "k"
+         }
+        ],
+        "notes": [
+         {
+          "i": 4,
+          "at": "high",
+          "text": "Ceiling",
+          "c": "r",
+          "dy": 18
+         },
+         {
+          "i": 16,
+          "at": "high",
+          "text": "Breaks through",
+          "c": "g"
+         },
+         {
+          "i": 19,
+          "at": "low",
+          "text": "Now a floor",
+          "c": "g"
+         }
+        ]
+       },
+       "cap": "Resistance broke, then held as support on the way back."
+      },
+      {
+       "h": "Which levels matter most?",
+       "p": [
+        "Not every wiggle is a level. The ones worth drawing are the obvious turning points that anyone would spot: big highs and lows, round numbers, and yesterday's high and low.",
+        "Less is more. Three or four clear levels beat twenty messy lines you can't read."
+       ]
+      }
+     ],
+     "steps": [
+      "Zoom out to the 4-hour or daily chart.",
+      "Find places where price turned sharply, more than once.",
+      "Draw a zone around them, from the wicks to the bodies.",
+      "Keep only the clearest three or four."
+     ],
+     "words": [
+      [
+       "Support",
+       "A floor where buyers have stepped in before."
+      ],
+      [
+       "Resistance",
+       "A ceiling where sellers have stepped in before."
+      ],
+      [
+       "Retest",
+       "Price coming back to a level it just broke, before carrying on."
+      ]
      ]
     }
    ]
@@ -304,6 +1520,245 @@
        ],
        "c": 0
       }
+     ],
+     "why": "Liquidity explains one of the most annoying things in trading: price hitting your stop loss by a few pips, then flying off in the direction you wanted. Once you understand it, you'll start seeing it everywhere.",
+     "sections": [
+      {
+       "h": "Where the stop losses hide",
+       "p": [
+        "When price makes an obvious high, lots of traders who sold put their stop losses just above it. When it makes an obvious low, traders who bought put their stops just below it.",
+        "Those stops are orders waiting to be filled. A big pile of them in one place is called liquidity. Two highs at almost the same price (equal highs) are extra obvious, so even more stops pile up above them."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          101
+         ],
+         [
+          4,
+          110
+         ],
+         [
+          8,
+          104
+         ],
+         [
+          12,
+          110.1
+         ],
+         [
+          16,
+          105
+         ],
+         [
+          19,
+          108.5
+         ],
+         [
+          20,
+          107.6
+         ],
+         [
+          27,
+          99
+         ]
+        ],
+        "n": 28,
+        "seed": 31,
+        "noise": 0.5,
+        "wick": 0.5,
+        "set": {
+         "4": [
+          108.6,
+          110.4,
+          108.2,
+          109.9
+         ],
+         "12": [
+          108.8,
+          110.45,
+          108.5,
+          110.1
+         ],
+         "20": [
+          108.5,
+          113,
+          107.8,
+          107.6
+         ]
+        },
+        "mark": {
+         "20": "focus"
+        },
+        "zones": [
+         {
+          "y1": 110.8,
+          "y2": 112.6,
+          "from": 0,
+          "to": 21,
+          "c": "hi",
+          "label": "Stop losses waiting here"
+         }
+        ],
+        "lines": [
+         {
+          "y": 110.45,
+          "from": 4,
+          "to": 20,
+          "c": "k"
+         }
+        ],
+        "notes": [
+         {
+          "i": 8,
+          "at": "low",
+          "text": "Equal highs",
+          "c": "k",
+          "y": 110.45,
+          "pos": "above",
+          "dy": 46,
+          "arrow": false
+         },
+         {
+          "i": 20,
+          "at": "high",
+          "text": "Sweep",
+          "c": "r",
+          "dy": 12,
+          "arrow": false
+         },
+         {
+          "i": 24,
+          "at": "low",
+          "text": "Then the real move",
+          "c": "r",
+          "dx": -60
+         }
+        ]
+       },
+       "cap": "Price pokes above the equal highs, triggers the stops waiting there, then drops. That's a sweep."
+      },
+      {
+       "h": "Why price goes and grabs them",
+       "p": [
+        "Big players, like banks and funds, trade huge amounts. To sell a lot, they need a lot of buyers at the same moment. A stop loss on a short trade is a buy order. So a pile of stops above a high is exactly the crowd of buyers a big seller needs.",
+        "That's why price so often pokes just past an obvious high or low, fills those orders, and turns around. It's not personal. It's just where the orders are."
+       ]
+      },
+      {
+       "h": "Liquidity above and below",
+       "p": [
+        "In a range, there's usually liquidity at both ends: above the top (buy-side) and below the bottom (sell-side). Price often sweeps one side before making its real move towards the other.",
+        "Traders call the side price is heading for the draw on liquidity. It's like a magnet: you don't know exactly when it gets there, but you know where it's pulling."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          104
+         ],
+         [
+          3,
+          109
+         ],
+         [
+          7,
+          101
+         ],
+         [
+          11,
+          109.2
+         ],
+         [
+          15,
+          101.2
+         ],
+         [
+          18,
+          100.4
+         ],
+         [
+          19,
+          103
+         ],
+         [
+          26,
+          112
+         ]
+        ],
+        "n": 27,
+        "seed": 33,
+        "noise": 0.5,
+        "wick": 0.5,
+        "set": {
+         "18": [
+          101.2,
+          101.6,
+          98.4,
+          100.6
+         ]
+        },
+        "mark": {
+         "18": "focus"
+        },
+        "zones": [
+         {
+          "y1": 110,
+          "y2": 111.5,
+          "from": 0,
+          "to": 24,
+          "c": "g",
+          "label": "Buy-side liquidity"
+         },
+         {
+          "y1": 98.9,
+          "y2": 100.3,
+          "from": 0,
+          "to": 17,
+          "c": "r",
+          "label": "Sell-side liquidity"
+         }
+        ],
+        "notes": [
+         {
+          "i": 18,
+          "at": "low",
+          "text": "Sweeps the lows first",
+          "c": "r"
+         },
+         {
+          "i": 23,
+          "at": "high",
+          "text": "Then heads for the highs",
+          "c": "g",
+          "dx": -100,
+          "dy": 44
+         }
+        ]
+       },
+       "cap": "Sell-side swept first, then price runs to the buy-side liquidity above."
+      }
+     ],
+     "steps": [
+      "Mark obvious highs and lows, especially equal ones.",
+      "Assume stop losses are waiting just beyond them.",
+      "Watch for a quick poke through and a fast return: a sweep.",
+      "Avoid putting your own stop exactly where everyone else's is."
+     ],
+     "words": [
+      [
+       "Liquidity",
+       "A pile of waiting orders, mostly stop losses, at one price area."
+      ],
+      [
+       "Sweep",
+       "Price poking past a high or low to trigger stops, then reversing. Also called a stop hunt."
+      ],
+      [
+       "Draw on liquidity",
+       "The pool of orders price seems to be heading for next."
+      ]
      ]
     },
     {
@@ -353,6 +1808,329 @@
        ],
        "c": 0
       }
+     ],
+     "why": "Break of structure tells you whether a trend is still alive. It's the market's way of saying 'yes, we're still going this way', or the first hint that it isn't.",
+     "sections": [
+      {
+       "h": "When a trend keeps going",
+       "p": [
+        "In an uptrend, every time price breaks above the last high, the trend carries on. Each of those breaks is a break of structure, or BOS.",
+        "It's like a runner beating their personal best. Each new best is proof they're still improving."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          4,
+          108
+         ],
+         [
+          7,
+          104
+         ],
+         [
+          11,
+          113
+         ],
+         [
+          14,
+          109
+         ],
+         [
+          18,
+          118
+         ],
+         [
+          21,
+          114
+         ],
+         [
+          25,
+          123
+         ]
+        ],
+        "n": 26,
+        "seed": 41,
+        "noise": 0.5,
+        "wick": 0.6,
+        "lines": [
+         {
+          "y": {
+           "i": 4,
+           "at": "high"
+          },
+          "from": 4,
+          "to": 10,
+          "c": "g"
+         },
+         {
+          "y": {
+           "i": 11,
+           "at": "high"
+          },
+          "from": 11,
+          "to": 17,
+          "c": "g"
+         },
+         {
+          "y": {
+           "i": 18,
+           "at": "high"
+          },
+          "from": 18,
+          "to": 24,
+          "c": "g"
+         }
+        ],
+        "notes": [
+         {
+          "i": 9,
+          "y": {
+           "i": 4,
+           "at": "high"
+          },
+          "text": "BOS",
+          "c": "g",
+          "pos": "above",
+          "dy": 8,
+          "arrow": false
+         },
+         {
+          "i": 16,
+          "y": {
+           "i": 11,
+           "at": "high"
+          },
+          "text": "BOS",
+          "c": "g",
+          "pos": "above",
+          "dy": 8,
+          "arrow": false
+         },
+         {
+          "i": 23,
+          "y": {
+           "i": 18,
+           "at": "high"
+          },
+          "text": "BOS",
+          "c": "g",
+          "pos": "above",
+          "dy": 8,
+          "arrow": false
+         }
+        ]
+       },
+       "cap": "Each dashed line is a previous high. Every time price breaks one, the uptrend is confirmed again."
+      },
+      {
+       "h": "When the trend might be changing",
+       "p": [
+        "The opposite matters just as much. In an uptrend, if price breaks below the last higher low instead, the staircase is broken. Traders call this a change of character, or CHoCH.",
+        "It doesn't mean the market will definitely fall. It means the easy uptrend is over, so be careful about buying until things are clear again."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          4,
+          110
+         ],
+         [
+          7,
+          105
+         ],
+         [
+          11,
+          115
+         ],
+         [
+          14,
+          109
+         ],
+         [
+          17,
+          113
+         ],
+         [
+          22,
+          102
+         ]
+        ],
+        "n": 23,
+        "seed": 42,
+        "noise": 0.5,
+        "wick": 0.6,
+        "lines": [
+         {
+          "y": {
+           "i": 14,
+           "at": "low"
+          },
+          "from": 14,
+          "to": 22,
+          "label": "Last higher low",
+          "c": "r"
+         }
+        ],
+        "notes": [
+         {
+          "i": 11,
+          "at": "high",
+          "text": "Last high",
+          "c": "g"
+         },
+         {
+          "i": 20,
+          "at": "low",
+          "text": "Breaks it: CHoCH",
+          "c": "r",
+          "dx": -60
+         }
+        ]
+       },
+       "cap": "Price fails to make a new high, then breaks the last higher low. The character of the move has changed."
+      },
+      {
+       "h": "A close counts more than a wick",
+       "p": [
+        "A wick poking through a level for a moment isn't the same as a break. Often it's just a sweep of the stops there. A candle that closes past the level is much stronger proof.",
+        "So wait for the candle to close before calling it a break."
+       ],
+       "chart": {
+        "type": "panels",
+        "h": 260,
+        "panels": [
+         {
+          "title": "Wick through: no break",
+          "candles": [
+           [
+            104,
+            106,
+            103,
+            105.5
+           ],
+           [
+            105.5,
+            108,
+            105,
+            107.5
+           ],
+           [
+            107.5,
+            112,
+            107,
+            108.6
+           ],
+           [
+            108.6,
+            109,
+            105,
+            105.6
+           ],
+           [
+            105.6,
+            106,
+            102,
+            102.6
+           ]
+          ],
+          "lines": [
+           {
+            "y": 110,
+            "c": "k"
+           }
+          ],
+          "notes": [
+           {
+            "i": 2,
+            "at": "high",
+            "text": "Closes back below",
+            "c": "r",
+            "dy": 14
+           }
+          ]
+         },
+         {
+          "title": "Close above: a real break",
+          "candles": [
+           [
+            104,
+            106,
+            103,
+            105.5
+           ],
+           [
+            105.5,
+            108,
+            105,
+            107.5
+           ],
+           [
+            107.5,
+            113,
+            107,
+            112.4
+           ],
+           [
+            112.4,
+            115,
+            111.6,
+            114.5
+           ],
+           [
+            114.5,
+            117,
+            114,
+            116.4
+           ]
+          ],
+          "lines": [
+           {
+            "y": 110,
+            "c": "k"
+           }
+          ],
+          "notes": [
+           {
+            "i": 2,
+            "at": "high",
+            "text": "Closes above",
+            "c": "g",
+            "dy": 14
+           }
+          ]
+         }
+        ]
+       },
+       "cap": "Left: a wick pokes above the level but closes back under it. Right: a candle closes above it."
+      }
+     ],
+     "steps": [
+      "Find the trend using highs and lows.",
+      "Mark the last important high and the last important low.",
+      "Price closes beyond the high in an uptrend? That's a BOS: trend continues.",
+      "Price closes below the last higher low instead? That's a CHoCH: be careful."
+     ],
+     "words": [
+      [
+       "BOS",
+       "Break of structure: price breaking the last high (or low) in the trend's direction."
+      ],
+      [
+       "CHoCH",
+       "Change of character: the first break against the trend."
+      ],
+      [
+       "Swing high / low",
+       "A clear peak or dip on the chart."
+      ]
      ]
     },
     {
@@ -402,6 +2180,304 @@
        ],
        "c": 1
       }
+     ],
+     "why": "Fair value gaps show where price moved so fast that it left a hole behind. Price often comes back to that hole, which gives traders a clear area to plan an entry.",
+     "sections": [
+      {
+       "h": "How to spot one",
+       "p": [
+        "Look for three candles in a row where the middle one is big. Then look at the wick of the first candle and the wick of the third. If they don't overlap, the space between them is a fair value gap (FVG).",
+        "That space is where price moved so fast that hardly any trading happened. It's like running up the stairs two at a time: you skipped a step."
+       ],
+       "chart": {
+        "candles": [
+         [
+          98,
+          99.5,
+          97.4,
+          99
+         ],
+         [
+          99,
+          100.2,
+          98.4,
+          99.8
+         ],
+         [
+          99.8,
+          101,
+          99.2,
+          100.5
+         ],
+         [
+          100.5,
+          103,
+          100,
+          102.4
+         ],
+         [
+          102.4,
+          111.8,
+          102,
+          111.2
+         ],
+         [
+          111.2,
+          112.6,
+          106,
+          112
+         ],
+         [
+          112,
+          113.4,
+          110.4,
+          113
+         ],
+         [
+          113,
+          114,
+          111.8,
+          113.6
+         ]
+        ],
+        "cwf": 0.5,
+        "mark": {
+         "3": "focus",
+         "4": "focus",
+         "5": "focus"
+        },
+        "zones": [
+         {
+          "y1": 103,
+          "y2": 106,
+          "from": 3,
+          "to": 7,
+          "c": "hi",
+          "label": "Fair value gap",
+          "lx": 6
+         }
+        ],
+        "notes": [
+         {
+          "i": 3,
+          "at": "high",
+          "text": "Candle 1's high",
+          "dy": 34,
+          "dx": -40
+         },
+         {
+          "i": 4,
+          "at": "high",
+          "text": "Candle 2: big move",
+          "dy": 14
+         },
+         {
+          "i": 5,
+          "at": "low",
+          "text": "Candle 3's low",
+          "dy": 30,
+          "dx": 40
+         }
+        ]
+       },
+       "cap": "The gap is between the top of candle 1's wick and the bottom of candle 3's wick."
+      },
+      {
+       "h": "What usually happens next",
+       "p": [
+        "Price often comes back into the gap before carrying on in the same direction. Traders call this filling the gap, or rebalancing.",
+        "Many traders use the gap as an area to enter. In an uptrend, they wait for price to drop back into a bullish gap, then look to buy, with a stop below the gap."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          5,
+          104
+         ],
+         [
+          6,
+          113
+         ],
+         [
+          7,
+          114
+         ],
+         [
+          12,
+          107.6
+         ],
+         [
+          13,
+          107.2
+         ],
+         [
+          21,
+          122
+         ]
+        ],
+        "n": 22,
+        "seed": 51,
+        "noise": 0.5,
+        "wick": 0.5,
+        "set": {
+         "5": [
+          103,
+          104.5,
+          102.5,
+          104
+         ],
+         "6": [
+          104,
+          113,
+          103.8,
+          112.8
+         ],
+         "7": [
+          112.8,
+          114.5,
+          108,
+          114
+         ]
+        },
+        "zones": [
+         {
+          "y1": 104.5,
+          "y2": 108,
+          "from": 5,
+          "to": 21,
+          "c": "hi",
+          "label": "Gap"
+         }
+        ],
+        "notes": [
+         {
+          "i": 13,
+          "at": "low",
+          "text": "Comes back to fill",
+          "c": "k"
+         },
+         {
+          "i": 18,
+          "at": "high",
+          "text": "Then carries on",
+          "c": "g"
+         }
+        ]
+       },
+       "cap": "The gap left by the fast move acts like a step price comes back to stand on."
+      },
+      {
+       "h": "It works the other way too",
+       "p": [
+        "A bearish fair value gap forms when price drops fast. This time the gap is between candle 1's low and candle 3's high. Price often bounces back up into it, then keeps falling.",
+        "One warning: gaps aren't magic. Sometimes price slices straight through. They work best in the direction of the trend."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          121
+         ],
+         [
+          5,
+          116
+         ],
+         [
+          6,
+          107.2
+         ],
+         [
+          7,
+          106
+         ],
+         [
+          12,
+          112.6
+         ],
+         [
+          13,
+          113
+         ],
+         [
+          21,
+          97
+         ]
+        ],
+        "n": 22,
+        "seed": 52,
+        "noise": 0.5,
+        "wick": 0.5,
+        "set": {
+         "5": [
+          117,
+          117.5,
+          115.5,
+          116
+         ],
+         "6": [
+          116,
+          116.2,
+          107,
+          107.2
+         ],
+         "7": [
+          107.2,
+          112,
+          105.5,
+          106
+         ]
+        },
+        "zones": [
+         {
+          "y1": 112,
+          "y2": 115.5,
+          "from": 5,
+          "to": 21,
+          "c": "hi",
+          "label": "Gap"
+         }
+        ],
+        "notes": [
+         {
+          "i": 13,
+          "at": "high",
+          "text": "Bounces into the gap",
+          "c": "k"
+         },
+         {
+          "i": 18,
+          "at": "low",
+          "text": "Then keeps falling",
+          "c": "r"
+         }
+        ]
+       },
+       "cap": "The same idea, upside down."
+      }
+     ],
+     "steps": [
+      "Find a big candle in a fast move.",
+      "Look at the candle before it and the candle after it.",
+      "If their wicks don't overlap, shade the space between them.",
+      "Wait for price to come back into it, ideally in the direction of the trend."
+     ],
+     "words": [
+      [
+       "FVG",
+       "Fair value gap: the space a fast move leaves behind."
+      ],
+      [
+       "Bullish / bearish FVG",
+       "A gap made by a fast move up or a fast move down."
+      ],
+      [
+       "Filling the gap",
+       "Price coming back into the gap. Also called rebalancing."
+      ]
      ]
     },
     {
@@ -451,6 +2527,206 @@
        ],
        "c": 0
       }
+     ],
+     "why": "Markets behave differently at different times of day. Knowing which session you're in tells you when to expect big moves, and when you're better off waiting.",
+     "sections": [
+      {
+       "h": "One day, three sessions",
+       "p": [
+        "The trading day passes around the world like a relay baton. Asia trades first, then London, then New York. Each session has its own mood.",
+        "A common pattern: Asia is quiet and builds a range. London wakes up and often sweeps one side of that range. New York brings the most volume, and often the biggest move of the day."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          101
+         ],
+         [
+          3,
+          102
+         ],
+         [
+          6,
+          100
+         ],
+         [
+          8,
+          101
+         ],
+         [
+          9,
+          98.9
+         ],
+         [
+          12,
+          101.5
+         ],
+         [
+          14,
+          101
+         ],
+         [
+          18,
+          107.5
+         ],
+         [
+          21,
+          108
+         ],
+         [
+          23,
+          107.6
+         ]
+        ],
+        "n": 24,
+        "seed": 61,
+        "noise": 0.4,
+        "wick": 0.4,
+        "set": {
+         "3": [
+          101.6,
+          102.5,
+          101.4,
+          102
+         ],
+         "6": [
+          100.6,
+          100.8,
+          99.6,
+          100
+         ],
+         "9": [
+          100.6,
+          100.9,
+          98.6,
+          99
+         ]
+        },
+        "band_top": true,
+        "bands": [
+         {
+          "from": 0,
+          "to": 7,
+          "label": "Asia",
+          "c": "m"
+         },
+         {
+          "from": 8,
+          "to": 13,
+          "label": "London",
+          "c": "hi"
+         },
+         {
+          "from": 14,
+          "to": 20,
+          "label": "New York",
+          "c": "g"
+         }
+        ],
+        "lines": [
+         {
+          "y": 102.5,
+          "from": 0,
+          "to": 23,
+          "label": "Asia high",
+          "c": "m"
+         },
+         {
+          "y": 99.6,
+          "from": 0,
+          "to": 23,
+          "label": "Asia low",
+          "c": "m"
+         }
+        ],
+        "notes": [
+         {
+          "i": 9,
+          "at": "low",
+          "text": "London sweeps the Asia low",
+          "c": "r",
+          "dx": 50
+         },
+         {
+          "i": 17,
+          "at": "high",
+          "text": "New York: big move",
+          "c": "g",
+          "dx": -80,
+          "dy": 10
+         }
+        ]
+       },
+       "cap": "One day of hourly candles, UK time from midnight. A pattern that shows up often, but not every day."
+      },
+      {
+       "h": "Session times in UK time",
+       "p": [
+        "These are the usual times. When the UK and US change their clocks on different dates in spring and autumn, New York shifts by an hour for a couple of weeks. The session clock on this site handles that for you."
+       ],
+       "table": {
+        "head": [
+         "Session",
+         "UK time",
+         "What it's usually like"
+        ],
+        "rows": [
+         [
+          "Asia (Tokyo)",
+          "00:00 to 09:00",
+          "Quiet. Builds a range."
+         ],
+         [
+          "London",
+          "08:00 to 16:30",
+          "Wakes up. Often the first big move."
+         ],
+         [
+          "New York (stocks)",
+          "14:30 to 21:00",
+          "The busiest. Big US news lands at 13:30 just before."
+         ],
+         [
+          "Forex",
+          "Sunday 22:00 to Friday 22:00",
+          "Open all week, busiest in London and New York."
+         ],
+         [
+          "Crypto",
+          "Always open",
+          "Never closes, even at weekends."
+         ]
+        ]
+       }
+      },
+      {
+       "h": "The busiest hours",
+       "p": [
+        "When London and New York are both open, roughly 13:30 to 16:30 UK time, the most traders are active at once. That's usually when price moves the most.",
+        "The quietest hours are late in the US afternoon and the middle of the Asian session. Trading in quiet hours often means small, choppy moves that go nowhere."
+       ]
+      }
+     ],
+     "steps": [
+      "Know which session is open right now. The Today page shows it.",
+      "Mark the Asia high and low before London opens.",
+      "Watch how London treats them: sweep or break?",
+      "Expect the biggest moves around the New York open and big US news."
+     ],
+     "words": [
+      [
+       "Session",
+       "The trading hours of one big financial centre."
+      ],
+      [
+       "Overlap",
+       "When two sessions are open at once, usually the busiest time."
+      ],
+      [
+       "Open",
+       "The first minutes of a session, often fast and volatile."
+      ]
      ]
     }
    ]
@@ -507,6 +2783,183 @@
        ],
        "c": 0
       }
+     ],
+     "why": "Risk to reward is how traders can lose more trades than they win and still make money. It's the maths that keeps you in the game.",
+     "sections": [
+      {
+       "h": "Plan the trade before you take it",
+       "p": [
+        "Every trade has three prices: where you get in (entry), where you get out if you're wrong (stop loss), and where you get out if you're right (target).",
+        "The distance from entry to stop is your risk. Traders call it 1R. If your target is three times further away than your stop, the trade is 1:3 risk to reward. Win, and you make 3R. Lose, and you lose 1R."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          6,
+          104
+         ],
+         [
+          10,
+          101
+         ],
+         [
+          11,
+          102
+         ],
+         [
+          22,
+          109.5
+         ]
+        ],
+        "n": 23,
+        "seed": 71,
+        "noise": 0.5,
+        "wick": 0.5,
+        "zones": [
+         {
+          "y1": 100,
+          "y2": 102,
+          "from": 11,
+          "to": 22,
+          "c": "r"
+         },
+         {
+          "y1": 102,
+          "y2": 108,
+          "from": 11,
+          "to": 22,
+          "c": "g"
+         }
+        ],
+        "lines": [
+         {
+          "y": 108,
+          "from": 11,
+          "to": 22,
+          "label": "Target +3R",
+          "c": "g"
+         },
+         {
+          "y": 102,
+          "from": 11,
+          "to": 22,
+          "label": "Entry",
+          "c": "k"
+         },
+         {
+          "y": 100,
+          "from": 11,
+          "to": 22,
+          "label": "Stop −1R",
+          "c": "r"
+         }
+        ],
+        "notes": [
+         {
+          "i": 11,
+          "at": "low",
+          "text": "Buy here",
+          "c": "k",
+          "dy": 30
+         }
+        ]
+       },
+       "cap": "Risking 2 points to make 6. That's 1:3."
+      },
+      {
+       "h": "Why you don't need to win most trades",
+       "p": [
+        "At 1:3, each win makes three times what each loss costs. So you can lose 7 trades out of 10 and still come out ahead."
+       ],
+       "chart": {
+        "type": "bars",
+        "h": 250,
+        "suffix": "R",
+        "title": "10 trades at 1:3: 3 wins, 7 losses",
+        "bars": [
+         [
+          "3 wins",
+          9,
+          "g"
+         ],
+         [
+          "7 losses",
+          7,
+          "r"
+         ],
+         [
+          "Overall",
+          2,
+          "k"
+         ]
+        ]
+       },
+       "cap": "+9R won, −7R lost: +2R overall, even though most trades lost.",
+       "after": "Here's how often you need to win just to break even at each ratio:"
+      },
+      {
+       "h": "Break-even win rates",
+       "p": [],
+       "table": {
+        "head": [
+         "Risk to reward",
+         "You need to win at least"
+        ],
+        "rows": [
+         [
+          "1:1",
+          "50% of trades"
+         ],
+         [
+          "1:2",
+          "33% (1 in 3)"
+         ],
+         [
+          "1:3",
+          "25% (1 in 4)"
+         ],
+         [
+          "1:4",
+          "20% (1 in 5)"
+         ]
+        ]
+       },
+       "after": "Bigger targets need fewer wins, but they're also hit less often. There's no free lunch: the right ratio is the one your setup actually reaches."
+      },
+      {
+       "h": "A worked example",
+       "p": [],
+       "example": [
+        "Your account is £1,000. You risk 1% per trade, so 1R = £10.",
+        "You buy with your stop 20 pips below your entry and your target 60 pips above. That's 1:3.",
+        "If the stop is hit, you lose £10. If the target is hit, you make £30.",
+        "The risk calculator works out the trade size for you, so the stop costs exactly £10."
+       ]
+      }
+     ],
+     "steps": [
+      "Choose your stop first: where is the idea proven wrong?",
+      "Choose a target at a level price can realistically reach.",
+      "Check the ratio. Is the reward at least twice the risk?",
+      "Work out your size so the stop costs the same amount every time."
+     ],
+     "words": [
+      [
+       "R",
+       "Your risk on a trade. 1R is what you lose if the stop is hit."
+      ],
+      [
+       "Risk to reward (RR)",
+       "How far your target is compared to your stop. 1:3 means three times further."
+      ],
+      [
+       "Win rate",
+       "The share of your trades that win."
+      ]
      ]
     },
     {
@@ -555,6 +3008,105 @@
        ],
        "c": 0
       }
+     ],
+     "why": "Leverage is how a small account can trade big markets. It's also the main reason beginners blow up their accounts. Understanding it is one of the best ways to protect your money.",
+     "sections": [
+      {
+       "h": "A small deposit controls a big position",
+       "p": [
+        "With leverage, your broker lets you control a much bigger position than the money you put in. At 1:100, every £1 of yours controls £100 in the market.",
+        "That sounds great, until you remember that gains and losses are worked out on the big position, not on your deposit."
+       ],
+       "chart": {
+        "type": "bars",
+        "h": 250,
+        "unit": "£",
+        "title": "1:100 leverage",
+        "bars": [
+         [
+          "Your money",
+          100,
+          "g"
+         ],
+         [
+          "What you control",
+          10000,
+          "k"
+         ]
+        ]
+       },
+       "cap": "£100 of your money controls a £10,000 position."
+      },
+      {
+       "h": "How fast it can go wrong",
+       "p": [
+        "A 1% move doesn't sound like much. Markets move 1% all the time. But on a £10,000 position, 1% is £100, which is everything you put in."
+       ],
+       "table": {
+        "head": [
+         "Leverage",
+         "Position with £100",
+         "A 1% move against you costs"
+        ],
+        "rows": [
+         [
+          "None (1:1)",
+          "£100",
+          "£1"
+         ],
+         [
+          "1:10",
+          "£1,000",
+          "£10"
+         ],
+         [
+          "1:30",
+          "£3,000",
+          "£30"
+         ],
+         [
+          "1:100",
+          "£10,000",
+          "£100: all of it"
+         ]
+        ]
+       },
+       "after": "In the UK, brokers can offer everyday traders at most 1:30 on major currency pairs, and less on gold and stock indices. Those limits exist for a reason."
+      },
+      {
+       "h": "Margin and margin calls",
+       "p": [
+        "The money your broker holds to keep a leveraged trade open is called margin. If the trade goes against you and your account gets too low to cover it, the broker can close your trade for you. That's a margin call, or stop out.",
+        "It's like a car loan with no room for missed payments: fall behind, and the car gets taken back straight away."
+       ]
+      },
+      {
+       "h": "Think in risk, not leverage",
+       "p": [
+        "The fix is simple: decide how much you're willing to lose first (say 1% of your account), set your stop, then size the trade so the stop costs exactly that.",
+        "Do that, and leverage stops being scary. It just becomes the tool that lets you take the size your plan needs."
+       ]
+      }
+     ],
+     "steps": [
+      "Decide your risk per trade, like 1% of your account.",
+      "Set your stop loss where your idea is proven wrong.",
+      "Use the risk calculator to get the right size.",
+      "Ignore how much leverage your broker offers. Your size comes from your risk."
+     ],
+     "words": [
+      [
+       "Leverage",
+       "Controlling a bigger position than your deposit. 1:30 means £1 controls £30."
+      ],
+      [
+       "Margin",
+       "The money held by your broker to keep a leveraged trade open."
+      ],
+      [
+       "Margin call",
+       "When the broker closes your trades because your account is too low."
+      ]
      ]
     },
     {
@@ -603,6 +3155,224 @@
        ],
        "c": 0
       }
+     ],
+     "why": "Prop firms are everywhere on social media, and it's easy to think they're the only way to trade. Knowing how they really work, and how they compare with your own account, helps you pick what suits you.",
+     "sections": [
+      {
+       "h": "How a prop firm evaluation works",
+       "p": [
+        "You pay a fee to take a test, called an evaluation or challenge. You trade a practice account and need to hit a profit target without breaking the rules, mainly a maximum loss.",
+        "Pass, and you get a funded account. You keep a share of any profit you make on it, often 80 to 90%. Break a rule, and the account is closed. You'd need to pay again to retry."
+       ],
+       "chart": {
+        "type": "line",
+        "h": 270,
+        "title": "A $50,000 evaluation",
+        "series": [
+         [
+          0,
+          50000
+         ],
+         [
+          1,
+          50400
+         ],
+         [
+          2,
+          50250
+         ],
+         [
+          3,
+          50900
+         ],
+         [
+          4,
+          51300
+         ],
+         [
+          5,
+          50800
+         ],
+         [
+          6,
+          51200
+         ],
+         [
+          7,
+          51900
+         ],
+         [
+          8,
+          51500
+         ],
+         [
+          9,
+          52300
+         ],
+         [
+          10,
+          52700
+         ],
+         [
+          11,
+          53050
+         ]
+        ],
+        "lines": [
+         {
+          "y": 53000,
+          "label": "Target",
+          "c": "g"
+         },
+         {
+          "trail": [
+           [
+            0,
+            48000
+           ],
+           [
+            1,
+            48400
+           ],
+           [
+            2,
+            48400
+           ],
+           [
+            3,
+            48900
+           ],
+           [
+            4,
+            49300
+           ],
+           [
+            5,
+            49300
+           ],
+           [
+            6,
+            49300
+           ],
+           [
+            7,
+            49900
+           ],
+           [
+            8,
+            49900
+           ],
+           [
+            9,
+            50300
+           ],
+           [
+            10,
+            50700
+           ],
+           [
+            11,
+            51050
+           ]
+          ],
+          "label": "Max loss (moves up)",
+          "c": "r",
+          "y": 0
+         }
+        ],
+        "notes": [
+         {
+          "at": [
+           11,
+           53050
+          ],
+          "text": "Passed",
+          "c": "g",
+          "anchor": "end"
+         },
+         {
+          "at": [
+           5,
+           50800
+          ],
+          "text": "A losing day",
+          "c": "k",
+          "pos": "below"
+         }
+        ]
+       },
+       "cap": "Many firms use a trailing max loss: it moves up as your balance makes new highs, so the room for mistakes doesn't grow."
+      },
+      {
+       "h": "Side by side",
+       "p": [],
+       "table": {
+        "head": [
+         "",
+         "Prop firm",
+         "Live account"
+        ],
+        "rows": [
+         [
+          "Whose money",
+          "The firm's (after you pass)",
+          "Yours"
+         ],
+         [
+          "Cost to start",
+          "An evaluation fee",
+          "Your own deposit"
+         ],
+         [
+          "Rules",
+          "Strict: daily loss, max loss, sometimes more",
+          "Only the ones you set"
+         ],
+         [
+          "Profit",
+          "You keep a share, often 80 to 90%",
+          "You keep all of it"
+         ],
+         [
+          "Worst case",
+          "You lose the fee",
+          "You lose your deposit"
+         ],
+         [
+          "Account size",
+          "Large, e.g. $50,000",
+          "Whatever you can afford"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "Which one is right for you?",
+       "p": [
+        "A prop firm can suit you if you're consistent but don't have much capital. A live account can suit you if you want full control and no rules except your own.",
+        "Either way, the step before both is the same: practise on a free paper account until you have a plan that works on paper. Most people who fail evaluations skip this step."
+       ]
+      }
+     ],
+     "steps": [
+      "Practise on a free paper account first.",
+      "Read the firm's rules properly: daily loss, max loss, and whether it trails.",
+      "Size every trade so you can survive a losing streak inside the rules.",
+      "Only pay for an evaluation you can afford to lose."
+     ],
+     "words": [
+      [
+       "Evaluation",
+       "The paid test you pass to get a funded prop firm account. Also called a challenge."
+      ],
+      [
+       "Trailing drawdown",
+       "A max loss limit that moves up as your account makes new highs."
+      ],
+      [
+       "Profit split",
+       "The share of profit you keep on a funded account."
+      ]
      ]
     }
    ]
