@@ -29,7 +29,7 @@ TODAY = '''  <main class="page td" id="today">
 open(os.path.join(ROOT, "today.html"), "w", encoding="utf-8").write(page(
     "/today", "Today's market brief | BXTrades",
     "Your daily market brief: today's news in your time zone, which markets are open, a 2-minute lesson and the daily Candle Clash.",
-    TODAY, current="/today", crumbs=[("Home", "/"), ("Today", "/today")], scripts='<script src="/today.js?v=1"></script>'))
+    TODAY, current="/today", crumbs=[("Home", "/"), ("Today", "/today")], scripts='<script src="/today.js?v=2"></script>'))
 
 if os.path.exists(os.path.join(os.path.dirname(__file__), "risk_main.html")):
     open(os.path.join(ROOT, "risk.html"), "w", encoding="utf-8").write(page(

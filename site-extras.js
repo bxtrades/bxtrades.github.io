@@ -112,7 +112,7 @@
   if (toolsLink) {
     var shot = function (n) { return '<img src="/images/tools/shots/' + n + '.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async">'; };
     var FEAT = [["/risk", "risk", "Risk calculator", "How big to trade, any market"], ["/today", "today", "Today", "What's happening today"], ["/calendar", "calendar", "News calendar", "Big news, in your time"]];
-    var REST = [["/journal", "Trade journal", "See what works"], ["/replay", "Replay simulator", "Practise on old charts"], ["/sessions", "Session clock", "What's open now"], ["/clash", "Candle Clash", "Higher or lower?"], ["/tracker", "Eval tracker", "Prop firm evals"], ["/learn/", "Free course", "12 short lessons"]];
+    var REST = [["/journal", "Trade journal", "See what works"], ["/replay", "Replay simulator", "Practise on old charts"], ["/sessions", "Session clock", "What's open now"], ["/clash", "Candle Clash", "Higher or lower?"], ["/tracker", "Eval tracker", "Prop firm evals"], ["/learn/", "Free course", "Lessons, charts and quizzes"]];
     caretFor(toolsLink);
     var toolsMenu = makeMenu(toolsLink, "mega-tools",
       '<div class="mt-feat">' + FEAT.map(function (f) {

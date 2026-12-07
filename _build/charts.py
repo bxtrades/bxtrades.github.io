@@ -74,51 +74,81 @@ class Frame:
 COLS = {"g": "g", "r": "r", "ink": "k", "k": "k", "hi": "h", "h": "h", "m": "m"}
 
 
+def overlay(sp, cs, f, n, parts):
+    """Zones, lines, path, notes and vertical markers for a candle chart."""
+    o = []
+    if "zones" in parts:
+        for z in sp.get("zones", []):
+            ya, yb = f.y(ref(z["y1"], cs)), f.y(ref(z["y2"], cs))
+            xa = f.x(z.get("from", 0)) - f.w / n / 2
+            xb = f.x(z.get("to", n - 1)) + f.w / n / 2
+            top, hh = min(ya, yb), abs(yb - ya)
+            o.append(f'<rect class="zone {COLS[z.get("c","hi")]}" x="{xa:.1f}" y="{top:.1f}" width="{xb - xa:.1f}" height="{max(hh, 2):.1f}"/>')
+            if z.get("label"):
+                lx = f.x(z["lx"]) - f.w / n / 2 if "lx" in z else xa
+                o.append(f'<text class="zl {COLS[z.get("c","hi")]}" x="{lx + 6:.1f}" y="{top + 14:.1f}">{esc(z["label"])}</text>')
+    if "lines" in parts:
+        for ln in sp.get("lines", []):
+            yy = f.y(ref(ln["y"], cs))
+            xa = f.x(ln.get("from", 0)) - f.w / n / 2
+            xb = f.x(ln.get("to", n - 1)) + f.w / n / 2
+            c = COLS[ln.get("c", "ink")]
+            dash = ' stroke-dasharray="7 5"' if ln.get("dash", True) else ""
+            o.append(f'<line class="ln {c}" x1="{xa:.1f}" y1="{yy:.1f}" x2="{xb:.1f}" y2="{yy:.1f}"{dash}/>')
+            if ln.get("label"):
+                o.append(f'<text class="ll {c}" x="{xb + 6:.1f}" y="{yy + 4:.1f}">{esc(ln["label"])}</text>')
+    if "path" in parts:
+        for pth in sp.get("path", []):
+            pts = " ".join(f"{f.x(p['i']):.1f},{f.y(ref(p.get('y', {'i': p['i'], 'at': p.get('at', 'close')}), cs)):.1f}" for p in pth["pts"])
+            o.append(f'<polyline class="pth {COLS[pth.get("c","ink")]}" points="{pts}"/>')
+    if "notes" in parts:
+        for nt in sp.get("notes", []):
+            i = nt["i"]
+            at = nt.get("at", "high")
+            py = f.y(ref(nt.get("y", {"i": i, "at": at}), cs))
+            above = nt.get("pos", "above" if at in ("high", "close", "open") else "below") == "above"
+            dy = nt.get("dy", 26)
+            ty = py - dy if above else py + dy + 10
+            x = f.x(i) + nt.get("dx", 0)
+            c = COLS[nt.get("c", "ink")]
+            if nt.get("arrow", True):
+                ay1, ay2 = (ty + 5, py - 5) if above else (ty - 14, py + 5)
+                o.append(f'<line class="ar {c}" x1="{x:.1f}" y1="{ay1:.1f}" x2="{f.x(i):.1f}" y2="{ay2:.1f}"/>')
+            o.append(f'<text class="nt {c}" x="{x:.1f}" y="{ty:.1f}" text-anchor="{nt.get("anchor", "middle")}">{esc(nt["text"])}</text>')
+    if "vlines" in parts:
+        for v in sp.get("vlines", []):
+            x = f.x(v["i"])
+            o.append(f'<line class="vl {COLS[v.get("c","m")]}" x1="{x:.1f}" y1="{f.y0:.1f}" x2="{x:.1f}" y2="{f.y0 + f.h:.1f}" stroke-dasharray="4 4"/>')
+            o.append(f'<text class="vt {COLS[v.get("c","m")]}" x="{x + 5:.1f}" y="{f.y0 + 12:.1f}">{esc(v["label"])}</text>')
+    return o
+
+
 def draw_candles(spec, x0, y0, w, h, label_room=True):
     cs = gen_candles(spec)
     n = len(cs)
+    rv = spec.get("reveal", {})
     prices = [p for c in cs if c for p in c[1:3]]
-    for ln in spec.get("lines", []):
-        prices.append(ref(ln["y"], cs))
-    for z in spec.get("zones", []):
-        prices += [ref(z["y1"], cs), ref(z["y2"], cs)]
+    for sp in (spec, rv):
+        for ln in sp.get("lines", []):
+            prices.append(ref(ln["y"], cs))
+        for z in sp.get("zones", []):
+            prices += [ref(z["y1"], cs), ref(z["y2"], cs)]
     lo, hi = min(prices), max(prices)
     span = (hi - lo) or 1
     lo -= span * 0.12
     hi += span * 0.14
-    labs = [len(str(ln.get("label", ""))) for ln in spec.get("lines", []) if ln.get("label") and ln.get("to", n - 1) >= n - 2]
+    labs = [len(str(ln.get("label", ""))) for sp in (spec, rv) for ln in sp.get("lines", []) if ln.get("label") and ln.get("to", n - 1) >= n - 2]
     pr = (max(labs) * 7.8 + 16) if labs else 12
     f = Frame(x0 + PAD_L, y0 + PAD_T, w - PAD_L - pr, h - PAD_T - PAD_B, lo, hi, n)
-    o = []
+    o = [f'<g class="meta" data-x0="{f.x0:.2f}" data-w="{f.w:.2f}" data-n="{n}" data-y0="{f.y0:.2f}" data-h="{f.h:.2f}" data-lo="{lo:.4f}" data-hi="{hi:.4f}"></g>']
     if spec.get("title"):
         o.append(f'<text class="tt" x="{x0 + PAD_L}" y="{y0 + 15}">{esc(spec["title"])}</text>')
-    # session / time bands
     for b in spec.get("bands", []):
         xa, xb = f.x(b["from"]) - f.w / n / 2, f.x(b["to"]) + f.w / n / 2
         o.append(f'<rect class="band {COLS.get(b.get("c","m"),"m")}" x="{xa:.1f}" y="{f.y0:.1f}" width="{xb - xa:.1f}" height="{f.h:.1f}"/>')
         by = f.y0 + 14 if spec.get("band_top") else f.y0 + f.h + 17
         o.append(f'<text class="bl" x="{(xa + xb) / 2:.1f}" y="{by:.1f}" text-anchor="middle">{esc(b["label"])}</text>')
-    # zones
-    for z in spec.get("zones", []):
-        ya, yb = f.y(ref(z["y1"], cs)), f.y(ref(z["y2"], cs))
-        xa = f.x(z.get("from", 0)) - f.w / n / 2
-        xb = f.x(z.get("to", n - 1)) + f.w / n / 2
-        top, hh = min(ya, yb), abs(yb - ya)
-        o.append(f'<rect class="zone {COLS[z.get("c","hi")]}" x="{xa:.1f}" y="{top:.1f}" width="{xb - xa:.1f}" height="{max(hh, 2):.1f}"/>')
-        if z.get("label"):
-            lx = f.x(z["lx"]) - f.w / n / 2 if "lx" in z else xa
-            o.append(f'<text class="zl {COLS[z.get("c","hi")]}" x="{lx + 6:.1f}" y="{top + 14:.1f}">{esc(z["label"])}</text>')
-    # horizontal lines
-    for ln in spec.get("lines", []):
-        yy = f.y(ref(ln["y"], cs))
-        xa = f.x(ln.get("from", 0)) - f.w / n / 2
-        xb = f.x(ln.get("to", n - 1)) + f.w / n / 2
-        c = COLS[ln.get("c", "ink")]
-        dash = ' stroke-dasharray="7 5"' if ln.get("dash", True) else ""
-        o.append(f'<line class="ln {c}" x1="{xa:.1f}" y1="{yy:.1f}" x2="{xb:.1f}" y2="{yy:.1f}"{dash}/>')
-        if ln.get("label"):
-            o.append(f'<text class="ll {c}" x="{xb + 6:.1f}" y="{yy + 4:.1f}">{esc(ln["label"])}</text>')
-    # candles
+    o += overlay(spec, cs, f, n, ("zones", "lines"))
     cw = max(2.5, f.w / n * spec.get("cwf", 0.62))
     for i, cnd in enumerate(cs):
         if not cnd:
@@ -130,37 +160,16 @@ def draw_candles(spec, x0, y0, w, h, label_room=True):
         x = f.x(i)
         top = f.y(max(op, cl))
         bh = max(1.5, abs(f.y(op) - f.y(cl)))
-        o.append(f'<g class="{cls}"><line x1="{x:.1f}" y1="{f.y(hi_):.1f}" x2="{x:.1f}" y2="{f.y(lo_):.1f}"/><rect x="{x - cw / 2:.1f}" y="{top:.1f}" width="{cw:.1f}" height="{bh:.1f}"/></g>')
-    # swing path
-    for pth in spec.get("path", []):
-        pts = " ".join(f"{f.x(p['i']):.1f},{f.y(ref(p.get('y', {'i': p['i'], 'at': p.get('at', 'close')}), cs)):.1f}" for p in pth["pts"])
-        o.append(f'<polyline class="pth {COLS[pth.get("c","ink")]}" points="{pts}"/>')
-    # notes (label with a small pointer)
-    for nt in spec.get("notes", []):
-        i = nt["i"]
-        at = nt.get("at", "high")
-        py = f.y(ref(nt.get("y", {"i": i, "at": at}), cs))
-        above = nt.get("pos", "above" if at in ("high", "close", "open") else "below") == "above"
-        dy = nt.get("dy", 26)
-        ty = py - dy if above else py + dy + 10
-        x = f.x(i) + nt.get("dx", 0)
-        c = COLS[nt.get("c", "ink")]
-        if nt.get("arrow", True):
-            ay1, ay2 = (ty + 5, py - 5) if above else (ty - 14, py + 5)
-            o.append(f'<line class="ar {c}" x1="{x:.1f}" y1="{ay1:.1f}" x2="{f.x(i):.1f}" y2="{ay2:.1f}"/>')
-        anchor = nt.get("anchor", "middle")
-        o.append(f'<text class="nt {c}" x="{x:.1f}" y="{ty:.1f}" text-anchor="{anchor}">{esc(nt["text"])}</text>')
-    # vertical markers
-    for v in spec.get("vlines", []):
-        x = f.x(v["i"])
-        o.append(f'<line class="vl {COLS[v.get("c","m")]}" x1="{x:.1f}" y1="{f.y0:.1f}" x2="{x:.1f}" y2="{f.y0 + f.h:.1f}" stroke-dasharray="4 4"/>')
-        o.append(f'<text class="vt {COLS[v.get("c","m")]}" x="{x + 5:.1f}" y="{f.y0 + 12:.1f}">{esc(v["label"])}</text>')
+        o.append(f'<g class="{cls}" data-i="{i}"><line x1="{x:.1f}" y1="{f.y(hi_):.1f}" x2="{x:.1f}" y2="{f.y(lo_):.1f}"/><rect x="{x - cw / 2:.1f}" y="{top:.1f}" width="{cw:.1f}" height="{bh:.1f}"/></g>')
+    o += overlay(spec, cs, f, n, ("path", "notes", "vlines"))
+    if rv:
+        o.append('<g class="rv">' + "".join(overlay(rv, cs, f, n, ("zones", "lines", "path", "notes", "vlines"))) + "</g>")
     return o
 
 
 def draw_line(spec, x0, y0, w, h):
     pts = spec["series"]
-    ys = [p[1] for p in pts]
+    ys = [p[1] for p in pts] + [p[1] for m in spec.get("more", []) for p in m["series"]]
     for ln in spec.get("lines", []):
         ys += [b for a_, b in ln["trail"]] if ln.get("trail") else [ln["y"]]
     lo, hi = min(ys), max(ys)
@@ -168,7 +177,7 @@ def draw_line(spec, x0, y0, w, h):
     lo -= span * 0.1
     hi += span * 0.12
     xmax = max(p[0] for p in pts)
-    labs = [len(ln["label"]) for ln in spec.get("lines", []) if ln.get("label")]
+    labs = [len(ln["label"]) for ln in spec.get("lines", []) + spec.get("more", []) + [spec] if ln.get("label")]
     pr = (max(labs) * 7.8 + 16) if labs else 16
     f = Frame(x0 + PAD_L, y0 + PAD_T, w - PAD_L - pr, h - PAD_T - PAD_B, lo, hi, 1)
     X = lambda v: f.x0 + v / xmax * f.w
@@ -188,7 +197,14 @@ def draw_line(spec, x0, y0, w, h):
         if ln.get("label"):
             o.append(f'<text class="ll {c}" x="{f.x0 + f.w + 6:.1f}" y="{yy + 4:.1f}">{esc(ln["label"])}</text>')
     pl = " ".join(f"{X(a):.1f},{f.y(b):.1f}" for a, b in pts)
-    o.append(f'<polyline class="series" points="{pl}"/>')
+    o.append(f'<polyline class="series{" " + COLS[spec["c"]] if spec.get("c") else ""}" points="{pl}"/>')
+    if spec.get("label"):
+        o.append(f'<text class="ll {COLS.get(spec.get("c","ink"),"k")}" x="{X(pts[-1][0]) + 8:.1f}" y="{f.y(pts[-1][1]) + 4:.1f}">{esc(spec["label"])}</text>')
+    for m in spec.get("more", []):
+        pl = " ".join(f"{X(a):.1f},{f.y(b):.1f}" for a, b in m["series"])
+        o.append(f'<polyline class="series {COLS[m.get("c","ink")]}" points="{pl}"/>')
+        if m.get("label"):
+            o.append(f'<text class="ll {COLS[m.get("c","ink")]}" x="{X(m["series"][-1][0]) + 8:.1f}" y="{f.y(m["series"][-1][1]) + 4:.1f}">{esc(m["label"])}</text>')
     for nt in spec.get("notes", []):
         a, b = nt["at"]
         x, y = X(a), f.y(b)

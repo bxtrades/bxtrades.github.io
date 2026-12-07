@@ -76,3 +76,65 @@
   });
   if (load().done[id]) { doneMsg.hidden = false; doneMsg.textContent = "✓ You've done this lesson. You can still take the quiz again."; }
 })();
+
+// Practice drills: click a candle, click a price level, or pick an answer.
+(function () {
+  document.querySelectorAll(".dr").forEach(function (dr) {
+    var type = dr.dataset.type, ans = dr.dataset.ans.split(",").map(Number), tries = 0, done = false;
+    var f = dr.querySelector(".dr-f"), ex = dr.querySelector(".dr-ex"), show = dr.querySelector(".dr-show"), hint = dr.querySelector(".dr-hint").textContent;
+    var svg = dr.querySelector("svg"), meta = svg && svg.querySelector(".meta");
+    function solve(byUser) {
+      done = true; dr.classList.add("solved"); ex.hidden = false; show.hidden = true;
+      f.className = "dr-f " + (byUser ? "ok" : "");
+      f.textContent = byUser ? "✓ Right" + (tries ? "" : " first time") + "!" : "Here's the answer:";
+      if (type === "candle" && svg) ans.forEach(function (i) { var g = svg.querySelector('g[data-i="' + i + '"]'); if (g) g.classList.add("ans"); });
+      if (type === "choice") dr.querySelectorAll(".dr-os .qz-o").forEach(function (b) { if (+b.dataset.i === ans[0]) b.classList.add("is-right"); b.setAttribute("aria-disabled", "true"); });
+      if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "drill-" + (byUser ? "solved" : "shown") + "-" + (document.querySelector("main.lesson") || {}).dataset.id, title: "Course drill", event: true });
+    }
+    function wrong(msg) {
+      tries++;
+      f.className = "dr-f bad";
+      f.textContent = (msg || "Not quite.") + " Hint: " + hint;
+      if (tries >= 2) show.hidden = false;
+    }
+    show.addEventListener("click", function () { solve(false); });
+    if (type === "choice") {
+      dr.querySelectorAll(".dr-os .qz-o").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (done || b.classList.contains("is-wrong")) return;
+          if (+b.dataset.i === ans[0]) { b.classList.add("is-right"); solve(true); } else { b.classList.add("is-wrong"); wrong(); }
+        });
+      });
+      return;
+    }
+    if (!svg || !meta) return;
+    var M = { x0: +meta.dataset.x0, w: +meta.dataset.w, n: +meta.dataset.n, y0: +meta.dataset.y0, h: +meta.dataset.h, lo: +meta.dataset.lo, hi: +meta.dataset.hi };
+    var NS = "http://www.w3.org/2000/svg", hot = null, pick = null;
+    function pt(e) { var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+    function idx(p) { return Math.max(0, Math.min(M.n - 1, Math.floor((p.x - M.x0) / (M.w / M.n)))); }
+    function price(p) { return M.hi - (p.y - M.y0) / M.h * (M.hi - M.lo); }
+    svg.classList.add("dr-svg");
+    svg.addEventListener("pointermove", function (e) {
+      if (done || type !== "candle") return;
+      var g = svg.querySelector('g[data-i="' + idx(pt(e)) + '"]');
+      if (hot && hot !== g) hot.classList.remove("hot");
+      if (g) { g.classList.add("hot"); hot = g; }
+    });
+    svg.addEventListener("pointerleave", function () { if (hot) hot.classList.remove("hot"); });
+    svg.addEventListener("click", function (e) {
+      if (done) return;
+      var p = pt(e);
+      if (type === "candle") {
+        var i = idx(p), g = svg.querySelector('g[data-i="' + i + '"]');
+        svg.querySelectorAll("g.picked").forEach(function (x) { x.classList.remove("picked"); });
+        if (g) g.classList.add("picked");
+        if (ans.indexOf(i) > -1) solve(true); else wrong();
+      } else {
+        var y = Math.max(M.y0, Math.min(M.y0 + M.h, p.y)), pr = price({ y: y });
+        if (!pick) { pick = document.createElementNS(NS, "line"); pick.setAttribute("class", "pick"); svg.appendChild(pick); }
+        pick.setAttribute("x1", M.x0); pick.setAttribute("x2", M.x0 + M.w); pick.setAttribute("y1", y); pick.setAttribute("y2", y);
+        if (pr >= ans[0] && pr <= ans[1]) solve(true); else wrong(pr > ans[1] ? "A bit too high." : "A bit too low.");
+      }
+    });
+  });
+})();

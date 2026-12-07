@@ -213,3 +213,35 @@
 .l-ex{border-left:4px solid var(--hi);background:var(--card);padding:.7rem 1rem;margin:.6rem 0 1.2rem}
 .l-ex p:last-child{margin-bottom:0}
 .l-tabwrap{overflow-x:auto}
+
+/* ---------- Practice drills ---------- */
+.dr{margin:3rem 0 0;border-top:1.5px solid var(--ink);padding-top:1.5rem;max-width:44rem}
+.dr h2{font-family:var(--serif);font-size:1.6rem;margin:0 0 .4rem}
+.dr-task{font-weight:600;font-size:1.05rem;margin:0 0 .2rem}
+.dr-how{font-size:.88rem;margin:0 0 .4rem}
+.dr .ch{margin:.6rem 0 .8rem}
+.dr-svg{cursor:crosshair;touch-action:manipulation}
+.dr-svg g.hot rect,.dr-svg g.hot line{stroke:var(--ink);stroke-width:2.4}
+.dr-svg g.picked rect{stroke:var(--ink);stroke-width:3}
+.dr-svg g.ans rect{stroke:var(--ink);stroke-width:3}
+.dr-svg g.ans line{stroke-width:3}
+.dr-svg .pick{stroke:var(--ink);stroke-width:2;stroke-dasharray:2 4}
+.dr .rv{display:none}
+.dr.solved .rv{display:inline}
+.dr.solved .dr-svg{cursor:default}
+.dr-os{display:flex;flex-direction:column;gap:.5rem;margin:.6rem 0}
+.dr-os .qz-o{text-align:left}
+.dr-f{font-weight:600;min-height:1.3em;margin:.4rem 0}
+.dr-f.ok{color:var(--green)} .dr-f.bad{color:var(--red);font-weight:500}
+.dr-ex{border-left:4px solid var(--green);background:var(--card);padding:.6rem .9rem;margin:.4rem 0}
+.dr-ex p{margin:0}
+.dr-hint{display:none!important}
+.dr-show{font:inherit;font-weight:600;background:none;border:1.5px solid var(--ink);padding:.45rem .8rem;cursor:pointer;color:var(--ink);margin-top:.3rem}
+
+/* Lessons without a video yet */
+.l-novid{display:flex;flex-direction:column;justify-content:flex-end;gap:.3rem;aspect-ratio:9/12;padding:1.1rem;background:var(--ink);color:var(--paper);box-sizing:border-box}
+.l-novid .nv-k{font:600 .72rem var(--mono);text-transform:uppercase;letter-spacing:.1em;opacity:.7;margin-bottom:auto}
+.l-novid .nv-n{align-self:flex-start;font:700 2.6rem/1 var(--mono);background:var(--hi);color:var(--on-hi);padding:.3rem .55rem}
+.l-novid .nv-t{font:700 1.35rem/1.15 var(--serif);margin-top:.6rem}
+.l-novid .nv-s{font:500 .75rem var(--mono);opacity:.7}
+@media (max-width:700px){.l-novid{aspect-ratio:auto;min-height:8rem}}

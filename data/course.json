@@ -306,7 +306,64 @@
        "Doji",
        "A candle with almost no body. Buyers and sellers ended up even."
       ]
-     ]
+     ],
+     "drill": {
+      "type": "candle",
+      "task": "Click the candle with the longest top wick.",
+      "answer": [
+       6
+      ],
+      "hint": "Look for a thin line sticking up a long way above a small body.",
+      "explain": "That long wick shows price got all the way up there, but sellers pushed it back down before the candle closed.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         100
+        ],
+        [
+         5,
+         106
+        ],
+        [
+         6,
+         106.4
+        ],
+        [
+         7,
+         105
+        ],
+        [
+         12,
+         100
+        ]
+       ],
+       "n": 13,
+       "seed": 81,
+       "noise": 0.6,
+       "wick": 0.6,
+       "set": {
+        "6": [
+         106,
+         113,
+         105.6,
+         106.4
+        ]
+       },
+       "reveal": {
+        "notes": [
+         {
+          "i": 6,
+          "at": "high",
+          "text": "Sellers pushed it back down",
+          "c": "r",
+          "dy": 12,
+          "dx": 90
+         }
+        ]
+       }
+      }
+     }
     },
     {
      "id": "how-the-market-moves",
@@ -532,7 +589,56 @@
        "Volatility",
        "How much and how fast price moves."
       ]
-     ]
+     ],
+     "drill": {
+      "type": "candle",
+      "task": "Big news came out during one of these candles. Click it.",
+      "answer": [
+       13
+      ],
+      "hint": "News makes lots of people act at once. Look for the candle that's much bigger than the rest.",
+      "explain": "The market was quiet while everyone waited, then the news landed and price jumped in one candle.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         100
+        ],
+        [
+         12,
+         101
+        ],
+        [
+         13,
+         108.2
+        ],
+        [
+         20,
+         109
+        ]
+       ],
+       "n": 21,
+       "seed": 82,
+       "noise": 0.5,
+       "wick": 0.5,
+       "set": {
+        "13": [
+         101,
+         108.6,
+         100.6,
+         108.2
+        ]
+       },
+       "reveal": {
+        "vlines": [
+         {
+          "i": 13,
+          "label": "News"
+         }
+        ]
+       }
+      }
+     }
     },
     {
      "id": "timeframes",
@@ -760,7 +866,66 @@
        "Bias",
        "Which way you expect price to go, based on the bigger picture."
       ]
-     ]
+     ],
+     "drill": {
+      "type": "candle",
+      "task": "The daily chart is in an uptrend. On this 1-hour chart, click a candle where a trend trader would look to buy.",
+      "answer": [
+       11,
+       12,
+       13
+      ],
+      "hint": "Trend traders buy the dips, not the tops. Look for where price pulls back to support.",
+      "explain": "Price dipped back to support and bounced. Buying the dip in the direction of the bigger trend is the classic top-down entry.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         100
+        ],
+        [
+         6,
+         108
+        ],
+        [
+         11,
+         103.4
+        ],
+        [
+         12,
+         103.2
+        ],
+        [
+         13,
+         104.5
+        ],
+        [
+         22,
+         112
+        ]
+       ],
+       "n": 23,
+       "seed": 83,
+       "noise": 0.6,
+       "lines": [
+        {
+         "y": 102.5,
+         "label": "Support",
+         "c": "g"
+        }
+       ],
+       "reveal": {
+        "notes": [
+         {
+          "i": 12,
+          "at": "low",
+          "text": "Buy the dip at support",
+          "c": "g"
+         }
+        ]
+       }
+      }
+     }
     },
     {
      "id": "trends-and-ranges",
@@ -1236,7 +1401,106 @@
        "Range",
        "Price moving sideways between a ceiling and a floor."
       ]
-     ]
+     ],
+     "drill": {
+      "type": "candle",
+      "task": "This is an uptrend. Click the most recent higher low.",
+      "answer": [
+       20,
+       21,
+       22
+      ],
+      "hint": "A higher low is a dip that stops above the dip before it. Find the last one on the right.",
+      "explain": "That's the last higher low. If price ever closes below it, the uptrend is in trouble.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         100
+        ],
+        [
+         4,
+         108
+        ],
+        [
+         7,
+         104
+        ],
+        [
+         11,
+         114
+        ],
+        [
+         14,
+         109
+        ],
+        [
+         18,
+         120
+        ],
+        [
+         21,
+         115
+        ],
+        [
+         25,
+         126
+        ]
+       ],
+       "n": 26,
+       "seed": 11,
+       "noise": 0.5,
+       "reveal": {
+        "notes": [
+         {
+          "i": 21,
+          "at": "low",
+          "text": "Last higher low",
+          "c": "g"
+         }
+        ],
+        "path": [
+         {
+          "pts": [
+           {
+            "i": 0,
+            "at": "low"
+           },
+           {
+            "i": 4,
+            "at": "high"
+           },
+           {
+            "i": 7,
+            "at": "low"
+           },
+           {
+            "i": 11,
+            "at": "high"
+           },
+           {
+            "i": 14,
+            "at": "low"
+           },
+           {
+            "i": 18,
+            "at": "high"
+           },
+           {
+            "i": 21,
+            "at": "low"
+           },
+           {
+            "i": 25,
+            "at": "high"
+           }
+          ],
+          "c": "g"
+         }
+        ]
+       }
+      }
+     }
     },
     {
      "id": "support-and-resistance",
@@ -1464,7 +1728,62 @@
        "Retest",
        "Price coming back to a level it just broke, before carrying on."
       ]
-     ]
+     ],
+     "drill": {
+      "type": "level",
+      "task": "Click on the chart where the resistance level is.",
+      "answer": [
+       108.3,
+       110.7
+      ],
+      "hint": "Resistance is a ceiling. Where has price turned down more than once?",
+      "explain": "Price turned down from the same area three times. That's resistance.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         100
+        ],
+        [
+         4,
+         109.2
+        ],
+        [
+         8,
+         103
+        ],
+        [
+         12,
+         109.4
+        ],
+        [
+         16,
+         104
+        ],
+        [
+         20,
+         109.1
+        ],
+        [
+         24,
+         102
+        ]
+       ],
+       "n": 25,
+       "seed": 85,
+       "noise": 0.5,
+       "reveal": {
+        "zones": [
+         {
+          "y1": 108.6,
+          "y2": 110.3,
+          "c": "r",
+          "label": "Resistance"
+         }
+        ]
+       }
+      }
+     }
     }
    ]
   },
@@ -1759,7 +2078,107 @@
        "Draw on liquidity",
        "The pool of orders price seems to be heading for next."
       ]
-     ]
+     ],
+     "drill": {
+      "type": "candle",
+      "task": "Click the candle that swept the stop losses below the equal lows.",
+      "answer": [
+       20
+      ],
+      "hint": "Look for a candle that pokes below the lows, then closes back up.",
+      "explain": "It dipped below the equal lows, triggered the stops waiting there, then closed back up. Price then rallied.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         110
+        ],
+        [
+         4,
+         101
+        ],
+        [
+         8,
+         106
+        ],
+        [
+         12,
+         100.9
+        ],
+        [
+         16,
+         105
+        ],
+        [
+         19,
+         102
+        ],
+        [
+         20,
+         102.4
+        ],
+        [
+         27,
+         111
+        ]
+       ],
+       "n": 28,
+       "seed": 86,
+       "noise": 0.5,
+       "wick": 0.5,
+       "set": {
+        "4": [
+         102.2,
+         102.6,
+         100.6,
+         101
+        ],
+        "12": [
+         101.8,
+         102.2,
+         100.65,
+         100.9
+        ],
+        "20": [
+         102,
+         102.6,
+         98,
+         102.4
+        ]
+       },
+       "reveal": {
+        "zones": [
+         {
+          "y1": 98.6,
+          "y2": 100.4,
+          "from": 0,
+          "to": 20,
+          "c": "r",
+          "label": "Stop losses were here"
+         }
+        ],
+        "notes": [
+         {
+          "i": 20,
+          "at": "low",
+          "text": "Sweep",
+          "c": "r",
+          "dy": 8,
+          "arrow": false
+         }
+        ]
+       },
+       "lines": [
+        {
+         "y": 100.6,
+         "from": 4,
+         "to": 19,
+         "label": "Equal lows",
+         "c": "k"
+        }
+       ]
+      }
+     }
     },
     {
      "id": "break-of-structure",
@@ -2131,7 +2550,76 @@
        "Swing high / low",
        "A clear peak or dip on the chart."
       ]
-     ]
+     ],
+     "drill": {
+      "type": "candle",
+      "task": "Click the first candle that closes above the last high: the break of structure.",
+      "answer": [
+       11
+      ],
+      "hint": "A wick poking above doesn't count. You need a candle whose body closes above the dashed line.",
+      "explain": "That candle closed above the last high, so the uptrend is confirmed. That's the BOS.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         100
+        ],
+        [
+         4,
+         107.9
+        ],
+        [
+         7,
+         104
+        ],
+        [
+         10,
+         107
+        ],
+        [
+         11,
+         109.5
+        ],
+        [
+         15,
+         114
+        ]
+       ],
+       "n": 16,
+       "seed": 87,
+       "noise": 0.4,
+       "wick": 0.4,
+       "set": {
+        "4": [
+         106.8,
+         108.4,
+         106.4,
+         107.9
+        ]
+       },
+       "lines": [
+        {
+         "y": 108.4,
+         "from": 4,
+         "to": 15,
+         "label": "Last high",
+         "c": "k"
+        }
+       ],
+       "reveal": {
+        "notes": [
+         {
+          "i": 11,
+          "at": "high",
+          "text": "BOS",
+          "c": "g",
+          "dy": 14
+         }
+        ]
+       }
+      }
+     }
     },
     {
      "id": "fair-value-gaps",
@@ -2478,7 +2966,77 @@
        "Filling the gap",
        "Price coming back into the gap. Also called rebalancing."
       ]
-     ]
+     ],
+     "drill": {
+      "type": "candle",
+      "task": "Click the big middle candle that created the fair value gap.",
+      "answer": [
+       9
+      ],
+      "hint": "Find the fastest candle. Then check the wicks of the candles either side don't overlap.",
+      "explain": "That fast candle left a gap between the candle before it and the candle after it. That's the fair value gap.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         100
+        ],
+        [
+         8,
+         104.2
+        ],
+        [
+         9,
+         110.6
+        ],
+        [
+         10,
+         111.6
+        ],
+        [
+         16,
+         115
+        ]
+       ],
+       "n": 17,
+       "seed": 88,
+       "noise": 0.4,
+       "wick": 0.4,
+       "set": {
+        "8": [
+         103.4,
+         104.6,
+         103,
+         104.2
+        ],
+        "9": [
+         104.2,
+         111,
+         104,
+         110.6
+        ],
+        "10": [
+         110.6,
+         112,
+         107.2,
+         111.6
+        ]
+       },
+       "reveal": {
+        "zones": [
+         {
+          "y1": 104.6,
+          "y2": 107.2,
+          "from": 8,
+          "to": 16,
+          "c": "hi",
+          "label": "Fair value gap",
+          "lx": 11
+         }
+        ]
+       }
+      }
+     }
     },
     {
      "id": "trading-sessions",
@@ -2727,7 +3285,128 @@
        "Open",
        "The first minutes of a session, often fast and volatile."
       ]
-     ]
+     ],
+     "drill": {
+      "type": "candle",
+      "task": "Click the candle where London swept the Asia low.",
+      "answer": [
+       9
+      ],
+      "hint": "Look in the London part of the chart for a candle that dips below the Asia low line.",
+      "explain": "Early in London, price dipped below the Asia low, grabbed the stops there, and turned up.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         101
+        ],
+        [
+         3,
+         102
+        ],
+        [
+         6,
+         100
+        ],
+        [
+         8,
+         101
+        ],
+        [
+         9,
+         98.9
+        ],
+        [
+         12,
+         101.5
+        ],
+        [
+         14,
+         101
+        ],
+        [
+         18,
+         107.5
+        ],
+        [
+         21,
+         108
+        ],
+        [
+         23,
+         107.6
+        ]
+       ],
+       "n": 24,
+       "seed": 61,
+       "noise": 0.4,
+       "wick": 0.4,
+       "set": {
+        "3": [
+         101.6,
+         102.5,
+         101.4,
+         102
+        ],
+        "6": [
+         100.6,
+         100.8,
+         99.6,
+         100
+        ],
+        "9": [
+         100.6,
+         100.9,
+         98.6,
+         99
+        ]
+       },
+       "band_top": true,
+       "bands": [
+        {
+         "from": 0,
+         "to": 7,
+         "label": "Asia",
+         "c": "m"
+        },
+        {
+         "from": 8,
+         "to": 13,
+         "label": "London",
+         "c": "hi"
+        },
+        {
+         "from": 14,
+         "to": 20,
+         "label": "New York",
+         "c": "g"
+        }
+       ],
+       "lines": [
+        {
+         "y": 102.5,
+         "label": "Asia high",
+         "c": "m"
+        },
+        {
+         "y": 99.6,
+         "label": "Asia low",
+         "c": "m"
+        }
+       ],
+       "reveal": {
+        "notes": [
+         {
+          "i": 9,
+          "at": "low",
+          "text": "Sweep of the Asia low",
+          "c": "r",
+          "dx": 60
+         }
+        ]
+       }
+      }
+     }
     }
    ]
   },
@@ -2960,7 +3639,81 @@
        "Win rate",
        "The share of your trades that win."
       ]
-     ]
+     ],
+     "drill": {
+      "type": "level",
+      "task": "Your entry is the black line and your stop is the red line. Click where a 1:2 target would go.",
+      "answer": [
+       105.3,
+       106.7
+      ],
+      "hint": "Measure the gap from entry to stop. A 1:2 target is twice that distance above the entry.",
+      "explain": "The stop is 2 points below the entry, so a 1:2 target is 4 points above it.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         100
+        ],
+        [
+         6,
+         103
+        ],
+        [
+         10,
+         101
+        ],
+        [
+         11,
+         102
+        ],
+        [
+         20,
+         103.6
+        ]
+       ],
+       "n": 21,
+       "seed": 90,
+       "noise": 0.4,
+       "wick": 0.4,
+       "lines": [
+        {
+         "y": 102,
+         "from": 11,
+         "to": 20,
+         "label": "Entry",
+         "c": "k"
+        },
+        {
+         "y": 100,
+         "from": 11,
+         "to": 20,
+         "label": "Stop",
+         "c": "r"
+        }
+       ],
+       "reveal": {
+        "zones": [
+         {
+          "y1": 102,
+          "y2": 106,
+          "from": 11,
+          "to": 20,
+          "c": "g"
+         }
+        ],
+        "lines": [
+         {
+          "y": 106,
+          "from": 11,
+          "to": 20,
+          "label": "Target 1:2",
+          "c": "g"
+         }
+        ]
+       }
+      }
+     }
     },
     {
      "id": "leverage",
@@ -3107,7 +3860,19 @@
        "Margin call",
        "When the broker closes your trades because your account is too low."
       ]
-     ]
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "You have £200 and use 1:50 leverage. How big a position can you control?",
+      "options": [
+       "£250",
+       "£2,000",
+       "£10,000"
+      ],
+      "answer": 2,
+      "hint": "Multiply your money by the leverage.",
+      "explain": "£200 × 50 = £10,000. A 1% move against that position costs £100: half your money."
+     }
     },
     {
      "id": "prop-firms-vs-live",
@@ -3373,7 +4138,994 @@
        "Profit split",
        "The share of profit you keep on a funded account."
       ]
-     ]
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "Your eval's max loss trails $2,000 below your highest balance. Your highest balance so far is $51,500. Where is the max loss now?",
+      "options": [
+       "$48,000",
+       "$49,500",
+       "$51,500"
+      ],
+      "answer": 1,
+      "hint": "Start from the highest balance, not the starting balance.",
+      "explain": "$51,500 − $2,000 = $49,500. Even though you're in profit, a drop of $2,000 from your best point would fail the account.",
+      "chart": {
+       "type": "line",
+       "h": 230,
+       "series": [
+        [
+         0,
+         50000
+        ],
+        [
+         1,
+         50600
+        ],
+        [
+         2,
+         51500
+        ],
+        [
+         3,
+         51000
+        ],
+        [
+         4,
+         50700
+        ]
+       ],
+       "notes": [
+        {
+         "at": [
+          2,
+          51500
+         ],
+         "text": "Highest: $51,500",
+         "c": "g"
+        },
+        {
+         "at": [
+          4,
+          50700
+         ],
+         "text": "Now",
+         "c": "k",
+         "anchor": "end",
+         "pos": "below"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "psychology",
+   "title": "Trading psychology",
+   "blurb": "How to stop getting in your own way.",
+   "lessons": [
+    {
+     "id": "revenge-trading",
+     "title": "Revenge trading",
+     "idea": "Revenge trading is jumping straight back in after a loss to win the money back, usually bigger and without a proper setup.",
+     "picture": "It's like losing a game of pool, then betting double on the next one while you're still annoyed. You're playing angry, not playing well.",
+     "why": "One bad trade rarely blows an account. A bad trade followed by three angry ones often does. Learning to stop after a loss is one of the most valuable skills in trading.",
+     "sections": [
+      {
+       "h": "How one loss turns into five",
+       "p": [
+        "Two traders start with £1,000, risking £10 a trade. Both lose their first trade. One takes a break and carries on with their plan. The other doubles their size to win it back, loses, doubles again, and keeps going.",
+        "Same market, same first loss. The difference is what happened next."
+       ],
+       "chart": {
+        "type": "line",
+        "h": 260,
+        "title": "Two traders after the same loss",
+        "series": [
+         [
+          0,
+          1000
+         ],
+         [
+          1,
+          990
+         ],
+         [
+          2,
+          990
+         ],
+         [
+          3,
+          1010
+         ],
+         [
+          4,
+          1000
+         ],
+         [
+          5,
+          1020
+         ],
+         [
+          6,
+          1030
+         ]
+        ],
+        "c": "g",
+        "label": "Took a break",
+        "more": [
+         {
+          "series": [
+           [
+            0,
+            1000
+           ],
+           [
+            1,
+            990
+           ],
+           [
+            2,
+            970
+           ],
+           [
+            3,
+            930
+           ],
+           [
+            4,
+            850
+           ],
+           [
+            5,
+            870
+           ],
+           [
+            6,
+            830
+           ]
+          ],
+          "c": "r",
+          "label": "Revenge traded"
+         }
+        ],
+        "notes": [
+         {
+          "at": [
+           1,
+           990
+          ],
+          "text": "Same first loss",
+          "c": "k",
+          "pos": "above"
+         }
+        ]
+       },
+       "cap": "The calm trader is up £30. The revenge trader is down £170, from the same starting loss."
+      },
+      {
+       "h": "Spot the warning signs",
+       "p": [
+        "Revenge trading rarely feels like revenge in the moment. It feels like being sure. These are the signs to watch for:"
+       ],
+       "table": {
+        "head": [
+         "What you do",
+         "What it sounds like in your head"
+        ],
+        "rows": [
+         [
+          "Make your trade bigger",
+          "I'll get it all back in one go."
+         ],
+         [
+          "Skip your checklist",
+          "This one's obvious, I don't need to check."
+         ],
+         [
+          "Trade straight after a loss",
+          "I just need to get back to even."
+         ],
+         [
+          "Move your stop further away",
+          "It'll come back, just give it room."
+         ]
+        ]
+       }
+      },
+      {
+       "h": "Build a circuit breaker",
+       "p": [
+        "A fuse box cuts the power before a fault burns the house down. A trading circuit breaker does the same for your account.",
+        "Set it before you start trading, while you're calm: for example, stop for the day after 2 losses or after losing 2% of your account. And after any loss, stand up and walk away for 15 minutes before the next trade."
+       ]
+      }
+     ],
+     "steps": [
+      "After a loss, step away from the screen for 15 minutes.",
+      "Write down what happened in your journal.",
+      "Before the next trade, check it's on your plan, at your normal size.",
+      "Hit your daily loss limit? You're done for the day."
+     ],
+     "mistake": "Thinking you need to make it back today. The market doesn't know, or care, what you lost.",
+     "words": [
+      [
+       "Revenge trading",
+       "Trading to win back a loss straight away, usually bigger and less careful."
+      ],
+      [
+       "Tilt",
+       "Trading emotionally after a loss. A word borrowed from poker."
+      ],
+      [
+       "Daily loss limit",
+       "A point where you stop trading for the day, set before you start."
+      ]
+     ],
+     "points": [
+      "After a loss, take a break before the next trade.",
+      "Never increase your size to win money back.",
+      "Set a daily loss limit while you're calm, and stick to it."
+     ],
+     "try": [
+      "/journal",
+      "Log your trades, and how you felt, in the journal"
+     ],
+     "quiz": [
+      {
+       "q": "What is revenge trading?",
+       "a": [
+        "Jumping back in to win back a loss straight away",
+        "Trading in the direction of the trend",
+        "Trading after big news"
+       ],
+       "c": 0
+      },
+      {
+       "q": "You've just lost a trade and you're angry. What's best?",
+       "a": [
+        "Take a short break",
+        "Double your size",
+        "Take the next setup you see"
+       ],
+       "c": 0
+      },
+      {
+       "q": "A daily loss limit is…",
+       "a": [
+        "a point where you stop trading for the day",
+        "the biggest win you're allowed",
+        "a fee your broker charges"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "You're risking £10 a trade. You've just lost twice in a row and you're annoyed. A setup that's not quite on your checklist appears. What do you do?",
+      "options": [
+       "Take it at £20 to win back both losses",
+       "Take it at £10, it's close enough",
+       "Skip it and take a break"
+      ],
+      "answer": 2,
+      "hint": "Two things are wrong here: how you feel, and the setup itself.",
+      "explain": "It's not on your plan, and you're trading angry. Taking a break is the trade that protects your account."
+     }
+    },
+    {
+     "id": "fomo-and-overtrading",
+     "title": "FOMO and overtrading",
+     "idea": "FOMO, the fear of missing out, is chasing a move because you're scared of missing it. Overtrading is taking trades just to be in one.",
+     "picture": "It's like running for a bus that's already pulling away. Sometimes you catch it, but usually you just end up out of breath. Another bus always comes.",
+     "why": "Trades taken out of FOMO are usually late, badly placed and too big. Fewer, better trades tend to beat lots of average ones.",
+     "sections": [
+      {
+       "h": "What chasing looks like",
+       "p": [
+        "The good entry was early, when price pulled back to a level. The trader who waited for it had a small stop and a clear plan.",
+        "The FOMO trader saw a few big green candles, panicked about missing out, and bought near the top. Their stop had to go much further away, and the normal pullback stopped them out."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          4,
+          101.5
+         ],
+         [
+          5,
+          100.6
+         ],
+         [
+          10,
+          109
+         ],
+         [
+          11,
+          109.4
+         ],
+         [
+          15,
+          104.4
+         ],
+         [
+          22,
+          112
+         ]
+        ],
+        "n": 23,
+        "seed": 95,
+        "noise": 0.5,
+        "wick": 0.5,
+        "notes": [
+         {
+          "i": 5,
+          "at": "low",
+          "text": "Planned entry",
+          "c": "g"
+         },
+         {
+          "i": 11,
+          "at": "high",
+          "text": "FOMO entry",
+          "c": "r"
+         },
+         {
+          "i": 15,
+          "at": "low",
+          "text": "Normal pullback: stopped out",
+          "c": "r"
+         }
+        ]
+       },
+       "cap": "The move was real. The entry was just too late."
+      },
+      {
+       "h": "More trades, more costs",
+       "p": [
+        "Every trade costs something: the spread, and often a fee. One trade's cost is tiny. Twenty a day adds up fast, and the extra trades are usually the weakest ones."
+       ],
+       "chart": {
+        "type": "bars",
+        "h": 240,
+        "unit": "£",
+        "title": "Example: £2 in costs per trade, over one day",
+        "bars": [
+         [
+          "2 trades",
+          4,
+          "g"
+         ],
+         [
+          "10 trades",
+          20,
+          "k"
+         ],
+         [
+          "25 trades",
+          50,
+          "r"
+         ]
+        ]
+       },
+       "cap": "The costs grow with every trade, whether it wins or loses."
+      },
+      {
+       "h": "There's always another bus",
+       "p": [
+        "Missing a move costs you nothing. A bad trade costs you money. That's worth remembering when you feel the urge to chase.",
+        "Two simple rules help: set a maximum number of trades per day, and only take setups that tick every box on your checklist. When you do miss a good move, write it in your journal as missed and move on."
+       ]
+      }
+     ],
+     "steps": [
+      "Ask yourself: is this on my plan, or am I scared of missing it?",
+      "If price has already moved a long way, wait for a pullback or skip it.",
+      "Set a maximum number of trades per day.",
+      "Log missed trades too, so you can see you were fine without them."
+     ],
+     "mistake": "Buying after a big move has already happened, with your stop miles away.",
+     "words": [
+      [
+       "FOMO",
+       "Fear of missing out: chasing a move because you don't want to miss it."
+      ],
+      [
+       "Overtrading",
+       "Taking more trades than your plan allows, often out of boredom."
+      ],
+      [
+       "A+ setup",
+       "A trade that ticks every box on your checklist."
+      ]
+     ],
+     "points": [
+      "Missing a move is free. Chasing one usually isn't.",
+      "If price has already run, wait for a pullback or skip it.",
+      "Fewer, better trades beat lots of average ones."
+     ],
+     "try": [
+      "/journal",
+      "Set up your checklist in the journal"
+     ],
+     "quiz": [
+      {
+       "q": "What does FOMO stand for?",
+       "a": [
+        "Fear of missing out",
+        "Fast order, market open",
+        "First order of the morning"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Price just shot up without you. What's usually best?",
+       "a": [
+        "Wait for a pullback or skip it",
+        "Buy straight away",
+        "Sell because it must come down"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Why can lots of trades hurt your results?",
+       "a": [
+        "Costs add up and the extra trades are usually weaker",
+        "Brokers ban busy traders",
+        "Prices stop moving"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "Price has gone up hard for six candles and you're not in. You feel like you're missing out. What do you do?",
+      "options": [
+       "Buy now before it goes even higher",
+       "Wait for a pullback to a level, or skip it",
+       "Sell, because it has to come down"
+      ],
+      "answer": 1,
+      "hint": "Where would your stop go if you bought right now?",
+      "explain": "Buying now means a late entry and a far-away stop. Waiting for a pullback gives a better price and a tighter stop. If it never comes, you've lost nothing.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         100
+        ],
+        [
+         5,
+         101
+        ],
+        [
+         11,
+         110
+        ]
+       ],
+       "n": 12,
+       "seed": 96,
+       "noise": 0.3,
+       "wick": 0.5
+      }
+     }
+    },
+    {
+     "id": "losing-streaks",
+     "title": "Losing streaks are normal",
+     "idea": "Even a good strategy loses several trades in a row from time to time. It's maths, not proof you're doing everything wrong.",
+     "picture": "Flip a coin 100 times and you'll almost certainly see five tails in a row somewhere. The coin isn't broken. Streaks are just part of randomness.",
+     "why": "Traders who don't expect streaks panic, switch strategy or raise their size at exactly the wrong moment. Knowing the numbers helps you stay calm.",
+     "sections": [
+      {
+       "h": "How often streaks happen",
+       "p": [
+        "Say your strategy wins half its trades. Over 100 trades, how likely is it that you'll lose several in a row at some point? Much more likely than most people think."
+       ],
+       "chart": {
+        "type": "bars",
+        "h": 250,
+        "suffix": "%",
+        "title": "Chance of at least one losing streak in 100 trades, winning 50%",
+        "bars": [
+         [
+          "5 in a row",
+          81,
+          "r"
+         ],
+         [
+          "6 in a row",
+          55,
+          "r"
+         ],
+         [
+          "7 in a row",
+          32,
+          "k"
+         ],
+         [
+          "8 in a row",
+          17,
+          "k"
+         ]
+        ]
+       },
+       "cap": "Five losses in a row isn't bad luck. It's expected.",
+       "after": "Strategies with bigger targets usually win less often, so streaks are even more common. At a 40% win rate, six losses in a row turns up in about 87% of 100-trade runs."
+      },
+      {
+       "h": "A streak inside a winning strategy",
+       "p": [
+        "Here are 40 trades from a strategy that wins about 4 in 10, at 1:2 risk to reward. In the middle, it loses six in a row. Plenty of traders would have given up right there.",
+        "Keep going, and it finishes 11R up."
+       ],
+       "chart": {
+        "type": "line",
+        "h": 260,
+        "title": "40 trades, results in R",
+        "series": [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          2,
+          1
+         ],
+         [
+          3,
+          0
+         ],
+         [
+          4,
+          2
+         ],
+         [
+          5,
+          1
+         ],
+         [
+          6,
+          3
+         ],
+         [
+          7,
+          2
+         ],
+         [
+          8,
+          1
+         ],
+         [
+          9,
+          3
+         ],
+         [
+          10,
+          2
+         ],
+         [
+          11,
+          1
+         ],
+         [
+          12,
+          0
+         ],
+         [
+          13,
+          -1
+         ],
+         [
+          14,
+          -2
+         ],
+         [
+          15,
+          -3
+         ],
+         [
+          16,
+          -1
+         ],
+         [
+          17,
+          1
+         ],
+         [
+          18,
+          0
+         ],
+         [
+          19,
+          2
+         ],
+         [
+          20,
+          1
+         ],
+         [
+          21,
+          3
+         ],
+         [
+          22,
+          2
+         ],
+         [
+          23,
+          1
+         ],
+         [
+          24,
+          3
+         ],
+         [
+          25,
+          5
+         ],
+         [
+          26,
+          4
+         ],
+         [
+          27,
+          6
+         ],
+         [
+          28,
+          5
+         ],
+         [
+          29,
+          4
+         ],
+         [
+          30,
+          6
+         ],
+         [
+          31,
+          5
+         ],
+         [
+          32,
+          7
+         ],
+         [
+          33,
+          9
+         ],
+         [
+          34,
+          8
+         ],
+         [
+          35,
+          7
+         ],
+         [
+          36,
+          9
+         ],
+         [
+          37,
+          8
+         ],
+         [
+          38,
+          10
+         ],
+         [
+          39,
+          9
+         ],
+         [
+          40,
+          11
+         ]
+        ],
+        "notes": [
+         {
+          "at": [
+           15,
+           -3
+          ],
+          "text": "6 losses in a row",
+          "c": "r",
+          "pos": "below"
+         },
+         {
+          "at": [
+           40,
+           11
+          ],
+          "text": "+11R",
+          "c": "g",
+          "anchor": "end"
+         }
+        ]
+       },
+       "cap": "The streak was real, and so was the profit."
+      },
+      {
+       "h": "Why small risk saves you",
+       "p": [
+        "Streaks are only dangerous if each loss is big. Here's what a run of losses does to your account at different risk sizes:"
+       ],
+       "table": {
+        "head": [
+         "Risk per trade",
+         "After 5 losses",
+         "After 10 losses"
+        ],
+        "rows": [
+         [
+          "1%",
+          "down 4.9%",
+          "down 9.6%"
+         ],
+         [
+          "2%",
+          "down 9.6%",
+          "down 18.3%"
+         ],
+         [
+          "5%",
+          "down 22.6%",
+          "down 40.1%"
+         ],
+         [
+          "10%",
+          "down 41%",
+          "down 65.1%"
+         ]
+        ]
+       },
+       "after": "At 1%, a bad streak is annoying. At 10%, it can end your account."
+      }
+     ],
+     "steps": [
+      "Know your numbers: your win rate and your risk to reward.",
+      "Keep your risk small, around 1% per trade or less.",
+      "After a streak, check: did I follow my rules?",
+      "Judge your strategy on 50 or more trades, not the last 5."
+     ],
+     "mistake": "Raising your size to win back a streak. That's how a normal dip turns into a blown account.",
+     "words": [
+      [
+       "Drawdown",
+       "How far your account has dropped from its highest point."
+      ],
+      [
+       "Sample size",
+       "How many trades you've looked at. A small sample can fool you."
+      ],
+      [
+       "Expectancy",
+       "What a strategy makes on average per trade, over many trades."
+      ]
+     ],
+     "points": [
+      "Losing streaks happen to every strategy.",
+      "Small risk per trade is what lets you survive them.",
+      "Judge a strategy on lots of trades, not a handful."
+     ],
+     "try": [
+      "/risk",
+      "Check your risk per trade with the risk calculator"
+     ],
+     "quiz": [
+      {
+       "q": "At a 50% win rate, how likely is at least one run of 5 losses in 100 trades?",
+       "a": [
+        "About 81%",
+        "About 5%",
+        "It can't happen"
+       ],
+       "c": 0
+      },
+      {
+       "q": "You lose 5 in a row while following your plan. What's usually best?",
+       "a": [
+        "Check your rules and keep the same size",
+        "Double your size",
+        "Switch strategy straight away"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Risking 10% a trade, 5 losses in a row costs you about…",
+       "a": [
+        "41% of your account",
+        "10% of your account",
+        "50% of your account"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "Your strategy wins 45% of trades at 1:2 and made money over 80 practice trades. Live, you've just lost 6 in a row, following your rules each time. What's the most likely explanation?",
+      "options": [
+       "A normal losing streak",
+       "The strategy has stopped working for good",
+       "The market is out to get you"
+      ],
+      "answer": 0,
+      "hint": "How often do streaks like this happen at that win rate?",
+      "explain": "At a 45% win rate, six losses in a row is common over a few dozen trades. If you followed your rules, keep going at the same size and review after more trades."
+     }
+    },
+    {
+     "id": "trading-plan",
+     "title": "Following a trading plan",
+     "idea": "A trading plan is a short set of rules you write before you trade: what to trade, when, how much, and when to stop.",
+     "picture": "It's like a pilot's checklist. Pilots don't skip it because they feel confident. The checklist is what keeps them safe on the days they don't.",
+     "why": "Without a plan, every decision gets made in the moment, when your emotions are strongest. A plan makes the big decisions for you while you're calm.",
+     "sections": [
+      {
+       "h": "What goes in a plan",
+       "p": [
+        "A good plan fits on one page. Here's an example. Yours will look different, and that's the point: it's built around how you trade."
+       ],
+       "table": {
+        "head": [
+         "Part",
+         "Example"
+        ],
+        "rows": [
+         [
+          "Market",
+          "EUR/USD and gold"
+         ],
+         [
+          "When",
+          "London open, 08:00 to 11:00 UK time"
+         ],
+         [
+          "Setup",
+          "A sweep of the Asia low, then a break of structure"
+         ],
+         [
+          "Risk",
+          "1% per trade"
+         ],
+         [
+          "Stop and target",
+          "Stop below the sweep, target at least 1:2"
+         ],
+         [
+          "Daily limits",
+          "Max 2 trades. Stop after 2 losses."
+         ],
+         [
+          "Review",
+          "Journal every trade, review every Sunday"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "A checklist before every trade",
+       "p": [
+        "The plan is the big picture. The checklist is what you run through before each trade. If any answer is no, there's no trade."
+       ],
+       "example": [
+        "1. Is it my market, at my time of day?",
+        "2. Is my setup clearly there?",
+        "3. Is big news due in the next 30 minutes?",
+        "4. Are my stop and target set?",
+        "5. Is my size from the risk calculator?"
+       ]
+      },
+      {
+       "h": "Let your journal check the plan",
+       "p": [
+        "Once you've logged a few dozen trades, your journal can show you whether the rules are working. The backtest journal on this site splits your results by whether you ticked every checklist step."
+       ],
+       "chart": {
+        "type": "bars",
+        "h": 240,
+        "suffix": "%",
+        "title": "Example journal: win rate by checklist",
+        "bars": [
+         [
+          "Every step ticked",
+          58,
+          "g"
+         ],
+         [
+          "Steps skipped",
+          31,
+          "r"
+         ]
+        ]
+       },
+       "cap": "An example of what your journal can show. Your numbers will be your own.",
+       "after": "Change one rule at a time, and only after enough trades to judge it. Changing everything after a bad week just resets your learning."
+      }
+     ],
+     "steps": [
+      "Write your plan on one page.",
+      "Read it before every session.",
+      "Run the checklist before every trade.",
+      "Review your journal every week, and change one rule at a time."
+     ],
+     "mistake": "Writing a plan, then ignoring it the moment a trade looks exciting.",
+     "words": [
+      [
+       "Trading plan",
+       "Your written rules: what, when, how much, and when to stop."
+      ],
+      [
+       "Checklist",
+       "The quick yes/no questions you answer before each trade."
+      ],
+      [
+       "Review",
+       "Looking back over your journal to see what's working."
+      ]
+     ],
+     "points": [
+      "Write your plan while you're calm, not during a trade.",
+      "Every trade has to pass your checklist.",
+      "Use your journal to improve the plan, one rule at a time."
+     ],
+     "try": [
+      "/journal",
+      "Set up your checklist in the journal"
+     ],
+     "quiz": [
+      {
+       "q": "When should you write your trading plan?",
+       "a": [
+        "Before you trade, while you're calm",
+        "During a trade",
+        "Right after a big loss"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Your plan says max 2 trades a day. You've taken 2, and a great setup appears.",
+       "a": [
+        "Stop for the day",
+        "Take it, it looks great",
+        "Take it at double size"
+       ],
+       "c": 0
+      },
+      {
+       "q": "How should you change your plan?",
+       "a": [
+        "One rule at a time, after enough trades",
+        "Every day",
+        "Whenever you lose"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "It's 13:25 UK time. Your setup is there, but CPI comes out at 13:30. Your plan says no new trades in the 30 minutes before high-impact news.",
+      "options": [
+       "Take it quickly before the news",
+       "Skip it: the plan says no",
+       "Take it with a wider stop"
+      ],
+      "answer": 1,
+      "hint": "What does your plan say?",
+      "explain": "The plan exists for moments like this. News can move price wildly in seconds, which is exactly why the rule is there."
+     }
     }
    ]
   }

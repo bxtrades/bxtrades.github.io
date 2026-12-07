@@ -48,7 +48,7 @@ hub_main = f'''  <main class="page course" data-total="{TOTAL}" data-ids="{" ".j
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Free course</li></ol></nav>
     <p class="kicker">Free course · by Boris</p>
     <h1 class="page-title">Trading Made <span class="hl">Simple</span></h1>
-    <p class="lead">{TOTAL} short lessons, from reading a candle to managing risk. Each one has a video, simple explanations with charts, and a 3-question quiz.</p>
+    <p class="lead">{TOTAL} short lessons, from reading a candle to managing risk and your own mindset. Each one has simple explanations with charts, a practice drill and a quick quiz.</p>
     <div class="cprog">
       <div class="cprog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="{TOTAL}" aria-valuenow="0" aria-label="Course progress"><i style="width:0"></i></div>
       <p class="mono"><b data-done>0</b> of {TOTAL} lessons done</p>
@@ -62,7 +62,7 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free beginner trading course in {TOTAL} short lessons: candlesticks, timeframes, support and resistance, liquidity, fair value gaps, sessions, risk to reward and leverage.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    scripts='<script src="/learn.js?v=1"></script>'))
+    scripts='<script src="/learn.js?v=2"></script>'))
 
 # ---------- lesson pages ----------
 for i, le in enumerate(flat):
@@ -90,6 +90,34 @@ for i, le in enumerate(flat):
         secs.append("".join(h))
     steps_html = ('<section class="l-sec"><h2>Step by step</h2><ol class="l-steps">' + "".join(f"<li>{esc(x)}</li>" for x in le["steps"]) + "</ol></section>") if le.get("steps") else ""
     words_html = ('<section class="l-sec"><h2>Key words</h2><div class="l-words">' + "".join(f"<div><b>{esc(w)}</b><span>{esc(d)}</span></div>" for w, d in le["words"]) + "</div></section>") if le.get("words") else ""
+    if le.get("video"):
+        vid_html = f'''<a class="l-vid" href="{le["video"]}" target="_blank" rel="noopener" data-goatcounter-click="course-video-{le["id"]}">
+        <img src="{thumb(le)}" alt="" width="540" height="960" loading="lazy" decoding="async">
+        <span>▶ Watch on TikTok <small>Trading Made Simple #{le["ep"]}</small></span>
+      </a>'''
+    else:
+        vid_html = f'''<div class="l-vid l-novid" aria-hidden="true"><span class="nv-k">Free course</span><span class="nv-n">{le["lnum"]}.{[x["id"] for x in flat if x["level"] is lv].index(le["id"]) + 1}</span><span class="nv-t">{esc(le["title"])}</span><span class="nv-s">Video coming soon</span></div>'''
+    # practice drill
+    dr = le.get("drill")
+    drill_html = ""
+    if dr:
+        ans = ",".join(str(a) for a in dr["answer"]) if isinstance(dr["answer"], list) else str(dr["answer"])
+        body = ""
+        if dr.get("chart"):
+            body += f'<figure class="ch dr-ch">{chart_svg(dr["chart"], dr["task"])}</figure>'
+        if dr["type"] == "choice":
+            body += '<div class="dr-os">' + "".join(f'<button type="button" class="qz-o" data-i="{k}">{esc(o)}</button>' for k, o in enumerate(dr["options"])) + "</div>"
+        how = {"candle": "Tap or click a candle on the chart.", "level": "Tap or click a price level on the chart.", "choice": "Pick an answer."}[dr["type"]]
+        drill_html = f'''<section class="dr" data-type="{dr["type"]}" data-ans="{ans}" aria-labelledby="dr-h">
+      <h2 id="dr-h">Try it yourself</h2>
+      <p class="dr-task">{esc(dr["task"])}</p>
+      <p class="dr-how muted">{how}</p>
+      {body}
+      <p class="dr-f" role="status"></p>
+      <div class="dr-ex" hidden><p>{esc(dr["explain"])}</p></div>
+      <div class="dr-hint" hidden>{esc(dr["hint"])}</div>
+      <button type="button" class="dr-show" hidden>Show me the answer</button>
+    </section>'''
     why_html = f'<p class="l-why"><b>Why it matters.</b> {esc(le["why"])}</p>' if le.get("why") else ""
     qs = []
     for qi, q in enumerate(le["quiz"]):
@@ -109,10 +137,7 @@ for i, le in enumerate(flat):
     <p class="kicker">Level {le["lnum"]}: {esc(lv["title"])} · Lesson {le["n"]} of {TOTAL}</p>
     <h1 class="page-title">{esc(le["title"])}</h1>
     <div class="l-grid">
-      <a class="l-vid" href="{le["video"]}" target="_blank" rel="noopener" data-goatcounter-click="course-video-{le["id"]}">
-        <img src="{thumb(le)}" alt="" width="540" height="960" loading="lazy" decoding="async">
-        <span>▶ Watch on TikTok <small>Trading Made Simple #{le["ep"]}</small></span>
-      </a>
+      {vid_html}
       <div class="l-body">
         <p class="l-idea">{esc(le["idea"])}</p>
         <div class="l-box"><p class="l-h">Picture it</p><p>{esc(le["picture"])}</p></div>
@@ -126,6 +151,7 @@ for i, le in enumerate(flat):
         <a class="l-try" href="{le["try"][0]}">{esc(le["try"][1])} →</a>
       </div>
     </div>
+    {drill_html}
     <section class="qz" aria-labelledby="qz-h">
       <h2 id="qz-h">Quick check</h2>
       <p class="muted">Get all three right and the lesson is ticked off.</p>
@@ -138,7 +164,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', f'{le["title"]}: free trading lesson {le["n"]} | BXTrades', le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        scripts='<script src="/learn.js?v=1"></script>'))
+        scripts='<script src="/learn.js?v=2"></script>'))
 
 # Remove pages for lessons that no longer exist
 for f in os.listdir(os.path.join(ROOT, "learn")):

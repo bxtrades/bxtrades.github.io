@@ -139,7 +139,7 @@
     var done = {}; try { done = (JSON.parse(localStorage.getItem("bxt-course-v1")) || {}).done || {}; } catch (e) {}
     var next = lessons.filter(function (x) { return !done[x.id]; })[0];
     if (next && Object.keys(done).length) le = next; // if they've started, suggest their next lesson
-    $("td-lesson").innerHTML = '<a class="td-lesson" href="/learn/' + le.id + '"><img src="/images/videos/' + le.thumb + '" alt="" width="64" height="114" loading="lazy"><span><b>' + esc(le.title) + "</b><span>" + esc(le.idea) + "</span></span></a>";
+    $("td-lesson").innerHTML = '<a class="td-lesson" href="/learn/' + le.id + '">' + (le.thumb ? '<img src="/images/videos/' + le.thumb + '" alt="" width="64" height="114" loading="lazy">' : '') + '<span><b>' + esc(le.title) + "</b><span>" + esc(le.idea) + "</span></span></a>";
     $("td-lesson-k").textContent = next && Object.keys(done).length ? "Your next lesson" : "Today's lesson";
   }
 
