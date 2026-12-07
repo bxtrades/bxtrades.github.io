@@ -5,7 +5,7 @@ Each entry: t = title, d = short description, u = link, k = kind (Tool, Lesson, 
 import glob, html, json, re, pathlib
 
 SKIP = {"404.html", "bio-banner.html", "live-banner.html", "new-home.html", "links.html"}
-TOOLS = {"risk", "today", "calendar", "sessions", "replay", "journal", "clash", "tracker",
+TOOLS = {"quiz", "risk", "today", "calendar", "sessions", "replay", "journal", "clash", "tracker",
          "prop-calculator", "simulator", "cheatsheet", "backtests", "glossary", "tools"}
 
 def clean(s):
@@ -44,3 +44,9 @@ for gid, term, dd in re.findall(r'<div id="([^"]+)"><dt>(.*?)</dt><dd>(.*?)</dd>
 
 json.dump(out, open("data/search.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print(len(out), "entries")
+
+# Small ordered lesson list for the XP panel's "next lesson" link (course.json is ~380 KB)
+c = json.load(open("data/course.json", encoding="utf-8"))
+lessons = [[l["id"], l["title"]] for lv in c["levels"] for l in lv["lessons"]]
+json.dump(lessons, open("data/lessons.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+print(len(lessons), "lessons in data/lessons.json")

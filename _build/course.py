@@ -91,7 +91,7 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free beginner trading course in {TOTAL} short lessons: candlesticks, timeframes, support and resistance, liquidity, fair value gaps, sessions, risk to reward and leverage.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    scripts='<script src="/learn.js?v=3"></script>'))
+    scripts='<script src="/learn.js?v=4"></script>'))
 
 # ---------- lesson pages ----------
 for i, le in enumerate(flat):
@@ -196,7 +196,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        scripts='<script src="/learn.js?v=3"></script>'))
+        scripts='<script src="/learn.js?v=4"></script>'))
 
 # Remove pages for lessons that no longer exist
 for f in os.listdir(os.path.join(ROOT, "learn")):

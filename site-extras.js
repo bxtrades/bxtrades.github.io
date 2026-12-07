@@ -96,7 +96,7 @@
   var exp = document.querySelector(".nav-explore");
   if (exp) {
     var COLS = [
-      ["Start here", [["/today", "Today's market brief"], ["/learn/", "Free course"], ["/glossary", "Glossary"], ["/cheatsheet", "Cheat sheet"]]],
+      ["Start here", [["/quiz", "What kind of trader are you?"], ["/today", "Today's market brief"], ["/learn/", "Free course"], ["/glossary", "Glossary"], ["/cheatsheet", "Cheat sheet"]]],
       ["Plan a trade", [["/risk", "Risk calculator"], ["/calendar", "News calendar"], ["/sessions", "Session clock"]]],
       ["Practise and review", [["/replay", "Replay simulator"], ["/clash", "Candle Clash"], ["/journal", "Trade journal"], ["/backtests", "Backtest examples"]]],
       ["Prop firm evals", [["/tracker", "Eval tracker"], ["/prop-calculator", "Prop firm calculator"], ["/simulator", "Pass simulator"]]],
@@ -361,4 +361,129 @@
       "<span><b>" + T[k][0] + " ›</b><small>" + T[k][1] + "</small></span></a>";
   }).join("") + "</div>";
   foot.parentNode.insertBefore(sec, foot);
+})();
+
+// ----- XP and levels: worked out from progress the site already saves, so it's right from day one
+// and follows signed-in users to every device. Nothing extra is stored except the last level you saw.
+(function () {
+  var bar = document.querySelector(".topbar .bar");
+  if (!bar) return;
+  var LEVELS = [[0, "New trader"], [50, "Chart reader"], [150, "Candle spotter"], [300, "Risk manager"], [500, "Setup hunter"],
+    [800, "Planner"], [1200, "Disciplined"], [1700, "Consistent"], [2300, "Funded-ready"], [3000, "Pro mindset"]];
+  function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function todayKey() { var p = {}; new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; }); return p.year + "-" + p.month + "-" + p.day; }  // UK date, same as Candle Clash
+
+  function compute() {
+    var course = (get("bxt-course-v1", {}) || {}).done || {};
+    var clash = get("daily-direction-v1", {}) || {}, daily = clash.daily || {}, prac = (clash.practice || {}).played || 0;
+    var journal = get("bxt-journal-v1", []); if (!Array.isArray(journal)) journal = [];
+    var lessons = Object.keys(course).length, days = Object.keys(daily).length;
+    var right = Object.keys(daily).filter(function (k) { return daily[k] && daily[k].correct; }).length;
+    var rows = [
+      ["Lessons finished", lessons, lessons * 30, "30 each"],
+      ["Candle Clash days played", days, days * 15 + right * 10, "15 a day, +10 if right"],
+      ["Clash practice rounds", Math.min(prac, 50), Math.min(prac, 50) * 2, "2 each, up to 50"],
+      ["Trades in your journal", Math.min(journal.length, 100), Math.min(journal.length, 100) * 5, "5 each, up to 100"],
+      ["Trader style quiz", get("bxt-trader-type", null) ? 1 : 0, get("bxt-trader-type", null) ? 20 : 0, "20 once"]
+    ];
+    var xp = rows.reduce(function (s, r) { return s + r[2]; }, 0), lv = 0;
+    while (lv + 1 < LEVELS.length && xp >= LEVELS[lv + 1][0]) lv++;
+    return { xp: xp, lv: lv, rows: rows, playedToday: !!daily[todayKey()], course: course, quiz: !!get("bxt-trader-type", null), journal: journal.length };
+  }
+
+  var chip = document.createElement("button");
+  chip.type = "button"; chip.className = "xp-chip"; chip.setAttribute("aria-haspopup", "dialog"); chip.setAttribute("aria-expanded", "false");
+  var srch = bar.querySelector(".srch-btn"), theme = bar.querySelector(".theme-btn");
+  bar.insertBefore(chip, srch ? srch.nextSibling : theme);
+
+  var panel = document.createElement("div");
+  panel.className = "xp-pop"; panel.hidden = true; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Your level");
+  document.body.appendChild(panel);
+  var lessons = null;
+
+  function paintChip(s) {
+    var next = LEVELS[s.lv + 1], base = LEVELS[s.lv][0], pc = next ? Math.round(100 * (s.xp - base) / (next[0] - base)) : 100;
+    chip.innerHTML = '<span class="xp-lv">Lv ' + (s.lv + 1) + '</span><span class="xp-pts">' + s.xp + ' XP</span><i style="width:' + pc + '%"></i>';
+    chip.setAttribute("aria-label", "Level " + (s.lv + 1) + ", " + s.xp + " XP. Open your progress");
+  }
+  function nextStep(s) {
+    if (!s.playedToday) return ["/clash", "Play today's Candle Clash", "+15 XP, +10 more if you're right"];
+    if (lessons) { var l = lessons.filter(function (x) { return !s.course[x[0]]; })[0]; if (l) return ["/learn/" + l[0], "Next lesson: " + l[1], "+30 XP when you pass its quiz"]; }
+    if (!s.quiz) return ["/quiz", "Take the trader style quiz", "+20 XP, takes a minute"];
+    if (s.journal < 100) return ["/journal", "Log a trade in your journal", "+5 XP per trade"];
+    return ["/replay", "Practise in the replay simulator", "Keep your skills sharp"];
+  }
+  function paintPanel(s) {
+    var next = LEVELS[s.lv + 1], base = LEVELS[s.lv][0], pc = next ? Math.round(100 * (s.xp - base) / (next[0] - base)) : 100, step = nextStep(s);
+    panel.innerHTML = '<div class="xp-in"><p class="xp-k">Level ' + (s.lv + 1) + '</p><h2>' + LEVELS[s.lv][1] + "</h2>" +
+      '<div class="xp-bar"><i style="width:' + pc + '%"></i></div><p class="xp-sub">' + (next ? s.xp + " / " + next[0] + " XP to <b>" + next[1] + "</b>" : s.xp + " XP. Top level reached.") + "</p>" +
+      '<a class="xp-next" href="' + step[0] + '"><small>Your next step</small><b>' + step[1] + " ›</b><span>" + step[2] + "</span></a>" +
+      '<details class="xp-how"><summary>How you earn XP</summary><ul>' + s.rows.map(function (r) { return "<li><span>" + r[0] + " <em>(" + r[3] + ")</em></span><b>" + r[2] + "</b></li>"; }).join("") + "</ul>" +
+      '<p>Worked out from your progress on this device. Sign in to keep it on every device.</p></details>' +
+      '<button type="button" class="xp-theme">Switch dark mode</button></div>';
+    panel.querySelector(".xp-theme").addEventListener("click", function () { var t = document.querySelector(".theme-btn"); if (t) t.click(); });
+  }
+  function place() {
+    var r = chip.getBoundingClientRect(), w = Math.min(340, window.innerWidth - 24);
+    panel.style.width = w + "px"; panel.style.top = (r.bottom + 8 + window.scrollY) + "px";
+    panel.style.left = Math.max(12, Math.min(window.innerWidth - w - 12, r.right - w)) + "px";
+  }
+  function refresh() { var s = compute(); paintChip(s); if (!panel.hidden) paintPanel(s); return s; }
+  function open() {
+    var s = refresh(); paintPanel(s); panel.hidden = false; place(); chip.setAttribute("aria-expanded", "true");
+    if (!lessons) fetch("/data/lessons.json?v=1").then(function (r) { return r.json(); }).then(function (j) { lessons = j; if (!panel.hidden) paintPanel(compute()); }).catch(function () {});
+    if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "xp-open", title: "XP panel opened", event: true });
+  }
+  function close() { panel.hidden = true; chip.setAttribute("aria-expanded", "false"); }
+  chip.addEventListener("click", function (e) { e.stopPropagation(); panel.hidden ? open() : close(); });
+  document.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target) && e.target !== chip) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { close(); chip.focus(); } });
+  window.addEventListener("resize", function () { if (!panel.hidden) place(); });
+
+  // Level-up message, once per new level
+  var s0 = refresh(), seen = get("bxt-xp-seen", null);
+  if (seen === null) { try { localStorage.setItem("bxt-xp-seen", String(s0.lv)); } catch (e) {} }
+  function checkUp() {
+    var s = refresh(), was = get("bxt-xp-seen", s.lv);
+    if (s.lv > was) {
+      try { localStorage.setItem("bxt-xp-seen", String(s.lv)); } catch (e) {}
+      var t = document.createElement("div"); t.className = "xp-toast"; t.setAttribute("role", "status");
+      t.innerHTML = "<b>Level up!</b> You're now Level " + (s.lv + 1) + ": " + LEVELS[s.lv][1];
+      document.body.appendChild(t); setTimeout(function () { t.classList.add("on"); }, 30);
+      setTimeout(function () { t.classList.remove("on"); setTimeout(function () { t.remove(); }, 400); }, 4200);
+    }
+  }
+  checkUp();
+  // Update straight away when a tool saves progress on this page, or another tab does
+  var WATCH = ["bxt-course-v1", "daily-direction-v1", "bxt-journal-v1", "bxt-trader-type"], timer = null;
+  var rawSet = Storage.prototype.setItem;
+  Storage.prototype.setItem = function (k, v) { rawSet.apply(this, arguments); if (this === localStorage && WATCH.indexOf(k) > -1) { clearTimeout(timer); timer = setTimeout(checkUp, 300); } };
+  window.addEventListener("storage", function (e) { if (WATCH.indexOf(e.key) > -1) checkUp(); });
+  document.addEventListener("bxt:xp", function () { setTimeout(checkUp, 300); });
+})();
+
+// ----- "How you compare": anonymous quiz stats in Supabase (see _build/quiz-stats.sql).
+// If the database functions aren't there yet, every call quietly does nothing.
+(function () {
+  var URL_ = "https://slodbtbaxiibgvtggasj.supabase.co/rest/v1/rpc/", KEY = "sb_publishable_Uh1EFWACwfNcZf9eVfhkZA_umjcXy_r";
+  function secret() {
+    var k = null; try { k = localStorage.getItem("bxt-voter-key"); } catch (e) {}
+    if (!k || k.length < 24) {
+      var a = new Uint8Array(18); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (_, i) { a[i] = Math.random() * 256; });
+      k = Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+      try { localStorage.setItem("bxt-voter-key", k); } catch (e) {}
+    }
+    return k;
+  }
+  function rpc(fn, body) {
+    return fetch(URL_ + fn, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(body || {}) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.status === 204 ? null : r.json(); });
+  }
+  window.BXStats = {
+    answer: function (quiz, q, ok) { return rpc("quiz_answer", { p_secret: secret(), p_quiz: quiz, p_q: q, p_correct: !!ok }).catch(function () {}); },
+    quiz: function (quiz) { return rpc("quiz_stats", { p_quiz: quiz }).catch(function () { return null; }); },
+    style: function (t) { return rpc("style_vote", { p_secret: secret(), p_style: t }).catch(function () {}); },
+    styles: function () { return rpc("style_stats").catch(function () { return null; }); }
+  };
 })();

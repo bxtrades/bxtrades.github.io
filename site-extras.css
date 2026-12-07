@@ -176,11 +176,11 @@ body{
   .topbar .bar .logo{margin-right:auto}
   .topbar .bar .srch-btn{margin-left:0}
 }
-@media (max-width:380px){
+@media (max-width:420px){
   .topbar .bar{gap:.3rem}
   .topbar .bar .logo{font-size:1.05rem;gap:.4rem}
   .topbar .bar .logo img{width:28px;height:28px}
-  .topbar .bar .ac-btn{padding:0 .55rem}
+  .topbar .bar .ac-btn{padding:0 .55rem;margin-right:0}
   .topbar .bar .menu-btn{padding:.35rem .55rem}
 }
 /* ----- What's next? ----- */
@@ -195,3 +195,39 @@ body{
 .nx-card small{display:block;color:var(--muted,#6a645a);font-size:.9rem;margin-top:.15rem}
 @media (max-width:560px){.nx-row{grid-template-columns:1fr 1fr;gap:10px}.nx-card span{padding:.6rem .7rem .75rem}.nx-card b{font-size:.92rem}.nx-card small{font-size:.8rem}}
 @media print{.nx{display:none}}
+/* ----- XP chip and panel ----- */
+.xp-chip{position:relative;display:inline-flex;align-items:center;gap:.4rem;height:2rem;padding:0 .7rem;border-radius:999px;border:1px solid var(--soft-line,rgba(29,28,26,.14));background:var(--card,#fbf9f4);color:var(--ink,#1d1c1a);font:600 .8rem var(--sans,system-ui);cursor:pointer;overflow:hidden;flex:none}
+.xp-chip:hover{background:var(--paper-2,#ebe5d8)}
+.xp-chip .xp-pts{font:500 .76rem var(--mono,monospace);color:var(--muted,#6a645a)}
+.xp-chip i{position:absolute;left:0;bottom:0;height:3px;background:var(--hi,#f6d64a);border-radius:0 3px 3px 0}
+.xp-pop{position:absolute;z-index:1100;background:var(--card,#fbf9f4);border:1px solid var(--soft-line,rgba(29,28,26,.14));border-radius:var(--radius,14px);box-shadow:var(--shadow-lg)}
+.xp-pop[hidden]{display:none}
+.xp-in{padding:1.1rem 1.15rem 1rem}
+.xp-k{margin:0;font:600 .72rem var(--mono,monospace);letter-spacing:.07em;text-transform:uppercase;color:var(--muted,#6a645a)}
+.xp-pop h2{margin:.15rem 0 .6rem;font:700 1.6rem/1.1 var(--serif,Georgia,serif);color:var(--ink,#1d1c1a)}
+.xp-bar{height:8px;border-radius:99px;background:var(--paper-2,#ebe5d8);overflow:hidden}
+.xp-bar i{display:block;height:100%;background:var(--hi,#f6d64a);border-radius:99px}
+.xp-sub{margin:.45rem 0 .9rem;font-size:.85rem;color:var(--muted,#6a645a)}
+.xp-sub b{color:var(--ink,#1d1c1a)}
+.xp-next{display:block;text-decoration:none;color:var(--ink,#1d1c1a);background:color-mix(in srgb,var(--hi,#f6d64a) 26%,var(--card,#fbf9f4));border-radius:12px;padding:.75rem .85rem}
+.xp-next small{display:block;font:600 .7rem var(--mono,monospace);text-transform:uppercase;letter-spacing:.06em;color:var(--muted,#6a645a)}
+.xp-next b{display:block;font-size:1rem;margin:.1rem 0}
+.xp-next span{font-size:.82rem;color:var(--muted,#6a645a)}
+.xp-how{margin-top:.8rem;font-size:.85rem}
+.xp-how summary{cursor:pointer;font-weight:600;color:var(--ink,#1d1c1a)}
+.xp-how ul{list-style:none;margin:.5rem 0 0;padding:0}
+.xp-how li{display:flex;justify-content:space-between;gap:.6rem;padding:.3rem 0;border-top:1px solid var(--soft-line,rgba(29,28,26,.14))}
+.xp-how em{font-style:normal;color:var(--muted,#6a645a);font-size:.78rem}
+.xp-how b{font:600 .8rem var(--mono,monospace)}
+.xp-how p{color:var(--muted,#6a645a);font-size:.78rem;margin:.5rem 0 0}
+.xp-theme{display:none;margin-top:.8rem;width:100%;font:600 .85rem var(--sans,system-ui);padding:.55rem;border-radius:10px;border:1px solid var(--soft-line,rgba(29,28,26,.14));background:var(--paper,#f3efe6);color:var(--ink,#1d1c1a);cursor:pointer}
+.xp-toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-16px);opacity:0;z-index:1150;background:var(--card,#fbf9f4);border:1px solid var(--soft-line,rgba(29,28,26,.14));box-shadow:var(--shadow-lg);border-radius:999px;padding:.6rem 1.1rem;font-size:.92rem;color:var(--ink,#1d1c1a);transition:opacity .3s,transform .3s;white-space:nowrap}
+.xp-toast b{background:var(--hi,#f6d64a);border-radius:6px;padding:0 .3rem;margin-right:.3rem}
+.xp-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:760px){
+  .xp-chip .xp-pts{display:none}
+  .xp-chip{padding:0 .55rem}
+  .topbar .bar .theme-btn{display:none}
+  .xp-theme{display:block}
+}
+@media print{.xp-chip,.xp-pop,.xp-toast{display:none!important}}

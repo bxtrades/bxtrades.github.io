@@ -272,9 +272,11 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
 .site-footer .footer-links a{color:var(--ink);font-weight:600;text-underline-offset:4px}
 .site-footer p{color:var(--muted);font-size:.85rem;max-width:760px;margin:0 0 .8rem}
 .site-footer strong,.site-footer .contact a{color:var(--ink)}
+.duel{margin:0 0 .8rem;padding:.7rem .9rem;border-radius:var(--radius-sm,8px);background:color-mix(in srgb,var(--hi,#f6d64a) 26%,var(--card,#fbf9f4));border:1px solid var(--soft-line,rgba(29,28,26,.14));font-weight:600;font-size:.95rem}
+.duel[hidden]{display:none}
 </style>
-  <link rel="stylesheet" href="/site-extras.css?v=37">
-  <script src="/site-extras.js?v=39" defer></script>
+  <link rel="stylesheet" href="/site-extras.css?v=38">
+  <script src="/site-extras.js?v=40" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Community", "item": "https://bxtrades.com/community"}, {"@type": "ListItem", "position": 3, "name": "Candle Clash", "item": "https://bxtrades.com/clash"}]}</script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Candle Clash", "url": "https://bxtrades.com/clash", "description": "Candle Clash: one real NQ futures chart a day with the last 20 candles hidden. Call higher or lower, keep your streak, climb the leaderboard. Free, no sign-up.", "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://bxtrades.com/#boris"}}</script>
 </head>
@@ -345,6 +347,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
       <button id="undoBtn" disabled>Undo</button>
       <button id="clearBtn" disabled>Clear</button>
     </div>
+    <p class="duel" id="duel" hidden aria-live="polite"></p>
     <div class="chart-wrap" id="wrap"><canvas id="cv" role="img" aria-label="Candlestick chart with the last 20 candles hidden"></canvas></div>
     <div class="replay" id="replayBar" role="group" aria-label="Replay the hidden candles" hidden>
       <button id="rpStart" title="Back to the Now line">⏮ Start</button>
@@ -397,6 +400,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
     <p class="discord-cta" id="resDiscord" hidden>Talk about today’s chart with other traders: <a href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">join BX Trading Floor on Discord</a></p>
     <div class="row">
       <button class="btn" id="btnCopy">Share result</button>
+      <button class="btn" id="btnDuel" hidden>Challenge a friend</button>
       <button class="btn" id="btnNext" hidden>Next chart</button>
       <button class="btn ghost" id="btnExplain" hidden>Explain this chart</button>
       <span class="countdown" id="countdown"></span>
@@ -935,6 +939,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
     var a = new Date(w.t * 1000).toLocaleString("en-GB", fmtD), b = new Date(w.e * 1000).toLocaleString("en-GB", fmtD);
     $("resWhen").textContent = "This " + TF_NAME[w.f] + " chart ran from " + a + " to " + b + " UK time.";
     $("btnCopy").hidden = mode !== "daily";
+    $("btnDuel").hidden = mode !== "daily";
+    renderDuel();
     $("btnNext").hidden = mode !== "practice";
     $("countdown").hidden = mode !== "daily";
     $("resDiscord").hidden = mode !== "daily";
@@ -942,7 +948,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
     renderCrowd();
     updateCountdown();
   }
-  function hideResult(){ $("result").hidden = true; $("resCrowd").hidden = true; hideExplain(); rpStop(); $("replayBar").hidden = true; }
+  function hideResult(){ $("btnDuel").hidden = true; renderDuel(); $("result").hidden = true; $("resCrowd").hidden = true; hideExplain(); rpStop(); $("replayBar").hidden = true; }
 
   function startDaily(){
     stopAnim(); mode = "daily"; loadedDay = todayKey(); applyDifficulty("normal");
@@ -1040,6 +1046,45 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
       (s.played > 1 ? " · " + rate + "% right (" + s.played + " played)" : "") + "\n" +
       "Can you beat me? 👉 bxtrades.com/clash";
   }
+
+  // ---------- Challenge a friend ----------
+  // Your link carries your name and today's call. Your friend doesn't see your call until they've made theirs.
+  var duel = (function(){
+    var q = new URLSearchParams(location.search), d = q.get("d"), g = q.get("g");
+    if (!d || (g !== "up" && g !== "down")) return null;
+    return { name: (q.get("vs") || "").replace(/[^\w .'-]/g, "").slice(0, 24) || "A friend", g: g, r: q.get("r") === "1", d: d, s: Math.max(0, Math.min(999, parseInt(q.get("s"), 10) || 0)) };
+  })();
+  function renderDuel(){
+    var el = $("duel");
+    if (!duel){ el.hidden = true; return; }
+    el.hidden = false;
+    if (duel.d !== todayKey()){
+      el.textContent = "⚔️ " + duel.name + " challenged you on an older chart that has closed. Play today’s and send them a challenge back.";
+      return;
+    }
+    var mine = store.daily[todayKey()];
+    if (!playedToday(mine) || mode !== "daily"){
+      el.textContent = "⚔️ " + duel.name + " made their call on today’s chart" + (duel.s > 1 ? " (on a " + duel.s + "-day streak)" : "") + ". Make yours, then see who was right.";
+      return;
+    }
+    var actual = mine.correct ? mine.guess : (mine.guess === "up" ? "down" : "up");   // same chart for everyone today
+    duel.r = duel.g === actual;
+    var them = (duel.g === "up" ? "▲ Higher " : "▼ Lower ") + (duel.r ? "✅" : "❌"), me = (mine.guess === "up" ? "▲ Higher " : "▼ Lower ") + (mine.correct ? "✅" : "❌");
+    var verdict = mine.correct && !duel.r ? "You win this one! 🏆" : !mine.correct && duel.r ? duel.name + " wins this one." : mine.correct ? "You both called it." : "You both missed this one.";
+    el.textContent = "⚔️ " + duel.name + ": " + them + " · You: " + me + ". " + verdict;
+  }
+  renderDuel();
+  $("btnDuel").addEventListener("click", function(){
+    var mine = store.daily[todayKey()], b = $("btnDuel");
+    if (!playedToday(mine)) return;
+    var s = dailyStats(), nick = (myNick || "").trim();
+    var url = "https://bxtrades.com/clash?" + new URLSearchParams({ vs: nick || "A friend", g: mine.guess, r: mine.correct ? "1" : "0", d: todayKey(), s: String(s.streak || 0) }).toString();
+    var text = "⚔️ I made my call on today’s Candle Clash chart. Can you beat me? " + url;
+    function reset(label){ b.textContent = label; setTimeout(function(){ b.textContent = "Challenge a friend"; }, 2200); }
+    if (navigator.share){ navigator.share({ title: "Candle Clash challenge", text: "⚔️ I made my call on today’s Candle Clash chart. Can you beat me?", url: url }).then(function(){ reset("Sent"); }, function(){}); return; }
+    if (navigator.clipboard){ navigator.clipboard.writeText(text).then(function(){ reset("Link copied, now send it"); }, function(){ var box = $("shareBox"); box.value = text; box.hidden = false; box.select(); }); return; }
+    var box = $("shareBox"); box.value = text; box.hidden = false; box.select();
+  });
   $("btnCopy").addEventListener("click", function(){
     var t = shareText(), b = $("btnCopy");
     function fallback(){ var box = $("shareBox"); box.value = t; box.hidden = false; box.focus(); box.select(); b.textContent = "Copy the text below"; }

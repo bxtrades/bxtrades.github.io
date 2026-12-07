@@ -85,7 +85,8 @@
       if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "course-done-" + id, title: "Course: lesson done", event: true });
     } else { again.hidden = false; }
   }
-  qsEls.forEach(function (q) {
+  var asked = {};  // first try only, once per page view
+  qsEls.forEach(function (q, qi) {
     var c = +q.dataset.c, f = q.querySelector(".qz-f");
     q.querySelectorAll(".qz-o").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -96,6 +97,17 @@
         q.querySelectorAll(".qz-o").forEach(function (x) { x.setAttribute("aria-disabled", "true"); });
         f.textContent = ok ? "✓ Right" : "✗ Not quite. The answer is: " + right.textContent;
         check();
+        // How everyone else did on this question (shown once 10+ people have answered it)
+        if (window.BXStats && !asked[qi]) {
+          asked[qi] = 1;
+          BXStats.answer(id, qi, ok).then(function () { return BXStats.quiz(id); }).then(function (rows) {
+            var r = (rows || []).filter(function (x) { return x.q === qi; })[0];
+            if (!r || r.n < 10) return;
+            var p = document.createElement("small"); p.className = "qz-crowd";
+            p.textContent = r.pct + "% of traders got this right" + (ok && r.pct < 50 ? ". Nice one, most people miss it." : ".");
+            f.appendChild(p);
+          });
+        }
       });
     });
   });

@@ -30,7 +30,7 @@
     "bxt-sim-v1", "bxt-converter-v1",
     "bxt-cal",
     "bxt-candle-clash", "daily-direction-v1", "cc-nick", "cc-player-key",
-    "bxt-theme"
+    "bxt-theme", "bxt-trader-type"
   ];
   var LABELS = {
     "bxt-journal-v1": "Backtesting journal", "bxt-eval-tracker-v1": "Eval tracker",
