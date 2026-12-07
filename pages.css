@@ -291,3 +291,23 @@
 @media (prefers-reduced-motion:reduce){.lt{transition:none}}
 
 
+
+/* ---------- Softer look: no solid black blocks ---------- */
+.lt[aria-selected="true"]{background:color-mix(in srgb,var(--hi) 30%,var(--card));color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.lt[aria-selected="true"] .lt-b,.lt[aria-selected="true"] .lt-k,.lt[aria-selected="true"] .lt-c{color:inherit;opacity:1}
+.lt[aria-selected="true"] .lt-k,.lt[aria-selected="true"] .lt-c{color:var(--muted)}
+.lt[aria-selected="true"] .lt-p{background:var(--card)}
+.course .cprog .btn.primary,.lesson .l-next.btn.primary{background:var(--hi);color:var(--on-hi);border-color:var(--ink)}
+.l-vid,.l-vid span{background:var(--card);color:var(--ink)}
+.l-vid span{border-top:1.5px solid var(--ink)}
+.l-vid:hover{box-shadow:6px 6px 0 var(--ink)}
+.l-novid{background:color-mix(in srgb,var(--hi) 18%,var(--card));color:var(--ink)}
+.l-novid .nv-k,.l-novid .nv-s{color:var(--muted);opacity:1}
+.rk-out{background:var(--card);color:var(--ink)}
+.rk-out .k{color:var(--muted);opacity:1}
+.rk-big{color:var(--ink);background:linear-gradient(transparent 60%,var(--hi) 60%,var(--hi) 92%,transparent 92%);display:inline-block;padding:0 .1em}
+.rk-lines{border-top:1px solid var(--rule)}
+.rk-lines li{border-bottom:1px solid var(--rule)}
+:root[data-theme="dark"] .rk-lines{border-color:var(--rule)}
+.rk-note{color:var(--muted);opacity:1}
+.rk-mk button[aria-pressed="true"]{background:color-mix(in srgb,var(--hi) 35%,var(--card));color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}

@@ -39,7 +39,8 @@ Don't add Inter, Space Grotesk, Instrument Serif or any other font. Put numbers 
 
 - **Borders:** a `1.5px solid var(--ink)` line, with square corners. The only round things are avatars and status dots.
 - **Cards:** `--card` background with the ink border. On hover they move by `translate(-2px,-2px)` and get a hard offset shadow, `box-shadow: 6px 6px 0 var(--ink)`. Never use soft or blurred shadows.
-- **Primary button:** ink background with paper text. The secondary option is a text link with an underline and a "→".
+- **Primary button:** highlighter yellow with ink text and the ink border (like Sign in). The secondary option is a text link with an underline and a "→".
+- **No big solid black blocks.** Boris finds them harsh. Selected or featured things get a soft yellow tint (`color-mix(in srgb, var(--hi) 30%, var(--card))`) with the ink border, not an ink fill.
 - **Highlighter:** `.hl` puts a yellow band behind one key phrase per heading, at most.
 - **Kicker line** (small mono text above a title): use it on tool pages, but not on the homepage hero.
 - **Icons:** draw real trading shapes instead, such as candles, levels and charts. No emoji in headings, and no generic icon packs in rows of three.

@@ -261,8 +261,8 @@
 #bx-desk .td-sess span.open{color:#1f7a4d;border-color:#1f7a4d55}
 #bx-desk .td-sess span.open i{background:#1f7a4d}
 #bx-desk .td-sess b{color:#1d1c1a;font-weight:600}
-#bx-desk .td-go{margin-top:auto;align-self:flex-start;font:600 13px var(--sans);background:#1d1c1a;color:#fff;padding:7px 12px;border-radius:6px}
-#bx-desk .td-s:hover .td-go{background:#f6d64a;color:#1d1c1a}
+#bx-desk .td-go{margin-top:auto;align-self:flex-start;font:600 13px var(--sans);background:#f6d64a;color:#1d1c1a;border:1.5px solid #1d1c1a;padding:6px 12px;border-radius:6px}
+#bx-desk .td-s:hover .td-go{background:#ffe066}
 
 /* The live strip repeats the Today screen, so on big screens it only shows if the 3D desk couldn't load */
 @media(min-width:901px){body.desk-ok .live-strip{display:none!important}}

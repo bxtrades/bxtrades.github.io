@@ -40,7 +40,7 @@
 :root[data-theme="dark"] .code, :root[data-theme="dark"] .countdown,
 :root[data-theme="dark"] .steps li:first-child .step-n { color: var(--on-hi); }
 :root[data-theme="dark"] .countdown .small { color: var(--on-hi); }
-:root[data-theme="dark"] .btn.primary { color: var(--paper); }
+:root[data-theme="dark"] .btn.primary { color: var(--on-hi); }
 :root[data-theme="dark"] .bt img, :root[data-theme="dark"] .photo img { filter: brightness(.92); }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -109,7 +109,7 @@ html { scroll-padding-top: 76px; }
 }
 .btn:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
 .btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
-.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.primary { background: var(--hi); color: var(--on-hi); }
 .btn.full { width: 100%; text-align: center; margin-top: 1.5rem; }
 .text-link { font-weight: 600; text-underline-offset: 4px; }
 
