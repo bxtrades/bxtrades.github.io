@@ -26,7 +26,7 @@ open(os.path.join(ROOT, "review.html"), "w", encoding="utf-8").write(page(
 cert = {"lessons": sum(len(lv["lessons"]) for lv in C["levels"]), "levels": [{"id": lv["id"], "title": lv["title"]} for lv in C["levels"]]}
 open(os.path.join(ROOT, "certificate.html"), "w", encoding="utf-8").write(page(
     "/certificate", "Your course certificate | Trading Made Simple | BXTrades",
-    "Pass all 8 level tests of the free Trading Made Simple course and download a certificate with your name on it.",
+    f"Pass all {len(C['levels'])} level tests of the free Trading Made Simple course and download a certificate with your name on it.",
     wrap('''    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">Certificate</li></ol></nav>
     <div id="cert" aria-live="polite"></div>'''),
     current="/learn/", og="og-certificate.jpg", crumbs=[("Home", "/"), ("Free course", "/learn/"), ("Certificate", "/certificate")],

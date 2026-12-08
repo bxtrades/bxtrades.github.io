@@ -6,8 +6,10 @@ any JavaScript, so every result that gets shared needs its own page with its own
   /style/<name>   -> preview "I'm a Swing Trader", then forwards to /quiz?r=w
   /challenge      -> preview "Can you beat my call?", then forwards to /clash with the same ?vs=... link
 """
-import asyncio, base64, html, os
+import asyncio, base64, html, json, os
 from playwright.async_api import async_playwright
+_C = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data/course.json"), encoding="utf-8"))
+NL, NV = sum(len(lv["lessons"]) for lv in _C["levels"]), len(_C["levels"])
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOGO = "data:image/png;base64," + base64.b64encode(open(os.path.join(ROOT, "images/logo-bx.png"), "rb").read()).decode()
@@ -128,7 +130,7 @@ async def render(jobs):
         await b.close()
 
 CERT = page("<p class='k'>Free trading course</p><h1 style='font-size:76px'>🎓 I passed <span class='hl'>Trading Made Simple</span></h1>"
-            "<p class='line'>45 short lessons and 8 level tests, from reading a candle to your own trading plan. All free.</p>"
+            f"<p class='line'>{NL} short lessons and {NV} level tests, from reading a candle to your own trading plan. All free.</p>"
             "<div class='foot'><span class='cta'>Start the course ›</span><span class='url'>bxtrades.com/learn</span></div>")
 PLAN = page("<p class='k'>Free tool</p><h1 style='font-size:80px'>Build your <span class='hl'>trading plan</span> in 5 minutes</h1>"
             "<p class='line'>Markets, setup, entry checklist, risk rules and when not to trade. Print it or use it in your journal.</p>"
@@ -149,6 +151,6 @@ open(os.path.join(ROOT, "challenge.html"), "w", encoding="utf-8").write(share_pa
     "og-clash-challenge.jpg", '"/clash" + location.search', "/clash"))
 open(os.path.join(ROOT, "certified.html"), "w", encoding="utf-8").write(share_page(
     "/certified", "🎓 I passed Trading Made Simple, a free trading course",
-    "45 short lessons and 8 level tests, from reading a candle to your own trading plan. All free.",
+    f"{NL} short lessons and {NV} level tests, from reading a candle to your own trading plan. All free.",
     "og-certificate.jpg", '"/learn/"', "/learn/"))
 asyncio.run(render(jobs))

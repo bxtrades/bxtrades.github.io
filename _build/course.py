@@ -5,7 +5,7 @@
 Writes learn/index.html (the course page) and learn/<id>.html (one page per lesson).
 Add or move lessons in data/course.json, run this, and everything renumbers itself.
 """
-import json, os, sys
+import json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from shell import page, esc  # noqa: E402
 from charts import svg as chart_svg  # noqa: E402
@@ -14,6 +14,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = json.load(open(os.path.join(ROOT, "data/course.json"), encoding="utf-8"))
 
 import math
+
+
+def pdf_link(lv, n, lesson=False):
+    """Download link for the level's PDF (built by _build/pdf.py). Shows the file size when the PDF exists."""
+    f = f"pdf/bxtrades-level-{n}-{lv['id']}.pdf"
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f)
+    size = f"{max(1, round(os.path.getsize(path) / 1024))} KB · " if os.path.exists(path) else ""
+    label = f"Download Level {n} as a PDF" if lesson else "Download as a PDF"
+    return (f'<a class="lv-pdf{" l-pdf" if lesson else ""}" href="/{f}" download data-goatcounter-click="pdf-level-{n}">'
+            f'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+            f'{label}<small>{size}read offline or print</small></a>')
 def test_size(lv):
     nq = min(10, sum(len(x.get("quiz", [])) for x in lv["lessons"]))
     return nq, math.ceil(nq * 0.8)
@@ -51,7 +62,7 @@ for li, lv in enumerate(C["levels"]):
         <span class="lt-p"><i style="width:0"></i></span><span class="lt-c mono"><span data-lv-done>0</span>/{n} done</span></button>''')
     panels.append(f'''
     <section class="lv" id="lv-{lv["id"]}" role="tabpanel" aria-labelledby="lt-{lv["id"]}" data-level="{lv["id"]}">
-      <header class="lv-head"><p class="lv-k">Level {li + 1} of {len(C["levels"])}</p><h2>{esc(lv["title"])}</h2><p class="lv-b">{esc(lv["blurb"])}</p><p class="lv-p mono"><span data-lv-done>0</span> of {n} done</p></header>
+      <header class="lv-head"><p class="lv-k">Level {li + 1} of {len(C["levels"])}</p><h2>{esc(lv["title"])}</h2><p class="lv-b">{esc(lv["blurb"])}</p><p class="lv-p mono"><span data-lv-done>0</span> of {n} done</p>{pdf_link(lv, li + 1)}</header>
       <ol class="ls">{"".join(rows)}</ol>
       <a class="lv-test" href="/learn/test-{lv["id"]}" data-test="{lv["id"]}"><b>Level {li + 1} test</b><span>{test_size(lv)[0]} questions · get {test_size(lv)[1]} right to pass</span><em data-test-res></em></a>
     </section>''')
@@ -107,23 +118,28 @@ for i, le in enumerate(flat):
     pic = f'<figure class="l-pic"><img src="/images/glossary/{le["pic"]}" alt="Diagram: {esc(le["title"].lower())}" loading="lazy" decoding="async"></figure>' if le.get("pic") and not le.get("sections") else ""
     pts = "".join(f"<li>{esc(p)}</li>" for p in le["points"])
     secs = []
+    toc = []
     for sec in le.get("sections", []):
-        h = [f'<section class="l-sec"><h2>{esc(sec["h"])}</h2>']
+        sid = re.sub(r"[^a-z0-9]+", "-", sec["h"].lower()).strip("-")
+        toc.append((sid, sec["h"]))
+        h = [f'<section class="l-sec" id="{sid}"><h2>{esc(sec["h"])}</h2>']
         h += [f"<p>{esc(p)}</p>" for p in sec.get("p", [])]
         if sec.get("chart"):
             cap = f'<figcaption>{esc(sec["cap"])}</figcaption>' if sec.get("cap") else ""
-            h.append(f'<figure class="ch">{chart_svg(sec["chart"], sec.get("cap") or sec["h"])}{cap}</figure>')
+            alt_ = sec.get("cap") or sec["h"]
+            # Two drawings of the same chart: wide for computers, narrower for phones so the labels stay readable
+            h.append(f'<figure class="ch"><div class="ch-d">{chart_svg(sec["chart"], alt_)}</div><div class="ch-m" aria-hidden="true">{chart_svg(sec["chart"], alt_, w=420)}</div>{cap}</figure>')
         if sec.get("table"):
             t = sec["table"]
             h.append('<div class="l-tabwrap"><table class="l-tab"><thead><tr>' + "".join(f"<th>{esc(x)}</th>" for x in t["head"]) + "</tr></thead><tbody>" +
-                     "".join("<tr>" + "".join(f"<td>{esc(x)}</td>" for x in r) + "</tr>" for r in t["rows"]) + "</tbody></table></div>")
+                     "".join("<tr>" + "".join(f'<td data-label="{esc(t["head"][ci]) if ci < len(t["head"]) else ""}">{esc(x)}</td>' for ci, x in enumerate(r)) + "</tr>" for r in t["rows"]) + "</tbody></table></div>")
         if sec.get("after"):
             h.append(f'<p>{esc(sec["after"])}</p>')
         if sec.get("example"):
             h.append('<div class="l-ex"><p class="l-h" style="margin-top:.2rem">Example</p>' + "".join(f"<p>{esc(x)}</p>" for x in sec["example"]) + "</div>")
         h.append("</section>")
         secs.append("".join(h))
-    steps_html = ('<section class="l-sec"><h2>Step by step</h2><ol class="l-steps">' + "".join(f"<li>{esc(x)}</li>" for x in le["steps"]) + "</ol></section>") if le.get("steps") else ""
+    steps_html = ('<section class="l-sec" id="step-by-step"><h2>Step by step</h2><ol class="l-steps">' + "".join(f"<li>{esc(x)}</li>" for x in le["steps"]) + "</ol></section>") if le.get("steps") else ""
     words_html = ('<section class="l-sec"><h2>Key words</h2><div class="l-words">' + "".join(f"<div><b>{esc(w)}</b><span>{esc(d)}</span></div>" for w, d in le["words"]) + "</div></section>") if le.get("words") else ""
     if le.get("video"):
         vid_html = f'''<a class="l-vid" href="{le["video"]}" target="_blank" rel="noopener" data-goatcounter-click="course-video-{le["id"]}">
@@ -131,7 +147,7 @@ for i, le in enumerate(flat):
         <span>▶ Watch on TikTok <small>Trading Made Simple #{le["ep"]}</small></span>
       </a>'''
     else:
-        vid_html = f'''<div class="l-vid l-novid" aria-hidden="true"><span class="nv-k">Free course</span><span class="nv-n">{le["lnum"]}.{[x["id"] for x in flat if x["level"] is lv].index(le["id"]) + 1}</span><span class="nv-t">{esc(le["title"])}</span><span class="nv-s">Video coming soon</span></div>'''
+        vid_html = ""
     # practice drills: the main one plus any extras
     all_dr = ([le["drill"]] if le.get("drill") else []) + le.get("drills", [])
     parts = []
@@ -156,6 +172,10 @@ for i, le in enumerate(flat):
       <button type="button" class="dr-show" hidden>Show me the answer</button>
     </section>''')
     drill_html = "\n    ".join(parts)
+    # "In this lesson": a contents list in the side column on computers (like the docs on Stripe's site)
+    toc_items = [(i_, t_) for i_, t_ in toc] + ([("step-by-step", "Step by step")] if le.get("steps") else [])
+    toc_items += ([("dr-h0", "Try it yourself")] if all_dr else []) + [("qz-h", "Quick check")]
+    toc_html = ('<nav class="l-toc" aria-label="In this lesson"><p>In this lesson</p><ol>' + "".join(f'<li><a href="#{i_}">{esc(t_)}</a></li>' for i_, t_ in toc_items) + "</ol></nav>")
     why_html = f'<p class="l-why"><b>Why it matters.</b> {esc(le["why"])}</p>' if le.get("why") else ""
     qs = []
     for qi, q in enumerate(le["quiz"]):
@@ -178,7 +198,7 @@ for i, le in enumerate(flat):
     <p class="kicker">Level {le["lnum"]}: {esc(lv["title"])} · Lesson {le["n"]} of {TOTAL}</p>
     <h1 class="page-title">{esc(le["title"])}</h1>
     <div class="l-grid">
-      {vid_html}
+      <aside class="l-side">{vid_html}{toc_html}</aside>
       <div class="l-body">
         <p class="l-idea">{esc(le["idea"])}</p>
         <div class="l-box"><p class="l-h">Picture it</p><p>{esc(le["picture"])}</p></div>
@@ -190,6 +210,7 @@ for i, le in enumerate(flat):
         {words_html}
         <div class="l-recap"><p class="l-h">Remember</p><ul>{pts}</ul></div>
         <a class="l-try" href="{le["try"][0]}">{esc(le["try"][1])} →</a>
+        {pdf_link(lv, le["lnum"], lesson=True)}
       </div>
     </div>
     {drill_html}

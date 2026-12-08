@@ -2025,6 +2025,428 @@
      ]
     },
     {
+     "id": "setting-up-your-charts",
+     "title": "Setting up your charts",
+     "idea": "A clean chart helps you see what matters. Candles, one or two timeframes, a few lines you drew yourself, and nothing else.",
+     "picture": "It's like a car dashboard. You need the speed and the fuel gauge in front of you. Fifty flashing lights would make you a worse driver, not a better one.",
+     "why": "Most beginners pile indicators onto their charts until they can't see the price. A simple, consistent layout makes every other lesson easier to use.",
+     "sections": [
+      {
+       "h": "Start with a clean chart",
+       "p": [
+        "Open any free charting app (TradingView is the most popular). Pick candles as the chart type, choose your market, then pick a timeframe from the bar at the top.",
+        "Remove anything you don't understand yet. You can add tools later, one at a time, once a lesson has shown you what they're for."
+       ],
+       "chart": {
+        "type": "panels",
+        "h": 250,
+        "panels": [
+         {
+          "title": "Cluttered: hard to read",
+          "keys": [
+           [
+            0,
+            100
+           ],
+           [
+            8,
+            104
+           ],
+           [
+            14,
+            101
+           ],
+           [
+            22,
+            107
+           ],
+           [
+            29,
+            105
+           ]
+          ],
+          "n": 30,
+          "seed": 501,
+          "noise": 0.6,
+          "wick": 0.6,
+          "overlays": [
+           {
+            "type": "sma",
+            "len": 5,
+            "c": "r"
+           },
+           {
+            "type": "ema",
+            "len": 9,
+            "c": "g"
+           },
+           {
+            "type": "bb",
+            "len": 12,
+            "c": "h"
+           }
+          ],
+          "lines": [
+           {
+            "y": 103,
+            "from": 0,
+            "to": 29,
+            "c": "m"
+           },
+           {
+            "y": 105.5,
+            "from": 0,
+            "to": 29,
+            "c": "m"
+           },
+           {
+            "y": 101.5,
+            "from": 0,
+            "to": 29,
+            "c": "m"
+           },
+           {
+            "y": 106.5,
+            "from": 4,
+            "to": 29,
+            "c": "m"
+           }
+          ],
+          "sub": {
+           "type": "rsi"
+          }
+         },
+         {
+          "title": "Clean: easy to read",
+          "keys": [
+           [
+            0,
+            100
+           ],
+           [
+            8,
+            104
+           ],
+           [
+            14,
+            101
+           ],
+           [
+            22,
+            107
+           ],
+           [
+            29,
+            105
+           ]
+          ],
+          "n": 30,
+          "seed": 501,
+          "noise": 0.6,
+          "wick": 0.6,
+          "lines": [
+           {
+            "y": 104,
+            "from": 6,
+            "to": 29,
+            "label": "Resistance",
+            "c": "r"
+           },
+           {
+            "y": 101,
+            "from": 12,
+            "to": 29,
+            "label": "Support",
+            "c": "g"
+           }
+          ]
+         }
+        ]
+       },
+       "cap": "Same price, two charts. On the right you can see the story in a second."
+      },
+      {
+       "h": "The tools you'll actually use",
+       "p": [],
+       "table": {
+        "head": [
+         "Tool",
+         "What it's for",
+         "Lesson"
+        ],
+        "rows": [
+         [
+          "Horizontal line",
+          "Support, resistance, highs and lows",
+          "Support and resistance"
+         ],
+         [
+          "Trend line",
+          "Connecting swing lows or highs",
+          "Trend lines and channels"
+         ],
+         [
+          "Rectangle",
+          "Marking zones and gaps",
+          "Fair value gaps"
+         ],
+         [
+          "Long / short position",
+          "Showing your entry, stop and target",
+          "Risk to reward"
+         ],
+         [
+          "Fibonacci",
+          "Finding pullback levels",
+          "Fibonacci"
+         ]
+        ]
+       },
+       "after": "That's it to start. Five drawing tools cover almost everything in this course."
+      },
+      {
+       "h": "Use more than one timeframe",
+       "p": [
+        "Keep two charts of the same market: a higher timeframe to see the direction (like the 1 hour or 4 hour) and a lower one to time your entry (like the 5 minute). Many apps let you split the screen into two.",
+        "Set price alerts on the levels you've drawn, so the app tells you when price gets there. That way you don't have to stare at the screen all day."
+       ],
+       "chart": {
+        "type": "panels",
+        "h": 240,
+        "panels": [
+         {
+          "title": "1 hour: the direction",
+          "keys": [
+           [
+            0,
+            100
+           ],
+           [
+            6,
+            103
+           ],
+           [
+            9,
+            101.5
+           ],
+           [
+            16,
+            106
+           ],
+           [
+            19,
+            104.5
+           ],
+           [
+            25,
+            108
+           ]
+          ],
+          "n": 26,
+          "seed": 502,
+          "noise": 0.45,
+          "wick": 0.5,
+          "notes": [
+           {
+            "i": 19,
+            "at": "low",
+            "text": "Pullback",
+            "c": "g"
+           }
+          ]
+         },
+         {
+          "title": "5 minute: the entry",
+          "keys": [
+           [
+            0,
+            106
+           ],
+           [
+            8,
+            104.6
+           ],
+           [
+            12,
+            105.2
+           ],
+           [
+            16,
+            104.4
+           ],
+           [
+            20,
+            105.6
+           ],
+           [
+            29,
+            107
+           ]
+          ],
+          "n": 30,
+          "seed": 503,
+          "noise": 0.25,
+          "wick": 0.3,
+          "notes": [
+           {
+            "i": 16,
+            "at": "low",
+            "text": "Entry",
+            "c": "g"
+           }
+          ]
+         }
+        ]
+       },
+       "cap": "The bigger chart says up. The smaller chart shows where the pullback ends."
+      }
+     ],
+     "steps": [
+      "Choose candles and one market.",
+      "Set a higher timeframe for direction and a lower one for entries.",
+      "Draw your key levels with horizontal lines.",
+      "Set alerts on those levels instead of watching all day."
+     ],
+     "mistake": "Adding every indicator you've heard of until the candles disappear behind lines.",
+     "words": [
+      [
+       "Chart type",
+       "How price is drawn: candles, bars or a simple line."
+      ],
+      [
+       "Drawing tools",
+       "Lines and shapes you add to mark levels and zones."
+      ],
+      [
+       "Price alert",
+       "A message from your charting app when price reaches a level."
+      ]
+     ],
+     "points": [
+      "Clean charts beat busy ones.",
+      "Five drawing tools cover most of trading.",
+      "Use alerts so you don't have to stare all day."
+     ],
+     "try": [
+      "/replay",
+      "Practise on a clean chart in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "What should a beginner's chart mostly show?",
+       "a": [
+        "Candles and a few levels you drew",
+        "As many indicators as possible",
+        "Only a line chart"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Why use two timeframes?",
+       "a": [
+        "One for direction, one for timing the entry",
+        "To make the chart look busy",
+        "Because one is always wrong"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What's a price alert for?",
+       "a": [
+        "Telling you when price reaches your level",
+        "Placing trades for you automatically",
+        "Predicting the next candle"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "level",
+      "answer": [
+       98.6,
+       101.3
+      ],
+      "chart": {
+       "keys": [
+        [
+         0,
+         105.0
+        ],
+        [
+         1,
+         110.35117933455552
+        ],
+        [
+         4,
+         100.6
+        ],
+        [
+         8,
+         110.31475635687363
+        ],
+        [
+         11,
+         100.6
+        ],
+        [
+         15,
+         109.34234087992598
+        ],
+        [
+         18,
+         100.6
+        ],
+        [
+         22,
+         105.0
+        ]
+       ],
+       "n": 23,
+       "seed": 5011,
+       "noise": 0.4,
+       "wick": 0.3,
+       "set": {
+        "4": [
+         103.50267654803484,
+         103.56508495523751,
+         99.97754073938755,
+         100.6
+        ],
+        "11": [
+         103.92451320577474,
+         104.19870899737455,
+         99.85319153858352,
+         100.6
+        ],
+        "18": [
+         103.81826298844156,
+         103.97884699081679,
+         99.93998509039228,
+         100.6
+        ]
+       }
+      },
+      "task": "You've just opened a clean chart. Click where you'd draw your first support line.",
+      "hint": "Where has price bounced up from more than once?",
+      "explain": "Price bounced from the same area three times. That's support.",
+      "_reveal_y": 100
+     },
+     "drills": [
+      {
+       "type": "choice",
+       "task": "Which timeframe would you use to judge the overall direction for a day trade?",
+       "options": [
+        "1 minute",
+        "1 hour",
+        "1 second"
+       ],
+       "answer": 1,
+       "explain": "A higher timeframe like the 1 hour shows the bigger direction. You'd then time the entry on something smaller.",
+       "hint": "Think bigger picture first."
+      }
+     ]
+    },
+    {
      "id": "trends-and-ranges",
      "title": "Trends and ranges",
      "ep": 4,
@@ -4435,6 +4857,1553 @@
        "task": "Click the first candle that closes above the last high.",
        "hint": "Wicks don't count. You need the body to finish past the dashed line.",
        "explain": "That candle closed past the level: a break of structure."
+      }
+     ]
+    },
+    {
+     "id": "order-blocks",
+     "title": "Order blocks",
+     "idea": "An order block is the last candle going the other way before a strong move. It marks where big orders came in, and price often comes back to it.",
+     "picture": "It's like footprints in snow. A big player stepped in there to push price, and those footprints don't disappear straight away. Price often walks back over them.",
+     "why": "Order blocks give you a specific area to wait for, instead of chasing a move that's already gone. Combined with a break of structure, they're one of the most popular ways to time an entry.",
+     "sections": [
+      {
+       "h": "How to spot one",
+       "p": [
+        "Find a strong move that breaks structure: for example, price shoots up through a previous high. Now look back to where that move started.",
+        "The last red candle before the push up is a bullish order block. In a downtrend it's the reverse: the last green candle before a strong drop is a bearish order block."
+       ],
+       "chart": {
+        "candles": [
+         [
+          100.0,
+          100.24,
+          99.17,
+          99.5
+         ],
+         [
+          99.5,
+          100.4,
+          99.31,
+          100.21
+         ],
+         [
+          100.21,
+          100.31,
+          99.41,
+          99.71
+         ],
+         [
+          99.71,
+          100.36,
+          99.47,
+          100.29
+         ],
+         [
+          100.29,
+          100.95,
+          100.13,
+          100.79
+         ],
+         [
+          100.79,
+          100.85,
+          99.98,
+          100.25
+         ],
+         [
+          100.25,
+          100.38,
+          99.47,
+          99.74
+         ],
+         [
+          99.74,
+          99.9,
+          98.98,
+          99.2
+         ],
+         [
+          99.2,
+          99.41,
+          98.25,
+          98.37
+         ],
+         [
+          98.37,
+          100.45,
+          98.18,
+          100.22
+         ],
+         [
+          100.22,
+          102.25,
+          100.06,
+          102.14
+         ],
+         [
+          102.14,
+          104.13,
+          102.08,
+          103.9
+         ],
+         [
+          103.9,
+          104.98,
+          103.8,
+          104.64
+         ],
+         [
+          104.64,
+          105.1,
+          104.37,
+          105.03
+         ],
+         [
+          105.03,
+          105.41,
+          104.75,
+          105.24
+         ],
+         [
+          105.24,
+          105.82,
+          105.07,
+          105.51
+         ]
+        ],
+        "lines": [
+         {
+          "y": 100.95,
+          "from": 2,
+          "to": 15,
+          "label": "Old high",
+          "c": "m"
+         }
+        ],
+        "zones": [
+         {
+          "y1": 98.25,
+          "y2": 99.41,
+          "from": 8,
+          "to": 15,
+          "c": "g",
+          "label": "Order block",
+          "lx": 12
+         }
+        ],
+        "notes": [
+         {
+          "i": 8,
+          "at": "low",
+          "text": "Last red candle",
+          "c": "g"
+         },
+         {
+          "i": 11,
+          "at": "high",
+          "text": "Breaks the high",
+          "c": "g",
+          "dy": 26
+         }
+        ]
+       },
+       "cap": "The last red candle before the strong push up becomes the zone to watch."
+      },
+      {
+       "h": "What makes a good one",
+       "p": [],
+       "table": {
+        "head": [
+         "Look for",
+         "Why it matters"
+        ],
+        "rows": [
+         [
+          "A strong move away",
+          "Shows real buying or selling, not a drift"
+         ],
+         [
+          "A break of structure",
+          "Proves the move meant something"
+         ],
+         [
+          "A fair value gap left behind",
+          "Shows price moved too fast to fill fairly"
+         ],
+         [
+          "First time back",
+          "Untested zones work best. Each retest weakens them"
+         ]
+        ]
+       },
+       "after": "An order block without a break of structure is just a candle. The break is what gives it meaning."
+      },
+      {
+       "h": "Trading the return",
+       "p": [
+        "Don't buy the moment price breaks the high. Wait for it to pull back into the order block. Many traders enter inside the zone with a stop just below it.",
+        "If price closes right through the order block, the idea is wrong. Take the small loss and move on."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          5,
+          97
+         ],
+         [
+          8,
+          104
+         ],
+         [
+          11,
+          106
+         ],
+         [
+          16,
+          98.6
+         ],
+         [
+          26,
+          110
+         ]
+        ],
+        "n": 27,
+        "seed": 612,
+        "noise": 0.35,
+        "wick": 0.45,
+        "zones": [
+         {
+          "y1": 97,
+          "y2": 99,
+          "from": 5,
+          "to": 26,
+          "c": "g",
+          "label": "Order block",
+          "lx": 20
+         }
+        ],
+        "lines": [
+         {
+          "y": 96.4,
+          "from": 12,
+          "to": 26,
+          "label": "Stop",
+          "c": "r"
+         }
+        ]
+       },
+       "cap": "Price came back towards the zone, held, then carried on. The stop sits just beyond it."
+      }
+     ],
+     "steps": [
+      "Find a strong move that breaks structure.",
+      "Mark the last opposite candle before it.",
+      "Wait for price to come back to that zone.",
+      "Enter with your stop just beyond the zone."
+     ],
+     "mistake": "Marking every candle as an order block. Without a strong move and a break of structure, it's just a candle.",
+     "words": [
+      [
+       "Order block",
+       "The last opposite candle before a strong move."
+      ],
+      [
+       "Mitigation",
+       "When price returns to an order block."
+      ],
+      [
+       "Untested",
+       "A zone price hasn't come back to yet."
+      ]
+     ],
+     "points": [
+      "Last opposite candle before a strong move.",
+      "Needs a break of structure to count.",
+      "Wait for price to come back to it."
+     ],
+     "try": [
+      "/replay",
+      "Mark order blocks in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "A bullish order block is…",
+       "a": [
+        "the last red candle before a strong move up",
+        "any green candle",
+        "the highest candle of the day"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What gives an order block meaning?",
+       "a": [
+        "A strong move that breaks structure",
+        "A long wick",
+        "It being on a Monday"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Price closes right through your order block. What does that tell you?",
+       "a": [
+        "The idea is probably wrong",
+        "Add more to the trade",
+        "Move your stop further away"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "candle",
+      "answer": [
+       8
+      ],
+      "chart": {
+       "candles": [
+        [
+         100.0,
+         100.28,
+         99.41,
+         99.6
+        ],
+        [
+         99.6,
+         99.9,
+         99.05,
+         99.13
+        ],
+        [
+         99.13,
+         100.27,
+         98.83,
+         100.08
+        ],
+        [
+         100.08,
+         101.16,
+         99.73,
+         100.93
+        ],
+        [
+         100.93,
+         101.62,
+         100.69,
+         101.44
+        ],
+        [
+         101.44,
+         102.26,
+         101.12,
+         101.96
+        ],
+        [
+         101.96,
+         102.28,
+         101.14,
+         101.19
+        ],
+        [
+         101.19,
+         101.53,
+         100.33,
+         100.46
+        ],
+        [
+         100.46,
+         100.52,
+         99.54,
+         99.7
+        ],
+        [
+         99.7,
+         102.0,
+         99.51,
+         101.89
+        ],
+        [
+         101.89,
+         104.26,
+         101.68,
+         104.18
+        ],
+        [
+         104.18,
+         106.71,
+         104.12,
+         106.51
+        ],
+        [
+         106.51,
+         106.99,
+         106.37,
+         106.7
+        ],
+        [
+         106.7,
+         107.77,
+         106.47,
+         107.52
+        ],
+        [
+         107.52,
+         107.84,
+         106.97,
+         107.25
+        ],
+        [
+         107.25,
+         107.44,
+         106.96,
+         107.02
+        ]
+       ],
+       "lines": [
+        {
+         "y": 102.26,
+         "from": 2,
+         "to": 15,
+         "label": "Old swing",
+         "c": "m"
+        }
+       ],
+       "reveal": {
+        "zones": [
+         {
+          "y1": 99.54,
+          "y2": 100.52,
+          "from": 8,
+          "to": 15,
+          "c": "g",
+          "label": "Order block"
+         }
+        ]
+       }
+      },
+      "task": "Click the bullish order block: the last red candle before the big move up.",
+      "hint": "Find the strong move that broke the old swing, then step back to the last candle going the other way.",
+      "explain": "That last down candle is where the big orders came in. Price often comes back to it later."
+     },
+     "drills": [
+      {
+       "type": "candle",
+       "answer": [
+        9
+       ],
+       "chart": {
+        "candles": [
+         [
+          100.0,
+          100.11,
+          99.12,
+          99.35
+         ],
+         [
+          99.35,
+          99.44,
+          98.18,
+          98.51
+         ],
+         [
+          98.51,
+          98.86,
+          97.57,
+          97.67
+         ],
+         [
+          97.67,
+          97.93,
+          96.64,
+          96.83
+         ],
+         [
+          96.83,
+          96.93,
+          95.89,
+          96.1
+         ],
+         [
+          96.1,
+          96.22,
+          95.14,
+          95.37
+         ],
+         [
+          95.37,
+          96.19,
+          95.21,
+          95.91
+         ],
+         [
+          95.91,
+          96.62,
+          95.8,
+          96.57
+         ],
+         [
+          96.57,
+          97.57,
+          96.46,
+          97.37
+         ],
+         [
+          97.37,
+          98.05,
+          97.17,
+          97.97
+         ],
+         [
+          97.97,
+          98.2,
+          95.53,
+          95.6
+         ],
+         [
+          95.6,
+          95.77,
+          93.47,
+          93.54
+         ],
+         [
+          93.54,
+          93.69,
+          91.31,
+          91.44
+         ],
+         [
+          91.44,
+          92.04,
+          91.26,
+          91.75
+         ],
+         [
+          91.75,
+          92.37,
+          91.66,
+          92.15
+         ],
+         [
+          92.15,
+          92.32,
+          91.85,
+          92.15
+         ],
+         [
+          92.15,
+          92.61,
+          91.8,
+          92.43
+         ]
+        ],
+        "lines": [
+         {
+          "y": 95.14,
+          "from": 2,
+          "to": 16,
+          "label": "Old swing",
+          "c": "m"
+         }
+        ],
+        "reveal": {
+         "zones": [
+          {
+           "y1": 97.17,
+           "y2": 98.05,
+           "from": 9,
+           "to": 16,
+           "c": "r",
+           "label": "Order block"
+          }
+         ]
+        }
+       },
+       "task": "Click the bearish order block: the last green candle before the big move down.",
+       "hint": "Find the strong move that broke the old swing, then step back to the last candle going the other way.",
+       "explain": "That last up candle is where the big orders came in. Price often comes back to it later."
+      },
+      {
+       "type": "candle",
+       "answer": [
+        8
+       ],
+       "chart": {
+        "candles": [
+         [
+          100.0,
+          100.89,
+          99.91,
+          100.64
+         ],
+         [
+          100.64,
+          101.37,
+          100.42,
+          101.31
+         ],
+         [
+          101.31,
+          101.42,
+          100.59,
+          100.89
+         ],
+         [
+          100.89,
+          101.19,
+          100.15,
+          100.29
+         ],
+         [
+          100.29,
+          100.43,
+          99.59,
+          99.84
+         ],
+         [
+          99.84,
+          100.84,
+          99.78,
+          100.64
+         ],
+         [
+          100.64,
+          100.94,
+          99.74,
+          100.05
+         ],
+         [
+          100.05,
+          100.32,
+          99.26,
+          99.39
+         ],
+         [
+          99.39,
+          99.59,
+          98.73,
+          98.86
+         ],
+         [
+          98.86,
+          100.74,
+          98.64,
+          100.6
+         ],
+         [
+          100.6,
+          102.72,
+          100.5,
+          102.51
+         ],
+         [
+          102.51,
+          104.93,
+          102.4,
+          104.83
+         ],
+         [
+          104.83,
+          105.09,
+          104.48,
+          104.99
+         ],
+         [
+          104.99,
+          105.57,
+          104.73,
+          105.4
+         ],
+         [
+          105.4,
+          105.84,
+          105.12,
+          105.74
+         ],
+         [
+          105.74,
+          106.09,
+          105.11,
+          105.42
+         ]
+        ],
+        "lines": [
+         {
+          "y": 101.42,
+          "from": 2,
+          "to": 15,
+          "label": "Old swing",
+          "c": "m"
+         }
+        ],
+        "reveal": {
+         "zones": [
+          {
+           "y1": 98.73,
+           "y2": 99.59,
+           "from": 8,
+           "to": 15,
+           "c": "g",
+           "label": "Order block"
+          }
+         ]
+        }
+       },
+       "task": "Click the bullish order block: the last red candle before the big move up.",
+       "hint": "Find the strong move that broke the old swing, then step back to the last candle going the other way.",
+       "explain": "That last down candle is where the big orders came in. Price often comes back to it later."
+      }
+     ]
+    },
+    {
+     "id": "supply-and-demand",
+     "title": "Supply and demand zones",
+     "idea": "A demand zone is a quiet pause that price left in a hurry upwards. A supply zone is the same, but price left downwards. They're areas where orders were waiting.",
+     "picture": "It's like a market stall that sold out of cheap tickets. Everyone rushed in at that price. When the price drops back there, people remember and rush in again.",
+     "why": "Zones are simpler than single lines: price rarely turns at an exact number, but it often turns in an area. Knowing where the big orders sat helps you place entries and stops sensibly.",
+     "sections": [
+      {
+       "h": "Base, then a fast move",
+       "p": [
+        "Look for a few small, quiet candles bunched together (the base), followed by big candles moving away fast. The faster price left, the stronger the zone.",
+        "Draw a box from the lowest to the highest point of the base. That box is your zone."
+       ],
+       "chart": {
+        "candles": [
+         [
+          100.0,
+          100.21,
+          99.3,
+          99.44
+         ],
+         [
+          99.44,
+          99.59,
+          98.37,
+          98.61
+         ],
+         [
+          98.61,
+          98.88,
+          97.64,
+          97.93
+         ],
+         [
+          97.93,
+          98.15,
+          97.03,
+          97.19
+         ],
+         [
+          97.19,
+          97.34,
+          96.4,
+          96.62
+         ],
+         [
+          96.62,
+          96.84,
+          95.5,
+          95.75
+         ],
+         [
+          95.75,
+          95.86,
+          95.57,
+          95.76
+         ],
+         [
+          95.76,
+          96.18,
+          95.46,
+          96.04
+         ],
+         [
+          96.04,
+          96.45,
+          95.89,
+          96.21
+         ],
+         [
+          96.21,
+          96.59,
+          95.94,
+          96.51
+         ],
+         [
+          96.51,
+          98.71,
+          96.41,
+          98.57
+         ],
+         [
+          98.57,
+          100.36,
+          98.45,
+          100.26
+         ],
+         [
+          100.26,
+          102.6,
+          100.1,
+          102.54
+         ],
+         [
+          102.54,
+          104.77,
+          102.45,
+          104.69
+         ],
+         [
+          104.69,
+          104.86,
+          104.48,
+          104.59
+         ],
+         [
+          104.59,
+          104.77,
+          104.2,
+          104.45
+         ],
+         [
+          104.45,
+          104.55,
+          103.95,
+          104.23
+         ],
+         [
+          104.23,
+          104.38,
+          103.76,
+          103.85
+         ],
+         [
+          103.85,
+          103.94,
+          103.56,
+          103.85
+         ],
+         [
+          103.85,
+          104.01,
+          102.75,
+          102.82
+         ],
+         [
+          102.82,
+          102.95,
+          101.5,
+          101.56
+         ],
+         [
+          101.56,
+          101.82,
+          100.19,
+          100.39
+         ],
+         [
+          100.39,
+          100.55,
+          98.74,
+          98.99
+         ]
+        ],
+        "zones": [
+         {
+          "y1": 95.46,
+          "y2": 96.59,
+          "from": 6,
+          "to": 22,
+          "c": "g",
+          "label": "Demand zone",
+          "lx": 15
+         }
+        ],
+        "notes": [
+         {
+          "i": 7,
+          "at": "low",
+          "text": "Quiet base",
+          "c": "m"
+         }
+        ]
+       },
+       "cap": "Small candles, then a sharp move up. The base becomes a demand zone."
+      },
+      {
+       "h": "Zones versus single lines",
+       "p": [],
+       "table": {
+        "head": [
+         "",
+         "Support line",
+         "Demand zone"
+        ],
+        "rows": [
+         [
+          "Shape",
+          "One price",
+          "An area"
+         ],
+         [
+          "Best for",
+          "Clear swing lows",
+          "Fast moves from a base"
+         ],
+         [
+          "Stop goes",
+          "Below the line",
+          "Below the whole zone"
+         ],
+         [
+          "Gets weaker",
+          "With every touch",
+          "Each time it's revisited"
+         ]
+        ]
+       },
+       "after": "Supply and demand is very close to order blocks. Order blocks pick the last candle; supply and demand marks the whole base. Use whichever you find clearer."
+      },
+      {
+       "h": "Fresh zones work best",
+       "p": [
+        "The first time price comes back to a zone, there are often orders still waiting there. After two or three visits, those orders have been used up and the zone is more likely to break.",
+        "Trade zones that agree with the trend: demand zones in an uptrend, supply zones in a downtrend."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          4,
+          104
+         ],
+         [
+          7,
+          101.5
+         ],
+         [
+          11,
+          105
+         ],
+         [
+          14,
+          101.8
+         ],
+         [
+          18,
+          104.5
+         ],
+         [
+          21,
+          101.6
+         ],
+         [
+          25,
+          99
+         ]
+        ],
+        "n": 26,
+        "seed": 622,
+        "noise": 0.3,
+        "wick": 0.4,
+        "zones": [
+         {
+          "y1": 100.8,
+          "y2": 102,
+          "from": 0,
+          "to": 25,
+          "c": "g"
+         }
+        ],
+        "notes": [
+         {
+          "i": 7,
+          "at": "low",
+          "text": "1st",
+          "c": "g"
+         },
+         {
+          "i": 14,
+          "at": "low",
+          "text": "2nd",
+          "c": "m"
+         },
+         {
+          "i": 21,
+          "at": "low",
+          "text": "3rd",
+          "c": "m"
+         },
+         {
+          "i": 25,
+          "at": "low",
+          "text": "Breaks",
+          "c": "r",
+          "anchor": "end"
+         }
+        ]
+       },
+       "cap": "Each visit used up more of the waiting orders. By the fourth time, the zone gave way."
+      }
+     ],
+     "steps": [
+      "Find a quiet base followed by a fast move.",
+      "Box the base from its low to its high.",
+      "Wait for the first return to the zone.",
+      "Enter with the trend, stop beyond the zone."
+     ],
+     "mistake": "Drawing zones that are far too big, so your stop ends up miles away and the trade is no longer worth it.",
+     "words": [
+      [
+       "Demand zone",
+       "A base price left quickly upwards. Buyers were waiting there."
+      ],
+      [
+       "Supply zone",
+       "A base price left quickly downwards. Sellers were waiting there."
+      ],
+      [
+       "Fresh zone",
+       "A zone price hasn't returned to yet."
+      ]
+     ],
+     "points": [
+      "Base, then a fast move away.",
+      "Zones are areas, not exact prices.",
+      "The first return is usually the best one."
+     ],
+     "try": [
+      "/replay",
+      "Box supply and demand zones in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "A demand zone forms when…",
+       "a": [
+        "price pauses, then leaves quickly upwards",
+        "price goes sideways forever",
+        "volume is zero"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Which return to a zone is usually strongest?",
+       "a": [
+        "The first",
+        "The fifth",
+        "They're all the same"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Where does the stop usually go on a demand zone trade?",
+       "a": [
+        "Just below the whole zone",
+        "In the middle of the zone",
+        "Above the entry"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "level",
+      "answer": [
+       94.88,
+       97.03
+      ],
+      "chart": {
+       "candles": [
+        [
+         100.0,
+         100.09,
+         99.51,
+         99.58
+        ],
+        [
+         99.58,
+         99.64,
+         98.72,
+         98.99
+        ],
+        [
+         98.99,
+         99.2,
+         97.87,
+         98.13
+        ],
+        [
+         98.13,
+         98.42,
+         97.22,
+         97.3
+        ],
+        [
+         97.3,
+         97.36,
+         96.49,
+         96.75
+        ],
+        [
+         96.75,
+         96.96,
+         95.77,
+         96.07
+        ],
+        [
+         96.07,
+         96.33,
+         95.84,
+         96.14
+        ],
+        [
+         96.14,
+         96.21,
+         95.58,
+         95.86
+        ],
+        [
+         95.86,
+         96.24,
+         95.76,
+         96.07
+        ],
+        [
+         96.07,
+         96.13,
+         95.61,
+         95.73
+        ],
+        [
+         95.73,
+         97.89,
+         95.67,
+         97.77
+        ],
+        [
+         97.77,
+         100.01,
+         97.57,
+         99.82
+        ],
+        [
+         99.82,
+         101.99,
+         99.72,
+         101.8
+        ],
+        [
+         101.8,
+         103.99,
+         101.67,
+         103.89
+        ],
+        [
+         103.89,
+         104.07,
+         103.66,
+         103.98
+        ],
+        [
+         103.98,
+         104.03,
+         103.4,
+         103.56
+        ],
+        [
+         103.56,
+         104.19,
+         103.36,
+         103.99
+        ],
+        [
+         103.99,
+         104.14,
+         103.5,
+         103.77
+        ],
+        [
+         103.77,
+         104.53,
+         103.61,
+         104.28
+        ],
+        [
+         104.28,
+         104.58,
+         103.02,
+         103.26
+        ],
+        [
+         103.26,
+         103.32,
+         102.09,
+         102.3
+        ],
+        [
+         102.3,
+         102.56,
+         101.13,
+         101.36
+        ],
+        [
+         101.36,
+         101.63,
+         100.09,
+         100.29
+        ]
+       ],
+       "reveal": {
+        "zones": [
+         {
+          "y1": 95.58,
+          "y2": 96.33,
+          "from": 6,
+          "to": 22,
+          "c": "g",
+          "label": "Demand zone"
+         }
+        ]
+       }
+      },
+      "task": "Click inside the demand zone: the tight pause price left in a hurry.",
+      "hint": "Look for the small, quiet candles just before the big move up.",
+      "explain": "The quiet base is where buyers soaked up orders before price shot away. That's the zone."
+     },
+     "drills": [
+      {
+       "type": "level",
+       "answer": [
+        102.98,
+        105.28
+       ],
+       "chart": {
+        "candles": [
+         [
+          100.0,
+          100.55,
+          99.9,
+          100.49
+         ],
+         [
+          100.49,
+          101.3,
+          100.37,
+          101.18
+         ],
+         [
+          101.18,
+          102.09,
+          100.91,
+          101.88
+         ],
+         [
+          101.88,
+          102.64,
+          101.66,
+          102.44
+         ],
+         [
+          102.44,
+          103.56,
+          102.18,
+          103.31
+         ],
+         [
+          103.31,
+          104.15,
+          103.14,
+          104.08
+         ],
+         [
+          104.08,
+          104.57,
+          103.83,
+          104.38
+         ],
+         [
+          104.38,
+          104.58,
+          104.02,
+          104.23
+         ],
+         [
+          104.23,
+          104.3,
+          103.78,
+          104.05
+         ],
+         [
+          104.05,
+          104.26,
+          103.68,
+          103.82
+         ],
+         [
+          103.82,
+          104.0,
+          101.4,
+          101.56
+         ],
+         [
+          101.56,
+          101.76,
+          99.24,
+          99.3
+         ],
+         [
+          99.3,
+          99.37,
+          97.49,
+          97.58
+         ],
+         [
+          97.58,
+          97.67,
+          95.56,
+          95.66
+         ],
+         [
+          95.66,
+          96.0,
+          95.6,
+          95.84
+         ],
+         [
+          95.84,
+          96.12,
+          95.32,
+          95.47
+         ],
+         [
+          95.47,
+          95.77,
+          94.84,
+          95.01
+         ],
+         [
+          95.01,
+          95.27,
+          94.3,
+          94.47
+         ],
+         [
+          94.47,
+          94.77,
+          94.34,
+          94.49
+         ],
+         [
+          94.49,
+          96.04,
+          94.2,
+          95.8
+         ],
+         [
+          95.8,
+          96.95,
+          95.59,
+          96.76
+         ],
+         [
+          96.76,
+          98.37,
+          96.52,
+          98.11
+         ],
+         [
+          98.11,
+          99.69,
+          98.04,
+          99.45
+         ]
+        ],
+        "reveal": {
+         "zones": [
+          {
+           "y1": 103.68,
+           "y2": 104.58,
+           "from": 6,
+           "to": 22,
+           "c": "r",
+           "label": "Supply zone"
+          }
+         ]
+        }
+       },
+       "task": "Click inside the supply zone: the tight pause price left in a hurry.",
+       "hint": "Look for the small, quiet candles just before the big move down.",
+       "explain": "The quiet base is where sellers soaked up orders before price shot away. That's the zone."
+      },
+      {
+       "type": "level",
+       "answer": [
+        94.74,
+        96.63
+       ],
+       "chart": {
+        "candles": [
+         [
+          100.0,
+          100.11,
+          98.9,
+          99.1
+         ],
+         [
+          99.1,
+          99.25,
+          98.48,
+          98.66
+         ],
+         [
+          98.66,
+          98.79,
+          97.9,
+          98.2
+         ],
+         [
+          98.2,
+          98.44,
+          97.06,
+          97.31
+         ],
+         [
+          97.31,
+          97.37,
+          96.51,
+          96.62
+         ],
+         [
+          96.62,
+          96.72,
+          95.65,
+          95.74
+         ],
+         [
+          95.74,
+          95.9,
+          95.45,
+          95.73
+         ],
+         [
+          95.73,
+          95.82,
+          95.66,
+          95.73
+         ],
+         [
+          95.73,
+          95.91,
+          95.58,
+          95.65
+         ],
+         [
+          95.65,
+          95.93,
+          95.44,
+          95.76
+         ],
+         [
+          95.76,
+          98.06,
+          95.61,
+          97.91
+         ],
+         [
+          97.91,
+          100.2,
+          97.71,
+          100.03
+         ],
+         [
+          100.03,
+          102.29,
+          99.84,
+          102.17
+         ],
+         [
+          102.17,
+          104.44,
+          102.0,
+          104.39
+         ],
+         [
+          104.39,
+          104.5,
+          104.18,
+          104.41
+         ],
+         [
+          104.41,
+          104.93,
+          104.29,
+          104.65
+         ],
+         [
+          104.65,
+          104.77,
+          104.33,
+          104.55
+         ],
+         [
+          104.55,
+          105.23,
+          104.38,
+          104.97
+         ],
+         [
+          104.97,
+          105.15,
+          104.66,
+          104.84
+         ],
+         [
+          104.84,
+          105.09,
+          103.7,
+          103.83
+         ],
+         [
+          103.83,
+          104.06,
+          102.4,
+          102.56
+         ],
+         [
+          102.56,
+          102.63,
+          101.25,
+          101.5
+         ],
+         [
+          101.5,
+          101.59,
+          100.15,
+          100.27
+         ]
+        ],
+        "reveal": {
+         "zones": [
+          {
+           "y1": 95.44,
+           "y2": 95.93,
+           "from": 6,
+           "to": 22,
+           "c": "g",
+           "label": "Demand zone"
+          }
+         ]
+        }
+       },
+       "task": "Click inside the demand zone: the tight pause price left in a hurry.",
+       "hint": "Look for the small, quiet candles just before the big move up.",
+       "explain": "The quiet base is where buyers soaked up orders before price shot away. That's the zone."
       }
      ]
     },
@@ -11316,6 +13285,520 @@
      ]
     },
     {
+     "id": "cpi-and-inflation",
+     "title": "CPI and inflation",
+     "idea": "CPI measures how fast everyday prices are rising. It comes out once a month, and it's one of the biggest market movers because it shapes what central banks do with interest rates.",
+     "picture": "It's like the price of your weekly shop. If the same basket of food cost £50 last year and £53 now, prices rose 6%. CPI is that basket, measured for a whole country.",
+     "why": "When inflation is hotter than expected, markets expect higher interest rates. That can move currencies, gold and stock indices hard within seconds of the release.",
+     "sections": [
+      {
+       "h": "What CPI is",
+       "p": [
+        "CPI stands for consumer price index. Each month, the government checks the prices of a big basket of things people buy, then reports how much they've changed.",
+        "Traders watch core CPI most closely. It leaves out food and energy, which jump around a lot, so it shows the steadier trend underneath."
+       ],
+       "chart": {
+        "type": "line",
+        "title": "Illustration: yearly inflation rising, then cooling",
+        "series": [
+         [
+          0,
+          2.0
+         ],
+         [
+          2,
+          2.3
+         ],
+         [
+          4,
+          3.1
+         ],
+         [
+          6,
+          4.8
+         ],
+         [
+          8,
+          6.5
+         ],
+         [
+          10,
+          7.6
+         ],
+         [
+          12,
+          7.0
+         ],
+         [
+          14,
+          5.6
+         ],
+         [
+          16,
+          4.2
+         ],
+         [
+          18,
+          3.4
+         ],
+         [
+          20,
+          3.0
+         ],
+         [
+          22,
+          2.7
+         ]
+        ],
+        "c": "r",
+        "label": "Inflation",
+        "lines": [
+         {
+          "y": 2,
+          "label": "2% target",
+          "c": "g"
+         }
+        ]
+       },
+       "cap": "Central banks usually aim for about 2% a year. Far above that, they tend to raise rates. Illustration, not real data."
+      },
+      {
+       "h": "It's the surprise that moves price",
+       "p": [],
+       "table": {
+        "head": [
+         "CPI comes out",
+         "Markets expect",
+         "Often (not always)"
+        ],
+        "rows": [
+         [
+          "Hotter than forecast",
+          "Higher rates for longer",
+          "Currency up, stocks and gold down"
+         ],
+         [
+          "Cooler than forecast",
+          "Rate cuts sooner",
+          "Currency down, stocks and gold up"
+         ],
+         [
+          "In line",
+          "No change",
+          "A quick spike, then back to normal"
+         ]
+        ]
+       },
+       "after": "The number itself matters less than how far it is from the forecast. A 0.1% surprise in core CPI can be enough to move the Nasdaq hard."
+      },
+      {
+       "h": "How to handle CPI day",
+       "p": [
+        "Know the release time (8:30 New York time, which is 13:30 in the UK most of the year). Spreads widen and price can whip both ways in the first minutes.",
+        "Most beginners are better off flat before the number and waiting 15 to 30 minutes for the dust to settle. Check if your prop firm restricts news trading."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          12,
+          100.4
+         ],
+         [
+          13,
+          97.2
+         ],
+         [
+          14,
+          100.9
+         ],
+         [
+          15,
+          99.6
+         ],
+         [
+          20,
+          101.5
+         ],
+         [
+          29,
+          103
+         ]
+        ],
+        "n": 30,
+        "seed": 631,
+        "noise": 0.25,
+        "wick": 0.4,
+        "set": {
+         "13": [
+          100.4,
+          100.7,
+          96.8,
+          97.2
+         ],
+         "14": [
+          97.2,
+          101.4,
+          96.9,
+          100.9
+         ]
+        },
+        "bands": [
+         {
+          "from": 12.5,
+          "to": 15.5,
+          "c": "h",
+          "label": "CPI release"
+         }
+        ],
+        "notes": [
+         {
+          "i": 14,
+          "at": "high",
+          "text": "Whipsaw",
+          "c": "r",
+          "dy": 22
+         },
+         {
+          "i": 24,
+          "at": "high",
+          "text": "Real move later",
+          "c": "g",
+          "anchor": "end"
+         }
+        ]
+       },
+       "cap": "A spike down, a spike up, then the real direction. Waiting for it to settle is often the safer choice."
+      }
+     ],
+     "steps": [
+      "Check the news calendar for the CPI date and time.",
+      "Look at the forecast before the release.",
+      "Avoid holding new trades into the number as a beginner.",
+      "Wait for the first wild minutes to pass before trading."
+     ],
+     "mistake": "Opening a trade seconds before CPI and getting stopped out by a spike, even though the direction afterwards was right.",
+     "words": [
+      [
+       "CPI",
+       "Consumer price index: how fast everyday prices are rising."
+      ],
+      [
+       "Core CPI",
+       "CPI without food and energy. Watched most closely."
+      ],
+      [
+       "Forecast",
+       "What economists expect the number to be."
+      ]
+     ],
+     "points": [
+      "CPI measures inflation, monthly.",
+      "The surprise versus forecast moves price.",
+      "Wait for the dust to settle."
+     ],
+     "try": [
+      "/calendar",
+      "Find the next CPI date on the news calendar"
+     ],
+     "quiz": [
+      {
+       "q": "CPI measures…",
+       "a": [
+        "how fast everyday prices are rising",
+        "how many people have jobs",
+        "the price of one stock"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Core CPI leaves out…",
+       "a": [
+        "food and energy",
+        "rent and wages",
+        "nothing at all"
+       ],
+       "c": 0
+      },
+      {
+       "q": "CPI comes out much hotter than forecast. What do markets usually expect?",
+       "a": [
+        "Higher interest rates",
+        "Lower interest rates",
+        "Nothing changes"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "CPI just came out hotter than the forecast. Which reaction is most typical?",
+      "options": [
+       "The US dollar rises",
+       "Gold rallies hard",
+       "Stock indices jump"
+      ],
+      "answer": 0,
+      "explain": "Hot inflation means rates may stay high, which tends to lift the dollar and weigh on gold and stocks. Tendencies, not rules.",
+      "hint": "Think about what higher rates do to a currency."
+     },
+     "drills": [
+      {
+       "type": "choice",
+       "task": "CPI is out in 2 minutes and you're a beginner. What's the most sensible thing to do?",
+       "options": [
+        "Stay flat and wait for it to settle",
+        "Go all in before the number",
+        "Remove your stop loss"
+       ],
+       "answer": 0,
+       "explain": "The first minutes after CPI are wild, with wide spreads. Waiting is usually the safer choice.",
+       "hint": "Think about spreads and spikes."
+      }
+     ]
+    },
+    {
+     "id": "the-jobs-report",
+     "title": "The jobs report",
+     "idea": "The US jobs report (non-farm payrolls, or NFP) shows how many jobs were added last month. It usually comes out on the first Friday of the month and moves almost every market.",
+     "picture": "It's like a health check for the economy. Lots of new jobs means it's strong, with people spending. Few jobs, or job losses, means it's getting weaker.",
+     "why": "A strong or weak jobs number changes what traders expect from interest rates, just like CPI. It's one of the most volatile half hours of the month.",
+     "sections": [
+      {
+       "h": "What's in the report",
+       "p": [
+        "The headline is the number of jobs added (or lost). Alongside it come the unemployment rate and average earnings, which show whether wages are rising.",
+        "Earlier months often get revised too. Sometimes a revision matters as much as the new number."
+       ],
+       "chart": {
+        "type": "bars",
+        "h": 250,
+        "suffix": "k",
+        "title": "Illustration: jobs added each month (thousands)",
+        "bars": [
+         [
+          "Jan",
+          210,
+          "g"
+         ],
+         [
+          "Feb",
+          180,
+          "g"
+         ],
+         [
+          "Mar",
+          240,
+          "g"
+         ],
+         [
+          "Apr",
+          150,
+          "k"
+         ],
+         [
+          "May",
+          90,
+          "r"
+         ],
+         [
+          "Jun",
+          120,
+          "k"
+         ]
+        ]
+       },
+       "cap": "A run of weaker months makes traders expect rate cuts. Illustration, not real data."
+      },
+      {
+       "h": "Reading the reaction",
+       "p": [],
+       "table": {
+        "head": [
+         "Jobs number",
+         "What it suggests",
+         "Often (not always)"
+        ],
+        "rows": [
+         [
+          "Much stronger than forecast",
+          "Economy hot, rates stay high",
+          "Dollar up"
+         ],
+         [
+          "Much weaker than forecast",
+          "Economy cooling, cuts sooner",
+          "Dollar down, gold up"
+         ],
+         [
+          "Mixed (strong jobs, weak wages)",
+          "Hard to read",
+          "Choppy both ways"
+         ]
+        ]
+       },
+       "after": "Mixed reports are common, and they're the ones that whip price up and down. If the picture isn't clear, the chart won't be either."
+      },
+      {
+       "h": "Trading around it",
+       "p": [
+        "The report lands at 8:30 New York time, and the stock market opens an hour later at 9:30, so jobs Fridays can have two big moves.",
+        "A simple plan: no new trades from a few minutes before the release, then wait for a clear structure to form afterwards."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          10,
+          100.3
+         ],
+         [
+          11,
+          102.4
+         ],
+         [
+          12,
+          100.6
+         ],
+         [
+          13,
+          101.9
+         ],
+         [
+          17,
+          101
+         ],
+         [
+          27,
+          104.5
+         ]
+        ],
+        "n": 28,
+        "seed": 641,
+        "noise": 0.25,
+        "wick": 0.45,
+        "set": {
+         "11": [
+          100.3,
+          102.9,
+          100.1,
+          102.4
+         ]
+        },
+        "bands": [
+         {
+          "from": 10.5,
+          "to": 13.5,
+          "c": "h",
+          "label": "Jobs report"
+         }
+        ],
+        "notes": [
+         {
+          "i": 22,
+          "at": "high",
+          "text": "Calmer",
+          "c": "g",
+          "dy": 24
+         }
+        ]
+       },
+       "cap": "The first candles are chaos. Once price settles and forms a structure, normal rules apply again."
+      }
+     ],
+     "steps": [
+      "Mark the first Friday of the month in your calendar.",
+      "Check the forecast for jobs added.",
+      "Stay out of new trades right around the release.",
+      "Trade the structure that forms afterwards, not the spike."
+     ],
+     "mistake": "Trying to guess the number and gambling on it. Even professionals get the reaction wrong.",
+     "words": [
+      [
+       "NFP",
+       "Non-farm payrolls: US jobs added last month."
+      ],
+      [
+       "Unemployment rate",
+       "The share of people looking for work who can't find it."
+      ],
+      [
+       "Revision",
+       "An update to an earlier month's number."
+      ]
+     ],
+     "points": [
+      "First Friday of the month, 8:30 New York time.",
+      "The surprise versus forecast moves price.",
+      "Mixed reports mean choppy markets."
+     ],
+     "try": [
+      "/calendar",
+      "See when the next jobs report is on the news calendar"
+     ],
+     "quiz": [
+      {
+       "q": "When does the US jobs report usually come out?",
+       "a": [
+        "The first Friday of the month",
+        "Every Monday",
+        "Once a year"
+       ],
+       "c": 0
+      },
+      {
+       "q": "A much weaker jobs number than forecast usually makes traders expect…",
+       "a": [
+        "rate cuts sooner",
+        "rates to rise fast",
+        "the stock market to close"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Strong jobs but weak wages is an example of…",
+       "a": [
+        "a mixed report",
+        "a perfect report",
+        "a revision"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "The jobs number comes out far weaker than expected. What's a typical first reaction?",
+      "options": [
+       "The dollar falls",
+       "The dollar rockets",
+       "Nothing ever happens"
+      ],
+      "answer": 0,
+      "explain": "Weak jobs suggest rate cuts sooner, which tends to weigh on the dollar. Tendencies, not rules.",
+      "hint": "Weaker economy, lower rates…"
+     },
+     "drills": [
+      {
+       "type": "choice",
+       "task": "It's 8:29 New York time on jobs Friday. What's the beginner-friendly move?",
+       "options": [
+        "Wait until after the release",
+        "Enter a big trade now",
+        "Double your usual size"
+       ],
+       "answer": 0,
+       "explain": "Spreads widen and price spikes both ways at 8:30. Waiting keeps you out of the chaos.",
+       "hint": "What happens in the first minute?"
+      }
+     ]
+    },
+    {
      "id": "interest-rates",
      "title": "Interest rates and central banks",
      "idea": "Central banks set interest rates. Higher rates tend to make a currency more attractive, and lower rates less so. That's why rate decisions move markets so much.",
@@ -11794,6 +14277,987 @@
       "hint": "Where does money go when people want safety?",
       "explain": "In a risk-off panic, money flows to safe havens like gold and the yen, while stocks and crypto usually fall."
      }
+    }
+   ]
+  },
+  {
+   "id": "markets",
+   "title": "Markets up close",
+   "blurb": "How forex, indices, gold and crypto each behave.",
+   "lessons": [
+    {
+     "id": "trading-forex",
+     "title": "Trading forex",
+     "idea": "Forex is trading one currency against another, like EUR/USD. It's the biggest market in the world, open 24 hours a day on weekdays, and it moves in pips.",
+     "picture": "It's like swapping money at an airport, but the rate changes every second. If you think the euro will get stronger against the dollar, you buy EUR/USD.",
+     "why": "Forex has tight spreads, huge volume and moves with interest rates and news. Knowing how pairs work and when they're busiest stops you trading the quiet hours.",
+     "sections": [
+      {
+       "h": "How a pair works",
+       "p": [
+        "The first currency is the one you're buying or selling. The second is what it's priced in. EUR/USD at 1.1000 means one euro costs 1.10 dollars.",
+        "Buy EUR/USD if you think the euro will rise against the dollar. Sell it if you think the euro will fall. Pairs with the Japanese yen are quoted to two decimal places, so a pip there is 0.01 instead of 0.0001."
+       ],
+       "table": {
+        "head": [
+         "Pair",
+         "Nickname",
+         "Known for"
+        ],
+        "rows": [
+         [
+          "EUR/USD",
+          "Fiber",
+          "The most traded pair, tight spreads"
+         ],
+         [
+          "GBP/USD",
+          "Cable",
+          "Bigger, faster moves"
+         ],
+         [
+          "USD/JPY",
+          "",
+          "Reacts strongly to interest rates"
+         ],
+         [
+          "AUD/USD",
+          "Aussie",
+          "Follows risk-on and risk-off moods"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "When forex is busy",
+       "p": [
+        "Forex trades from Sunday evening to Friday evening (UK time), but it isn't equally busy all day. The London session and the overlap with New York are the busiest. The Asian session is usually quieter for the euro and the pound."
+       ],
+       "chart": {
+        "type": "bars",
+        "h": 250,
+        "title": "Illustration: EUR/USD pips by session",
+        "suffix": "",
+        "bars": [
+         [
+          "Asia",
+          25,
+          "k"
+         ],
+         [
+          "London",
+          60,
+          "g"
+         ],
+         [
+          "Overlap",
+          75,
+          "g"
+         ],
+         [
+          "Late NY",
+          30,
+          "k"
+         ]
+        ]
+       },
+       "cap": "Typical pips moved per session. Most of the day's movement happens while London is open. Illustration, not exact figures."
+      },
+      {
+       "h": "What moves currencies",
+       "p": [
+        "Interest rates are the big one: money flows towards currencies that pay more. That's why CPI, the jobs report and central bank meetings move forex so much.",
+        "Pairs also follow the market mood. In a scare, money often runs to the dollar, the yen and the Swiss franc."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          1.1
+         ],
+         [
+          10,
+          1.101
+         ],
+         [
+          11,
+          1.096
+         ],
+         [
+          20,
+          1.0935
+         ],
+         [
+          29,
+          1.092
+         ]
+        ],
+        "n": 30,
+        "seed": 651,
+        "noise": 0.0004,
+        "wick": 0.0005,
+        "vlines": [
+         {
+          "i": 11,
+          "label": "Rates kept high in the US"
+         }
+        ],
+        "notes": [
+         {
+          "i": 20,
+          "at": "low",
+          "text": "Pair falls",
+          "c": "r"
+         }
+        ]
+       },
+       "cap": "When the dollar gets stronger, EUR/USD falls, because each euro buys fewer dollars."
+      }
+     ],
+     "steps": [
+      "Start with one major pair like EUR/USD.",
+      "Trade the London or New York session, not the quiet hours.",
+      "Check the news calendar for both currencies in the pair.",
+      "Size with pips and your stop, using a position size calculator."
+     ],
+     "mistake": "Forgetting that a pair has two currencies, so news from either country can move it.",
+     "words": [
+      [
+       "Currency pair",
+       "Two currencies priced against each other, like EUR/USD."
+      ],
+      [
+       "Base currency",
+       "The first one in the pair: the one you buy or sell."
+      ],
+      [
+       "Major",
+       "A pair that includes the US dollar and is heavily traded."
+      ]
+     ],
+     "points": [
+      "Buy a pair if you think the first currency will rise.",
+      "London and New York are the busy hours.",
+      "Interest rates drive currencies."
+     ],
+     "try": [
+      "/risk",
+      "Size a EUR/USD trade with the risk calculator"
+     ],
+     "quiz": [
+      {
+       "q": "EUR/USD at 1.1000 means…",
+       "a": [
+        "one euro costs 1.10 dollars",
+        "one dollar costs 1.10 euros",
+        "the pair is closed"
+       ],
+       "c": 0
+      },
+      {
+       "q": "You think the euro will fall against the dollar. You…",
+       "a": [
+        "sell EUR/USD",
+        "buy EUR/USD",
+        "buy USD/JPY"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Which session is usually busiest for EUR/USD?",
+       "a": [
+        "London and its overlap with New York",
+        "Late Friday night",
+        "The Asian session"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "You expect the US dollar to get stronger against the euro. What do you do with EUR/USD?",
+      "options": [
+       "Sell it",
+       "Buy it",
+       "Nothing, it can't move"
+      ],
+      "answer": 0,
+      "explain": "A stronger dollar means each euro buys fewer dollars, so EUR/USD falls. You'd sell.",
+      "hint": "Which currency is first in the pair?"
+     },
+     "drills": [
+      {
+       "type": "choice",
+       "task": "What's a pip on USD/JPY?",
+       "options": [
+        "0.01",
+        "0.0001",
+        "1.00"
+       ],
+       "answer": 0,
+       "explain": "Yen pairs are quoted to two decimal places, so a pip is 0.01.",
+       "hint": "Yen pairs are the exception."
+      }
+     ]
+    },
+    {
+     "id": "trading-indices-and-futures",
+     "title": "Indices and futures",
+     "idea": "A stock index tracks a group of big companies, like the Nasdaq 100 or the S&P 500. Futures like NQ and ES let you trade those indices, with a fixed amount of money per point.",
+     "picture": "An index is like a football league table average. Instead of betting on one team, you're betting on how the whole league does this week.",
+     "why": "Index futures are popular with day traders and prop firms because they're busy, clear and open nearly 24 hours on weekdays. Knowing the point values is essential for sizing.",
+     "sections": [
+      {
+       "h": "The main ones",
+       "p": [],
+       "table": {
+        "head": [
+         "Future",
+         "Tracks",
+         "Per 1 point move"
+        ],
+        "rows": [
+         [
+          "NQ",
+          "Nasdaq 100 (tech heavy)",
+          "$20"
+         ],
+         [
+          "MNQ",
+          "Nasdaq 100, micro",
+          "$2"
+         ],
+         [
+          "ES",
+          "S&P 500 (500 big US companies)",
+          "$50"
+         ],
+         [
+          "MES",
+          "S&P 500, micro",
+          "$5"
+         ]
+        ]
+       },
+       "after": "Micros are a tenth of the size. They're perfect while you're learning, or for small prop firm accounts, because each point costs far less."
+      },
+      {
+       "h": "The New York open",
+       "p": [
+        "US index futures trade almost all day, but the big moves usually come around the stock market open at 9:30 New York time (14:30 UK time most of the year). The first hour is often the most volatile of the day.",
+        "The lunch period in New York is usually quieter and choppier."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          12,
+          100.5
+         ],
+         [
+          14,
+          99
+         ],
+         [
+          16,
+          103.5
+         ],
+         [
+          20,
+          102.2
+         ],
+         [
+          24,
+          105
+         ],
+         [
+          36,
+          105.3
+         ],
+         [
+          47,
+          104.9
+         ]
+        ],
+        "n": 48,
+        "seed": 661,
+        "noise": 0.2,
+        "wick": 0.3,
+        "bands": [
+         {
+          "from": 13.5,
+          "to": 25.5,
+          "c": "h",
+          "label": "First hour"
+         },
+         {
+          "from": 32,
+          "to": 44,
+          "c": "m",
+          "label": "Lunch: quiet"
+         }
+        ]
+       },
+       "cap": "Most of the day's range often comes in the first hour after the open. Illustration."
+      },
+      {
+       "h": "Sizing in points",
+       "p": [
+        "Because each point is worth a fixed amount, sizing is simple. With a 10 point stop on MNQ, one contract risks $20. On NQ the same stop risks $200.",
+        "Always work it out before you click. On NQ, a normal-looking 25 point stop is $500 a contract."
+       ],
+       "chart": {
+        "type": "bars",
+        "h": 230,
+        "title": "Risk on a 10 point stop, per contract",
+        "unit": "$",
+        "bars": [
+         [
+          "MNQ",
+          20,
+          "g"
+         ],
+         [
+          "MES",
+          50,
+          "g"
+         ],
+         [
+          "NQ",
+          200,
+          "r"
+         ],
+         [
+          "ES",
+          500,
+          "r"
+         ]
+        ]
+       },
+       "cap": "Same stop, very different risk. Micros let you learn without big losses."
+      }
+     ],
+     "steps": [
+      "Pick one index future and learn its point value.",
+      "Start with micros (MNQ or MES).",
+      "Focus on the New York open and the first hour.",
+      "Work out your risk in points before every trade."
+     ],
+     "mistake": "Trading full-size NQ with a normal stop and losing far more than planned on one trade.",
+     "words": [
+      [
+       "Index",
+       "A number tracking a group of companies, like the S&P 500."
+      ],
+      [
+       "Futures contract",
+       "An agreement to trade at a price later, used here to trade indices."
+      ],
+      [
+       "Micro",
+       "A smaller contract, a tenth of the full size."
+      ]
+     ],
+     "points": [
+      "NQ tracks tech, ES tracks the 500 biggest US companies.",
+      "Micros are a tenth of the size.",
+      "The New York open is the busiest time."
+     ],
+     "try": [
+      "/risk",
+      "Size an NQ or MNQ trade with the risk calculator"
+     ],
+     "quiz": [
+      {
+       "q": "How much is one point on MNQ?",
+       "a": [
+        "$2",
+        "$20",
+        "$50"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What does ES track?",
+       "a": [
+        "The S&P 500",
+        "The price of gold",
+        "The euro"
+       ],
+       "c": 0
+      },
+      {
+       "q": "When are index futures usually busiest?",
+       "a": [
+        "Around the New York open",
+        "At midnight",
+        "On Saturday"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "You want a 10 point stop on NQ to cost about $200. How many NQ contracts is that?",
+      "options": [
+       "1",
+       "10",
+       "20"
+      ],
+      "answer": 0,
+      "explain": "NQ is $20 a point. 10 points × $20 = $200 for one contract.",
+      "hint": "Points × value per point."
+     },
+     "drills": [
+      {
+       "type": "choice",
+       "task": "You're new and practising with real money. Which contract makes the most sense?",
+       "options": [
+        "MNQ, the micro",
+        "NQ, the full size",
+        "Ten NQ contracts"
+       ],
+       "answer": 0,
+       "explain": "Micros are a tenth of the size, so mistakes cost a tenth as much while you learn.",
+       "hint": "Smaller is safer while learning."
+      }
+     ]
+    },
+    {
+     "id": "trading-gold",
+     "title": "Trading gold",
+     "idea": "Gold (XAU/USD) is priced in dollars per ounce. It's a safe haven people buy when they're scared, and it reacts strongly to interest rates and the dollar.",
+     "picture": "Gold is like the umbrella of the money world. When storms hit, everyone grabs one. When the sun's out and savings accounts pay well, fewer people want to hold it.",
+     "why": "Gold moves a lot, which makes it popular, but those big moves can hurt if you size it like a currency pair. Knowing what drives it helps you avoid being caught on the wrong side.",
+     "sections": [
+      {
+       "h": "What moves gold",
+       "p": [],
+       "table": {
+        "head": [
+         "Event",
+         "Gold often",
+         "Why"
+        ],
+        "rows": [
+         [
+          "Fear or a crisis",
+          "Rises",
+          "People buy safety"
+         ],
+         [
+          "Interest rates rising",
+          "Falls",
+          "Gold pays no interest, savings do"
+         ],
+         [
+          "The dollar strengthening",
+          "Falls",
+          "Gold is priced in dollars"
+         ],
+         [
+          "Rate cuts expected",
+          "Rises",
+          "Holding gold costs less in lost interest"
+         ]
+        ]
+       },
+       "after": "These are tendencies, not rules. Sometimes two of them pull in opposite directions at the same time."
+      },
+      {
+       "h": "Round numbers matter",
+       "p": [
+        "Gold respects big round numbers: whole hundreds and fifties often act like support or resistance because so many orders sit there.",
+        "Gold can move $20 to $40 in a normal day, so give your stop enough room, and size down to keep your risk the same."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          2088
+         ],
+         [
+          6,
+          2097
+         ],
+         [
+          9,
+          2092
+         ],
+         [
+          13,
+          2099.4
+         ],
+         [
+          16,
+          2094
+         ],
+         [
+          20,
+          2099.6
+         ],
+         [
+          24,
+          2091
+         ],
+         [
+          29,
+          2084
+         ]
+        ],
+        "n": 30,
+        "seed": 671,
+        "noise": 0.9,
+        "wick": 1.2,
+        "lines": [
+         {
+          "y": 2100,
+          "from": 0,
+          "to": 29,
+          "label": "2,100",
+          "c": "r"
+         }
+        ],
+        "notes": [
+         {
+          "i": 17,
+          "at": "low",
+          "text": "Rejected twice",
+          "c": "r"
+         }
+        ]
+       },
+       "cap": "Price turned just under the round number twice. Round levels attract orders."
+      },
+      {
+       "h": "Sizing gold carefully",
+       "p": [
+        "On most platforms, one standard lot of gold is 100 ounces, so a $1 move is $100 per lot. A $10 stop on one lot risks $1,000.",
+        "That's why many traders use much smaller lots on gold than on EUR/USD. Always check the contract size with your broker."
+       ],
+       "chart": {
+        "type": "bars",
+        "h": 230,
+        "title": "Risk on a $10 stop",
+        "unit": "$",
+        "bars": [
+         [
+          "0.01 lot",
+          10,
+          "g"
+         ],
+         [
+          "0.1 lot",
+          100,
+          "g"
+         ],
+         [
+          "1 lot",
+          1000,
+          "r"
+         ]
+        ]
+       },
+       "cap": "A small-looking move on gold can be a big loss at full size."
+      }
+     ],
+     "steps": [
+      "Check the dollar and the news before trading gold.",
+      "Mark nearby round numbers as levels.",
+      "Give your stop room for gold's bigger moves.",
+      "Size down so your risk stays within your plan."
+     ],
+     "mistake": "Using the same lot size as on EUR/USD and losing far more than planned on a normal gold move.",
+     "words": [
+      [
+       "XAU/USD",
+       "Gold priced in US dollars per ounce."
+      ],
+      [
+       "Safe haven",
+       "Something people buy for safety, like gold."
+      ],
+      [
+       "Round number",
+       "A whole hundred or fifty that often acts as a level."
+      ]
+     ],
+     "points": [
+      "Gold rises on fear and expected rate cuts.",
+      "Round numbers act as levels.",
+      "Size gold smaller than currency pairs."
+     ],
+     "try": [
+      "/risk",
+      "Size a gold trade with the risk calculator"
+     ],
+     "quiz": [
+      {
+       "q": "Interest rates are rising fast. Gold often…",
+       "a": [
+        "falls",
+        "rises",
+        "stops trading"
+       ],
+       "c": 0
+      },
+      {
+       "q": "One standard lot of gold is usually 100 ounces. A $5 move is…",
+       "a": [
+        "$500 per lot",
+        "$5 per lot",
+        "$50 per lot"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Why do round numbers matter on gold?",
+       "a": [
+        "Lots of orders sit there",
+        "The exchange closes there",
+        "They never matter"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "level",
+      "answer": [
+       2099,
+       2101
+      ],
+      "chart": {
+       "keys": [
+        [
+         0,
+         2086
+        ],
+        [
+         7,
+         2096
+        ],
+        [
+         10,
+         2091
+        ],
+        [
+         14,
+         2099.3
+        ],
+        [
+         17,
+         2093
+        ],
+        [
+         22,
+         2098.8
+        ],
+        [
+         26,
+         2092
+        ]
+       ],
+       "n": 27,
+       "seed": 672,
+       "noise": 0.8,
+       "wick": 1.1,
+       "reveal": {
+        "lines": [
+         {
+          "y": 2100,
+          "from": 0,
+          "to": 26,
+          "label": "2,100",
+          "c": "r"
+         }
+        ]
+       }
+      },
+      "task": "Click the round number price keeps turning down from.",
+      "hint": "Look for a whole hundred just above the highs.",
+      "explain": "2,100 is a big round number. Orders gather there, so price kept turning lower just beneath it."
+     },
+     "drills": [
+      {
+       "type": "choice",
+       "task": "Scary news breaks and stock markets drop. What does gold often do?",
+       "options": [
+        "Rise",
+        "Fall to zero",
+        "Close for the day"
+       ],
+       "answer": 0,
+       "explain": "Gold is a safe haven. In a scare, money often flows into it.",
+       "hint": "Think umbrella."
+      }
+     ]
+    },
+    {
+     "id": "trading-crypto",
+     "title": "Trading crypto",
+     "idea": "Crypto like Bitcoin trades 24 hours a day, 7 days a week, and moves much more than most markets. The same chart skills work, but risk needs extra care.",
+     "picture": "Most markets are a shop with opening hours. Crypto is a 24-hour petrol station: always open, busier at some times than others, and prices can change while you sleep.",
+     "why": "Crypto's big moves attract beginners, but they also wipe out accounts quickly. Knowing how it differs helps you trade it with the same discipline as anything else.",
+     "sections": [
+      {
+       "h": "How crypto is different",
+       "p": [],
+       "table": {
+        "head": [
+         "",
+         "Crypto",
+         "Forex or indices"
+        ],
+        "rows": [
+         [
+          "Opening hours",
+          "24/7, weekends too",
+          "Weekdays only"
+         ],
+         [
+          "Typical daily move",
+          "Large (often 3% or more)",
+          "Smaller (often under 1%)"
+         ],
+         [
+          "Mood",
+          "Strongly risk-on",
+          "Depends on the market"
+         ],
+         [
+          "Leverage offered",
+          "Often very high",
+          "Lower, more regulated"
+         ]
+        ]
+       },
+       "after": "Huge leverage plus huge moves is how most crypto accounts get wiped out. Lower leverage, smaller size."
+      },
+      {
+       "h": "Bitcoin leads",
+       "p": [
+        "Most coins follow Bitcoin. When Bitcoin drops hard, smaller coins usually drop harder. Check Bitcoin's chart first, even if you trade something else.",
+        "Weekends are often quieter, with thinner trading, so moves can be sudden and messy."
+       ],
+       "chart": {
+        "type": "panels",
+        "h": 240,
+        "panels": [
+         {
+          "title": "Bitcoin",
+          "keys": [
+           [
+            0,
+            100
+           ],
+           [
+            10,
+            101
+           ],
+           [
+            14,
+            95
+           ],
+           [
+            25,
+            97
+           ]
+          ],
+          "n": 26,
+          "seed": 681,
+          "noise": 0.5,
+          "wick": 0.6,
+          "notes": [
+           {
+            "i": 14,
+            "at": "low",
+            "text": "−6%",
+            "c": "r"
+           }
+          ]
+         },
+         {
+          "title": "Smaller coin",
+          "keys": [
+           [
+            0,
+            100
+           ],
+           [
+            10,
+            101.5
+           ],
+           [
+            14,
+            88
+           ],
+           [
+            25,
+            91
+           ]
+          ],
+          "n": 26,
+          "seed": 682,
+          "noise": 0.8,
+          "wick": 0.9,
+          "notes": [
+           {
+            "i": 14,
+            "at": "low",
+            "text": "−13%",
+            "c": "r"
+           }
+          ]
+         }
+        ]
+       },
+       "cap": "Same day, same direction, but the smaller coin fell twice as far. Illustration."
+      },
+      {
+       "h": "Risk first",
+       "p": [
+        "Because crypto moves so far, stops need more room. Keep your risk per trade the same (say 1% of your account) and make your position smaller to fit the wider stop.",
+        "Avoid anything promising guaranteed returns. In crypto, if something sounds too good to be true, it usually is."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          6,
+          104
+         ],
+         [
+          9,
+          101.5
+         ],
+         [
+          14,
+          107
+         ],
+         [
+          17,
+          103.6
+         ],
+         [
+          26,
+          111
+         ]
+        ],
+        "n": 27,
+        "seed": 683,
+        "noise": 0.8,
+        "wick": 1.1,
+        "lines": [
+         {
+          "y": 102.6,
+          "from": 14,
+          "to": 26,
+          "label": "Tight stop",
+          "c": "r"
+         },
+         {
+          "y": 100.8,
+          "from": 14,
+          "to": 26,
+          "label": "Wider stop",
+          "c": "g"
+         }
+        ]
+       },
+       "cap": "A stop sized like a forex trade got taken out by an ordinary crypto wick."
+      }
+     ],
+     "steps": [
+      "Check Bitcoin's chart first.",
+      "Use lower leverage than the exchange offers.",
+      "Give stops more room and size down to match.",
+      "Be extra careful on quiet weekends."
+     ],
+     "mistake": "Using 50x or 100x leverage because the exchange allows it, then getting wiped out by a normal move.",
+     "words": [
+      [
+       "Bitcoin",
+       "The first and biggest cryptocurrency. Most coins follow it."
+      ],
+      [
+       "Altcoin",
+       "Any coin that isn't Bitcoin."
+      ],
+      [
+       "Liquidation",
+       "When the exchange closes your trade because your margin ran out."
+      ]
+     ],
+     "points": [
+      "Crypto never closes and moves a lot.",
+      "Bitcoin leads, smaller coins follow harder.",
+      "Lower leverage, smaller size, wider stops."
+     ],
+     "try": [
+      "/risk",
+      "Size a crypto trade with the risk calculator"
+     ],
+     "quiz": [
+      {
+       "q": "When does crypto trade?",
+       "a": [
+        "24 hours a day, 7 days a week",
+        "Weekdays only",
+        "Only during New York hours"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Bitcoin drops 5%. Smaller coins usually…",
+       "a": [
+        "drop as much or more",
+        "always rise",
+        "don't move"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Crypto needs a wider stop. To keep your risk the same, you…",
+       "a": [
+        "make your position smaller",
+        "make your position bigger",
+        "remove the stop"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "Bitcoin is falling hard. You were about to buy a small altcoin. What's sensible?",
+      "options": [
+       "Wait: altcoins usually follow Bitcoin down",
+       "Buy more because it's cheaper",
+       "Use 100x leverage"
+      ],
+      "answer": 0,
+      "explain": "When Bitcoin falls, smaller coins usually fall harder. Waiting avoids catching a falling knife.",
+      "hint": "Which coin leads?"
+     },
+     "drills": [
+      {
+       "type": "choice",
+       "task": "The exchange offers 100x leverage. What's the safer choice?",
+       "options": [
+        "Use much less, and size by your stop",
+        "Use all of it",
+        "Use it only on weekends"
+       ],
+       "answer": 0,
+       "explain": "High leverage turns small moves into liquidations. Size by your stop and your risk per trade instead.",
+       "hint": "Remember liquidation."
+      }
+     ]
     }
    ]
   },
@@ -14804,6 +18268,218 @@
       "hint": "How often do streaks like this happen at that win rate?",
       "explain": "At a 45% win rate, six losses in a row is common over a few dozen trades. If you followed your rules, keep going at the same size and review after more trades."
      }
+    },
+    {
+     "id": "a-daily-routine",
+     "title": "A daily trading routine",
+     "idea": "A routine is the same short checklist before, during and after every session. It turns trading from a mood into a job, and it's one of the easiest ways to stop silly mistakes.",
+     "picture": "It's like a pilot's pre-flight checklist. They've flown hundreds of times, but they still tick every box, because skipping one is how accidents happen.",
+     "why": "Most bad trades happen when you sit down unprepared, bored or upset. A routine makes you check the news, your levels and your mood before money is on the line.",
+     "sections": [
+      {
+       "h": "Before you trade",
+       "p": [
+        "Spend 10 to 15 minutes preparing. Check the news calendar for anything big today. Mark the key levels on your higher timeframe. Decide which setups you'll take and where.",
+        "Ask yourself honestly: am I tired, angry or chasing yesterday's loss? If yes, trade smaller or not at all."
+       ],
+       "table": {
+        "head": [
+         "Check",
+         "Why"
+        ],
+        "rows": [
+         [
+          "News calendar",
+          "No surprises at 8:30"
+         ],
+         [
+          "Higher timeframe direction",
+          "Trade with the bigger trend"
+         ],
+         [
+          "Key levels marked",
+          "You know where you'd act"
+         ],
+         [
+          "Your mood",
+          "Bad days cause bad trades"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "During and after",
+       "p": [
+        "While trading, stick to your plan and your daily loss limit. When you hit it, you're done for the day, no matter what.",
+        "Afterwards, log every trade in your journal, screenshot the chart and write one lesson. Five minutes a day adds up to a huge amount of learning."
+       ],
+       "chart": {
+        "type": "line",
+        "title": "Illustration: two traders over 60 days",
+        "series": [
+         [
+          0,
+          0
+         ],
+         [
+          10,
+          2
+         ],
+         [
+          20,
+          5
+         ],
+         [
+          30,
+          6
+         ],
+         [
+          40,
+          9
+         ],
+         [
+          50,
+          11
+         ],
+         [
+          60,
+          14
+         ]
+        ],
+        "c": "g",
+        "label": "Routine",
+        "more": [
+         {
+          "series": [
+           [
+            0,
+            0
+           ],
+           [
+            10,
+            3
+           ],
+           [
+            20,
+            -2
+           ],
+           [
+            30,
+            1
+           ],
+           [
+            40,
+            -5
+           ],
+           [
+            50,
+            -3
+           ],
+           [
+            60,
+            -6
+           ]
+          ],
+          "c": "r",
+          "label": "No routine"
+         }
+        ]
+       },
+       "cap": "Same skill, different habits. The routine doesn't make wins bigger, it makes the bad days smaller. Illustration."
+      },
+      {
+       "h": "Keep it short",
+       "p": [
+        "A routine you'll actually follow beats a perfect one you skip. Start with four or five checks and grow it over time.",
+        "Write it down where you can see it, in your trading plan or on a sticky note by your screen."
+       ]
+      }
+     ],
+     "steps": [
+      "Check the news calendar.",
+      "Mark levels on the higher timeframe.",
+      "Check your mood honestly.",
+      "Trade the plan, then journal every trade."
+     ],
+     "mistake": "Opening the charts and clicking within a minute because the market's moving and you feel you're missing out.",
+     "words": [
+      [
+       "Routine",
+       "The same short checklist every session."
+      ],
+      [
+       "Daily loss limit",
+       "The most you'll lose in a day before stopping."
+      ],
+      [
+       "Review",
+       "Looking back at your trades to learn from them."
+      ]
+     ],
+     "points": [
+      "Prepare before every session.",
+      "Stop at your daily loss limit.",
+      "Journal every trade afterwards."
+     ],
+     "try": [
+      "/plan",
+      "Add a routine to your trading plan"
+     ],
+     "quiz": [
+      {
+       "q": "What's the main point of a routine?",
+       "a": [
+        "To stop unprepared, emotional trades",
+        "To trade more often",
+        "To guess the news"
+       ],
+       "c": 0
+      },
+      {
+       "q": "You hit your daily loss limit. What do you do?",
+       "a": [
+        "Stop for the day",
+        "Double your size to win it back",
+        "Remove your stops"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What should you do after a session?",
+       "a": [
+        "Journal your trades and write a lesson",
+        "Delete the losing trades",
+        "Nothing"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "You sit down to trade, angry about yesterday's loss. What does a good routine tell you to do?",
+      "options": [
+       "Trade smaller or skip today",
+       "Win it back fast",
+       "Use more leverage"
+      ],
+      "answer": 0,
+      "explain": "Your routine includes a mood check. Angry trading is how revenge trades happen.",
+      "hint": "What's the mood check for?"
+     },
+     "drills": [
+      {
+       "type": "choice",
+       "task": "Which comes first in a trading routine?",
+       "options": [
+        "Check the news calendar",
+        "Click buy",
+        "Post your result online"
+       ],
+       "answer": 0,
+       "explain": "Preparation comes first, so a big release can't surprise you mid-trade.",
+       "hint": "Before, during, after."
+      }
+     ]
     },
     {
      "id": "trading-plan",

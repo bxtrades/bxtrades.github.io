@@ -513,10 +513,10 @@
 
 // ----- Learning paths: 8 lessons picked for each trading style (from the /quiz result) -----
 window.BX_PATHS = {
-  s: ["candlesticks", "timeframes", "order-types", "pips-lots-and-spreads", "position-sizing", "stop-loss-placement", "trading-sessions", "fomo-and-overtrading"],
-  d: ["candlesticks", "trading-sessions", "support-and-resistance", "liquidity", "break-of-structure", "trading-the-news", "position-sizing", "a-full-trade"],
-  w: ["candlesticks", "timeframes", "trends-and-ranges", "support-and-resistance", "trend-lines-and-channels", "fibonacci", "risk-to-reward", "trading-plan"],
-  p: ["what-you-can-trade", "how-the-market-moves", "interest-rates", "risk-on-risk-off", "moving-averages", "leverage", "position-sizing", "losing-streaks"]
+  s: ["candlesticks", "setting-up-your-charts", "timeframes", "order-types", "pips-lots-and-spreads", "position-sizing", "stop-loss-placement", "trading-sessions", "fomo-and-overtrading", "a-daily-routine"],
+  d: ["candlesticks", "setting-up-your-charts", "trading-sessions", "support-and-resistance", "liquidity", "break-of-structure", "order-blocks", "trading-indices-and-futures", "cpi-and-inflation", "position-sizing", "a-daily-routine", "a-full-trade"],
+  w: ["candlesticks", "setting-up-your-charts", "timeframes", "trends-and-ranges", "support-and-resistance", "supply-and-demand", "trend-lines-and-channels", "fibonacci", "trading-forex", "risk-to-reward", "trading-plan"],
+  p: ["what-you-can-trade", "how-the-market-moves", "interest-rates", "cpi-and-inflation", "risk-on-risk-off", "trading-gold", "moving-averages", "leverage", "position-sizing", "losing-streaks"]
 };
 (function () {
   var anchor = document.querySelector("main.course .lts-h");
@@ -724,7 +724,7 @@ window.BX_PATHS = {
     a.innerHTML = due ? "🔁 " + due + " mistake" + (due === 1 ? "" : "s") + " ready to review <span>· a few minutes ›</span>" : "🔁 Review my mistakes <span>· " + keys.length + " in your pile, next one due soon ›</span>";
     anchor.parentNode.insertBefore(a, anchor);
   }
-  var passed = Object.keys(t).filter(function (k) { return t[k] >= 80; }).length, total = document.querySelectorAll(".lv-test").length || 8;
+  var passed = Object.keys(t).filter(function (k) { return t[k] >= 80; }).length, total = document.querySelectorAll(".lv-test").length || 9;
   var c = document.createElement("a"); c.className = "lv-review lv-cert"; c.href = "/certificate";
   c.innerHTML = passed >= total ? "🎓 Your certificate is ready <span>· download and share it ›</span>" : "🎓 Course certificate <span>· pass all " + total + " level tests to unlock it (" + passed + " of " + total + " so far) ›</span>";
   var note = main.querySelector(".c-note"); main.insertBefore(c, note || null);
@@ -974,4 +974,20 @@ window.BX_PATHS = {
       Array.prototype.forEach.call(groups, function (g, i) { g.hidden = b.dataset.g !== "" && String(i) !== b.dataset.g; });
     });
   }
+})();
+
+// ----- Lessons: highlight the section you're reading in the "In this lesson" list -----
+(function () {
+  var toc = document.querySelector(".l-toc"); if (!toc || !window.IntersectionObserver) return;
+  var links = {}, cur = null;
+  toc.querySelectorAll("a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var id = e.target.id || (e.target.querySelector("h2[id]") || {}).id;
+      if (!links[id] || cur === links[id]) return;
+      if (cur) cur.classList.remove("on"); cur = links[id]; cur.classList.add("on");
+    });
+  }, { rootMargin: "-90px 0px -65% 0px" });
+  Object.keys(links).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el.closest("section") || el); });
 })();

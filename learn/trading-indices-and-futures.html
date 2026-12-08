@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indices and futures explained simply, with charts | BXTrades</title>
+  <meta name="description" content="A stock index tracks a group of big companies, like the Nasdaq 100 or the S&amp;P 500. Futures like NQ and ES let you trade those indices, with a fixed amount of money per point.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BXTrades">
+  <meta property="og:title" content="Indices and futures explained simply, with charts | BXTrades">
+  <meta property="og:description" content="A stock index tracks a group of big companies, like the Nasdaq 100 or the S&amp;P 500. Futures like NQ and ES let you trade those indices, with a fixed amount of money per point.">
+  <meta property="og:image" content="https://bxtrades.com/images/og-home.jpg">
+  <meta property="og:url" content="https://bxtrades.com/learn/trading-indices-and-futures">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bxtrades.com/images/og-home.jpg">
+  <link rel="icon" href="/images/bx-icon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/images/bx-icon-48.png?v=2" sizes="48x48" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=41">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BXTrades">
+  <script>try{var t=localStorage.getItem("bxt-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <script>window.goatcounter={referrer:function(){var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}</script>
+  <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <link rel="canonical" href="https://bxtrades.com/learn/trading-indices-and-futures">
+  <link rel="stylesheet" href="/site-extras.css?v=42">
+  <link rel="stylesheet" href="/pages.css?v=17">
+  <script src="/site-extras.js?v=49" defer></script>
+  <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Free course", "item": "https://bxtrades.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "Indices and futures", "item": "https://bxtrades.com/learn/trading-indices-and-futures"}]}</script>
+  
+</head>
+<body id="top" class="subpage">
+  <!-- ===== TOP BAR (same on every page) ===== -->
+  <div class="topbar">
+    <header class="bar">
+      <a href="/" class="logo"><img src="/images/logo-bx.png" alt="" width="36" height="36">BXTrades <span>by Boris</span></a>
+      <nav class="links" aria-label="Main">
+        <a href="/" class="nav-home">Home</a>
+        <button class="nav-explore" type="button" aria-expanded="false" aria-controls="mega">Explore <span aria-hidden="true">▾</span></button>
+        <a href="/today">Today</a>
+        <a href="/learn/" aria-current="page">Learn</a>
+        <a href="/tools">Tools</a>
+        <a href="/calendar">News calendar</a>
+        <a href="/community">Community</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Switch dark mode" title="Dark / light mode" onclick="(function(){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('bxt-theme',d)}catch(e){}document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=d==='dark'?'#161719':'#f3efe6'});window.dispatchEvent(new Event('themechange'))})()"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <button class="menu-btn" aria-label="Open menu" onclick="document.body.classList.toggle('menu-open')">Menu</button>
+    </header>
+  </div>
+
+  <main class="page lesson" data-id="trading-indices-and-futures" data-total="55" data-ids="candlesticks how-the-market-moves what-you-can-trade pips-lots-and-spreads order-types timeframes setting-up-your-charts trends-and-ranges support-and-resistance liquidity break-of-structure order-blocks supply-and-demand fair-value-gaps premium-and-discount trading-sessions candlestick-patterns trend-lines-and-channels double-tops-and-head-and-shoulders triangles-and-flags breakouts-and-fakeouts fibonacci moving-averages rsi macd bollinger-bands volume-and-vwap divergence trading-the-news cpi-and-inflation the-jobs-report interest-rates risk-on-risk-off trading-forex trading-indices-and-futures trading-gold trading-crypto risk-to-reward position-sizing stop-loss-placement managing-a-trade leverage prop-firms-vs-live revenge-trading fomo-and-overtrading losing-streaks a-daily-routine trading-plan trading-journal inversion-fvg smt-divergence amd-daily-cycle top-down-analysis a-full-trade how-to-backtest">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">Indices and futures</li></ol></nav>
+    <div class="cdots" aria-label="Course progress"><a href="/learn/candlesticks" data-id="candlesticks" class="st" title="Candlesticks"><span class="sr-only">Lesson 1: Candlesticks</span></a><a href="/learn/how-the-market-moves" data-id="how-the-market-moves" class="st" title="How and why the market moves"><span class="sr-only">Lesson 2: How and why the market moves</span></a><a href="/learn/what-you-can-trade" data-id="what-you-can-trade" class="st" title="What you can trade"><span class="sr-only">Lesson 3: What you can trade</span></a><a href="/learn/pips-lots-and-spreads" data-id="pips-lots-and-spreads" class="st" title="Pips, lots and spreads"><span class="sr-only">Lesson 4: Pips, lots and spreads</span></a><a href="/learn/order-types" data-id="order-types" class="st" title="Order types"><span class="sr-only">Lesson 5: Order types</span></a><a href="/learn/timeframes" data-id="timeframes" class="st" title="Timeframes"><span class="sr-only">Lesson 6: Timeframes</span></a><a href="/learn/setting-up-your-charts" data-id="setting-up-your-charts" class="st" title="Setting up your charts"><span class="sr-only">Lesson 7: Setting up your charts</span></a><a href="/learn/trends-and-ranges" data-id="trends-and-ranges" class="st" title="Trends and ranges"><span class="sr-only">Lesson 8: Trends and ranges</span></a><a href="/learn/support-and-resistance" data-id="support-and-resistance" class="st" title="Support and resistance"><span class="sr-only">Lesson 9: Support and resistance</span></a><a href="/learn/liquidity" data-id="liquidity" class="st" title="Liquidity"><span class="sr-only">Lesson 10: Liquidity</span></a><a href="/learn/break-of-structure" data-id="break-of-structure" class="st" title="Break of structure"><span class="sr-only">Lesson 11: Break of structure</span></a><a href="/learn/order-blocks" data-id="order-blocks" class="st" title="Order blocks"><span class="sr-only">Lesson 12: Order blocks</span></a><a href="/learn/supply-and-demand" data-id="supply-and-demand" class="st" title="Supply and demand zones"><span class="sr-only">Lesson 13: Supply and demand zones</span></a><a href="/learn/fair-value-gaps" data-id="fair-value-gaps" class="st" title="Fair value gaps"><span class="sr-only">Lesson 14: Fair value gaps</span></a><a href="/learn/premium-and-discount" data-id="premium-and-discount" class="st" title="Premium and discount"><span class="sr-only">Lesson 15: Premium and discount</span></a><a href="/learn/trading-sessions" data-id="trading-sessions" class="st" title="Trading sessions"><span class="sr-only">Lesson 16: Trading sessions</span></a><a href="/learn/candlestick-patterns" data-id="candlestick-patterns" class="st" title="Candlestick patterns"><span class="sr-only">Lesson 17: Candlestick patterns</span></a><a href="/learn/trend-lines-and-channels" data-id="trend-lines-and-channels" class="st" title="Trend lines and channels"><span class="sr-only">Lesson 18: Trend lines and channels</span></a><a href="/learn/double-tops-and-head-and-shoulders" data-id="double-tops-and-head-and-shoulders" class="st" title="Double tops and head and shoulders"><span class="sr-only">Lesson 19: Double tops and head and shoulders</span></a><a href="/learn/triangles-and-flags" data-id="triangles-and-flags" class="st" title="Triangles and flags"><span class="sr-only">Lesson 20: Triangles and flags</span></a><a href="/learn/breakouts-and-fakeouts" data-id="breakouts-and-fakeouts" class="st" title="Breakouts and fakeouts"><span class="sr-only">Lesson 21: Breakouts and fakeouts</span></a><a href="/learn/fibonacci" data-id="fibonacci" class="st" title="Fibonacci retracements"><span class="sr-only">Lesson 22: Fibonacci retracements</span></a><a href="/learn/moving-averages" data-id="moving-averages" class="st" title="Moving averages"><span class="sr-only">Lesson 23: Moving averages</span></a><a href="/learn/rsi" data-id="rsi" class="st" title="RSI: overbought and oversold"><span class="sr-only">Lesson 24: RSI: overbought and oversold</span></a><a href="/learn/macd" data-id="macd" class="st" title="MACD"><span class="sr-only">Lesson 25: MACD</span></a><a href="/learn/bollinger-bands" data-id="bollinger-bands" class="st" title="Bollinger Bands"><span class="sr-only">Lesson 26: Bollinger Bands</span></a><a href="/learn/volume-and-vwap" data-id="volume-and-vwap" class="st" title="Volume and VWAP"><span class="sr-only">Lesson 27: Volume and VWAP</span></a><a href="/learn/divergence" data-id="divergence" class="st" title="Divergence"><span class="sr-only">Lesson 28: Divergence</span></a><a href="/learn/trading-the-news" data-id="trading-the-news" class="st" title="Trading around the news"><span class="sr-only">Lesson 29: Trading around the news</span></a><a href="/learn/cpi-and-inflation" data-id="cpi-and-inflation" class="st" title="CPI and inflation"><span class="sr-only">Lesson 30: CPI and inflation</span></a><a href="/learn/the-jobs-report" data-id="the-jobs-report" class="st" title="The jobs report"><span class="sr-only">Lesson 31: The jobs report</span></a><a href="/learn/interest-rates" data-id="interest-rates" class="st" title="Interest rates and central banks"><span class="sr-only">Lesson 32: Interest rates and central banks</span></a><a href="/learn/risk-on-risk-off" data-id="risk-on-risk-off" class="st" title="Risk-on and risk-off"><span class="sr-only">Lesson 33: Risk-on and risk-off</span></a><a href="/learn/trading-forex" data-id="trading-forex" class="st" title="Trading forex"><span class="sr-only">Lesson 34: Trading forex</span></a><a href="/learn/trading-indices-and-futures" data-id="trading-indices-and-futures" class="st here" title="Indices and futures" aria-current="page"><span class="sr-only">Lesson 35: Indices and futures</span></a><a href="/learn/trading-gold" data-id="trading-gold" class="st" title="Trading gold"><span class="sr-only">Lesson 36: Trading gold</span></a><a href="/learn/trading-crypto" data-id="trading-crypto" class="st" title="Trading crypto"><span class="sr-only">Lesson 37: Trading crypto</span></a><a href="/learn/risk-to-reward" data-id="risk-to-reward" class="st" title="Risk to reward"><span class="sr-only">Lesson 38: Risk to reward</span></a><a href="/learn/position-sizing" data-id="position-sizing" class="st" title="Position sizing"><span class="sr-only">Lesson 39: Position sizing</span></a><a href="/learn/stop-loss-placement" data-id="stop-loss-placement" class="st" title="Where to put your stop loss"><span class="sr-only">Lesson 40: Where to put your stop loss</span></a><a href="/learn/managing-a-trade" data-id="managing-a-trade" class="st" title="Managing a trade"><span class="sr-only">Lesson 41: Managing a trade</span></a><a href="/learn/leverage" data-id="leverage" class="st" title="Leverage"><span class="sr-only">Lesson 42: Leverage</span></a><a href="/learn/prop-firms-vs-live" data-id="prop-firms-vs-live" class="st" title="Prop firms vs a live account"><span class="sr-only">Lesson 43: Prop firms vs a live account</span></a><a href="/learn/revenge-trading" data-id="revenge-trading" class="st" title="Revenge trading"><span class="sr-only">Lesson 44: Revenge trading</span></a><a href="/learn/fomo-and-overtrading" data-id="fomo-and-overtrading" class="st" title="FOMO and overtrading"><span class="sr-only">Lesson 45: FOMO and overtrading</span></a><a href="/learn/losing-streaks" data-id="losing-streaks" class="st" title="Losing streaks are normal"><span class="sr-only">Lesson 46: Losing streaks are normal</span></a><a href="/learn/a-daily-routine" data-id="a-daily-routine" class="st" title="A daily trading routine"><span class="sr-only">Lesson 47: A daily trading routine</span></a><a href="/learn/trading-plan" data-id="trading-plan" class="st" title="Following a trading plan"><span class="sr-only">Lesson 48: Following a trading plan</span></a><a href="/learn/trading-journal" data-id="trading-journal" class="st" title="Keeping a trading journal"><span class="sr-only">Lesson 49: Keeping a trading journal</span></a><a href="/learn/inversion-fvg" data-id="inversion-fvg" class="st" title="Inversion fair value gaps"><span class="sr-only">Lesson 50: Inversion fair value gaps</span></a><a href="/learn/smt-divergence" data-id="smt-divergence" class="st" title="SMT divergence"><span class="sr-only">Lesson 51: SMT divergence</span></a><a href="/learn/amd-daily-cycle" data-id="amd-daily-cycle" class="st" title="AMD: the daily cycle"><span class="sr-only">Lesson 52: AMD: the daily cycle</span></a><a href="/learn/top-down-analysis" data-id="top-down-analysis" class="st" title="Top-down analysis"><span class="sr-only">Lesson 53: Top-down analysis</span></a><a href="/learn/a-full-trade" data-id="a-full-trade" class="st" title="A full trade, start to finish"><span class="sr-only">Lesson 54: A full trade, start to finish</span></a><a href="/learn/how-to-backtest" data-id="how-to-backtest" class="st" title="How to backtest"><span class="sr-only">Lesson 55: How to backtest</span></a></div>
+    <p class="kicker">Level 6: Markets up close · Lesson 35 of 55</p>
+    <h1 class="page-title">Indices and futures</h1>
+    <div class="l-grid">
+      <aside class="l-side"><nav class="l-toc" aria-label="In this lesson"><p>In this lesson</p><ol><li><a href="#the-main-ones">The main ones</a></li><li><a href="#the-new-york-open">The New York open</a></li><li><a href="#sizing-in-points">Sizing in points</a></li><li><a href="#step-by-step">Step by step</a></li><li><a href="#dr-h0">Try it yourself</a></li><li><a href="#qz-h">Quick check</a></li></ol></nav></aside>
+      <div class="l-body">
+        <p class="l-idea">A stock index tracks a group of big companies, like the Nasdaq 100 or the S&amp;P 500. Futures like NQ and ES let you trade those indices, with a fixed amount of money per point.</p>
+        <div class="l-box"><p class="l-h">Picture it</p><p>An index is like a football league table average. Instead of betting on one team, you&#x27;re betting on how the whole league does this week.</p></div>
+        <p class="l-why"><b>Why it matters.</b> Index futures are popular with day traders and prop firms because they&#x27;re busy, clear and open nearly 24 hours on weekdays. Knowing the point values is essential for sizing.</p>
+        
+        <section class="l-sec" id="the-main-ones"><h2>The main ones</h2><div class="l-tabwrap"><table class="l-tab"><thead><tr><th>Future</th><th>Tracks</th><th>Per 1 point move</th></tr></thead><tbody><tr><td data-label="Future">NQ</td><td data-label="Tracks">Nasdaq 100 (tech heavy)</td><td data-label="Per 1 point move">$20</td></tr><tr><td data-label="Future">MNQ</td><td data-label="Tracks">Nasdaq 100, micro</td><td data-label="Per 1 point move">$2</td></tr><tr><td data-label="Future">ES</td><td data-label="Tracks">S&amp;P 500 (500 big US companies)</td><td data-label="Per 1 point move">$50</td></tr><tr><td data-label="Future">MES</td><td data-label="Tracks">S&amp;P 500, micro</td><td data-label="Per 1 point move">$5</td></tr></tbody></table></div><p>Micros are a tenth of the size. They&#x27;re perfect while you&#x27;re learning, or for small prop firm accounts, because each point costs far less.</p></section><section class="l-sec" id="the-new-york-open"><h2>The New York open</h2><p>US index futures trade almost all day, but the big moves usually come around the stock market open at 9:30 New York time (14:30 UK time most of the year). The first hour is often the most volatile of the day.</p><p>The lunch period in New York is usually quieter and choppier.</p><figure class="ch"><div class="ch-d"><svg class="chs" viewBox="0 0 640 300" role="img" aria-label="Most of the day&#x27;s range often comes in the first hour after the open. Illustration." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="640" height="300"/><g class="meta" data-x0="14.00" data-w="614.00" data-n="48" data-y0="22.00" data-h="252.00" data-lo="97.9048" data-hi="106.5386"></g>
+<rect class="band h" x="186.7" y="22.0" width="166.3" height="252.0"/>
+<text class="bl" x="269.8" y="291.0" text-anchor="middle">First hour</text>
+<rect class="band m" x="423.3" y="22.0" width="166.3" height="252.0"/>
+<text class="bl" x="506.5" y="291.0" text-anchor="middle">Lunch: quiet</text>
+<g class="up" data-i="0"><line x1="20.4" y1="204.7" x2="20.4" y2="221.8"/><rect x="16.4" y="212.8" width="7.9" height="1.5"/></g>
+<g class="dn" data-i="1"><line x1="33.2" y1="211.3" x2="33.2" y2="219.0"/><rect x="29.2" y="212.8" width="7.9" height="1.5"/></g>
+<g class="dn" data-i="2"><line x1="46.0" y1="211.2" x2="46.0" y2="222.8"/><rect x="42.0" y="213.8" width="7.9" height="1.5"/></g>
+<g class="up" data-i="3"><line x1="58.8" y1="200.6" x2="58.8" y2="219.9"/><rect x="54.8" y="207.9" width="7.9" height="6.2"/></g>
+<g class="dn" data-i="4"><line x1="71.6" y1="202.4" x2="71.6" y2="212.8"/><rect x="67.6" y="207.9" width="7.9" height="1.5"/></g>
+<g class="up" data-i="5"><line x1="84.4" y1="199.2" x2="84.4" y2="212.9"/><rect x="80.4" y="205.6" width="7.9" height="3.5"/></g>
+<g class="up" data-i="6"><line x1="97.1" y1="199.5" x2="97.1" y2="214.3"/><rect x="93.2" y="205.3" width="7.9" height="1.5"/></g>
+<g class="up" data-i="7"><line x1="109.9" y1="193.4" x2="109.9" y2="211.4"/><rect x="106.0" y="199.4" width="7.9" height="5.9"/></g>
+<g class="dn" data-i="8"><line x1="122.7" y1="191.4" x2="122.7" y2="205.8"/><rect x="118.8" y="199.4" width="7.9" height="3.5"/></g>
+<g class="dn" data-i="9"><line x1="135.5" y1="196.4" x2="135.5" y2="213.1"/><rect x="131.6" y="202.9" width="7.9" height="1.8"/></g>
+<g class="up" data-i="10"><line x1="148.3" y1="197.8" x2="148.3" y2="211.3"/><rect x="144.3" y="199.6" width="7.9" height="5.1"/></g>
+<g class="dn" data-i="11"><line x1="161.1" y1="198.5" x2="161.1" y2="205.5"/><rect x="157.1" y="199.6" width="7.9" height="4.7"/></g>
+<g class="up" data-i="12"><line x1="173.9" y1="191.6" x2="173.9" y2="208.8"/><rect x="169.9" y="198.3" width="7.9" height="6.0"/></g>
+<g class="dn" data-i="13"><line x1="186.7" y1="196.5" x2="186.7" y2="226.8"/><rect x="182.7" y="198.3" width="7.9" height="22.9"/></g>
+<g class="dn" data-i="14"><line x1="199.5" y1="218.2" x2="199.5" y2="243.8"/><rect x="195.5" y="221.1" width="7.9" height="20.9"/></g>
+<g class="up" data-i="15"><line x1="212.3" y1="173.4" x2="212.3" y2="250.0"/><rect x="208.3" y="179.6" width="7.9" height="62.5"/></g>
+<g class="up" data-i="16"><line x1="225.1" y1="105.8" x2="225.1" y2="184.1"/><rect x="221.1" y="110.7" width="7.9" height="68.9"/></g>
+<g class="dn" data-i="17"><line x1="237.9" y1="109.5" x2="237.9" y2="128.2"/><rect x="233.9" y="110.7" width="7.9" height="12.9"/></g>
+<g class="dn" data-i="18"><line x1="250.6" y1="120.0" x2="250.6" y2="131.2"/><rect x="246.7" y="123.6" width="7.9" height="1.5"/></g>
+<g class="dn" data-i="19"><line x1="263.4" y1="117.7" x2="263.4" y2="146.3"/><rect x="259.5" y="124.2" width="7.9" height="17.8"/></g>
+<g class="dn" data-i="20"><line x1="276.2" y1="134.8" x2="276.2" y2="153.2"/><rect x="272.3" y="142.1" width="7.9" height="6.5"/></g>
+<g class="up" data-i="21"><line x1="289.0" y1="125.7" x2="289.0" y2="151.9"/><rect x="285.1" y="127.5" width="7.9" height="21.2"/></g>
+<g class="up" data-i="22"><line x1="301.8" y1="104.3" x2="301.8" y2="133.3"/><rect x="297.8" y="110.3" width="7.9" height="17.1"/></g>
+<g class="up" data-i="23"><line x1="314.6" y1="87.7" x2="314.6" y2="117.8"/><rect x="310.6" y="92.4" width="7.9" height="17.9"/></g>
+<g class="up" data-i="24"><line x1="327.4" y1="59.2" x2="327.4" y2="98.4"/><rect x="323.4" y="66.9" width="7.9" height="25.5"/></g>
+<g class="up" data-i="25"><line x1="340.2" y1="58.6" x2="340.2" y2="71.0"/><rect x="336.2" y="61.6" width="7.9" height="5.3"/></g>
+<g class="dn" data-i="26"><line x1="353.0" y1="59.2" x2="353.0" y2="71.4"/><rect x="349.0" y="61.6" width="7.9" height="3.0"/></g>
+<g class="up" data-i="27"><line x1="365.8" y1="54.9" x2="365.8" y2="67.0"/><rect x="361.8" y="62.7" width="7.9" height="1.9"/></g>
+<g class="dn" data-i="28"><line x1="378.6" y1="59.8" x2="378.6" y2="71.7"/><rect x="374.6" y="62.7" width="7.9" height="4.4"/></g>
+<g class="up" data-i="29"><line x1="391.4" y1="52.2" x2="391.4" y2="72.3"/><rect x="387.4" y="58.8" width="7.9" height="8.3"/></g>
+<g class="dn" data-i="30"><line x1="404.1" y1="55.3" x2="404.1" y2="65.9"/><rect x="400.2" y="58.8" width="7.9" height="1.5"/></g>
+<g class="dn" data-i="31"><line x1="416.9" y1="56.3" x2="416.9" y2="62.5"/><rect x="413.0" y="59.5" width="7.9" height="1.5"/></g>
+<g class="dn" data-i="32"><line x1="429.7" y1="59.1" x2="429.7" y2="73.0"/><rect x="425.8" y="60.9" width="7.9" height="3.9"/></g>
+<g class="up" data-i="33"><line x1="442.5" y1="56.1" x2="442.5" y2="71.4"/><rect x="438.6" y="62.1" width="7.9" height="2.7"/></g>
+<g class="dn" data-i="34"><line x1="455.3" y1="60.6" x2="455.3" y2="71.8"/><rect x="451.3" y="62.1" width="7.9" height="3.0"/></g>
+<g class="up" data-i="35"><line x1="468.1" y1="55.6" x2="468.1" y2="67.4"/><rect x="464.1" y="57.2" width="7.9" height="7.9"/></g>
+<g class="dn" data-i="36"><line x1="480.9" y1="50.0" x2="480.9" y2="65.5"/><rect x="476.9" y="57.2" width="7.9" height="1.5"/></g>
+<g class="dn" data-i="37"><line x1="493.7" y1="50.4" x2="493.7" y2="69.9"/><rect x="489.7" y="58.2" width="7.9" height="6.6"/></g>
+<g class="up" data-i="38"><line x1="506.5" y1="59.4" x2="506.5" y2="72.5"/><rect x="502.5" y="61.8" width="7.9" height="2.9"/></g>
+<g class="dn" data-i="39"><line x1="519.3" y1="53.8" x2="519.3" y2="68.1"/><rect x="515.3" y="61.8" width="7.9" height="1.5"/></g>
+<g class="dn" data-i="40"><line x1="532.1" y1="58.6" x2="532.1" y2="74.7"/><rect x="528.1" y="63.3" width="7.9" height="4.5"/></g>
+<g class="up" data-i="41"><line x1="544.9" y1="57.5" x2="544.9" y2="70.9"/><rect x="540.9" y="60.5" width="7.9" height="7.3"/></g>
+<g class="up" data-i="42"><line x1="557.6" y1="52.5" x2="557.6" y2="65.2"/><rect x="553.7" y="60.2" width="7.9" height="1.5"/></g>
+<g class="dn" data-i="43"><line x1="570.4" y1="55.0" x2="570.4" y2="61.9"/><rect x="566.5" y="60.2" width="7.9" height="1.5"/></g>
+<g class="dn" data-i="44"><line x1="583.2" y1="55.5" x2="583.2" y2="69.6"/><rect x="579.3" y="60.3" width="7.9" height="4.3"/></g>
+<g class="dn" data-i="45"><line x1="596.0" y1="58.7" x2="596.0" y2="72.0"/><rect x="592.1" y="64.6" width="7.9" height="3.5"/></g>
+<g class="dn" data-i="46"><line x1="608.8" y1="60.7" x2="608.8" y2="76.6"/><rect x="604.8" y="68.1" width="7.9" height="1.7"/></g>
+<g class="dn" data-i="47"><line x1="621.6" y1="66.1" x2="621.6" y2="74.0"/><rect x="617.6" y="69.8" width="7.9" height="1.5"/></g></svg></div><div class="ch-m" aria-hidden="true"><svg class="chs" viewBox="0 0 420 300" role="img" aria-label="Most of the day&#x27;s range often comes in the first hour after the open. Illustration." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="300"/><g class="meta" data-x0="14.00" data-w="394.00" data-n="48" data-y0="22.00" data-h="252.00" data-lo="97.9048" data-hi="106.5386"></g>
+<rect class="band h" x="124.8" y="22.0" width="106.7" height="252.0"/>
+<text class="bl" x="178.2" y="291.0" text-anchor="middle">First hour</text>
+<rect class="band m" x="276.7" y="22.0" width="106.7" height="252.0"/>
+<text class="bl" x="330.0" y="291.0" text-anchor="middle">Lunch: quiet</text>
+<g class="up" data-i="0"><line x1="18.1" y1="204.7" x2="18.1" y2="221.8"/><rect x="15.6" y="212.8" width="5.1" height="1.5"/></g>
+<g class="dn" data-i="1"><line x1="26.3" y1="211.3" x2="26.3" y2="219.0"/><rect x="23.8" y="212.8" width="5.1" height="1.5"/></g>
+<g class="dn" data-i="2"><line x1="34.5" y1="211.2" x2="34.5" y2="222.8"/><rect x="32.0" y="213.8" width="5.1" height="1.5"/></g>
+<g class="up" data-i="3"><line x1="42.7" y1="200.6" x2="42.7" y2="219.9"/><rect x="40.2" y="207.9" width="5.1" height="6.2"/></g>
+<g class="dn" data-i="4"><line x1="50.9" y1="202.4" x2="50.9" y2="212.8"/><rect x="48.4" y="207.9" width="5.1" height="1.5"/></g>
+<g class="up" data-i="5"><line x1="59.1" y1="199.2" x2="59.1" y2="212.9"/><rect x="56.6" y="205.6" width="5.1" height="3.5"/></g>
+<g class="up" data-i="6"><line x1="67.4" y1="199.5" x2="67.4" y2="214.3"/><rect x="64.8" y="205.3" width="5.1" height="1.5"/></g>
+<g class="up" data-i="7"><line x1="75.6" y1="193.4" x2="75.6" y2="211.4"/><rect x="73.0" y="199.4" width="5.1" height="5.9"/></g>
+<g class="dn" data-i="8"><line x1="83.8" y1="191.4" x2="83.8" y2="205.8"/><rect x="81.2" y="199.4" width="5.1" height="3.5"/></g>
+<g class="dn" data-i="9"><line x1="92.0" y1="196.4" x2="92.0" y2="213.1"/><rect x="89.4" y="202.9" width="5.1" height="1.8"/></g>
+<g class="up" data-i="10"><line x1="100.2" y1="197.8" x2="100.2" y2="211.3"/><rect x="97.6" y="199.6" width="5.1" height="5.1"/></g>
+<g class="dn" data-i="11"><line x1="108.4" y1="198.5" x2="108.4" y2="205.5"/><rect x="105.9" y="199.6" width="5.1" height="4.7"/></g>
+<g class="up" data-i="12"><line x1="116.6" y1="191.6" x2="116.6" y2="208.8"/><rect x="114.1" y="198.3" width="5.1" height="6.0"/></g>
+<g class="dn" data-i="13"><line x1="124.8" y1="196.5" x2="124.8" y2="226.8"/><rect x="122.3" y="198.3" width="5.1" height="22.9"/></g>
+<g class="dn" data-i="14"><line x1="133.0" y1="218.2" x2="133.0" y2="243.8"/><rect x="130.5" y="221.1" width="5.1" height="20.9"/></g>
+<g class="up" data-i="15"><line x1="141.2" y1="173.4" x2="141.2" y2="250.0"/><rect x="138.7" y="179.6" width="5.1" height="62.5"/></g>
+<g class="up" data-i="16"><line x1="149.4" y1="105.8" x2="149.4" y2="184.1"/><rect x="146.9" y="110.7" width="5.1" height="68.9"/></g>
+<g class="dn" data-i="17"><line x1="157.6" y1="109.5" x2="157.6" y2="128.2"/><rect x="155.1" y="110.7" width="5.1" height="12.9"/></g>
+<g class="dn" data-i="18"><line x1="165.9" y1="120.0" x2="165.9" y2="131.2"/><rect x="163.3" y="123.6" width="5.1" height="1.5"/></g>
+<g class="dn" data-i="19"><line x1="174.1" y1="117.7" x2="174.1" y2="146.3"/><rect x="171.5" y="124.2" width="5.1" height="17.8"/></g>
+<g class="dn" data-i="20"><line x1="182.3" y1="134.8" x2="182.3" y2="153.2"/><rect x="179.7" y="142.1" width="5.1" height="6.5"/></g>
+<g class="up" data-i="21"><line x1="190.5" y1="125.7" x2="190.5" y2="151.9"/><rect x="187.9" y="127.5" width="5.1" height="21.2"/></g>
+<g class="up" data-i="22"><line x1="198.7" y1="104.3" x2="198.7" y2="133.3"/><rect x="196.1" y="110.3" width="5.1" height="17.1"/></g>
+<g class="up" data-i="23"><line x1="206.9" y1="87.7" x2="206.9" y2="117.8"/><rect x="204.4" y="92.4" width="5.1" height="17.9"/></g>
+<g class="up" data-i="24"><line x1="215.1" y1="59.2" x2="215.1" y2="98.4"/><rect x="212.6" y="66.9" width="5.1" height="25.5"/></g>
+<g class="up" data-i="25"><line x1="223.3" y1="58.6" x2="223.3" y2="71.0"/><rect x="220.8" y="61.6" width="5.1" height="5.3"/></g>
+<g class="dn" data-i="26"><line x1="231.5" y1="59.2" x2="231.5" y2="71.4"/><rect x="229.0" y="61.6" width="5.1" height="3.0"/></g>
+<g class="up" data-i="27"><line x1="239.7" y1="54.9" x2="239.7" y2="67.0"/><rect x="237.2" y="62.7" width="5.1" height="1.9"/></g>
+<g class="dn" data-i="28"><line x1="247.9" y1="59.8" x2="247.9" y2="71.7"/><rect x="245.4" y="62.7" width="5.1" height="4.4"/></g>
+<g class="up" data-i="29"><line x1="256.1" y1="52.2" x2="256.1" y2="72.3"/><rect x="253.6" y="58.8" width="5.1" height="8.3"/></g>
+<g class="dn" data-i="30"><line x1="264.4" y1="55.3" x2="264.4" y2="65.9"/><rect x="261.8" y="58.8" width="5.1" height="1.5"/></g>
+<g class="dn" data-i="31"><line x1="272.6" y1="56.3" x2="272.6" y2="62.5"/><rect x="270.0" y="59.5" width="5.1" height="1.5"/></g>
+<g class="dn" data-i="32"><line x1="280.8" y1="59.1" x2="280.8" y2="73.0"/><rect x="278.2" y="60.9" width="5.1" height="3.9"/></g>
+<g class="up" data-i="33"><line x1="289.0" y1="56.1" x2="289.0" y2="71.4"/><rect x="286.4" y="62.1" width="5.1" height="2.7"/></g>
+<g class="dn" data-i="34"><line x1="297.2" y1="60.6" x2="297.2" y2="71.8"/><rect x="294.6" y="62.1" width="5.1" height="3.0"/></g>
+<g class="up" data-i="35"><line x1="305.4" y1="55.6" x2="305.4" y2="67.4"/><rect x="302.9" y="57.2" width="5.1" height="7.9"/></g>
+<g class="dn" data-i="36"><line x1="313.6" y1="50.0" x2="313.6" y2="65.5"/><rect x="311.1" y="57.2" width="5.1" height="1.5"/></g>
+<g class="dn" data-i="37"><line x1="321.8" y1="50.4" x2="321.8" y2="69.9"/><rect x="319.3" y="58.2" width="5.1" height="6.6"/></g>
+<g class="up" data-i="38"><line x1="330.0" y1="59.4" x2="330.0" y2="72.5"/><rect x="327.5" y="61.8" width="5.1" height="2.9"/></g>
+<g class="dn" data-i="39"><line x1="338.2" y1="53.8" x2="338.2" y2="68.1"/><rect x="335.7" y="61.8" width="5.1" height="1.5"/></g>
+<g class="dn" data-i="40"><line x1="346.4" y1="58.6" x2="346.4" y2="74.7"/><rect x="343.9" y="63.3" width="5.1" height="4.5"/></g>
+<g class="up" data-i="41"><line x1="354.6" y1="57.5" x2="354.6" y2="70.9"/><rect x="352.1" y="60.5" width="5.1" height="7.3"/></g>
+<g class="up" data-i="42"><line x1="362.9" y1="52.5" x2="362.9" y2="65.2"/><rect x="360.3" y="60.2" width="5.1" height="1.5"/></g>
+<g class="dn" data-i="43"><line x1="371.1" y1="55.0" x2="371.1" y2="61.9"/><rect x="368.5" y="60.2" width="5.1" height="1.5"/></g>
+<g class="dn" data-i="44"><line x1="379.3" y1="55.5" x2="379.3" y2="69.6"/><rect x="376.7" y="60.3" width="5.1" height="4.3"/></g>
+<g class="dn" data-i="45"><line x1="387.5" y1="58.7" x2="387.5" y2="72.0"/><rect x="384.9" y="64.6" width="5.1" height="3.5"/></g>
+<g class="dn" data-i="46"><line x1="395.7" y1="60.7" x2="395.7" y2="76.6"/><rect x="393.1" y="68.1" width="5.1" height="1.7"/></g>
+<g class="dn" data-i="47"><line x1="403.9" y1="66.1" x2="403.9" y2="74.0"/><rect x="401.4" y="69.8" width="5.1" height="1.5"/></g></svg></div><figcaption>Most of the day&#x27;s range often comes in the first hour after the open. Illustration.</figcaption></figure></section><section class="l-sec" id="sizing-in-points"><h2>Sizing in points</h2><p>Because each point is worth a fixed amount, sizing is simple. With a 10 point stop on MNQ, one contract risks $20. On NQ the same stop risks $200.</p><p>Always work it out before you click. On NQ, a normal-looking 25 point stop is $500 a contract.</p><figure class="ch"><div class="ch-d"><svg class="chs" viewBox="0 0 640 230" role="img" aria-label="Same stop, very different risk. Micros let you learn without big losses." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="640" height="230"/><text class="tt" x="14" y="15">Risk on a 10 point stop, per contract</text>
+<rect class="bar g" x="44.6" y="189.8" width="91.8" height="6.2"/>
+<text class="bv" x="90.5" y="181.8" text-anchor="middle">$20</text>
+<text class="bl" x="90.5" y="216.0" text-anchor="middle">MNQ</text>
+<rect class="bar g" x="197.6" y="180.4" width="91.8" height="15.6"/>
+<text class="bv" x="243.5" y="172.4" text-anchor="middle">$50</text>
+<text class="bl" x="243.5" y="216.0" text-anchor="middle">MES</text>
+<rect class="bar r" x="350.6" y="133.6" width="91.8" height="62.4"/>
+<text class="bv" x="396.5" y="125.6" text-anchor="middle">$200</text>
+<text class="bl" x="396.5" y="216.0" text-anchor="middle">NQ</text>
+<rect class="bar r" x="503.6" y="40.0" width="91.8" height="156.0"/>
+<text class="bv" x="549.5" y="32.0" text-anchor="middle">$500</text>
+<text class="bl" x="549.5" y="216.0" text-anchor="middle">ES</text>
+<line class="axis" x1="14" y1="196" x2="626" y2="196"/></svg></div><div class="ch-m" aria-hidden="true"><svg class="chs" viewBox="0 0 420 230" role="img" aria-label="Same stop, very different risk. Micros let you learn without big losses." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="230"/><text class="tt" x="14" y="15">Risk on a 10 point stop, per contract</text>
+<rect class="bar g" x="33.6" y="189.8" width="58.8" height="6.2"/>
+<text class="bv" x="63.0" y="181.8" text-anchor="middle">$20</text>
+<text class="bl" x="63.0" y="216.0" text-anchor="middle">MNQ</text>
+<rect class="bar g" x="131.6" y="180.4" width="58.8" height="15.6"/>
+<text class="bv" x="161.0" y="172.4" text-anchor="middle">$50</text>
+<text class="bl" x="161.0" y="216.0" text-anchor="middle">MES</text>
+<rect class="bar r" x="229.6" y="133.6" width="58.8" height="62.4"/>
+<text class="bv" x="259.0" y="125.6" text-anchor="middle">$200</text>
+<text class="bl" x="259.0" y="216.0" text-anchor="middle">NQ</text>
+<rect class="bar r" x="327.6" y="40.0" width="58.8" height="156.0"/>
+<text class="bv" x="357.0" y="32.0" text-anchor="middle">$500</text>
+<text class="bl" x="357.0" y="216.0" text-anchor="middle">ES</text>
+<line class="axis" x1="14" y1="196" x2="406" y2="196"/></svg></div><figcaption>Same stop, very different risk. Micros let you learn without big losses.</figcaption></figure></section>
+        <section class="l-sec" id="step-by-step"><h2>Step by step</h2><ol class="l-steps"><li>Pick one index future and learn its point value.</li><li>Start with micros (MNQ or MES).</li><li>Focus on the New York open and the first hour.</li><li>Work out your risk in points before every trade.</li></ol></section>
+        <div class="l-box warn"><p class="l-h">Watch out</p><p>Trading full-size NQ with a normal stop and losing far more than planned on one trade.</p></div>
+        <section class="l-sec"><h2>Key words</h2><div class="l-words"><div><b>Index</b><span>A number tracking a group of companies, like the S&amp;P 500.</span></div><div><b>Futures contract</b><span>An agreement to trade at a price later, used here to trade indices.</span></div><div><b>Micro</b><span>A smaller contract, a tenth of the full size.</span></div></div></section>
+        <div class="l-recap"><p class="l-h">Remember</p><ul><li>NQ tracks tech, ES tracks the 500 biggest US companies.</li><li>Micros are a tenth of the size.</li><li>The New York open is the busiest time.</li></ul></div>
+        <a class="l-try" href="/risk">Size an NQ or MNQ trade with the risk calculator →</a>
+        <a class="lv-pdf l-pdf" href="/pdf/bxtrades-level-6-markets.pdf" download data-goatcounter-click="pdf-level-6"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download Level 6 as a PDF<small>235 KB · read offline or print</small></a>
+      </div>
+    </div>
+    <section class="dr" data-type="choice" data-ans="0" aria-labelledby="dr-h0">
+      <h2 id="dr-h0">Try it yourself <span class="dr-n">1 of 2</span></h2>
+      <p class="dr-task">You want a 10 point stop on NQ to cost about $200. How many NQ contracts is that?</p>
+      <p class="dr-how muted">Pick an answer.</p>
+      <div class="dr-os"><button type="button" class="qz-o" data-i="0">1</button><button type="button" class="qz-o" data-i="1">10</button><button type="button" class="qz-o" data-i="2">20</button></div>
+      <p class="dr-f" role="status"></p>
+      <div class="dr-ex" hidden><p>NQ is $20 a point. 10 points × $20 = $200 for one contract.</p></div>
+      <div class="dr-hint" hidden>Points × value per point.</div>
+      <button type="button" class="dr-show" hidden>Show me the answer</button>
+    </section>
+    <section class="dr dr-more" data-type="choice" data-ans="0" aria-labelledby="dr-h1">
+      <h2 id="dr-h1">Practice <span class="dr-n">2 of 2</span></h2>
+      <p class="dr-task">You&#x27;re new and practising with real money. Which contract makes the most sense?</p>
+      <p class="dr-how muted">Pick an answer.</p>
+      <div class="dr-os"><button type="button" class="qz-o" data-i="0">MNQ, the micro</button><button type="button" class="qz-o" data-i="1">NQ, the full size</button><button type="button" class="qz-o" data-i="2">Ten NQ contracts</button></div>
+      <p class="dr-f" role="status"></p>
+      <div class="dr-ex" hidden><p>Micros are a tenth of the size, so mistakes cost a tenth as much while you learn.</p></div>
+      <div class="dr-hint" hidden>Smaller is safer while learning.</div>
+      <button type="button" class="dr-show" hidden>Show me the answer</button>
+    </section>
+    <section class="qz" aria-labelledby="qz-h">
+      <h2 id="qz-h">Quick check</h2>
+      <p class="muted">Get all three right and the lesson is ticked off.</p>
+      <ol class="qz-list"><li class="qz-q" data-c="1"><p class="qz-t">1. How much is one point on MNQ?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">$50</button><button type="button" class="qz-o" data-i="1">$2</button><button type="button" class="qz-o" data-i="2">$20</button></div><p class="qz-f" role="status"></p></li><li class="qz-q" data-c="0"><p class="qz-t">2. What does ES track?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">The S&amp;P 500</button><button type="button" class="qz-o" data-i="1">The price of gold</button><button type="button" class="qz-o" data-i="2">The euro</button></div><p class="qz-f" role="status"></p></li><li class="qz-q" data-c="2"><p class="qz-t">3. When are index futures usually busiest?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">At midnight</button><button type="button" class="qz-o" data-i="1">On Saturday</button><button type="button" class="qz-o" data-i="2">Around the New York open</button></div><p class="qz-f" role="status"></p></li></ol>
+      <p class="qz-done" role="status" hidden>✓ Lesson done. Nice one.</p>
+      <button type="button" class="qz-again" hidden>Try again</button>
+    </section>
+    <nav class="l-nav" aria-label="Lessons"><a class="l-prev" href="/learn/trading-forex">← <span>Trading forex</span></a><a class="l-next btn primary" href="/learn/trading-gold">Next: Trading gold →</a></nav>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-links">
+      <a href="https://www.tiktok.com/@bxtrades_" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">Discord</a>
+      <a href="/today">Today</a>
+      <a href="/learn/">Free course</a>
+      <a href="/risk">Risk calculator</a>
+      <a href="/journal">Backtest journal</a>
+      <a href="/replay">Replay simulator</a>
+      <a href="/sessions">Session clock</a>
+      <a href="/calendar">News calendar</a>
+      <a href="/tracker">Eval tracker</a>
+      <a href="/glossary">Glossary</a>
+      <a href="/cheatsheet">Cheat sheet</a>
+      <a href="/clash">Candle Clash</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p class="not-broker"><strong>Not a broker.</strong> BXTrades is my personal education page. I'm not a broker or investment firm, I never manage anyone's money, and I'll never DM you asking you to invest.</p>
+    <p class="disclaimer"><strong>Disclaimer:</strong> All content on this site is for educational and entertainment purposes only and is not financial advice. I am not a financial adviser. Trading carries a high risk of loss and is not suitable for everyone.</p>
+    <p class="mono small">© <span id="year"></span> BXTrades</p>
+  </footer>
+
+  <script src="/script.js?v=35"></script>
+  <script src="/learn.js?v=6"></script>
+</body>
+</html>

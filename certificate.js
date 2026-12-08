@@ -1,4 +1,4 @@
-// Course certificate: unlocked by passing all 8 level tests (best score 80%+, saved by the tests).
+// Course certificate: unlocked by passing every level test (best score 80%+, saved by the tests).
 // Drawn on a canvas in the visitor's browser, so it can be downloaded as a picture and shared.
 (function () {
   var box = document.getElementById("cert"), C = window.BX_CERT;

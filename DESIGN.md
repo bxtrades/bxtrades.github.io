@@ -117,3 +117,9 @@ Lessons can have extra click-the-chart exercises in a `drills` list in `data/cou
 - **/progress** gathers level, up next, a 6-month activity grid, course mastery and tool stats. `window.BXMe.summary()` in site-extras.js is the one place that reads it all.
 - **Tab bar dots**: red dot on Learn when mistakes are due, on Clash when a player hasn't played today.
 - **"/"** opens search on computers. The Tools page has filter chips by group.
+
+### Course layout and PDFs (Dec 2026)
+- **Lesson side column**: the TikTok video if there is one, then an "In this lesson" contents list that highlights the section you're reading (computers only). No more "Video coming soon" boxes.
+- **Phones**: lesson tables become stacked cards (each cell shows its column name). Section charts are drawn twice in `_build/course.py`: 640 wide for computers, 420 wide for phones (`.ch-d` / `.ch-m`), so labels stay readable. Side-by-side charts (`panels`) are separate pictures that stack on phones. Practice drills keep one drawing, because their clicks map to it.
+- **PDFs**: `BX_FONTS=… python3 _build/pdf.py` writes `/pdf/bxtrades-level-N-<id>.pdf` (cover, lessons with charts, answer key). Rebuild after changing data/course.json, then run course.py again so the download buttons show the new file sizes.
+- **Course size** is read from data/course.json everywhere it's shown (OG text, certificate, progress page). The homepage hero numbers in index.html are the exception: update them by hand.

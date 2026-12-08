@@ -53,6 +53,6 @@ print(len(out), "entries")
 
 # Small ordered lesson list for the XP panel's "next lesson" link (course.json is ~380 KB)
 c = json.load(open("data/course.json", encoding="utf-8"))
-lessons = [[l["id"], l["title"]] for lv in c["levels"] for l in lv["lessons"]]
+lessons = [[l["id"], l["title"], lv["id"]] for lv in c["levels"] for l in lv["lessons"]]
 json.dump(lessons, open("data/lessons.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print(len(lessons), "lessons in data/lessons.json")

@@ -37,7 +37,7 @@
     var pc = next ? Math.round(100 * (sum.xp - base) / (next[0] - base)) : 100;
     var jr = sum.journal.reduce(function (s, t) { return s + (typeof t.r === "number" ? t.r : 0); }, 0);
     var jw = sum.journal.filter(function (t) { return t.r > 0; }).length;
-    var mastered = sum.mastery[3], total = 45;
+    var mastered = sum.mastery[3], total = (BXMe.count && BXMe.count.lessons) || 55, nTests = (BXMe.count && BXMe.count.levels) || 9;
     var steps = [];
     if (sum.clashDays && !sum.playedToday) steps.push(["/clash", "Play today's chart", sum.streak ? "Keep your " + sum.streak + " day streak" : "30 seconds"]);
     else if (!sum.clashDays) steps.push(["/clash", "Play your first Candle Clash", "One chart, higher or lower"]);
@@ -52,7 +52,7 @@
       activity(sum) +
       '<div class="pg-tiles">' +
         tile("/learn/", "Course", sum.done + "<small>/" + total + "</small>", "lessons done · " + mastered + " mastered") +
-        tile("/learn/", "Level tests", sum.testsPassed + "<small>/8</small>", sum.testsPassed === 8 ? "all passed" : "passed") +
+        tile("/learn/", "Level tests", sum.testsPassed + "<small>/" + nTests + "</small>", sum.testsPassed >= nTests ? "all passed" : "passed") +
         tile("/clash", "Clash streak", sum.streak + "<small> day" + (sum.streak === 1 ? "" : "s") + "</small>", sum.clashDays ? Math.round(sum.clashRight / sum.clashDays * 100) + "% right over " + sum.clashDays + " day" + (sum.clashDays === 1 ? "" : "s") : "not played yet") +
         tile("/league", "This week", sum.league.xp + "<small> XP</small>", sum.league.on ? "in the weekly league" : "join the weekly league") +
         tile("/journal#stats", "Journal", sum.journal.length + "<small> trades</small>", sum.journal.length ? fmtR(jr) + " total · " + Math.round(jw / sum.journal.length * 100) + "% wins" : "log your first trade") +
@@ -73,7 +73,11 @@
   function go() {
     if (!window.BXMe) { setTimeout(go, 80); return; }
     draw(null);
-    BXMe.nextLesson(BXMe.summary()).then(draw);
+    BXMe.lessons().then(function (all) {
+      var lv = {}; all.forEach(function (x) { if (x[2]) lv[x[2]] = 1; });
+      BXMe.count = { lessons: all.length, levels: Object.keys(lv).length || 9 };
+      return BXMe.nextLesson(BXMe.summary());
+    }).then(draw);
   }
   go();
 })();

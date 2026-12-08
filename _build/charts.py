@@ -419,7 +419,14 @@ def draw(spec, x0, y0, w, h):
     return draw_candles(spec, x0, y0, w, h)
 
 
-def svg(spec, alt):
+def svg(spec, alt, w=None):
+    W = w or globals()["W"]
+    # Side-by-side charts are drawn as separate pictures, so phones can stack them full width and keep the text readable
+    if spec.get("type") == "panels":
+        ps = spec["panels"]; h = spec.get("h", H)
+        return f'<div class="chp" style="--n:{len(ps)}" role="img" aria-label="{esc(alt)}">' + "".join(
+            f'<svg class="chs" viewBox="0 0 {W} {h}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="{W}" height="{h}"/>' + "\n".join(draw(dict(pp, _panel=True), 0, 0, W, h)) + "</svg>"
+            for pp in ps) + "</div>"
     h = spec.get("h", H)
     body = "\n".join(draw(spec, 0, 0, W, h))
     bg = "" if spec.get("type") == "panels" else f'<rect class="bg" width="{W}" height="{h}"/>'
