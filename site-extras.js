@@ -1047,7 +1047,7 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
     "/simulator": { src: "#passPct", label: "Chance of passing", skip: /^[–-]?$/ }
   };
   var path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
-  var c = CFG[path]; if (!c) return;
+  var c = CFG[path] || (document.getElementById("rk-big") ? CFG["/risk"] : null); if (!c) return;
   var src = document.querySelector(c.src); if (!src) return;
   var mq = matchMedia("(max-width: 760px)");
   var bar = document.createElement("button");

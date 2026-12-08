@@ -6,7 +6,8 @@ import glob, html, json, re, pathlib
 
 SKIP = {"404.html", "bio-banner.html", "live-banner.html", "new-home.html", "links.html"}
 TOOLS = {"plan", "review", "certificate", "quiz", "risk", "today", "calendar", "sessions", "replay", "journal", "clash", "tracker",
-         "prop-calculator", "simulator", "cheatsheet", "backtests", "glossary", "tools", "league", "progress", "templates", "playground"}
+         "prop-calculator", "simulator", "cheatsheet", "backtests", "glossary", "tools", "league", "progress", "templates", "playground",
+         "forex-position-size-calculator", "gold-lot-size-calculator", "futures-position-size-calculator", "crypto-position-size-calculator", "stock-position-size-calculator"}
 
 def clean(s):
     return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()

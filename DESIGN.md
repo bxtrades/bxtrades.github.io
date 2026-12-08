@@ -185,3 +185,8 @@ Lessons can have extra click-the-chart exercises in a `drills` list in `data/cou
 - nl.js fills any <div data-nl="where">: on /links, at the end of every lesson, and on /today. Self-contained CSS. Honeypot field for bots. Remembers sign-up in localStorage bxt-nl-v1. GoatCounter: nl-signup-<where>.
 - Privacy page has an "If you join the email list" section (#email).
 - Nothing is sent yet. Plan: once people sign up, move the list to Kit (free up to 10k) to send, and update the privacy page first.
+
+## Market calculator pages (for Google)
+- /forex-position-size-calculator, /gold-lot-size-calculator, /futures-position-size-calculator, /crypto-position-size-calculator, /stock-position-size-calculator. Built by _build/pages.py (MKT list) from risk_main.html with its own title, intro, "The maths, in plain English", a worked example, FAQs (+ FAQPage schema) and links to the other markets.
+- <main id="rk" data-m="gold"> makes risk.js open on that market even for returning visitors. Worked examples were checked against risk.js's maths and in the browser.
+- Linked from /risk ("Guides for each market"), in sitemap.xml and site search. The phone answer bar works on them too.

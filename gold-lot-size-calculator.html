@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gold lot size calculator (XAU/USD) | BXTrades</title>
+  <meta name="description" content="Free gold (XAU/USD) lot size calculator. See how many lots to trade from your account size, risk % and stop distance in dollars.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BXTrades">
+  <meta property="og:title" content="Gold lot size calculator (XAU/USD) | BXTrades">
+  <meta property="og:description" content="Free gold (XAU/USD) lot size calculator. See how many lots to trade from your account size, risk % and stop distance in dollars.">
+  <meta property="og:image" content="https://bxtrades.com/images/og-calc.jpg">
+  <meta property="og:url" content="https://bxtrades.com/gold-lot-size-calculator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bxtrades.com/images/og-calc.jpg">
+  <link rel="icon" href="/images/bx-icon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/images/bx-icon-48.png?v=2" sizes="48x48" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=41">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BXTrades">
+  <script>try{var t=localStorage.getItem("bxt-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <script>window.goatcounter={referrer:function(){var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}</script>
+  <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <link rel="canonical" href="https://bxtrades.com/gold-lot-size-calculator">
+  <link rel="stylesheet" href="/site-extras.css?v=50">
+  <link rel="stylesheet" href="/pages.css?v=25">
+  <script src="/site-extras.js?v=57" defer></script>
+  <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://bxtrades.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Risk calculator", "item": "https://bxtrades.com/risk"}, {"@type": "ListItem", "position": 4, "name": "Gold", "item": "https://bxtrades.com/gold-lot-size-calculator"}]}</script>
+  
+</head>
+<body id="top" class="subpage">
+  <!-- ===== TOP BAR (same on every page) ===== -->
+  <div class="topbar">
+    <header class="bar">
+      <a href="/" class="logo"><img src="/images/logo-bx.png" alt="" width="36" height="36">BXTrades <span>by Boris</span></a>
+      <nav class="links" aria-label="Main">
+        <a href="/" class="nav-home">Home</a>
+        <button class="nav-explore" type="button" aria-expanded="false" aria-controls="mega">Explore <span aria-hidden="true">▾</span></button>
+        <a href="/today">Today</a>
+        <a href="/learn/">Learn</a>
+        <a href="/tools" aria-current="page">Tools</a>
+        <a href="/calendar">News calendar</a>
+        <a href="/community">Community</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Switch dark mode" title="Dark / light mode" onclick="(function(){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('bxt-theme',d)}catch(e){}document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=d==='dark'?'#161719':'#f3efe6'});window.dispatchEvent(new Event('themechange'))})()"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <button class="menu-btn" aria-label="Open menu" onclick="document.body.classList.toggle('menu-open')">Menu</button>
+    </header>
+  </div>
+
+  <main class="page rk mkp" id="rk" data-m="gold">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools">Tools</a></li><li><a href="/risk">Risk calculator</a></li><li aria-current="page">Gold</li></ol></nav>
+    <p class="kicker">Free calculator · gold</p>
+    <h1 class="page-title">Gold lot size calculator (XAU/USD)</h1>
+    <p class="lead">How many lots of gold should you trade? Enter your account, your risk and your stop, and get the exact lot size.</p>
+
+    <div class="rk-mk" role="group" aria-label="Market">
+      <button type="button" data-m="forex">Forex</button>
+      <button type="button" data-m="gold">Gold</button>
+      <button type="button" data-m="stocks">Stocks</button>
+      <button type="button" data-m="crypto">Crypto</button>
+      <button type="button" data-m="futures">Futures</button>
+    </div>
+
+    <div class="rk-grid">
+      <div class="rk-in">
+        <div class="rk-row">
+          <label class="rk-f">Account size<input id="rk-acc" type="number" inputmode="decimal" min="0" step="any"></label>
+          <label class="rk-f">Currency<select id="rk-ccy"><option>GBP</option><option>USD</option><option>EUR</option></select></label>
+        </div>
+        <div class="rk-f" id="rk-risk-f">Risk per trade <small>How much of your account you're OK losing if the stop is hit. Most traders use 1% or less.</small>
+          <div class="rk-chips" role="group" aria-label="Risk per trade">
+            <button type="button" data-r="0.5">0.5%</button><button type="button" data-r="1">1%</button><button type="button" data-r="2">2%</button>
+          </div>
+          <input id="rk-pct" type="number" inputmode="decimal" min="0" step="0.1" aria-label="Risk per trade in percent">
+        </div>
+        <label class="rk-f" data-only="forex">Pair<select id="rk-pair"></select></label>
+        <label class="rk-f" data-only="futures">Contract<select id="rk-fut"></select></label>
+        <div class="rk-row">
+          <label class="rk-f">Entry price<small>Where you get in</small><input id="rk-entry" type="number" inputmode="decimal" step="any"></label>
+          <label class="rk-f">Stop loss<small>Your exit if wrong</small><input id="rk-stop" type="number" inputmode="decimal" step="any"></label>
+        </div>
+        <label class="rk-f" id="rk-fx-f" hidden><span id="rk-fx-l">Exchange rate</span><small>A rough rate is filled in. Use today's rate for an exact answer.</small><input id="rk-fx" type="number" inputmode="decimal" step="any"></label>
+      </div>
+
+      <div class="rk-out" aria-live="polite">
+        <p class="k">Trade</p>
+        <p class="rk-big" id="rk-big">–</p>
+        <p class="rk-unit" id="rk-unit">Fill in your trade</p>
+        <ul class="rk-lines" id="rk-lines"></ul>
+        <p class="rk-warn" id="rk-warn" hidden></p>
+        <p class="rk-note" id="rk-note"></p>
+      </div>
+    </div>
+
+    <details class="rk-how">
+      <summary>How it works</summary>
+      <p>Size = the money you're willing to lose ÷ the distance to your stop. A wider stop means a smaller trade, so you lose the same amount either way. New to this? Start with the <a href="/learn/risk-to-reward">risk to reward lesson</a>.</p>
+      <p>On a prop firm eval? The <a href="/prop-calculator">prop firm calculator</a> also checks your firm's rules.</p>
+    </details>
+      <section class="mkp-sec"><h2>The maths, in plain English</h2><p>On most brokers, 1 lot of gold is 100 ounces. So a $1 move in the gold price is worth $100 on 1 lot, $10 on 0.10 lots and $1 on 0.01 lots.</p><p>Lot size = money at risk ÷ (stop distance in $ × 100). Some brokers use a different contract size, so check yours.</p></section>
+    <section class="mkp-sec mkp-ex"><h2>Worked example</h2><ol><li>Account: $10,000. Risk: 1%, so $100.</li><li>Buy gold at 2650.00 with a stop at 2640.00. That's a $10 stop.</li><li>$100 ÷ $10 = 10 ounces, which is <b>0.10 lots</b>.</li><li>If the stop is hit, you lose $100.</li></ol></section>
+    <section class="mkp-sec"><h2>Common questions</h2><details><summary>How much is 0.01 lots of gold?</summary><p>1 ounce. Each $1 move in gold is worth $1 on 0.01 lots, on brokers where 1 lot is 100 ounces.</p></details><details><summary>Why is gold so easy to over-size?</summary><p>Gold often moves $10 to $30 in a few minutes, so stops need to be wider than people expect. A wider stop means a smaller lot size for the same risk.</p></details><details><summary>Is XAU/USD the same as gold futures (GC)?</summary><p>Not quite. GC futures are 100 ounces at $100 per point, and the micro (MGC) is 10 ounces. Use the futures tab for those.</p></details></section>
+    <p class="mkp-more">Other markets: <a href="/forex-position-size-calculator">Forex</a> · <a href="/futures-position-size-calculator">Futures (NQ, ES)</a> · <a href="/crypto-position-size-calculator">Crypto</a> · <a href="/stock-position-size-calculator">Stocks</a> · <a href="/risk">All markets</a> · <a href="/learn/position-sizing">Free lesson: position sizing</a></p>
+    <p class="small muted">Education only, not financial advice. Contract sizes and pip values can differ between brokers, so check yours.</p>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is 0.01 lots of gold?", "acceptedAnswer": {"@type": "Answer", "text": "1 ounce. Each $1 move in gold is worth $1 on 0.01 lots, on brokers where 1 lot is 100 ounces."}}, {"@type": "Question", "name": "Why is gold so easy to over-size?", "acceptedAnswer": {"@type": "Answer", "text": "Gold often moves $10 to $30 in a few minutes, so stops need to be wider than people expect. A wider stop means a smaller lot size for the same risk."}}, {"@type": "Question", "name": "Is XAU/USD the same as gold futures (GC)?", "acceptedAnswer": {"@type": "Answer", "text": "Not quite. GC futures are 100 ounces at $100 per point, and the micro (MGC) is 10 ounces. Use the futures tab for those."}}]}</script>
+  </main>
+
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-ft">
+    <nav class="ft-dir" aria-label="Site map">
+      <div><h2>Plan a trade</h2><ul>
+        <li><a href="/plan">Trading plan builder</a></li><li><a href="/risk">Risk calculator</a></li><li><a href="/today">Today</a></li><li><a href="/calendar">News calendar</a></li><li><a href="/sessions">Session clock</a></li></ul></div>
+      <div><h2>Practise and review</h2><ul>
+        <li><a href="/replay">Replay simulator</a></li><li><a href="/clash">Candle Clash</a></li><li><a href="/playground">Playgrounds</a></li><li><a href="/journal">Trade journal</a></li><li><a href="/templates">Free templates</a></li><li><a href="/backtests">Backtests</a></li></ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="/learn/">Free course</a></li><li><a href="/progress">My progress</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/cheatsheet">Cheat sheet</a></li><li><a href="/videos">Videos</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
+      <div><h2>Prop firms and more</h2><ul>
+        <li><a href="/tracker">Eval tracker</a></li><li><a href="/prop-calculator">Prop calculator</a></li><li><a href="/simulator">Pass simulator</a></li><li><a href="/#deal">TradersScale 40% off</a></li>
+        <li><a href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">Discord</a></li><li><a href="https://www.tiktok.com/@bxtrades_" target="_blank" rel="noopener">TikTok</a></li><li><a href="/media">Media kit</a></li></ul></div>
+    </nav>
+    <div class="ft-foot">
+      <p><strong>Not a broker.</strong> BXTrades is my personal education site. I'm not a broker or investment firm, I never manage anyone's money, and I'll never DM you asking you to invest.</p>
+      <p><strong>Disclaimer:</strong> Everything here is for education and entertainment, not financial advice. I'm not a financial adviser. Results shown are from a paper (simulated) account or backtests. Trading carries a high risk of loss and isn't suitable for everyone. Past performance doesn't guarantee future results.</p>
+      <p>Brand deals or questions: <a href="mailto:bxtrades1@gmail.com">bxtrades1@gmail.com</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+      <p class="mono">© <span id="year">2026</span> BXTrades · <span id="updated"></span></p>
+    </div>
+  </footer>
+
+  <script src="/script.js?v=35"></script>
+  <script src="/risk.js?v=4"></script>
+</body>
+</html>

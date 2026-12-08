@@ -680,3 +680,13 @@
 .ask-join{font-weight:600;color:var(--ink);font-size:.95rem}
 .ask-tip{color:var(--muted)!important}
 .ask-tip.done{color:var(--gain,#1f7a4d)!important}
+
+/* Market calculator pages (/gold-lot-size-calculator etc.): explanation under the calculator */
+.mkp-sec{max-width:46rem;margin:2.4rem 0 0}
+.mkp-sec h2{font:600 1.5rem var(--serif);margin:0 0 .6rem}
+.mkp-sec p{color:var(--body-ink)}
+.mkp-ex ol{margin:0;padding-left:1.2rem;display:grid;gap:.4rem;color:var(--body-ink)}
+.mkp-sec details{border-bottom:1px solid var(--rule);padding:.2rem 0}
+.mkp-sec summary{cursor:pointer;font-weight:600;padding:.6rem 0}
+.mkp-sec details p{margin:0 0 .8rem}
+.mkp-more{margin:2rem 0 .6rem;font-weight:500}

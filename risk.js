@@ -28,6 +28,9 @@
   var qm = new URLSearchParams(location.search).get("m");
   if (qm === "indices") qm = "futures";
   if (qm && PH[qm] && qm !== st.m) { st.m = qm; st.entry = ""; st.stop = ""; }
+  // Market pages (e.g. /gold-lot-size-calculator) always open on their own market
+  var pageM = root.getAttribute("data-m");
+  if (pageM && PH[pageM] && pageM !== st.m) { st.m = pageM; st.entry = ""; st.stop = ""; }
 
   function money(v, c) {
     try { return new Intl.NumberFormat("en-GB", { style: "currency", currency: c, currencyDisplay: "narrowSymbol", maximumFractionDigits: v < 100 ? 2 : 0 }).format(v); }
