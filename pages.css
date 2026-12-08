@@ -671,3 +671,12 @@
   .ls-v{grid-column:3;grid-row:2;justify-self:start}
   .ls-s{grid-column:4;grid-row:1/span 2}
 }
+
+/* "Stuck on something?" box at the end of each lesson: sends questions to #ask-and-discuss */
+.ask{margin:2rem 0 1.4rem;padding:1.2rem 1.3rem;border-radius:var(--radius,16px);border:1px solid var(--soft-line,rgba(29,28,26,.14));background:color-mix(in srgb,#5865f2 7%,var(--card))}
+.ask h2{font:600 1.25rem var(--serif);margin:0 0 .4rem}
+.ask p{margin:0;color:var(--body-ink)}
+.ask-go{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.2rem;margin:.9rem 0 .7rem}
+.ask-join{font-weight:600;color:var(--ink);font-size:.95rem}
+.ask-tip{color:var(--muted)!important}
+.ask-tip.done{color:var(--gain,#1f7a4d)!important}

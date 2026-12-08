@@ -227,3 +227,13 @@
     var b = document.querySelector(".l-body"); b && b.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 })();
+
+// "Ask about this lesson": copy a ready-made post title before opening the Discord channel
+(function () {
+  var a = document.querySelector("[data-ask]"); if (!a) return;
+  a.addEventListener("click", function () {
+    var t = a.getAttribute("data-ask");
+    try { navigator.clipboard && navigator.clipboard.writeText(t + " - "); } catch (e) {}
+    var tip = document.querySelector(".ask-tip"); if (tip) { tip.classList.add("done"); tip.textContent = "✓ Copied \u201c" + t + "\u201d. Paste it as your post title and pick the Beginner tag."; }
+  });
+})();

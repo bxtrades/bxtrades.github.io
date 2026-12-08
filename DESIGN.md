@@ -176,3 +176,6 @@ Lessons can have extra click-the-chart exercises in a `drills` list in `data/cou
 - Tools page (≤700px): screenshots replaced by line icons in each tool's colour (.tl-ic, icons in site-extras.js IC map). Computers keep the screenshots.
 - Course page (≤700px): lesson rows are a grid: number | title (full width) | tick, with mastery dots and the ▶ video mark on a second line; descriptions clamp to 2 lines.
 - Fixed: `.section > header` is sticky on desktop (old two-column layout); `.section.stack` headers are now position:static so they scroll away.
+
+## "Stuck on something?" (end of every lesson)
+- Box after the quick check: main button opens the ❓ ask-and-discuss forum channel (discord.com/channels/1565385965348847718/1565393456099229776, works for members) and copies "Lesson N: Title - " for the post title; second link is the invite for non-members. Built by course.py; copy logic in learn.js. GoatCounter: ask-<lesson>, ask-join-<lesson>.
