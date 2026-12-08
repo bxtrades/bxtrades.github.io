@@ -123,3 +123,7 @@ Lessons can have extra click-the-chart exercises in a `drills` list in `data/cou
 - **Phones**: lesson tables become stacked cards (each cell shows its column name). Section charts are drawn twice in `_build/course.py`: 640 wide for computers, 420 wide for phones (`.ch-d` / `.ch-m`), so labels stay readable. Side-by-side charts (`panels`) are separate pictures that stack on phones. Practice drills keep one drawing, because their clicks map to it.
 - **PDFs**: `BX_FONTS=… python3 _build/pdf.py` writes `/pdf/bxtrades-level-N-<id>.pdf` (cover, lessons with charts, answer key). Rebuild after changing data/course.json, then run course.py again so the download buttons show the new file sizes.
 - **Course size** is read from data/course.json everywhere it's shown (OG text, certificate, progress page). The homepage hero numbers in index.html are the exception: update them by hand.
+
+### Templates and Discord commands (Dec 2026)
+- **/templates**: `_build/journal_xlsx.py` (journal spreadsheet with formulas; check it with the xlsx skill's recalc.py), `_build/templates_pdf.py` (checklist, weekly review and plan PDFs plus previews, BX_FONTS needed), `_build/journal_preview.py` (the spreadsheet preview picture). Built into /templates/; the page comes from extras.py.
+- **Discord commands**: see `_build/discord-bot/README.md`. The Supabase Edge Function `discord` answers /size, /news, /clash and /league. It needs Boris's own Discord application to be switched on.

@@ -205,4 +205,5 @@ async def main():
             os.remove(os.path.join(OUT, f))
     json.dump([{"id": lv["id"], "file": "/pdf/" + slug(lv, i + 1)} for i, lv in enumerate(C["levels"])], open(os.path.join(ROOT, "data/pdfs.json"), "w"), separators=(",", ":"))
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

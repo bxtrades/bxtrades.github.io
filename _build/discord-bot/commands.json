@@ -1,0 +1,13 @@
+[
+  {"name": "size", "type": 1, "description": "Work out your position size from your account, risk % and stop",
+   "options": [
+     {"type": 3, "name": "market", "description": "What you're trading", "required": true, "choices": [
+       {"name": "MNQ (micro Nasdaq)", "value": "mnq"}, {"name": "NQ (Nasdaq)", "value": "nq"}, {"name": "MES (micro S&P)", "value": "mes"},
+       {"name": "ES (S&P 500)", "value": "es"}, {"name": "Gold (XAU/USD)", "value": "gold"}, {"name": "Forex (EUR/USD and other USD-quoted pairs)", "value": "fx"}]},
+     {"type": 10, "name": "account", "description": "Account size in dollars, e.g. 50000", "required": true, "min_value": 1},
+     {"type": 10, "name": "risk_percent", "description": "Risk per trade in %, e.g. 0.5", "required": true, "min_value": 0.01, "max_value": 100},
+     {"type": 10, "name": "stop", "description": "Stop size: points (futures), pips (forex) or dollars (gold)", "required": true, "min_value": 0.01}]},
+  {"name": "news", "type": 1, "description": "The next big US news releases, in your own time zone"},
+  {"name": "clash", "type": 1, "description": "Today's Candle Clash: who's played and the top players"},
+  {"name": "league", "type": 1, "description": "This week's XP league top 5"}
+]

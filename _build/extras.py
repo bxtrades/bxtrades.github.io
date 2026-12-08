@@ -3,10 +3,12 @@ The logic lives in review.js, certificate.js and plan.js (served as normal files
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from shell import page  # noqa: E402
+import html as _html
+esc = lambda s: _html.escape(str(s), quote=True)  # noqa: E731
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = json.load(open(os.path.join(ROOT, "data/course.json"), encoding="utf-8"))
-V = {"review": 2, "certificate": 1, "plan": 1, "league": 1, "progress": 1}
+V = {"review": 2, "certificate": 1, "plan": 1, "league": 1, "progress": 1, "templates": 1}
 
 def wrap(inner, cls="tst"):
     return f'''  <main class="page {cls}" id="main">
@@ -63,4 +65,36 @@ open(os.path.join(ROOT, "progress.html"), "w", encoding="utf-8").write(page(
     <div id="pg" aria-live="polite"></div>''', cls="pg"),
     current="/", crumbs=[("Home", "/"), ("My progress", "/progress")],
     scripts=f'<script src="/progress.js?v={V["progress"]}"></script>'))
-print("review.html, certificate.html, plan.html, league.html, progress.html written")
+# Free templates
+TPL = [
+    ("bxtrades-trading-journal.xlsx", "bxtrades-trading-journal.png", "Trading journal spreadsheet", "Excel or Google Sheets",
+     "Log every trade and it works out your result in R, win rate, profit factor, and how your A, B and C trades and your feelings compare.",
+     "In Google Sheets: File, then Import, then Upload."),
+    ("bxtrades-pre-market-checklist.pdf", "bxtrades-pre-market-checklist.png", "Pre-market checklist", "Printable PDF, 1 page",
+     "Ten minutes before you trade: the news, your levels, your risk and your mood. Tick every box, or don't trade.", "Print one a day."),
+    ("bxtrades-weekly-review.pdf", "bxtrades-weekly-review.png", "Weekly review sheet", "Printable PDF, 1 page",
+     "Your numbers, your trades and what you'll change next week. Twenty minutes every Friday.", ""),
+    ("bxtrades-trading-plan.pdf", "bxtrades-trading-plan.png", "One-page trading plan", "Printable PDF, 1 page",
+     "Setup, entry, stop, target and your risk rules on one sheet to keep by your screen.", "Prefer to build it online? Use the plan builder."),
+]
+def _kb(f):
+    pth = os.path.join(ROOT, "templates", f)
+    return f"{max(1, round(os.path.getsize(pth) / 1024))} KB" if os.path.exists(pth) else ""
+cards = "".join(f'''
+      <article class="tp">
+        <a class="tp-img" href="/templates/{f}" download data-goatcounter-click="tpl-{f.split('.')[0]}"><img src="/templates/{img}" alt="Preview of the {esc(t)}" loading="lazy" width="320" height="200"{' class="fit"' if f.endswith('.xlsx') else ''}></a>
+        <div class="tp-b"><p class="tp-k">{esc(kind)} · {_kb(f)}</p><h2>{esc(t)}</h2><p>{esc(d)}</p>{f'<p class="tp-n">{esc(n)}</p>' if n else ""}
+        <a class="btn primary" href="/templates/{f}" download data-goatcounter-click="tpl-{f.split('.')[0]}">Download free</a></div>
+      </article>''' for f, img, t, kind, d, n in TPL)
+open(os.path.join(ROOT, "templates.html"), "w", encoding="utf-8").write(page(
+    "/templates", "Free trading templates: journal spreadsheet, checklist, weekly review | BXTrades",
+    "Free trading templates: a trading journal spreadsheet that works out your R and win rate, a printable pre-market checklist, a weekly review sheet and a one-page trading plan.",
+    wrap(f'''    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">Templates</li></ol></nav>
+    <p class="kicker">Free · no sign-up</p>
+    <h1 class="page-title">Free trading templates</h1>
+    <p class="lead">Download, print, use. A journal that does the maths, and the three sheets that keep you disciplined.</p>
+    <div class="tp-grid">{cards}
+    </div>
+    <p class="tp-more">Rather keep it all online? The <a href="/journal">free journal</a> does everything the spreadsheet does, plus screenshots, a calendar and share cards.</p>''', cls="tpl"),
+    current="/tools", crumbs=[("Home", "/"), ("Tools", "/tools"), ("Templates", "/templates")]))
+print("review.html, certificate.html, plan.html, league.html, progress.html, templates.html written")
