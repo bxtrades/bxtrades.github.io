@@ -79,6 +79,7 @@
   function check() {
     var answered = qz.querySelectorAll(".qz-q.answered").length, right = qz.querySelectorAll(".qz-q.right").length;
     if (answered < qsEls.length) return;
+    if (window.BXMastery) BXMastery.quiz(id, right === qsEls.length);
     if (right === qsEls.length) {
       var d = load(); d.done[id] = Date.now(); save(d); paint();
       doneMsg.hidden = false; again.hidden = true;

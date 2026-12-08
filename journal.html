@@ -88,7 +88,7 @@ footer.site p{margin:0 0 6px; max-width:680px}
 label.f{display:flex; flex-direction:column; gap:5px; font-size:.88rem; font-weight:600}
 label.f[hidden]{display:none}
 .full{grid-column:1 / -1}
-input[type=date],input[type=number],input[type=text],select,textarea{font:inherit; font-size:1rem; font-weight:600; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px; min-height:44px; width:100%}
+input[type=date],input[type=time],input[type=number],input[type=text],select,textarea{font:inherit; font-size:1rem; font-weight:600; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px; min-height:44px; width:100%}
 textarea{font-weight:400; min-height:72px; resize:vertical}
 .seg{display:flex; gap:6px}
 .seg button{flex:1; font:inherit; font-weight:600; font-size:.95rem; background:var(--soft); color:var(--ink); border:0; border-radius:8px; min-height:44px; cursor:pointer}
@@ -158,7 +158,7 @@ h2{font-weight:750; letter-spacing:-0.015em}
 .btn.primary{background:var(--accent); border-color:var(--accent); color:#0A1426}
 .btn.ghost{border-color:var(--line); color:var(--ink)}
 .panel{border-radius:10px; background:var(--surface)}
-select,.input,input[type=date],input[type=number],input[type=text],textarea{background:var(--bg)}
+select,.input,input[type=date],input[type=time],input[type=number],input[type=text],textarea{background:var(--bg)}
 tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 details.custom{background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin-bottom:16px}
 details.custom summary{cursor:pointer; font-weight:600; font-size:.95rem}
@@ -230,6 +230,27 @@ tr.chosen td{background:var(--soft)}
 .grp{grid-column:1 / -1; display:flex; align-items:center; gap:10px; margin:10px 0 0; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
 .grp::after{content:""; flex:1; height:1px; background:var(--line)}
 .grp:first-child{margin-top:0}
+.emos{display:flex; gap:6px; flex-wrap:wrap}
+.emos button{font:inherit; font-size:.9rem; font-weight:600; background:var(--soft); color:var(--ink); border:1px solid transparent; border-radius:999px; padding:7px 12px; min-height:40px; cursor:pointer}
+.emos button[aria-pressed="true"]{background:var(--accent); color:#0A1426}
+.tags{display:flex; gap:4px; flex-wrap:wrap; margin-top:4px}
+.tg{font-size:.72rem; font-weight:700; padding:2px 7px; border-radius:999px; background:var(--soft); color:var(--muted)}
+.tg.gA{color:var(--gain)} .tg.gC{color:var(--loss)}
+.calhead{display:flex; justify-content:space-between; align-items:center; gap:8px; margin:22px 0 8px}
+.calhead h3{margin:0}
+.calhead .nav2{display:flex; gap:6px; align-items:center; font-weight:600; font-size:.92rem}
+.calhead button{font:inherit; background:var(--soft); color:var(--ink); border:0; border-radius:8px; min-width:38px; min-height:38px; cursor:pointer}
+.calgrid{display:grid; grid-template-columns:repeat(7,1fr); gap:4px}
+.calgrid .dn{font-size:.72rem; color:var(--muted); text-align:center; font-weight:600}
+.calgrid .d{min-height:54px; border-radius:8px; background:var(--bg); padding:4px 5px; font-size:.72rem; display:flex; flex-direction:column; justify-content:space-between; font-family:"JetBrains Mono",ui-monospace,monospace}
+.calgrid .d.o{visibility:hidden}
+.calgrid .d .r{font-weight:700; font-size:.8rem; text-align:right}
+.calgrid .d .c{color:var(--muted); font-size:.66rem; text-align:right}
+.calgrid .d.w{background:color-mix(in srgb, var(--gain) 22%, var(--bg))}
+.calgrid .d.l{background:color-mix(in srgb, var(--loss) 22%, var(--bg))}
+.calgrid .d.t{outline:2px solid var(--accent); outline-offset:-2px}
+.calsum{font-size:.88rem; color:var(--muted); margin:8px 0 0}
+@media (max-width:420px){ .calgrid .d{min-height:44px; padding:3px} .calgrid .d .c{display:none} }
 .linkbtn{font:inherit; font-size:.85rem; background:none; border:0; color:var(--accent); cursor:pointer; padding:0; text-decoration:underline}
 </style>
 <link rel="stylesheet" href="tools.css?v=3">
@@ -243,8 +264,8 @@ tr.chosen td{background:var(--soft)}
   <script>window.goatcounter={referrer:function(){var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}</script>
   <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <link rel="canonical" href="https://bxtrades.com/journal">
-  <link rel="stylesheet" href="/site-extras.css?v=40">
-  <script src="/site-extras.js?v=45" defer></script>
+  <link rel="stylesheet" href="/site-extras.css?v=41">
+  <script src="/site-extras.js?v=46" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://bxtrades.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Backtest journal", "item": "https://bxtrades.com/journal"}]}</script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Backtest journal", "url": "https://bxtrades.com/journal", "description": "A free backtesting and paper trading journal. Log trades, tick your setup checklist and see your win rate, average R and equity curve.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://bxtrades.com/#boris"}}</script>
 </head>
@@ -353,6 +374,24 @@ tr.chosen td{background:var(--soft)}
         <div class="f full"><span id="qLabel" style="font-size:.88rem;font-weight:600">Did you follow your plan?</span>
           <div class="seg" id="aligned" role="group" aria-labelledby="qLabel"><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button><button type="button" data-v="">Skip</button></div>
         </div>
+        <div class="f full"><span id="gLabel" style="font-size:.88rem;font-weight:600">Grade the trade <span class="hint" style="display:inline;margin:0;font-weight:400">(how well you took it, not how it ended)</span></span>
+          <div class="seg" id="grade" role="group" aria-labelledby="gLabel"><button type="button" data-v="A" title="Textbook: everything to plan">A</button><button type="button" data-v="B" title="Decent, one small slip">B</button><button type="button" data-v="C" title="Sloppy or forced">C</button><button type="button" data-v="">Skip</button></div>
+        </div>
+        <div class="f full"><span id="eLabel" style="font-size:.88rem;font-weight:600">How did you feel?</span>
+          <div class="emos" id="emo" role="group" aria-labelledby="eLabel"></div>
+        </div>
+        <label class="f">Why did you exit?
+          <select id="exit"><option value="">Skip</option><option>Target hit</option><option>Stop hit</option><option>Moved to breakeven</option><option>Trailed out</option><option>Closed early</option><option>End of session</option></select>
+        </label>
+        <label class="f">Time you entered <span class="hint" style="display:inline;margin:0;font-weight:400">(optional)</span>
+          <input type="time" id="time">
+        </label>
+        <div class="f full"><span id="rkLabel" style="font-size:.88rem;font-weight:600">Did you risk what you planned?</span>
+          <div class="seg" id="riskp" role="group" aria-labelledby="rkLabel"><button type="button" data-v="plan">Yes</button><button type="button" data-v="more" title="Moved your stop further, or sized up">More</button><button type="button" data-v="less">Less</button><button type="button" data-v="">Skip</button></div>
+        </div>
+        <label class="f full">One lesson from this trade
+          <input type="text" id="lesson" maxlength="140" autocomplete="off" placeholder="e.g. Entered before the candle closed">
+        </label>
         <fieldset class="full">
           <legend class="legendrow"><span>Setup checklist</span><button class="linkbtn" id="tickAll" type="button">Tick all</button></legend>
           <div class="checks" id="checks"></div>
@@ -386,6 +425,7 @@ tr.chosen td{background:var(--soft)}
         <button data-v="all">All trades</button><button data-v="backtest">Backtest</button><button data-v="paper">Paper</button><button data-v="live">Live / eval</button>
       </div>
       <div id="statsArea"></div>
+      <p style="margin:14px 0 0"><button class="btn ghost small" type="button" id="weekCard">Share my latest week as a picture</button></p>
       <p class="nextstep"><a href="#trade-log" data-tab="trade-log">See every trade in your log →</a></p>
     </section>
 
@@ -464,7 +504,8 @@ tr.chosen td{background:var(--soft)}
   var STEPS = cfg.steps;
   function saveCfg(){ try{ localStorage.setItem(SKEY, JSON.stringify(cfg)); }catch(e){} }
   var LKEY = "bxt-journal-last-v1";
-  var trades = [], filter = "all", dir = "Long", aligned = "", editId = null, find = "";
+  var trades = [], filter = "all", dir = "Long", aligned = "", grade = "", emo = "", riskp = "", editId = null, find = "", calM = null;
+  var EMOS = ["Calm","Confident","Patient","Rushed","Anxious","FOMO","Revenge","Bored"];
   try{ trades = JSON.parse(localStorage.getItem(KEY) || "[]"); if(!Array.isArray(trades)) trades = []; }catch(e){ trades = []; }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(trades)); }catch(e){} }
   function $(id){ return document.getElementById(id); }
@@ -583,6 +624,11 @@ tr.chosen td{background:var(--soft)}
   }
   ["cEntry","cStop","cExit"].forEach(function(id){ $(id).addEventListener("input", calcR); });
   $("aligned").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; aligned=b.dataset.v; setPressed($("aligned"),aligned); });
+  $("emo").innerHTML = EMOS.map(function(x){ return '<button type="button" data-v="'+x+'">'+x+'</button>'; }).join("");
+  $("grade").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; grade=b.dataset.v; setPressed($("grade"),grade||"x"); });
+  $("riskp").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; riskp=b.dataset.v; setPressed($("riskp"),riskp||"x"); });
+  // Tap a feeling again to clear it
+  $("emo").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; emo = emo===b.dataset.v ? "" : b.dataset.v; setPressed($("emo"),emo||"x"); });
   $("tickAll").addEventListener("click",function(){
     var boxes=document.querySelectorAll("#checks input"), all=Array.prototype.every.call(boxes,function(c){return c.checked;});
     Array.prototype.forEach.call(boxes,function(c){ c.checked=!all; });
@@ -641,13 +687,14 @@ tr.chosen td{background:var(--soft)}
     }
     editId = null; $("editing").hidden = true; $("add").textContent = "Save trade";
     $("r").value=""; $("usd").value=""; $("notes").value=""; $("link").value=""; aligned=""; setPressed($("aligned"),"x");
+    grade=""; emo=""; riskp=""; setPressed($("grade"),"x"); setPressed($("emo"),"x"); setPressed($("riskp"),"x"); $("exit").value=""; $("time").value=""; $("lesson").value="";
     ["cEntry","cStop","cExit"].forEach(function(id){ $(id).value=""; }); $("cOut").textContent="";
     document.querySelectorAll("#checks input").forEach(function(c){ c.checked=false; });
     clearPending(); showChips(); toggleUsd();
   }
   $("cancelEdit").addEventListener("click",function(){ applyCfg(); resetForm(); $("msg").textContent=""; });
   function setPressed(el,v){ Array.prototype.forEach.call(el.querySelectorAll("button"),function(b){ b.setAttribute("aria-pressed", String(b.dataset.v===v)); }); }
-  setPressed($("dir"), dir); setPressed($("filter"), filter); setPressed($("aligned"), "x");
+  setPressed($("dir"), dir); setPressed($("filter"), filter); setPressed($("aligned"), "x"); setPressed($("grade"), "x"); setPressed($("riskp"), "x");
   // The $ box only makes sense for paper or eval trades, not backtests
   function toggleUsd(){ $("usdWrap").hidden = $("mode").value === "backtest" || !!editId; if($("usdWrap").hidden) $("usd").value=""; }
   $("mode").addEventListener("change", toggleUsd); toggleUsd();
@@ -661,7 +708,8 @@ tr.chosen td{background:var(--soft)}
     if(rv === null){ $("msg").style.color="var(--loss)"; $("msg").textContent="Tap a result button or type the result in R."; $("r").focus(); return; }
     var steps = Array.prototype.map.call(document.querySelectorAll("#checks input"),function(c){ return c.checked; });
     var fields = { date: $("date").value || today(), inst: $("inst").value, dir: dir, mode: $("mode").value, r: rv, aligned: aligned,
-                   steps: steps, notes: $("notes").value.trim(), setup: $("setup").value.trim(), link: cleanLink($("link").value) };
+                   steps: steps, notes: $("notes").value.trim(), setup: $("setup").value.trim(), link: cleanLink($("link").value),
+                   grade: grade, emo: emo, exit: $("exit").value, time: $("time").value, riskp: riskp, lesson: $("lesson").value.trim() };
     if(!editId){ try{ localStorage.setItem(LKEY, JSON.stringify({ dir: dir, inst: fields.inst, mode: fields.mode, setup: fields.setup })); }catch(e){} }
     $("tip").hidden = true;
     if(pending.length || dropped.length){
@@ -713,6 +761,8 @@ tr.chosen td{background:var(--soft)}
     if(Array.prototype.every.call($("inst").options,function(o){ return o.value!==t.inst; })){ var o=document.createElement("option"); o.textContent=t.inst; $("inst").appendChild(o); }
     $("inst").value = t.inst; $("mode").value = t.mode; $("setup").value = t.setup || ""; $("notes").value = t.notes || ""; $("link").value = t.link || "";
     aligned = t.aligned || ""; setPressed($("aligned"), aligned || "x");
+    grade = t.grade || ""; emo = t.emo || ""; riskp = t.riskp || ""; setPressed($("grade"), grade || "x"); setPressed($("emo"), emo || "x"); setPressed($("riskp"), riskp || "x");
+    $("exit").value = t.exit || ""; $("time").value = t.time || ""; $("lesson").value = t.lesson || "";
     $("qLabel").textContent = t.q || cfg.question;
     var names = t.stepNames && t.stepNames.length ? t.stepNames : STEPS;
     $("checks").innerHTML = names.length ? names.map(function(n,i){
@@ -728,6 +778,15 @@ tr.chosen td{background:var(--soft)}
     showTab("add-trade");
   }
 
+  function tagsOf(t){
+    var a = [];
+    if(t.grade) a.push('<span class="tg g'+esc(t.grade)+'">'+esc(t.grade)+' grade</span>');
+    if(t.emo) a.push('<span class="tg">'+esc(t.emo)+'</span>');
+    if(t.exit) a.push('<span class="tg">'+esc(t.exit)+'</span>');
+    if(t.time) a.push('<span class="tg">'+esc(t.time)+'</span>');
+    if(t.riskp==="more") a.push('<span class="tg gC">Risked more</span>');
+    return a.length ? '<div class="tags">'+a.join("")+'</div>' : "";
+  }
   function sorted(list){ return list.slice().sort(function(a,b){ return a.date<b.date?-1:a.date>b.date?1:(a.id<b.id?-1:1); }); }
 
   // A small table comparing groups of trades, best first. Only shown when there is something to compare.
@@ -741,12 +800,53 @@ tr.chosen td{background:var(--soft)}
       rows.map(function(x){ return '<tr><td>'+(x.k?esc(x.k):'<span class="muted">'+blankName+'</span>')+'</td><td class="r">'+x.n+'</td><td class="r">'+pct(x.w,x.n)+'</td><td class="r">'+fmtR(x.tot/x.n)+'</td><td class="r '+(x.tot>0?'pos':x.tot<0?'neg':'')+'">'+fmtR(x.tot)+'</td></tr>'; }).join("")+
       '</tbody></table></div>';
   }
+  function hourName(t){ var h = parseInt(t, 10); if(!isFinite(h)) return ""; return ("0"+h).slice(-2)+":00 to "+("0"+((h+1)%24)).slice(-2)+":00"; }
+  // Plain-English findings from the review fields, once there are enough trades to say something
+  function reviewInsight(list){
+    var out = [], ga = list.filter(function(t){ return t.grade==="A"; }), gc = list.filter(function(t){ return t.grade==="C"; });
+    function avg(l){ return l.reduce(function(s,t){ return s+t.r; },0)/l.length; }
+    if(ga.length>=3 && gc.length>=3) out.push("Your A-grade trades average <strong>"+fmtR(avg(ga))+"</strong>, your C-grade trades <strong>"+fmtR(avg(gc))+"</strong>.");
+    var rp = list.filter(function(t){ return t.riskp; });
+    if(rp.length>=5){
+      var more = rp.filter(function(t){ return t.riskp==="more"; });
+      out.push("You risked what you planned on <strong>"+pct(rp.length-more.length, rp.length)+"</strong> of trades"+(more.length>=2 ? ", and the "+more.length+" where you risked more averaged <strong>"+fmtR(avg(more))+"</strong>." : "."));
+    }
+    var byE = {}; list.forEach(function(t){ if(t.emo && t.r<0) byE[t.emo]=(byE[t.emo]||0)+1; });
+    var worstE = Object.keys(byE).sort(function(a,b){ return byE[b]-byE[a]; })[0];
+    if(worstE && byE[worstE]>=3) out.push("The feeling that shows up most on your losses is <strong>"+esc(worstE)+"</strong> ("+byE[worstE]+" losing trades).");
+    return out.join(" ");
+  }
+  // Month view: each day green or red by its total R. Arrows step through months.
+  function calendar(list){
+    var days = {}; list.forEach(function(t){ var d = days[t.date] || (days[t.date] = { r:0, n:0 }); d.r += t.r; d.n++; });
+    var last = list[list.length-1].date;
+    if(!calM) calM = last.slice(0,7);
+    var y = +calM.slice(0,4), m = +calM.slice(5,7) - 1, first = new Date(y, m, 1), lead = (first.getDay()+6)%7, dim = new Date(y, m+1, 0).getDate();
+    var name = first.toLocaleDateString("en-GB", { month:"long", year:"numeric" }), cells = "", mr = 0, wd = 0, ld = 0, td = today();
+    ["M","T","W","T","F","S","S"].forEach(function(x){ cells += '<span class="dn">'+x+'</span>'; });
+    for(var i=0;i<lead;i++) cells += '<span class="d o"></span>';
+    for(var d=1; d<=dim; d++){
+      var key = y+"-"+("0"+(m+1)).slice(-2)+"-"+("0"+d).slice(-2), v = days[key];
+      if(v){ mr += v.r; if(v.r>0) wd++; else if(v.r<0) ld++; }
+      cells += '<span class="d'+(v ? (v.r>0?' w':v.r<0?' l':'') : '')+(key===td?' t':'')+'"'+(v?' title="'+v.n+' trade'+(v.n===1?'':'s')+', '+fmtR(v.r)+'"':'')+'><span>'+d+'</span>'+
+        (v ? '<span><span class="r '+(v.r>0?'pos':v.r<0?'neg':'')+'">'+fmtR(v.r)+'</span><span class="c" style="display:block">'+v.n+' trade'+(v.n===1?'':'s')+'</span></span>' : '')+'</span>';
+    }
+    return '<div class="calhead"><h3 class="sub" style="margin:0">Calendar</h3><div class="nav2"><button type="button" data-cal="-1" aria-label="Previous month">‹</button><span>'+name+'</span><button type="button" data-cal="1" aria-label="Next month">›</button></div></div>'+
+      '<div class="calgrid">'+cells+'</div>'+
+      '<p class="calsum">'+(wd||ld ? fmtR(mr)+' this month · '+wd+' green day'+(wd===1?'':'s')+', '+ld+' red' : 'No trades this month.')+'</p>';
+  }
+  $("statsArea").addEventListener("click", function(e){
+    var b = e.target.closest("[data-cal]"); if(!b || !calM) return;
+    var y = +calM.slice(0,4), m = +calM.slice(5,7) - 1 + (+b.dataset.cal), d = new Date(y, m, 1);
+    calM = d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2); render();
+  });
   function render(){
     var lc = document.getElementById("logCnt"); if(lc) lc.textContent = trades.length ? "(" + trades.length + ")" : "";
     var names={}; trades.forEach(function(t){ if(t.setup) names[t.setup]=1; });
     $("setupList").innerHTML = Object.keys(names).sort().map(function(n){ return '<option value="'+esc(n)+'">'; }).join("");
     var list = sorted(trades.filter(function(t){ return filter==="all" || t.mode===filter; }));
     var area = $("statsArea");
+    $("weekCard").hidden = !list.length;
     if(!list.length){
       area.innerHTML = '<p class="empty">No trades here yet. <a href="#add-trade" data-tab="add-trade">Add your first trade</a> and your stats will appear.</p>';
     } else {
@@ -757,6 +857,7 @@ tr.chosen td{background:var(--soft)}
         if(t.r>0){ wins++; sumW+=t.r; streak=0; } else if(t.r<0){ losses++; sumL+=t.r; streak++; if(streak>worst) worst=streak; }
       });
       var avg = total/n, pf = sumL<0 ? (sumW/Math.abs(sumL)) : null;
+      var review = reviewInsight(list);
       // aligned comparison
       var ay=list.filter(function(t){return t.aligned==="yes";}), an=list.filter(function(t){return t.aligned==="no";});
       function wr(l){ return l.length ? Math.round(l.filter(function(t){return t.r>0;}).length/l.length*100) : null; }
@@ -805,13 +906,19 @@ tr.chosen td{background:var(--soft)}
         (check ? '<p class="insight">'+check+'</p>' : '')+
         groupTable("By setup", list, function(t){ return t.setup || ""; }, "No setup name")+
         groupTable("Long vs short", list, function(t){ return t.dir; }, "")+
-        '<h3 class="sub">Average R by weekday</h3><div class="bars">'+bars+'</div>';
+        (review ? '<p class="insight">'+review+'</p>' : '')+
+        groupTable("By grade", list.filter(function(t){ return t.grade; }), function(t){ return t.grade+" trades"; }, "")+
+        groupTable("By feeling", list.filter(function(t){ return t.emo; }), function(t){ return t.emo; }, "")+
+        groupTable("By time of day", list.filter(function(t){ return t.time; }), function(t){ return hourName(t.time); }, "")+
+        groupTable("By exit", list.filter(function(t){ return t.exit; }), function(t){ return t.exit; }, "")+
+        '<h3 class="sub">Average R by weekday</h3><div class="bars">'+bars+'</div>'+
+        calendar(list);
     }
 
     // Log
     var all = sorted(trades.filter(function(t){ return filter==="all" || t.mode===filter; })).reverse();
     var needle = find.trim().toLowerCase();
-    var rows = needle ? all.filter(function(t){ return [t.notes,t.setup,t.inst,t.dir,t.date].join(" ").toLowerCase().indexOf(needle)>=0; }) : all;
+    var rows = needle ? all.filter(function(t){ return [t.notes,t.setup,t.inst,t.dir,t.date,t.emo,t.exit,t.lesson,t.grade?t.grade+" grade":""].join(" ").toLowerCase().indexOf(needle)>=0; }) : all;
     $("logtools").hidden = all.length < 6 && !needle;
     $("count").textContent = needle ? rows.length+" of "+all.length+" trades" : all.length+" trades";
     if(!all.length){ $("log").innerHTML = '<p class="empty">Your trades will be listed here. <a href="#add-trade" data-tab="add-trade">Add a trade</a></p>'; picked = {}; showSel(); return; }
@@ -824,9 +931,9 @@ tr.chosen td{background:var(--soft)}
         var ims = (t.imgs||[]).map(function(id, i){ return '<button type="button" class="thumb" data-trade="'+esc(t.id)+'" data-n="'+i+'" aria-label="Open screenshot '+(i+1)+'"><img data-img="'+esc(id)+'" alt=""></button>'; }).join("");
         var cl = [t.id===editId?'pick':'', picked[t.id]?'chosen':''].join(' ').trim();
         return '<tr'+(cl?' class="'+cl+'"':'')+'><td class="pickcell"><input type="checkbox" data-pick="'+esc(t.id)+'" aria-label="Select this trade"'+(picked[t.id]?' checked':'')+'></td><td>'+esc(t.date)+'</td><td>'+esc(t.inst)+' '+esc(t.dir)+(t.setup?' · '+esc(t.setup):'')+
-          (t.notes?'<span class="note">'+esc(t.notes)+'</span>':'')+(link?'<span class="note"><a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">View chart</a></span>':'')+(ims?'<div class="thumbs">'+ims+'</div>':'')+'</td><td>'+(modeName[t.mode]||esc(t.mode))+'</td>'+
+          tagsOf(t)+(t.lesson?'<span class="note">Lesson: '+esc(t.lesson)+'</span>':'')+(t.notes?'<span class="note">'+esc(t.notes)+'</span>':'')+(link?'<span class="note"><a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">View chart</a></span>':'')+(ims?'<div class="thumbs">'+ims+'</div>':'')+'</td><td>'+(modeName[t.mode]||esc(t.mode))+'</td>'+
           '<td>'+((t.steps||[]).length ? ticked+' of '+t.steps.length : '–')+'</td><td>'+(t.aligned==="yes"?"Yes":t.aligned==="no"?"No":"–")+'</td>'+
-          '<td class="r '+(t.r>0?'pos':t.r<0?'neg':'')+'">'+fmtR(t.r)+'</td><td style="white-space:nowrap"><button type="button" class="rowbtn edit" data-id="'+esc(t.id)+'">Edit</button> <button type="button" class="rowbtn rm" data-id="'+esc(t.id)+'">Delete</button></td></tr>';
+          '<td class="r '+(t.r>0?'pos':t.r<0?'neg':'')+'">'+fmtR(t.r)+'</td><td style="white-space:nowrap"><button type="button" class="rowbtn sharet" data-id="'+esc(t.id)+'">Share</button> <button type="button" class="rowbtn edit" data-id="'+esc(t.id)+'">Edit</button> <button type="button" class="rowbtn rm" data-id="'+esc(t.id)+'">Delete</button></td></tr>';
       }).join("")+'</tbody></table></div>';
     showSel();
     Array.prototype.forEach.call($("log").querySelectorAll("img[data-img]"), function(im){
@@ -834,6 +941,7 @@ tr.chosen td{background:var(--soft)}
     });
   }
   $("find").addEventListener("input",function(){ find=this.value; render(); });
+  $("weekCard").addEventListener("click",function(){ var l = trades.filter(function(t){ return filter==="all" || t.mode===filter; }); if(window.BXCard && l.length) BXCard.week(l); });
 
   // Delete straight away, with a few seconds to change your mind. Screenshots are removed once Undo has gone.
   var undoTimer = null, undoTrades = [], picked = {};
@@ -881,6 +989,7 @@ tr.chosen td{background:var(--soft)}
     }
     var b=e.target.closest(".rowbtn"); if(!b) return;
     if(b.classList.contains("edit")){ startEdit(b.dataset.id); return; }
+    if(b.classList.contains("sharet")){ var st = trades.filter(function(x){ return x.id===b.dataset.id; })[0]; if(st && window.BXCard) BXCard.trade(st, IMG); return; }
     removeTrades([b.dataset.id]);
   });
 
@@ -917,12 +1026,12 @@ tr.chosen td{background:var(--soft)}
     });
   });
   $("exportCsv").addEventListener("click",function(){
-    var head=["date","instrument","direction","type","setup","result_R","question","answer","steps_ticked","steps_total","steps_missed","notes","chart_link","screenshots"];
+    var head=["date","instrument","direction","type","setup","result_R","question","answer","steps_ticked","steps_total","steps_missed","notes","chart_link","screenshots","grade","feeling","exit","time","risk_vs_plan","lesson"];
     var q=function(v){ v=String(v==null?"":v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
     var lines=[head.map(q).join(",")].concat(sorted(trades).map(function(t){
       var st=t.steps||[], names=t.stepNames||[];
       var missed=st.map(function(v,i){ return v ? null : (names[i] || ("Step "+(i+1))); }).filter(Boolean).join("; ");
-      return [t.date,t.inst,t.dir,t.mode,t.setup||"",t.r,t.q||"",t.aligned,st.filter(Boolean).length,st.length,missed,t.notes,t.link||"",(t.imgs||[]).length].map(q).join(",");
+      return [t.date,t.inst,t.dir,t.mode,t.setup||"",t.r,t.q||"",t.aligned,st.filter(Boolean).length,st.length,missed,t.notes,t.link||"",(t.imgs||[]).length,t.grade||"",t.emo||"",t.exit||"",t.time||"",t.riskp||"",t.lesson||""].map(q).join(",");
     }));
     download("bxtrades-journal-"+stamp()+".csv", lines.join("\n"), "text/csv");
   });
@@ -980,6 +1089,7 @@ tr.chosen td{background:var(--soft)}
 })();
 </script>
 <script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});</script>
+<script src="/share-card.js?v=1" defer></script>
 <script src="/share.js"></script>
 <script>
 (function () {

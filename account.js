@@ -30,12 +30,12 @@
     "bxt-sim-v1", "bxt-converter-v1",
     "bxt-cal",
     "bxt-candle-clash", "daily-direction-v1", "cc-nick", "cc-player-key",
-    "bxt-theme", "bxt-trader-type", "bxt-tests-v1", "bxt-review-v1", "bxt-plan-v1", "bxt-cert-name"
+    "bxt-theme", "bxt-trader-type", "bxt-tests-v1", "bxt-review-v1", "bxt-plan-v1", "bxt-cert-name", "bxt-mastery-v1"
   ];
   var LABELS = {
     "bxt-journal-v1": "Backtesting journal", "bxt-eval-tracker-v1": "Eval tracker",
     "bxt-risk-calc-v2": "Risk calculator", "bxt-sim-v1": "Eval pass simulator",
-    "daily-direction-v1": "Candle Clash", "bxt-cal": "News calendar filters", "bxt-plan-v1": "Trading plan", "bxt-review-v1": "Review pile", "bxt-tests-v1": "Level tests"
+    "daily-direction-v1": "Candle Clash", "bxt-cal": "News calendar filters", "bxt-plan-v1": "Trading plan", "bxt-review-v1": "Review pile", "bxt-tests-v1": "Level tests", "bxt-mastery-v1": "Lesson mastery"
   };
 
   // Sign-in providers, in the order they show. `id` is Supabase's name for it.

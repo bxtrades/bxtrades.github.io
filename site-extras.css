@@ -249,3 +249,22 @@ body{
 .l-share button:hover{background:var(--paper-2,#ebe5d8)}
 .l-share span{font-size:.85rem;color:var(--muted,#6a645a)}
 @media print{.read-prog,.l-share{display:none!important}}
+
+/* Lesson mastery */
+.mst-bar{display:inline-flex;gap:2px;vertical-align:middle;flex:none}
+.mst-bar i{width:7px;height:7px;border-radius:2px;background:var(--soft-line-strong,rgba(29,28,26,.18))}
+.mst-bar i.on{background:#c9a43a}
+.mst-bar i.on.m2{background:#5b8f6a}
+.mst-bar i.on.m3{background:var(--gain,#1f7a4d)}
+.ls li a .mst-bar{align-self:center}
+.mst-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-4px 0 18px;font-size:.88rem;color:var(--muted)}
+.mst-line b{color:var(--ink)}
+.mst-line .mst-bar i{width:14px;height:8px}
+.mst-all{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.85rem;color:var(--muted);margin:6px 0 10px}
+.mst-all b{color:var(--ink)}
+.mst-allbar{display:inline-block;width:90px;height:6px;border-radius:99px;background:var(--soft-line,rgba(29,28,26,.1));overflow:hidden}
+.mst-allbar i{display:block;height:100%;background:var(--gain,#1f7a4d);border-radius:99px}
+.mst-why{font:inherit;font-size:.82rem;background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer}
+.mst-how{flex-basis:100%;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:.88rem;line-height:1.5;color:var(--ink)}
+.xp-league{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:8px 0 0;padding:.6rem .8rem;border-radius:12px;background:var(--soft-line,rgba(29,28,26,.06));text-decoration:none;color:var(--ink);font-size:.88rem}
+.xp-league b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.82rem}

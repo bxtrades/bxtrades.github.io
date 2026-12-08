@@ -61,6 +61,7 @@
       var ok = +b.dataset.k === c, s2 = load(), x = s2[queue[i]];
       opts.querySelectorAll("button").forEach(function (y, j) { y.disabled = true; if (j === c) y.classList.add("ok"); });
       if (!ok) b.classList.add("bad");
+      if (window.BXMastery && it.l) BXMastery.mixed(it.l, ok);
       if (x) {
         if (ok) {
           right++; x.box++;

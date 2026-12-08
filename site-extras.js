@@ -385,6 +385,7 @@
     var due = Object.keys(rv).filter(function (k) { return k.charAt(0) !== "_" && rv[k].due <= now; }).length;
     var pl = get("bxt-plan-v1", null), planDone = !!(pl && pl.setup && pl.markets && pl.markets.length);
     var right = Object.keys(daily).filter(function (k) { return daily[k] && daily[k].correct; }).length;
+    var ms = get("bxt-mastery-v1", {}) || {}, mlessons = Object.keys(ms).filter(function (k) { return ms[k] === 3; }).length;
     var rows = [
       ["Lessons finished", lessons, lessons * 30, "30 each"],
       ["Candle Clash days played", days, days * 15 + right * 10, "15 a day, +10 if right"],
@@ -393,6 +394,7 @@
       ["Trader style quiz", get("bxt-trader-type", null) ? 1 : 0, get("bxt-trader-type", null) ? 20 : 0, "20 once"],
       ["Level tests passed", tests, tests * 50, "50 each"],
       ["Mistakes mastered", mast, mast * 5, "5 each"],
+      ["Lessons mastered", mlessons, mlessons * 20, "20 each"],
       ["Trading plan written", planDone ? 1 : 0, planDone ? 30 : 0, "30 once"]
     ];
     var xp = rows.reduce(function (s, r) { return s + r[2]; }, 0), lv = 0;
@@ -400,6 +402,7 @@
     return { xp: xp, lv: lv, rows: rows, playedToday: !!daily[todayKey()], course: course, quiz: !!get("bxt-trader-type", null), journal: journal.length, due: due, plan: planDone };
   }
 
+  window.BXXP = { compute: compute, levels: LEVELS };
   var chip = document.createElement("button");
   chip.type = "button"; chip.className = "xp-chip"; chip.setAttribute("aria-haspopup", "dialog"); chip.setAttribute("aria-expanded", "false");
   var srch = bar.querySelector(".srch-btn"), theme = bar.querySelector(".theme-btn");
@@ -435,6 +438,7 @@
     panel.innerHTML = '<div class="xp-in"><p class="xp-k">Level ' + (s.lv + 1) + '</p><h2>' + LEVELS[s.lv][1] + "</h2>" +
       '<div class="xp-bar"><i style="width:' + pc + '%"></i></div><p class="xp-sub">' + (next ? s.xp + " / " + next[0] + " XP to <b>" + next[1] + "</b>" : s.xp + " XP. Top level reached.") + "</p>" +
       '<a class="xp-next" href="' + step[0] + '"><small>Your next step</small><b>' + step[1] + " ›</b><span>" + step[2] + "</span></a>" +
+      '<a class="xp-league" href="/league"><span>Weekly league</span><b>' + (window.BXLeague ? BXLeague.week() : 0) + " XP this week ›</b></a>" +
       '<details class="xp-how"><summary>How you earn XP</summary><ul>' + s.rows.map(function (r) { return "<li><span>" + r[0] + " <em>(" + r[3] + ")</em></span><b>" + r[2] + "</b></li>"; }).join("") + "</ul>" +
       '<p>Worked out from your progress on this device. Sign in to keep it on every device.</p></details>' +
       '<button type="button" class="xp-theme">Switch dark mode</button></div>';
@@ -462,6 +466,7 @@
   if (seen === null) { try { localStorage.setItem("bxt-xp-seen", String(s0.lv)); } catch (e) {} }
   function checkUp() {
     var s = refresh(), was = get("bxt-xp-seen", s.lv);
+    try { document.dispatchEvent(new CustomEvent("bx-xpchange", { detail: s })); } catch (e) {}
     if (s.lv > was) {
       try { localStorage.setItem("bxt-xp-seen", String(s.lv)); } catch (e) {}
       var t = document.createElement("div"); t.className = "xp-toast"; t.setAttribute("role", "status");
@@ -472,7 +477,7 @@
   }
   checkUp();
   // Update straight away when a tool saves progress on this page, or another tab does
-  var WATCH = ["bxt-course-v1", "daily-direction-v1", "bxt-journal-v1", "bxt-trader-type", "bxt-tests-v1", "bxt-review-v1", "bxt-plan-v1"], timer = null;
+  var WATCH = ["bxt-course-v1", "daily-direction-v1", "bxt-journal-v1", "bxt-trader-type", "bxt-tests-v1", "bxt-review-v1", "bxt-plan-v1", "bxt-mastery-v1"], timer = null;
   var rawSet = Storage.prototype.setItem;
   Storage.prototype.setItem = function (k, v) { rawSet.apply(this, arguments); if (this === localStorage && WATCH.indexOf(k) > -1) { clearTimeout(timer); timer = setTimeout(checkUp, 300); } };
   window.addEventListener("storage", function (e) { if (WATCH.indexOf(e.key) > -1) checkUp(); });
@@ -721,4 +726,138 @@ window.BX_PATHS = {
   var c = document.createElement("a"); c.className = "lv-review lv-cert"; c.href = "/certificate";
   c.innerHTML = passed >= total ? "🎓 Your certificate is ready <span>· download and share it ›</span>" : "🎓 Course certificate <span>· pass all " + total + " level tests to unlock it (" + passed + " of " + total + " so far) ›</span>";
   var note = main.querySelector(".c-note"); main.insertBefore(c, note || null);
+})();
+
+// ----- Mastery per lesson (the Khan Academy idea) -----
+// Attempted → Familiar → Proficient → Mastered. A lesson quiz gets you to Familiar.
+// Questions from that lesson in level tests and in Review my mistakes move it up one step when right,
+// and down one step when wrong, so Mastered means you still know it later, not just on the day.
+(function () {
+  var K = "bxt-mastery-v1", NAMES = ["Attempted", "Familiar", "Proficient", "Mastered"];
+  var HINT = ["Finish the lesson quiz to reach Familiar.", "Get its questions right in a level test or review to reach Proficient.", "Get it right again on another day to make it Mastered.", "You know this one. Wrong answers later can still drop it a step."];
+  function load() { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } }
+  function store(s) { try { localStorage.setItem(K, JSON.stringify(s)); } catch (e) {} try { window.dispatchEvent(new Event("bx-mastery")); } catch (e) {} }
+  window.BXMastery = {
+    NAMES: NAMES,
+    get: function (l) { var v = load()[l]; return typeof v === "number" ? v : -1; },
+    all: load,
+    // Finished the lesson's own quiz
+    quiz: function (l, allRight) {
+      if (!l) return; var s = load(), v = typeof s[l] === "number" ? s[l] : -1;
+      s[l] = allRight ? Math.max(v, 1) : (v >= 2 ? v - 1 : Math.max(v, 0)); store(s);
+    },
+    // A question from this lesson in a level test or a review
+    mixed: function (l, ok) {
+      if (!l) return; var s = load(), v = typeof s[l] === "number" ? s[l] : -1, t = s._t || (s._t = {}), now = Date.now();
+      if (ok) {
+        // One step up per lesson per day at most, so "Mastered" means you remembered it on different days
+        if (v >= 1 && t[l] && now - t[l] < 20 * 3600e3) return;
+        var nv = v >= 1 ? Math.min(v + 1, 3) : 1; if (nv !== v) { s[l] = nv; t[l] = now; }
+      } else s[l] = Math.max(0, v - 1);
+      store(s);
+    }
+  };
+  function bar(v) { var h = ""; for (var i = 0; i < 4; i++) h += '<i' + (i <= v ? ' class="on m' + v + '"' : "") + "></i>"; return '<span class="mst-bar" aria-hidden="true">' + h + "</span>"; }
+
+  function paint() {
+    var s = load();
+    // Lesson page: a small mastery line under the title
+    var main = document.querySelector("main.lesson[data-id]");
+    if (main) {
+      var id = main.dataset.id, v = typeof s[id] === "number" ? s[id] : -1, el = main.querySelector(".mst-line");
+      if (!el) { el = document.createElement("p"); el.className = "mst-line"; var h1 = main.querySelector("h1"); if (h1) h1.parentNode.insertBefore(el, h1.nextSibling); else return; }
+      el.innerHTML = bar(v) + "<span><b>" + (v < 0 ? "Not started" : NAMES[v]) + "</b> · " + (v < 0 ? "Take the quiz at the end to start." : HINT[v]) + "</span>";
+    }
+    // Course page: dots on every lesson row, a count per level, and course mastery overall
+    var rows = document.querySelectorAll(".ls li[data-id]");
+    if (!rows.length) return;
+    var pts = 0, n = 0, mastered = 0;
+    rows.forEach(function (li) {
+      var v = typeof s[li.dataset.id] === "number" ? s[li.dataset.id] : -1, a = li.querySelector("a"), m = li.querySelector(".mst-bar");
+      n++; pts += v + 1; if (v === 3) mastered++;
+      if (m) m.remove();
+      if (a) { var tmp = document.createElement("span"); tmp.innerHTML = bar(v); var b = tmp.firstChild; b.title = v < 0 ? "Mastery: not started" : "Mastery: " + NAMES[v]; a.insertBefore(b, a.querySelector(".ls-v") || a.querySelector(".ls-s")); }
+    });
+    document.querySelectorAll(".lv").forEach(function (lv) {
+      var c = 0; lv.querySelectorAll(".ls li[data-id]").forEach(function (li) { if (s[li.dataset.id] === 3) c++; });
+      var p = lv.querySelector(".lv-p"); if (!p) return;
+      var m = p.querySelector(".mst-c"); if (!m) { m = document.createElement("span"); m.className = "mst-c"; p.appendChild(m); }
+      m.textContent = " · " + c + " mastered";
+    });
+    var cp = document.querySelector(".cprog");
+    if (cp) {
+      var line = cp.querySelector(".mst-all");
+      if (!line) { line = document.createElement("p"); line.className = "mst-all mono"; var after = cp.querySelector("p"); cp.insertBefore(line, after ? after.nextSibling : null); }
+      var pc = Math.round(pts / (n * 4) * 100);
+      line.innerHTML = '<span class="mst-allbar"><i style="width:' + pc + '%"></i></span> Course mastery <b>' + pc + "%</b> · " + mastered + " mastered" +
+        ' <button type="button" class="mst-why" aria-expanded="false">How it works</button><span class="mst-how" hidden>Each lesson goes Attempted, Familiar, Proficient, Mastered. The lesson quiz gets you to Familiar. Right answers on that lesson in level tests and <a href="/review">Review my mistakes</a> move it up, wrong ones move it down.</span>';
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".mst-why"); if (!b) return;
+    var h = b.nextElementSibling, open = h.hidden; h.hidden = !open; b.setAttribute("aria-expanded", String(open));
+  });
+  paint();
+  window.addEventListener("bx-mastery", paint);
+  window.addEventListener("storage", function (e) { if (!e.key || e.key === K) paint(); });
+})();
+
+
+// ----- Weekly league: XP earned since Monday (UK time), on an opt-in leaderboard (see _build/league.sql).
+// The weekly count is kept on this device for everyone; it's only posted once you join on /league,
+// under the same private player key and nickname as Candle Clash.
+(function () {
+  var K = "bxt-league-v1", API = "https://slodbtbaxiibgvtggasj.supabase.co/rest/v1/rpc/", PK = "sb_publishable_Uh1EFWACwfNcZf9eVfhkZA_umjcXy_r";
+  function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function put(v) { try { localStorage.setItem(K, JSON.stringify(v)); } catch (e) {} }
+  function weekKey() {
+    var p = {}; new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    var d = new Date(Date.UTC(+p.year, +p.month - 1, +p.day)); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7);
+    return d.toISOString().slice(0, 10);
+  }
+  function secret() {
+    var s = null; try { s = localStorage.getItem("cc-player-key"); } catch (e) {}
+    if (!s || s.length < 24) {
+      var a = new Uint8Array(24); crypto.getRandomValues(a);
+      s = Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+      try { localStorage.setItem("cc-player-key", s); } catch (e) {}
+    }
+    return s;
+  }
+  function rpc(fn, body) {
+    return fetch(API + fn, { method: "POST", headers: { apikey: PK, Authorization: "Bearer " + PK, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.status === 204 ? null : r.json(); });
+  }
+  function state(total) {
+    var L = get(K, null), wk = weekKey();
+    if (typeof total !== "number") total = window.BXXP ? BXXP.compute().xp : 0;
+    if (!L || L.week !== wk) { L = { week: wk, base: total, on: !!(L && L.on), sent: 0 }; put(L); }
+    if (total < L.base) { L.base = total; put(L); }   // progress was reset or restored: start the week from here
+    L.xp = total - L.base;
+    return L;
+  }
+  var busy = false;
+  function sync(total) {
+    var L = state(total), nick = ""; try { nick = localStorage.getItem("cc-nick") || ""; } catch (e) {}
+    if (!L.on || busy || !nick || L.xp <= (L.sent || 0)) return Promise.resolve(L);
+    busy = true;
+    return rpc("league_submit", { p_secret: secret(), p_nick: nick, p_xp: L.xp }).then(function () {
+      var M = get(K, L); M.sent = L.xp; put(M); return L;
+    }, function () { return L; }).then(function (r) { busy = false; return r; });
+  }
+  window.BXLeague = {
+    week: function () { return state().xp; },
+    state: state,
+    join: function (nick) {
+      nick = String(nick || "").trim().slice(0, 24); if (!nick) return Promise.reject(new Error("name"));
+      try { localStorage.setItem("cc-nick", nick); } catch (e) {}
+      var L = state(); L.on = true; L.sent = -1; put(L);
+      return rpc("league_submit", { p_secret: secret(), p_nick: nick, p_xp: L.xp }).then(function () { var M = get(K, L); M.sent = L.xp; put(M); });
+    },
+    leave: function () { var L = state(); L.on = false; put(L); },
+    board: function () { return rpc("league_board", { p_secret: secret() }); },
+    sync: sync
+  };
+  document.addEventListener("bx-xpchange", function (e) { sync(e.detail && e.detail.xp); });
+  if (window.BXXP) sync();
 })();

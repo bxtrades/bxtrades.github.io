@@ -261,6 +261,31 @@
   setInterval(render, 60000);
 
   // ---------- add to calendar (.ics) ----------
+  function vevent(e) {
+    var stamp = function (ms) { return new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d+/, ""); };
+    return ["BEGIN:VEVENT",
+      "UID:" + e.id + "-" + e.ms + "@bxtrades.com", "DTSTAMP:" + stamp(Date.now()), "DTSTART:" + stamp(e.ms), "DTEND:" + stamp(e.ms + 15 * 60e3),
+      "SUMMARY:USD " + e.info.name + (e.p && e.p !== "weekly" ? " (" + e.p + ")" : ""),
+      "DESCRIPTION:" + IMP[e.info.imp] + " impact. " + e.info.what.replace(/[,;]/g, "\\$&") + "\\nbxtrades.com/calendar",
+      "URL:" + e.info.url, "BEGIN:VALARM", "TRIGGER:-PT10M", "ACTION:DISPLAY", "DESCRIPTION:" + e.info.name + " in 10 minutes", "END:VALARM", "END:VEVENT"].join("\r\n");
+  }
+  // Every upcoming high-impact release in one file. Same UIDs as the single ones, so adding twice updates rather than duplicates.
+  function icsAll() {
+    var now = Date.now(), list = events.filter(function (e) { return e.info.imp === 3 && e.ms > now; });
+    if (!list.length) return 0;
+    var body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BXTrades//US news calendar//EN", "X-WR-CALNAME:BXTrades high-impact news"].concat(list.map(vevent), ["END:VCALENDAR"]).join("\r\n");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([body], { type: "text/calendar" }));
+    a.download = "bxtrades-high-impact-news.ics"; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "cal-add-all", title: "Calendar: add all high impact", event: true }); } catch (x) {}
+    return list.length;
+  }
+  var bulk = $("cal-bulk");
+  if (bulk) bulk.addEventListener("click", function () {
+    var n = icsAll();
+    $("cal-bulk-msg").textContent = n ? "Opening " + n + " releases. Tap Add or Import in your calendar app." : "The calendar is still loading. Try again in a moment.";
+  });
   function ics(e) {
     var stamp = function (ms) { return new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d+/, ""); };
     var body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BXTrades//US news calendar//EN", "BEGIN:VEVENT",

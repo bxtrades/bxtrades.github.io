@@ -50,6 +50,7 @@
       opts.dataset.done = "1";
       var k = +b.dataset.k, ok = k === q.c;
       if (ok) right++; else { missed.push(q); bxReviewAdd(q); }
+      if (window.BXMastery) BXMastery.mixed(q.l, ok);
       opts.querySelectorAll("button").forEach(function (x, j) { x.disabled = true; if (j === q.c) x.classList.add("ok"); });
       if (!ok) b.classList.add("bad");
       f.innerHTML = ok ? "✓ Right" : "✗ Not quite. It's: <b>" + esc(q.a[q.c]) + '</b> <a href="/learn/' + q.l + '">Lesson ›</a>';

@@ -137,3 +137,9 @@
 @media print{.cal-pop{display:none}}
 @media print{.cal-grid{break-inside:avoid}}
 @media print{.cal-bar,.cal-nav button,.cal-ics,.cal-next-tip{display:none!important}}
+/* Add every high-impact release in one go */
+.cal-bulk{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:1.6rem 0 0;padding:1rem 1.1rem;border:1px solid var(--soft-line,rgba(29,28,26,.12));border-radius:var(--radius,16px);background:var(--card,var(--surface));box-shadow:var(--shadow-sm)}
+.cal-bulk p{flex:1 1 20rem;margin:0;font-size:.95rem}
+.cal-bulk .btn{cursor:pointer}
+.cal-bulk-msg{flex-basis:100%;font-size:.88rem;color:var(--muted)}
+.cal-bulk-msg:empty{display:none}

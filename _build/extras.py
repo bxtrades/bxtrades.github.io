@@ -6,7 +6,7 @@ from shell import page  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = json.load(open(os.path.join(ROOT, "data/course.json"), encoding="utf-8"))
-V = {"review": 1, "certificate": 1, "plan": 1}
+V = {"review": 2, "certificate": 1, "plan": 1, "league": 1}
 
 def wrap(inner, cls="tst"):
     return f'''  <main class="page {cls}" id="main">
@@ -43,4 +43,15 @@ open(os.path.join(ROOT, "plan.html"), "w", encoding="utf-8").write(page(
     <div id="plan"></div>''', cls="pl"),
     current="/tools", og="og-plan.jpg", crumbs=[("Home", "/"), ("Tools", "/tools"), ("Trading plan", "/plan")],
     scripts=f'<script src="/plan.js?v={V["plan"]}"></script>'))
-print("review.html, certificate.html, plan.html written")
+# Weekly league
+open(os.path.join(ROOT, "league.html"), "w", encoding="utf-8").write(page(
+    "/league", "Weekly XP league | BXTrades",
+    "A free weekly leaderboard: earn XP from lessons, tests, Candle Clash and your journal, and see who tops the table before it resets on Monday.",
+    wrap('''    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/community">Community</a></li><li aria-current="page">Weekly league</li></ol></nav>
+    <p class="kicker">Free · resets every Monday</p>
+    <h1 class="page-title">Weekly league</h1>
+    <p class="lead">Earn XP from lessons, tests, Candle Clash and your journal. Whoever has the most by Sunday night wins the week.</p>
+    <div id="lg" aria-live="polite"></div>''', cls="lg"),
+    current="/community", crumbs=[("Home", "/"), ("Community", "/community"), ("Weekly league", "/league")],
+    scripts=f'<script src="/league.js?v={V["league"]}"></script>'))
+print("review.html, certificate.html, plan.html, league.html written")
