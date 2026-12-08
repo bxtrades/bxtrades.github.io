@@ -549,7 +549,7 @@ window.BX_PATHS = {
 
 // ----- Lesson, course and glossary extras live in /extras-learn.js, loaded only on those pages (saves every other page the download) -----
 if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-toc")) {
-  var xs = document.createElement("script"); xs.src = "/extras-learn.js?v=1"; xs.defer = true; document.body.appendChild(xs);
+  var xs = document.createElement("script"); xs.src = "/extras-learn.js?v=2"; xs.defer = true; document.body.appendChild(xs);
 }
 
 // ----- Mastery per lesson (the Khan Academy idea) -----
@@ -989,4 +989,22 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
   show(0);
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) show(+e.target.dataset.s); }); }, { rootMargin: "-45% 0px -45% 0px" });
   steps.forEach(function (s) { io.observe(s); });
+})();
+
+// ----- Rows that scroll sideways (Tools filter, glossary tabs, homepage tabs): fade the edge when there's more to swipe to,
+// like the half-hidden card at the end of a Netflix row -----
+(function () {
+  function watch(el) {
+    if (el.dataset.fade) return; el.dataset.fade = 1;
+    function upd() {
+      var more = el.scrollWidth - el.clientWidth;
+      el.classList.toggle("fade-r", more > 4 && el.scrollLeft < more - 4);
+      el.classList.toggle("fade-l", more > 4 && el.scrollLeft > 4);
+    }
+    el.addEventListener("scroll", upd, { passive: true });
+    addEventListener("resize", upd);
+    upd(); setTimeout(upd, 600);
+  }
+  function scan() { document.querySelectorAll(".tg-filter, .gl-tabs, .ah-tabs").forEach(watch); }
+  scan(); setTimeout(scan, 800);
 })();

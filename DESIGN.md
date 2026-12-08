@@ -155,3 +155,11 @@ Lessons can have extra click-the-chart exercises in a `drills` list in `data/cou
 - Homepage went from ~12.5 to ~10.4 screens on a computer and ~9.5 to ~8.6 on a phone.
 - Lesson, course, level-test and glossary code moved from site-extras.js into extras-learn.js, which site-extras loads only when those pages are open.
 - Background: the chart-paper grid sits in body::before, 900px tall, fading out, so long reading areas are plain cream.
+
+## Layout tidy-up (Dec 2026)
+- One footer everywhere: _build/footer.html (grouped site map + not-a-broker + full disclaimer). shell.py uses it; static pages were updated in place. To change it, edit footer.html and re-run the replace (regex on <footer…>…</footer>) plus the builders.
+- Tools, Videos, Community and Backtests now start like every other page (breadcrumb, kicker, page-title, lead) via `.section.stack`. Today got a breadcrumb.
+- Sideways-scrolling rows (.tg-filter, .gl-tabs, .ah-tabs) get a fade on the edge that has more (fade-r / fade-l, site-extras.js).
+- Small print floor: tab bar labels, course card labels, progress months, calendar/today tags etc. are at least 12px.
+- Glossary on phones (≤700px): each term folds to one line; tap to open; /glossary#term opens that term; searching shows all open. Save/Copy link appear when a term is open. ~6.6 → ~3.8 phone screens.
+- Calendar on phones: global `table{min-width:560px}` was making the day table wider than the screen; overridden in calendar.css.

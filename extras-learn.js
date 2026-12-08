@@ -200,3 +200,23 @@
   Object.keys(links).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el.closest("section") || el); });
 })();
 
+
+// ----- Glossary on phones: each term is one line you tap to open (like the FAQ), so a group fits on a couple of screens -----
+(function () {
+  var dl = document.querySelectorAll(".gloss > div[id]"); if (!dl.length) return;
+  var mq = matchMedia("(max-width: 700px)");
+  document.body.classList.add("gl-fold");
+  dl.forEach(function (d) {
+    var dt = d.querySelector("dt"); if (!dt) return;
+    dt.setAttribute("role", "button"); dt.tabIndex = 0; dt.setAttribute("aria-expanded", "false");
+    function flip() { var o = !d.classList.contains("open"); d.classList.toggle("open", o); dt.setAttribute("aria-expanded", String(o)); }
+    dt.addEventListener("click", function (e) { if (!mq.matches || e.target.closest("a, button")) return; flip(); });
+    dt.addEventListener("keydown", function (e) { if (mq.matches && (e.key === "Enter" || e.key === " ") && e.target === dt) { e.preventDefault(); flip(); } });
+  });
+  // A link straight to a term (/glossary#fvg) opens it
+  function fromHash() {
+    var d = location.hash && document.getElementById(location.hash.slice(1));
+    if (d && d.matches(".gloss > div")) { d.classList.add("open"); var t = d.querySelector("dt"); t && t.setAttribute("aria-expanded", "true"); }
+  }
+  fromHash(); addEventListener("hashchange", fromHash);
+})();

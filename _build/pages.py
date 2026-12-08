@@ -6,6 +6,7 @@ from shell import page  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 TODAY = '''  <main class="page td" id="today">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Today</li></ol></nav>
     <p class="kicker">Today · your daily market brief</p>
     <h1 class="page-title" id="td-date">Today</h1>
     <p class="td-day" id="td-day"><i aria-hidden="true"></i><span>Loading today…</span></p>

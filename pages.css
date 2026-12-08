@@ -659,3 +659,4 @@
 .qk-nav{display:flex;justify-content:space-between;margin-top:.7rem}
 .qk-nav .btn[disabled]{opacity:.35}
 @media (min-width:900px){.qk{max-width:720px}}
+
