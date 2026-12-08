@@ -179,3 +179,9 @@ Lessons can have extra click-the-chart exercises in a `drills` list in `data/cou
 
 ## "Stuck on something?" (end of every lesson)
 - Box after the quick check: main button opens the ❓ ask-and-discuss forum channel (discord.com/channels/1565385965348847718/1565393456099229776, works for members) and copies "Lesson N: Title - " for the post title; second link is the invite for non-members. Built by course.py; copy logic in learn.js. GoatCounter: ask-<lesson>, ask-join-<lesson>.
+
+## Email list: "The week ahead" (Dec 2026)
+- Supabase table public.newsletter_signups (email unique, source, created_at). RLS on, no policies, no table rights for anon/authenticated; the only way in is rpc newsletter_subscribe(p_email, p_source) (security definer, validates, ignores duplicates). SQL in _build/newsletter.sql. Approved by Boris 8 Dec 2026.
+- nl.js fills any <div data-nl="where">: on /links, at the end of every lesson, and on /today. Self-contained CSS. Honeypot field for bots. Remembers sign-up in localStorage bxt-nl-v1. GoatCounter: nl-signup-<where>.
+- Privacy page has an "If you join the email list" section (#email).
+- Nothing is sent yet. Plan: once people sign up, move the list to Kit (free up to 10k) to send, and update the privacy page first.
