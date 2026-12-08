@@ -755,7 +755,7 @@ if ("serviceWorker" in navigator) {
     const dd = document.querySelector("dl.gloss #" + id + " dd");
     if (!dd || dd.querySelector(".gloss-fig")) return;
     dd.insertAdjacentHTML("beforeend",
-      '<img class="gloss-fig" src="images/glossary/' + id + '.webp" alt="Diagram: ' + GLOSS_PICS[id] +
+      '<img class="gloss-fig" src="images/glossary/' + id + '.webp?v=2" alt="Diagram: ' + GLOSS_PICS[id] +
       '" width="1200" height="600" loading="lazy" decoding="async">');
   });
 })();

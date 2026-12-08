@@ -195,8 +195,8 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   <script>window.goatcounter={referrer:function(){var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}</script>
   <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <link rel="canonical" href="https://bxtrades.com/prop-calculator">
-  <link rel="stylesheet" href="/site-extras.css?v=46">
-  <script src="/site-extras.js?v=54" defer></script>
+  <link rel="stylesheet" href="/site-extras.css?v=47">
+  <script src="/site-extras.js?v=55" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://bxtrades.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Prop calculator", "item": "https://bxtrades.com/prop-calculator"}]}</script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Prop calculator", "url": "https://bxtrades.com/prop-calculator", "description": "Free prop firm risk calculator. Pick a firm and account size, enter your stop, and see how many contracts to trade and how many losses you can take before the account fails.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://bxtrades.com/#boris"}}</script>
 </head>
@@ -236,16 +236,7 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 
   <main class="grid">
     <section class="panel" aria-label="Your account and trade">
-      <div class="group">
-        <h2>My saved accounts</h2>
-        <div class="row">
-          <div class="input"><input id="presetName" placeholder="Name, e.g. Topstep 50K #1" aria-label="Name for this account" style="font-family:inherit"></div>
-          <button class="savebtn" id="presetSave">Save current setup</button>
-        </div>
-        <div class="presets" id="presets"></div>
-        <p class="savedmsg" id="presetMsg" role="status"></p>
-        <p class="hint">Save each of your accounts with its own rules, risk and stop. Tap a saved account to load it. Saved in this browser only.</p>
-      </div>
+      <div class="group pc-top" id="pcTop" hidden><h2>Your saved accounts</h2></div>
 
       <div class="group">
         <h2>Prop firm</h2>
@@ -309,6 +300,17 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
         </div>
         <p class="hint">How many times your risk you aim to make on a winner. 2R means risking $200 to make $400.</p>
       </div>
+      <div class="group" id="pcSave">
+        <h2>Save this setup</h2>
+        <div class="row">
+          <div class="input"><input id="presetName" placeholder="Name, e.g. Topstep 50K #1" aria-label="Name for this account" style="font-family:inherit"></div>
+          <button class="savebtn" id="presetSave">Save current setup</button>
+        </div>
+        <div class="presets" id="presets"></div>
+        <p class="savedmsg" id="presetMsg" role="status"></p>
+        <p class="hint">Save each of your accounts with its own rules, risk and stop. Tap a saved account to load it. Saved in this browser only.</p>
+      </div>
+
     </section>
 
     <section class="results" aria-live="polite">
@@ -744,6 +746,20 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
         "Size yours free 👉 bxtrades.com/prop-calculator";
     }
   });
+})();
+</script>
+<script>
+// Saved accounts: shown at the top only when you have some (tap to load); the save box sits at the bottom of the form
+(function () {
+  var pr = document.getElementById("presets"), top = document.getElementById("pcTop"), save = document.getElementById("pcSave"); if (!pr || !top || !save) return;
+  var home = save.querySelector(".row");
+  function place() {
+    var has = !!pr.querySelector("button, a, [data-i], .preset");
+    top.hidden = !has;
+    if (has && pr.parentNode !== top) top.appendChild(pr);
+    if (!has && pr.parentNode !== save) save.insertBefore(pr, home.nextSibling);
+  }
+  new MutationObserver(place).observe(pr, { childList: true }); place();
 })();
 </script>
 </body>

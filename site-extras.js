@@ -960,17 +960,21 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
   // Risk calculator: the size counts up to its new value instead of jumping
   var big = document.getElementById("rk-big");
   if (big && !calm && window.MutationObserver) {
-    var busy = false, last = 0;
+    // Only the newest count-up may write: typing fast starts a new one each keystroke, and an older one
+    // finishing late used to put an out-of-date number back (e.g. "0.00 lots").
+    var busy = false, last = 0, run = 0, mine = null;
     new MutationObserver(function () {
-      if (busy) return;
+      if (busy || big.textContent === mine) return;   // our own in-between frames come back here too: ignore them
+      var me = ++run;
       var txt = big.textContent, m = txt.match(/^([\d,]*\.?\d+)(.*)$/); if (!m) { last = 0; return; }
       var to = parseFloat(m[1].replace(/,/g, "")), rest = m[2], dec = (m[1].split(".")[1] || "").length, from = last; last = to;
       if (!(to > 0) || from === to) return;
       var t0 = performance.now(), fmt = new Intl.NumberFormat("en-GB", { minimumFractionDigits: dec, maximumFractionDigits: dec });
       (function step(now) {
+        if (me !== run) return;
         var k = Math.min(1, (now - t0) / 320), v = from + (to - from) * (1 - Math.pow(1 - k, 3));
-        busy = true; big.textContent = fmt.format(v) + rest; busy = false;
-        if (k < 1 && big.textContent.slice(-rest.length || undefined) === rest) requestAnimationFrame(step); else { busy = true; big.textContent = txt; busy = false; }
+        busy = true; mine = k < 1 ? fmt.format(v) + rest : txt; big.textContent = mine; busy = false;
+        if (k < 1) requestAnimationFrame(step);
       })(t0);
     }).observe(big, { childList: true, characterData: true, subtree: true });
   }
@@ -1007,4 +1011,48 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
   }
   function scan() { document.querySelectorAll(".tg-filter, .gl-tabs, .ah-tabs").forEach(watch); }
   scan(); setTimeout(scan, 800);
+})();
+
+// ----- Phones: the answer follows you. On tools where the result sits below the boxes, a small bar above the tab bar
+// shows the headline number live while you type (like the total at a checkout). Tap it to jump to the full result. -----
+(function () {
+  var CFG = {
+    "/risk": { src: "#rk-big", label: "Trade size", skip: /^[–-]?$/ },
+    "/prop-calculator": { src: "#contracts", unit: "#contractsUnit", label: "You can trade" },
+    "/simulator": { src: "#passPct", label: "Chance of passing", skip: /^[–-]?$/ }
+  };
+  var path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+  var c = CFG[path]; if (!c) return;
+  var src = document.querySelector(c.src); if (!src) return;
+  var mq = matchMedia("(max-width: 760px)");
+  var bar = document.createElement("button");
+  bar.type = "button"; bar.className = "ans-bar"; bar.hidden = true;
+  bar.setAttribute("aria-label", c.label + ": jump to the full result");
+  bar.innerHTML = '<span class="ans-k"></span><b class="ans-v"></b><span class="ans-go" aria-hidden="true">See result ↓</span>';
+  bar.querySelector(".ans-k").textContent = c.label;
+  document.body.appendChild(bar);
+  var below = false;
+  function text() {
+    var t = (src.textContent || "").replace(/\s+/g, " ").trim();
+    if (c.unit) { var u = document.querySelector(c.unit); if (u) t += " " + u.textContent.trim(); }
+    return t;
+  }
+  function upd() {
+    var t = text(), bad = !t || (c.skip && c.skip.test(t));
+    bar.querySelector(".ans-v").textContent = t;
+    bar.hidden = !(mq.matches && below && !bad);
+  }
+  new MutationObserver(upd).observe(src, { childList: true, characterData: true, subtree: true });
+  if (c.unit) { var u = document.querySelector(c.unit); u && new MutationObserver(upd).observe(u, { childList: true, characterData: true, subtree: true }); }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { below = !e.isIntersecting && e.boundingClientRect.top > 0; });
+      upd();
+    }).observe(src);
+  }
+  mq.addEventListener && mq.addEventListener("change", upd);
+  bar.addEventListener("click", function () {
+    (src.closest("section, .panel, .box, .card") || src).scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  upd();
 })();

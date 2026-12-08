@@ -116,7 +116,7 @@ for i, le in enumerate(flat):
     lv = le["level"]
     prev = flat[i - 1] if i > 0 else None
     nxt = flat[i + 1] if i + 1 < TOTAL else None
-    pic = f'<figure class="l-pic"><img src="/images/glossary/{le["pic"]}" alt="Diagram: {esc(le["title"].lower())}" loading="lazy" decoding="async"></figure>' if le.get("pic") and not le.get("sections") else ""
+    pic = f'<figure class="l-pic"><img src="/images/glossary/{le["pic"]}?v=2" alt="Diagram: {esc(le["title"].lower())}" loading="lazy" decoding="async"></figure>' if le.get("pic") and not le.get("sections") else ""
     pts = "".join(f"<li>{esc(p)}</li>" for p in le["points"])
     secs = []
     toc = []
@@ -202,7 +202,7 @@ for i, le in enumerate(flat):
         if k < len(charts):
             return f'<figure class="qk-ch">{chart_svg(charts[k]["chart"], charts[k].get("cap") or charts[k]["h"], w=420)}</figure>'
         if k == 0 and le.get("pic"):
-            return f'<figure class="qk-ch"><img src="/images/glossary/{le["pic"]}" alt="" loading="lazy"></figure>'
+            return f'<figure class="qk-ch"><img src="/images/glossary/{le["pic"]}?v=2" alt="" loading="lazy"></figure>'
         return ""
     qcards = [
         ("The idea", f'<p class="qk-big">{esc(le["idea"])}</p>' + qpic(0)),

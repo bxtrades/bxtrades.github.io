@@ -163,3 +163,11 @@ Lessons can have extra click-the-chart exercises in a `drills` list in `data/cou
 - Small print floor: tab bar labels, course card labels, progress months, calendar/today tags etc. are at least 12px.
 - Glossary on phones (≤700px): each term folds to one line; tap to open; /glossary#term opens that term; searching shows all open. Save/Copy link appear when a term is open. ~6.6 → ~3.8 phone screens.
 - Calendar on phones: global `table{min-width:560px}` was making the day table wider than the screen; overridden in calendar.css.
+
+## Tools: ease of use (Dec 2026)
+- Phones: a floating answer bar (site-extras.js, .ans-bar) shows the headline result live on /risk, /prop-calculator and /simulator while the result is below the screen; tap to jump to it. Hidden on computers and once the result is in view.
+- Phones: every input is at least 16px so iPhones don't zoom in on tap.
+- Prop calculator: "Save this setup" moved to the bottom of the form; saved accounts show at the top only when you have some.
+- Trading plan: every box has a label for screen readers.
+- Glossary cards (images/glossary) recoloured from near-black to cream (one-off pixel remap; script in this commit message's session: dark→cream, light→ink, bright colours deeper, see-through fills → light tints).
+- BUG FIXED: the risk calculator's count-up (site-extras.js "Small touches") read its own first animation frame back as a new result and stopped there, so the big number showed 0.00 or the previous size. It now ignores numbers it wrote itself. Lesson: any MutationObserver that writes to what it watches must ignore its own writes (takeRecords, or compare with the last text written).

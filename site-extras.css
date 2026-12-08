@@ -421,3 +421,15 @@ footer.site-ft{max-width:1100px;margin:0 auto;padding:0 20px;border-top:0}
   body.gl-searching.gl-fold .gloss>div>dd{display:block}
   body.gl-searching.gl-fold .gloss>div>dt::after{content:none}
 }
+
+/* Phones: floating answer bar on tools whose result sits below the inputs (site-extras.js) */
+.ans-bar{position:fixed;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:940;display:flex;align-items:center;gap:.6rem;padding:.65rem .9rem;border-radius:14px;border:1px solid var(--soft-line,rgba(29,28,26,.14));background:var(--card,#fbf9f4);box-shadow:var(--shadow,0 6px 20px rgba(0,0,0,.12));color:var(--ink);font:500 .85rem var(--sans,system-ui);cursor:pointer;text-align:left;animation:ansIn .25s ease}
+.ans-bar[hidden]{display:none}
+.ans-k{color:var(--muted)}
+.ans-v{font:600 1.05rem var(--mono,monospace);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ans-go{font-size:.78rem;color:var(--muted);white-space:nowrap}
+@keyframes ansIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(min-width:761px){.ans-bar{display:none!important}}
+
+/* Phones: inputs at 16px so iPhones don't zoom in when you tap a box */
+@media(max-width:760px){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:max(16px,1em)!important}}

@@ -39,9 +39,9 @@
       sec("Which timeframes?", "One for direction, one for timing. See the top-down analysis lesson.",
         '<div class="pl-two"><label>Direction (bias)' + sel("bias", BIAS) + '</label><label>Entry' + sel("entry", ENTRY) + "</label></div>") +
       sec("Your setup", "Describe it in a sentence or two, like you'd explain it to a mate.",
-        '<textarea data-f="setup" rows="3" placeholder="e.g. In an uptrend, wait for price to pull back to a marked level, then buy the first break of structure up on the 5-minute.">' + esc(P.setup) + "</textarea>") +
+        '<textarea data-f="setup" rows="3" aria-label="Your setup" placeholder="e.g. In an uptrend, wait for price to pull back to a marked level, then buy the first break of structure up on the 5-minute.">' + esc(P.setup) + "</textarea>") +
       sec("Entry checklist", "Every box must be ticked before you enter. These can become your journal checklist.",
-        '<div class="pl-rules">' + P.rules.map(function (r, i) { return '<input type="text" data-rule="' + i + '" value="' + esc(r) + '" placeholder="Rule ' + (i + 1) + '">'; }).join("") +
+        '<div class="pl-rules">' + P.rules.map(function (r, i) { return '<input type="text" aria-label="Rule ' + (i + 1) + '" data-rule="' + i + '" value="' + esc(r) + '" placeholder="Rule ' + (i + 1) + '">'; }).join("") +
         (P.rules.length < 8 ? '<button type="button" class="pl-add" data-act="addrule">+ Add a rule</button>' : "") + "</div>") +
       sec("Risk", "These numbers keep you in the game. Most traders risk 1% or less.",
         '<div class="pl-nums">' + num("risk", "Risk per trade", "%", 0.1, 5, 0.1) + num("maxTrades", "Max trades a day", "", 1, 20, 1) +
@@ -51,12 +51,12 @@
         '<div class="pl-radio" data-f="manage">' + MANAGE.map(function (m) { return '<button type="button" aria-pressed="' + (P.manage === m[0]) + '" data-v="' + m[0] + '">' + esc(m[1]) + "</button>"; }).join("") + "</div>") +
       sec("When I don't trade", "Tick the ones you'll follow, and add your own.",
         '<div class="pl-checks">' + NO.map(function (n) { return '<label><input type="checkbox" data-no="' + esc(n) + '"' + (P.no.indexOf(n) > -1 ? " checked" : "") + "> " + esc(n) + "</label>"; }).join("") +
-        '<input type="text" data-f="extra" value="' + esc(P.extra) + '" placeholder="Anything else? e.g. No trading on Fridays"></div>') +
+        '<input type="text" aria-label="Any other rule" data-f="extra" value="' + esc(P.extra) + '" placeholder="Anything else? e.g. No trading on Fridays"></div>') +
       sec("Review", "When will you look back over your week in the journal?", sel("review", ["Friday", "Saturday", "Sunday", "Monday"])) +
       '<div class="pl-done"><button type="button" class="tst-go" data-view="plan">See my plan ›</button><p class="pl-hint">Saved on this device as you go. Sign in to keep it on every device.</p></div></div>';
   }
   function sec(h, p, inner) { return '<section class="pl-sec"><h2>' + h + "</h2><p>" + p + "</p>" + inner + "</section>"; }
-  function sel(f, list) { return '<select data-f="' + f + '">' + list.map(function (v) { return "<option" + (P[f] === v ? " selected" : "") + ">" + esc(v) + "</option>"; }).join("") + "</select>"; }
+  function sel(f, list) { return '<select aria-label="' + f.charAt(0).toUpperCase() + f.slice(1) + ' day" data-f="' + f + '">' + list.map(function (v) { return "<option" + (P[f] === v ? " selected" : "") + ">" + esc(v) + "</option>"; }).join("") + "</select>"; }
   function num(f, label, unit, min, max, step) {
     return '<label>' + label + '<span><input type="number" inputmode="decimal" data-f="' + f + '" value="' + P[f] + '" min="' + min + '" max="' + max + '" step="' + step + '">' + (unit ? "<em>" + unit + "</em>" : "") + "</span></label>";
   }
