@@ -56,6 +56,9 @@
 :root{--grid:rgba(29,28,26,.032);--grid-major:rgba(29,28,26,.06)}
 :root[data-theme="dark"]{--grid:rgba(236,230,216,.022);--grid-major:rgba(236,230,216,.045)}
 body{background-color:var(--paper)}
+/* Homepage: grid all the way down (it has no long reading) */
+body:has(> main.ah){position:relative}
+body:has(> main.ah)::before{bottom:0;height:auto;-webkit-mask-image:none;mask-image:none}
 body::before{
   content:"";position:absolute;left:0;right:0;top:0;height:900px;z-index:-1;pointer-events:none;
   background-image:
