@@ -96,7 +96,8 @@
   var exp = document.querySelector(".nav-explore");
   if (exp) {
     var COLS = [
-      ["Start here", [["/quiz", "What kind of trader are you?"], ["/today", "Today's market brief"], ["/learn/", "Free course"], ["/review", "Review my mistakes"], ["/glossary", "Glossary"], ["/cheatsheet", "Cheat sheet"]]],
+      ["You", [["/progress", "My progress"], ["/league", "Weekly league"], ["/review", "Review my mistakes"], ["/certificate", "Course certificate"]]],
+      ["Start here", [["/quiz", "What kind of trader are you?"], ["/today", "Today's market brief"], ["/learn/", "Free course"], ["/glossary", "Glossary"], ["/cheatsheet", "Cheat sheet"]]],
       ["Plan a trade", [["/plan", "Trading plan builder"], ["/risk", "Risk calculator"], ["/calendar", "News calendar"], ["/sessions", "Session clock"]]],
       ["Practise and review", [["/replay", "Replay simulator"], ["/clash", "Candle Clash"], ["/journal", "Trade journal"], ["/backtests", "Backtest examples"]]],
       ["Prop firm evals", [["/tracker", "Eval tracker"], ["/prop-calculator", "Prop firm calculator"], ["/simulator", "Pass simulator"]]],
@@ -438,6 +439,7 @@
     panel.innerHTML = '<div class="xp-in"><p class="xp-k">Level ' + (s.lv + 1) + '</p><h2>' + LEVELS[s.lv][1] + "</h2>" +
       '<div class="xp-bar"><i style="width:' + pc + '%"></i></div><p class="xp-sub">' + (next ? s.xp + " / " + next[0] + " XP to <b>" + next[1] + "</b>" : s.xp + " XP. Top level reached.") + "</p>" +
       '<a class="xp-next" href="' + step[0] + '"><small>Your next step</small><b>' + step[1] + " ›</b><span>" + step[2] + "</span></a>" +
+      '<a class="xp-league" href="/progress"><span>My progress</span><b>Everything in one place ›</b></a>' +
       '<a class="xp-league" href="/league"><span>Weekly league</span><b>' + (window.BXLeague ? BXLeague.week() : 0) + " XP this week ›</b></a>" +
       '<details class="xp-how"><summary>How you earn XP</summary><ul>' + s.rows.map(function (r) { return "<li><span>" + r[0] + " <em>(" + r[3] + ")</em></span><b>" + r[2] + "</b></li>"; }).join("") + "</ul>" +
       '<p>Worked out from your progress on this device. Sign in to keep it on every device.</p></details>' +
@@ -866,4 +868,110 @@ window.BX_PATHS = {
   };
   document.addEventListener("bx-xpchange", function (e) { sync(e.detail && e.detail.xp); });
   if (window.BXXP) sync();
+})();
+
+// ----- Your progress, in one place: the homepage "welcome back" card, the /progress page and the tab bar dots -----
+(function () {
+  function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function ukDay(off) {
+    var p = {}; new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date(Date.now() + (off || 0) * 864e5)).forEach(function (x) { p[x.type] = x.value; });
+    return p.year + "-" + p.month + "-" + p.day;
+  }
+  var lessonsP = null;
+  function lessons() { if (!lessonsP) lessonsP = fetch("/data/lessons.json?v=2").then(function (r) { return r.json(); }).catch(function () { return []; }); return lessonsP; }
+
+  function summary() {
+    var s = window.BXXP ? BXXP.compute() : { xp: 0, lv: 0, course: {}, due: 0, playedToday: false };
+    var clash = get("daily-direction-v1", {}) || {}, daily = clash.daily || {}, days = Object.keys(daily).sort();
+    var streak = 0, d = daily[ukDay(0)] ? 0 : 1;   // today not played yet still keeps yesterday's streak alive
+    while (daily[ukDay(-d - streak)]) streak++;
+    var right = days.filter(function (k) { return daily[k] && daily[k].correct; }).length;
+    var j = get("bxt-journal-v1", []); if (!Array.isArray(j)) j = [];
+    var ms = window.BXMastery ? BXMastery.all() : {}, mc = [0, 0, 0, 0];
+    Object.keys(ms).forEach(function (k) { if (k.charAt(0) !== "_" && ms[k] >= 0 && ms[k] <= 3) mc[ms[k]]++; });
+    var tests = get("bxt-tests-v1", {}) || {};
+    var L = window.BXLeague ? BXLeague.state() : { xp: 0, on: false };
+    return {
+      xp: s.xp, lv: s.lv, levels: window.BXXP ? BXXP.levels : [], course: s.course || {}, done: Object.keys(s.course || {}).length,
+      due: s.due || 0, playedToday: !!s.playedToday, clashDays: days.length, clashRight: right, streak: streak,
+      journal: j, mastery: mc, testsPassed: Object.keys(tests).filter(function (k) { return tests[k] >= 80; }).length,
+      league: L, plan: !!s.plan,
+      any: days.length > 0 || Object.keys(s.course || {}).length > 0 || j.length > 0
+    };
+  }
+  function nextLesson(sum) {
+    return lessons().then(function (all) {
+      var tt = (get("bxt-trader-type", {}) || {}).t, path = window.BX_PATHS && BX_PATHS[tt], T = {};
+      all.forEach(function (x) { T[x[0]] = x[1]; });
+      var pid = path && path.filter(function (id) { return !sum.course[id]; })[0];
+      if (pid) return [pid, T[pid] || pid, true];
+      var l = all.filter(function (x) { return !sum.course[x[0]]; })[0];
+      return l ? [l[0], l[1], false] : null;
+    });
+  }
+  window.BXMe = { summary: summary, nextLesson: nextLesson, lessons: lessons };
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  // Tab bar dots: mistakes due (Learn) and today's chart not played yet (Clash, only for people who play)
+  function dots() {
+    var bar = document.querySelector(".tabbar"); if (!bar) return;
+    var sum = summary();
+    function dot(href, on, label) {
+      var a = bar.querySelector('a[href="' + href + '"]'); if (!a) return;
+      a.classList.toggle("has-dot", !!on);
+      var sr = a.querySelector(".sr-dot"); if (!sr) { sr = document.createElement("span"); sr.className = "sr-dot sr-only"; a.appendChild(sr); }
+      sr.textContent = on ? " (" + label + ")" : "";
+    }
+    dot("/learn/", sum.due > 0, sum.due + " to review");
+    dot("/clash", sum.clashDays > 0 && !sum.playedToday, "today's chart not played");
+  }
+  dots();
+  document.addEventListener("bx-xpchange", dots);
+
+  // Homepage: "Welcome back" card for people with progress, so they're one tap from where they left off
+  var hero = document.querySelector("main.ah .ah-hero");
+  if (hero) {
+    var sum = summary();
+    if (sum.any) {
+      var box = document.createElement("section");
+      box.className = "wb"; box.setAttribute("aria-label", "Pick up where you left off");
+      hero.parentNode.insertBefore(box, hero);
+      var paint = function (nl) {
+        var tiles = [];
+        if (nl) tiles.push(["/learn/" + nl[0], nl[2] ? "Your path" : "Carry on", nl[1], "Lesson"]);
+        if (sum.due) tiles.push(["/review", "Review", sum.due + " mistake" + (sum.due === 1 ? "" : "s") + " due", "5 min"]);
+        tiles.push(["/clash", "Candle Clash", sum.playedToday ? "Played today ✓" : "Today's chart", sum.streak ? sum.streak + " day streak" : "30 seconds"]);
+        if (sum.league.on || sum.league.xp) tiles.push(["/league", "Weekly league", sum.league.xp + " XP this week", sum.league.on ? "See the table" : "Join free"]);
+        if (sum.journal.length) tiles.push(["/journal#stats", "Journal", sum.journal.length + " trade" + (sum.journal.length === 1 ? "" : "s"), "Your stats"]);
+        box.innerHTML = '<div class="wb-head"><h2>Welcome back</h2><a href="/progress">My progress ›</a></div><div class="wb-row">' +
+          tiles.slice(0, 4).map(function (t) { return '<a class="wb-t" href="' + t[0] + '" data-goatcounter-click="wb-' + t[0].replace(/[^a-z]/g, "") + '"><small>' + esc(t[1]) + "</small><b>" + esc(t[2]) + "</b><span>" + esc(t[3]) + " ›</span></a>"; }).join("") + "</div>";
+      };
+      paint(null);
+      nextLesson(sum).then(paint);
+    }
+  }
+
+  // "/" opens search on computers (as on GitHub), unless you're typing somewhere
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target, tag = (t && t.tagName) || "";
+    if (/INPUT|TEXTAREA|SELECT/.test(tag) || (t && t.isContentEditable)) return;
+    var b = document.querySelector(".srch-btn"); if (!b) return;
+    e.preventDefault(); b.click();
+  });
+
+  // Tools page: quick filter by what you're doing
+  var groups = document.querySelectorAll("#tools section.tg");
+  if (groups.length > 2) {
+    var f = document.createElement("div"); f.className = "tg-filter"; f.setAttribute("role", "group"); f.setAttribute("aria-label", "Show tools for");
+    f.innerHTML = '<button type="button" aria-pressed="true" data-g="">All</button>' + Array.prototype.map.call(groups, function (g, i) {
+      return '<button type="button" aria-pressed="false" data-g="' + i + '">' + esc(g.querySelector("h2").textContent) + "</button>";
+    }).join("");
+    groups[0].parentNode.insertBefore(f, groups[0]);
+    f.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      Array.prototype.forEach.call(f.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      Array.prototype.forEach.call(groups, function (g, i) { g.hidden = b.dataset.g !== "" && String(i) !== b.dataset.g; });
+    });
+  }
 })();

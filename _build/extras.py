@@ -6,7 +6,7 @@ from shell import page  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = json.load(open(os.path.join(ROOT, "data/course.json"), encoding="utf-8"))
-V = {"review": 2, "certificate": 1, "plan": 1, "league": 1}
+V = {"review": 2, "certificate": 1, "plan": 1, "league": 1, "progress": 1}
 
 def wrap(inner, cls="tst"):
     return f'''  <main class="page {cls}" id="main">
@@ -54,4 +54,13 @@ open(os.path.join(ROOT, "league.html"), "w", encoding="utf-8").write(page(
     <div id="lg" aria-live="polite"></div>''', cls="lg"),
     current="/community", crumbs=[("Home", "/"), ("Community", "/community"), ("Weekly league", "/league")],
     scripts=f'<script src="/league.js?v={V["league"]}"></script>'))
-print("review.html, certificate.html, plan.html, league.html written")
+# My progress
+open(os.path.join(ROOT, "progress.html"), "w", encoding="utf-8").write(page(
+    "/progress", "My progress | BXTrades",
+    "Your level, streak, course mastery, journal and weekly league in one place. Free, saved on your device.",
+    wrap('''    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">My progress</li></ol></nav>
+    <h1 class="page-title">My progress</h1>
+    <div id="pg" aria-live="polite"></div>''', cls="pg"),
+    current="/", crumbs=[("Home", "/"), ("My progress", "/progress")],
+    scripts=f'<script src="/progress.js?v={V["progress"]}"></script>'))
+print("review.html, certificate.html, plan.html, league.html, progress.html written")

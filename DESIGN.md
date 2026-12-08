@@ -110,3 +110,10 @@ Lessons can have extra click-the-chart exercises in a `drills` list in `data/cou
 - **Mastery** (`bxt-mastery-v1`, in site-extras.js as `window.BXMastery`): 0 Attempted, 1 Familiar, 2 Proficient, 3 Mastered per lesson. The lesson quiz gets you to Familiar. Level test and review answers move it one step (up at most once a day per lesson, so Mastered means remembered on different days).
 - **Weekly league** (`/league`, `_build/league.sql`): XP earned since Monday UK time. Counted on the device for everyone (`bxt-league-v1`), posted only after joining, under the Candle Clash player key and nickname. The server only lets the weekly number go up and caps it at 3000.
 - **News calendar**: "Add all high-impact releases" downloads one .ics with every upcoming high-impact release, each with a 10-minute reminder.
+
+### Getting around (Dec 2026)
+- **Welcome back card** on the homepage for anyone with progress (lessons, Clash or journal): next lesson, mistakes due, today's Clash, league. New visitors don't see it.
+- **Phone menu** shows the Explore groups as one list (You, Start here, Plan a trade, Practise and review, Prop firm evals, Community). The top links that repeat the tab bar are hidden while it's open.
+- **/progress** gathers level, up next, a 6-month activity grid, course mastery and tool stats. `window.BXMe.summary()` in site-extras.js is the one place that reads it all.
+- **Tab bar dots**: red dot on Learn when mistakes are due, on Clash when a player hasn't played today.
+- **"/"** opens search on computers. The Tools page has filter chips by group.
