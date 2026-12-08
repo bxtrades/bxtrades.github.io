@@ -269,3 +269,8 @@
 @media(max-width:520px){.hero-tabs{gap:.7rem}.hero-tabs button{min-width:0;font-size:.82rem;padding-left:.15rem;padding-right:.15rem}#bx-desk{height:min(78vw,400px)!important}}
 /* Hero text sits a little higher than the middle, in line with the top of the screen */
 @media(min-width:901px){.hero.simple .hero-content{align-self:start;margin-top:clamp(2rem,5vw,5rem)}}
+/* Still picture of the desk: shows straight away, and stays if the 3D can't load (or on phones) */
+#bx-desk .desk-still{position:absolute;inset:0;display:grid;place-items:center;z-index:1;transition:opacity .6s ease}
+#bx-desk .desk-still img{width:100%;height:100%;object-fit:contain;display:block}
+body.desk-ok #bx-desk .desk-still{opacity:0;pointer-events:none}
+@media(max-width:700px){#bx-desk{height:auto;aspect-ratio:700/610}#bx-desk .desk-still{position:relative}}

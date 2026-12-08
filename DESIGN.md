@@ -146,3 +146,12 @@ Lessons can have extra click-the-chart exercises in a `drills` list in `data/cou
 - A "In a hurry? 60-second version" button under the lesson title opens 4 swipeable cards: The idea (+ first chart), Picture it (+ second chart), Remember (3 points), Watch out (+ buttons to the quick check or the full lesson).
 - Built by course.py from fields every lesson already has, so new lessons get it for free. Swipe uses CSS scroll-snap; arrows and arrow keys also work. Code in learn.js. GoatCounter: quick-open, quick-done.
 - Idea from Duolingo: take away the textbook feel for people who just want the gist.
+
+## Homepage tidy-up (Dec 2026)
+- 3D desk: three.js is now self-hosted (/vendor/three-r128.min.js, MIT) instead of cdnjs. A still picture (images/desk-still-d/m.webp, transparent) shows first and fades out once the 3D is running (body.desk-ok). Phones (≤700px), data saver and reduce-motion keep the still and never download three.js. If 3D fails, the still simply stays: no error text. To refresh the stills, render the page in headless Chrome with swiftshader and screenshot #bx-desk with the page background hidden.
+- Risk calculator, Candle Clash and the quiz are now one "Try something in 10 seconds" section with tabs (arrow keys work). GoatCounter: home-try-risk/clash/quiz.
+- Hero has a "New to trading? Take the 1-minute quiz" line.
+- FAQ shows 4 questions; the other 5 sit under "5 more questions". The FAQ schema still lists all 9.
+- Homepage went from ~12.5 to ~10.4 screens on a computer and ~9.5 to ~8.6 on a phone.
+- Lesson, course, level-test and glossary code moved from site-extras.js into extras-learn.js, which site-extras loads only when those pages are open.
+- Background: the chart-paper grid sits in body::before, 900px tall, fading out, so long reading areas are plain cream.

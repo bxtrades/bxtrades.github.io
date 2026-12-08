@@ -65,9 +65,9 @@ function addMsg(){
 }
 
 // ---------- 3D desk ----------
-if(!window.THREE){loading.textContent='The 3D desk needs WebGL to show.'}else{
+if(!window.THREE){}else{
 const T=THREE;let renderer;
-try{renderer=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){loading.textContent='The 3D desk needs WebGL to show.'}
+try{renderer=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){}
 if(renderer){
 loading.remove();document.body.classList.add('desk-ok');
 renderer.setClearColor(0x000000,0);
