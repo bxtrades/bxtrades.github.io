@@ -37,5 +37,5 @@ if os.path.exists(os.path.join(os.path.dirname(__file__), "risk_main.html")):
         "Free position size calculator for forex, gold, stocks, crypto and futures. Enter your account, risk and stop, and see exactly how big to trade.",
         open(os.path.join(os.path.dirname(__file__), "risk_main.html"), encoding="utf-8").read(),
         current="/tools", og="og-calc.jpg", crumbs=[("Home", "/"), ("Tools", "/tools"), ("Risk calculator", "/risk")],
-        scripts='<script src="/risk.js?v=2"></script>'))
+        scripts='<script src="/risk.js?v=3"></script>'))
 print("Built today.html" + (" and risk.html" if os.path.exists(os.path.join(ROOT, "risk.html")) else ""))

@@ -473,13 +473,14 @@
       try { localStorage.setItem("bxt-xp-seen", String(s.lv)); } catch (e) {}
       var t = document.createElement("div"); t.className = "xp-toast"; t.setAttribute("role", "status");
       t.innerHTML = "<b>Level up!</b> You're now Level " + (s.lv + 1) + ": " + LEVELS[s.lv][1];
+      if (window.BXFx) BXFx.confetti();
       document.body.appendChild(t); setTimeout(function () { t.classList.add("on"); }, 30);
       setTimeout(function () { t.classList.remove("on"); setTimeout(function () { t.remove(); }, 400); }, 4200);
     }
   }
   checkUp();
   // Update straight away when a tool saves progress on this page, or another tab does
-  var WATCH = ["bxt-course-v1", "daily-direction-v1", "bxt-journal-v1", "bxt-trader-type", "bxt-tests-v1", "bxt-review-v1", "bxt-plan-v1", "bxt-mastery-v1"], timer = null;
+  var WATCH = ["bxt-course-v1", "daily-direction-v1", "bxt-journal-v1", "bxt-trader-type", "bxt-tests-v1", "bxt-review-v1", "bxt-plan-v1", "bxt-mastery-v1", "bxt-saved-v1", "bxt-market"], timer = null;
   var rawSet = Storage.prototype.setItem;
   Storage.prototype.setItem = function (k, v) { rawSet.apply(this, arguments); if (this === localStorage && WATCH.indexOf(k) > -1) { clearTimeout(timer); timer = setTimeout(checkUp, 300); } };
   window.addEventListener("storage", function (e) { if (WATCH.indexOf(e.key) > -1) checkUp(); });
@@ -903,6 +904,9 @@ window.BX_PATHS = {
     return lessons().then(function (all) {
       var tt = (get("bxt-trader-type", {}) || {}).t, path = window.BX_PATHS && BX_PATHS[tt], T = {};
       all.forEach(function (x) { T[x[0]] = x[1]; });
+      // Your market's lesson comes first once you've done the basics
+      var mk = window.BXMarket && BXMarket.get(), ml = mk && BXMarket.all[mk].l;
+      if (ml && !sum.course[ml] && sum.done >= 3 && T[ml]) return [ml, T[ml], true];
       var pid = path && path.filter(function (id) { return !sum.course[id]; })[0];
       if (pid) return [pid, T[pid] || pid, true];
       var l = all.filter(function (x) { return !sum.course[x[0]]; })[0];
@@ -990,4 +994,194 @@ window.BX_PATHS = {
     });
   }, { rootMargin: "-90px 0px -65% 0px" });
   Object.keys(links).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el.closest("section") || el); });
+})();
+
+// ----- Your market: one question, then the site opens on what you trade (bxt-market) -----
+// Futures, forex, gold, crypto or stocks. Used by the risk calculator, the course ("For you" lesson) and the homepage.
+(function () {
+  var K = "bxt-market";
+  var M = {
+    futures: { n: "Futures", l: "trading-indices-and-futures", lt: "Indices and futures", tip: "NQ, ES and the micros" },
+    forex: { n: "Forex", l: "trading-forex", lt: "Trading forex", tip: "EUR/USD, GBP/USD and more" },
+    gold: { n: "Gold", l: "trading-gold", lt: "Trading gold", tip: "XAU/USD" },
+    crypto: { n: "Crypto", l: "trading-crypto", lt: "Trading crypto", tip: "Bitcoin and friends" },
+    stocks: { n: "Stocks", l: "what-you-can-trade", lt: "What you can trade", tip: "Shares in companies" }
+  };
+  function get() { try { var v = localStorage.getItem(K); return M[v] ? v : ""; } catch (e) { return ""; } }
+  function set(v) {
+    try { if (v) localStorage.setItem(K, v); else localStorage.removeItem(K); } catch (e) {}
+    try { if (window.goatcounter && goatcounter.count && v) goatcounter.count({ path: "market-" + v, title: "Market picked: " + v, event: true }); } catch (e) {}
+    paint();
+  }
+  window.BXMarket = { get: get, set: set, all: M };
+
+  function picker(cls) {
+    var cur = get(), el = document.createElement("section");
+    el.className = "mk " + cls; el.setAttribute("aria-label", "What do you trade?");
+    return el;
+  }
+  function fill(el) {
+    var cur = get();
+    if (cur) {
+      el.innerHTML = '<p class="mk-q">Set up for <b>' + M[cur].n + '</b>. The risk calculator and course start with ' + M[cur].n.toLowerCase() + '.</p>' +
+        '<a class="mk-l" href="/learn/' + M[cur].l + '">For you: ' + M[cur].lt + ' ›</a><button type="button" class="mk-x" data-mk-change>Change</button>';
+    } else {
+      el.innerHTML = '<p class="mk-q">What do you trade?</p><div class="mk-row" role="group">' + Object.keys(M).map(function (k) {
+        return '<button type="button" data-mk="' + k + '">' + M[k].n + "</button>";
+      }).join("") + "</div>";
+    }
+  }
+  var spots = [];
+  function paint() {
+    spots.forEach(function (el) { if (el.nodeType === 1) fill(el); });
+    try { window.dispatchEvent(new Event("bx-market")); } catch (e) {}
+    // Course page: a "For you" tag on your market's lesson
+    document.querySelectorAll(".ls li[data-id] .mk-tag").forEach(function (t) { t.remove(); });
+    var cur = get();
+    if (cur) {
+      var li = document.querySelector('.ls li[data-id="' + M[cur].l + '"] .ls-t');
+      if (li) { var t = document.createElement("span"); t.className = "mk-tag"; t.textContent = "For you"; li.appendChild(t); }
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-mk]"); if (b) { set(b.dataset.mk); return; }
+    var c = e.target.closest("[data-mk-change]"); if (c) { set(""); var sp = c.closest(".mk"); if (sp) { var f = sp.querySelector("button"); if (f) f.focus(); } }
+  });
+  // Homepage: under the hero (or under the welcome back card). Today page: at the top.
+  // Homepage: the existing "Tap a market" line remembers your choice, and its small print shows it
+  var mkLine = document.querySelector(".ah-markets .ah-mk"), mkSub = document.querySelector(".ah-markets .ah-mk-sub");
+  if (mkLine) {
+    mkLine.addEventListener("click", function (e) {
+      var a = e.target.closest("a[href*='m=']"); if (!a) return;
+      var m = (a.getAttribute("href").match(/m=([a-z]+)/) || [])[1]; if (m === "indices") m = "futures";
+      if (M[m]) { try { localStorage.setItem(K, m); } catch (x) {} }
+    });
+    var subFill = function () {
+      var cur = get(); if (!mkSub) return;
+      mkSub.innerHTML = cur ? 'Set up for ' + M[cur].n + ' · <a href="/learn/' + M[cur].l + '">For you: ' + M[cur].lt + '</a> · <button type="button" class="mk-x" data-mk-change style="margin:0">Change</button>' : "Tap a market to size a trade in it. We'll remember it.";
+    };
+    spots.push({ nodeType: 0 }); subFill(); window.addEventListener("bx-market", subFill);
+  }
+  var td = document.querySelector("main .td-grid, main #td-news");
+  if (td && /\/today/.test(location.pathname)) { var g = td.closest(".td-grid") || td; var b2 = picker("mk-today"); g.parentNode.insertBefore(b2, g); spots.push(b2); }
+  paint();
+})();
+
+// ----- Save for later (like Airbnb wishlists): lessons, glossary terms and tools. Listed on /progress -----
+(function () {
+  var K = "bxt-saved-v1";
+  function all() { try { var v = JSON.parse(localStorage.getItem(K)); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function put(v) { try { localStorage.setItem(K, JSON.stringify(v)); } catch (e) {} try { window.dispatchEvent(new Event("bx-saved")); } catch (e) {} }
+  function has(u) { return all().some(function (x) { return x.u === u; }); }
+  function toggle(item) {
+    var v = all(), i = -1;
+    v.forEach(function (x, j) { if (x.u === item.u) i = j; });
+    if (i >= 0) v.splice(i, 1); else v.unshift({ u: item.u, t: item.t, k: item.k, ts: Date.now() });
+    put(v.slice(0, 200));
+    try { if (window.goatcounter && goatcounter.count && i < 0) goatcounter.count({ path: "save-" + item.k, title: "Saved: " + item.t, event: true }); } catch (e) {}
+    return i < 0;
+  }
+  window.BXSaved = { all: all, has: has, toggle: toggle, remove: function (u) { put(all().filter(function (x) { return x.u !== u; })); } };
+  var ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.2-6 4.2z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  function btn(item, small) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "sv" + (small ? " sv-s" : "");
+    function show() { var on = has(item.u); b.setAttribute("aria-pressed", String(on)); b.innerHTML = ICON + (small ? '<span class="sr-dot">' + (on ? "Saved" : "Save") + "</span>" : "<span>" + (on ? "Saved" : "Save for later") + "</span>"); b.title = on ? "Saved. Click to remove" : "Save for later"; }
+    b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); toggle(item); show(); b.classList.remove("sv-pop"); void b.offsetWidth; b.classList.add("sv-pop"); });
+    window.addEventListener("bx-saved", show);
+    show(); return b;
+  }
+  // Lessons: next to the mastery line under the title
+  var main = document.querySelector("main.lesson[data-id]");
+  if (main) {
+    var h1 = main.querySelector("h1"), spot = main.querySelector(".mst-line") || h1;
+    if (spot) spot.parentNode.insertBefore(btn({ u: location.pathname.replace(/\.html$/, ""), t: h1.textContent.trim(), k: "Lesson" }), spot.nextSibling);
+  }
+  // Glossary: a small bookmark on each term
+  document.querySelectorAll("dl.gloss > div[id] > dt").forEach(function (dt) {
+    var id = dt.parentNode.id, name = (dt.firstChild && dt.firstChild.nodeType === 3 ? dt.firstChild.textContent : dt.textContent).trim();
+    dt.appendChild(btn({ u: "/glossary#" + id, t: name, k: "Word" }, true));
+  });
+  // Tools: on each tool's tile, and on the tool's own page next to its title
+  var TOOLS = { "/journal": "Trade journal", "/risk": "Risk calculator", "/calendar": "News calendar", "/clash": "Candle Clash", "/replay": "Replay simulator",
+    "/plan": "Trading plan builder", "/sessions": "Session clock", "/tracker": "Eval tracker", "/prop-calculator": "Prop firm calculator", "/simulator": "Pass simulator",
+    "/templates": "Free templates", "/cheatsheet": "Cheat sheet", "/today": "Today", "/review": "Review my mistakes", "/league": "Weekly league" };
+  document.querySelectorAll(".tl li > a[href]").forEach(function (a) {
+    var u = a.getAttribute("href"); if (!TOOLS[u]) return;
+    a.parentNode.classList.add("sv-host"); a.parentNode.appendChild(btn({ u: u, t: TOOLS[u], k: "Tool" }, true));
+  });
+  var path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+  if (TOOLS[path]) {
+    var title = document.querySelector("main h1");
+    if (title && !title.querySelector(".sv")) { var b = btn({ u: path, t: TOOLS[path], k: "Tool" }, true); b.classList.add("sv-h1"); title.appendChild(b); }
+  }
+})();
+
+// ----- Tool colours (like Stripe's product pages): one soft colour per tool, used only in small places -----
+(function () {
+  var C = { "/journal": "#3f8f63", "/risk": "#c39a2c", "/calendar": "#4f7aa8", "/clash": "#b8574a", "/replay": "#7b62a6", "/plan": "#3a8a8a",
+    "/sessions": "#c27a3a", "/tracker": "#9a6a8a", "/prop-calculator": "#9a6a8a", "/simulator": "#9a6a8a", "/templates": "#8a7a52",
+    "/learn": "#5a6fae", "/glossary": "#6f7680", "/cheatsheet": "#6f7680", "/today": "#c39a2c", "/review": "#5a6fae", "/league": "#b38f0f", "/progress": "#3f8f63" };
+  function key(h) { if (!h) return ""; h = h.replace(/\.html$/, "").replace(/[#?].*$/, ""); if (/^\/learn\//.test(h)) return "/learn"; return h.replace(/\/$/, ""); }
+  var me = key(location.pathname);
+  if (C[me]) { document.documentElement.style.setProperty("--tool", C[me]); document.body.classList.add("has-tool"); }
+  // Tools page tiles and the Explore menu: a small coloured mark
+  document.querySelectorAll(".tl li > a[href], #mega .mega-col a[href]").forEach(function (a) {
+    var c = C[key(a.getAttribute("href"))]; if (c) { a.style.setProperty("--tool", c); a.classList.add("tool-mark"); }
+  });
+})();
+
+// ----- Small touches: a tiny buzz on right answers (Android), numbers that count up, a burst of confetti on big moments -----
+(function () {
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function buzz(p) { try { if (!calm && navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".qz-o, .tst-opts button, .rv-opts button, .rv-o"); if (!b) return;
+    setTimeout(function () { if (b.classList.contains("is-right") || b.classList.contains("ok")) buzz(14); }, 40);
+  }, true);
+  window.BXFx = {
+    confetti: function () {
+      if (calm) return;
+      var box = document.createElement("div"); box.className = "fx-conf"; box.setAttribute("aria-hidden", "true");
+      var cols = ["#f6d64a", "#1f7a4d", "#b5392b", "#4f7aa8", "#c27a3a"];
+      for (var i = 0; i < 46; i++) {
+        var p = document.createElement("i");
+        p.style.cssText = "left:" + (40 + Math.random() * 20) + "%;background:" + cols[i % cols.length] + ";--x:" + Math.round((Math.random() - .5) * 760) + "px;--y:" + Math.round(-220 - Math.random() * 380) + "px;--r:" + Math.round(Math.random() * 720) + "deg;animation-delay:" + Math.round(Math.random() * 120) + "ms";
+        box.appendChild(p);
+      }
+      document.body.appendChild(box); setTimeout(function () { box.remove(); }, 1900);
+    }
+  };
+  // Risk calculator: the size counts up to its new value instead of jumping
+  var big = document.getElementById("rk-big");
+  if (big && !calm && window.MutationObserver) {
+    var busy = false, last = 0;
+    new MutationObserver(function () {
+      if (busy) return;
+      var txt = big.textContent, m = txt.match(/^([\d,]*\.?\d+)(.*)$/); if (!m) { last = 0; return; }
+      var to = parseFloat(m[1].replace(/,/g, "")), rest = m[2], dec = (m[1].split(".")[1] || "").length, from = last; last = to;
+      if (!(to > 0) || from === to) return;
+      var t0 = performance.now(), fmt = new Intl.NumberFormat("en-GB", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      (function step(now) {
+        var k = Math.min(1, (now - t0) / 320), v = from + (to - from) * (1 - Math.pow(1 - k, 3));
+        busy = true; big.textContent = fmt.format(v) + rest; busy = false;
+        if (k < 1 && big.textContent.slice(-rest.length || undefined) === rest) requestAnimationFrame(step); else { busy = true; big.textContent = txt; busy = false; }
+      })(t0);
+    }).observe(big, { childList: true, characterData: true, subtree: true });
+  }
+})();
+
+// ----- Homepage scroll-story: switch the picture to match the step in the middle of the screen -----
+(function () {
+  var st = document.querySelector(".st"); if (!st || !window.IntersectionObserver) { if (st) st.querySelectorAll(".st-step").forEach(function (x) { x.classList.add("on"); }); return; }
+  var steps = st.querySelectorAll(".st-step"), pics = st.querySelectorAll(".st-pic"), cur = -1;
+  function show(i) {
+    if (i === cur) return; cur = i;
+    pics.forEach(function (p) { p.classList.toggle("on", +p.dataset.s === i); });
+    steps.forEach(function (s) { s.classList.toggle("on", +s.dataset.s === i); });
+    if (i === steps.length - 1) try { if (window.goatcounter && goatcounter.count && !show.done) { show.done = 1; goatcounter.count({ path: "nh-story-end", title: "Story read to the end", event: true }); } } catch (e) {}
+  }
+  show(0);
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) show(+e.target.dataset.s); }); }, { rootMargin: "-45% 0px -45% 0px" });
+  steps.forEach(function (s) { io.observe(s); });
 })();

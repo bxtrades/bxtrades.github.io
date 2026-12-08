@@ -19,7 +19,10 @@
   $("rk-fut").innerHTML = FUT.map(function (f) { return '<option value="' + f[0] + '">' + f[1] + "</option>"; }).join("");
 
   var st = { m: "forex", acc: 10000, ccy: "GBP", pct: 1, pair: "EUR/USD", fut: "MNQ", entry: "", stop: "", fx: {} };
-  try { var s = JSON.parse(localStorage.getItem(KEY)); if (s) for (var k in s) st[k] = s[k]; } catch (e) {}
+  var had = false;
+  try { var s = JSON.parse(localStorage.getItem(KEY)); if (s) { had = true; for (var k in s) st[k] = s[k]; } } catch (e) {}
+  // First visit: open on the market they told us they trade (site-wide setting, bxt-market)
+  if (!had) { try { var pm = localStorage.getItem("bxt-market"); if (pm && PH[pm]) st.m = pm; } catch (e) {} }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   // A link like /risk?m=gold opens straight on that market
   var qm = new URLSearchParams(location.search).get("m");

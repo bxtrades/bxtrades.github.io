@@ -49,6 +49,7 @@
       '<div class="pg-card pg-lv"><p class="pg-k">Level ' + (sum.lv + 1) + "</p><h2>" + esc(L[sum.lv] ? L[sum.lv][1] : "") + "</h2>" +
       '<div class="pg-bar"><i style="width:' + pc + '%"></i></div><p class="pg-sub">' + (next ? sum.xp + " / " + next[0] + " XP to " + esc(next[1]) : sum.xp + " XP. Top level.") + "</p></div>" +
       (steps.length ? '<div class="pg-card"><h2>Up next</h2><ul class="pg-next">' + steps.slice(0, 3).map(function (s) { return '<li><a href="' + s[0] + '"><b>' + esc(s[1]) + " ›</b><span>" + esc(s[2]) + "</span></a></li>"; }).join("") + "</ul></div>" : "") +
+      saved() +
       activity(sum) +
       '<div class="pg-tiles">' +
         tile("/learn/", "Course", sum.done + "<small>/" + total + "</small>", "lessons done · " + mastered + " mastered") +
@@ -63,11 +64,24 @@
           return x[1] ? '<i class="' + x[2] + '" style="flex:' + x[1] + '" title="' + x[0] + ": " + x[1] + '"></i>' : "";
         }).join("") + '<i class="mn" style="flex:' + Math.max(0, total - sum.mastery.reduce(function (a, b) { return a + b; }, 0)) + '"></i></div>' +
         '<p class="pg-legend"><span><i class="m3"></i>' + sum.mastery[3] + ' mastered</span><span><i class="m2"></i>' + sum.mastery[2] + ' proficient</span><span><i class="m1"></i>' + sum.mastery[1] + ' familiar</span><span><i class="mn"></i>not started</span></p></div>' +
+      (window.BXMarket ? '<p class="pg-note">Your market: <b>' + (BXMarket.get() ? BXMarket.all[BXMarket.get()].n : "not set") + '</b> · ' + Object.keys(BXMarket.all).map(function (k) { return '<button type="button" class="pg-mk' + (BXMarket.get() === k ? " on" : "") + '" data-mk="' + k + '">' + BXMarket.all[k].n + "</button>"; }).join("") + "</p>" : "") +
       '<p class="pg-note">' + (document.querySelector(".ac-btn.ac-in") ? "You're signed in, so this follows you to every device." : 'Saved on this device. <a href="#" class="pg-signin">Sign in</a> to keep it on every device.') + "</p>";
     box.innerHTML = html;
     var si = box.querySelector(".pg-signin");
     if (si) si.addEventListener("click", function (e) { e.preventDefault(); if (window.BXAccount) BXAccount.open(); else { var b = document.querySelector(".ac-btn"); if (b) b.click(); } });
   }
+  // Things you saved for later (lessons, words, tools)
+  function saved() {
+    var v = window.BXSaved ? BXSaved.all() : [];
+    if (!v.length) return '<div class="pg-card pg-wide pg-sv"><div class="pg-ch"><h2>Saved for later</h2></div><p class="pg-sub" style="font-family:inherit">Tap the bookmark on any lesson, glossary word or tool to keep it here.</p></div>';
+    return '<div class="pg-card pg-wide pg-sv"><div class="pg-ch"><h2>Saved for later</h2><span>' + v.length + " saved</span></div><ul>" + v.slice(0, 12).map(function (x) {
+      return '<li><a href="' + esc(x.u) + '"><small>' + esc(x.k) + "</small>" + esc(x.t) + '</a><button type="button" class="pg-rm" data-u="' + esc(x.u) + '" aria-label="Remove ' + esc(x.t) + '">×</button></li>';
+    }).join("") + "</ul></div>";
+  }
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest(".pg-rm"); if (b && window.BXSaved) { BXSaved.remove(b.dataset.u); go(); }
+    if (e.target.closest("[data-mk]")) setTimeout(go, 0);
+  });
   function tile(href, k, big, sub) { return '<a class="pg-t" href="' + href + '"><small>' + k + "</small><b>" + big + "</b><span>" + esc(sub) + "</span></a>"; }
 
   function go() {

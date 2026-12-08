@@ -63,6 +63,7 @@
     var pct = Math.round(100 * right / N), passed = right >= PASS, s = store(), was = s[T.id];
     if (was == null || pct > was) { s[T.id] = pct; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
     var firstPass = passed && !(was >= 80);
+    if (passed && window.BXFx) setTimeout(BXFx.confetti, 250);
     if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "test-" + (passed ? "pass" : "fail") + "-" + T.id, title: "Level test " + (passed ? "passed" : "failed"), event: true });
     var lessons = {}; missed.forEach(function (q) { lessons[q.l] = q.t; });
     box.innerHTML =

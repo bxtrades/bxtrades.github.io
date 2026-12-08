@@ -8,7 +8,7 @@ esc = lambda s: _html.escape(str(s), quote=True)  # noqa: E731
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = json.load(open(os.path.join(ROOT, "data/course.json"), encoding="utf-8"))
-V = {"review": 2, "certificate": 1, "plan": 1, "league": 1, "progress": 1, "templates": 1}
+V = {"review": 2, "certificate": 1, "plan": 1, "league": 1, "progress": 2, "templates": 1}
 
 def wrap(inner, cls="tst"):
     return f'''  <main class="page {cls}" id="main">

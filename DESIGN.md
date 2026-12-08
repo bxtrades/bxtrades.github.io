@@ -127,3 +127,10 @@ Lessons can have extra click-the-chart exercises in a `drills` list in `data/cou
 ### Templates and Discord commands (Dec 2026)
 - **/templates**: `_build/journal_xlsx.py` (journal spreadsheet with formulas; check it with the xlsx skill's recalc.py), `_build/templates_pdf.py` (checklist, weekly review and plan PDFs plus previews, BX_FONTS needed), `_build/journal_preview.py` (the spreadsheet preview picture). Built into /templates/; the page comes from extras.py.
 - **Discord commands**: see `_build/discord-bot/README.md`. The Supabase Edge Function `discord` answers /size, /news, /clash and /league. It needs Boris's own Discord application to be switched on.
+
+### Market, saved, tool colours, scroll-story, small touches (Dec 2026)
+- **Your market** (`bxt-market`: futures, forex, gold, crypto or stocks): set from the homepage "Tap a market" line, the Today page picker or My progress. Opens the risk calculator on that market the first time, tags the matching Level 6 lesson "For you", and puts it first in "Up next" once 3 lessons are done.
+- **Save for later** (`bxt-saved-v1`): bookmark buttons on lessons, glossary words, Tools tiles and tool pages. Listed on /progress. Synced with accounts.
+- **Tool colours**: one soft colour per tool, in site-extras.js. Only used for a 3px line under the top bar on that tool's pages and small square marks on Tools tiles and in the Explore menu. Nothing else changes colour.
+- **Scroll-story**: `_build/story.py` writes the "How a trade works" section into index.html between the story markers (four drawings of one chart, wide and phone versions).
+- **Small touches**: a short vibration on right answers (Android), the risk calculator's size counts up, confetti on level-up and passing a level test, and the lesson "done" message pops in. All are switched off for people who ask their device for reduced motion.
