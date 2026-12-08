@@ -735,7 +735,13 @@ window.BX_PATHS = {
 (function () {
   var K = "bxt-mastery-v1", NAMES = ["Attempted", "Familiar", "Proficient", "Mastered"];
   var HINT = ["Finish the lesson quiz to reach Familiar.", "Get its questions right in a level test or review to reach Proficient.", "Get it right again on another day to make it Mastered.", "You know this one. Wrong answers later can still drop it a step."];
-  function load() { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } }
+  // Lessons finished before mastery existed count as Familiar (finishing meant passing the quiz)
+  function load() {
+    var s = {}, d = {}; try { s = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) {}
+    try { d = (JSON.parse(localStorage.getItem("bxt-course-v1")) || {}).done || {}; } catch (e) {}
+    Object.keys(d).forEach(function (id) { if (typeof s[id] !== "number") s[id] = 1; });
+    return s;
+  }
   function store(s) { try { localStorage.setItem(K, JSON.stringify(s)); } catch (e) {} try { window.dispatchEvent(new Event("bx-mastery")); } catch (e) {} }
   window.BXMastery = {
     NAMES: NAMES,
