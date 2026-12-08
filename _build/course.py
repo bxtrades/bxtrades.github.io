@@ -109,7 +109,7 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free beginner trading course in {TOTAL} short lessons: candlesticks, timeframes, support and resistance, liquidity, fair value gaps, sessions, risk to reward and leverage.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    scripts='<script src="/learn.js?v=6"></script>'))
+    scripts='<script src="/learn.js?v=7"></script>'))
 
 # ---------- lesson pages ----------
 for i, le in enumerate(flat):
@@ -196,11 +196,30 @@ for i, le in enumerate(flat):
     if not nxt or nxt["level"] is not lv:
         nav = (f'<a class="l-test" href="/learn/test-{lv["id"]}" data-test="{lv["id"]}"><span>You\'ve reached the end of Level {le["lnum"]}</span>'
                f'<b>Take the Level {le["lnum"]} test ›</b><small>{test_size(lv)[0]} questions from this level · get {test_size(lv)[1]} right to pass</small></a>') + nav
+    # 60-second version: 4 swipeable cards built from the lesson's own idea, picture, recap and mistake (like Duolingo: no textbook feel)
+    charts = [sec for sec in le.get("sections", []) if sec.get("chart")]
+    def qpic(k):
+        if k < len(charts):
+            return f'<figure class="qk-ch">{chart_svg(charts[k]["chart"], charts[k].get("cap") or charts[k]["h"], w=420)}</figure>'
+        if k == 0 and le.get("pic"):
+            return f'<figure class="qk-ch"><img src="/images/glossary/{le["pic"]}" alt="" loading="lazy"></figure>'
+        return ""
+    qcards = [
+        ("The idea", f'<p class="qk-big">{esc(le["idea"])}</p>' + qpic(0)),
+        ("Picture it", f'<p>{esc(le["picture"])}</p>' + qpic(1)),
+        ("Remember", '<ul class="qk-pts">' + "".join(f"<li>{esc(x)}</li>" for x in le["points"]) + "</ul>"),
+        ("Watch out", f'<p>{esc(le["mistake"])}</p><div class="qk-end"><a class="btn primary" href="#qz-h" data-qk="quiz">Take the 3-question check</a><button type="button" class="btn" data-qk="full">Read the full lesson</button></div>'),
+    ]
+    quick_html = ('<section class="qk" aria-label="60-second version"><button type="button" class="qk-open" aria-expanded="false"><b>In a hurry? 60-second version</b><span>4 quick cards, then the full lesson if you want more</span></button>'
+                  '<div class="qk-deck" hidden><div class="qk-bar"><i></i></div><div class="qk-track">' +
+                  "".join(f'<article class="qk-card{" warn" if t == "Watch out" else ""}" aria-label="Card {ci + 1} of 4: {t}"><p class="qk-n">{ci + 1} / 4 · {t}</p>{b}</article>' for ci, (t, b) in enumerate(qcards)) +
+                  '</div><div class="qk-nav"><button type="button" class="btn qk-prev" aria-label="Previous card">←</button><button type="button" class="btn primary qk-next">Next →</button></div></div></section>')
     main = f'''  <main class="page lesson" data-id="{le["id"]}" data-total="{TOTAL}" data-ids="{" ".join(ids)}">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">{esc(le["title"])}</li></ol></nav>
     <div class="cdots" aria-label="Course progress">{steps}</div>
     <p class="kicker">Level {le["lnum"]}: {esc(lv["title"])} · Lesson {le["n"]} of {TOTAL}</p>
     <h1 class="page-title">{esc(le["title"])}</h1>
+    {quick_html}
     <div class="l-grid">
       <aside class="l-side">{vid_html}{toc_html}</aside>
       <div class="l-body">
@@ -231,7 +250,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        scripts='<script src="/learn.js?v=6"></script>' + ('<script src="/playground.js?v=1" defer></script>' if le.get("play") else "")))
+        scripts='<script src="/learn.js?v=7"></script>' + ('<script src="/playground.js?v=1" defer></script>' if le.get("play") else "")))
 
 # Remove pages for lessons that no longer exist
 for f in os.listdir(os.path.join(ROOT, "learn")):

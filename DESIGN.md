@@ -141,3 +141,8 @@ Lessons can have extra click-the-chart exercises in a `drills` list in `data/cou
 - Drag the stop: pointer + arrow keys on the red line. The point is that the loss stays the same and the size changes.
 - Leverage: same % move at 1x / 10x / 30x / 100x.
 - Charts redraw at 420 wide on phones so text stays readable. GoatCounter events: play-ruin, play-stop, play-leverage.
+
+## 60-second version (every lesson)
+- A "In a hurry? 60-second version" button under the lesson title opens 4 swipeable cards: The idea (+ first chart), Picture it (+ second chart), Remember (3 points), Watch out (+ buttons to the quick check or the full lesson).
+- Built by course.py from fields every lesson already has, so new lessons get it for free. Swipe uses CSS scroll-snap; arrows and arrow keys also work. Code in learn.js. GoatCounter: quick-open, quick-done.
+- Idea from Duolingo: take away the textbook feel for people who just want the gist.

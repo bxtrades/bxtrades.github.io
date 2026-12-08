@@ -637,3 +637,25 @@
 .c-play{display:flex;flex-direction:column;gap:.15rem;margin:1.4rem 0 .6rem;padding:1rem 1.1rem;border-radius:var(--radius,16px);border:1px dashed var(--soft-line-strong,rgba(29,28,26,.3));background:var(--card);text-decoration:none;color:var(--ink)}
 .c-play b{font-size:1.05rem}.c-play b::after{content:" →"}
 .c-play span{font-size:.92rem;color:var(--muted)}
+/* 60-second version */
+.qk{margin:.6rem 0 1.6rem}
+.qk-open{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;width:100%;text-align:left;padding:.9rem 1.1rem;border-radius:var(--radius,16px);border:1px solid var(--soft-line,rgba(29,28,26,.14));background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.qk-open b{font-size:1.02rem}.qk-open b::before{content:"⚡ "}.qk-open b::after{content:" ↓";color:var(--muted)}
+.qk.on .qk-open b::after{content:" ↑"}
+.qk-open span{font-size:.9rem;color:var(--muted)}
+.qk-deck{margin-top:.7rem}
+.qk-bar{height:4px;border-radius:4px;background:var(--soft-line,rgba(29,28,26,.12));overflow:hidden;margin-bottom:.7rem}
+.qk-bar i{display:block;height:100%;width:25%;background:var(--accent,#b8902b);transition:width .3s}
+.qk-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0;border-radius:var(--radius,16px);outline-offset:3px}
+.qk-track::-webkit-scrollbar{display:none}
+.qk-card{flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;padding:1.2rem 1.2rem 1.3rem;background:var(--card);border:1px solid var(--soft-line,rgba(29,28,26,.14));border-radius:var(--radius,16px);min-height:300px;display:flex;flex-direction:column;gap:.6rem}
+.qk-card.warn{background:#f6ece4}
+.qk-n{margin:0;font:600 .72rem/1 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.qk-card p{margin:0;font-size:1.02rem;line-height:1.55}
+.qk-big{font-size:1.15rem!important;font-weight:500}
+.qk-ch{margin:.3rem 0 0}.qk-ch svg,.qk-ch img{width:100%;height:auto;max-height:260px;display:block;border-radius:10px}
+.qk-pts{margin:0;padding-left:1.1rem;display:grid;gap:.55rem;font-size:1.02rem;line-height:1.5}
+.qk-end{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto;padding-top:.6rem}
+.qk-nav{display:flex;justify-content:space-between;margin-top:.7rem}
+.qk-nav .btn[disabled]{opacity:.35}
+@media (min-width:900px){.qk{max-width:720px}}

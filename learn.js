@@ -193,3 +193,37 @@
     });
   });
 })();
+
+// 60-second version: swipe or tap through 4 cards
+(function () {
+  var q = document.querySelector(".qk"); if (!q) return;
+  var open = q.querySelector(".qk-open"), deck = q.querySelector(".qk-deck"), track = q.querySelector(".qk-track"),
+      cards = q.querySelectorAll(".qk-card"), next = q.querySelector(".qk-next"), prev = q.querySelector(".qk-prev"), bar = q.querySelector(".qk-bar i");
+  var cur = 0;
+  function ev(n) { try { window.goatcounter && goatcounter.count({ path: n, event: true }); } catch (e) {} }
+  function show(i) {
+    cur = Math.max(0, Math.min(cards.length - 1, i));
+    track.scrollTo({ left: cur * track.clientWidth, behavior: "smooth" });
+  }
+  function sync() {
+    var w = track.clientWidth || 1; cur = Math.round(track.scrollLeft / w);
+    bar.style.width = ((cur + 1) / cards.length * 100) + "%";
+    prev.disabled = cur === 0;
+    next.hidden = cur === cards.length - 1;
+    if (cur === cards.length - 1 && !q.dataset.done) { q.dataset.done = 1; ev("quick-done"); }
+  }
+  open.addEventListener("click", function () {
+    var o = deck.hidden; deck.hidden = !o; open.setAttribute("aria-expanded", o);
+    q.classList.toggle("on", o);
+    if (o) { sync(); ev("quick-open"); cards[0].focus && track.focus(); }
+  });
+  track.tabIndex = 0;
+  track.addEventListener("scroll", function () { clearTimeout(track._t); track._t = setTimeout(sync, 60); });
+  track.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") show(cur + 1); if (e.key === "ArrowLeft") show(cur - 1); });
+  next.addEventListener("click", function () { show(cur + 1); });
+  prev.addEventListener("click", function () { show(cur - 1); });
+  q.querySelector('[data-qk="full"]').addEventListener("click", function () {
+    deck.hidden = true; q.classList.remove("on"); open.setAttribute("aria-expanded", "false");
+    var b = document.querySelector(".l-body"); b && b.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+})();
