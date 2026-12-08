@@ -2,7 +2,7 @@
 Keeps the head, top bar and footer the same as the rest of the site."""
 import html, json
 
-V = {"style": 41, "extras_css": 47, "extras_js": 55, "script": 35, "pages_css": 22}
+V = {"style": 41, "extras_css": 48, "extras_js": 55, "script": 35, "pages_css": 22}
 
 NAV = [("/", "Home", "nav-home"), ("EXPLORE", "", ""), ("/today", "Today", ""), ("/learn/", "Learn", ""),
        ("/tools", "Tools", ""), ("/calendar", "News calendar", ""), ("/community", "Community", "")]
