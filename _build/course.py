@@ -80,6 +80,7 @@ hub_main = f'''  <main class="page course" data-total="{TOTAL}" data-ids="{" ".j
     </div>
     <p class="lts-h mega-h">Pick a level</p>
     {"".join(levels_html)}
+    <a class="c-play" href="/playground" data-goatcounter-click="course-playground"><b>Try the playgrounds</b><span>Slide and drag to see what risk, stops and leverage really do. 2 minutes, no reading.</span></a>
     <p class="small muted c-note">Your progress saves in this browser. Use <b>Sign in</b> at the top if you want it on every device.</p>
   </main>'''
 
@@ -139,6 +140,9 @@ for i, le in enumerate(flat):
             h.append('<div class="l-ex"><p class="l-h" style="margin-top:.2rem">Example</p>' + "".join(f"<p>{esc(x)}</p>" for x in sec["example"]) + "</div>")
         h.append("</section>")
         secs.append("".join(h))
+    # Playgrounds: hands-on toys (playground.js) for lessons where dragging and sliding teaches more than reading
+    PLAY_T = {"ruin": "See what risk does over 100 trades", "stop": "Drag the stop, watch the size", "leverage": "The same move at different leverage"}
+    play_html = "".join(f'<section class="l-sec pgd-sec" id="play-{k}"><h2>Play with it: {PLAY_T[k]}</h2><div class="pgd" data-pg="{k}"></div></section>' for k in le.get("play", []))
     steps_html = ('<section class="l-sec" id="step-by-step"><h2>Step by step</h2><ol class="l-steps">' + "".join(f"<li>{esc(x)}</li>" for x in le["steps"]) + "</ol></section>") if le.get("steps") else ""
     words_html = ('<section class="l-sec"><h2>Key words</h2><div class="l-words">' + "".join(f"<div><b>{esc(w)}</b><span>{esc(d)}</span></div>" for w, d in le["words"]) + "</div></section>") if le.get("words") else ""
     if le.get("video"):
@@ -173,7 +177,7 @@ for i, le in enumerate(flat):
     </section>''')
     drill_html = "\n    ".join(parts)
     # "In this lesson": a contents list in the side column on computers (like the docs on Stripe's site)
-    toc_items = [(i_, t_) for i_, t_ in toc] + ([("step-by-step", "Step by step")] if le.get("steps") else [])
+    toc_items = [(i_, t_) for i_, t_ in toc] + ([("step-by-step", "Step by step")] if le.get("steps") else []) + [(f"play-{k}", "Play with it") for k in le.get("play", [])[:1]]
     toc_items += ([("dr-h0", "Try it yourself")] if all_dr else []) + [("qz-h", "Quick check")]
     toc_html = ('<nav class="l-toc" aria-label="In this lesson"><p>In this lesson</p><ol>' + "".join(f'<li><a href="#{i_}">{esc(t_)}</a></li>' for i_, t_ in toc_items) + "</ol></nav>")
     why_html = f'<p class="l-why"><b>Why it matters.</b> {esc(le["why"])}</p>' if le.get("why") else ""
@@ -206,6 +210,7 @@ for i, le in enumerate(flat):
         {pic}
         {"".join(secs)}
         {steps_html}
+        {play_html}
         <div class="l-box warn"><p class="l-h">Watch out</p><p>{esc(le["mistake"])}</p></div>
         {words_html}
         <div class="l-recap"><p class="l-h">Remember</p><ul>{pts}</ul></div>
@@ -226,7 +231,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        scripts='<script src="/learn.js?v=6"></script>'))
+        scripts='<script src="/learn.js?v=6"></script>' + ('<script src="/playground.js?v=1" defer></script>' if le.get("play") else "")))
 
 # Remove pages for lessons that no longer exist
 for f in os.listdir(os.path.join(ROOT, "learn")):

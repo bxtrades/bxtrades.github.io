@@ -134,3 +134,10 @@ Lessons can have extra click-the-chart exercises in a `drills` list in `data/cou
 - **Tool colours**: one soft colour per tool, in site-extras.js. Only used for a 3px line under the top bar on that tool's pages and small square marks on Tools tiles and in the Explore menu. Nothing else changes colour.
 - **Scroll-story**: `_build/story.py` writes the "How a trade works" section into index.html between the story markers (four drawings of one chart, wide and phone versions).
 - **Small touches**: a short vibration on right answers (Android), the risk calculator's size counts up, confetti on level-up and passing a level test, and the lesson "done" message pops in. All are switched off for people who ask their device for reduced motion.
+
+## Playgrounds (/playground, plus inside 5 lessons)
+- playground.js mounts `.pgd[data-pg="ruin|stop|leverage"]`. Lessons opt in with `"play": [...]` in data/course.json; course.py adds a "Play with it" section and loads the script only on those lessons.
+- Risk of ruin: 20 traders × 100 trades, log scale (halving and doubling look the same size). Seeded RNG so moving a slider changes the rules, not the luck. "Lost half" = fell 50% from its own peak. The note is written from the actual result, never a canned claim.
+- Drag the stop: pointer + arrow keys on the red line. The point is that the loss stays the same and the size changes.
+- Leverage: same % move at 1x / 10x / 30x / 100x.
+- Charts redraw at 420 wide on phones so text stays readable. GoatCounter events: play-ruin, play-stop, play-leverage.

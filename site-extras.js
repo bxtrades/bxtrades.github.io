@@ -97,7 +97,7 @@
   if (exp) {
     var COLS = [
       ["You", [["/progress", "My progress"], ["/league", "Weekly league"], ["/review", "Review my mistakes"], ["/certificate", "Course certificate"]]],
-      ["Start here", [["/quiz", "What kind of trader are you?"], ["/today", "Today's market brief"], ["/learn/", "Free course"], ["/glossary", "Glossary"], ["/cheatsheet", "Cheat sheet"]]],
+      ["Start here", [["/quiz", "What kind of trader are you?"], ["/today", "Today's market brief"], ["/learn/", "Free course"], ["/playground", "Playgrounds"], ["/glossary", "Glossary"], ["/cheatsheet", "Cheat sheet"]]],
       ["Plan a trade", [["/plan", "Trading plan builder"], ["/risk", "Risk calculator"], ["/calendar", "News calendar"], ["/sessions", "Session clock"], ["/templates", "Free templates"]]],
       ["Practise and review", [["/replay", "Replay simulator"], ["/clash", "Candle Clash"], ["/journal", "Trade journal"], ["/backtests", "Backtest examples"]]],
       ["Prop firm evals", [["/tracker", "Eval tracker"], ["/prop-calculator", "Prop firm calculator"], ["/simulator", "Pass simulator"]]],
@@ -1121,7 +1121,7 @@ window.BX_PATHS = {
 (function () {
   var C = { "/journal": "#3f8f63", "/risk": "#c39a2c", "/calendar": "#4f7aa8", "/clash": "#b8574a", "/replay": "#7b62a6", "/plan": "#3a8a8a",
     "/sessions": "#c27a3a", "/tracker": "#9a6a8a", "/prop-calculator": "#9a6a8a", "/simulator": "#9a6a8a", "/templates": "#8a7a52",
-    "/learn": "#5a6fae", "/glossary": "#6f7680", "/cheatsheet": "#6f7680", "/today": "#c39a2c", "/review": "#5a6fae", "/league": "#b38f0f", "/progress": "#3f8f63" };
+    "/learn": "#5a6fae", "/playground": "#5a6fae", "/glossary": "#6f7680", "/cheatsheet": "#6f7680", "/today": "#c39a2c", "/review": "#5a6fae", "/league": "#b38f0f", "/progress": "#3f8f63" };
   function key(h) { if (!h) return ""; h = h.replace(/\.html$/, "").replace(/[#?].*$/, ""); if (/^\/learn\//.test(h)) return "/learn"; return h.replace(/\/$/, ""); }
   var me = key(location.pathname);
   if (C[me]) { document.documentElement.style.setProperty("--tool", C[me]); document.body.classList.add("has-tool"); }

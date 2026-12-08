@@ -8,7 +8,7 @@ esc = lambda s: _html.escape(str(s), quote=True)  # noqa: E731
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = json.load(open(os.path.join(ROOT, "data/course.json"), encoding="utf-8"))
-V = {"review": 2, "certificate": 1, "plan": 1, "league": 1, "progress": 2, "templates": 1}
+V = {"review": 2, "certificate": 1, "plan": 1, "league": 1, "progress": 2, "templates": 1, "playground": 1}
 
 def wrap(inner, cls="tst"):
     return f'''  <main class="page {cls}" id="main">
@@ -97,4 +97,26 @@ open(os.path.join(ROOT, "templates.html"), "w", encoding="utf-8").write(page(
     </div>
     <p class="tp-more">Rather keep it all online? The <a href="/journal">free journal</a> does everything the spreadsheet does, plus screenshots, a calendar and share cards.</p>''', cls="tpl"),
     current="/tools", crumbs=[("Home", "/"), ("Tools", "/tools"), ("Templates", "/templates")]))
-print("review.html, certificate.html, plan.html, league.html, progress.html, templates.html written")
+# Playgrounds
+open(os.path.join(ROOT, "playground.html"), "w", encoding="utf-8").write(page(
+    "/playground", "Trading playgrounds: see risk, stops and leverage in action | BXTrades",
+    "Free interactive trading playgrounds: watch 20 traders take 100 trades at different risk levels, drag a stop loss to see position size change, and compare leverage side by side.",
+    wrap('''    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">Playgrounds</li></ol></nav>
+    <p class="kicker">Free · learn by playing</p>
+    <h1 class="page-title">Trading playgrounds</h1>
+    <p class="lead">Three things every trader should see, not just read. Slide, drag and watch what happens.</p>
+    <h2 class="pgp-h">1. What risk does over 100 trades</h2>
+    <p>Twenty traders with exactly the same skill. The only thing you change is how much they risk.</p>
+    <div class="pgd" data-pg="ruin"></div>
+    <p class="pgp-more">From the lessons <a href="/learn/risk-to-reward">Risk to reward</a> and <a href="/learn/losing-streaks">Losing streaks</a>.</p>
+    <h2 class="pgp-h">2. Drag the stop, watch the size</h2>
+    <p>Your loss is set by your risk. Your stop only decides how big you trade.</p>
+    <div class="pgd" data-pg="stop"></div>
+    <p class="pgp-more">From the lessons <a href="/learn/position-sizing">Position sizing</a> and <a href="/learn/stop-loss-placement">Stop loss placement</a>. Size a real trade with the <a href="/risk">risk calculator</a>.</p>
+    <h2 class="pgp-h">3. The same move at different leverage</h2>
+    <p>One ordinary price move. Four very different outcomes.</p>
+    <div class="pgd" data-pg="leverage"></div>
+    <p class="pgp-more">From the lesson <a href="/learn/leverage">Leverage</a>.</p>''', cls="pgp"),
+    current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), ("Playgrounds", "/playground")],
+    scripts=f'<script src="/playground.js?v={V["playground"]}" defer></script>'))
+print("review.html, certificate.html, plan.html, league.html, progress.html, templates.html, playground.html written")

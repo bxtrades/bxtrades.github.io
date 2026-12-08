@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trading playgrounds: see risk, stops and leverage in action | BXTrades</title>
+  <meta name="description" content="Free interactive trading playgrounds: watch 20 traders take 100 trades at different risk levels, drag a stop loss to see position size change, and compare leverage side by side.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BXTrades">
+  <meta property="og:title" content="Trading playgrounds: see risk, stops and leverage in action | BXTrades">
+  <meta property="og:description" content="Free interactive trading playgrounds: watch 20 traders take 100 trades at different risk levels, drag a stop loss to see position size change, and compare leverage side by side.">
+  <meta property="og:image" content="https://bxtrades.com/images/og-home.jpg">
+  <meta property="og:url" content="https://bxtrades.com/playground">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bxtrades.com/images/og-home.jpg">
+  <link rel="icon" href="/images/bx-icon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/images/bx-icon-48.png?v=2" sizes="48x48" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=41">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BXTrades">
+  <script>try{var t=localStorage.getItem("bxt-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <script>window.goatcounter={referrer:function(){var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}</script>
+  <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <link rel="canonical" href="https://bxtrades.com/playground">
+  <link rel="stylesheet" href="/site-extras.css?v=43">
+  <link rel="stylesheet" href="/pages.css?v=20">
+  <script src="/site-extras.js?v=52" defer></script>
+  <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Free course", "item": "https://bxtrades.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "Playgrounds", "item": "https://bxtrades.com/playground"}]}</script>
+  
+</head>
+<body id="top" class="subpage">
+  <!-- ===== TOP BAR (same on every page) ===== -->
+  <div class="topbar">
+    <header class="bar">
+      <a href="/" class="logo"><img src="/images/logo-bx.png" alt="" width="36" height="36">BXTrades <span>by Boris</span></a>
+      <nav class="links" aria-label="Main">
+        <a href="/" class="nav-home">Home</a>
+        <button class="nav-explore" type="button" aria-expanded="false" aria-controls="mega">Explore <span aria-hidden="true">▾</span></button>
+        <a href="/today">Today</a>
+        <a href="/learn/" aria-current="page">Learn</a>
+        <a href="/tools">Tools</a>
+        <a href="/calendar">News calendar</a>
+        <a href="/community">Community</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Switch dark mode" title="Dark / light mode" onclick="(function(){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('bxt-theme',d)}catch(e){}document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=d==='dark'?'#161719':'#f3efe6'});window.dispatchEvent(new Event('themechange'))})()"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <button class="menu-btn" aria-label="Open menu" onclick="document.body.classList.toggle('menu-open')">Menu</button>
+    </header>
+  </div>
+
+  <main class="page pgp" id="main">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">Playgrounds</li></ol></nav>
+    <p class="kicker">Free · learn by playing</p>
+    <h1 class="page-title">Trading playgrounds</h1>
+    <p class="lead">Three things every trader should see, not just read. Slide, drag and watch what happens.</p>
+    <h2 class="pgp-h">1. What risk does over 100 trades</h2>
+    <p>Twenty traders with exactly the same skill. The only thing you change is how much they risk.</p>
+    <div class="pgd" data-pg="ruin"></div>
+    <p class="pgp-more">From the lessons <a href="/learn/risk-to-reward">Risk to reward</a> and <a href="/learn/losing-streaks">Losing streaks</a>.</p>
+    <h2 class="pgp-h">2. Drag the stop, watch the size</h2>
+    <p>Your loss is set by your risk. Your stop only decides how big you trade.</p>
+    <div class="pgd" data-pg="stop"></div>
+    <p class="pgp-more">From the lessons <a href="/learn/position-sizing">Position sizing</a> and <a href="/learn/stop-loss-placement">Stop loss placement</a>. Size a real trade with the <a href="/risk">risk calculator</a>.</p>
+    <h2 class="pgp-h">3. The same move at different leverage</h2>
+    <p>One ordinary price move. Four very different outcomes.</p>
+    <div class="pgd" data-pg="leverage"></div>
+    <p class="pgp-more">From the lesson <a href="/learn/leverage">Leverage</a>.</p>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-links">
+      <a href="https://www.tiktok.com/@bxtrades_" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">Discord</a>
+      <a href="/today">Today</a>
+      <a href="/learn/">Free course</a>
+      <a href="/risk">Risk calculator</a>
+      <a href="/journal">Backtest journal</a>
+      <a href="/replay">Replay simulator</a>
+      <a href="/sessions">Session clock</a>
+      <a href="/calendar">News calendar</a>
+      <a href="/tracker">Eval tracker</a>
+      <a href="/glossary">Glossary</a>
+      <a href="/cheatsheet">Cheat sheet</a>
+      <a href="/clash">Candle Clash</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p class="not-broker"><strong>Not a broker.</strong> BXTrades is my personal education page. I'm not a broker or investment firm, I never manage anyone's money, and I'll never DM you asking you to invest.</p>
+    <p class="disclaimer"><strong>Disclaimer:</strong> All content on this site is for educational and entertainment purposes only and is not financial advice. I am not a financial adviser. Trading carries a high risk of loss and is not suitable for everyone.</p>
+    <p class="mono small">© <span id="year"></span> BXTrades</p>
+  </footer>
+
+  <script src="/script.js?v=35"></script>
+  <script src="/playground.js?v=1" defer></script>
+</body>
+</html>

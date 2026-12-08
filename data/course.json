@@ -15704,6 +15704,9 @@
        "hint": "Measure entry to stop, then go 2 times that distance the other way.",
        "explain": "The stop is 1.5 away, so a 1:2 target is 3 away on the other side."
       }
+     ],
+     "play": [
+      "ruin"
      ]
     },
     {
@@ -16020,6 +16023,9 @@
        "hint": "Your idea is wrong if price goes back past the sweep. Go a little beyond it.",
        "explain": "Just past the sweep, with a small buffer."
       }
+     ],
+     "play": [
+      "stop"
      ]
     },
     {
@@ -16599,6 +16605,9 @@
        "hint": "Your idea is wrong if price goes back past the sweep. Go a little beyond it.",
        "explain": "Just past the sweep, with a small buffer."
       }
+     ],
+     "play": [
+      "stop"
      ]
     },
     {
@@ -17042,7 +17051,10 @@
       "answer": 2,
       "hint": "Multiply your money by the leverage.",
       "explain": "£200 × 50 = £10,000. A 1% move against that position costs £100: half your money."
-     }
+     },
+     "play": [
+      "leverage"
+     ]
     },
     {
      "id": "prop-firms-vs-live",
@@ -18267,7 +18279,10 @@
       "answer": 0,
       "hint": "How often do streaks like this happen at that win rate?",
       "explain": "At a 45% win rate, six losses in a row is common over a few dozen trades. If you followed your rules, keep going at the same size and review after more trades."
-     }
+     },
+     "play": [
+      "ruin"
+     ]
     },
     {
      "id": "a-daily-routine",
