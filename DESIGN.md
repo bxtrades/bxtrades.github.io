@@ -171,3 +171,8 @@ Lessons can have extra click-the-chart exercises in a `drills` list in `data/cou
 - Trading plan: every box has a label for screen readers.
 - Glossary cards (images/glossary) recoloured from near-black to cream (one-off pixel remap; script in this commit message's session: dark→cream, light→ink, bright colours deeper, see-through fills → light tints).
 - BUG FIXED: the risk calculator's count-up (site-extras.js "Small touches") read its own first animation frame back as a new result and stopped there, so the big number showed 0.00 or the previous size. It now ignores numbers it wrote itself. Lesson: any MutationObserver that writes to what it watches must ignore its own writes (takeRecords, or compare with the last text written).
+
+## Phone-only polish (Dec 2026)
+- Tools page (≤700px): screenshots replaced by line icons in each tool's colour (.tl-ic, icons in site-extras.js IC map). Computers keep the screenshots.
+- Course page (≤700px): lesson rows are a grid: number | title (full width) | tick, with mastery dots and the ▶ video mark on a second line; descriptions clamp to 2 lines.
+- Fixed: `.section > header` is sticky on desktop (old two-column layout); `.section.stack` headers are now position:static so they scroll away.

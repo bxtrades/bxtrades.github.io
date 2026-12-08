@@ -934,6 +934,31 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
   document.querySelectorAll(".tl li > a[href], #mega .mega-col a[href]").forEach(function (a) {
     var c = C[key(a.getAttribute("href"))]; if (c) { a.style.setProperty("--tool", c); a.classList.add("tool-mark"); }
   });
+  // Tools page on phones: a clear icon in the tool's colour instead of a tiny screenshot (computers keep the screenshot)
+  var IC = {
+    "/today": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+    "/learn": '<path d="M2.5 5.5c3-1.3 6.3-1.3 9.5.5 3.2-1.8 6.5-1.8 9.5-.5v13c-3-1.3-6.3-1.3-9.5.5-3.2-1.8-6.5-1.8-9.5-.5z"/><path d="M12 6v13"/>',
+    "/plan": '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 12l2.2 2.2 4.8-4.7"/>',
+    "/risk": '<path d="M12 3v18M5 21h14M4 8h16"/><path d="M4 8l-2.5 6a3 3 0 0 0 5 0zM20 8l-2.5 6a3 3 0 0 0 5 0z"/>',
+    "/calendar": '<rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/>',
+    "/sessions": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+    "/replay": '<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6M3 3v4.5h4.5"/><path d="M10 9v6l5-3z" fill="currentColor"/>',
+    "/clash": '<path d="M7 3v3M7 15v6M17 3v5M17 17v4"/><rect x="4.5" y="6" width="5" height="9" rx="1"/><rect x="14.5" y="8" width="5" height="9" rx="1"/>',
+    "/journal": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4M12 16h3"/>',
+    "/templates": '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+    "/tracker": '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    "/prop-calculator": '<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8.5 11h1M11.5 11h1M14.5 11h1M8.5 14.5h1M11.5 14.5h1M14.5 14.5h1M8.5 18h1M11.5 18h1M14.5 18h1"/>',
+    "/simulator": '<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/>',
+    "/glossary": '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
+    "/cheatsheet": '<path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5M9 12h6M9 15.5h6M9 19h4"/>',
+    "/playground": '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="var(--card,#fbf9f4)"/><circle cx="15" cy="12" r="2" fill="var(--card,#fbf9f4)"/><circle cx="7" cy="18" r="2" fill="var(--card,#fbf9f4)"/>'
+  };
+  document.querySelectorAll(".tl li > a[href]").forEach(function (a) {
+    var k = key(a.getAttribute("href")), ic = IC[k]; if (!ic || a.querySelector(".tl-ic")) return;
+    var s = document.createElement("span"); s.className = "tl-ic"; s.setAttribute("aria-hidden", "true");
+    s.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + ic + "</svg>";
+    a.insertBefore(s, a.firstChild);
+  });
 })();
 
 // ----- Small touches: a tiny buzz on right answers (Android), numbers that count up, a burst of confetti on big moments -----

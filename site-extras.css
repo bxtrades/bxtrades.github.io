@@ -397,7 +397,7 @@ footer.site-ft{max-width:1100px;margin:0 auto;padding:0 20px;border-top:0}
 /* Older two-column pages (Tools, Videos, Community, Backtests) now start like every other page:
    breadcrumb, small label, big title, one-line intro, then the content full width */
 .section.stack{display:block;padding-top:2rem;border-top:0}
-.section.stack>header{margin-bottom:2rem}
+.section.stack>header{margin-bottom:2rem;position:static!important}
 .section.stack>header .lead{margin:0;max-width:40rem;font-size:1.1rem;color:var(--body-ink)}
 @media(max-width:760px){.section.stack{padding-top:1.5rem}}
 
@@ -436,3 +436,13 @@ footer.site-ft{max-width:1100px;margin:0 auto;padding:0 20px;border-top:0}
 
 /* Dark mode: soften the cream diagram cards so they don't glare */
 :root[data-theme="dark"] .gloss-fig,:root[data-theme="dark"] .l-pic img,:root[data-theme="dark"] .qk-ch img{filter:brightness(.82) contrast(1.05);border-radius:10px}
+
+/* Tools page on phones: icon in the tool's colour instead of a tiny screenshot. Computers keep the screenshot. */
+.tl-ic{display:none}
+@media(max-width:700px){
+  .tl li > a > img{display:none}
+  .tl li > a > .tl-ic{color:var(--tool,var(--ink))!important}
+  .tl-ic{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:12px;color:var(--tool,var(--ink));background:color-mix(in srgb,var(--tool,#888) 13%,var(--card,#fbf9f4));border:1px solid color-mix(in srgb,var(--tool,#888) 22%,transparent)}
+  .tl li > a.tool-mark b::before{display:none}
+}
+@media(min-width:701px){.tl li > a > .tl-ic{display:none!important}}
