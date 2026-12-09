@@ -347,6 +347,9 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
   .callbar{padding:.4rem;gap:.4rem}
   .callbar button{padding:.55rem;font-size:1rem}
 }
+
+.tools .del{color:var(--down);border-color:var(--down)}
+@media (max-width:700px){.tools:has(#delBtn:not([hidden])) #clearBtn{display:none}}
 </style>
   <link rel="stylesheet" href="/site-extras.css?v=50">
   <script src="/site-extras.js?v=57" defer></script>
@@ -422,6 +425,7 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
       <button data-tool="measure" aria-pressed="false" title="Measure: drag to see points, %, candles and $ per contract" aria-label="Measure">📏<span class="lbl"> Measure</span></button>
       <button id="undoBtn" disabled title="Undo the last drawing" aria-label="Undo">↶<span class="lbl"> Undo</span></button>
       <button id="clearBtn" disabled title="Clear all drawings" aria-label="Clear drawings">✕<span class="lbl"> Clear</span></button>
+      <button id="delBtn" hidden title="Delete the selected drawing (Backspace or Delete key)" aria-label="Delete selected drawing" class="del">🗑<span class="lbl"> Delete</span></button>
       <span class="tools-gap"></span>
       <span class="zoom" role="group" aria-label="Zoom">
         <button id="zoomOut" title="Zoom out (or pinch / Ctrl + scroll)" aria-label="Zoom out">−</button>
@@ -585,7 +589,7 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
     <p>Difficulty changes how many candles are hidden: 10, 20 or 40. The daily chart is always normal, so the leaderboard stays fair.</p>
     <p>To get on the leaderboard, pick a name after your first daily call. No account or sign-up needed: your name and streak are remembered on this device.</p>
     <p>The game plays short sounds when you lock in, as candles reveal and when you win or lose, and vibrates on phones that support it. Use the Sound button at the top to turn both off.</p>
-    <p>Move around the chart like on TradingView: drag sideways to scroll back to earlier candles, pinch (or Ctrl + scroll, or the + and − buttons) to zoom, and hover or press and hold to see a candle's open, high, low and close. Drag the price scale on the right up or down to stretch or squash prices (press Auto to fit them again), and drag the time scale along the bottom to zoom. Double-tap, double-click or press ⟲ to get back to the normal view. Drawing tools: Level, Trend line, Zone, Fib (drag from one swing to the other) and Measure (shows the move in points, %, candles and dollars per NQ and MNQ). Scrolling back only shows candles from before the chart starts, so it never gives the answer away.</p>
+    <p>Move around the chart like on TradingView: drag sideways to scroll back to earlier candles, pinch (or Ctrl + scroll, or the + and − buttons) to zoom, and hover or press and hold to see a candle's open, high, low and close. Drag the price scale on the right up or down to stretch or squash prices (press Auto to fit them again), and drag the time scale along the bottom to zoom. Double-tap, double-click or press ⟲ to get back to the normal view. Drawing tools: Level, Trend line, Zone, Fib (drag from one swing to the other) and Measure (shows the move in points, %, candles and dollars per NQ and MNQ). Click or tap a drawing to select it: drag to move it, press Backspace or Delete (or the 🗑 button on phones) to remove it, or Esc to deselect. Scrolling back only shows candles from before the chart starts, so it never gives the answer away.</p>
     <p>After the reveal, use the replay controls under the chart to watch the hidden candles again one at a time. Press Play, step with Back and Next, or use the left and right arrow keys.</p>
     <p>Use the drawing tools to mark levels, trend lines and zones before you call it. Your drawings clear when a new chart loads.</p>
     <p>Turn on the range midpoint to see the middle of the visible high-to-low range. Price above it is in the upper half (premium), and price below it is in the lower half (discount).</p>
@@ -740,7 +744,7 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
   function sessionOf(nyMin){ for (var i = 0; i < SESSIONS.length; i++){ if (nyMin >= SESSIONS[i].from && nyMin < SESSIONS[i].to) return i; } return -1; }
 
   // ---------- drawing tools state ----------
-  var tool = "none", drawings = [], drag = null, L = null;
+  var tool = "none", drawings = [], drag = null, L = null, sel = -1;
   var sessBox = $("sess"), volBox = $("vol");
 
   // ---------- drawing ----------
@@ -935,8 +939,9 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
     var all = drawings.slice(); if (drag && drag.shape) all.push(drag.shape);
     ctx.save();
     ctx.beginPath(); ctx.rect(padL, padT, plotW, plotH); ctx.clip();
-    all.forEach(function(d){
-      ctx.strokeStyle = C.draw; ctx.fillStyle = C.draw; ctx.lineWidth = 2; ctx.setLineDash([]);
+    all.forEach(function(d, di){
+      var isSel = di === sel && d === drawings[di];
+      ctx.strokeStyle = C.draw; ctx.fillStyle = C.draw; ctx.lineWidth = isSel ? 3 : 2; ctx.setLineDash([]);
       if (d.t === "level"){
         var ly = Math.round(y(d.p)) + 0.5;
         ctx.beginPath(); ctx.moveTo(padL, ly); ctx.lineTo(padL + plotW, ly); ctx.stroke();
@@ -977,8 +982,14 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
         var zx = dx(Math.min(d.i1, d.i2)), zw = Math.abs(d.i2 - d.i1) * step;
         var zy = y(Math.max(d.p1, d.p2)), zh = Math.abs(y(d.p1) - y(d.p2));
         ctx.globalAlpha = 0.16; ctx.fillRect(zx, zy, zw, zh);
-        ctx.globalAlpha = 0.9; ctx.lineWidth = 1.5; ctx.strokeRect(zx, zy, zw, zh);
+        ctx.globalAlpha = 0.9; ctx.lineWidth = isSel ? 2.5 : 1.5; ctx.strokeRect(zx, zy, zw, zh);
         ctx.globalAlpha = 1;
+      }
+      if (isSel){
+        // square handles show what's selected
+        var hs = d.t === "level" ? [[padL + plotW * 0.15, y(d.p)], [padL + plotW * 0.85, y(d.p)]] : [[dx(d.i1), y(d.p1)], [dx(d.i2), y(d.p2)]];
+        ctx.lineWidth = 2; ctx.strokeStyle = C.draw; ctx.fillStyle = C.surface;
+        hs.forEach(function(h){ ctx.fillRect(h[0] - 4.5, h[1] - 4.5, 9, 9); ctx.strokeRect(h[0] - 4.5, h[1] - 4.5, 9, 9); });
       }
     });
     ctx.restore();
@@ -1029,10 +1040,12 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
     document.querySelectorAll("[data-tool]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.tool === tool); });
     cv.classList.toggle("drawing", tool !== "none");
   }
-  function updateToolButtons(){ $("undoBtn").disabled = !drawings.length; $("clearBtn").disabled = !drawings.length; }
+  function updateToolButtons(){ if (sel >= drawings.length) sel = -1; $("undoBtn").disabled = !drawings.length; $("clearBtn").disabled = !drawings.length; $("delBtn").hidden = sel < 0; }
+  function deleteSelected(){ if (sel < 0) return; drawings.splice(sel, 1); sel = -1; updateToolButtons(); draw(); }
   document.querySelectorAll("[data-tool]").forEach(function(b){ b.addEventListener("click", function(){ setTool(b.dataset.tool); }); });
   $("undoBtn").addEventListener("click", function(){ drawings.pop(); updateToolButtons(); draw(); });
-  $("clearBtn").addEventListener("click", function(){ drawings = []; updateToolButtons(); draw(); });
+  $("clearBtn").addEventListener("click", function(){ drawings = []; sel = -1; updateToolButtons(); draw(); });
+  $("delBtn").addEventListener("click", deleteSelected);
   function yOf(p){ return L.padT + (L.hi - p) / (L.hi - L.lo) * L.plotH; }
   function nearTradeLine(e){
     if (!L || !tradeEditable()) return null;
@@ -1052,7 +1065,7 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
     }
     var pt = toChart(e); if (!pt) return;
     e.preventDefault();
-    if (tool === "level"){ drawings.push({ t:"level", p:pt.p }); updateToolButtons(); draw(); return; }
+    if (tool === "level"){ drawings.push({ t:"level", p:pt.p }); sel = drawings.length - 1; updateToolButtons(); draw(); return; }
     try { cv.setPointerCapture(e.pointerId); } catch (err) {}
     drag = { start:pt, shape:{ t:tool, i1:pt.i, p1:pt.p, i2:pt.i, p2:pt.p } };
   });
@@ -1073,7 +1086,7 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
     if (tradeDrag){ tradeDrag = null; draw(); return; }
     if (!drag) return;
     var s = drag.shape; drag = null;
-    if (Math.abs(s.i2 - s.i1) > 0.5 || Math.abs(s.p2 - s.p1) > 0.0001 * Math.abs(s.p1)) drawings.push(s);
+    if (Math.abs(s.i2 - s.i1) > 0.5 || Math.abs(s.p2 - s.p1) > 0.0001 * Math.abs(s.p1)){ drawings.push(s); sel = drawings.length - 1; }
     updateToolButtons(); draw();
   }
   cv.addEventListener("pointerup", endDrag);
@@ -1094,6 +1107,33 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
     vEnd = gAt - frac * vCount + vCount; clampView(); sched();
   }
   function busy(){ return tool !== "none" || tradeDrag; }
+  // Which drawing is under the pointer? (top-most first)
+  function hitDrawing(p, touch){
+    if (!L) return -1;
+    var tol = touch ? 14 : 7;
+    function X(i){ return L.padL + (i + OFF - L.vStart) * L.step; }
+    function Y(v){ return L.padT + (L.hi - v) / (L.hi - L.lo) * L.plotH; }
+    function seg(ax, ay, bx, by){ var vx = bx - ax, vy = by - ay, l2 = vx * vx + vy * vy || 1, t = Math.max(0, Math.min(1, ((p.x - ax) * vx + (p.y - ay) * vy) / l2)); return Math.hypot(p.x - (ax + t * vx), p.y - (ay + t * vy)); }
+    if (p.x < L.padL || p.x > L.padL + L.plotW) return -1;
+    for (var k = drawings.length - 1; k >= 0; k--){
+      var d = drawings[k];
+      if (d.t === "level"){ if (Math.abs(p.y - Y(d.p)) <= tol) return k; continue; }
+      var x1 = X(d.i1), y1 = Y(d.p1), x2 = X(d.i2), y2 = Y(d.p2);
+      if (d.t === "trend"){ if (seg(x1, y1, x2, y2) <= tol) return k; continue; }
+      if (d.t === "zone" || d.t === "measure"){
+        if (p.x >= Math.min(x1, x2) - tol && p.x <= Math.max(x1, x2) + tol && p.y >= Math.min(y1, y2) - tol && p.y <= Math.max(y1, y2) + tol) return k;
+        continue;
+      }
+      if (d.t === "fib"){
+        if (p.x >= Math.min(x1, x2) - tol){
+          var R = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1];
+          for (var r = 0; r < R.length; r++){ if (Math.abs(p.y - Y(d.p2 + (d.p1 - d.p2) * R[r])) <= tol) return k; }
+        }
+        if (seg(x1, y1, x2, y2) <= tol) return k;
+      }
+    }
+    return -1;
+  }
   cv.addEventListener("pointerdown", function(e){
     if (busy() || nearTradeLine(e)) return;
     ptrs[e.pointerId] = local(e);
@@ -1106,6 +1146,15 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
       return;
     }
     var p0 = ptrs[e.pointerId];
+    // clicked a drawing: select it, and dragging moves it
+    var hitK = hitDrawing(p0, e.pointerType !== "mouse");
+    if (hitK >= 0){
+      sel = hitK; updateToolButtons(); xh = null;
+      var d0 = drawings[hitK];
+      pan = { x0:p0.x, y0:p0.y, moved:false, t0:Date.now(), touch:e.pointerType !== "mouse", move:hitK, orig:JSON.parse(JSON.stringify(d0)) };
+      cv.style.cursor = "move"; sched(); return;
+    }
+    if (sel >= 0){ sel = -1; updateToolButtons(); sched(); }
     pan = { x0:p0.x, y0:p0.y, end0:vEnd, moved:false, t0:Date.now(), touch:e.pointerType !== "mouse", man0:yMan ? { lo:yMan.lo, hi:yMan.hi } : null };
     if (pan.touch){
       clearTimeout(hold);
@@ -1123,6 +1172,14 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
     if (pan && ptrs[e.pointerId]){
       ptrs[e.pointerId] = p;
       if (pan.cross){ xh = p; sched(); return; }
+      if (pan.move != null && L){
+        if (!pan.moved && Math.abs(p.x - pan.x0) + Math.abs(p.y - pan.y0) > 4) pan.moved = true;
+        if (pan.moved){
+          var o = pan.orig, d = drawings[pan.move], di = (p.x - pan.x0) / L.step, dp = -(p.y - pan.y0) / L.plotH * (L.hi - L.lo);
+          if (d){ if (d.t === "level") d.p = o.p + dp; else { d.i1 = o.i1 + di; d.i2 = o.i2 + di; d.p1 = o.p1 + dp; d.p2 = o.p2 + dp; } sched(); }
+        }
+        return;
+      }
       if (!pan.moved && Math.abs(p.x - pan.x0) + Math.abs(p.y - pan.y0) > 6){ pan.moved = true; clearTimeout(hold); }
       if (pan.moved && L){
         vEnd = pan.end0 - (p.x - pan.x0) / L.step; clampView();
@@ -1131,7 +1188,10 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
       }
       return;
     }
-    if (e.pointerType === "mouse" && !busy()){ xh = p; cv.style.cursor = nearTradeLine(e) ? "ns-resize" : "crosshair"; sched(); }
+    if (e.pointerType === "mouse" && !busy()){
+      var over = hitDrawing(p, false) >= 0;
+      xh = over ? null : p; cv.style.cursor = nearTradeLine(e) ? "ns-resize" : over ? "move" : "crosshair"; sched();
+    }
   });
   function navEnd(e){
     var was = pan; delete ptrs[e.pointerId];
@@ -1140,6 +1200,7 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
     pan = null;
     if (!was) return;
     if (was.cross){ xh = null; sched(); return; }
+    if (was.move != null){ cv.style.cursor = ""; return; }
     // double-tap (phones) resets the view
     if (was.touch && !was.moved && Date.now() - was.t0 < 250){
       if (Date.now() - lastTap < 320){ lastTap = 0; resetView(); sched(); }
@@ -1183,7 +1244,7 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
     axX.addEventListener("dblclick", function(){ vCount = N; vEnd = OFF + N; clampView(); sched(); });
     $("autoY").addEventListener("click", function(){ yMan = null; sched(); });
   })();
-  function resetDrawings(){ drawings = []; drag = null; updateToolButtons(); }
+  function resetDrawings(){ drawings = []; drag = null; sel = -1; updateToolButtons(); }
 
   // ---------- game flow ----------
   function outcome(){
@@ -1782,7 +1843,9 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
   $("gameSel").addEventListener("change", function(){ if (mode === "practice" && !timer) startPractice(); });
   $("diffSel").addEventListener("change", function(){ if (mode === "practice" && !timer) startPractice(); });
   document.addEventListener("keydown", function(e){
-    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT" || e.target.isContentEditable)) return;
+    if (sel >= 0 && (e.key === "Backspace" || e.key === "Delete")){ e.preventDefault(); deleteSelected(); return; }
+    if (e.key === "Escape"){ if (sel >= 0){ sel = -1; updateToolButtons(); draw(); } if (tool !== "none") setTool(tool); return; }
     if (finished && !timer){
       if (e.key === "ArrowLeft"){ e.preventDefault(); rpStop(); rpSet(revealed - 1); return; }
       if (e.key === "ArrowRight"){ e.preventDefault(); rpStop(); rpSet(revealed + 1); return; }
