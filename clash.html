@@ -322,6 +322,31 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
 /* stats as a tidy 2 × 2 box (phones, and the side column on computers) */
 @media (max-width:520px){.stats .stat:nth-child(2){border-right:0}.stats .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 @media (min-width:1000px){.cl-side .stats .stat:nth-child(2){border-right:0}.cl-side .stats .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.cl-side .stats .stat{border-radius:0}}
+
+/* axis grab areas, Auto button, phone call bar */
+.ax{position:absolute;z-index:3;touch-action:none}
+.ax-y{cursor:ns-resize}
+.ax-x{cursor:ew-resize}
+.ax-auto{position:absolute;z-index:4;font:700 .68rem var(--mono);padding:.15rem .4rem;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.callbar{position:fixed;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:.5rem;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.16);animation:cbIn .22s ease}
+.callbar[hidden]{display:none}
+.callbar button{font:700 1.05rem var(--body);padding:.7rem;border-radius:12px;cursor:pointer;background:var(--bg)}
+.callbar .cb-up{color:var(--up);border:2px solid var(--up)}
+.callbar .cb-down{color:var(--down);border:2px solid var(--down)}
+@keyframes cbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (min-width:701px){.callbar{display:none!important}}
+
+/* phones: tighter header so the chart starts higher */
+@media (max-width:700px){
+  main > .crumbs, main > header .kicker{display:none}
+  main{padding-top:.8rem}
+  main > header h1{font-size:2rem;margin:0}
+  main > header{gap:.5rem;align-items:center}
+  .snd .lbl{display:none}
+  .snd{padding:.5rem .7rem}
+  .callbar{padding:.4rem;gap:.4rem}
+  .callbar button{padding:.55rem;font-size:1rem}
+}
 </style>
   <link rel="stylesheet" href="/site-extras.css?v=50">
   <script src="/site-extras.js?v=57" defer></script>
@@ -354,7 +379,7 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
       <p class="sub" id="sub">Chart #1</p>
     </div>
     <div class="hdr-right">
-      <button class="snd" id="sndBtn" aria-pressed="true" title="Turn sound and vibration on or off">🔊 Sound</button>
+      <button class="snd" id="sndBtn" aria-pressed="true" title="Turn sound and vibration on or off" aria-label="Sound">🔊<span class="lbl"> Sound</span></button>
       <div class="modes" role="group" aria-label="Game mode">
         <button id="modeDaily" aria-pressed="true">Daily chart</button>
         <button id="modePractice" aria-pressed="false">Practice</button>
@@ -390,9 +415,11 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
   <div class="cl-chart">
   <section class="board" aria-label="Price chart">
     <div class="tools" role="toolbar" aria-label="Drawing tools">
-      <button data-tool="level" aria-pressed="false" title="Click to place a horizontal level">─ Level</button>
-      <button data-tool="trend" aria-pressed="false" title="Drag to draw a trend line">╱ Trend<span class="lbl"> line</span></button>
-      <button data-tool="zone" aria-pressed="false" title="Drag to draw a zone">▭ Zone</button>
+      <button data-tool="level" aria-pressed="false" title="Click to place a horizontal level" aria-label="Level">─<span class="lbl"> Level</span></button>
+      <button data-tool="trend" aria-pressed="false" title="Drag to draw a trend line" aria-label="Trend line">╱<span class="lbl"> Trend</span></button>
+      <button data-tool="zone" aria-pressed="false" title="Drag to draw a zone" aria-label="Zone">▭<span class="lbl"> Zone</span></button>
+      <button data-tool="fib" aria-pressed="false" title="Fibonacci retracement: drag from one swing to the other" aria-label="Fibonacci retracement">Fib</button>
+      <button data-tool="measure" aria-pressed="false" title="Measure: drag to see points, %, candles and $ per contract" aria-label="Measure">📏<span class="lbl"> Measure</span></button>
       <button id="undoBtn" disabled title="Undo the last drawing" aria-label="Undo">↶<span class="lbl"> Undo</span></button>
       <button id="clearBtn" disabled title="Clear all drawings" aria-label="Clear drawings">✕<span class="lbl"> Clear</span></button>
       <span class="tools-gap"></span>
@@ -403,7 +430,7 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
       </span>
     </div>
     <p class="duel" id="duel" hidden aria-live="polite"></p>
-    <div class="chart-wrap" id="wrap"><canvas id="cv" role="img" aria-label="Candlestick chart with the last 20 candles hidden"></canvas><div class="xh-read" id="xhRead" hidden></div></div>
+    <div class="chart-wrap" id="wrap"><canvas id="cv" role="img" aria-label="Candlestick chart with the last 20 candles hidden"></canvas><div class="xh-read" id="xhRead" hidden></div><div class="ax ax-y" id="axY" title="Drag up or down to stretch or squash prices. Double-click for auto."></div><div class="ax ax-x" id="axX" title="Drag left or right to zoom. Double-click to reset."></div><button type="button" class="ax-auto" id="autoY" hidden title="Fit prices to the screen again">Auto</button></div>
     <div class="replay" id="replayBar" role="group" aria-label="Replay the hidden candles" hidden>
       <button id="rpStart" title="Back to the Now line">⏮ Start</button>
       <button id="rpBack" title="Step back one candle (left arrow)">‹ Back</button>
@@ -527,6 +554,26 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
   <script>try{if(matchMedia("(max-width:700px)").matches)document.getElementById("badgeBox").open=false}catch(e){}</script>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="callbar" id="callBar" hidden role="group" aria-label="Make your call"><button type="button" class="cb-up" id="cbUp">▲ <span id="cbUpL">Higher</span></button><button type="button" class="cb-down" id="cbDown">▼ <span id="cbDownL">Lower</span></button></div>
+  <script>
+  // Phones: if the Higher/Lower buttons are below the screen, show them pinned above the menu bar
+  (function(){
+    var bar = document.getElementById("callBar"), acts = document.querySelector(".actions"), up = document.getElementById("btnUp"), dn = document.getElementById("btnDown"), res = document.getElementById("result");
+    if (!bar || !acts || !("IntersectionObserver" in window)) return;
+    var below = false;
+    function upd(){
+      var trade = document.getElementById("tradePanel") && !document.getElementById("tradePanel").hidden;
+      bar.hidden = !(below && !up.disabled && res.hidden && !trade && matchMedia("(max-width:700px)").matches);
+      document.getElementById("cbUpL").textContent = document.getElementById("upLabel").textContent;
+      document.getElementById("cbDownL").textContent = document.getElementById("downLabel").textContent;
+    }
+    new IntersectionObserver(function(es){ es.forEach(function(e){ below = !e.isIntersecting && e.boundingClientRect.top > 0; }); upd(); }).observe(acts);
+    new MutationObserver(upd).observe(res, { attributes:true, attributeFilter:["hidden"] });
+    new MutationObserver(upd).observe(up, { attributes:true, attributeFilter:["disabled"] });
+    document.getElementById("cbUp").addEventListener("click", function(){ up.click(); });
+    document.getElementById("cbDown").addEventListener("click", function(){ dn.click(); });
+  })();
+  </script>
 
   <details>
     <summary>How to play</summary>
@@ -538,7 +585,7 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
     <p>Difficulty changes how many candles are hidden: 10, 20 or 40. The daily chart is always normal, so the leaderboard stays fair.</p>
     <p>To get on the leaderboard, pick a name after your first daily call. No account or sign-up needed: your name and streak are remembered on this device.</p>
     <p>The game plays short sounds when you lock in, as candles reveal and when you win or lose, and vibrates on phones that support it. Use the Sound button at the top to turn both off.</p>
-    <p>Move around the chart like on TradingView: drag sideways to scroll back to earlier candles, pinch (or Ctrl + scroll, or the + and − buttons) to zoom, and hover or press and hold to see a candle's open, high, low and close. Double-tap, double-click or press ⟲ to get back to the normal view. Scrolling back only shows candles from before the chart starts, so it never gives the answer away.</p>
+    <p>Move around the chart like on TradingView: drag sideways to scroll back to earlier candles, pinch (or Ctrl + scroll, or the + and − buttons) to zoom, and hover or press and hold to see a candle's open, high, low and close. Drag the price scale on the right up or down to stretch or squash prices (press Auto to fit them again), and drag the time scale along the bottom to zoom. Double-tap, double-click or press ⟲ to get back to the normal view. Drawing tools: Level, Trend line, Zone, Fib (drag from one swing to the other) and Measure (shows the move in points, %, candles and dollars per NQ and MNQ). Scrolling back only shows candles from before the chart starts, so it never gives the answer away.</p>
     <p>After the reveal, use the replay controls under the chart to watch the hidden candles again one at a time. Press Play, step with Back and Next, or use the left and right arrow keys.</p>
     <p>Use the drawing tools to mark levels, trend lines and zones before you call it. Your drawings clear when a new chart loads.</p>
     <p>Turn on the range midpoint to see the middle of the visible high-to-low range. Price above it is in the upper half (premium), and price below it is in the lower half (discount).</p>
@@ -659,13 +706,13 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
     return bars;
   }
   // View: which candles are on screen. Measured in "global" positions: history first, then the game's chart.
-  var hist = [], OFF = 0, vEnd = 0, vCount = 0, xh = null;
+  var hist = [], OFF = 0, vEnd = 0, vCount = 0, xh = null, yMan = null;
   function clampView(){
     var total = OFF + N;
     vCount = Math.max(15, Math.min(Math.min(total, 300), vCount));
     vEnd = Math.max(vCount, Math.min(total, vEnd));
   }
-  function resetView(){ vCount = N; vEnd = OFF + N; xh = null; clampView(); }
+  function resetView(){ vCount = N; vEnd = OFF + N; xh = null; yMan = null; clampView(); }
   function setHistory(){ hist = loadHistory(winIdx); OFF = hist.length; resetView(); }
 
   // ---------- state ----------
@@ -730,6 +777,7 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
       if (showTrade){ lo = Math.min(lo, tr.stop, tr.target); hi = Math.max(hi, tr.stop, tr.target); }
       var span = hi - lo || 10;
       hi += span * 0.12; lo -= span * (showVol ? 0.32 : 0.12);
+      if (yMan){ lo = yMan.lo; hi = yMan.hi; }
     }
     function y(p){ return padT + (hi - p) / (hi - lo) * plotH; }
     var step = plotW / vCount, bodyW = Math.max(1.5, step * 0.62);
@@ -737,6 +785,10 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
     function xc(i){ return gx(i + OFF); }
     function dx(i){ return padL + (i + OFF - vStart) * step; }
     L = { padL:padL, padT:padT, plotW:plotW, plotH:plotH, step:step, lo:lo, hi:hi, vStart:vStart };
+    var axY = document.getElementById("axY"), axX = document.getElementById("axX"), aBtn = document.getElementById("autoY");
+    if (axY){ axY.style.cssText = "left:" + (padL + plotW) + "px;top:" + padT + "px;width:" + axisW + "px;height:" + plotH + "px"; }
+    if (axX){ axX.style.cssText = "left:" + padL + "px;top:" + (padT + plotH) + "px;width:" + plotW + "px;height:" + padB + "px"; }
+    if (aBtn){ aBtn.hidden = !yMan; aBtn.style.left = (padL + plotW + 2) + "px"; aBtn.style.top = (padT + plotH + 2) + "px"; }
 
     // sessions (time of day is known, so the future zone shows them too)
     if (sessBox.checked){
@@ -891,6 +943,36 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
       } else if (d.t === "trend"){
         ctx.beginPath(); ctx.moveTo(dx(d.i1), y(d.p1)); ctx.lineTo(dx(d.i2), y(d.p2)); ctx.stroke();
         [[d.i1, d.p1], [d.i2, d.p2]].forEach(function(q){ ctx.beginPath(); ctx.arc(dx(q[0]), y(q[1]), 3, 0, Math.PI * 2); ctx.fill(); });
+      } else if (d.t === "fib"){
+        var fx0 = dx(Math.min(d.i1, d.i2)), fx1 = padL + plotW, FR = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1];
+        var yA = y(d.p2 + (d.p1 - d.p2) * 0.5), yB = y(d.p2 + (d.p1 - d.p2) * 0.618);
+        ctx.globalAlpha = 0.12; ctx.fillRect(fx0, Math.min(yA, yB), fx1 - fx0, Math.abs(yB - yA)); ctx.globalAlpha = 1;
+        ctx.lineWidth = 1; ctx.font = "600 10px " + bodyFont; ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+        FR.forEach(function(r){
+          var pr = d.p2 + (d.p1 - d.p2) * r, fy = Math.round(y(pr)) + 0.5;
+          ctx.globalAlpha = (r === 0 || r === 1) ? 0.95 : 0.7;
+          ctx.beginPath(); ctx.moveTo(fx0, fy); ctx.lineTo(fx1, fy); ctx.stroke();
+          ctx.fillText(r + " (" + fmt(pr) + ")", fx0 + 4, fy - 2);
+        });
+        ctx.globalAlpha = 1; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(dx(d.i1), y(d.p1)); ctx.lineTo(dx(d.i2), y(d.p2)); ctx.stroke(); ctx.setLineDash([]);
+      } else if (d.t === "measure"){
+        var mup = d.p2 >= d.p1, mc = mup ? C.up : C.down, mxA = dx(Math.min(d.i1, d.i2)), mxB = dx(Math.max(d.i1, d.i2));
+        var myA = y(Math.max(d.p1, d.p2)), myB = y(Math.min(d.p1, d.p2));
+        ctx.fillStyle = mc; ctx.strokeStyle = mc;
+        ctx.globalAlpha = 0.14; ctx.fillRect(mxA, myA, Math.max(1, mxB - mxA), Math.max(1, myB - myA)); ctx.globalAlpha = 1;
+        ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(dx(d.i1), y(d.p1)); ctx.lineTo(dx(d.i2), y(d.p2)); ctx.stroke();
+        var dp = d.p2 - d.p1, bars = Math.round(Math.abs(d.i2 - d.i1)), sgn = dp >= 0 ? "+" : "−";
+        var l1 = sgn + pts(dp) + " pts (" + sgn + Math.abs(dp / d.p1 * 100).toFixed(2) + "%)";
+        var l2 = bars + (bars === 1 ? " candle" : " candles") + " · $" + Math.round(Math.abs(dp) * 20).toLocaleString("en-GB") + " per NQ · $" + (Math.abs(dp) * 2).toLocaleString("en-GB", { maximumFractionDigits:0 }) + " per MNQ";
+        ctx.font = "700 11px " + bodyFont;
+        var bw = Math.max(ctx.measureText(l1).width, ctx.measureText(l2).width) + 14, bh = 36;
+        var bx = Math.min(Math.max(padL + 2, (mxA + mxB) / 2 - bw / 2), padL + plotW - bw - 2);
+        var by = mup ? myA - bh - 6 : myB + 6; if (by < padT + 2) by = myB + 6; if (by + bh > padT + plotH - 2) by = Math.max(padT + 2, myA - bh - 6);
+        ctx.fillStyle = mc; roundRect(bx, by, bw, bh, 6); ctx.fill();
+        ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(l1, bx + bw / 2, by + 11); ctx.font = "500 10px " + bodyFont; ctx.fillText(l2, bx + bw / 2, by + 25);
+        ctx.textAlign = "left";
       } else if (d.t === "zone"){
         var zx = dx(Math.min(d.i1, d.i2)), zw = Math.abs(d.i2 - d.i1) * step;
         var zy = y(Math.max(d.p1, d.p2)), zh = Math.abs(y(d.p1) - y(d.p2));
@@ -1024,7 +1106,7 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
       return;
     }
     var p0 = ptrs[e.pointerId];
-    pan = { x0:p0.x, y0:p0.y, end0:vEnd, moved:false, t0:Date.now(), touch:e.pointerType !== "mouse" };
+    pan = { x0:p0.x, y0:p0.y, end0:vEnd, moved:false, t0:Date.now(), touch:e.pointerType !== "mouse", man0:yMan ? { lo:yMan.lo, hi:yMan.hi } : null };
     if (pan.touch){
       clearTimeout(hold);
       hold = setTimeout(function(){ if (pan && !pan.moved){ pan.cross = true; xh = { x:p0.x, y:p0.y }; if (navigator.vibrate) try { navigator.vibrate(8); } catch (er) {} sched(); } }, 420);
@@ -1042,7 +1124,11 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
       ptrs[e.pointerId] = p;
       if (pan.cross){ xh = p; sched(); return; }
       if (!pan.moved && Math.abs(p.x - pan.x0) + Math.abs(p.y - pan.y0) > 6){ pan.moved = true; clearTimeout(hold); }
-      if (pan.moved && L){ vEnd = pan.end0 - (p.x - pan.x0) / L.step; clampView(); sched(); }
+      if (pan.moved && L){
+        vEnd = pan.end0 - (p.x - pan.x0) / L.step; clampView();
+        if (pan.man0 && !pan.touch){ var sh = (p.y - pan.y0) / L.plotH * (pan.man0.hi - pan.man0.lo); yMan = { lo:pan.man0.lo + sh, hi:pan.man0.hi + sh }; }
+        sched();
+      }
       return;
     }
     if (e.pointerType === "mouse" && !busy()){ xh = p; cv.style.cursor = nearTradeLine(e) ? "ns-resize" : "crosshair"; sched(); }
@@ -1071,6 +1157,32 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
   $("zoomIn").addEventListener("click", function(){ if (L) zoomAt(0.8, L.padL + L.plotW * 0.75); });
   $("zoomOut").addEventListener("click", function(){ if (L) zoomAt(1.25, L.padL + L.plotW * 0.75); });
   $("viewReset").addEventListener("click", function(){ resetView(); sched(); });
+  // Price axis: drag down to squash (see more), up to stretch. Time axis: drag right to zoom in, left to zoom out.
+  (function(){
+    var axY = $("axY"), axX = $("axX"), g = null;
+    function start(e, kind){
+      e.preventDefault(); e.stopPropagation(); if (!L) return;
+      try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {}
+      g = { kind:kind, x0:e.clientX, y0:e.clientY, man0:yMan ? { lo:yMan.lo, hi:yMan.hi } : { lo:L.lo, hi:L.hi }, c0:vCount, e0:vEnd };
+    }
+    function move(e){
+      if (!g) return;
+      if (g.kind === "y"){
+        var f = Math.exp((e.clientY - g.y0) * 0.006), mid = (g.man0.hi + g.man0.lo) / 2, half = (g.man0.hi - g.man0.lo) / 2 * f;
+        yMan = { lo:mid - half, hi:mid + half };
+      } else {
+        vCount = g.c0 * Math.exp(-(e.clientX - g.x0) * 0.006); vEnd = g.e0; clampView();
+      }
+      sched();
+    }
+    function end(){ g = null; }
+    axY.addEventListener("pointerdown", function(e){ start(e, "y"); });
+    axX.addEventListener("pointerdown", function(e){ start(e, "x"); });
+    [axY, axX].forEach(function(el){ el.addEventListener("pointermove", move); el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end); });
+    axY.addEventListener("dblclick", function(){ yMan = null; sched(); });
+    axX.addEventListener("dblclick", function(){ vCount = N; vEnd = OFF + N; clampView(); sched(); });
+    $("autoY").addEventListener("click", function(){ yMan = null; sched(); });
+  })();
   function resetDrawings(){ drawings = []; drag = null; updateToolButtons(); }
 
   // ---------- game flow ----------
@@ -1627,7 +1739,7 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
   function sfx(name){ if (!soundOn()) return; try { SFX[name](); } catch (e) {} }
   function buzz(pattern){ if (!soundOn()) return; try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {} }
   function resultFeedback(win){ sfx(win ? "win" : "loss"); buzz(win ? [30, 40, 30] : 140); }
-  function renderSoundBtn(){ var b = $("sndBtn"); b.setAttribute("aria-pressed", soundOn()); b.textContent = soundOn() ? "🔊 Sound" : "🔇 Muted"; }
+  function renderSoundBtn(){ var b = $("sndBtn"); b.setAttribute("aria-pressed", soundOn()); b.innerHTML = soundOn() ? '🔊<span class="lbl"> Sound</span>' : '🔇<span class="lbl"> Muted</span>'; b.setAttribute("aria-label", soundOn() ? "Sound on" : "Sound off"); }
   $("sndBtn").addEventListener("click", function(){ store.sound = !soundOn(); saveStore(); renderSoundBtn(); if (soundOn()){ sfx("lock"); buzz(15); } });
   renderSoundBtn();
 
