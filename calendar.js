@@ -122,14 +122,14 @@
   function build(json) {
     data = json;
     events = json.events.map(function (e, i) {
-      var info = INFO[e.k]; return { id: "e" + i, k: e.k, p: e.p, sep: !!e.sep, ms: etToMs(e.d, e.t), info: info };
+      var info = INFO[e.k]; return { id: "e" + i, k: e.k, p: e.p, rk: e.d + ":" + e.k, sep: !!e.sep, ms: etToMs(e.d, e.t), info: info };
     });
     // weekly jobless claims: Thursdays 08:30 ET from 2 weeks ago to 10 weeks ahead
     var today = dayKey(Date.now()), start = mondayOf(today), thu = addDays(start, 3 - 14);
     for (var w = 0; w < 70; w++) {
       var dkey = addDays(thu, w * 7), mon = addDays(dkey, -3), hol = false;
       for (var j = 0; j < 5; j++) if (HOLIDAYS.indexOf(addDays(mon, j)) >= 0) hol = true;
-      events.push({ id: "c" + w, k: "claims", p: "weekly", ms: etToMs(dkey, "08:30"), info: INFO.claims, holiday: hol });
+      events.push({ id: "c" + w, k: "claims", p: "weekly", rk: dkey + ":claims", ms: etToMs(dkey, "08:30"), info: INFO.claims, holiday: hol });
     }
     events.sort(function (a, b) { return a.ms - b.ms || b.info.imp - a.info.imp; });
     var conf = $("cal-confirmed");
@@ -317,6 +317,7 @@
       '<h3>' + esc(e.info.name) + (e.p && e.p !== "weekly" ? ' <span class="cal-per">' + esc(e.p) + "</span>" : "") + "</h3>" +
       '<p class="cp-when"><b>' + esc(fmtLong.format(new Date(e.ms))) + ", " + esc(fmtTime.format(new Date(e.ms))) + "</b> your time<span>" + esc(fmtET.format(new Date(e.ms))) + " in New York</span></p>" +
       '<p class="cp-left" data-ms="' + e.ms + '"></p>' +
+      (RES[e.rk] && e.ms <= now ? '<p class="cp-res"><b>Result:</b> ' + esc(RES[e.rk].a) + (RES[e.rk].f ? ' <span>· ' + esc(RES[e.rk].f) + "</span>" : "") + (RES[e.rk].s ? "<br>" + esc(RES[e.rk].s) : "") + "</p>" : "") +
       '<p class="cp-what">' + esc(e.info.what) + "</p>" +
       (WATCH[e.k] ? '<p class="cp-watch"><b>What to watch:</b> ' + esc(WATCH[e.k]) + "</p>" : "") +
       (e.sep ? '<p class="cp-note">This meeting comes with the Fed\'s new projections (the "dot plot"), so expect bigger moves.</p>' : "") +
@@ -358,6 +359,8 @@
   });
   $("cal-tz").textContent = TZ.replace(/_/g, " ");
 
+  var RES = {};
+  fetch("/data/results.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) { RES = j.r || {}; }).catch(function () {});
   fetch("/data/us-calendar.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(build)

@@ -77,3 +77,12 @@ body.ac-lock{overflow:hidden}
 .ac-pw input{width:100%;padding-right:4.2rem}
 .ac-eye{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);font:600 .78rem var(--sans,system-ui);background:none;border:0;color:var(--muted,#6a645a);padding:.35rem .5rem;cursor:pointer;border-radius:6px}
 .ac-eye:hover{color:var(--ink,#1d1c1a);background:var(--paper-2,#ebe5d8)}
+
+/* one-time 'what is an account for' hint under the Sign in button */
+.ac-hint-pop{position:absolute;z-index:60;max-width:260px;padding:.7rem 2rem .75rem .85rem;background:var(--card,#fbf9f4);color:var(--body-ink,#3b3832);border:1px solid var(--soft-line-strong,rgba(29,28,26,.28));border-radius:var(--radius-sm,8px);box-shadow:var(--shadow-lg,0 10px 30px rgba(0,0,0,.15));font:400 .85rem/1.45 var(--sans,system-ui);opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s}
+.ac-hint-pop.ac-show{opacity:1;transform:none}
+.ac-hint-pop b{display:block;color:var(--ink);font-weight:600;margin-bottom:.15rem}
+.ac-hint-pop::before{content:"";position:absolute;top:-6px;left:calc(var(--ax,50%) - 6px);width:10px;height:10px;background:inherit;border-left:1px solid var(--soft-line-strong,rgba(29,28,26,.28));border-top:1px solid var(--soft-line-strong,rgba(29,28,26,.28));transform:rotate(45deg)}
+.ac-hint-pop button{position:absolute;top:.3rem;right:.35rem;width:1.6rem;height:1.6rem;border:0;background:none;color:var(--muted);font-size:1.1rem;cursor:pointer;border-radius:50%}
+.ac-hint-pop button:hover{background:var(--paper-2,#ebe5d8)}
+@media (prefers-reduced-motion:reduce){.ac-hint-pop{transition:none}}

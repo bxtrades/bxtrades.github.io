@@ -147,3 +147,6 @@
 .cal-bulk .btn{cursor:pointer}
 .cal-bulk-msg{flex-basis:100%;font-size:.88rem;color:var(--muted)}
 .cal-bulk-msg:empty{display:none}
+
+.cal-pop .cp-res{margin:.5rem 0;padding:.5rem .65rem;border-radius:var(--radius-sm,8px);background:color-mix(in srgb,var(--hi) 22%,var(--card));font-size:.9rem;line-height:1.45}
+.cal-pop .cp-res span{color:var(--muted);font-family:var(--mono);font-size:.82rem}

@@ -87,13 +87,13 @@
   function build(cal) {
     events = cal.events.filter(function (e) { return INFO[e.k]; }).map(function (e) {
       var a = e.d.split("-").map(Number), t = e.t.split(":").map(Number);
-      return { k: e.k, p: e.p, ms: zoned(a[0], a[1], a[2], t[0], t[1], "America/New_York") };
+      return { k: e.k, p: e.p, rk: e.d + ":" + e.k, ms: zoned(a[0], a[1], a[2], t[0], t[1], "America/New_York") };
     });
     // weekly jobless claims: Thursdays 08:30 New York time
     var k0 = key(Date.now(), "America/New_York");
     for (var i = -7; i < 21; i++) {
       var k = addDays(k0, i);
-      if (wday(k) === 4 && !(MARKET[k] && MARKET[k][0] === "closed")) { var a = k.split("-").map(Number); events.push({ k: "claims", ms: zoned(a[0], a[1], a[2], 8, 30, "America/New_York") }); }
+      if (wday(k) === 4 && !(MARKET[k] && MARKET[k][0] === "closed")) { var a = k.split("-").map(Number); events.push({ k: "claims", rk: k + ":claims", ms: zoned(a[0], a[1], a[2], 8, 30, "America/New_York") }); }
     }
     events.sort(function (a, b) { return a.ms - b.ms || INFO[b.k][1] - INFO[a.k][1]; });
   }
@@ -101,8 +101,15 @@
   function evRow(e, now, showDay) {
     var inf = INFO[e.k], im = IMP[inf[1]], past = e.ms < now - 15 * 60e3;
     var when = e.ms <= now ? (past ? "out" : "just out") : "in " + left(e.ms - now);
-    return '<li class="' + (past ? "past" : "") + '"><span class="t">' + (showDay ? fDay.format(new Date(e.ms)) + "<br>" : "") + fTime.format(new Date(e.ms)) +
-      '</span><span class="n"><b>' + esc(inf[0]) + "</b><small>" + esc(inf[2]) + '</small><span class="cd">' + when + '</span></span><span class="imp ' + im[1] + '">' + im[0] + "</span></li>";
+    var res = e.ms <= now && RES[e.rk];
+    return '<li class="' + (past && !res ? "past" : "") + (res ? " has-res" : "") + '"><span class="t">' + (showDay ? fDay.format(new Date(e.ms)) + "<br>" : "") + fTime.format(new Date(e.ms)) +
+      '</span><span class="n"><b>' + esc(inf[0]) + "</b>" + (res ? resHtml(res) : "<small>" + esc(inf[2]) + '</small><span class="cd">' + when + "</span>") + '</span><span class="imp ' + im[1] + '">' + im[0] + "</span></li>";
+  }
+  // Results of releases that are out (data/results.json, filled in after each release)
+  var RES = {}, VERD = { above: "Higher than expected", below: "Lower than expected", inline: "As expected" };
+  function resHtml(r) {
+    return '<span class="td-res"><span class="td-res-a">' + esc(r.a) + "</span>" + (r.f ? ' <span class="td-res-f">' + esc(r.f) + "</span>" : "") +
+      (VERD[r.v] ? ' <em class="td-res-v ' + r.v + '">' + VERD[r.v] + "</em>" : "") + (r.s ? "<small>" + esc(r.s) + "</small>" : "") + "</span>";
   }
 
   function render() {
@@ -121,6 +128,10 @@
     // News today
     $("td-news").innerHTML = todays.length ? '<ul class="td-ev">' + todays.map(function (e) { return evRow(e, now); }).join("") + "</ul>"
       : '<p class="td-none">' + (wd === 0 || wd === 6 ? "Nothing at the weekend." : "No US news today. Price often moves less on days like this.") + "</p>";
+    // Recent results (last 4 days, not today) so the page is useful the morning after big news
+    var recent = events.filter(function (e) { return RES[e.rk] && key(e.ms) < today && e.ms > now - 4 * 864e5; }).reverse();
+    var rb = $("td-recent");
+    if (rb) { rb.hidden = !recent.length; rb.querySelector("div").innerHTML = recent.length ? '<ul class="td-ev">' + recent.map(function (e) { return evRow(e, now, true); }).join("") + "</ul>" : ""; }
     // Big ones this week
     var wk = events.filter(function (e) { return INFO[e.k][1] === 3 && key(e.ms) > today && e.ms < now + 7 * 864e5; });
     $("td-week").innerHTML = wk.length ? '<ul class="td-ev td-wk">' + wk.map(function (e) { return evRow(e, now, true); }).join("") + "</ul>" : '<p class="td-none">No big US news in the next 7 days.</p>';
@@ -143,6 +154,7 @@
     $("td-lesson-k").textContent = next && Object.keys(done).length ? "Your next lesson" : "Today's lesson";
   }
 
+  fetch("/data/results.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) { RES = j.r || {}; if (events.length) render(); }).catch(function () {});
   fetch("/data/us-calendar.json").then(function (r) { return r.json(); }).then(function (j) { build(j); render(); setInterval(render, 1000); })
     .catch(function () { $("td-news").innerHTML = '<p class="td-none">Couldn\'t load the news. <a href="/calendar">Open the calendar</a>.</p>'; });
   fetch("/data/course.json").then(function (r) { return r.json(); }).then(function (c) {

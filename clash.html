@@ -352,7 +352,7 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
 @media (max-width:700px){.tools:has(#delBtn:not([hidden])) #clearBtn{display:none}}
 </style>
   <link rel="stylesheet" href="/site-extras.css?v=50">
-  <script src="/site-extras.js?v=57" defer></script>
+  <script src="/site-extras.js?v=58" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Community", "item": "https://bxtrades.com/community"}, {"@type": "ListItem", "position": 3, "name": "Candle Clash", "item": "https://bxtrades.com/clash"}]}</script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Candle Clash", "url": "https://bxtrades.com/clash", "description": "Candle Clash: one real NQ futures chart a day with the last 20 candles hidden. Call higher or lower, keep your streak, climb the leaderboard. Free, no sign-up.", "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://bxtrades.com/#boris"}}</script>
 </head>
@@ -489,6 +489,7 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
     <p class="discord-cta" id="resDiscord" hidden>Talk about today’s chart with other traders: <a href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">join BX Trading Floor on Discord</a></p>
     <div class="row">
       <button class="btn" id="btnCopy">Share result</button>
+      <button class="btn" id="btnPic" hidden>Share picture</button>
       <button class="btn" id="btnDuel" hidden>Challenge a friend</button>
       <button class="btn" id="btnNext" hidden>Next chart</button>
       <button class="btn ghost" id="btnExplain" hidden>Explain this chart</button>
@@ -523,6 +524,7 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
       <h2>Leaderboard</h2>
       <div class="modes small" role="group" aria-label="Leaderboard view">
         <button id="lbToday" aria-pressed="true">Today</button>
+        <button id="lbWeek" aria-pressed="false">This week</button>
         <button id="lbAll" aria-pressed="false">All time</button>
       </div>
     </div>
@@ -1328,6 +1330,7 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
     var a = new Date(w.t * 1000).toLocaleString("en-GB", fmtD), b = new Date(w.e * 1000).toLocaleString("en-GB", fmtD);
     $("resWhen").textContent = "This " + TF_NAME[w.f] + " chart ran from " + a + " to " + b + " UK time.";
     $("btnCopy").hidden = mode !== "daily";
+    $("btnPic").hidden = mode !== "daily";
     $("btnDuel").hidden = mode !== "daily";
     renderDuel();
     $("btnNext").hidden = mode !== "practice";
@@ -1435,6 +1438,16 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
       (s.played > 1 ? " · " + rate + "% right (" + s.played + " played)" : "") + "\n" +
       "Can you beat me? 👉 bxtrades.com/clash";
   }
+
+  // ---------- Share picture (made on this device by /share-card.js) ----------
+  $("btnPic").addEventListener("click", function(){
+    if (!window.BXCard || !finished) return;
+    var o = outcome(), s = dailyStats(), d = parseKey(todayKey()), last7 = [];
+    for (var i = 6; i >= 0; i--){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate() - i), r = store.daily[x.getFullYear() + "-" + pad(x.getMonth()+1) + "-" + pad(x.getDate())]; last7.push(r ? !!r.correct : null); }
+    var from = Math.max(0, VIS - 30);
+    BXCard.clash({ n:dayNumber(), tf:WINDOWS[winIdx].f, guess:guess, correct:o.correct, move:o.move, streak:s.streak, best:s.best, played:s.played, wins:s.wins,
+      last7:last7, candles:chart.slice(from, N).map(function(k){ return { o:k.o, h:k.h, l:k.l, c:k.c }; }), vis:VIS - from, rank:myWeekRank() });
+  });
 
   // ---------- Challenge a friend ----------
   // Your link carries your name and today's call. Your friend doesn't see your call until they've made theirs.
@@ -1895,6 +1908,23 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
     return s;
   }
 
+  // This week = Monday to today (UK days), so the board starts fresh every Monday and new players can win.
+  function weekKeys(){
+    var d = parseKey(todayKey()), back = (d.getDay() + 6) % 7, out = [];
+    for (var i = back; i >= 0; i--){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate() - i); out.push(x.getFullYear() + "-" + pad(x.getMonth()+1) + "-" + pad(x.getDate())); }
+    return out;
+  }
+  function weekStats(days){
+    var w = 0, p = 0; weekKeys().forEach(function(k){ var r = days[k]; if (r){ p++; if (r.correct) w++; } });
+    return { wins:w, played:p };
+  }
+  function myWeekRank(){
+    if (!db || !loaded) return "";
+    var v = lbView; lbView = "week"; var rows = boardRows(); lbView = v;
+    for (var i = 0; i < rows.length; i++) if (rows[i].id === uid) return ordinal(i + 1) + " of " + rows.length + " this week";
+    return "";
+  }
+  function ordinal(n){ var s = ["th","st","nd","rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
   function boardRows(){
     var today = todayKey(), rows = [];
     Object.keys(players).forEach(function(id){
@@ -1902,10 +1932,14 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
       if (!playedToday(t)) t = null;
       if (lbView === "today" && !t) return;
       if (!st.played) return;
-      rows.push({ id:id, nick:(p.nick || ""), st:st, today:t });
+      var wk = weekStats(days);
+      if (lbView === "week" && !wk.played) return;
+      rows.push({ id:id, nick:(p.nick || ""), st:st, today:t, wk:wk });
     });
     if (lbView === "today"){
       rows.sort(function(a, b){ return (b.today.correct - a.today.correct) || (b.st.streak - a.st.streak) || (b.st.wins - a.st.wins); });
+    } else if (lbView === "week"){
+      rows.sort(function(a, b){ return (b.wk.wins - a.wk.wins) || (a.wk.played - b.wk.played) || (b.st.streak - a.st.streak); });
     } else {
       rows.sort(function(a, b){ return (b.st.streak - a.st.streak) || (b.st.wins - a.st.wins) || (b.st.wins / b.st.played - a.st.wins / a.st.played); });
     }
@@ -1943,7 +1977,7 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
     lbList.textContent = "";
     var iPlayed = playedToday(store.daily[todayKey()]);
     if (!rows.length){
-      lbMsg(lbView === "today" ? "Nobody has played today’s chart yet. Make your call to get on the board." : "No scores yet. Play the daily chart to start the board.");
+      lbMsg(lbView === "today" ? "Nobody has played today’s chart yet. Make your call to get on the board." : lbView === "week" ? "Nobody has played this week yet. The board starts fresh every Monday, so today’s call could put you top." : "No scores yet. Play the daily chart to start the board.");
       return;
     }
     lbMsg(lbView === "today" && !iPlayed ? "Make your call to see everyone’s picks." : "");
@@ -1956,11 +1990,14 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
       var call = document.createElement("span"); call.className = "lb-call";
       if (lbView === "today"){
         call.textContent = (iPlayed || r.id === uid) ? ((r.today.guess === "up" ? "▲ Higher " : "▼ Lower ") + (r.today.correct ? "✅" : "❌")) : "Played";
+      } else if (lbView === "week"){
+        call.textContent = r.wk.wins + " of " + r.wk.played + " right";
       } else {
         call.textContent = r.st.wins + " of " + r.st.played + " right";
       }
-      var num = document.createElement("span"); num.className = "lb-num"; num.textContent = r.st.streak;
-      var sm = document.createElement("small"); sm.textContent = "streak"; num.appendChild(sm);
+      var wkv = lbView === "week";
+      var num = document.createElement("span"); num.className = "lb-num"; num.textContent = wkv ? r.wk.wins : r.st.streak;
+      var sm = document.createElement("small"); sm.textContent = wkv ? "this week" : "streak"; num.appendChild(sm);
       li.appendChild(rank); li.appendChild(who); li.appendChild(call); li.appendChild(num);
       lbList.appendChild(li);
     });
@@ -2035,8 +2072,13 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
   });
   $("nick").addEventListener("keydown", function(e){ if (e.key === "Enter") $("saveNick").click(); });
 
-  $("lbToday").addEventListener("click", function(){ lbView = "today"; $("lbToday").setAttribute("aria-pressed", true); $("lbAll").setAttribute("aria-pressed", false); renderBoard(); });
-  $("lbAll").addEventListener("click", function(){ lbView = "all"; $("lbAll").setAttribute("aria-pressed", true); $("lbToday").setAttribute("aria-pressed", false); renderBoard(); });
+  ["lbToday", "lbWeek", "lbAll"].forEach(function(id){
+    $(id).addEventListener("click", function(){
+      lbView = id === "lbToday" ? "today" : id === "lbWeek" ? "week" : "all";
+      ["lbToday", "lbWeek", "lbAll"].forEach(function(o){ $(o).setAttribute("aria-pressed", String(o === id)); });
+      renderBoard();
+    });
+  });
 
   async function initShared(){
     if (!db){ lbMsg("The leaderboard isn’t switched on yet. Your game still works."); return; }
@@ -2062,5 +2104,6 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
 })();
 </script>
 <script src="/share.js"></script>
+<script src="/share-card.js?v=2" defer></script>
 </body>
 </html>

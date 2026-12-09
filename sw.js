@@ -2,12 +2,12 @@
 // Pages: try the network first (so updates show straight away), fall back to the saved copy.
 // Files like CSS, JS and images: show the saved copy instantly, refresh it in the background.
 // Change VERSION whenever you want every visitor to drop their old saved copies.
-const VERSION = "bxt-v90";
+const VERSION = "bxt-v91";
 const CORE = [
   "/", "/tracker", "/prop-calculator", "/journal",
-  "/sessions", "/calendar", "/calendar.css?v=31", "/calendar.js?v=28", "/data/us-calendar.json", "/glossary", "/cheatsheet", "/links", "/privacy", "/terms", "/404.html",
-  "/videos", "/backtests", "/today", "/learn/", "/risk", "/pages.css?v=26", "/learn.js?v=9", "/today.js?v=2", "/risk.js?v=4", "/data/course.json", "/tools", "/community", "/replay",
-  "/style.css?v=41", "/site-extras.css?v=50", "/site-extras.js?v=57", "/extras-learn.js?v=2", "/desk-hero.css?v=36", "/images/desk-still-m.webp", "/tools.css?v=3", "/script.js?v=36", "/share.js", "/manifest.webmanifest",
+  "/sessions", "/calendar", "/calendar.css?v=32", "/calendar.js?v=29", "/data/us-calendar.json", "/glossary", "/cheatsheet", "/links", "/privacy", "/terms", "/404.html",
+  "/videos", "/backtests", "/today", "/learn/", "/risk", "/pages.css?v=27", "/learn.js?v=9", "/today.js?v=3", "/risk.js?v=4", "/data/course.json", "/tools", "/community", "/replay",
+  "/style.css?v=41", "/site-extras.css?v=50", "/site-extras.js?v=58", "/extras-learn.js?v=2", "/desk-hero.css?v=36", "/images/desk-still-m.webp", "/tools.css?v=3", "/script.js?v=36", "/share.js", "/manifest.webmanifest",
   "/images/icon-192.png", "/images/apple-touch-icon.png"
 ];
 
@@ -29,7 +29,7 @@ self.addEventListener("fetch", e => {
   // Only handle our own site. TradingView, Discord, GoatCounter etc. go straight to the network.
   if (req.method !== "GET" || url.origin !== self.location.origin) return;
 
-  const isPage = req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");
+  const isPage = url.pathname === "/data/results.json" || req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");
   if (isPage) {
     e.respondWith(
       fetch(req, { cache: "no-cache" })

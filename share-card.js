@@ -14,7 +14,7 @@
     ".bxc img{display:block;width:100%;border-radius:12px;background:#eee}" +
     ".bxc .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}" +
     ".bxc button{flex:1;font:inherit;font-weight:700;min-height:46px;border-radius:10px;border:1px solid var(--line,#ddd);background:var(--soft,#ece7dc);color:inherit;cursor:pointer}" +
-    ".bxc button.go{background:var(--accent,#d4af37);border-color:var(--accent,#d4af37);color:#0A1426}" +
+    ".bxc button.go{background:var(--hi,#f6d64a);border-color:var(--soft-line-strong,rgba(29,28,26,.28));color:var(--on-hi,#1d1c1a)}" +
     ".bxc p{font-size:.85rem;color:var(--muted,#6a645a);margin:10px 0 0}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -40,7 +40,7 @@
     if (line) { g.fillText(line, x, y); y += lh; }
     return y;
   }
-  function frame(g) {
+  function frame(g, sub) {
     g.fillStyle = C.bg; g.fillRect(0, 0, W, H);
     g.fillStyle = C.card; rr(g, 48, 48, W - 96, H - 96, 40); g.fill();
     g.strokeStyle = C.line; g.lineWidth = 2; g.stroke();
@@ -48,7 +48,7 @@
     if (logo.naturalWidth) { g.save(); g.beginPath(); g.arc(128, 136, 36, 0, Math.PI * 2); g.clip(); g.drawImage(logo, 92, 100, 72, 72); g.restore(); }
     g.fillStyle = C.ink; g.textAlign = "left"; g.textBaseline = "middle";
     g.font = "700 34px " + MONO; g.fillText("BXTRADES", 184, 128);
-    g.fillStyle = C.muted; g.font = "500 22px " + MONO; g.fillText("TRADING JOURNAL", 184, 162);
+    g.fillStyle = C.muted; g.font = "500 22px " + MONO; g.fillText(sub || "TRADING JOURNAL", 184, 162);
   }
   function footer(g) {
     g.strokeStyle = C.line; g.lineWidth = 2; g.beginPath(); g.moveTo(96, H - 170); g.lineTo(W - 96, H - 170); g.stroke();
@@ -145,11 +145,70 @@
     return cv;
   }
 
+
+  // ---------- Candle Clash result card ----------
+  // d: { n, tf, guess:"up"|"down", correct, move, streak, best, played, wins, last7:[true|false|null x7], candles:[{o,h,l,c}], vis, rank }
+  function tri(g, x, y, s, up) { g.beginPath(); if (up) { g.moveTo(x, y - s); g.lineTo(x + s, y + s * .8); g.lineTo(x - s, y + s * .8); } else { g.moveTo(x, y + s); g.lineTo(x + s, y - s * .8); g.lineTo(x - s, y - s * .8); } g.closePath(); g.fill(); }
+  function drawClash(d) {
+    var cv = document.createElement("canvas"); cv.width = W; cv.height = H; var g = cv.getContext("2d");
+    frame(g, "CANDLE CLASH");
+    g.textAlign = "right"; g.fillStyle = C.muted; g.font = "500 26px " + MONO; g.fillText("#" + d.n + " · NQ " + d.tf, W - 96, 136);
+    // the call
+    g.textAlign = "left"; g.textBaseline = "middle";
+    var y = 270, up = d.guess === "up";
+    g.fillStyle = up ? C.gain : C.loss; tri(g, 122, y, 22, up);
+    g.fillStyle = C.ink; g.font = "700 64px " + SANS; g.fillText(up ? "Higher" : "Lower", 164, y + 2);
+    var cw = g.measureText(up ? "Higher" : "Lower").width;
+    var tag = d.correct ? "Right" : "Wrong";
+    g.font = "700 34px " + SANS; var tw = g.measureText(tag).width + 48;
+    g.fillStyle = d.correct ? "#dcefe3" : "#f6dcd8"; rr(g, 164 + cw + 28, y - 30, tw, 60, 30); g.fill();
+    g.fillStyle = d.correct ? C.gain : C.loss; g.fillText(tag, 164 + cw + 52, y + 2);
+    g.fillStyle = C.muted; g.font = "500 30px " + MONO;
+    g.fillText("Price moved " + (d.move > 0 ? "+" : "−") + Math.abs(d.move).toFixed(2) + " pts", 96, y + 76);
+    // mini chart: visible candles, then the hidden ones on a highlighted strip
+    var cx = 96, cy = 400, cwid = W - 192, ch = 440, list = d.candles || [];
+    g.fillStyle = C.bg; rr(g, cx, cy, cwid, ch, 24); g.fill();
+    if (list.length) {
+      var hi = -Infinity, lo = Infinity; list.forEach(function (k) { hi = Math.max(hi, k.h); lo = Math.min(lo, k.l); });
+      var pad = (hi - lo) * .08 || 1; hi += pad; lo -= pad;
+      var step = (cwid - 40) / list.length, bw = Math.max(3, step * .62), Y = function (v) { return cy + 20 + (hi - v) / (hi - lo) * (ch - 40); };
+      var hx = cx + 20 + d.vis * step;
+      g.fillStyle = "rgba(246,214,74,.28)"; g.fillRect(hx - step * .2, cy + 8, cx + cwid - 12 - hx, ch - 16);
+      g.strokeStyle = C.ink; g.setLineDash([10, 8]); g.lineWidth = 2; g.beginPath(); g.moveTo(hx - step * .2, cy + 14); g.lineTo(hx - step * .2, cy + ch - 14); g.stroke(); g.setLineDash([]);
+      list.forEach(function (k, i) {
+        var x = cx + 20 + i * step + step / 2, col2 = k.c >= k.o ? C.gain : C.loss;
+        g.strokeStyle = col2; g.fillStyle = col2; g.lineWidth = Math.max(1.5, bw * .18);
+        g.beginPath(); g.moveTo(x, Y(k.h)); g.lineTo(x, Y(k.l)); g.stroke();
+        var t = Y(Math.max(k.o, k.c)), b = Y(Math.min(k.o, k.c)); g.fillRect(x - bw / 2, t, bw, Math.max(2, b - t));
+      });
+      g.fillStyle = C.muted; g.font = "600 22px " + MONO; g.textAlign = "left"; g.fillText("HIDDEN CANDLES", hx + 8, cy + 36);
+    }
+    // stats
+    var sy = cy + ch + 50, cols = [["Streak", String(d.streak)], ["Best", String(d.best)], ["Right", d.played ? Math.round(d.wins / d.played * 100) + "%" : "-"], ["Played", String(d.played)]];
+    var colW = (W - 192) / 4;
+    cols.forEach(function (c, i) {
+      var x = 96 + i * colW; g.textAlign = "left";
+      g.fillStyle = C.ink; g.font = "700 60px " + MONO; g.fillText(c[1], x, sy + 30);
+      g.fillStyle = C.muted; g.font = "500 24px " + MONO; g.fillText(c[0].toUpperCase(), x, sy + 82);
+    });
+    // last 7 days
+    var ly = sy + 150; g.fillStyle = C.muted; g.font = "500 24px " + MONO; g.fillText("LAST 7 DAYS", 96, ly);
+    (d.last7 || []).forEach(function (v, i) {
+      var x = 330 + i * 70; g.fillStyle = v === true ? C.gain : v === false ? C.loss : C.chip; rr(g, x, ly - 26, 54, 54, 12); g.fill();
+    });
+    if (d.rank) { g.fillStyle = C.ink; g.font = "600 28px " + SANS; g.textAlign = "right"; g.fillText(d.rank, W - 96, ly + 70); g.textAlign = "left"; }
+    // footer
+    g.strokeStyle = C.line; g.lineWidth = 2; g.beginPath(); g.moveTo(96, H - 170); g.lineTo(W - 96, H - 170); g.stroke();
+    g.fillStyle = C.ink; g.font = "600 30px " + SANS; g.fillText("Can you beat me? One chart a day, free", 96, H - 124);
+    g.fillStyle = C.muted; g.font = "500 26px " + MONO; g.fillText("bxtrades.com/clash", 96, H - 84);
+    return cv;
+  }
+
   var box = null, cur = null;
-  function open(cv, name, text) {
+  function open(cv, name, text, note) {
     if (!box) {
       box = document.createElement("div"); box.className = "bxc"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Share picture");
-      box.innerHTML = '<div class="in"><img alt="Your share picture"><div class="row"><button type="button" class="go" data-a="share">Share</button><button type="button" data-a="save">Download</button><button type="button" data-a="close">Close</button></div><p>Shows results in R only, never money. The picture is made on your device.</p></div>';
+      box.innerHTML = '<div class="in"><img alt="Your share picture"><div class="row"><button type="button" class="go" data-a="share">Share</button><button type="button" data-a="save">Download</button><button type="button" data-a="close">Close</button></div><p data-note></p></div>';
       document.body.appendChild(box);
       box.addEventListener("click", function (e) {
         if (e.target === box) { box.hidden = true; return; }
@@ -161,6 +220,7 @@
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box && !box.hidden) box.hidden = true; });
     }
     cur = { name: name, text: text, blob: null };
+    box.querySelector("[data-note]").textContent = note || "Shows results in R only, never money. The picture is made on your device.";
     cv.toBlob(function (b) { cur.blob = b; box.querySelector("img").src = URL.createObjectURL(b); }, "image/png");
     var canFiles = false; try { canFiles = !!(navigator.canShare && navigator.canShare({ files: [new File([""], "x.png", { type: "image/png" })] })); } catch (e) {}
     box.querySelector('[data-a="share"]').hidden = !canFiles;
@@ -187,6 +247,9 @@
           return new Promise(function (r) { var im = new Image(); im.onload = function () { r(im); }; im.onerror = function () { r(null); }; im.src = u; });
         }, function () { return null; });
       }).then(function (shot) { open(drawTrade(t, shot), "BXTrades trade " + t.date, "Logged in my BXTrades journal: bxtrades.com/journal"); });
+    },
+    clash: function (d) {
+      ready().then(function () { open(drawClash(d), "Candle Clash " + d.n, "Candle Clash #" + d.n + ": can you beat me? bxtrades.com/clash", "Made on your device. Post it to TikTok, Instagram or Discord."); });
     },
     week: function (trades) {
       if (!trades || !trades.length) return;

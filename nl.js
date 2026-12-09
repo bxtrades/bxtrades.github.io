@@ -3,6 +3,9 @@
 (function () {
   var spots = document.querySelectorAll("[data-nl]"); if (!spots.length) return;
   var U = "https://slodbtbaxiibgvtggasj.supabase.co", K = "sb_publishable_Uh1EFWACwfNcZf9eVfhkZA_umjcXy_r", DONE = "bxt-nl-v1";
+  // Kit (kit.com) sends the welcome email and the Sunday emails. Paste the number of your Kit form here
+  // (Kit > Grow > Landing Pages & Forms > your form > the number in its web address). Leave "" to switch it off.
+  var KIT_FORM = "";
   var css = document.createElement("style");
   css.textContent =
     ".nl{margin:1.6rem 0;padding:1.15rem 1.2rem;border-radius:var(--radius,16px);border:1px solid var(--soft-line,rgba(29,28,26,.14));background:var(--card,#fbf9f4);text-align:left}" +
@@ -47,7 +50,12 @@
       }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); }).then(function (ok) {
         if (ok !== true) throw 0;
         try { localStorage.setItem(DONE, "1"); } catch (e) {}
-        f.hidden = true; say("✓ You're on the list. See you on Sunday once it starts.", true);
+        if (KIT_FORM) {
+          // Also add them to Kit, which sends the welcome email straight away. Fire and forget: the sign-up is already saved above.
+          try { var fd = new FormData(); fd.append("email_address", v); fd.append("fields[source]", src);
+            fetch("https://app.kit.com/forms/" + encodeURIComponent(KIT_FORM) + "/subscriptions", { method: "POST", mode: "no-cors", body: fd }); } catch (e) {}
+          f.hidden = true; say("✓ You're in. Check your inbox for a welcome email from me (look in spam if it's not there).", true);
+        } else { f.hidden = true; say("✓ You're on the list. See you on Sunday once it starts.", true); }
         try { window.goatcounter && goatcounter.count({ path: "nl-signup-" + src, title: "Email sign-up", event: true }); } catch (e) {}
       }).catch(function () {
         btn.disabled = false; btn.textContent = "Sign me up";

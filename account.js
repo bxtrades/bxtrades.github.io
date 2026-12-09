@@ -18,7 +18,7 @@
   var SB_URL = "https://slodbtbaxiibgvtggasj.supabase.co";
   var SB_KEY = "sb_publishable_Uh1EFWACwfNcZf9eVfhkZA_umjcXy_r"; // public by design
   var LIB = "/vendor/supabase-2.120.0.js";
-  var CSS = "/account.css?v=5";
+  var CSS = "/account.css?v=6";
   var TOKEN_KEY = "sb-slodbtbaxiibgvtggasj-auth-token";
   var META_KEY = "bxt-sync-meta";
 
@@ -323,7 +323,7 @@
 
     body.innerHTML =
       '<h2 id="ac-h">Save your progress</h2>' +
-      '<p class="ac-sub">Sign in and your journal, eval tracker and tool settings follow you to any device. Free, and every tool still works without an account.</p>' +
+      '<p class="ac-sub">Sign in and your journal, Candle Clash streak, course progress and tool settings follow you to any device. Free, and every tool still works without an account.</p>' +
       (main.length ? '<div class="ac-main">' + main.map(pbtn).join("") + "</div>" : "") +
       (rest.length ? '<div class="ac-grid">' + rest.map(pbtn).join("") + "</div>" : "") +
       (tabs.length ? (shown.length ? '<p class="ac-or"><span>or use your email</span></p>' : "") +
@@ -419,6 +419,24 @@
     $("[data-n]", n).onclick = function () { n.remove(); lsSet("bxt-ac-nudge", "x"); };
   }
 
+  // A one-time hint under the Sign in button saying what an account is for.
+  // Shows from the second page a visitor opens, once, and fades after 9 seconds.
+  function hint() {
+    if (user || !btn || lsGet("bxt-ac-hint") === "x") return;
+    var seen = +(lsGet("bxt-ac-views") || 0) + 1; lsSet("bxt-ac-views", String(seen));
+    if (seen < 2) return;
+    var h = document.createElement("div"); h.className = "ac-hint-pop"; h.setAttribute("role", "status");
+    h.innerHTML = '<b>Free account</b>Saves your journal, Clash streak and course progress, so they\'re on your phone and computer.<button type="button" aria-label="Close">×</button>';
+    document.body.appendChild(h);
+    function place() { var r = btn.getBoundingClientRect(); h.style.top = (r.bottom + window.scrollY + 10) + "px"; h.style.left = Math.max(12, Math.min(window.innerWidth - h.offsetWidth - 12, r.left + r.width / 2 - h.offsetWidth / 2)) + "px"; h.style.setProperty("--ax", (r.left + r.width / 2 - parseFloat(h.style.left)) + "px"); }
+    place(); lsSet("bxt-ac-hint", "x");
+    setTimeout(function () { h.classList.add("ac-show"); }, 30);
+    function bye() { h.classList.remove("ac-show"); setTimeout(function () { h.remove(); }, 300); window.removeEventListener("resize", place); }
+    $("button", h).onclick = bye; btn.addEventListener("click", bye, { once: true });
+    window.addEventListener("resize", place);
+    setTimeout(bye, 9000);
+  }
+
   // ---------- start ----------
   function start() {
     mountButton();
@@ -427,9 +445,9 @@
       getClient().then(function () {
         if (/error_description=/.test(location.hash + location.search) && !user) { var m = decodeURIComponent(((location.hash + location.search).match(/error_description=([^&]*)/) || [])[1] || "").replace(/\+/g, " "); toast("Sign-in didn't finish: " + m); }
       }, function () {});
-    } else if (/^\/(journal|tracker|prop-calculator|simulator|clash)(\.html)?$/.test(location.pathname)) {
+    } else if (/^\/(journal|tracker|prop-calculator|simulator|clash|learn\/[a-z-]+)(\.html)?$/.test(location.pathname)) {
       setTimeout(nudge, 4000);
-    }
+    } else setTimeout(hint, 1500);
   }
   window.BXAccount = { open: function () { openModal("signin"); }, sync: function () { return sync(false); }, keys: KEYS };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

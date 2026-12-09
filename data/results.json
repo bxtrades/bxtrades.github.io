@@ -1,0 +1,9 @@
+{
+  "updated": "2026-12-09",
+  "note": "Results of past US news releases, shown on the Today page and the news calendar. Key is 'YYYY-MM-DD:kind' (US Eastern date, kinds as in us-calendar.json). a = actual, f = what was expected, v = above | below | inline (actual versus expected), s = one plain-English line. Filled in by a scheduled task after each release. Never guess a number: leave an event out until the official figure is confirmed.",
+  "r": {
+    "2026-12-01:jolts": { "a": "7.74M job openings", "f": "7.45M expected", "v": "above", "s": "More open jobs than expected, the most since May 2024." },
+    "2026-12-04:nfp": { "a": "-6K jobs", "f": "+86K expected", "v": "below", "s": "The US lost jobs in November. Unemployment fell to 4.0% (4.1% expected)." },
+    "2026-12-09:fomc": { "a": "Raised 0.25% to 4.00-4.25%", "f": "A hike was expected", "v": "inline", "s": "Second rate rise this year. All 12 voters agreed." }
+  }
+}
