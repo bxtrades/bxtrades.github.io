@@ -120,3 +120,95 @@ open(os.path.join(ROOT, "playground.html"), "w", encoding="utf-8").write(page(
     current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), ("Playgrounds", "/playground")],
     scripts=f'<script src="/playground.js?v={V["playground"]}" defer></script>'))
 print("review.html, certificate.html, plan.html, league.html, progress.html, templates.html, playground.html written")
+
+# ---------- About page (trust): only facts Boris has already published (media kit, FAQ, terms) ----------
+ABOUT = '''  <main class="page ab" id="about">
+    <p class="kicker">About</p>
+    <h1 class="page-title">Who's behind BXTrades?</h1>
+    <p class="lead">I'm Boris, or BX. I'm an engineering student learning to trade ES and NQ futures in public, and explaining one idea at a time in plain English.</p>
+
+    <section class="ab-sec"><h2>What this site is</h2>
+      <p>Free tools, a free 55-lesson course and a daily chart game, for traders in any market. No sign-up, nothing to buy. Everything you type is saved in your own browser unless you choose to sign in.</p>
+    </section>
+
+    <section class="ab-sec"><h2>Where I'm at, honestly</h2>
+      <ul class="ab-list">
+        <li>I'm <b>not funded yet</b>. I practise on a TradingView paper (simulated) account and I'm working towards passing a 50K evaluation.</li>
+        <li>The backtests I share include the losses.</li>
+        <li>I make short "Trading Made Simple" videos on <a href="https://www.tiktok.com/@bxtrades_" target="_blank" rel="noopener">TikTok</a> and run a free Discord, <a href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">BX Trading Floor</a>.</li>
+      </ul>
+    </section>
+
+    <section class="ab-sec ab-not"><h2>What I'm not</h2>
+      <ul class="ab-list">
+        <li>Not a broker or an investment firm.</li>
+        <li>Not a financial adviser. Nothing here is financial advice.</li>
+        <li>I never manage anyone's money, I don't sell signals, and I'll never DM you asking you to invest. If someone does that using my name, it isn't me.</li>
+      </ul>
+    </section>
+
+    <section class="ab-sec"><h2>How the site is paid for</h2>
+      <p>It costs very little to run, and right now everything on it is free. The only ways it can earn anything:</p>
+      <ul class="ab-list">
+        <li>The TradersScale code <b>BXTRADES</b> is an affiliate code: if you use it, you get a discount and I may earn a commission. Please don't pick a prop firm because of a discount.</li>
+        <li>Brand deals, which are always labelled. See the <a href="/media">media kit</a>.</li>
+      </ul>
+    </section>
+
+    <section class="ab-sec"><h2>Get in touch</h2>
+      <p>Questions about trading: ask in <a href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">the Discord</a>. Anything else: <a href="mailto:bxtrades1@gmail.com">bxtrades1@gmail.com</a>. Want to help decide what I build next? <a href="/vote">Vote here</a>.</p>
+    </section>
+  </main>'''
+open(os.path.join(ROOT, "about.html"), "w", encoding="utf-8").write(page(
+    "/about", "About BXTrades: who's behind it and how it's free | BXTrades",
+    "Who runs BXTrades, what it is and isn't, and how a free trading site is paid for. Not a broker, not financial advice, no signals.",
+    ABOUT, crumbs=[("Home", "/"), ("About", "/about")]))
+
+# ---------- "What should I build next?" vote: counted with GoatCounter events (vote-<id>), no database ----------
+VOTE_OPTS = [
+    ("wrapped", "Your 2026 Wrapped", "A shareable year-in-review card: lessons done, Clash streak, trades logged."),
+    ("import", "Import trades into the journal", "Upload your trade history file instead of typing every trade."),
+    ("checklist", "\"Ready to trade?\" checklist", "Tick your plan's rules before each trade. All ticked = go."),
+    ("flashcards", "Daily 5 flashcards", "Five quick cards a day from lessons you've done, so they stick."),
+    ("reality", "Reality-check calculators", "Drawdown recovery, honest compounding, funded payout after split and fees."),
+    ("clash-leagues", "Private Clash leagues", "Make a league code and play Candle Clash against your friends."),
+]
+VOTE = '''  <main class="page vt" id="vote">
+    <p class="kicker">Have your say</p>
+    <h1 class="page-title">What should I build next?</h1>
+    <p class="lead">Pick up to 3. I build the most-wanted ones first and post the results in the Discord each month.</p>
+    <ul class="vt-list" id="vt-list">''' + "".join(
+    f'\n      <li><button type="button" class="vt-opt" data-v="{k}" aria-pressed="false"><b>{esc(t)}</b><span>{esc(d)}</span><i aria-hidden="true"></i></button></li>' for k, t, d in VOTE_OPTS) + '''
+    </ul>
+    <p class="vt-msg" id="vt-msg" role="status"></p>
+    <section class="vt-other"><h2>Got a different idea?</h2>
+      <p>Tell me in the <a href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">Discord</a> or by <a href="mailto:bxtrades1@gmail.com?subject=Idea%20for%20BXTrades">email</a>. Small ideas are welcome too.</p>
+    </section>
+  </main>
+  <script>
+  (function () {
+    var KEY = "bxt-vote-v1", MAX = 3, mine = [];
+    try { mine = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+    var btns = [].slice.call(document.querySelectorAll(".vt-opt")), msg = document.getElementById("vt-msg");
+    function paint() {
+      btns.forEach(function (b) { var on = mine.indexOf(b.dataset.v) > -1; b.setAttribute("aria-pressed", on); b.classList.toggle("on", on); });
+      msg.textContent = mine.length ? "Thanks! You've voted for " + mine.length + " of " + MAX + "." + (mine.length >= MAX ? " That's all your votes." : "") : "";
+    }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = b.dataset.v;
+        if (mine.indexOf(k) > -1) { msg.textContent = "You've already voted for that one. Votes can't be taken back, but thank you!"; return; }
+        if (mine.length >= MAX) { msg.textContent = "You've used all 3 votes. Thanks!"; return; }
+        mine.push(k); try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch (e) {}
+        try { window.goatcounter && goatcounter.count({ path: "vote-" + k, title: "Vote: " + b.querySelector("b").textContent, event: true }); } catch (e) {}
+        paint();
+      });
+    });
+    paint();
+  })();
+  </script>'''
+open(os.path.join(ROOT, "vote.html"), "w", encoding="utf-8").write(page(
+    "/vote", "What should I build next? Vote | BXTrades",
+    "Help decide the next free tool on BXTrades. Pick up to 3 ideas, and the most-wanted get built first.",
+    VOTE, crumbs=[("Home", "/"), ("Vote", "/vote")]))
+print("about.html, vote.html written")

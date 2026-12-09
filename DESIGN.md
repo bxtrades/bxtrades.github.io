@@ -190,3 +190,8 @@ Lessons can have extra click-the-chart exercises in a `drills` list in `data/cou
 - /forex-position-size-calculator, /gold-lot-size-calculator, /futures-position-size-calculator, /crypto-position-size-calculator, /stock-position-size-calculator. Built by _build/pages.py (MKT list) from risk_main.html with its own title, intro, "The maths, in plain English", a worked example, FAQs (+ FAQPage schema) and links to the other markets.
 - <main id="rk" data-m="gold"> makes risk.js open on that market even for returning visitors. Worked examples were checked against risk.js's maths and in the browser.
 - Linked from /risk ("Guides for each market"), in sitemap.xml and site search. The phone answer bar works on them too.
+
+## About, vote, "was this helpful?" (Dec 2026)
+- /about (extras.py ABOUT): only facts Boris has already published (media kit, FAQ, terms): who, not funded yet / paper, what he's not, how the site is paid for (TradersScale affiliate code, labelled brand deals). Linked from the footer and the link page.
+- /vote (extras.py VOTE_OPTS): pick up to 3 ideas; each vote is a GoatCounter event vote-<id>; one browser can't vote twice (localStorage bxt-vote-v1). No database. Read results in GoatCounter under "vote-…".
+- Lessons: "Was this lesson helpful?" 👍/👎 above the Stuck box → GoatCounter helpful-yes-<lesson> / helpful-no-<lesson>, once per lesson per browser (bxt-helpful-v1). 👎 points to the Stuck box.

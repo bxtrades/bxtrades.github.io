@@ -237,3 +237,23 @@
     var tip = document.querySelector(".ask-tip"); if (tip) { tip.classList.add("done"); tip.textContent = "✓ Copied \u201c" + t + "\u201d. Paste it as your post title and pick the Beginner tag."; }
   });
 })();
+
+// "Was this lesson helpful?": counted with GoatCounter (helpful-yes-<lesson> / helpful-no-<lesson>), one answer per lesson per browser
+(function () {
+  var box = document.querySelector("[data-hp]"); if (!box) return;
+  var id = box.getAttribute("data-hp"), KEY = "bxt-helpful-v1", all = {}, msg = box.querySelector(".hp-msg");
+  try { all = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  function paint(v) {
+    box.querySelectorAll("[data-hp-v]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-hp-v") === v)); });
+    msg.innerHTML = v === "yes" ? "Thanks! Glad it helped." : v === "no" ? 'Thanks for saying. What was unclear? <a href="#ask-h">Ask about it below</a> and I\'ll use it to improve the lesson.' : "";
+  }
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-hp-v]"); if (!b) return;
+    var v = b.getAttribute("data-hp-v");
+    if (all[id] === v) return;
+    if (!all[id]) { try { window.goatcounter && goatcounter.count({ path: "helpful-" + v + "-" + id, title: "Helpful " + v + ": " + id, event: true }); } catch (e2) {} }
+    all[id] = v; try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (e3) {}
+    paint(v);
+  });
+  if (all[id]) paint(all[id]);
+})();

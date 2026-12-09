@@ -109,7 +109,7 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free beginner trading course in {TOTAL} short lessons: candlesticks, timeframes, support and resistance, liquidity, fair value gaps, sessions, risk to reward and leverage.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    scripts='<script src="/learn.js?v=8"></script>'))
+    scripts='<script src="/learn.js?v=9"></script>'))
 
 # ---------- lesson pages ----------
 for i, le in enumerate(flat):
@@ -245,6 +245,7 @@ for i, le in enumerate(flat):
       <p class="qz-done" role="status" hidden>✓ Lesson done. Nice one.</p>
       <button type="button" class="qz-again" hidden>Try again</button>
     </section>
+    <div class="hp" data-hp="{le["id"]}"><b>Was this lesson helpful?</b><div class="hp-btns"><button type="button" data-hp-v="yes" aria-pressed="false">👍 Yes</button><button type="button" data-hp-v="no" aria-pressed="false">👎 Not really</button></div><p class="hp-msg" role="status"></p></div>
     <section class="ask" aria-labelledby="ask-h">
       <h2 id="ask-h">Stuck on something?</h2>
       <p>Ask in <b>❓ ask-and-discuss</b> on my free Discord. No question is too basic. Someone in the server, often me, will help.</p>
@@ -260,7 +261,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        scripts='<script src="/learn.js?v=8"></script><script src="/nl.js?v=1" defer></script>' + ('<script src="/playground.js?v=1" defer></script>' if le.get("play") else "")))
+        scripts='<script src="/learn.js?v=9"></script><script src="/nl.js?v=1" defer></script>' + ('<script src="/playground.js?v=1" defer></script>' if le.get("play") else "")))
 
 # Remove pages for lessons that no longer exist
 for f in os.listdir(os.path.join(ROOT, "learn")):
