@@ -274,6 +274,54 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
 .site-footer strong,.site-footer .contact a{color:var(--ink)}
 .duel{margin:0 0 .8rem;padding:.7rem .9rem;border-radius:var(--radius-sm,8px);background:color-mix(in srgb,var(--hi,#f6d64a) 26%,var(--card,#fbf9f4));border:1px solid var(--soft-line,rgba(29,28,26,.14));font-weight:600;font-size:.95rem}
 .duel[hidden]{display:none}
+
+/* ===== Chart navigation + layout (Dec 2026) ===== */
+#cv{touch-action:pan-y;cursor:crosshair}
+#cv.drawing,#cv.trading{touch-action:none}
+#cv.grabbing{cursor:grabbing}
+.xh-read{position:absolute;left:8px;top:6px;z-index:2;display:flex;flex-wrap:wrap;gap:.15rem .5rem;padding:.25rem .55rem;border-radius:8px;background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--line);font:500 .78rem var(--mono);color:var(--muted);pointer-events:none;max-width:calc(100% - 100px)}
+.xh-read b{color:var(--ink);font-weight:700}.xh-read b.u{color:var(--up)}.xh-read b.d{color:var(--down)}
+.tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.tools::-webkit-scrollbar{display:none}
+.tools button{white-space:nowrap;flex:none}
+.tools-gap{flex:1 0 .3rem}
+.zoom{display:inline-flex;gap:.25rem;flex:none}
+.zoom button{min-width:2.1rem;padding:.35rem .5rem;font-size:1rem;line-height:1}
+.nav-hint{font-size:.78rem;color:var(--muted);flex-basis:100%;order:3}
+.nav-hint .nh-d{display:none}
+@media (hover:hover) and (pointer:fine){.nav-hint .nh-m{display:none}.nav-hint .nh-d{display:inline}}
+details.bdg summary{list-style:none;display:flex;cursor:pointer}
+details.bdg summary::-webkit-details-marker{display:none}
+details.bdg summary h2::after{content:" ▾";font-size:.9rem;color:var(--muted)}
+details.bdg:not([open]) summary h2::after{content:" ▸"}
+details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
+@media (max-width:700px){
+  .chart-wrap{height:clamp(320px,58vh,440px)}
+  .tools{padding-bottom:.45rem}
+  .tools{gap:.3rem}
+  .xh-read{font-size:.68rem;gap:0 .3rem;padding:.2rem .45rem;max-width:calc(100% - 90px)}
+  .tools button{font-size:.82rem;padding:.35rem .5rem}
+  .tools .lbl,#zoomIn,#zoomOut{display:none}
+  .question{font-size:1.15rem;margin:1rem 0 .6rem}
+}
+@media (min-width:1000px){
+  main{max-width:1180px}
+  .cl-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:1.5rem;align-items:start}
+  .cl-chart .chart-wrap{height:clamp(440px,62vh,600px)}
+  .cl-side{position:sticky;top:84px}
+  .cl-side .question{margin-top:.2rem;font-size:1.25rem}
+  .cl-side .stats{grid-template-columns:repeat(2,1fr);margin-top:1rem}
+  .cl-side .weekly{margin-top:1rem}
+  .cl-side .actions{grid-template-columns:1fr 1fr}
+  .cl-side .trade-fields{flex-wrap:wrap}
+  .cl-pair{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+  .cl-pair > *{margin-top:1.5rem}
+  .result{margin-top:1rem}
+}
+
+/* stats as a tidy 2 × 2 box (phones, and the side column on computers) */
+@media (max-width:520px){.stats .stat:nth-child(2){border-right:0}.stats .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (min-width:1000px){.cl-side .stats .stat:nth-child(2){border-right:0}.cl-side .stats .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.cl-side .stats .stat{border-radius:0}}
 </style>
   <link rel="stylesheet" href="/site-extras.css?v=50">
   <script src="/site-extras.js?v=57" defer></script>
@@ -338,17 +386,24 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
     </label>
   </div>
 
+  <div class="cl-grid">
+  <div class="cl-chart">
   <section class="board" aria-label="Price chart">
     <div class="tools" role="toolbar" aria-label="Drawing tools">
       <button data-tool="level" aria-pressed="false" title="Click to place a horizontal level">─ Level</button>
-      <button data-tool="trend" aria-pressed="false" title="Drag to draw a trend line">╱ Trend line</button>
+      <button data-tool="trend" aria-pressed="false" title="Drag to draw a trend line">╱ Trend<span class="lbl"> line</span></button>
       <button data-tool="zone" aria-pressed="false" title="Drag to draw a zone">▭ Zone</button>
+      <button id="undoBtn" disabled title="Undo the last drawing" aria-label="Undo">↶<span class="lbl"> Undo</span></button>
+      <button id="clearBtn" disabled title="Clear all drawings" aria-label="Clear drawings">✕<span class="lbl"> Clear</span></button>
       <span class="tools-gap"></span>
-      <button id="undoBtn" disabled>Undo</button>
-      <button id="clearBtn" disabled>Clear</button>
+      <span class="zoom" role="group" aria-label="Zoom">
+        <button id="zoomOut" title="Zoom out (or pinch / Ctrl + scroll)" aria-label="Zoom out">−</button>
+        <button id="zoomIn" title="Zoom in (or pinch / Ctrl + scroll)" aria-label="Zoom in">+</button>
+        <button id="viewReset" title="Back to the normal view (or double-click the chart)" aria-label="Reset the view">⟲</button>
+      </span>
     </div>
     <p class="duel" id="duel" hidden aria-live="polite"></p>
-    <div class="chart-wrap" id="wrap"><canvas id="cv" role="img" aria-label="Candlestick chart with the last 20 candles hidden"></canvas></div>
+    <div class="chart-wrap" id="wrap"><canvas id="cv" role="img" aria-label="Candlestick chart with the last 20 candles hidden"></canvas><div class="xh-read" id="xhRead" hidden></div></div>
     <div class="replay" id="replayBar" role="group" aria-label="Replay the hidden candles" hidden>
       <button id="rpStart" title="Back to the Now line">⏮ Start</button>
       <button id="rpBack" title="Step back one candle (left arrow)">‹ Back</button>
@@ -365,6 +420,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
     </div>
     <div class="board-foot">
       <span id="tfLabel">Real NQ futures chart</span>
+      <span class="nav-hint" id="navHint"><span class="nh-m">Drag to scroll back · pinch to zoom · hold for prices · double-tap to reset</span><span class="nh-d">Drag to scroll back · Ctrl + scroll to zoom · double-click to reset</span></span>
       <span class="toggles">
         <label class="toggle"><input type="checkbox" id="sess" checked> Sessions</label>
         <label class="toggle"><input type="checkbox" id="vol" checked> Volume</label>
@@ -372,6 +428,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
       </span>
     </div>
   </section>
+  </div>
+  <div class="cl-side">
 
   <p class="question" id="question">Twenty candles are hidden. When they’re revealed, will price finish higher or lower than the dashed line?</p>
   <div class="actions">
@@ -425,7 +483,10 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
     <div class="wk-bar"><span id="wkBar"></span></div>
     <p class="muted" id="wkMeta"></p>
   </section>
+  </div>
+  </div>
 
+  <div class="cl-pair">
   <section class="lb" id="lb" aria-label="Leaderboard">
     <div class="lb-head">
       <h2>Leaderboard</h2>
@@ -457,11 +518,13 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
     <p class="bd-note" id="bdBest"></p>
     <p class="muted" id="bdTrade"></p>
   </section>
+  </div>
 
-  <section class="panel" aria-label="Badges">
-    <div class="lb-head"><h2>Badges</h2><span class="muted" id="badgeCount"></span></div>
+  <details class="panel bdg" id="badgeBox" open>
+    <summary class="lb-head"><h2>Badges</h2><span class="muted" id="badgeCount"></span></summary>
     <ul class="badges" id="badgeList"></ul>
-  </section>
+  </details>
+  <script>try{if(matchMedia("(max-width:700px)").matches)document.getElementById("badgeBox").open=false}catch(e){}</script>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
@@ -475,6 +538,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
     <p>Difficulty changes how many candles are hidden: 10, 20 or 40. The daily chart is always normal, so the leaderboard stays fair.</p>
     <p>To get on the leaderboard, pick a name after your first daily call. No account or sign-up needed: your name and streak are remembered on this device.</p>
     <p>The game plays short sounds when you lock in, as candles reveal and when you win or lose, and vibrates on phones that support it. Use the Sound button at the top to turn both off.</p>
+    <p>Move around the chart like on TradingView: drag sideways to scroll back to earlier candles, pinch (or Ctrl + scroll, or the + and − buttons) to zoom, and hover or press and hold to see a candle's open, high, low and close. Double-tap, double-click or press ⟲ to get back to the normal view. Scrolling back only shows candles from before the chart starts, so it never gives the answer away.</p>
     <p>After the reveal, use the replay controls under the chart to watch the hidden candles again one at a time. Press Play, step with Back and Next, or use the left and right arrow keys.</p>
     <p>Use the drawing tools to mark levels, trend lines and zones before you call it. Your drawings clear when a new chart loads.</p>
     <p>Turn on the range midpoint to see the middle of the visible high-to-low range. Price above it is in the upper half (premium), and price below it is in the lower half (discount).</p>
@@ -561,6 +625,49 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
   function dailyId(){ return winId(dailyIndex()); }
   function playedToday(rec){ return !!(rec && rec.w === dailyId()); }
 
+  // ---------- earlier candles for scrolling back (stitched from neighbouring charts of the same timeframe) ----------
+  // Only candles from BEFORE the first visible candle are ever added, so scrolling back can never show the answer.
+  function decodeWin(w){
+    var out = [], t = w.t, gaps = {};
+    (w.g || []).forEach(function(g){ gaps[g[0]] = g[1]; });
+    for (var k = 0; k < w.d.length / 4; k++){
+      if (k > 0) t += (gaps[k] || w.s);
+      var j = k * 4;
+      out.push({ o:(w.b + w.d[j]) / 4, h:(w.b + w.d[j+1]) / 4, l:(w.b + w.d[j+2]) / 4, c:(w.b + w.d[j+3]) / 4, v:(w.v ? w.v[k] : 0), t:t });
+    }
+    return out;
+  }
+  var HIST_MAX = 210;
+  function loadHistory(i){
+    var me = WINDOWS[i], first = chart[0].t, earliest = first, got = {}, n = 0, used = {};
+    used[i] = 1;
+    for (var pass = 0; pass < 6 && n < HIST_MAX; pass++){
+      var found = false;
+      for (var k = 0; k < WINDOWS.length; k++){
+        var w = WINDOWS[k];
+        if (used[k] || w.f !== me.f || w.t >= earliest || w.e < earliest - 3 * w.s) continue;
+        used[k] = 1; found = true;
+        decodeWin(w).forEach(function(b){ if (b.t < first && !got[b.t]){ got[b.t] = b; n++; } });
+        if (w.t < earliest) earliest = w.t;
+      }
+      if (!found) break;
+    }
+    var bars = Object.keys(got).map(function(t){ return got[t]; }).sort(function(a, b){ return a.t - b.t; }).slice(-HIST_MAX);
+    // sanity check: the newest stitched candle must sit close to the first real one, or we don't use any
+    if (bars.length && Math.abs(bars[bars.length - 1].c - chart[0].o) > Math.max(25, chart[0].o * 0.004)) return [];
+    bars.forEach(function(b){ b.uk = hm(fmtUK, b.t); b.sess = sessionOf(hm(fmtNY, b.t)); });
+    return bars;
+  }
+  // View: which candles are on screen. Measured in "global" positions: history first, then the game's chart.
+  var hist = [], OFF = 0, vEnd = 0, vCount = 0, xh = null;
+  function clampView(){
+    var total = OFF + N;
+    vCount = Math.max(15, Math.min(Math.min(total, 300), vCount));
+    vEnd = Math.max(vCount, Math.min(total, vEnd));
+  }
+  function resetView(){ vCount = N; vEnd = OFF + N; xh = null; clampView(); }
+  function setHistory(){ hist = loadHistory(winIdx); OFF = hist.length; resetView(); }
+
   // ---------- state ----------
   var mode = "daily", chart = [], winIdx = 0, guess = null, revealed = 0, finished = false, timer = null, loadedDay = todayKey();
 
@@ -606,41 +713,50 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
-    var axisW = W < 420 ? 72 : 82, padT = 14, padB = 24, padL = 4;
+    var axisW = W < 420 ? 80 : 82, padT = 14, padB = 24, padL = 4;
     var plotW = W - axisW - padL, plotH = H - padT - padB;
     var shown = VIS + revealed;
     var entry = chart[VIS-1].c;
     var showVol = volBox.checked;
 
+    var vStart = vEnd - vCount, gLast = OFF + shown;
+    function bar(g){ return g < OFF ? hist[g] : chart[g - OFF]; }
+    var g0 = Math.max(0, Math.floor(vStart) - 1), g1 = Math.min(OFF + N, Math.ceil(vEnd) + 1);
     var lo = Infinity, hi = -Infinity, showTrade = gameType() === "trade" && tr.side && tr.stop != null && tr.target != null;
     if (tradeDrag && L){ lo = L.lo; hi = L.hi; }
     else {
-      for (var i = 0; i < shown; i++){ lo = Math.min(lo, chart[i].l); hi = Math.max(hi, chart[i].h); }
+      for (var i = Math.max(0, Math.floor(vStart)); i < Math.min(gLast, Math.ceil(vEnd)); i++){ lo = Math.min(lo, bar(i).l); hi = Math.max(hi, bar(i).h); }
+      if (!isFinite(lo)) for (var i2 = 0; i2 < shown; i2++){ lo = Math.min(lo, chart[i2].l); hi = Math.max(hi, chart[i2].h); }
       if (showTrade){ lo = Math.min(lo, tr.stop, tr.target); hi = Math.max(hi, tr.stop, tr.target); }
       var span = hi - lo || 10;
       hi += span * 0.12; lo -= span * (showVol ? 0.32 : 0.12);
     }
     function y(p){ return padT + (hi - p) / (hi - lo) * plotH; }
-    var step = plotW / N, bodyW = Math.max(1.5, step * 0.62);
-    function xc(i){ return padL + i * step + step / 2; }
-    L = { padL:padL, padT:padT, plotW:plotW, plotH:plotH, step:step, lo:lo, hi:hi };
+    var step = plotW / vCount, bodyW = Math.max(1.5, step * 0.62);
+    function gx(g){ return padL + (g - vStart) * step + step / 2; }
+    function xc(i){ return gx(i + OFF); }
+    function dx(i){ return padL + (i + OFF - vStart) * step; }
+    L = { padL:padL, padT:padT, plotW:plotW, plotH:plotH, step:step, lo:lo, hi:hi, vStart:vStart };
 
     // sessions (time of day is known, so the future zone shows them too)
     if (sessBox.checked){
       ctx.font = "700 11px " + bodyFont; ctx.textBaseline = "top"; ctx.textAlign = "left";
-      var k = 0;
-      while (k < N){
-        var s = chart[k].sess;
+      ctx.save(); ctx.beginPath(); ctx.rect(padL, padT, plotW, plotH); ctx.clip();
+      var k = g0;
+      while (k < g1){
+        var s = bar(k).sess;
         if (s < 0){ k++; continue; }
-        var start = k; while (k < N && chart[k].sess === s) k++;
-        var x0s = padL + start * step, wS = (k - start) * step;
+        var start = k; while (k < g1 && bar(k).sess === s) k++;
+        var x0s = padL + (start - vStart) * step, wS = (k - start) * step;
         ctx.fillStyle = C.sess; ctx.fillRect(x0s, padT, wS, plotH);
-        if (wS > 26){ ctx.fillStyle = C.muted; ctx.fillText(SESSIONS[s].name, x0s + 4, padT + 3); }
+        var lx = Math.max(x0s, padL);
+        if (x0s + wS - lx > 26){ ctx.fillStyle = C.muted; ctx.fillText(SESSIONS[s].name, lx + 4, padT + 3); }
       }
+      ctx.restore();
     }
 
     // grid + price labels
-    ctx.font = "12px " + bodyFont; ctx.textBaseline = "middle";
+    ctx.font = (W < 420 ? 11 : 12) + "px " + bodyFont; ctx.textBaseline = "middle";
     var gs = niceStep(hi - lo); ctx.lineWidth = 1;
     for (var v = Math.ceil(lo / gs) * gs; v <= hi; v += gs){
       var gy = Math.round(y(v)) + 0.5;
@@ -653,13 +769,13 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
     for (var pi = 0; pi < periods.length; pi++){ if (periods[pi] >= iv && (periods[pi] / iv) * step >= 64){ period = periods[pi]; break; } }
     ctx.font = "11px " + bodyFont; ctx.fillStyle = C.muted; ctx.textAlign = "center"; ctx.textBaseline = "top";
     var lastX = -999;
-    for (var ti = 0; ti < N; ti++){
-      var um = chart[ti].uk, prev = ti ? chart[ti-1].uk : -1;
+    for (var ti = g0; ti < g1; ti++){
+      var um = bar(ti).uk, prev = ti ? bar(ti-1).uk : -1;
       var cross = um % period === 0 || (ti > 0 && Math.floor(um / period) !== Math.floor(prev / period));
       if (ti > 0 && cross){
         um = Math.floor(um / period) * period;
-        var tx = xc(ti);
-        if (tx - lastX < 54) continue;
+        var tx = gx(ti);
+        if (tx - lastX < 54 || tx < padL + 18 || tx > padL + plotW - 18) continue;
         var hh = Math.floor(um / 60), mm = um % 60;
         ctx.fillText(pad(hh) + ":" + pad(mm), tx, padT + plotH + 7);
         ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(Math.round(tx) + 0.5, padT + plotH); ctx.lineTo(Math.round(tx) + 0.5, padT + plotH + 4); ctx.stroke();
@@ -668,23 +784,25 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
     }
 
     // volume bars (only what has been revealed)
+    ctx.save(); ctx.beginPath(); ctx.rect(padL, padT, plotW, plotH); ctx.clip();
     if (showVol){
-      var vmax = 1;
-      for (var vi = 0; vi < shown; vi++) vmax = Math.max(vmax, chart[vi].v);
+      var vmax = 1, gv1 = Math.min(g1, gLast);
+      for (var vi = g0; vi < gv1; vi++) vmax = Math.max(vmax, bar(vi).v);
       var vh = plotH * 0.18, vb = padT + plotH;
       ctx.globalAlpha = 0.35;
-      for (var vj = 0; vj < shown; vj++){
-        var cdv = chart[vj];
+      for (var vj = g0; vj < gv1; vj++){
+        var cdv = bar(vj);
         ctx.fillStyle = cdv.c >= cdv.o ? C.up : C.down;
         var hgt = Math.max(1, cdv.v / vmax * vh);
-        ctx.fillRect(xc(vj) - bodyW / 2, vb - hgt, bodyW, hgt);
+        ctx.fillRect(gx(vj) - bodyW / 2, vb - hgt, bodyW, hgt);
       }
       ctx.globalAlpha = 1;
     }
 
     // curtain over hidden candles
     if (revealed < HID){
-      var x0 = padL + (VIS + revealed) * step, cw = padL + plotW - x0;
+      var x0 = Math.max(padL, dx(VIS + revealed)), cw = Math.min(padL + plotW, dx(N)) - x0;
+      if (cw > 0){
       ctx.save();
       ctx.fillStyle = C.curtain; ctx.fillRect(x0, padT, cw, plotH);
       ctx.beginPath(); ctx.rect(x0, padT, cw, plotH); ctx.clip();
@@ -696,13 +814,17 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
         ctx.font = "800 " + Math.min(64, cw * 0.6) + "px " + css.getPropertyValue("--display");
         ctx.fillText("?", x0 + cw / 2, padT + plotH / 2);
       }
+      }
     }
 
     // "now" divider
-    var nx = Math.round(padL + VIS * step) + 0.5;
+    var nx = Math.round(dx(VIS)) + 0.5, nowOn = nx >= padL && nx <= padL + plotW;
+    if (!nowOn) nx = nx < padL ? padL : padL + plotW;
+    if (nowOn){
     ctx.save(); ctx.setLineDash([3, 4]); ctx.strokeStyle = C.muted; ctx.beginPath(); ctx.moveTo(nx, padT); ctx.lineTo(nx, padT + plotH); ctx.stroke(); ctx.restore();
     ctx.font = "700 11px " + bodyFont; ctx.fillStyle = C.muted; ctx.textAlign = "right"; ctx.textBaseline = "bottom";
     ctx.fillText("Now", nx - 4, padT + plotH - 2);
+    }
     ctx.textBaseline = "middle";
 
     // range midpoint
@@ -723,8 +845,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
     }
 
     // candles
-    for (var j = 0; j < shown; j++){
-      var cd = chart[j], up = cd.c >= cd.o, cx = xc(j);
+    for (var j = g0; j < Math.min(g1, gLast); j++){
+      var cd = bar(j), up = cd.c >= cd.o, cx = gx(j);
       ctx.strokeStyle = ctx.fillStyle = up ? C.up : C.down;
       ctx.lineWidth = Math.max(1, Math.min(1.5, step * 0.18));
       ctx.beginPath(); ctx.moveTo(cx, y(cd.h)); ctx.lineTo(cx, y(cd.l)); ctx.stroke();
@@ -732,6 +854,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
       ctx.fillRect(cx - bodyW / 2, top, bodyW, bh);
     }
 
+    ctx.restore();
     // entry line
     var ey = Math.round(y(entry)) + 0.5;
     ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.25;
@@ -766,10 +889,10 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
         var ly = Math.round(y(d.p)) + 0.5;
         ctx.beginPath(); ctx.moveTo(padL, ly); ctx.lineTo(padL + plotW, ly); ctx.stroke();
       } else if (d.t === "trend"){
-        ctx.beginPath(); ctx.moveTo(padL + d.i1 * step, y(d.p1)); ctx.lineTo(padL + d.i2 * step, y(d.p2)); ctx.stroke();
-        [[d.i1, d.p1], [d.i2, d.p2]].forEach(function(q){ ctx.beginPath(); ctx.arc(padL + q[0] * step, y(q[1]), 3, 0, Math.PI * 2); ctx.fill(); });
+        ctx.beginPath(); ctx.moveTo(dx(d.i1), y(d.p1)); ctx.lineTo(dx(d.i2), y(d.p2)); ctx.stroke();
+        [[d.i1, d.p1], [d.i2, d.p2]].forEach(function(q){ ctx.beginPath(); ctx.arc(dx(q[0]), y(q[1]), 3, 0, Math.PI * 2); ctx.fill(); });
       } else if (d.t === "zone"){
-        var zx = padL + Math.min(d.i1, d.i2) * step, zw = Math.abs(d.i2 - d.i1) * step;
+        var zx = dx(Math.min(d.i1, d.i2)), zw = Math.abs(d.i2 - d.i1) * step;
         var zy = y(Math.max(d.p1, d.p2)), zh = Math.abs(y(d.p1) - y(d.p2));
         ctx.globalAlpha = 0.16; ctx.fillRect(zx, zy, zw, zh);
         ctx.globalAlpha = 0.9; ctx.lineWidth = 1.5; ctx.strokeRect(zx, zy, zw, zh);
@@ -786,9 +909,25 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
       tag(fmt(fin), Math.round(y(fin)) + 0.5, fin > entry ? C.up : C.down, "#FFFFFF");
     }
 
+    // crosshair (hover on a computer, press and hold on a phone)
+    var rd = document.getElementById("xhRead");
+    if (xh && xh.x >= padL && xh.x <= padL + plotW && xh.y >= padT && xh.y <= padT + plotH){
+      var gi = Math.floor((xh.x - padL) / step + vStart), seen = gi >= 0 && gi < gLast, sx = seen ? Math.round(gx(gi)) + 0.5 : xh.x;
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = C.muted; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(sx, padT); ctx.lineTo(sx, padT + plotH); ctx.moveTo(padL, Math.round(xh.y) + 0.5); ctx.lineTo(padL + plotW, Math.round(xh.y) + 0.5); ctx.stroke(); ctx.restore();
+      tag(fmt(hi - (xh.y - padT) / plotH * (hi - lo)), Math.round(xh.y) + 0.5, C.muted, C.surface);
+      if (rd){
+        if (seen){
+          var b = bar(gi), ch = b.c - b.o;
+          rd.innerHTML = '<span>' + pad(Math.floor(b.uk / 60)) + ":" + pad(b.uk % 60) + '</span> O <b>' + fmt(b.o) + '</b> H <b>' + fmt(b.h) + '</b> L <b>' + fmt(b.l) + '</b> C <b class="' + (ch >= 0 ? "u" : "d") + '">' + fmt(b.c) + "</b>";
+          rd.hidden = false;
+        } else rd.hidden = true;
+      }
+    } else if (rd) rd.hidden = true;
+
     function tag(text, ty, bg, fg){
       if (ty < padT || ty > padT + plotH) return;
-      ctx.font = "700 12px " + bodyFont;
+      ctx.font = "700 " + (W < 420 ? 11 : 12) + "px " + bodyFont;
       var tw = ctx.measureText(text).width + 12, tx = padL + plotW + 2;
       ctx.fillStyle = bg; roundRect(tx, ty - 10, Math.min(tw, axisW - 4), 20, 4); ctx.fill();
       ctx.fillStyle = fg; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(text, tx + 6, ty + 0.5);
@@ -800,8 +939,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
   function toChart(e){
     var r = cv.getBoundingClientRect(), x = e.clientX - r.left, yy = e.clientY - r.top;
     if (!L) return null;
-    var i = (x - L.padL) / L.step, p = L.hi - (yy - L.padT) / L.plotH * (L.hi - L.lo);
-    return { i:Math.max(0, Math.min(N, i)), p:p };
+    var i = (x - L.padL) / L.step + L.vStart - OFF, p = L.hi - (yy - L.padT) / L.plotH * (L.hi - L.lo);
+    return { i:Math.max(-OFF, Math.min(N, i)), p:p };
   }
   function setTool(t){
     tool = (tool === t) ? "none" : t;
@@ -857,6 +996,81 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
   }
   cv.addEventListener("pointerup", endDrag);
   cv.addEventListener("pointercancel", endDrag);
+
+  // ---------- moving around the chart, like TradingView ----------
+  // Drag sideways: scroll back in time (never past the end of the hidden zone, and hidden candles stay covered).
+  // Pinch, Ctrl/⌘ + scroll, or the + and − buttons: zoom. Hover (computer) or press and hold (phone): crosshair.
+  // Double-click / double-tap or ⟲: back to the normal view.
+  var rafId = 0;
+  function sched(){ if (!rafId) rafId = requestAnimationFrame(function(){ rafId = 0; draw(); }); }
+  var ptrs = {}, pan = null, pinch = null, hold = null, lastTap = 0;
+  function local(e){ var r = cv.getBoundingClientRect(); return { x:e.clientX - r.left, y:e.clientY - r.top }; }
+  function zoomAt(factor, px){
+    if (!L) return;
+    var gAt = L.vStart + (px - L.padL) / L.step, frac = (px - L.padL) / L.plotW;
+    vCount = vCount * factor; clampView();
+    vEnd = gAt - frac * vCount + vCount; clampView(); sched();
+  }
+  function busy(){ return tool !== "none" || tradeDrag; }
+  cv.addEventListener("pointerdown", function(e){
+    if (busy() || nearTradeLine(e)) return;
+    ptrs[e.pointerId] = local(e);
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    var ids = Object.keys(ptrs);
+    if (ids.length === 2){
+      clearTimeout(hold); pan = null;
+      var a = ptrs[ids[0]], b = ptrs[ids[1]];
+      pinch = { d0:Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), c0:vCount, mid:(a.x + b.x) / 2 };
+      return;
+    }
+    var p0 = ptrs[e.pointerId];
+    pan = { x0:p0.x, y0:p0.y, end0:vEnd, moved:false, t0:Date.now(), touch:e.pointerType !== "mouse" };
+    if (pan.touch){
+      clearTimeout(hold);
+      hold = setTimeout(function(){ if (pan && !pan.moved){ pan.cross = true; xh = { x:p0.x, y:p0.y }; if (navigator.vibrate) try { navigator.vibrate(8); } catch (er) {} sched(); } }, 420);
+    } else cv.classList.add("grabbing");
+  });
+  cv.addEventListener("pointermove", function(e){
+    var p = local(e);
+    if (pinch && ptrs[e.pointerId]){
+      ptrs[e.pointerId] = p;
+      var ids = Object.keys(ptrs); if (ids.length < 2) return;
+      var a = ptrs[ids[0]], b = ptrs[ids[1]], d = Math.max(20, Math.hypot(a.x - b.x, a.y - b.y));
+      var want = pinch.c0 * pinch.d0 / d; zoomAt(want / vCount, pinch.mid); return;
+    }
+    if (pan && ptrs[e.pointerId]){
+      ptrs[e.pointerId] = p;
+      if (pan.cross){ xh = p; sched(); return; }
+      if (!pan.moved && Math.abs(p.x - pan.x0) + Math.abs(p.y - pan.y0) > 6){ pan.moved = true; clearTimeout(hold); }
+      if (pan.moved && L){ vEnd = pan.end0 - (p.x - pan.x0) / L.step; clampView(); sched(); }
+      return;
+    }
+    if (e.pointerType === "mouse" && !busy()){ xh = p; cv.style.cursor = nearTradeLine(e) ? "ns-resize" : "crosshair"; sched(); }
+  });
+  function navEnd(e){
+    var was = pan; delete ptrs[e.pointerId];
+    clearTimeout(hold); cv.classList.remove("grabbing");
+    if (pinch){ if (Object.keys(ptrs).length < 2) pinch = null; pan = null; return; }
+    pan = null;
+    if (!was) return;
+    if (was.cross){ xh = null; sched(); return; }
+    // double-tap (phones) resets the view
+    if (was.touch && !was.moved && Date.now() - was.t0 < 250){
+      if (Date.now() - lastTap < 320){ lastTap = 0; resetView(); sched(); }
+      else lastTap = Date.now();
+    }
+  }
+  cv.addEventListener("pointerup", navEnd);
+  cv.addEventListener("pointercancel", navEnd);
+  cv.addEventListener("pointerleave", function(e){ if (e.pointerType === "mouse" && !pan){ xh = null; sched(); } });
+  cv.addEventListener("dblclick", function(){ if (!busy()){ resetView(); sched(); } });
+  cv.addEventListener("wheel", function(e){
+    if (e.ctrlKey || e.metaKey){ e.preventDefault(); zoomAt(Math.exp(e.deltaY * 0.01), local(e).x); return; }
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && L){ e.preventDefault(); vEnd += e.deltaX / L.step; clampView(); sched(); }
+  }, { passive:false });
+  $("zoomIn").addEventListener("click", function(){ if (L) zoomAt(0.8, L.padL + L.plotW * 0.75); });
+  $("zoomOut").addEventListener("click", function(){ if (L) zoomAt(1.25, L.padL + L.plotW * 0.75); });
+  $("viewReset").addEventListener("click", function(){ resetView(); sched(); });
   function resetDrawings(){ drawings = []; drag = null; updateToolButtons(); }
 
   // ---------- game flow ----------
@@ -954,7 +1168,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
 
   function startDaily(){
     stopAnim(); mode = "daily"; loadedDay = todayKey(); applyDifficulty("normal");
-    winIdx = dailyIndex(); chart = loadWindow(winIdx); resetDrawings(); resetTrade(); hideExplain();
+    winIdx = dailyIndex(); chart = loadWindow(winIdx); setHistory(); resetDrawings(); resetTrade(); hideExplain();
     var rec = store.daily[loadedDay];
     if (playedToday(rec)){ guess = rec.guess; revealed = HID; finished = true; }
     else { guess = null; revealed = 0; finished = false; }
@@ -971,7 +1185,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
     for (var i = 0; i < WINDOWS.length; i++){ if (i !== di && (tf === "all" || WINDOWS[i].f === tf)) pool.push(i); }
     var pick = pool[Math.floor(Math.random() * pool.length)];
     if (pick === lastPractice && pool.length > 1) pick = pool[(pool.indexOf(pick) + 1) % pool.length];
-    lastPractice = pick; winIdx = pick; applyDifficulty($("diffSel").value); chart = loadWindow(winIdx); resetDrawings();
+    lastPractice = pick; winIdx = pick; applyDifficulty($("diffSel").value); chart = loadWindow(winIdx); setHistory(); resetDrawings();
     guess = null; revealed = 0; finished = false; resetTrade(); hideExplain();
     $("sub").textContent = "Practice chart, as many as you like";
     setModeButtons(); setButtons(); renderStats(); hideResult(); draw();
