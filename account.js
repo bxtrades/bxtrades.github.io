@@ -410,6 +410,8 @@
   // A gentle nudge on tool pages for people with unsaved progress.
   function nudge() {
     if (user || lsGet("bxt-ac-nudge") === "x") return;
+    // Pages can ask it to wait (Candle Clash holds it until you've seen your result)
+    if (document.body.dataset.hold || document.body.classList.contains("hold-nudge")) { setTimeout(nudge, 5000); return; }
     var has = KEYS.some(function (k) { return LABELS[k] && k !== "bxt-cal" && lsGet(k) != null && lsGet(k).length > 40; });
     if (!has) return;
     var n = document.createElement("div"); n.className = "ac-nudge"; n.setAttribute("role", "region"); n.setAttribute("aria-label", "Save your progress");
