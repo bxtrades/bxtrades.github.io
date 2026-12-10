@@ -367,7 +367,7 @@ details.bdg{margin-top:1.5rem;padding:1rem 1.1rem}
 .sline{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin:1rem 0 0;padding:.2rem 0;color:var(--muted);font-size:.92rem;border:0;background:none}
 .sline span{white-space:nowrap}
 .sline b{font-family:var(--mono);font-weight:600;color:var(--ink);font-size:1.05rem;font-variant-numeric:tabular-nums}
-.sline i{font-style:normal;text-transform:lowercase}
+.sline i{font-style:normal}
 .sline .sl-streak b::before{content:"🔥 ";font-size:.9em}
 .sline.trade .sl-streak b::before{content:none}
 
@@ -565,6 +565,49 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
 .tools .pos-tool[data-tool=short]{color:var(--down)}
 .tools .pos-tool[aria-pressed=true]{background:color-mix(in srgb,var(--hi,#f6d64a) 35%,var(--surface));color:var(--ink)}
 @media (max-width:700px){.tools .pos-tool{font-size:.9rem;padding:.4rem .55rem}}
+
+/* ===== Platform layout (TradingView / Tradesea style) ===== */
+.cbar{display:flex;align-items:center;gap:.4rem;padding:0 .1rem .55rem;flex-wrap:nowrap}
+.cbar-gap{flex:1}
+.sym{display:inline-flex;align-items:center;gap:.35rem;font-family:var(--mono);font-size:.95rem;color:var(--muted);white-space:nowrap;padding:.35rem .6rem;border:1px solid var(--soft-line,var(--line));border-radius:10px;background:var(--bg)}
+.sym b{color:var(--ink);font-weight:700}
+.sym-sep{opacity:.5}
+.cbar button{min-height:2.5rem;min-width:2.5rem}
+#fsBtn{display:inline-grid;place-items:center}
+#fsBtn[aria-pressed=true]{background:color-mix(in srgb,var(--hi,#f6d64a) 35%,var(--surface))}
+.risk-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:.65rem 0 0;font-weight:600;font-size:.93rem;color:var(--ink)}
+.risk-in{display:inline-flex;align-items:center;gap:.25rem;font-family:var(--mono)}
+.risk-in input{width:6.5rem;font:500 1rem var(--mono);padding:.45rem .55rem;border:1px solid var(--soft-line-strong,var(--line));border-radius:10px;background:var(--surface);color:var(--ink)}
+
+@media (min-width:1000px){
+  main{max-width:1760px}
+  main > header{margin-bottom:.6rem}
+  main > header h1{font-size:2.2rem}
+  .cl-grid{grid-template-columns:minmax(0,1fr) 360px;gap:1.25rem;align-items:start}
+  .board{display:grid;grid-template-columns:54px minmax(0,1fr);padding:.55rem .65rem .45rem .35rem}
+  .board > *{grid-column:2;min-width:0}
+  .board > .cbar{grid-column:1/-1;padding-left:.3rem}
+  .board > .tools{grid-column:1;grid-row:2 / span 8;flex-direction:column!important;flex-wrap:nowrap!important;align-items:center;justify-content:flex-start;gap:.3rem;padding:.2rem .35rem 0 0;margin-right:.4rem;border-right:1px solid var(--soft-line,var(--line));overflow:visible!important}
+  .board > .tools button{width:42px;height:42px;min-height:0;min-width:0;padding:0;display:inline-grid;place-items:center;font-size:1.05rem;border-radius:10px}
+  .board > .tools .lbl{display:none}
+  .board > .tools .pos-tool{font-size:1rem}
+  #drawToggle{display:none!important}
+  .draw-set,.draw-set[hidden]{display:contents!important}
+  #undoBtn{margin-top:.6rem}
+  .cl-chart .chart-wrap,.board .chart-wrap{height:clamp(540px,calc(100vh - 235px),1000px)}
+  .cl-side{top:76px}
+}
+@media (max-width:999px){
+  .sym-x{display:none}
+}
+
+/* full screen: chart and order ticket fill the window */
+.cl-grid.fs{position:fixed;inset:0;z-index:1300;margin:0;max-width:none;background:var(--bg);padding:.6rem;overflow:auto;display:grid}
+html.cl-fs,html.cl-fs body{overflow:hidden}
+.cl-grid.fs .board .chart-wrap{height:calc(100vh - 150px)!important}
+.cl-grid.fs .cl-side{position:static;max-height:calc(100vh - 1.2rem);overflow:auto}
+@media (min-width:1000px){.cl-grid.fs{grid-template-columns:minmax(0,1fr) 360px}}
+@media (max-width:999px){.cl-grid.fs{grid-template-columns:1fr}.cl-grid.fs .board .chart-wrap{height:calc(100vh - 230px)!important}}
 </style>
   <link rel="stylesheet" href="/site-extras.css?v=50">
   <script src="/site-extras.js?v=60" defer></script>
@@ -636,21 +679,9 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
   <div class="cl-grid">
   <div class="cl-chart">
   <section class="board" aria-label="Price chart">
-    <div class="tools" role="toolbar" aria-label="Chart tools">
-      <button id="drawToggle" class="tool-main" aria-expanded="false" aria-controls="drawSet" title="Drawing tools: levels, trend lines, zones, Fib and measure"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z M14 7l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="lbl"> Draw</span></button>
-      <button data-tool="long" class="pos-tool" aria-pressed="false" hidden title="Long position: click the chart at the price you want to buy. Below the current price places a buy limit, above places a buy stop, on the price buys at market." aria-label="Long position tool"><span aria-hidden="true">▲</span> Long position</button>
-      <button data-tool="short" class="pos-tool" aria-pressed="false" hidden title="Short position: click the chart at the price you want to sell. Above the current price places a sell limit, below places a sell stop, on the price sells at market." aria-label="Short position tool"><span aria-hidden="true">▼</span> Short position</button>
-      <span class="draw-set" id="drawSet" hidden>
-      <button data-tool="level" aria-pressed="false" title="Click to place a horizontal level" aria-label="Level">─<span class="lbl"> Level</span></button>
-      <button data-tool="trend" aria-pressed="false" title="Drag to draw a trend line" aria-label="Trend line">╱<span class="lbl"> Trend</span></button>
-      <button data-tool="zone" aria-pressed="false" title="Drag to draw a zone" aria-label="Zone">▭<span class="lbl"> Zone</span></button>
-      <button data-tool="fib" aria-pressed="false" title="Fibonacci retracement: drag from one swing to the other" aria-label="Fibonacci retracement">Fib</button>
-      <button data-tool="measure" aria-pressed="false" title="Measure: drag to see points, %, candles and $ per contract" aria-label="Measure">📏<span class="lbl"> Measure</span></button>
-      <button id="undoBtn" disabled title="Undo the last drawing" aria-label="Undo">↶<span class="lbl"> Undo</span></button>
-      <button id="clearBtn" disabled title="Clear all drawings" aria-label="Clear drawings">✕<span class="lbl"> Clear</span></button>
-      <button id="delBtn" hidden title="Delete the selected drawing (Backspace or Delete key)" aria-label="Delete selected drawing" class="del">🗑<span class="lbl"> Delete</span></button>
-      </span>
-      <span class="tools-gap"></span>
+    <div class="cbar">
+      <span class="sym"><b>NQ</b><span class="sym-sep">·</span><b id="symTf">15m</b><span class="sym-sep">·</span><span class="sym-x">CME futures</span></span>
+      <span class="cbar-gap"></span>
       <span class="opt-wrap">
         <button id="optBtn" aria-expanded="false" aria-controls="optPop" title="Chart options" aria-label="Chart options"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
         <span class="opt-pop" id="optPop" role="group" aria-label="Chart options" hidden>
@@ -664,6 +695,22 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
         <button id="zoomOut" title="Zoom out (or pinch / Ctrl + scroll)" aria-label="Zoom out">−</button>
         <button id="zoomIn" title="Zoom in (or pinch / Ctrl + scroll)" aria-label="Zoom in">+</button>
         <button id="viewReset" title="Back to the normal view (or double-click the chart)" aria-label="Reset the view">⟲</button>
+        <button id="fsBtn" title="Full screen chart (Esc to leave)" aria-label="Full screen chart" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </span>
+    </div>
+    <div class="tools" role="toolbar" aria-label="Drawing tools" aria-orientation="vertical">
+      <button id="drawToggle" class="tool-main" aria-expanded="false" aria-controls="drawSet" title="Drawing tools: levels, trend lines, zones, Fib and measure"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z M14 7l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="lbl"> Draw</span></button>
+      <button data-tool="long" class="pos-tool" aria-pressed="false" hidden title="Long position: click the chart at the price you want to buy. Below the current price places a buy limit, above places a buy stop, on the price buys at market." aria-label="Long position tool (Alt+L)"><span aria-hidden="true">▲</span><span class="lbl"> Long position</span></button>
+      <button data-tool="short" class="pos-tool" aria-pressed="false" hidden title="Short position: click the chart at the price you want to sell. Above the current price places a sell limit, below places a sell stop, on the price sells at market." aria-label="Short position tool (Alt+S)"><span aria-hidden="true">▼</span><span class="lbl"> Short position</span></button>
+      <span class="draw-set" id="drawSet" hidden>
+      <button data-tool="level" aria-pressed="false" title="Horizontal level (Alt+H): click to place" aria-label="Level">─<span class="lbl"> Level</span></button>
+      <button data-tool="trend" aria-pressed="false" title="Trend line (Alt+T): drag to draw" aria-label="Trend line">╱<span class="lbl"> Trend</span></button>
+      <button data-tool="zone" aria-pressed="false" title="Zone (Alt+R): drag to draw a box" aria-label="Zone">▭<span class="lbl"> Zone</span></button>
+      <button data-tool="fib" aria-pressed="false" title="Fibonacci retracement (Alt+F): drag from one swing to the other" aria-label="Fibonacci retracement">Fib</button>
+      <button data-tool="measure" aria-pressed="false" title="Measure (Alt+M): drag to see points, %, candles and $ per contract" aria-label="Measure">📏<span class="lbl"> Measure</span></button>
+      <button id="undoBtn" disabled title="Undo the last drawing" aria-label="Undo">↶<span class="lbl"> Undo</span></button>
+      <button id="clearBtn" disabled title="Clear all drawings" aria-label="Clear drawings">✕<span class="lbl"> Clear</span></button>
+      <button id="delBtn" hidden title="Delete the selected drawing (Backspace or Delete key)" aria-label="Delete selected drawing" class="del">🗑<span class="lbl"> Delete</span></button>
       </span>
     </div>
     <p class="duel" id="duel" hidden aria-live="polite"></p>
@@ -693,7 +740,7 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
     </div>
     <div class="board-foot">
       <span id="tfLabel">Real NQ futures chart</span>
-      <span class="nav-hint" id="navHint"><span class="nh-m">Drag to scroll back · pinch to zoom · hold for prices · double-tap to reset</span><span class="nh-d">Drag to scroll back · Ctrl + scroll to zoom · double-click to reset</span></span>
+      <span class="nav-hint" id="navHint"><span class="nh-m">Drag to scroll back · pinch to zoom · hold for prices · double-tap to reset</span><span class="nh-d">Scroll to zoom · drag to move · drag the price scale to stretch · double-click to reset</span></span>
     </div>
   </section>
   </div>
@@ -716,6 +763,7 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
       <label id="tgtRow"><span>Take profit</span> <input id="tgtIn" type="number" step="0.25" inputmode="decimal" disabled></label>
     </div>
     <label class="toggle nt"><input type="checkbox" id="noTgt"> No take profit, hold to the end</label>
+    <label class="risk-row"><span>Risk per trade</span><span class="risk-in">$<input id="riskUsd" type="number" min="10" step="10" inputmode="numeric" value="200"></span></label>
     <p class="trade-read" id="tradeRead">Pick long or short to set up your trade.</p>
     <div class="trade-go">
       <button class="btn" id="placeBtn" disabled>Place order</button>
@@ -1589,7 +1637,7 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
   cv.addEventListener("pointerleave", function(e){ if (e.pointerType === "mouse" && !pan){ xh = null; sched(); } });
   cv.addEventListener("dblclick", function(){ if (!busy()){ resetView(); sched(); } });
   cv.addEventListener("wheel", function(e){
-    if (e.ctrlKey || e.metaKey){ e.preventDefault(); zoomAt(Math.exp(e.deltaY * 0.01), local(e).x); return; }
+    if (e.ctrlKey || e.metaKey || Math.abs(e.deltaY) >= Math.abs(e.deltaX)){ e.preventDefault(); zoomAt(Math.exp(e.deltaY * (e.ctrlKey ? 0.01 : 0.0025)), local(e).x); return; }
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && L){ e.preventDefault(); vEnd += e.deltaX / L.step; clampView(); sched(); }
   }, { passive:false });
   $("zoomIn").addEventListener("click", function(){ if (L) zoomAt(0.8, L.padL + L.plotW * 0.75); });
@@ -1622,6 +1670,34 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
     $("autoY").addEventListener("click", function(){ yMan = null; sched(); });
   })();
   function resetDrawings(){ drawings = []; drag = null; sel = -1; updateToolButtons(); }
+
+  // ---------- full screen chart (chart + order ticket fill the window) ----------
+  (function(){
+    var grid = document.querySelector(".cl-grid"), btn = $("fsBtn");
+    function setFs(on){
+      grid.classList.toggle("fs", on); document.documentElement.classList.toggle("cl-fs", on);
+      btn.setAttribute("aria-pressed", String(on)); btn.title = on ? "Leave full screen (Esc)" : "Full screen chart (Esc to leave)";
+      setTimeout(function(){ if (typeof resize === "function") resize(); sched(); }, 30);
+    }
+    btn.addEventListener("click", function(){ setFs(!grid.classList.contains("fs")); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape" && grid.classList.contains("fs") && !sheetOpen && tool === "none"){ setFs(false); } });
+    window.BXClashFs = setFs;
+  })();
+
+  // ---------- keyboard shortcuts, TradingView style ----------
+  document.addEventListener("keydown", function(e){
+    var tag = (e.target && e.target.tagName) || "";
+    if (/INPUT|SELECT|TEXTAREA/.test(tag)) return;
+    if (e.key === "Escape" && tool !== "none"){ setTool(tool); return; }
+    if (!e.altKey || e.ctrlKey || e.metaKey) return;
+    var map = { h:"level", t:"trend", r:"zone", f:"fib", m:"measure", l:"long", s:"short" }, k = (e.code || "").replace("Key", "").toLowerCase(), t = map[k];
+    if (!t) return;
+    var b = document.querySelector('[data-tool="' + t + '"]');
+    if (!b || b.hidden || b.disabled) return;
+    e.preventDefault();
+    if (t !== "long" && t !== "short" && $("drawSet").hidden && !matchMedia("(min-width:1000px)").matches) $("drawToggle").click();
+    if (tool !== t) setTool(t);
+  });
 
   // ---------- game flow ----------
   function outcome(){
@@ -1959,6 +2035,7 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
     $("pracOpts").hidden = mode !== "practice";
     updateQuestion();
     $("tfLabel").textContent = "Real NQ futures, " + TF_NAME[WINDOWS[winIdx].f] + " chart";
+    $("symTf").textContent = WINDOWS[winIdx].f === "1d" ? "1D" : WINDOWS[winIdx].f;
     cv.setAttribute("aria-label", "NQ " + TF_NAME[WINDOWS[winIdx].f] + " candlestick chart with the last " + HID + " candles hidden");
     $("modeDaily").setAttribute("aria-pressed", mode === "daily");
     $("modePractice").setAttribute("aria-pressed", mode === "practice");
@@ -2174,6 +2251,15 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
   function resultWords(R){
     return R.hit === "target" ? "Take profit hit" : R.hit === "stop" ? "Stopped out" : R.hit === "nofill" ? "Order not filled" : R.hit === "none" ? "No trade" : "Closed at the end";
   }
+  // Position size from the risk you're willing to take, like a real order ticket (the score stays in R)
+  var riskIn = $("riskUsd");
+  try { var rv0 = parseFloat(localStorage.getItem("bxt-clash-risk")); if (rv0 > 0) riskIn.value = rv0; } catch (e) {}
+  riskIn.addEventListener("input", function(){ try { localStorage.setItem("bxt-clash-risk", riskIn.value); } catch (e) {} syncTrade(); });
+  function sizeLine(riskPts){
+    var usd = parseFloat(riskIn.value) || 0; if (!(usd > 0) || !(riskPts > 0)) return "";
+    var mnq = Math.floor(usd / (riskPts * 2)), nq = Math.floor(usd / (riskPts * 20));
+    return (nq >= 1 ? nq + " NQ" + (nq > 1 ? "" : "") + " or " : "") + (mnq >= 1 ? mnq + " MNQ" : "less than 1 MNQ") + " for $" + usd + " risk. ";
+  }
   function placeLevels(){
     var m = entryPrice(), d = Math.max(1, q4(avgRange() * 1.5)), l = tr.side === "up";
     if (tr.type === "market") tr.entry = null;
@@ -2230,8 +2316,8 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
     else if (!tradeValid()){ read.textContent = tr.side === "up" ? "For a long, your stop goes at least 1 point below the dashed line and your target at least 1 point above it." : "For a short, your stop goes at least 1 point above the dashed line and your target at least 1 point below it."; }
     else {
       var e = entryOf(), risk = Math.abs(e - tr.stop), reward = tr.noTgt ? 0 : Math.abs(tr.target - e);
-      if (tr.noTgt){ read.textContent = orderName() + (tr.type === "market" ? " at " : " at ") + fmt(e) + ". Risk " + pts(risk) + " points (" + money(risk * 2) + " per MNQ). No take profit: it closes on the last candle unless your stop is hit."; $("placeBtn").disabled = !editable || !tradeValid(); cv.classList.toggle("trading", editable); return; }
-      read.textContent = orderName() + " at " + fmt(e) + ". Risk " + pts(risk) + " points (" + money(risk * 2) + " per MNQ). Reward " + pts(reward) + " points (" + money(reward * 2) + " per MNQ). Risk to reward 1 : " + (reward / risk).toFixed(1) + ".";
+      if (tr.noTgt){ read.textContent = sizeLine(risk) + orderName() + (tr.type === "market" ? " at " : " at ") + fmt(e) + ". Risk " + pts(risk) + " points (" + money(risk * 2) + " per MNQ). No take profit: it closes on the last candle unless your stop is hit."; $("placeBtn").disabled = !editable || !tradeValid(); cv.classList.toggle("trading", editable); return; }
+      read.textContent = sizeLine(risk) + orderName() + " at " + fmt(e) + ". Risk " + pts(risk) + " points (" + money(risk * 2) + " per MNQ). Reward " + pts(reward) + " points (" + money(reward * 2) + " per MNQ). Risk to reward 1 : " + (reward / risk).toFixed(1) + ".";
     }
     $("placeBtn").disabled = !editable || !tradeValid();
     cv.classList.toggle("trading", editable);
