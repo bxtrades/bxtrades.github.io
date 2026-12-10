@@ -531,6 +531,32 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
 .rt-spark{width:44%;max-width:220px;height:60px;color:var(--up);flex:none}
 .rt-how{margin:.7rem 0 0;font-size:.93rem;line-height:1.5;color:var(--muted)}
 @media (max-width:700px){.sline{gap:.2rem}.sline b{font-size:1.1rem}.sline i{font-size:.74rem}.rt-top{flex-wrap:wrap}.rt-top > div{flex:1 1 100%}.rt-spark{width:100%;max-width:none;height:48px}}
+
+/* ===== trade panel: order types, take profit toggle, no trade ===== */
+.trade{margin:.2rem 0 0}
+.ot{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem;padding:.3rem;border:1px solid var(--soft-line,var(--line));border-radius:12px;background:var(--bg);margin:0 0 .7rem}
+.ot button{border:0;border-radius:9px;background:transparent;color:var(--muted);font:600 1rem var(--body);padding:.6rem .4rem;cursor:pointer}
+.ot button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ot button:disabled{cursor:default;opacity:.6}
+.trade-fields{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.trade-fields label{display:flex;flex-direction:column;gap:.25rem;font-weight:600;font-size:.9rem;color:var(--ink)}
+.trade-fields label[hidden]{display:none}
+.trade-fields input{width:100%;font:500 1.05rem var(--mono);padding:.55rem .6rem;border:1px solid var(--soft-line-strong,var(--line));border-radius:10px;background:var(--surface);color:var(--ink)}
+#entryRow{grid-column:1/-1}
+.trade .nt{display:flex;align-items:center;gap:.5rem;margin:.6rem 0 0;font-size:.93rem;color:var(--ink);cursor:pointer}
+.trade-read{margin:.6rem 0 0;font-size:.93rem;line-height:1.45;color:var(--muted)}
+.trade-go{display:grid;grid-template-columns:1fr auto;gap:.5rem;margin:.8rem 0 0}
+#placeBtn{min-height:3.2rem;font-size:1.1rem;font-weight:700;border-radius:12px;background:var(--hi,#f6d64a);color:var(--on-hi,#1d1c1a);border:1px solid color-mix(in srgb,var(--hi,#f6d64a) 70%,#000 6%)}
+#placeBtn:disabled{opacity:.45}
+.ghost-btn{min-height:3.2rem;padding:0 1rem;border-radius:12px;border:1px solid var(--soft-line-strong,var(--line));background:var(--surface);color:var(--ink);font:600 1rem var(--body);cursor:pointer}
+.ghost-btn:disabled{opacity:.45;cursor:default}
+.lb-num{font-variant-numeric:tabular-nums}
+:root[data-theme="dark"] #placeBtn{color:#1d1c1a}
+
+.trade .nt{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center;text-align:left!important;gap:.55rem}
+.trade .nt input{flex:none;width:1.1rem;height:1.1rem;margin:0}
+.trade-fields label{text-align:left;align-items:stretch}
+.trade-read{text-align:left}
 </style>
   <link rel="stylesheet" href="/site-extras.css?v=50">
   <script src="/site-extras.js?v=60" defer></script>
@@ -634,9 +660,9 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
     <div class="intro" id="intro" hidden role="dialog" aria-labelledby="introT">
       <p class="intro-t" id="introT">How to play</p>
       <ol>
-        <li><b>Read the chart.</b> Real price data, date hidden.</li>
-        <li><b>The yellow zone is hidden.</b> Guess where price goes.</li>
-        <li><b>Tap Higher or Lower.</b> One call a day, same chart for everyone.</li>
+        <li><b>Analyse the chart your way.</b> Real price data, date hidden. Draw whatever you use.</li>
+        <li><b>Place one order.</b> Long or short, market, limit or stop, with a stop loss. Or pass.</li>
+        <li><b>The hidden candles play out.</b> You score in R. Same chart for everyone, one a day.</li>
       </ol>
       <button type="button" id="introGo">Got it, let’s play</button>
     </div>
@@ -669,12 +695,22 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
     <button class="pick down" id="btnDown"><span aria-hidden="true">▼</span> <span id="downLabel">Lower</span></button>
   </div>
   <div class="trade" id="tradePanel" hidden>
-    <div class="trade-fields">
-      <label>Stop <input id="stopIn" type="number" step="0.25" inputmode="decimal" disabled></label>
-      <label>Target <input id="tgtIn" type="number" step="0.25" inputmode="decimal" disabled></label>
-      <button class="btn" id="placeBtn" disabled>Place trade</button>
+    <div class="ot" role="group" aria-label="Order type">
+      <button type="button" data-ot="market" aria-pressed="true" title="Enter now at the current price">Market</button>
+      <button type="button" data-ot="limit" aria-pressed="false" title="Enter only if price comes back to your level">Limit</button>
+      <button type="button" data-ot="stop" aria-pressed="false" title="Enter only if price breaks through your level">Stop</button>
     </div>
+    <div class="trade-fields">
+      <label id="entryRow" hidden><span>Entry</span> <input id="entryIn" type="number" step="0.25" inputmode="decimal" disabled></label>
+      <label><span>Stop loss</span> <input id="stopIn" type="number" step="0.25" inputmode="decimal" disabled></label>
+      <label id="tgtRow"><span>Take profit</span> <input id="tgtIn" type="number" step="0.25" inputmode="decimal" disabled></label>
+    </div>
+    <label class="toggle nt"><input type="checkbox" id="noTgt"> No take profit, hold to the end</label>
     <p class="trade-read" id="tradeRead">Pick long or short to set up your trade.</p>
+    <div class="trade-go">
+      <button class="btn" id="placeBtn" disabled>Place order</button>
+      <button type="button" class="ghost-btn" id="noTradeBtn">No trade</button>
+    </div>
   </div>
 
   <section class="result" id="result" hidden aria-live="polite">
@@ -771,6 +807,8 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
   <div class="cl-pane" role="tabpanel" id="pane-how" aria-labelledby="tab-how" hidden>
   <div class="howto">
     <h2>How to play</h2>
+    <p><b>The daily chart is a trade.</b> Analyse it however you like, with any drawings and any strategy, then place one order: <b>market</b> (in now), <b>limit</b> (in only if price comes back to your level) or <b>stop</b> (in only if price breaks through your level). Every order needs a stop loss; the take profit is optional. Or press <b>No trade</b> if there’s no setup. Your result is in R: +2R means you made twice what you risked.</p>
+    <p><b>How fills work:</b> orders fill candle by candle like a real platform. A pending order that price never reaches doesn’t fill (0R). If one candle touches both your stop and your take profit, the stop counts, and a stop that price gaps through fills at the gap, just like real trading. Your streak keeps going as long as you show up and decide each day, including passing.</p>
     <p>Your <b>Clash rating</b> (in My stats) works like a chess puzzle rating: it starts at 1000, goes up with right calls and down with wrong ones, and tough charts count for more.</p>
     <p class="keys" id="keysTip">Tip: on a computer, press H (or the up arrow) for higher and L (or the down arrow) for lower. Want a nudge each morning? Make a call, then tap “Daily reminder” on the result card to add a repeating reminder to your calendar.</p>
     <p>Everyone gets the same daily chart, so you can compare calls with friends. Read the trend, the range and where price sits inside it, then pick a direction. You get one guess per day, and your streak grows each day you’re right.</p>
@@ -1054,12 +1092,12 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
     var vStart = vEnd - vCount, gLast = OFF + shown;
     function bar(g){ return g < OFF ? hist[g] : chart[g - OFF]; }
     var g0 = Math.max(0, Math.floor(vStart) - 1), g1 = Math.min(OFF + N, Math.ceil(vEnd) + 1);
-    var lo = Infinity, hi = -Infinity, showTrade = gameType() === "trade" && tr.side && tr.stop != null && tr.target != null;
+    var lo = Infinity, hi = -Infinity, showTrade = gameType() === "trade" && !tr.none && tr.side && tr.stop != null && (tr.noTgt || tr.target != null);
     if (tradeDrag && L){ lo = L.lo; hi = L.hi; }
     else {
       for (var i = Math.max(0, Math.floor(vStart)); i < Math.min(gLast, Math.ceil(vEnd)); i++){ lo = Math.min(lo, bar(i).l); hi = Math.max(hi, bar(i).h); }
       if (!isFinite(lo)) for (var i2 = 0; i2 < shown; i2++){ lo = Math.min(lo, chart[i2].l); hi = Math.max(hi, chart[i2].h); }
-      if (showTrade){ lo = Math.min(lo, tr.stop, tr.target); hi = Math.max(hi, tr.stop, tr.target); }
+      if (showTrade){ var tv = [tr.stop, entryOf()]; if (!tr.noTgt) tv.push(tr.target); lo = Math.min.apply(null, [lo].concat(tv)); hi = Math.max.apply(null, [hi].concat(tv)); }
       var span = hi - lo || 10;
       hi += span * 0.12; lo -= span * (showVol ? 0.32 : 0.12);
       if (yMan){ lo = yMan.lo; hi = yMan.hi; }
@@ -1211,17 +1249,27 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
 
     // trade position (like TradingView's long and short position tool)
     if (showTrade){
-      var px0 = xc(VIS - 1), px1 = padL + plotW, yS = y(tr.stop), yT = y(tr.target);
-      ctx.fillStyle = col("--up-soft"); ctx.fillRect(px0, Math.min(ey, yT), px1 - px0, Math.abs(yT - ey));
-      ctx.fillStyle = col("--down-soft"); ctx.fillRect(px0, Math.min(ey, yS), px1 - px0, Math.abs(yS - ey));
+      var px0 = xc(VIS - 1), px1 = padL + plotW, yE = y(entryOf()), yS = y(tr.stop), yT = tr.noTgt ? null : y(tr.target);
+      if (yT != null){ ctx.fillStyle = col("--up-soft"); ctx.fillRect(px0, Math.min(yE, yT), px1 - px0, Math.abs(yT - yE)); }
+      ctx.fillStyle = col("--down-soft"); ctx.fillRect(px0, Math.min(yE, yS), px1 - px0, Math.abs(yS - yE));
       ctx.lineWidth = 2; ctx.setLineDash([]);
-      ctx.strokeStyle = C.up; ctx.beginPath(); ctx.moveTo(px0, Math.round(yT) + 0.5); ctx.lineTo(px1, Math.round(yT) + 0.5); ctx.stroke();
+      if (yT != null){ ctx.strokeStyle = C.up; ctx.beginPath(); ctx.moveTo(px0, Math.round(yT) + 0.5); ctx.lineTo(px1, Math.round(yT) + 0.5); ctx.stroke(); }
       ctx.strokeStyle = C.down; ctx.beginPath(); ctx.moveTo(px0, Math.round(yS) + 0.5); ctx.lineTo(px1, Math.round(yS) + 0.5); ctx.stroke();
+      if (tr.type !== "market"){
+        ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.setLineDash([2, 3]);
+        ctx.beginPath(); ctx.moveTo(px0, Math.round(yE) + 0.5); ctx.lineTo(px1, Math.round(yE) + 0.5); ctx.stroke(); ctx.setLineDash([]);
+      }
       ctx.font = "700 11px " + bodyFont; ctx.textAlign = "left";
-      ctx.fillStyle = C.up; ctx.textBaseline = yT < ey ? "bottom" : "top"; ctx.fillText("Target", px0 + 4, yT + (yT < ey ? -3 : 3));
-      ctx.fillStyle = C.down; ctx.textBaseline = yS < ey ? "bottom" : "top"; ctx.fillText("Stop", px0 + 4, yS + (yS < ey ? -3 : 3));
+      if (yT != null){ ctx.fillStyle = C.up; ctx.textBaseline = yT < yE ? "bottom" : "top"; ctx.fillText("Take profit", px0 + 4, yT + (yT < yE ? -3 : 3)); }
+      ctx.fillStyle = C.down; ctx.textBaseline = yS < yE ? "bottom" : "top"; ctx.fillText("Stop loss", px0 + 4, yS + (yS < yE ? -3 : 3));
+      if (tr.type !== "market"){ ctx.fillStyle = C.ink; ctx.textBaseline = yE < yS ? "bottom" : "top"; ctx.fillText(orderName(), px0 + 4, yE + (yE < yS ? -3 : 3)); }
       ctx.textBaseline = "middle";
-      if (tr.res && revealed >= tr.res.at - VIS + 1){
+      if (tr.res && tr.res.fillAt >= VIS && revealed >= tr.res.fillAt - VIS + 1){
+        var fx = xc(tr.res.fillAt), fy = y(tr.res.fill), up1 = tr.side === "up";
+        ctx.fillStyle = C.ink; ctx.beginPath();
+        ctx.moveTo(fx, fy + (up1 ? -1 : 1)); ctx.lineTo(fx - 6, fy + (up1 ? 10 : -10)); ctx.lineTo(fx + 6, fy + (up1 ? 10 : -10)); ctx.closePath(); ctx.fill();
+      }
+      if (tr.res && tr.res.exit != null && tr.res.hit !== "nofill" && revealed >= tr.res.at - VIS + 1){
         var mx = xc(tr.res.at), my2 = y(tr.res.exit);
         ctx.lineWidth = 2.5; ctx.strokeStyle = C.ink; ctx.fillStyle = tr.res.r > 0 ? C.up : C.down;
         ctx.beginPath(); ctx.arc(mx, my2, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -1360,10 +1408,10 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
   function nearTradeLine(e){
     if (!L || !tradeEditable()) return null;
     var r = cv.getBoundingClientRect(), yy = e.clientY - r.top, tol = e.pointerType === "touch" ? 20 : 10;
-    var dS = Math.abs(yy - yOf(tr.stop)), dT = Math.abs(yy - yOf(tr.target));
-    if (dS <= tol && dS <= dT) return "stop";
-    if (dT <= tol) return "target";
-    return null;
+    var dS = Math.abs(yy - yOf(tr.stop)), dT = tr.noTgt ? 1e9 : Math.abs(yy - yOf(tr.target)), dE = tr.type !== "market" ? Math.abs(yy - yOf(entryOf())) : 1e9;
+    var best = Math.min(dS, dT, dE);
+    if (best > tol) return null;
+    return best === dE ? "entry" : best === dS ? "stop" : "target";
   }
   cv.addEventListener("pointerdown", function(e){
     if (tool === "none"){
@@ -1382,7 +1430,15 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
   cv.addEventListener("pointermove", function(e){
     if (tradeDrag){
       var tp = toChart(e); if (!tp) return;
-      var en = entryPrice(), v = q4(tp.p), long = tr.side === "up";
+      var en = entryOf(), v = q4(tp.p), long = tr.side === "up";
+      if (tradeDrag === "entry"){
+        // moving the entry moves the whole position with it, like TradingView
+        var m0 = entryPrice();
+        if (tr.type === "limit") v = long ? Math.min(v, m0 - 0.25) : Math.max(v, m0 + 0.25);
+        else v = long ? Math.max(v, m0 + 0.25) : Math.min(v, m0 - 0.25);
+        var dv = v - en; tr.entry = v; tr.stop = q4(tr.stop + dv); if (tr.target != null) tr.target = q4(tr.target + dv);
+        syncTrade(); draw(); return;
+      }
       if (tradeDrag === "stop") v = long ? Math.min(v, en - 1) : Math.max(v, en + 1);
       else v = long ? Math.max(v, en + 1) : Math.min(v, en - 1);
       tr[tradeDrag] = v; syncTrade(); draw(); return;
@@ -1585,6 +1641,16 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
     R.last = d; R.lastChart = c;
     return d;
   }
+  // Trades: a +2R winner counts like a clear win, a −1R loss like a clear loss, so a positive average R pushes the rating up.
+  function rateTrade(r){
+    if (!store.rating) store.rating = { r:1000, n:0, peak:1000, hist:[] };
+    var R = store.rating, score = Math.max(0, Math.min(1, 0.5 + r / 4)), k = R.n < 20 ? 40 : 24;
+    var d = Math.round(k * (score - 0.5)); if (d === 0) d = r > 0 ? 1 : r < 0 ? -1 : 0;
+    R.r = Math.max(100, R.r + d); R.n++; R.peak = Math.max(R.peak, R.r);
+    R.hist.push(R.r); if (R.hist.length > 60) R.hist.shift();
+    R.last = d; R.lastChart = null;
+    return d;
+  }
   function renderRating(){
     var R = store.rating || { r:1000, n:0, peak:1000, hist:[] };
     $("sRating").textContent = R.r;
@@ -1602,17 +1668,22 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
   function dailyStats(days){
     days = days || store.daily;
     var keys = Object.keys(days).filter(function(k){ return /^\d{4}-\d{2}-\d{2}$/.test(k); }).sort(), run = 0, best = 0, prev = null, wins = 0;
+    var totalR = 0, trades = 0, twins = 0;
     keys.forEach(function(k){
-      var rec = days[k], dt = parseKey(k);
-      if (rec.correct){ wins++; run = (prev && dayDiff(prev, dt) === 1 && run > 0) ? run + 1 : 1; } else { run = 0; }
+      var rec = days[k], dt = parseKey(k), isT = rec.g === "trade" || rec.r != null;
+      // trading days keep the streak just by showing up and deciding; old Higher/Lower days needed a right call
+      var keep = isT || rec.correct;
+      if (rec.correct) wins++;
+      if (isT){ var rv = Number(rec.r) || 0; totalR += rv; if (rec.hit !== "none" && rec.hit !== "nofill" && rec.guess !== "none"){ trades++; if (rv > 0) twins++; } }
+      if (keep){ run = (prev && dayDiff(prev, dt) === 1 && run > 0) ? run + 1 : 1; } else { run = 0; }
       prev = dt; best = Math.max(best, run);
     });
     var current = 0;
     if (keys.length){
-      var lastK = keys[keys.length - 1], gap = dayDiff(parseKey(lastK), parseKey(todayKey()));
-      if (gap <= 1 && days[lastK].correct) current = run;
+      var lastK = keys[keys.length - 1], gap = dayDiff(parseKey(lastK), parseKey(todayKey())), lr = days[lastK];
+      if (gap <= 1 && (lr.g === "trade" || lr.r != null || lr.correct)) current = run;
     }
-    return { played:keys.length, wins:wins, streak:current, best:best };
+    return { played:keys.length, wins:wins, streak:current, best:best, totalR:totalR, trades:trades, twins:twins };
   }
 
   function renderStats(){
@@ -1623,6 +1694,16 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
       $("sStreak").textContent = fmtR(t.totalR); $("sStreakLabel").textContent = "Total R";
       $("sBest").textContent = t.played ? fmtR(t.totalR / t.played) : "0R"; $("s4L").textContent = "Average R";
       $("stats").classList.add("trade");
+      return;
+    }
+    if (mode === "daily"){
+      var ds = dailyStats();
+      $("stats").classList.remove("trade");
+      $("sPlayed").textContent = ds.played; $("s1L").textContent = "Played";
+      $("sRate").textContent = ds.trades ? Math.round(ds.twins / ds.trades * 100) + "%" : "–"; $("s2L").textContent = "Win rate";
+      $("sStreak").textContent = ds.streak; $("sStreakLabel").textContent = "Day streak";
+      $("sBest").textContent = fmtR(ds.totalR); $("s4L").textContent = "Total R";
+      renderRating();
       return;
     }
     $("stats").classList.remove("trade");
@@ -1656,16 +1737,23 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
     var o = outcome();
     var box = $("result");
     box.hidden = false;
-    if (gameType() === "trade" && tr.res){
+    if (gameType() === "trade" && tr.res && (tr.res.hit === "none" || tr.res.hit === "nofill")){
+      var R0 = tr.res;
+      box.classList.remove("win"); box.classList.remove("loss");
+      $("resTitle").textContent = resultWords(R0) + ", 0R";
+      $("resBody").textContent = R0.hit === "none"
+        ? "You passed on this chart. Price went " + (o.move >= 0 ? "up " : "down ") + pts(o.move) + " points, from " + fmt(o.entry) + " to " + fmt(o.fin) + ". Passing on a messy chart is part of trading."
+        : "Your " + orderName().toLowerCase() + " at " + fmt(entryOf()) + " was never reached, so you didn’t get in. No win, no loss. Price went " + (o.move >= 0 ? "up " : "down ") + pts(o.move) + " points.";
+    } else if (gameType() === "trade" && tr.res){
       var R = tr.res, win = R.r > 0, sideW = tr.side === "up" ? "long" : "short";
       box.classList.toggle("win", win); box.classList.toggle("loss", !win);
-      $("resTitle").textContent = (R.hit === "target" ? "Target hit, " : R.hit === "stop" ? "Stopped out, " : "Closed at the end, ") + fmtR(R.r);
+      $("resTitle").textContent = resultWords(R) + ", " + fmtR(R.r);
       var cash = pts(R.pts) + " points (" + money(R.pts * 2) + " per MNQ contract, " + money(R.pts * 20) + " per NQ contract)";
       var body;
-      if (R.hit === "target") body = "Your " + sideW + " from " + fmt(o.entry) + " reached its target at " + fmt(R.exit) + " on candle " + (R.at - VIS + 1) + " of " + HID + ". That’s " + (R.pts >= 0 ? "+" : "−") + cash + ".";
-      else if (R.hit === "stop") body = "Your " + sideW + " from " + fmt(o.entry) + " hit its stop at " + fmt(R.exit) + " on candle " + (R.at - VIS + 1) + " of " + HID + ". That’s −" + cash + "." + (R.amb ? " That candle touched your target too, so the game counted the stop first, to be cautious." : "");
-      else body = "Neither your stop nor your target was hit, so your " + sideW + " closed at " + fmt(R.exit) + " on the last candle. That’s " + (R.pts >= 0 ? "+" : "−") + cash + ".";
-      $("resBody").textContent = body + " You planned 1 : " + R.rr.toFixed(1) + " risk to reward.";
+      if (R.hit === "target") body = "Your " + sideW + " (" + orderName().toLowerCase() + ", filled at " + fmt(R.fill) + ") reached its take profit at " + fmt(R.exit) + " on candle " + (R.at - VIS + 1) + " of " + HID + ". That’s " + (R.pts >= 0 ? "+" : "−") + cash + ".";
+      else if (R.hit === "stop") body = "Your " + sideW + " (" + orderName().toLowerCase() + ", filled at " + fmt(R.fill) + ") hit its stop loss at " + fmt(R.exit) + " on candle " + (R.at - VIS + 1) + " of " + HID + ". That’s −" + cash + "." + (R.amb ? " That candle touched your target too, so the game counted the stop first, to be cautious." : "");
+      else body = (tr.noTgt ? "Your stop loss wasn’t hit, so your " : "Neither your stop loss nor your take profit was hit, so your ") + sideW + " closed at " + fmt(R.exit) + " on the last candle. That’s " + (R.pts >= 0 ? "+" : "−") + cash + ".";
+      $("resBody").textContent = body + (R.rr ? " You planned 1 : " + R.rr.toFixed(1) + " risk to reward." : "");
     } else {
       box.classList.toggle("win", o.correct); box.classList.toggle("loss", !o.correct);
       $("resTitle").textContent = o.correct ? "You called it" : "Not this time";
@@ -1699,25 +1787,29 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
     var sh = $("rsSheet"), o = outcome(), trade = gameType() === "trade" && tr.res, win;
     if (trade){
       var R = tr.res; win = R.r > 0;
-      $("rsTitle").textContent = R.hit === "target" ? "Target hit" : R.hit === "stop" ? "Stopped out" : "Closed at the end";
-      var r = Math.abs(R.r); rollNumber($("rsPts"), r, (R.r >= 0 ? "+" : "−"), "R", 1);
-      $("rsSub").textContent = (R.pts >= 0 ? "+" : "−") + pts(R.pts) + " points on your " + (tr.side === "up" ? "long" : "short") + ".";
+      $("rsTitle").textContent = resultWords(R);
+      var r = Math.abs(R.r); rollNumber($("rsPts"), r, (R.r > 0 ? "+" : R.r < 0 ? "−" : ""), "R", 1);
+      $("rsSub").textContent = R.hit === "none" ? "You sat this one out. Price went " + (o.move >= 0 ? "up" : "down") + " " + pts(o.move) + " points."
+        : R.hit === "nofill" ? "Price never reached your " + orderName().toLowerCase() + "."
+        : (R.pts >= 0 ? "+" : "−") + pts(R.pts) + " points on your " + (tr.side === "up" ? "long" : "short") + " (" + orderName().toLowerCase() + ").";
+      if (R.hit === "none" || R.hit === "nofill") win = null;
     } else {
       win = o.correct;
       $("rsTitle").textContent = win ? "You called it" : "Not this time";
       rollNumber($("rsPts"), Math.abs(o.move), (o.move >= 0 ? "+" : "−"), " pts", 2);
       $("rsSub").textContent = "Price went " + (o.actual === "up" ? "up" : "down") + ". You picked " + (guess === "up" ? "higher" : "lower") + ".";
     }
-    sh.classList.toggle("win", win); sh.classList.toggle("loss", !win);
-    $("rsMark").textContent = win ? "✓" : "✕";
+    sh.classList.toggle("win", win === true); sh.classList.toggle("loss", win === false);
+    $("rsMark").textContent = win === null ? "–" : win ? "✓" : "✕";
     var st = mode === "daily" ? dailyStats() : store.practice, sk = (trade ? 0 : st.streak) || 0;
+    if (trade && mode === "daily") sk = dailyStats().streak, trade = false;
     $("rsStreak").textContent = trade ? "" : sk > 0 ? "🔥 " + sk + (mode === "daily" ? (sk === 1 ? " day streak" : " day streak") : " in a row") : (mode === "daily" ? "Streak reset. Back tomorrow?" : "");
     var rr = $("rsRating"), RS = store.rating;
-    if (!trade && RS && RS.last != null){
+    if (RS && RS.last != null){
       rr.hidden = false;
       rr.innerHTML = 'Rating <b></b> <span class="' + (RS.last >= 0 ? "up" : "down") + '"></span>';
       rr.querySelector("b").textContent = RS.r;
-      rr.querySelector("span").textContent = (RS.last >= 0 ? "▲ +" : "▼ ") + RS.last + (RS.lastChart >= 1180 ? " · tough chart" : RS.lastChart <= 960 ? " · clear move" : "");
+      rr.querySelector("span").textContent = (RS.last >= 0 ? "▲ +" : "▼ ") + RS.last + (RS.lastChart == null ? "" : RS.lastChart >= 1180 ? " · tough chart" : RS.lastChart <= 960 ? " · clear move" : "");
     } else rr.hidden = true;
     var more = [];
     if (mode === "daily"){
@@ -1814,11 +1906,17 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
     [$("btnUp"), $("btnDown"), $("modePractice")].forEach(function(b){ b.addEventListener("click", done); });
   }
   function startDailyNow(){
-    loadedDay = todayKey(); applyDifficulty("normal");
-    winIdx = dailyIndex(); chart = loadWindow(winIdx); setHistory(); resetDrawings(); resetTrade(); hideExplain();
+    loadedDay = todayKey();
     var rec = store.daily[loadedDay];
-    if (playedToday(rec)){ guess = rec.guess; revealed = HID; finished = true; }
+    legacyDay = playedToday(rec) && rec.g !== "trade";
+    applyDifficulty(legacyDay ? "normal" : "hard");
+    winIdx = dailyIndex(); chart = loadWindow(winIdx); setHistory(); resetDrawings(); resetTrade(); hideExplain();
+    if (playedToday(rec)){
+      guess = rec.guess; revealed = HID; finished = true;
+      if (rec.g === "trade" && rec.t){ var t = rec.t; tr = { side:t.side, type:t.type || "market", entry:t.entry, stop:t.stop, target:t.target, noTgt:!!t.noTgt, none:rec.guess === "none", placed:true, res:null }; tr.res = tradeResult(); }
+    }
     else { guess = null; revealed = 0; finished = false; }
+    updateQuestion();
     var d = ukToday();
     $("sub").textContent = "Chart #" + dayNumber() + ", " + d.toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" });
     setModeButtons(); setButtons(); renderStats();
@@ -1917,6 +2015,13 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
     return played > 1 ? out : "";
   }
   function shareText(){
+    var rec0 = store.daily[todayKey()];
+    if (rec0 && rec0.g === "trade" && tr.res){
+      var s0 = dailyStats(), R = tr.res;
+      var line = R.hit === "none" ? "⏸️ No trade" : (tr.side === "up" ? "▲ Long " : "▼ Short ") + "(" + tr.type + ") " + (R.hit === "nofill" ? "not filled, 0R" : fmtR(R.r) + " " + (R.r > 0 ? "✅" : "❌") + " · " + resultWords(R).toLowerCase());
+      return "🕯️ Candle Clash #" + dayNumber() + " · NQ " + WINDOWS[winIdx].f + "\n" + line + "\n\n" + candleGrid() + "\n\n" +
+        (s0.streak > 0 ? "🔥 " + s0.streak + " day streak · " : "") + "Total " + fmtR(s0.totalR) + "\n" + "Can you trade it better? 👉 bxtrades.com/clash";
+    }
     var o = outcome(), s = dailyStats();
     var rate = s.played ? Math.round(s.wins / s.played * 100) : 0;
     var week = lastSeven();
@@ -1944,8 +2049,9 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
   // Your link carries your name and today's call. Your friend doesn't see your call until they've made theirs.
   var duel = (function(){
     var q = new URLSearchParams(location.search), d = q.get("d"), g = q.get("g");
-    if (!d || (g !== "up" && g !== "down")) return null;
-    return { name: (q.get("vs") || "").replace(/[^\w .'-]/g, "").slice(0, 24) || "A friend", g: g, r: q.get("r") === "1", d: d, s: Math.max(0, Math.min(999, parseInt(q.get("s"), 10) || 0)) };
+    if (!d || (g !== "up" && g !== "down" && g !== "none")) return null;
+    var rr = q.get("rr"), rv = rr == null ? null : Math.max(-5, Math.min(50, parseFloat(rr) || 0));
+    return { name: (q.get("vs") || "").replace(/[^\w .'-]/g, "").slice(0, 24) || "A friend", g: g, r: q.get("r") === "1", rr: rv, d: d, s: Math.max(0, Math.min(999, parseInt(q.get("s"), 10) || 0)) };
   })();
   function renderDuel(){
     var el = $("duel");
@@ -1960,6 +2066,12 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
       el.textContent = "⚔️ " + duel.name + " made their call on today’s chart" + (duel.s > 1 ? " (on a " + duel.s + "-day streak)" : "") + ". Make yours, then see who was right.";
       return;
     }
+    if (mine.g === "trade" || duel.rr != null){
+      var their = duel.rr == null ? 0 : duel.rr, ours = Number(mine.r) || 0;
+      var tw = duel.g === "none" ? "passed" : (duel.g === "up" ? "▲ long " : "▼ short ") + fmtR(their), mw = mine.guess === "none" ? "passed" : (mine.guess === "up" ? "▲ long " : "▼ short ") + fmtR(ours);
+      el.textContent = "⚔️ " + duel.name + ": " + tw + " · You: " + mw + ". " + (ours > their ? "You win this one! 🏆" : ours < their ? duel.name + " wins this one." : "It’s a draw.");
+      return;
+    }
     var actual = mine.correct ? mine.guess : (mine.guess === "up" ? "down" : "up");   // same chart for everyone today
     duel.r = duel.g === actual;
     var them = (duel.g === "up" ? "▲ Higher " : "▼ Lower ") + (duel.r ? "✅" : "❌"), me = (mine.guess === "up" ? "▲ Higher " : "▼ Lower ") + (mine.correct ? "✅" : "❌");
@@ -1971,7 +2083,9 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
     var mine = store.daily[todayKey()], b = $("btnDuel");
     if (!playedToday(mine)) return;
     var s = dailyStats(), nick = (myNick || "").trim();
-    var url = "https://bxtrades.com/challenge?" + new URLSearchParams({ vs: nick || "A friend", g: mine.guess, r: mine.correct ? "1" : "0", d: todayKey(), s: String(s.streak || 0) }).toString();
+    var qp = { vs: nick || "A friend", g: mine.guess, r: mine.correct ? "1" : "0", d: todayKey(), s: String(s.streak || 0) };
+    if (mine.g === "trade") qp.rr = String(mine.r);
+    var url = "https://bxtrades.com/challenge?" + new URLSearchParams(qp).toString();
     var text = "⚔️ I made my call on today’s Candle Clash chart. Can you beat me? " + url;
     function reset(label){ b.textContent = label; setTimeout(function(){ b.textContent = "Challenge a friend"; }, 2200); }
     if (navigator.share){ navigator.share({ title: "Candle Clash challenge", text: "⚔️ I made my call on today’s Candle Clash chart. Can you beat me?", url: url }).then(function(){ reset("Sent"); }, function(){}); return; }
@@ -2009,11 +2123,12 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
   // ---------- practice options, difficulty, game type ----------
   var DIFF = { easy:10, normal:20, hard:40 }, WORD = { 10:"Ten", 20:"Twenty", 40:"Forty" }, curDiff = "normal";
   function applyDifficulty(d){ curDiff = d; HID = DIFF[d]; VIS = N - HID; }
-  function gameType(){ return mode === "practice" && $("gameSel").value === "trade" ? "trade" : "dir"; }
+  var legacyDay = false;   // today was already played as Higher/Lower before trading came to the daily chart
+  function gameType(){ if (mode === "daily") return legacyDay ? "dir" : "trade"; return $("gameSel").value === "trade" ? "trade" : "dir"; }
   function updateQuestion(){
     var q = $("question");
     function set(head, sub){ q.innerHTML = ""; var b = document.createElement("span"); b.className = "q-head"; b.textContent = head; var i = document.createElement("span"); i.className = "q-sub"; i.textContent = sub; q.appendChild(b); q.appendChild(i); }
-    if (gameType() === "trade") set("Plan your trade", "Pick long or short, drag your stop and target on the chart (or type them in), then place it. The next " + HID + " candles decide which gets hit first.");
+    if (gameType() === "trade") set(mode === "daily" ? "Your trade" : "Plan your trade", "Mark up the chart your way, then go long or short with a market, limit or stop order and a stop loss. Or pass if there’s no setup. The next " + WORD[HID].toLowerCase() + " candles decide.");
     else set("Higher or lower?", "Where will price finish, above or below the dashed line, once the " + WORD[HID].toLowerCase() + " hidden candles appear?");
     $("keysTip").hidden = gameType() === "trade";
     $("upLabel").textContent = gameType() === "trade" ? "Long" : "Higher";
@@ -2021,41 +2136,77 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
   }
 
   // ---------- trade mode ----------
-  var tr = { side:null, stop:null, target:null, placed:false, res:null }, tradeDrag = null;
+  // A real order: side, type (market, limit or stop), entry for pending orders, stop loss, take profit (optional).
+  var tr = { side:null, type:"market", entry:null, stop:null, target:null, noTgt:false, none:false, placed:false, res:null }, tradeDrag = null;
   var stopIn = $("stopIn"), tgtIn = $("tgtIn");
   function q4(x){ return Math.round(x * 4) / 4; }
   function money(v){ return (v < 0 ? "−$" : "$") + Math.abs(v).toLocaleString("en-GB", { maximumFractionDigits:0 }); }
   function fmtR(v){ return (v < 0 ? "−" : "+") + Math.abs(v).toFixed(1) + "R"; }
   function entryPrice(){ return chart[VIS-1].c; }
-  function resetTrade(){ tr = { side:null, stop:null, target:null, placed:false, res:null }; tradeDrag = null; syncTrade(); }
+  function resetTrade(){ var keep = tr.type || "market"; tr = { side:null, type:keep, entry:null, stop:null, target:null, noTgt:false, none:false, placed:false, res:null }; tradeDrag = null; syncTrade(); }
+  function entryOf(){ return tr.type === "market" || tr.entry == null ? entryPrice() : tr.entry; }
+  function orderName(){ var l = tr.side === "up"; return tr.type === "market" ? (l ? "Buy at market" : "Sell at market") : tr.type === "limit" ? (l ? "Buy limit" : "Sell limit") : (l ? "Buy stop" : "Sell stop"); }
+  function pendingSideOK(e){ var m = entryPrice(), l = tr.side === "up"; if (tr.type === "limit") return l ? e <= m - 0.25 : e >= m + 0.25; if (tr.type === "stop") return l ? e >= m + 0.25 : e <= m - 0.25; return true; }
   function avgRange(){ var s = 0, n = 0; for (var k = Math.max(0, VIS - 14); k < VIS; k++){ s += chart[k].h - chart[k].l; n++; } return n ? s / n : 10; }
   function tradeValid(){
-    if (!tr.side || tr.stop == null || tr.target == null || isNaN(tr.stop) || isNaN(tr.target)) return false;
-    var e = entryPrice();
-    return tr.side === "up" ? (tr.stop <= e - 1 && tr.target >= e + 1) : (tr.stop >= e + 1 && tr.target <= e - 1);
+    if (!tr.side || tr.stop == null || isNaN(tr.stop)) return false;
+    if (!tr.noTgt && (tr.target == null || isNaN(tr.target))) return false;
+    if (tr.type !== "market" && (tr.entry == null || isNaN(tr.entry) || !pendingSideOK(tr.entry))) return false;
+    var e = entryOf(), l = tr.side === "up";
+    if (l ? tr.stop > e - 1 : tr.stop < e + 1) return false;
+    if (!tr.noTgt && (l ? tr.target < e + 1 : tr.target > e - 1)) return false;
+    return true;
   }
   function tradeEditable(){ return gameType() === "trade" && !!tr.side && !tr.placed && !finished; }
+  function resultWords(R){
+    return R.hit === "target" ? "Take profit hit" : R.hit === "stop" ? "Stopped out" : R.hit === "nofill" ? "Order not filled" : R.hit === "none" ? "No trade" : "Closed at the end";
+  }
+  function placeLevels(){
+    var m = entryPrice(), d = Math.max(1, q4(avgRange() * 1.5)), l = tr.side === "up";
+    if (tr.type === "market") tr.entry = null;
+    else if (tr.entry == null || !pendingSideOK(tr.entry)) tr.entry = q4(tr.type === "limit" ? (l ? m - 2 * d : m + 2 * d) : (l ? m + d : m - d));
+    var e = entryOf();
+    tr.stop = l ? q4(e - d) : q4(e + d);
+    tr.target = l ? q4(e + 2 * d) : q4(e - 2 * d);
+  }
   function chooseSide(side){
     if (tr.placed || finished) return;
-    if (tr.side !== side){
-      var e = entryPrice(), d = Math.max(1, q4(avgRange() * 1.5));
-      tr.side = side;
-      tr.stop = side === "up" ? q4(e - d) : q4(e + d);
-      tr.target = side === "up" ? q4(e + 2 * d) : q4(e - 2 * d);
-    }
+    if (tr.side !== side){ tr.side = side; tr.entry = null; placeLevels(); }
     syncTrade(); setButtons(); draw();
   }
+  function setOrderType(t){
+    if (tr.placed || finished) return;
+    tr.type = t;
+    document.querySelectorAll("#tradePanel [data-ot]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-ot") === t)); });
+    if (tr.side){ tr.entry = null; placeLevels(); }
+    syncTrade(); draw();
+  }
+  document.querySelectorAll("#tradePanel [data-ot]").forEach(function(b){ b.addEventListener("click", function(){ setOrderType(b.getAttribute("data-ot")); }); });
+  $("noTgt").addEventListener("change", function(){
+    tr.noTgt = $("noTgt").checked;
+    if (!tr.noTgt && tr.side && tr.target == null){ var e = entryOf(), d = Math.abs(e - tr.stop); tr.target = q4(tr.side === "up" ? e + 2 * d : e - 2 * d); }
+    syncTrade(); draw();
+  });
   function syncTrade(){
     var editable = tradeEditable();
-    stopIn.disabled = tgtIn.disabled = !editable;
+    var entryIn = $("entryIn"), pend = tr.type !== "market";
+    stopIn.disabled = tgtIn.disabled = entryIn.disabled = !editable;
+    $("noTgt").disabled = !editable; $("noTgt").checked = !!tr.noTgt;
+    document.querySelectorAll("#tradePanel [data-ot]").forEach(function(b){ b.disabled = tr.placed || finished; b.setAttribute("aria-pressed", String(b.getAttribute("data-ot") === tr.type)); });
+    $("noTradeBtn").disabled = tr.placed || finished;
+    $("entryRow").hidden = !pend; $("tgtRow").hidden = !!tr.noTgt;
+    if (document.activeElement !== entryIn) entryIn.value = pend && tr.entry != null ? tr.entry.toFixed(2) : "";
     if (document.activeElement !== stopIn) stopIn.value = tr.stop != null ? tr.stop.toFixed(2) : "";
     if (document.activeElement !== tgtIn) tgtIn.value = tr.target != null ? tr.target.toFixed(2) : "";
     var read = $("tradeRead");
-    if (!tr.side){ read.textContent = "Pick long or short to set up your trade."; }
+    if (tr.none){ read.textContent = "No trade. You sat this one out."; }
+    else if (!tr.side){ read.textContent = "Pick long or short, or press No trade if there’s no setup."; }
+    else if (pend && tr.entry != null && !pendingSideOK(tr.entry)){ var l0 = tr.side === "up"; read.textContent = tr.type === "limit" ? (l0 ? "A buy limit goes below the current price: you buy if price dips back to it." : "A sell limit goes above the current price: you sell if price rallies back to it.") : (l0 ? "A buy stop goes above the current price: you buy if price breaks up through it." : "A sell stop goes below the current price: you sell if price breaks down through it."); }
     else if (!tradeValid()){ read.textContent = tr.side === "up" ? "For a long, your stop goes at least 1 point below the dashed line and your target at least 1 point above it." : "For a short, your stop goes at least 1 point above the dashed line and your target at least 1 point below it."; }
     else {
-      var e = entryPrice(), risk = Math.abs(e - tr.stop), reward = Math.abs(tr.target - e);
-      read.textContent = (tr.side === "up" ? "Long" : "Short") + " from " + fmt(e) + ". Risk " + pts(risk) + " points (" + money(risk * 2) + " per MNQ). Reward " + pts(reward) + " points (" + money(reward * 2) + " per MNQ). Risk to reward 1 : " + (reward / risk).toFixed(1) + ".";
+      var e = entryOf(), risk = Math.abs(e - tr.stop), reward = tr.noTgt ? 0 : Math.abs(tr.target - e);
+      if (tr.noTgt){ read.textContent = orderName() + (tr.type === "market" ? " at " : " at ") + fmt(e) + ". Risk " + pts(risk) + " points (" + money(risk * 2) + " per MNQ). No take profit: it closes on the last candle unless your stop is hit."; $("placeBtn").disabled = !editable || !tradeValid(); cv.classList.toggle("trading", editable); return; }
+      read.textContent = orderName() + " at " + fmt(e) + ". Risk " + pts(risk) + " points (" + money(risk * 2) + " per MNQ). Reward " + pts(reward) + " points (" + money(reward * 2) + " per MNQ). Risk to reward 1 : " + (reward / risk).toFixed(1) + ".";
     }
     $("placeBtn").disabled = !editable || !tradeValid();
     cv.classList.toggle("trading", editable);
@@ -2065,36 +2216,69 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
     if (isNaN(v)) return;
     tr[which] = q4(v); syncTrade(); draw();
   }
+  $("entryIn").addEventListener("input", function(){ onLevelInput("entry", $("entryIn")); });
+  $("entryIn").addEventListener("change", function(){ syncTrade(); });
   stopIn.addEventListener("input", function(){ onLevelInput("stop", stopIn); });
   tgtIn.addEventListener("input", function(){ onLevelInput("target", tgtIn); });
   stopIn.addEventListener("change", function(){ syncTrade(); });
   tgtIn.addEventListener("change", function(){ syncTrade(); });
 
+  // Fills work like a real platform, one candle at a time:
+  //  - market orders fill at the last price; limit and stop orders fill when a candle trades through the entry
+  //    (at the entry, or at the candle's open if price gapped past it)
+  //  - on the candle that fills a pending order only the stop loss is checked, because we can't know whether
+  //    price reached the take profit after the fill or before it
+  //  - if one candle touches both the stop and the take profit, the stop counts (the cautious assumption)
+  //  - a stop that price gaps through fills at the open, so a loss can be a little worse than 1R
   function tradeResult(){
-    var e = entryPrice(), long = tr.side === "up", risk = Math.abs(e - tr.stop), hit = "time", at = N - 1, amb = false, exitP = chart[N-1].c;
-    for (var k = VIS; k < N; k++){
+    if (tr.none) return { hit:"none", at:VIS - 1, fillAt:-1, fill:null, amb:false, exit:null, pts:0, r:0, rr:0 };
+    var m = entryPrice(), long = tr.side === "up", want = entryOf(), filled = tr.type === "market", fillAt = filled ? VIS - 1 : -1, fillP = filled ? m : null;
+    var hit = "time", at = N - 1, amb = false, exitP = chart[N-1].c, done = false;
+    for (var k = VIS; k < N && !done; k++){
       var c = chart[k];
+      if (!filled){
+        var through = tr.type === "limit" ? (long ? c.l <= want : c.h >= want) : (long ? c.h >= want : c.l <= want);
+        if (!through) continue;
+        filled = true; fillAt = k;
+        fillP = tr.type === "limit" ? (long ? Math.min(want, c.o) : Math.max(want, c.o)) : (long ? Math.max(want, c.o) : Math.min(want, c.o));
+        if (long ? c.l <= tr.stop : c.h >= tr.stop){ hit = "stop"; at = k; exitP = tr.stop; done = true; }
+        continue;
+      }
       var sHit = long ? c.l <= tr.stop : c.h >= tr.stop;
-      var tHit = long ? c.h >= tr.target : c.l <= tr.target;
-      if (sHit || tHit){ at = k; if (sHit){ hit = "stop"; exitP = tr.stop; amb = tHit; } else { hit = "target"; exitP = tr.target; } break; }
+      var tHit = !tr.noTgt && (long ? c.h >= tr.target : c.l <= tr.target);
+      if (sHit){ hit = "stop"; at = k; amb = tHit; exitP = long ? Math.min(tr.stop, c.o) : Math.max(tr.stop, c.o); done = true; }
+      else if (tHit){ hit = "target"; at = k; exitP = long ? Math.max(tr.target, c.o) : Math.min(tr.target, c.o); done = true; }
     }
-    var p = long ? exitP - e : e - exitP;
-    return { hit:hit, at:at, amb:amb, exit:exitP, pts:p, r:p / risk, rr:Math.abs(tr.target - e) / risk };
+    if (!filled) return { hit:"nofill", at:N - 1, fillAt:-1, fill:null, amb:false, exit:null, pts:0, r:0, rr:tr.noTgt ? 0 : Math.abs(tr.target - want) / Math.abs(want - tr.stop) };
+    var risk = Math.abs(fillP - tr.stop) || 0.25, p = long ? exitP - fillP : fillP - exitP;
+    return { hit:hit, at:at, fillAt:fillAt, fill:fillP, amb:amb, exit:exitP, pts:p, r:Math.max(-5, p / risk), rr:tr.noTgt ? 0 : Math.abs(tr.target - fillP) / risk };
   }
-  function placeTrade(){
-    if (!tradeEditable() || !tradeValid()) return;
-    tr.placed = true; guess = tr.side; syncTrade(); setButtons(); hideExplain(); sfx("lock"); buzz(15);
+  function placeTrade(skip){
+    if (gameType() !== "trade" || tr.placed || finished) return;
+    if (skip){ tr.none = true; tr.side = null; }
+    else if (!tradeEditable() || !tradeValid()) return;
+    tr.placed = true; guess = tr.none ? "none" : tr.side; syncTrade(); setButtons(); hideExplain(); sfx("lock"); buzz(15);
     reveal(function(){
       finished = true;
       tr.res = tradeResult();
-      var t = store.trade || (store.trade = { played:0, wins:0, totalR:0 });
-      t.played++; if (tr.res.r > 0) t.wins++; t.totalR += tr.res.r;
-      var en = baseEntry(tr.res.r > 0); en.g = "trade"; en.r = Math.round(tr.res.r * 100) / 100; en.rr = Math.round(tr.res.rr * 100) / 100; en.hit = tr.res.hit;
+      var R = tr.res, r2 = Math.round(R.r * 100) / 100, took = R.hit !== "none" && R.hit !== "nofill";
+      if (mode === "daily"){
+        store.daily[loadedDay] = { g:"trade", guess:guess, correct:R.r > 0, r:r2, hit:R.hit, move:outcome().move, w:dailyId(),
+          t:{ side:tr.side, type:tr.type, entry:tr.entry, stop:tr.stop, target:tr.target, noTgt:tr.noTgt } };
+        pushMyDays();
+      } else {
+        var t = store.trade || (store.trade = { played:0, wins:0, totalR:0, skipped:0 });
+        if (took){ t.played++; if (R.r > 0) t.wins++; t.totalR += R.r; } else t.skipped = (t.skipped || 0) + 1;
+      }
+      var en = baseEntry(R.r > 0); en.g = "trade"; en.r = r2; en.rr = Math.round(R.rr * 100) / 100; en.hit = R.hit; en.ot = tr.type;
       logGame(en);
-      saveStore(); renderStats(); showResult(); draw(); resultFeedback(tr.res.r > 0); openSheet(); afterGame();
+      if (took) rateTrade(R.r);
+      else if (store.rating) store.rating.last = null;
+      saveStore(); renderStats(); showResult(); draw(); resultFeedback(R.r > 0 || !took); openSheet(); afterGame();
     });
   }
-  $("placeBtn").addEventListener("click", placeTrade);
+  $("placeBtn").addEventListener("click", function(){ placeTrade(false); });
+  $("noTradeBtn").addEventListener("click", function(){ placeTrade(true); });
 
   // ---------- game log, breakdown, badges, weekly challenge ----------
   function logGame(en){ if (!store.log) store.log = []; store.log.push(en); if (store.log.length > 1500) store.log = store.log.slice(-1500); }
@@ -2236,7 +2420,7 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
     }
     var decision;
     if (gameType() === "trade" && tr.res){
-      decision = "The player placed a " + (tr.side === "up" ? "long" : "short") + " trade at " + e + " with a stop at " + tr.stop + " and a target at " + tr.target + ". Result: " + (tr.res.hit === "target" ? "target hit" : tr.res.hit === "stop" ? "stopped out" : "neither was hit, so it closed at the last candle") + ", " + fmtR(tr.res.r) + ".";
+      decision = tr.none ? "The player chose not to trade this chart." : "The player placed a " + orderName().toLowerCase() + " order at " + entryOf() + " with a stop loss at " + tr.stop + (tr.noTgt ? " and no take profit" : " and a take profit at " + tr.target) + ". Result: " + resultWords(tr.res).toLowerCase() + ", " + fmtR(tr.res.r) + ".";
     } else {
       var o = outcome();
       decision = "The player predicted price would finish " + (guess === "up" ? "higher" : "lower") + " than " + e + " after the hidden candles. Price finished at " + fin + ", so they were " + (o.correct ? "right" : "wrong") + ".";
@@ -2411,8 +2595,8 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
     return out;
   }
   function weekStats(days){
-    var w = 0, p = 0; weekKeys().forEach(function(k){ var r = days[k]; if (r){ p++; if (r.correct) w++; } });
-    return { wins:w, played:p };
+    var w = 0, p = 0, R = 0; weekKeys().forEach(function(k){ var r = days[k]; if (r){ p++; if (r.correct) w++; R += Number(r.r) || 0; } });
+    return { wins:w, played:p, R:R };
   }
   function myWeekRank(){
     if (!db || !loaded) return "";
@@ -2433,11 +2617,11 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
       rows.push({ id:id, nick:(p.nick || ""), st:st, today:t, wk:wk });
     });
     if (lbView === "today"){
-      rows.sort(function(a, b){ return (b.today.correct - a.today.correct) || (b.st.streak - a.st.streak) || (b.st.wins - a.st.wins); });
+      rows.sort(function(a, b){ return ((Number(b.today.r) || (b.today.correct ? 0.001 : 0)) - (Number(a.today.r) || (a.today.correct ? 0.001 : 0))) || (b.st.streak - a.st.streak); });
     } else if (lbView === "week"){
-      rows.sort(function(a, b){ return (b.wk.wins - a.wk.wins) || (a.wk.played - b.wk.played) || (b.st.streak - a.st.streak); });
+      rows.sort(function(a, b){ return (b.wk.R - a.wk.R) || (b.wk.wins - a.wk.wins) || (b.st.streak - a.st.streak); });
     } else {
-      rows.sort(function(a, b){ return (b.st.streak - a.st.streak) || (b.st.wins - a.st.wins) || (b.st.wins / b.st.played - a.st.wins / a.st.played); });
+      rows.sort(function(a, b){ return (b.st.totalR - a.st.totalR) || (b.st.streak - a.st.streak) || (b.st.wins - a.st.wins); });
     }
     return rows;
   }
@@ -2448,21 +2632,21 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
     var box = $("resCrowd");
     var mine = store.daily[loadedDay];
     if (mode !== "daily" || !finished || !playedToday(mine) || !db || !loaded){ box.hidden = true; return; }
-    var up = 0, down = 0, right = 0, counted = false;
+    var up = 0, down = 0, none = 0, right = 0, counted = false, isT = mine.g === "trade";
+    function tally(t){ if (t.guess === "up") up++; else if (t.guess === "down") down++; else none++; if (t.correct) right++; }
     Object.keys(players).forEach(function(id){
       var t = players[id].days[loadedDay];
       if (!playedToday(t)) return;
       if (id === uid) counted = true;
-      if (t.guess === "up") up++; else down++;
-      if (t.correct) right++;
+      tally(t);
     });
-    if (!counted){ if (mine.guess === "up") up++; else down++; if (mine.correct) right++; }
-    var n = up + down;
+    if (!counted) tally(mine);
+    var n = up + down + none;
     if (n < 2){ box.hidden = true; return; }
-    var pu = Math.round(up / n * 100), pd = 100 - pu, pr = Math.round(right / n * 100);
-    $("crowdHead").textContent = "Community call: " + pu + "% higher, " + pd + "% lower";
+    var pu = Math.round(up / n * 100), pd = Math.round(down / n * 100), pn = 100 - pu - pd, pr = Math.round(right / n * 100);
+    $("crowdHead").textContent = isT ? "Community: " + pu + "% long, " + pd + "% short" + (none ? ", " + pn + "% passed" : "") : "Community call: " + pu + "% higher, " + pd + "% lower";
     $("crowdUp").style.width = pu + "%"; $("crowdDown").style.width = pd + "%";
-    $("crowdSub").textContent = n + " players today · " + pr + "% got it right" + (mine.correct ? (pr <= 40 ? " · you beat most of the crowd 🔥" : "") : "");
+    $("crowdSub").textContent = n + " players today · " + pr + (isT ? "% made money" : "% got it right") + (mine.correct ? (pr <= 40 ? " · you beat most of the crowd 🔥" : "") : "");
     box.hidden = false;
   }
 
@@ -2484,16 +2668,20 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
       var who = document.createElement("span"); who.className = "lb-who";
       var nm = document.createElement("span"); nm.textContent = r.nick || "Player"; who.appendChild(nm);
       var call = document.createElement("span"); call.className = "lb-call";
+      var tt = r.today, isTr = tt && tt.r != null;
       if (lbView === "today"){
-        call.textContent = (iPlayed || r.id === uid) ? ((r.today.guess === "up" ? "▲ Higher " : "▼ Lower ") + (r.today.correct ? "✅" : "❌")) : "Played";
+        call.textContent = !(iPlayed || r.id === uid) ? "Played"
+          : tt.guess === "none" ? "Passed"
+          : isTr ? (tt.guess === "up" ? "▲ Long " : "▼ Short ") + (tt.hit === "nofill" ? "not filled" : fmtR(Number(tt.r)))
+          : (tt.guess === "up" ? "▲ Higher " : "▼ Lower ") + (tt.correct ? "✅" : "❌");
       } else if (lbView === "week"){
-        call.textContent = r.wk.wins + " of " + r.wk.played + " right";
+        call.textContent = r.wk.played + (r.wk.played === 1 ? " day" : " days") + " · " + r.wk.wins + " winning";
       } else {
-        call.textContent = r.st.wins + " of " + r.st.played + " right";
+        call.textContent = r.st.played + (r.st.played === 1 ? " day" : " days") + " · 🔥 " + r.st.streak;
       }
-      var wkv = lbView === "week";
-      var num = document.createElement("span"); num.className = "lb-num"; num.textContent = wkv ? r.wk.wins : r.st.streak;
-      var sm = document.createElement("small"); sm.textContent = wkv ? "this week" : "streak"; num.appendChild(sm);
+      var num = document.createElement("span"); num.className = "lb-num";
+      num.textContent = lbView === "week" ? fmtR(r.wk.R) : lbView === "all" ? fmtR(r.st.totalR) : (isTr ? fmtR(Number(tt.r)) : (tt && tt.correct ? "✓" : "✗"));
+      var sm = document.createElement("small"); sm.textContent = lbView === "week" ? "this week" : lbView === "all" ? "total" : "today"; num.appendChild(sm);
       li.appendChild(rank); li.appendChild(who); li.appendChild(call); li.appendChild(num);
       lbList.appendChild(li);
     });
@@ -2502,11 +2690,11 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
   async function loadBoard(){
     var res = await Promise.all([
       api("clash_players?select=id,nick"),
-      api("clash_scores?select=player,day,guess,correct,w&order=day.desc&limit=10000")
+      api("clash_scores?select=player,day,guess,correct,w,r,hit&order=day.desc&limit=10000")
     ]);
     var next = {};
     (res[0] || []).forEach(function(p){ next[p.id] = { nick:p.nick, days:{} }; });
-    (res[1] || []).forEach(function(s){ if (next[s.player]) next[s.player].days[s.day] = { guess:s.guess, correct:s.correct, w:s.w }; });
+    (res[1] || []).forEach(function(s){ if (next[s.player]) next[s.player].days[s.day] = { guess:s.guess, correct:s.correct, w:s.w, r:s.r == null ? null : Number(s.r), hit:s.hit, g:s.r == null ? undefined : "trade" }; });
     players = next; loaded = true;
     if (uid && players[uid]){
       myNick = players[uid].nick || myNick;
@@ -2534,7 +2722,9 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
     if (writing){ pendingWrite = true; return; }
     writing = true;
     try {
-      await api("rpc/clash_submit", { method:"POST", body:{ p_secret:secret, p_nick:myNick, p_day:day, p_guess:rec.guess, p_correct:!!rec.correct, p_w:rec.w } });
+      await api(rec.g === "trade" ? "rpc/clash_submit_trade" : "rpc/clash_submit", { method:"POST", body: rec.g === "trade"
+        ? { p_secret:secret, p_nick:myNick, p_day:day, p_guess:rec.guess, p_r:rec.r, p_hit:rec.hit, p_w:rec.w }
+        : { p_secret:secret, p_nick:myNick, p_day:day, p_guess:rec.guess, p_correct:!!rec.correct, p_w:rec.w } });
       await loadBoard();
     } catch (e) {
       lbMsg("Couldn’t post your result just now. It’ll try again next time you open the game.");
@@ -2553,7 +2743,9 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
       var rec = store.daily[loadedDay];
       var posted = players[uid] && players[uid].days[loadedDay];
       if (playedToday(rec) && !posted){
-        await api("rpc/clash_submit", { method:"POST", body:{ p_secret:secret, p_nick:v, p_day:loadedDay, p_guess:rec.guess, p_correct:!!rec.correct, p_w:rec.w } });
+        await api(rec.g === "trade" ? "rpc/clash_submit_trade" : "rpc/clash_submit", { method:"POST", body: rec.g === "trade"
+          ? { p_secret:secret, p_nick:v, p_day:loadedDay, p_guess:rec.guess, p_r:rec.r, p_hit:rec.hit, p_w:rec.w }
+          : { p_secret:secret, p_nick:v, p_day:loadedDay, p_guess:rec.guess, p_correct:!!rec.correct, p_w:rec.w } });
       } else {
         await api("rpc/clash_rename", { method:"POST", body:{ p_secret:secret, p_nick:v } });
       }
