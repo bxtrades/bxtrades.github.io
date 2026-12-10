@@ -608,9 +608,22 @@ html.cl-fs,html.cl-fs body{overflow:hidden}
 .cl-grid.fs .cl-side{position:static;max-height:calc(100vh - 1.2rem);overflow:auto}
 @media (min-width:1000px){.cl-grid.fs{grid-template-columns:minmax(0,1fr) 360px}}
 @media (max-width:999px){.cl-grid.fs{grid-template-columns:1fr}.cl-grid.fs .board .chart-wrap{height:calc(100vh - 230px)!important}}
+
+/* timeframe buttons */
+.tfbar{display:inline-flex;gap:.15rem;padding:.2rem;border:1px solid var(--soft-line,var(--line));border-radius:10px;background:var(--bg);overflow-x:auto;scrollbar-width:none;max-width:100%}
+.tfbar::-webkit-scrollbar{display:none}
+.cbar .tfbar button{min-height:2.1rem;min-width:2.5rem;padding:0 .55rem;border:0;border-radius:7px;background:transparent;color:var(--muted);font:600 .9rem var(--mono);cursor:pointer;flex:none}
+.cbar .tfbar button:hover{color:var(--ink);background:var(--surface)}
+.cbar .tfbar button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.sym{flex:none}
+@media (max-width:999px){
+  .cbar{flex-wrap:wrap;row-gap:.45rem}
+  .tfbar{order:3;flex:1 1 100%}
+  .cbar .tfbar button{flex:1 0 auto}
+}
 </style>
-  <link rel="stylesheet" href="/site-extras.css?v=50">
-  <script src="/site-extras.js?v=60" defer></script>
+  <link rel="stylesheet" href="/site-extras.css?v=51">
+  <script src="/site-extras.js?v=61" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Community", "item": "https://bxtrades.com/community"}, {"@type": "ListItem", "position": 3, "name": "Candle Clash", "item": "https://bxtrades.com/clash"}]}</script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Candle Clash", "url": "https://bxtrades.com/clash", "description": "Candle Clash: one real NQ futures chart a day with the last 20 candles hidden. Call higher or lower, keep your streak, climb the leaderboard. Free, no sign-up.", "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://bxtrades.com/#boris"}}</script>
 </head>
@@ -680,7 +693,10 @@ html.cl-fs,html.cl-fs body{overflow:hidden}
   <div class="cl-chart">
   <section class="board" aria-label="Price chart">
     <div class="cbar">
-      <span class="sym"><b>NQ</b><span class="sym-sep">·</span><b id="symTf">15m</b><span class="sym-sep">·</span><span class="sym-x">CME futures</span></span>
+      <span class="sym"><b>NQ</b><span class="sym-x"> · CME futures</span><b id="symTf" hidden>15m</b></span>
+      <span class="tfbar" id="tfBar" role="group" aria-label="Timeframe">
+        <button type="button" data-tf="1m">1m</button><button type="button" data-tf="5m">5m</button><button type="button" data-tf="15m">15m</button><button type="button" data-tf="30m">30m</button><button type="button" data-tf="1h">1h</button><button type="button" data-tf="4h">4h</button><button type="button" data-tf="1d">D</button>
+      </span>
       <span class="cbar-gap"></span>
       <span class="opt-wrap">
         <button id="optBtn" aria-expanded="false" aria-controls="optPop" title="Chart options" aria-label="Chart options"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
@@ -1671,6 +1687,30 @@ html.cl-fs,html.cl-fs body{overflow:hidden}
   })();
   function resetDrawings(){ drawings = []; drag = null; sel = -1; updateToolButtons(); }
 
+  // ---------- timeframe buttons on the chart, TradingView style ----------
+  // Practice: pick any timeframe and a new chart loads. Daily: everyone gets the same chart, so another
+  // timeframe opens a practice chart on it (and says so).
+  function syncTfBar(){
+    var cur = WINDOWS[winIdx] ? WINDOWS[winIdx].f : "";
+    document.querySelectorAll("#tfBar [data-tf]").forEach(function(b){
+      var t = b.getAttribute("data-tf"), on = t === cur;
+      b.setAttribute("aria-pressed", String(on));
+      b.title = on ? TF_NAME[t] + " chart (showing now)" : mode === "daily" ? "Practise on a " + TF_NAME[t] + " chart (today’s daily chart is " + TF_NAME[cur] + " for everyone)" : "Load a " + TF_NAME[t] + " chart";
+    });
+  }
+  document.querySelectorAll("#tfBar [data-tf]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var t = b.getAttribute("data-tf"), cur = WINDOWS[winIdx] ? WINDOWS[winIdx].f : "";
+      if (mode === "daily"){
+        if (t === cur) return;
+        toast("Today’s daily chart is " + TF_NAME[cur] + " for everyone. Here’s a " + TF_NAME[t] + " practice chart.");
+        $("modePractice").click();
+      }
+      var sel = $("tfSel"); if (sel.value === t && mode === "practice" && t === cur) return;
+      sel.value = t; sel.dispatchEvent(new Event("change"));
+    });
+  });
+
   // ---------- full screen chart (chart + order ticket fill the window) ----------
   (function(){
     var grid = document.querySelector(".cl-grid"), btn = $("fsBtn");
@@ -2036,6 +2076,7 @@ html.cl-fs,html.cl-fs body{overflow:hidden}
     updateQuestion();
     $("tfLabel").textContent = "Real NQ futures, " + TF_NAME[WINDOWS[winIdx].f] + " chart";
     $("symTf").textContent = WINDOWS[winIdx].f === "1d" ? "1D" : WINDOWS[winIdx].f;
+    syncTfBar();
     cv.setAttribute("aria-label", "NQ " + TF_NAME[WINDOWS[winIdx].f] + " candlestick chart with the last " + HID + " candles hidden");
     $("modeDaily").setAttribute("aria-pressed", mode === "daily");
     $("modePractice").setAttribute("aria-pressed", mode === "practice");

@@ -96,12 +96,11 @@
   var exp = document.querySelector(".nav-explore");
   if (exp) {
     var COLS = [
-      ["You", [["/progress", "My progress"], ["/league", "Weekly league"], ["/review", "Review my mistakes"], ["/certificate", "Course certificate"]]],
-      ["Start here", [["/quiz", "What kind of trader are you?"], ["/today", "Today's market brief"], ["/learn/", "Free course"], ["/playground", "Playgrounds"], ["/glossary", "Glossary"], ["/cheatsheet", "Cheat sheet"]]],
-      ["Plan a trade", [["/plan", "Trading plan builder"], ["/risk", "Risk calculator"], ["/calendar", "News calendar"], ["/week-ahead", "Week ahead"], ["/sessions", "Session clock"], ["/new-york-open-uk-time", "New York open in UK time"], ["/templates", "Free templates"]]],
-      ["Practise and review", [["/replay", "Replay simulator"], ["/clash", "Candle Clash"], ["/journal", "Trade journal"], ["/backtests", "Backtest examples"]]],
-      ["Prop firm evals", [["/tracker", "Eval tracker"], ["/prop-calculator", "Prop firm calculator"], ["/simulator", "Pass simulator"]]],
-      ["Community", [["https://discord.gg/6UCdDEGptX", "BX Trading Floor Discord"], ["/community", "Community"], ["/videos", "Videos"], ["https://www.tiktok.com/@bxtrades_", "TikTok"], ["/#faq", "FAQ"]]]
+      ["Learn", [["/learn/", "Free course"], ["/glossary", "Glossary"], ["/cheatsheet", "Cheat sheet"], ["/playground", "Playgrounds"], ["/quiz", "Trader type quiz"]]],
+      ["Today", [["/today", "Market brief"], ["/calendar", "News calendar"], ["/week-ahead", "Week ahead"], ["/sessions", "Session clock"], ["/new-york-open-uk-time", "NY open in UK time"]]],
+      ["Practise", [["/clash", "Candle Clash"], ["/replay", "Replay simulator"], ["/journal", "Trade journal"], ["/backtests", "Backtest examples"]]],
+      ["Plan and risk", [["/plan", "Trading plan"], ["/risk", "Risk calculator"], ["/templates", "Templates"], ["/tracker", "Eval tracker"], ["/prop-calculator", "Prop firm calculator"], ["/simulator", "Pass simulator"]]],
+      ["You", [["/progress", "My progress"], ["/league", "Weekly league"], ["/review", "Review mistakes"], ["https://discord.gg/6UCdDEGptX", "Discord"], ["/videos", "Videos"], ["/#faq", "FAQ"]]]
     ];
     makeMenu(exp, "mega", '<div class="mega-cols">' + COLS.map(function (c) {
       return '<div class="mega-col"><p class="mega-h">' + c[0] + "</p><ul>" + c[1].map(function (l) { return "<li>" + a(l[0], l[1]) + "</li>"; }).join("") + "</ul></div>";
@@ -931,7 +930,7 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
   var me = key(location.pathname);
   if (C[me]) { document.documentElement.style.setProperty("--tool", C[me]); document.body.classList.add("has-tool"); }
   // Tools page tiles and the Explore menu: a small coloured mark
-  document.querySelectorAll(".tl li > a[href], #mega .mega-col a[href]").forEach(function (a) {
+  document.querySelectorAll(".tl li > a[href], #mega .mega-col a[data-never]").forEach(function (a) {
     var c = C[key(a.getAttribute("href"))]; if (c) { a.style.setProperty("--tool", c); a.classList.add("tool-mark"); }
   });
   // Tools page on phones: a clear icon in the tool's colour instead of a tiny screenshot (computers keep the screenshot)
