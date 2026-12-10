@@ -557,6 +557,14 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
 .trade .nt input{flex:none;width:1.1rem;height:1.1rem;margin:0}
 .trade-fields label{text-align:left;align-items:stretch}
 .trade-read{text-align:left}
+
+/* Long / Short position tools */
+.tools .pos-tool{display:inline-flex;align-items:center;gap:.35rem;font-weight:600}
+.tools .pos-tool[hidden]{display:none}
+.tools .pos-tool[data-tool=long]{color:var(--up)}
+.tools .pos-tool[data-tool=short]{color:var(--down)}
+.tools .pos-tool[aria-pressed=true]{background:color-mix(in srgb,var(--hi,#f6d64a) 35%,var(--surface));color:var(--ink)}
+@media (max-width:700px){.tools .pos-tool{font-size:.9rem;padding:.4rem .55rem}}
 </style>
   <link rel="stylesheet" href="/site-extras.css?v=50">
   <script src="/site-extras.js?v=60" defer></script>
@@ -630,6 +638,8 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
   <section class="board" aria-label="Price chart">
     <div class="tools" role="toolbar" aria-label="Chart tools">
       <button id="drawToggle" class="tool-main" aria-expanded="false" aria-controls="drawSet" title="Drawing tools: levels, trend lines, zones, Fib and measure"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z M14 7l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="lbl"> Draw</span></button>
+      <button data-tool="long" class="pos-tool" aria-pressed="false" hidden title="Long position: click the chart at the price you want to buy. Below the current price places a buy limit, above places a buy stop, on the price buys at market." aria-label="Long position tool"><span aria-hidden="true">▲</span> Long position</button>
+      <button data-tool="short" class="pos-tool" aria-pressed="false" hidden title="Short position: click the chart at the price you want to sell. Above the current price places a sell limit, below places a sell stop, on the price sells at market." aria-label="Short position tool"><span aria-hidden="true">▼</span> Short position</button>
       <span class="draw-set" id="drawSet" hidden>
       <button data-tool="level" aria-pressed="false" title="Click to place a horizontal level" aria-label="Level">─<span class="lbl"> Level</span></button>
       <button data-tool="trend" aria-pressed="false" title="Drag to draw a trend line" aria-label="Trend line">╱<span class="lbl"> Trend</span></button>
@@ -807,7 +817,7 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
   <div class="cl-pane" role="tabpanel" id="pane-how" aria-labelledby="tab-how" hidden>
   <div class="howto">
     <h2>How to play</h2>
-    <p><b>The daily chart is a trade.</b> Analyse it however you like, with any drawings and any strategy, then place one order: <b>market</b> (in now), <b>limit</b> (in only if price comes back to your level) or <b>stop</b> (in only if price breaks through your level). Every order needs a stop loss; the take profit is optional. Or press <b>No trade</b> if there’s no setup. Your result is in R: +2R means you made twice what you risked.</p>
+    <p><b>The daily chart is a trade.</b> Analyse it however you like, with any drawings and any strategy, then place one order: <b>market</b> (in now), <b>limit</b> (in only if price comes back to your level) or <b>stop</b> (in only if price breaks through your level). Every order needs a stop loss; the take profit is optional. Or press <b>No trade</b> if there’s no setup. Quickest way: pick the <b>Long position</b> or <b>Short position</b> tool and click the chart where you want in, then drag the stop loss and take profit lines. Your result is in R: +2R means you made twice what you risked.</p>
     <p><b>How fills work:</b> orders fill candle by candle like a real platform. A pending order that price never reaches doesn’t fill (0R). If one candle touches both your stop and your take profit, the stop counts, and a stop that price gaps through fills at the gap, just like real trading. Your streak keeps going as long as you show up and decide each day, including passing.</p>
     <p>Your <b>Clash rating</b> (in My stats) works like a chess puzzle rating: it starts at 1000, goes up with right calls and down with wrong ones, and tough charts count for more.</p>
     <p class="keys" id="keysTip">Tip: on a computer, press H (or the up arrow) for higher and L (or the down arrow) for lower. Want a nudge each morning? Make a call, then tap “Daily reminder” on the result card to add a repeating reminder to your calendar.</p>
@@ -1334,9 +1344,9 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
       }
     });
     ctx.restore();
-    all.forEach(function(d){ if (d.t === "level") tag(fmt(d.p), Math.round(y(d.p)) + 0.5, C.draw, "#FFFFFF"); });
+    all.forEach(function(d){ if (d.t === "level") tag(fmtA(d.p), Math.round(y(d.p)) + 0.5, C.draw, "#FFFFFF"); });
 
-    if (showTrade){ tag(fmt(tr.target), Math.round(y(tr.target)) + 0.5, C.up, "#FFFFFF"); tag(fmt(tr.stop), Math.round(y(tr.stop)) + 0.5, C.down, "#FFFFFF"); }
+    if (showTrade){ if (!tr.noTgt) tag(fmtA(tr.target), Math.round(y(tr.target)) + 0.5, C.up, "#FFFFFF"); tag(fmtA(tr.stop), Math.round(y(tr.stop)) + 0.5, C.down, "#FFFFFF"); if (tr.type !== "market") tag(fmtA(entryOf()), Math.round(y(entryOf())) + 0.5, C.ink, C.surface); }
     tag(fmtA(entry), ey, C.ink, C.surface);
     if (revealed > 0 && revealed < HID){
       // live label that follows price while the hidden candles appear
@@ -1423,6 +1433,7 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
     }
     var pt = toChart(e); if (!pt) return;
     e.preventDefault();
+    if (tool === "long" || tool === "short"){ var side0 = tool === "long" ? "up" : "down"; setTool(tool); placePosition(side0, pt.p); return; }
     if (tool === "level"){ drawings.push({ t:"level", p:pt.p }); sel = drawings.length - 1; updateToolButtons(); draw(); return; }
     try { cv.setPointerCapture(e.pointerId); } catch (err) {}
     drag = { start:pt, shape:{ t:tool, i1:pt.i, p1:pt.p, i2:pt.i, p2:pt.p } };
@@ -1730,6 +1741,8 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
       btnDown.classList.toggle("chosen", guess === "down");
     }
     $("tradePanel").hidden = !isTrade;
+    document.querySelectorAll(".pos-tool").forEach(function(b){ b.hidden = !isTrade || tr.placed || finished; });
+    if ((!isTrade || tr.placed || finished) && (tool === "long" || tool === "short")) setTool(tool);
     syncTrade();
   }
 
@@ -2168,6 +2181,18 @@ html.cb[data-theme="dark"]{--up:#5d9cf2;--down:#f29a45}
     var e = entryOf();
     tr.stop = l ? q4(e - d) : q4(e + d);
     tr.target = l ? q4(e + 2 * d) : q4(e - 2 * d);
+  }
+  // Long / Short position tools: click where you want in. Near the current price = market order,
+  // otherwise a limit (buying below / selling above) or a stop (buying above / selling below), like a real platform.
+  function placePosition(side, p){
+    if (gameType() !== "trade" || tr.placed || finished) return;
+    var m = entryPrice(), near = Math.abs(p - m) <= Math.max(0.5, avgRange() * 0.25), long = side === "up";
+    tr.side = side; tr.none = false;
+    tr.type = near ? "market" : (long ? (p < m ? "limit" : "stop") : (p > m ? "limit" : "stop"));
+    tr.entry = near ? null : q4(p);
+    placeLevels();
+    syncTrade(); setButtons(); draw();
+    if (window.matchMedia && matchMedia("(max-width:1000px)").matches) $("tradePanel").scrollIntoView({ behavior:"smooth", block:"nearest" });
   }
   function chooseSide(side){
     if (tr.placed || finished) return;
