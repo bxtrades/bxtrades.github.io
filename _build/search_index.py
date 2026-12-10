@@ -47,7 +47,9 @@ for q, a in re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>
 
 g = open("glossary.html", encoding="utf-8").read()
 for gid, term, dd in re.findall(r'<div id="([^"]+)"><dt>(.*?)</dt><dd>(.*?)</dd>', g, re.S):
-    out.append({"t": clean(term), "d": clean(dd)[:160], "u": "/glossary#" + gid, "k": "Glossary"})
+    own = re.search(r'class="term-page" href="([^"]+)"', dd)   # its own /what-is/ page, made by _build/seo.py
+    dd = re.sub(r'<a class="(term-page|term-vid|term-lesson)".*?</a>', "", dd)
+    out.append({"t": clean(term), "d": clean(dd)[:160], "u": own.group(1) if own else "/glossary#" + gid, "k": "Glossary"})
 
 json.dump(out, open("data/search.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print(len(out), "entries")

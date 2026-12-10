@@ -98,7 +98,7 @@
     var COLS = [
       ["You", [["/progress", "My progress"], ["/league", "Weekly league"], ["/review", "Review my mistakes"], ["/certificate", "Course certificate"]]],
       ["Start here", [["/quiz", "What kind of trader are you?"], ["/today", "Today's market brief"], ["/learn/", "Free course"], ["/playground", "Playgrounds"], ["/glossary", "Glossary"], ["/cheatsheet", "Cheat sheet"]]],
-      ["Plan a trade", [["/plan", "Trading plan builder"], ["/risk", "Risk calculator"], ["/calendar", "News calendar"], ["/sessions", "Session clock"], ["/templates", "Free templates"]]],
+      ["Plan a trade", [["/plan", "Trading plan builder"], ["/risk", "Risk calculator"], ["/calendar", "News calendar"], ["/week-ahead", "Week ahead"], ["/sessions", "Session clock"], ["/new-york-open-uk-time", "New York open in UK time"], ["/templates", "Free templates"]]],
       ["Practise and review", [["/replay", "Replay simulator"], ["/clash", "Candle Clash"], ["/journal", "Trade journal"], ["/backtests", "Backtest examples"]]],
       ["Prop firm evals", [["/tracker", "Eval tracker"], ["/prop-calculator", "Prop firm calculator"], ["/simulator", "Pass simulator"]]],
       ["Community", [["https://discord.gg/6UCdDEGptX", "BX Trading Floor Discord"], ["/community", "Community"], ["/videos", "Videos"], ["https://www.tiktok.com/@bxtrades_", "TikTok"], ["/#faq", "FAQ"]]]
@@ -180,7 +180,7 @@
     caretFor(calLink);
     var calMenu = makeMenu(calLink, "mega-news",
       '<div class="mn-grid"><div><p class="mega-h">Next big releases · your time (' + TZ.replace(/_/g, " ") + ')</p><ul class="mn-list"><li class="mn-empty">Loading…</li></ul></div>' +
-      '<div class="mn-side"><p class="mega-h">Calendar</p><ul><li>' + a("/calendar", "This month") + "</li><li>" + a("/sessions", "Session clock") + '</li></ul><p class="mn-tip">Spreads widen and price can spike around red news. Check if your prop firm restricts news trading.</p></div></div>' +
+      '<div class="mn-side"><p class="mega-h">Calendar</p><ul><li>' + a("/calendar", "This month") + "</li><li>" + a("/week-ahead", "This week") + "</li><li>" + a("/sessions", "Session clock") + '</li></ul><p class="mn-tip">Spreads widen and price can spike around red news. Check if your prop firm restricts news trading.</p></div></div>' +
       '<div class="mega-foot"><span>Dates from the BLS, BEA, Census Bureau and the Fed.</span><a href="/calendar">Open the full calendar →</a></div>',
       { desktopOnly: true, cls: "mega-news", onOpen: function (panel) {
         if (!evs) fetch("/data/us-calendar.json").then(function (r) { return r.json(); }).then(function (j) {

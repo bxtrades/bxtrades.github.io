@@ -15,7 +15,7 @@ TODAY = '''  <main class="page td" id="today">
       <section class="td-card"><h2>Markets right now</h2><ul class="td-ss" id="td-sess"></ul><a class="more" href="/sessions">Session clock →</a></section>
       <section class="td-card"><h2 id="td-lesson-k">Today's lesson</h2><div id="td-lesson"></div><a class="more" href="/learn/">Free course →</a></section>
       <section class="td-card"><h2>Today's game</h2><p class="td-none">One real chart. Will the next candles go higher or lower? Keep your streak going.</p><a class="more" href="/clash">Play Candle Clash →</a></section>
-      <section class="td-card wide"><h2>Big news this week</h2><div id="td-week"></div></section>
+      <section class="td-card wide"><h2>Big news this week</h2><div id="td-week"></div><a class="more" href="/week-ahead">The full week ahead →</a></section>
       <section class="td-card wide"><h2>Before you trade</h2>
         <ol class="l-pts">
           <li>Check the news times above. Don't get caught in a trade when big news drops.</li>

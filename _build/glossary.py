@@ -139,7 +139,7 @@ groups = [byname[n] for n in order if n in byname] + [g for g in groups if g[0] 
 LESSON_TITLES = {l[0]: l[1] for l in json.load(open(os.path.join(ROOT, "data/lessons.json"), encoding="utf-8"))}
 
 def strip_lesson_link(d):
-    return re.sub(r'\s*<a class="term-lesson"[^>]*>.*?</a>', "", d)
+    return re.sub(r'\s*<a class="term-(lesson|page)"[^>]*>.*?</a>', "", d)   # term-page links are re-added by _build/seo.py
 
 out_groups, data = [], []
 for gname, items in groups:
