@@ -422,11 +422,13 @@
   }
 
   // A one-time hint under the Sign in button saying what an account is for.
-  // Shows from the second page a visitor opens, once, and fades after 9 seconds.
+  // Shows once, from the second page a visitor opens, only once they have some progress to save, and fades after 9 seconds.
   function hint() {
     if (user || !btn || lsGet("bxt-ac-hint") === "x") return;
     var seen = +(lsGet("bxt-ac-views") || 0) + 1; lsSet("bxt-ac-views", String(seen));
     if (seen < 2) return;
+    // Only worth saying once there's something to save (spring clean, Dec 2026): brand-new visitors see a calm page
+    try { if (!window.BXXP || BXXP.compute().xp === 0) return; } catch (e) { return; }
     var h = document.createElement("div"); h.className = "ac-hint-pop"; h.setAttribute("role", "status");
     h.innerHTML = '<b>Free account</b>Saves your journal, Clash streak and course progress, so they\'re on your phone and computer.<button type="button" aria-label="Close">×</button>';
     document.body.appendChild(h);
