@@ -39,8 +39,8 @@
   }
 })();
 
-// Top bar dropdowns: Explore (everything), Tools (with screenshots) and News calendar (the next big releases, live).
-// Explore is a button in each page's top bar; Tools and News calendar stay normal links that also open a panel on hover.
+// Top bar dropdowns (computers only): Free course, Tools (with screenshots) and News (the next big releases, live).
+// They're normal links that also open a panel on hover.
 (function () {
   var bar = document.querySelector(".topbar"), links = document.querySelector(".topbar nav.links");
   if (!bar || !links) return;
@@ -92,20 +92,7 @@
     link.appendChild(c); return c;
   }
 
-  // ----- Explore -----
-  var exp = document.querySelector(".nav-explore");
-  if (exp) {
-    var COLS = [
-      ["Learn", [["/learn/", "Free course"], ["/glossary", "Glossary"], ["/cheatsheet", "Cheat sheet"], ["/playground", "Playgrounds"], ["/quiz", "Trader type quiz"]]],
-      ["Today", [["/today", "Market brief"], ["/calendar", "News calendar"], ["/week-ahead", "Week ahead"], ["/sessions", "Session clock"], ["/new-york-open-uk-time", "NY open in UK time"]]],
-      ["Practise", [["/clash", "Candle Clash"], ["/replay", "Replay simulator"], ["/journal", "Trade journal"], ["/backtests", "Backtest examples"]]],
-      ["Plan and risk", [["/plan", "Trading plan"], ["/risk", "Risk calculator"], ["/templates", "Templates"], ["/tracker", "Eval tracker"], ["/prop-calculator", "Prop firm calculator"], ["/simulator", "Pass simulator"]]],
-      ["You", [["/progress", "My progress"], ["/league", "Weekly league"], ["/review", "Review mistakes"], ["https://discord.gg/6UCdDEGptX", "Discord"], ["/videos", "Videos"], ["/#faq", "FAQ"]]]
-    ];
-    makeMenu(exp, "mega", '<div class="mega-cols">' + COLS.map(function (c) {
-      return '<div class="mega-col"><p class="mega-h">' + c[0] + "</p><ul>" + c[1].map(function (l) { return "<li>" + a(l[0], l[1]) + "</li>"; }).join("") + "</ul></div>";
-    }).join("") + '</div><div class="mega-foot"><span>Every tool is free, with no sign-up.</span><a href="/tools">All tools →</a></div>', { isButton: true });
-  }
+  // (The Explore menu was removed in the Dec 2026 spring clean: the top bar now has six links, and everything else lives on /tools and in the footer.)
 
   // ----- Tools: three featured tools with screenshots, then the rest -----
   var toolsLink = links.querySelector('a[href="/tools"]');
@@ -417,6 +404,8 @@
     var next = LEVELS[s.lv + 1], base = LEVELS[s.lv][0], pc = next ? Math.round(100 * (s.xp - base) / (next[0] - base)) : 100;
     chip.innerHTML = '<span class="xp-lv">Lv ' + (s.lv + 1) + '</span><span class="xp-pts">' + s.xp + ' XP</span><i style="width:' + pc + '%"></i>';
     chip.setAttribute("aria-label", "Level " + (s.lv + 1) + ", " + s.xp + " XP. Open your progress");
+    // New visitors (0 XP) don't see the level chip: it appears as a small reward after their first lesson, Clash day or quiz.
+    chip.hidden = s.xp === 0;
   }
   function nextStep(s) {
     if (!s.playedToday) return ["/clash", "Play today's Candle Clash", "+15 XP, +10 more if you're right"];
@@ -1079,4 +1068,60 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
     (src.closest("section, .panel, .box, .card") || src).scrollIntoView({ behavior: "smooth", block: "start" });
   });
   upd();
+})();
+
+// ----- Spring clean + motion (Dec 2026): top bar shadow on scroll, Menu/Close button, and a gentle reveal as things scroll into view -----
+(function () {
+  var root = document.documentElement;
+  // 1. Soft shadow under the top bar once the page has scrolled
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () { root.classList.toggle("bx-scrolled", window.scrollY > 8); ticking = false; });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // 2. Phone menu button says "Close" while open, and the menu closes when you pick a link
+  var mb = document.querySelector(".topbar .menu-btn");
+  if (mb) {
+    var sync = function () {
+      var open = document.body.classList.contains("menu-open");
+      mb.textContent = open ? "Close" : "Menu";
+      mb.setAttribute("aria-expanded", open); mb.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    };
+    mb.addEventListener("click", function () { setTimeout(sync, 0); });
+    document.querySelectorAll(".topbar .links a").forEach(function (a) {
+      a.addEventListener("click", function () { document.body.classList.remove("menu-open"); sync(); });
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.body.classList.contains("menu-open")) { document.body.classList.remove("menu-open"); sync(); mb.focus(); } });
+    sync();
+  }
+
+  // 3. Scroll reveal. Only things that start below the screen get it, so nothing you can already see ever blinks.
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var SEL = [
+    "main.ah > section > .k", "main.ah > section > h2", "main.ah > section > p",
+    ".sig-card", ".sig-more", ".ah-tile", ".ah-deal", "#faq details",
+    ".nx h2", ".nx-card", ".site-ft .ft-dir > div",
+    ".tl li", ".tg > h2", ".lv-list > li", ".l-sec", ".l-recap", ".ask"
+  ].join(",");
+  function setup() {
+    var vh = window.innerHeight, els = [].slice.call(document.querySelectorAll(SEL));
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("bx-in"); io.unobserve(en.target);
+        setTimeout(function () { en.target.classList.remove("bx-rv", "bx-in"); en.target.style.removeProperty("--rvd"); }, 1400);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    var lastParent = null, n = 0;
+    els.forEach(function (el) {
+      if (el.closest(".bx-rv") || el.getBoundingClientRect().top < vh) return;
+      // siblings that come in together are staggered a little
+      if (el.parentNode === lastParent) n++; else { n = 0; lastParent = el.parentNode; }
+      el.style.setProperty("--rvd", Math.min(n, 4) * 0.07 + "s");
+      el.classList.add("bx-rv"); io.observe(el);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
 })();

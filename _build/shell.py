@@ -2,21 +2,20 @@
 Keeps the head, top bar and footer the same as the rest of the site."""
 import html, json
 
-V = {"style": 41, "extras_css": 51, "extras_js": 61, "script": 36, "pages_css": 28}
+V = {"style": 41, "extras_css": 52, "extras_js": 62, "script": 36, "pages_css": 28}
 
-NAV = [("/", "Home", "nav-home"), ("EXPLORE", "", ""), ("/today", "Today", ""), ("/learn/", "Learn", ""),
-       ("/tools", "Tools", ""), ("/calendar", "News calendar", ""), ("/community", "Community", "")]
+NAV = [("/", "Home", "nav-home"), ("/learn/", "Free course", ""), ("/cheatsheet", "Cheat sheet", ""),
+       ("/clash", "Candle Clash", ""), ("/calendar", "News", ""), ("/tools", "Tools", ""),
+       ("https://discord.gg/6UCdDEGptX", "Discord", "nav-dc")]
 
 
 def nav_html(current):
     out = []
     for href, text, cls in NAV:
-        if href == "EXPLORE":
-            out.append('<button class="nav-explore" type="button" aria-expanded="false" aria-controls="mega">Explore <span aria-hidden="true">▾</span></button>')
-            continue
         cur = ' aria-current="page"' if href == current else ""
         c = f' class="{cls}"' if cls else ""
-        out.append(f'<a href="{href}"{c}{cur}>{text}</a>')
+        ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+        out.append(f'<a href="{href}"{c}{ext}{cur}>{text}</a>')
     return "\n        ".join(out)
 
 

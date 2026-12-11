@@ -56,11 +56,27 @@ Don't add Inter, Space Grotesk, Instrument Serif or any other font. Put numbers 
 
 ## Motion
 
-- Movement is small and quick: 0.15 to 0.3 seconds, for hovers and popups only.
-- Nothing fades in on scroll.
-- Respect `prefers-reduced-motion`.
-- Movement must mean something: live data ticking (the live strip, countdowns), the result of something the visitor did (numbers roll when an input changes), or a diagram they chose to play (hover or tap on the cheat sheet).
-- The 3D desk and the looping demo video in the featured tool card are the only things that move on their own. The video pauses when it's off screen.
+Updated Dec 2026 (spring clean): Boris asked for smooth animations and transitions so the site feels clean and polished. All of it lives in the "SPRING CLEAN + MOTION" block at the end of `site-extras.css` and the matching block at the end of `site-extras.js`.
+
+- **Page to page:** cross-page View Transitions (`@view-transition`). The old page fades up and away in 0.16s and the new one rises in over 0.34s. The top bar and tab bar have their own `view-transition-name`, so they stay still. Browsers without support just load normally.
+- **Scroll reveal:** content that starts *below* the screen rises in once (22px, 0.7s, small stagger between siblings) as it scrolls into view. Things already on screen never blink. The list of what gets it is `SEL` in site-extras.js. Elements get `bx-rv` then `bx-in`, and both are removed after the animation.
+- **Homepage hero:** the kicker, headline, line, buttons and desk rise in one after another, and the yellow highlighter "draws" across the key phrase.
+- **Touch:** buttons, cards and tab bar icons shrink slightly (scale .97 / .86) when pressed. Cards lift on hover. The current tab bar icon pops in.
+- **Menus:** dropdown panels ease down. Phone menu links slide in one after another.
+- **Top bar:** gets a soft shadow once the page scrolls (`html.bx-scrolled`).
+- Easing is `cubic-bezier(.2,.8,.2,1)` (fast start, soft stop). Keep hovers and presses quick (0.15 to 0.3s). Entrances can take up to 0.8s.
+- Everything switches off for `prefers-reduced-motion`. Keep it that way for anything new.
+- The 3D desk and the looping demo video are still the only things that move on their own.
+
+## Navigation and homepage (spring clean, Dec 2026)
+
+Based on GoatCounter: most visitors come from TikTok on phones, and the pages people actually open are the cheat sheet, Candle Clash and the course.
+
+- **Top bar: six links on every page:** Free course, Cheat sheet, Candle Clash, News, Tools, Discord (plus Home on phones only). The Explore mega menu was removed. Everything else lives on `/tools` and in the footer site map. The nav markup is in every static page and in `NAV` in `_build/shell.py`, so change both.
+- **Phone menu:** the same links as a big serif list. The button reads Menu/Close.
+- **New visitors:** the XP level chip is hidden until they have some XP. Sign in is a quiet outline button, so each page's yellow button is the one thing to press.
+- **Homepage:** hero (one yellow button to the cheat sheet, one link to the course) → "Start here" (cheat sheet big, then Clash and the course) → one "Also free" row of chips → Discord → deal line → FAQ → footer. About 5.5 phone screens (was ~8.6). The "every market" line, the scroll-story and the "Try something" tabs were removed. `_build/story.py` no longer has markers to write into, so don't run it unless the story comes back.
+- **Rule of thumb:** before adding something to the homepage or top bar, check GoatCounter. If it isn't one of the most used things, link it from /tools or the footer instead.
 
 ## Accessibility basics
 

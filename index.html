@@ -41,9 +41,9 @@
   </script>
   <script>window.goatcounter={referrer:function(){var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}</script>
   <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <link rel="stylesheet" href="/site-extras.css?v=51">
+  <link rel="stylesheet" href="/site-extras.css?v=52">
   <script src="/live-strip.js?v=2" defer></script>
-  <script src="/site-extras.js?v=61" defer></script>
+  <script src="/site-extras.js?v=62" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are the tools really free? Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, they're free and you don't need an account. Everything you type is saved in your browser on your device. If you want it on your phone and laptop too, sign in (Discord, Google, email and more) and it saves to your own private account. See the privacy page for details."}}, {"@type": "Question", "name": "Which tool should I use first?", "acceptedAnswer": {"@type": "Answer", "text": "Start with the risk calculator to size every trade from your stop, and the backtest journal to see which setups actually work. Check the news calendar before each session. On a prop firm evaluation? Add the eval tracker to follow its rules."}}, {"@type": "Question", "name": "Do I need money to start?", "acceptedAnswer": {"@type": "Answer", "text": "No. You can practise for free on a paper account. I use TradingView's paper trading. Only think about paying for an evaluation once you're consistent on paper."}}, {"@type": "Question", "name": "Which prop firm should I pick?", "acceptedAnswer": {"@type": "Answer", "text": "The one whose rules you can actually live with. Compare the profit target, the max drawdown (and whether it trails), any daily loss limit, and the price. My risk calculator has common firms built in. I have a 40% off code for TradersScale, but that's an affiliate code, so don't pick a firm just because of a discount."}}, {"@type": "Question", "name": "What are ES and NQ?", "acceptedAnswer": {"@type": "Answer", "text": "Futures contracts on the US stock market. ES follows the S&P 500 and NQ follows the Nasdaq-100. One point on NQ is worth $20 per contract and on ES $50. The micro versions, MNQ and MES, are a tenth of the size, which is why beginners often start with them."}}, {"@type": "Question", "name": "What do FVG, SMT and the other terms mean?", "acceptedAnswer": {"@type": "Answer", "text": "FVG, SMT, AMD, liquidity sweep and the rest are all explained in plain English in the glossary, with links to my videos where I've made one."}}, {"@type": "Question", "name": "How do I play Candle Clash?", "acceptedAnswer": {"@type": "Answer", "text": "Open bxtrades.com/clash. Each day there's one real NQ chart with the last 20 candles hidden: call higher or lower, then watch the reveal. Pick a name once and your streak shows on the leaderboard, here and in the game. No account needed. There's a reminder in the Discord every weekday morning."}}, {"@type": "Question", "name": "Are you a broker? Can I invest with you?", "acceptedAnswer": {"@type": "Answer", "text": "No. BXTrades is an education site: free tools and plain-English videos. I'm not a broker or investment firm, I never manage anyone's money, and I'll never DM you asking you to invest. If anyone messages you claiming to be me and offering to trade for you, it's a scam. Please report it and let me know in the Discord."}}, {"@type": "Question", "name": "Is any of this financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything here is education and entertainment. I'm a student, not a financial adviser. Futures are risky and most people who try to trade them lose money."}}]}</script>
 
 <style>
@@ -64,16 +64,6 @@
 .ah .more:hover { text-decoration: underline; text-decoration-color: var(--hi); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .ah .shot { display: block; max-width: var(--ah-w); margin: clamp(2rem, 5vw, 3.2rem) auto 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--soft-line); background: var(--card); }
 .ah .shot img { display: block; width: 100%; height: auto; }
-.ah-markets { padding: clamp(2rem, 6vw, 3.6rem) 20px !important; }
-.ah-mk { font: 600 clamp(1.7rem, 4.6vw, 3rem)/1.35 var(--serif); letter-spacing: -.015em; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; }
-.ah-mk a { color: var(--ink); text-decoration: none; background-image: linear-gradient(transparent 62%, color-mix(in srgb, var(--hi) 0%, transparent) 62%); transition: background .2s; border-radius: 2px; }
-.ah-mk a:hover, .ah-mk a:focus-visible { background-image: linear-gradient(transparent 58%, color-mix(in srgb, var(--hi) 75%, transparent) 58%, color-mix(in srgb, var(--hi) 75%, transparent) 92%, transparent 92%); }
-.ah-sep { color: var(--soft-line-strong); font-weight: 400; margin: 0 .35em; }
-.ah-mk-sub { margin: .9rem 0 0; color: var(--muted); font-size: .95rem; }
-@media (max-width: 640px) {
-  .ah-mk { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; gap: .1rem 1.1rem; font-size: 1.75rem; }
-  .ah-sep { display: none; }
-}
 .ah-hero { padding-bottom: 1.5rem !important; }
 .ah-hero .hero-visual { max-width: 1250px; margin: clamp(1.5rem, 4vw, 2.6rem) auto 0; text-align: left; }
 .ah-new { margin: 1.1rem auto 0; font-size: .98rem; color: var(--body-ink); }
@@ -82,15 +72,40 @@
 .ah-proof b { color: var(--ink); }
 .ah-proof a { color: inherit; text-decoration: none; border-bottom: 2px solid color-mix(in srgb, var(--hi) 70%, transparent); }
 
-/* Tile grid: two per row on wide screens, one on phones */
-.ah-try + script + .ah-grid { padding-top: clamp(2rem, 5vw, 3rem); }
-.ah-tabs { display: inline-flex; gap: 4px; padding: 4px; margin: 1.6rem auto 0; border-radius: 999px; background: var(--card); border: 1px solid var(--soft-line); box-shadow: var(--shadow-sm); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-.ah-tabs button { font: 600 .95rem var(--sans); padding: .55rem 1rem; border: 0; border-radius: 999px; background: none; color: var(--muted); cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
-.ah-tabs button[aria-selected="true"] { background: var(--hi); color: var(--on-hi); }
-.ah-panel .lead b { color: var(--ink); font-weight: 600; }
-.ah-panel { animation: ahIn .35s ease; }
-@keyframes ahIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@media (max-width: 420px) { .ah-tabs button { padding: .5rem .7rem; font-size: .88rem; } }
+/* Start here: one big card, then two side by side (one column on phones) */
+.sig { padding-bottom: clamp(2rem, 5vw, 3rem) !important; }
+.sig-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: calc(var(--ah-w) + 80px); margin: clamp(1.8rem, 4vw, 2.8rem) auto 0; text-align: left; }
+.sig-card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--soft-line); border-radius: calc(var(--radius) + 6px); box-shadow: var(--shadow-sm); overflow: hidden; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+.sig-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.sig-txt { padding: clamp(1.5rem, 4vw, 2.4rem) clamp(1.3rem, 4vw, 2.4rem) 0; }
+.sig-card h3 { font: 700 clamp(1.6rem, 3.6vw, 2.3rem)/1.08 var(--serif); letter-spacing: -.015em; margin: 0; }
+.sig-card .sig-txt > p:not(.k) { color: var(--body-ink); margin: .6rem 0 0; font-size: 1.04rem; max-width: 30rem; }
+.sig-card .go { justify-content: flex-start; margin-top: 1.2rem; }
+.sig-pic { display: block; margin-top: auto; padding: 1.6rem 0 0 clamp(1.3rem, 4vw, 2.4rem); }
+.sig-pic img { display: block; width: 100%; height: auto; border-radius: 12px 0 0 0; border: 1px solid var(--soft-line); border-right: 0; border-bottom: 0; box-shadow: var(--shadow); transition: transform .5s cubic-bezier(.2,.8,.2,1); transform-origin: left bottom; }
+.sig-card:hover .sig-pic img { transform: scale(1.025); }
+.sig-main { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); background: color-mix(in srgb, var(--hi) 16%, var(--card)); }
+.sig-main .sig-txt { align-self: center; padding-bottom: clamp(1.5rem, 4vw, 2.4rem); }
+.sig-main h3 { font-size: clamp(1.9rem, 4.4vw, 2.9rem); }
+.sig-main .sig-pic { padding-top: clamp(1.6rem, 4vw, 2.4rem); }
+.sig-more { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem; max-width: var(--ah-w); margin: clamp(1.8rem, 4vw, 2.4rem) auto 0; }
+.sig-more span { font: 600 .8rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-right: .2rem; }
+.sig-more a { font: 600 .92rem var(--sans); color: var(--ink); text-decoration: none; padding: .5rem .95rem; border-radius: 999px; background: var(--card); border: 1px solid var(--soft-line); box-shadow: var(--shadow-sm); transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s, background .2s; }
+.sig-more a:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.sig-more a.all { background: none; border-color: transparent; box-shadow: none; }
+.sig-more a.all:hover { text-decoration: underline; text-decoration-color: var(--hi); text-decoration-thickness: 3px; text-underline-offset: 4px; transform: none; }
+@media (max-width: 760px) {
+  .sig-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .sig-main { display: flex; }
+  .sig-main .sig-txt { padding-bottom: 0; }
+  .sig-pic { padding-top: 1.2rem; }
+  .sig-pic img { aspect-ratio: 16 / 8.5; object-fit: cover; object-position: left top; }
+  .sig-more { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: -20px; margin-right: -20px; padding: 2px 20px 6px; }
+  .sig-more::-webkit-scrollbar { display: none; }
+  .sig-more a { flex: none; }
+}
+.ah-grid.ah-grid { padding-top: 0; max-width: calc(var(--ah-w) + 80px); padding-left: 20px; padding-right: 20px; }
+@media (max-width: 760px) { .ah-grid.ah-grid { padding-left: 0; padding-right: 0; } }
 .ah-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: calc(var(--ah-w) + 140px); margin: 0 auto; padding: 0 14px clamp(3rem, 7vw, 5rem); }
 .ah-tile { display: flex; flex-direction: column; align-items: center; text-align: center; background: var(--card); border: 1px solid var(--soft-line); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: clamp(2rem, 5vw, 3rem) clamp(1.2rem, 4vw, 2.4rem) 0; overflow: hidden; min-height: 520px; }
 .ah-tile h3 { font: 700 clamp(1.7rem, 4.4vw, 2.5rem)/1.06 var(--serif); letter-spacing: -.015em; margin: 0; }
@@ -150,12 +165,12 @@
       <a href="#top" class="logo"><img src="/images/logo-bx.png" alt="" width="36" height="36">BXTrades <span>by Boris</span></a>
       <nav class="links" aria-label="Main">
         <a href="/" class="nav-home" aria-current="page">Home</a>
-        <button class="nav-explore" type="button" aria-expanded="false" aria-controls="mega">Explore <span aria-hidden="true">▾</span></button>
-        <a href="/today">Today</a>
-        <a href="/learn/">Learn</a>
+        <a href="/learn/">Free course</a>
+        <a href="/cheatsheet">Cheat sheet</a>
+        <a href="/clash">Candle Clash</a>
+        <a href="/calendar">News</a>
         <a href="/tools">Tools</a>
-        <a href="/calendar">News calendar</a>
-        <a href="/community">Community</a>
+        <a href="https://discord.gg/6UCdDEGptX" class="nav-dc" target="_blank" rel="noopener">Discord</a>
       </nav>
       <button class="theme-btn" type="button" aria-label="Switch dark mode" title="Dark / light mode" onclick="(function(){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('bxt-theme',d)}catch(e){}document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=d==='dark'?'#161719':'#f3efe6'});window.dispatchEvent(new Event('themechange'))})()"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
       <button class="menu-btn" aria-label="Open menu" onclick="document.body.classList.toggle('menu-open')">Menu</button>
@@ -168,12 +183,11 @@
   <section class="ah-hero">
     <p class="k">Free · No sign-up · Any market</p>
     <h1>Trade <span class="hl">any market</span> with a plan.</h1>
-    <p class="lead">Size every trade, know when the news hits, and learn from your own results.</p>
+    <p class="lead">A free cheat sheet, a daily chart game and a full course. Start in 10 seconds.</p>
     <div class="go">
-      <a class="pill" href="/tools" data-goatcounter-click="nh-hero-tools">Open the free tools</a>
+      <a class="pill" href="/cheatsheet" data-goatcounter-click="nh-hero-cheatsheet">Get the free cheat sheet</a>
       <a class="more" href="/learn/" data-goatcounter-click="nh-hero-course">Start the free course</a>
     </div>
-    <p class="ah-new">New to trading? <a href="/quiz" data-goatcounter-click="nh-new-quiz">Take the 1-minute quiz</a> and it'll tell you where to start.</p>
     <p class="ah-proof"><span><b data-dc="members">660+</b> traders in the Discord</span><span id="ah-next"><b>55</b> free lessons</span></p>
     <div class="hero-visual">
   <div class="stage" id="bx-desk" aria-label="A monitor showing BXTrades: today's market brief, tools, a chart replay, the Discord and Candle Clash">
@@ -271,369 +285,52 @@
     </div>
   </section>
 
-  <!-- 1b. EVERY MARKET: one line, each word opens the risk calculator on that market -->
-  <section class="ah-markets" aria-labelledby="ah-mk-h">
-    <p class="k" id="ah-mk-h">One plan. Every market.</p>
-    <p class="ah-mk"><a href="/risk?m=forex" data-goatcounter-click="nh-market-forex">Forex</a><span class="ah-sep" aria-hidden="true">|</span><a href="/risk?m=gold" data-goatcounter-click="nh-market-gold">Gold</a><span class="ah-sep" aria-hidden="true">|</span><a href="/risk?m=stocks" data-goatcounter-click="nh-market-stocks">Stocks</a><span class="ah-sep" aria-hidden="true">|</span><a href="/risk?m=crypto" data-goatcounter-click="nh-market-crypto">Crypto</a><span class="ah-sep" aria-hidden="true">|</span><a href="/risk?m=indices" data-goatcounter-click="nh-market-indices">Indices</a><span class="ah-sep" aria-hidden="true">|</span><a href="/risk?m=futures" data-goatcounter-click="nh-market-futures">Futures</a></p>
-    <p class="ah-mk-sub">Tap a market to size a trade in it.</p>
+  <!-- 2. START HERE: the three things people actually use most (cheat sheet, Candle Clash, course) -->
+  <section class="sig" aria-labelledby="sig-h">
+    <p class="k">Start here</p>
+    <h2 id="sig-h">Three ways to get better. All&nbsp;free.</h2>
+    <div class="sig-grid">
+      <article class="sig-card sig-main">
+        <div class="sig-txt">
+          <p class="k">Cheat sheet</p>
+          <h3>Every pattern on one page.</h3>
+          <p>Candles, key levels and setups explained simply. Print it, save it, keep it next to your chart.</p>
+          <div class="go"><a class="pill" href="/cheatsheet" data-goatcounter-click="nh-sig-cheatsheet">Open the cheat sheet</a></div>
+        </div>
+        <a class="sig-pic" href="/cheatsheet" tabindex="-1" aria-hidden="true"><img src="/images/tools/shots/cheatsheet.webp?v=4" alt="" width="960" height="600" loading="lazy" decoding="async"></a>
+      </article>
+      <article class="sig-card">
+        <div class="sig-txt">
+          <p class="k">Candle Clash</p>
+          <h3>One chart. One call. Every day.</h3>
+          <p>Real candles are hidden. Read the chart, make your call, keep your streak.</p>
+          <div class="go"><a class="pill" href="/clash" data-goatcounter-click="nh-sig-clash">Play today's chart</a></div>
+        </div>
+        <a class="sig-pic" href="/clash" tabindex="-1" aria-hidden="true"><img src="/images/tools/shots/clash.webp?v=4" alt="" width="960" height="600" loading="lazy" decoding="async"></a>
+      </article>
+      <article class="sig-card">
+        <div class="sig-txt">
+          <p class="k">Free course</p>
+          <h3>Trading Made Simple.</h3>
+          <p>55 short lessons with charts and quizzes. From your first candle to your own plan.</p>
+          <div class="go"><a class="pill" href="/learn/candlesticks" data-goatcounter-click="nh-sig-course">Start lesson 1</a><a class="more" href="/learn/">See all levels</a></div>
+        </div>
+        <a class="sig-pic" href="/learn/" tabindex="-1" aria-hidden="true"><img src="/images/tools/shots/learn.webp?v=4" alt="" width="960" height="600" loading="lazy" decoding="async"></a>
+      </article>
+    </div>
+    <nav class="sig-more" aria-label="More free tools">
+      <span>Also free:</span>
+      <a href="/risk">Risk calculator</a>
+      <a href="/calendar">News calendar</a>
+      <a href="/today">Today</a>
+      <a href="/journal">Journal</a>
+      <a href="/replay">Replay</a>
+      <a class="all" href="/tools">All tools ›</a>
+    </nav>
   </section>
 
-<!-- story:start (built by _build/story.py) -->
-  <style>.chs .bg,.chs .pbg{fill:var(--card)}
-.chs .pbg{stroke:var(--rule)}
-.chs .up line,.chs .up rect{stroke:var(--green);fill:var(--green);stroke-width:1.6}
-.chs .dn line,.chs .dn rect{stroke:var(--red);fill:var(--red);stroke-width:1.6}
-.chs .up.focus rect,.chs .dn.focus rect{stroke:var(--ink);stroke-width:2}
-.chs .up.fade,.chs .dn.fade{opacity:.35}
-.chs text{font-family:var(--mono);font-size:12.5px;font-weight:600;fill:var(--ink)}
-.chs .tt{font-family:var(--sans);font-size:13px;fill:var(--muted)}
-.chs .ln{stroke-width:2;fill:none}
-.chs polyline.ln{fill:none!important}
-.chs .k{stroke:var(--ink);fill:var(--ink)} .chs text.k{fill:var(--ink)}
-.chs .g{stroke:var(--green);fill:var(--green)} .chs .r{stroke:var(--red);fill:var(--red)}
-.chs .m{stroke:var(--muted);fill:var(--muted)} .chs .h{stroke:#c9a21a;fill:#b38f0f}
-.chs text.g,.chs text.r,.chs text.m,.chs text.h,.chs text.k{stroke:none}
-.chs .zone{stroke:none;opacity:.16}
-.chs .zone.h{fill:var(--hi);opacity:.45}
-.chs .zl{font-size:11.5px}
-.chs .band{stroke:none;opacity:.08}
-.chs .band.h{fill:var(--hi);opacity:.25}
-.chs .bl,.chs .vt{font-size:11.5px;fill:var(--muted)}
-.chs .ar{stroke-width:1.5}
-.chs .pth{fill:none;stroke-width:1.6;stroke-dasharray:3 4}
-.chs .series{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
-.chs .dot{stroke:none}
-.chs .bar{stroke:none}
-.chs .bar.k{fill:var(--ink)}
-.chs .bv{font-size:14px}
-.chs .axis{stroke:var(--rule);stroke-width:1.5}
-.chs .vl{stroke-width:1.5;fill:none}
-.chs .ov{fill:none;stroke-width:2}
-.chs .ov.k{stroke:var(--ink)} .chs .ov.g{stroke:var(--green)} .chs .ov.r{stroke:var(--red)} .chs .ov.h{stroke:#c9a21a} .chs .ov.m{stroke:var(--muted)}
-.chs .bbfill{fill:var(--muted);opacity:.1;stroke:none}
-.chs .subbg{fill:var(--paper);stroke:var(--rule)}
-.chs .hist.g{fill:var(--green);opacity:.55;stroke:none} .chs .hist.r{fill:var(--red);opacity:.55;stroke:none}
-.chs .tl{stroke-width:2.2;fill:none}
-.chs .series.r{stroke:var(--red)} .chs .series.g{stroke:var(--green)} .chs .series.m{stroke:var(--muted);stroke-dasharray:6 5} .chs .series.k{stroke:var(--ink)}</style>
-  <section class="st" aria-labelledby="st-h">
-    <p class="k">How a trade works</p>
-    <h2 id="st-h">Four steps. One plan.</h2>
-    <p class="lead">Scroll through a real-looking trade, the way the free course teaches it.</p>
-    <div class="st-wrap">
-      <div class="st-stage" aria-hidden="true"><div class="st-d"><div class="st-pic on" data-s="0"><svg class="chs" viewBox="0 0 640 300" role="img" aria-label="How a trade works" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="640" height="300"/><g class="meta" data-x0="14.00" data-w="524.20" data-n="34" data-y0="22.00" data-h="252.00" data-lo="97.9306" data-hi="106.0097"></g>
-<line class="ln m" x1="75.7" y1="209.5" x2="538.2" y2="209.5" stroke-dasharray="7 5"/>
-<text class="ll m" x="544.2" y="213.5">Stops below</text>
-<g class="dn" data-i="0"><line x1="21.7" y1="96.9" x2="21.7" y2="119.3"/><rect x="16.9" y="101.3" width="9.6" height="14.6"/></g>
-<g class="dn" data-i="1"><line x1="37.1" y1="105.0" x2="37.1" y2="142.0"/><rect x="32.3" y="115.9" width="9.6" height="18.9"/></g>
-<g class="dn" data-i="2"><line x1="52.5" y1="131.1" x2="52.5" y2="153.3"/><rect x="47.8" y="134.8" width="9.6" height="15.7"/></g>
-<g class="dn" data-i="3"><line x1="68.0" y1="146.5" x2="68.0" y2="168.8"/><rect x="63.2" y="150.5" width="9.6" height="9.1"/></g>
-<g class="dn" data-i="4"><line x1="83.4" y1="155.3" x2="83.4" y2="171.8"/><rect x="78.6" y="159.5" width="9.6" height="7.0"/></g>
-<g class="dn" data-i="5"><line x1="98.8" y1="164.9" x2="98.8" y2="201.2"/><rect x="94.0" y="166.5" width="9.6" height="32.9"/></g>
-<g class="dn" data-i="6"><line x1="114.2" y1="184.5" x2="114.2" y2="209.5"/><rect x="109.4" y="190.7" width="9.6" height="9.4"/></g>
-<g class="up" data-i="7"><line x1="129.6" y1="163.7" x2="129.6" y2="210.0"/><rect x="124.9" y="173.0" width="9.6" height="33.4"/></g>
-<g class="up" data-i="8"><line x1="145.1" y1="154.1" x2="145.1" y2="175.8"/><rect x="140.3" y="162.1" width="9.6" height="10.8"/></g>
-<g class="up" data-i="9"><line x1="160.5" y1="120.4" x2="160.5" y2="164.6"/><rect x="155.7" y="128.4" width="9.6" height="33.8"/></g>
-<g class="dn" data-i="10"><line x1="175.9" y1="122.6" x2="175.9" y2="162.0"/><rect x="171.1" y="128.4" width="9.6" height="25.7"/></g>
-<g class="dn" data-i="11"><line x1="191.3" y1="151.0" x2="191.3" y2="182.6"/><rect x="186.5" y="154.0" width="9.6" height="26.6"/></g>
-<g class="dn" data-i="12"><line x1="206.7" y1="187.6" x2="206.7" y2="210.1"/><rect x="201.9" y="193.9" width="9.6" height="9.4"/></g>
-<g class="up" data-i="13"><line x1="222.1" y1="182.6" x2="222.1" y2="214.9"/><rect x="217.4" y="188.0" width="9.6" height="19.9"/></g>
-<g class="up" data-i="14"><line x1="237.6" y1="157.1" x2="237.6" y2="189.8"/><rect x="232.8" y="158.5" width="9.6" height="29.5"/></g>
-<g class="up" data-i="15"><line x1="253.0" y1="132.7" x2="253.0" y2="163.2"/><rect x="248.2" y="140.8" width="9.6" height="17.7"/></g>
-<line class="ar m" x1="114.2" y1="231.5" x2="114.2" y2="214.5"/>
-<text class="nt m" x="114.2" y="245.5" text-anchor="middle">Low</text>
-<line class="ar m" x1="206.7" y1="232.1" x2="206.7" y2="215.1"/>
-<text class="nt m" x="206.7" y="246.1" text-anchor="middle">Equal low</text></svg></div><div class="st-pic" data-s="1"><svg class="chs" viewBox="0 0 640 300" role="img" aria-label="How a trade works" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="640" height="300"/><g class="meta" data-x0="14.00" data-w="524.20" data-n="34" data-y0="22.00" data-h="252.00" data-lo="97.9306" data-hi="106.0097"></g>
-<line class="ln m" x1="75.7" y1="209.5" x2="538.2" y2="209.5" stroke-dasharray="7 5"/>
-<text class="ll m" x="544.2" y="213.5">Stops below</text>
-<g class="dn" data-i="0"><line x1="21.7" y1="96.9" x2="21.7" y2="119.3"/><rect x="16.9" y="101.3" width="9.6" height="14.6"/></g>
-<g class="dn" data-i="1"><line x1="37.1" y1="105.0" x2="37.1" y2="142.0"/><rect x="32.3" y="115.9" width="9.6" height="18.9"/></g>
-<g class="dn" data-i="2"><line x1="52.5" y1="131.1" x2="52.5" y2="153.3"/><rect x="47.8" y="134.8" width="9.6" height="15.7"/></g>
-<g class="dn" data-i="3"><line x1="68.0" y1="146.5" x2="68.0" y2="168.8"/><rect x="63.2" y="150.5" width="9.6" height="9.1"/></g>
-<g class="dn" data-i="4"><line x1="83.4" y1="155.3" x2="83.4" y2="171.8"/><rect x="78.6" y="159.5" width="9.6" height="7.0"/></g>
-<g class="dn" data-i="5"><line x1="98.8" y1="164.9" x2="98.8" y2="201.2"/><rect x="94.0" y="166.5" width="9.6" height="32.9"/></g>
-<g class="dn" data-i="6"><line x1="114.2" y1="184.5" x2="114.2" y2="209.5"/><rect x="109.4" y="190.7" width="9.6" height="9.4"/></g>
-<g class="up" data-i="7"><line x1="129.6" y1="163.7" x2="129.6" y2="210.0"/><rect x="124.9" y="173.0" width="9.6" height="33.4"/></g>
-<g class="up" data-i="8"><line x1="145.1" y1="154.1" x2="145.1" y2="175.8"/><rect x="140.3" y="162.1" width="9.6" height="10.8"/></g>
-<g class="up" data-i="9"><line x1="160.5" y1="120.4" x2="160.5" y2="164.6"/><rect x="155.7" y="128.4" width="9.6" height="33.8"/></g>
-<g class="dn" data-i="10"><line x1="175.9" y1="122.6" x2="175.9" y2="162.0"/><rect x="171.1" y="128.4" width="9.6" height="25.7"/></g>
-<g class="dn" data-i="11"><line x1="191.3" y1="151.0" x2="191.3" y2="182.6"/><rect x="186.5" y="154.0" width="9.6" height="26.6"/></g>
-<g class="dn" data-i="12"><line x1="206.7" y1="187.6" x2="206.7" y2="210.1"/><rect x="201.9" y="193.9" width="9.6" height="9.4"/></g>
-<g class="up" data-i="13"><line x1="222.1" y1="182.6" x2="222.1" y2="214.9"/><rect x="217.4" y="188.0" width="9.6" height="19.9"/></g>
-<g class="up" data-i="14"><line x1="237.6" y1="157.1" x2="237.6" y2="189.8"/><rect x="232.8" y="158.5" width="9.6" height="29.5"/></g>
-<g class="up" data-i="15"><line x1="253.0" y1="132.7" x2="253.0" y2="163.2"/><rect x="248.2" y="140.8" width="9.6" height="17.7"/></g>
-<g class="dn" data-i="16"><line x1="268.4" y1="132.1" x2="268.4" y2="179.0"/><rect x="263.6" y="140.8" width="9.6" height="36.9"/></g>
-<g class="dn" data-i="17"><line x1="283.8" y1="193.9" x2="283.8" y2="237.5"/><rect x="279.0" y="197.0" width="9.6" height="9.4"/></g>
-<g class="up" data-i="18"><line x1="299.2" y1="181.4" x2="299.2" y2="212.6"/><rect x="294.4" y="184.5" width="9.6" height="21.8"/></g>
-<line class="ar r" x1="283.8" y1="259.5" x2="283.8" y2="242.5"/>
-<text class="nt r" x="283.8" y="273.5" text-anchor="middle">Sweep</text></svg></div><div class="st-pic" data-s="2"><svg class="chs" viewBox="0 0 640 300" role="img" aria-label="How a trade works" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="640" height="300"/><g class="meta" data-x0="14.00" data-w="571.00" data-n="34" data-y0="22.00" data-h="252.00" data-lo="97.9306" data-hi="106.0097"></g>
-<rect class="zone r" x="316.3" y="184.5" width="268.7" height="62.4"/>
-<line class="ln k" x1="316.3" y1="184.5" x2="585.0" y2="184.5" stroke-dasharray="7 5"/>
-<text class="ll k" x="591.0" y="188.5">Entry</text>
-<line class="ln r" x1="316.3" y1="246.9" x2="585.0" y2="246.9" stroke-dasharray="7 5"/>
-<text class="ll r" x="591.0" y="250.9">Stop</text>
-<g class="dn" data-i="0"><line x1="22.4" y1="96.9" x2="22.4" y2="119.3"/><rect x="17.2" y="101.3" width="10.4" height="14.6"/></g>
-<g class="dn" data-i="1"><line x1="39.2" y1="105.0" x2="39.2" y2="142.0"/><rect x="34.0" y="115.9" width="10.4" height="18.9"/></g>
-<g class="dn" data-i="2"><line x1="56.0" y1="131.1" x2="56.0" y2="153.3"/><rect x="50.8" y="134.8" width="10.4" height="15.7"/></g>
-<g class="dn" data-i="3"><line x1="72.8" y1="146.5" x2="72.8" y2="168.8"/><rect x="67.6" y="150.5" width="10.4" height="9.1"/></g>
-<g class="dn" data-i="4"><line x1="89.6" y1="155.3" x2="89.6" y2="171.8"/><rect x="84.4" y="159.5" width="10.4" height="7.0"/></g>
-<g class="dn" data-i="5"><line x1="106.4" y1="164.9" x2="106.4" y2="201.2"/><rect x="101.2" y="166.5" width="10.4" height="32.9"/></g>
-<g class="dn" data-i="6"><line x1="123.2" y1="184.5" x2="123.2" y2="209.5"/><rect x="118.0" y="190.7" width="10.4" height="9.4"/></g>
-<g class="up" data-i="7"><line x1="140.0" y1="163.7" x2="140.0" y2="210.0"/><rect x="134.7" y="173.0" width="10.4" height="33.4"/></g>
-<g class="up" data-i="8"><line x1="156.8" y1="154.1" x2="156.8" y2="175.8"/><rect x="151.5" y="162.1" width="10.4" height="10.8"/></g>
-<g class="up" data-i="9"><line x1="173.5" y1="120.4" x2="173.5" y2="164.6"/><rect x="168.3" y="128.4" width="10.4" height="33.8"/></g>
-<g class="dn" data-i="10"><line x1="190.3" y1="122.6" x2="190.3" y2="162.0"/><rect x="185.1" y="128.4" width="10.4" height="25.7"/></g>
-<g class="dn" data-i="11"><line x1="207.1" y1="151.0" x2="207.1" y2="182.6"/><rect x="201.9" y="154.0" width="10.4" height="26.6"/></g>
-<g class="dn" data-i="12"><line x1="223.9" y1="187.6" x2="223.9" y2="210.1"/><rect x="218.7" y="193.9" width="10.4" height="9.4"/></g>
-<g class="up" data-i="13"><line x1="240.7" y1="182.6" x2="240.7" y2="214.9"/><rect x="235.5" y="188.0" width="10.4" height="19.9"/></g>
-<g class="up" data-i="14"><line x1="257.5" y1="157.1" x2="257.5" y2="189.8"/><rect x="252.3" y="158.5" width="10.4" height="29.5"/></g>
-<g class="up" data-i="15"><line x1="274.3" y1="132.7" x2="274.3" y2="163.2"/><rect x="269.1" y="140.8" width="10.4" height="17.7"/></g>
-<g class="dn" data-i="16"><line x1="291.1" y1="132.1" x2="291.1" y2="179.0"/><rect x="285.9" y="140.8" width="10.4" height="36.9"/></g>
-<g class="dn" data-i="17"><line x1="307.9" y1="193.9" x2="307.9" y2="237.5"/><rect x="302.7" y="197.0" width="10.4" height="9.4"/></g>
-<g class="up" data-i="18"><line x1="324.7" y1="181.4" x2="324.7" y2="212.6"/><rect x="319.5" y="184.5" width="10.4" height="21.8"/></g>
-<g class="up" data-i="19"><line x1="341.5" y1="173.8" x2="341.5" y2="216.0"/><rect x="336.3" y="181.4" width="10.4" height="24.4"/></g>
-<g class="up" data-i="20"><line x1="358.3" y1="162.1" x2="358.3" y2="190.9"/><rect x="353.1" y="165.0" width="10.4" height="16.4"/></g></svg></div><div class="st-pic" data-s="3"><svg class="chs" viewBox="0 0 640 300" role="img" aria-label="How a trade works" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="640" height="300"/><g class="meta" data-x0="14.00" data-w="532.00" data-n="34" data-y0="22.00" data-h="252.00" data-lo="97.9306" data-hi="106.0097"></g>
-<rect class="zone g" x="295.6" y="84.7" width="250.4" height="99.8"/>
-<line class="ln k" x1="295.6" y1="184.5" x2="546.0" y2="184.5" stroke-dasharray="7 5"/>
-<text class="ll k" x="552.0" y="188.5">Entry</text>
-<line class="ln r" x1="295.6" y1="246.9" x2="546.0" y2="246.9" stroke-dasharray="7 5"/>
-<text class="ll r" x="552.0" y="250.9">Stop</text>
-<line class="ln g" x1="295.6" y1="84.7" x2="546.0" y2="84.7" stroke-dasharray="7 5"/>
-<text class="ll g" x="552.0" y="88.7">Target 1:2</text>
-<g class="dn" data-i="0"><line x1="21.8" y1="96.9" x2="21.8" y2="119.3"/><rect x="17.0" y="101.3" width="9.7" height="14.6"/></g>
-<g class="dn" data-i="1"><line x1="37.5" y1="105.0" x2="37.5" y2="142.0"/><rect x="32.6" y="115.9" width="9.7" height="18.9"/></g>
-<g class="dn" data-i="2"><line x1="53.1" y1="131.1" x2="53.1" y2="153.3"/><rect x="48.3" y="134.8" width="9.7" height="15.7"/></g>
-<g class="dn" data-i="3"><line x1="68.8" y1="146.5" x2="68.8" y2="168.8"/><rect x="63.9" y="150.5" width="9.7" height="9.1"/></g>
-<g class="dn" data-i="4"><line x1="84.4" y1="155.3" x2="84.4" y2="171.8"/><rect x="79.6" y="159.5" width="9.7" height="7.0"/></g>
-<g class="dn" data-i="5"><line x1="100.1" y1="164.9" x2="100.1" y2="201.2"/><rect x="95.2" y="166.5" width="9.7" height="32.9"/></g>
-<g class="dn" data-i="6"><line x1="115.7" y1="184.5" x2="115.7" y2="209.5"/><rect x="110.9" y="190.7" width="9.7" height="9.4"/></g>
-<g class="up" data-i="7"><line x1="131.4" y1="163.7" x2="131.4" y2="210.0"/><rect x="126.5" y="173.0" width="9.7" height="33.4"/></g>
-<g class="up" data-i="8"><line x1="147.0" y1="154.1" x2="147.0" y2="175.8"/><rect x="142.1" y="162.1" width="9.7" height="10.8"/></g>
-<g class="up" data-i="9"><line x1="162.6" y1="120.4" x2="162.6" y2="164.6"/><rect x="157.8" y="128.4" width="9.7" height="33.8"/></g>
-<g class="dn" data-i="10"><line x1="178.3" y1="122.6" x2="178.3" y2="162.0"/><rect x="173.4" y="128.4" width="9.7" height="25.7"/></g>
-<g class="dn" data-i="11"><line x1="193.9" y1="151.0" x2="193.9" y2="182.6"/><rect x="189.1" y="154.0" width="9.7" height="26.6"/></g>
-<g class="dn" data-i="12"><line x1="209.6" y1="187.6" x2="209.6" y2="210.1"/><rect x="204.7" y="193.9" width="9.7" height="9.4"/></g>
-<g class="up" data-i="13"><line x1="225.2" y1="182.6" x2="225.2" y2="214.9"/><rect x="220.4" y="188.0" width="9.7" height="19.9"/></g>
-<g class="up" data-i="14"><line x1="240.9" y1="157.1" x2="240.9" y2="189.8"/><rect x="236.0" y="158.5" width="9.7" height="29.5"/></g>
-<g class="up" data-i="15"><line x1="256.5" y1="132.7" x2="256.5" y2="163.2"/><rect x="251.7" y="140.8" width="9.7" height="17.7"/></g>
-<g class="dn" data-i="16"><line x1="272.2" y1="132.1" x2="272.2" y2="179.0"/><rect x="267.3" y="140.8" width="9.7" height="36.9"/></g>
-<g class="dn" data-i="17"><line x1="287.8" y1="193.9" x2="287.8" y2="237.5"/><rect x="283.0" y="197.0" width="9.7" height="9.4"/></g>
-<g class="up" data-i="18"><line x1="303.5" y1="181.4" x2="303.5" y2="212.6"/><rect x="298.6" y="184.5" width="9.7" height="21.8"/></g>
-<g class="up" data-i="19"><line x1="319.1" y1="173.8" x2="319.1" y2="216.0"/><rect x="314.3" y="181.4" width="9.7" height="24.4"/></g>
-<g class="up" data-i="20"><line x1="334.8" y1="162.1" x2="334.8" y2="190.9"/><rect x="329.9" y="165.0" width="9.7" height="16.4"/></g>
-<g class="up" data-i="21"><line x1="350.4" y1="151.1" x2="350.4" y2="166.3"/><rect x="345.6" y="161.4" width="9.7" height="3.6"/></g>
-<g class="up" data-i="22"><line x1="366.1" y1="134.1" x2="366.1" y2="172.3"/><rect x="361.2" y="144.8" width="9.7" height="16.6"/></g>
-<g class="up" data-i="23"><line x1="381.7" y1="126.5" x2="381.7" y2="148.5"/><rect x="376.9" y="134.6" width="9.7" height="10.2"/></g>
-<g class="dn" data-i="24"><line x1="397.4" y1="124.1" x2="397.4" y2="148.5"/><rect x="392.5" y="134.6" width="9.7" height="11.2"/></g>
-<g class="dn" data-i="25"><line x1="413.0" y1="135.4" x2="413.0" y2="162.6"/><rect x="408.1" y="145.8" width="9.7" height="11.5"/></g>
-<g class="dn" data-i="26"><line x1="428.6" y1="147.9" x2="428.6" y2="168.8"/><rect x="423.8" y="157.4" width="9.7" height="2.2"/></g>
-<g class="up" data-i="27"><line x1="444.3" y1="140.8" x2="444.3" y2="161.8"/><rect x="439.4" y="151.2" width="9.7" height="8.4"/></g>
-<g class="up" data-i="28"><line x1="459.9" y1="122.6" x2="459.9" y2="154.9"/><rect x="455.1" y="126.2" width="9.7" height="25.0"/></g>
-<g class="up" data-i="29"><line x1="475.6" y1="109.9" x2="475.6" y2="129.5"/><rect x="470.7" y="113.4" width="9.7" height="12.8"/></g>
-<g class="up" data-i="30"><line x1="491.2" y1="80.9" x2="491.2" y2="117.1"/><rect x="486.4" y="91.1" width="9.7" height="22.3"/></g>
-<g class="up" data-i="31"><line x1="506.9" y1="71.0" x2="506.9" y2="98.3"/><rect x="502.0" y="78.3" width="9.7" height="12.8"/></g>
-<g class="up" data-i="32"><line x1="522.5" y1="59.4" x2="522.5" y2="79.5"/><rect x="517.7" y="66.0" width="9.7" height="12.3"/></g>
-<g class="dn" data-i="33"><line x1="538.2" y1="60.3" x2="538.2" y2="79.1"/><rect x="533.3" y="66.0" width="9.7" height="6.2"/></g>
-<line class="ar g" x1="522.5" y1="38.4" x2="522.5" y2="54.4"/>
-<text class="nt g" x="522.5" y="33.4" text-anchor="end">Target hit</text></svg></div></div><div class="st-m"><div class="st-pic on" data-s="0"><svg class="chs" viewBox="0 0 420 300" role="img" aria-label="How a trade works" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="300"/><g class="meta" data-x0="14.00" data-w="304.20" data-n="34" data-y0="22.00" data-h="252.00" data-lo="97.9306" data-hi="106.0097"></g>
-<line class="ln m" x1="49.8" y1="209.5" x2="318.2" y2="209.5" stroke-dasharray="7 5"/>
-<text class="ll m" x="324.2" y="213.5">Stops below</text>
-<g class="dn" data-i="0"><line x1="18.5" y1="96.9" x2="18.5" y2="119.3"/><rect x="15.7" y="101.3" width="5.5" height="14.6"/></g>
-<g class="dn" data-i="1"><line x1="27.4" y1="105.0" x2="27.4" y2="142.0"/><rect x="24.6" y="115.9" width="5.5" height="18.9"/></g>
-<g class="dn" data-i="2"><line x1="36.4" y1="131.1" x2="36.4" y2="153.3"/><rect x="33.6" y="134.8" width="5.5" height="15.7"/></g>
-<g class="dn" data-i="3"><line x1="45.3" y1="146.5" x2="45.3" y2="168.8"/><rect x="42.5" y="150.5" width="5.5" height="9.1"/></g>
-<g class="dn" data-i="4"><line x1="54.3" y1="155.3" x2="54.3" y2="171.8"/><rect x="51.5" y="159.5" width="5.5" height="7.0"/></g>
-<g class="dn" data-i="5"><line x1="63.2" y1="164.9" x2="63.2" y2="201.2"/><rect x="60.4" y="166.5" width="5.5" height="32.9"/></g>
-<g class="dn" data-i="6"><line x1="72.2" y1="184.5" x2="72.2" y2="209.5"/><rect x="69.4" y="190.7" width="5.5" height="9.4"/></g>
-<g class="up" data-i="7"><line x1="81.1" y1="163.7" x2="81.1" y2="210.0"/><rect x="78.3" y="173.0" width="5.5" height="33.4"/></g>
-<g class="up" data-i="8"><line x1="90.0" y1="154.1" x2="90.0" y2="175.8"/><rect x="87.3" y="162.1" width="5.5" height="10.8"/></g>
-<g class="up" data-i="9"><line x1="99.0" y1="120.4" x2="99.0" y2="164.6"/><rect x="96.2" y="128.4" width="5.5" height="33.8"/></g>
-<g class="dn" data-i="10"><line x1="107.9" y1="122.6" x2="107.9" y2="162.0"/><rect x="105.2" y="128.4" width="5.5" height="25.7"/></g>
-<g class="dn" data-i="11"><line x1="116.9" y1="151.0" x2="116.9" y2="182.6"/><rect x="114.1" y="154.0" width="5.5" height="26.6"/></g>
-<g class="dn" data-i="12"><line x1="125.8" y1="187.6" x2="125.8" y2="210.1"/><rect x="123.1" y="193.9" width="5.5" height="9.4"/></g>
-<g class="up" data-i="13"><line x1="134.8" y1="182.6" x2="134.8" y2="214.9"/><rect x="132.0" y="188.0" width="5.5" height="19.9"/></g>
-<g class="up" data-i="14"><line x1="143.7" y1="157.1" x2="143.7" y2="189.8"/><rect x="141.0" y="158.5" width="5.5" height="29.5"/></g>
-<g class="up" data-i="15"><line x1="152.7" y1="132.7" x2="152.7" y2="163.2"/><rect x="149.9" y="140.8" width="5.5" height="17.7"/></g>
-<line class="ar m" x1="72.2" y1="231.5" x2="72.2" y2="214.5"/>
-<text class="nt m" x="72.2" y="245.5" text-anchor="middle">Low</text>
-<line class="ar m" x1="125.8" y1="232.1" x2="125.8" y2="215.1"/>
-<text class="nt m" x="125.8" y="246.1" text-anchor="middle">Equal low</text></svg></div><div class="st-pic" data-s="1"><svg class="chs" viewBox="0 0 420 300" role="img" aria-label="How a trade works" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="300"/><g class="meta" data-x0="14.00" data-w="304.20" data-n="34" data-y0="22.00" data-h="252.00" data-lo="97.9306" data-hi="106.0097"></g>
-<line class="ln m" x1="49.8" y1="209.5" x2="318.2" y2="209.5" stroke-dasharray="7 5"/>
-<text class="ll m" x="324.2" y="213.5">Stops below</text>
-<g class="dn" data-i="0"><line x1="18.5" y1="96.9" x2="18.5" y2="119.3"/><rect x="15.7" y="101.3" width="5.5" height="14.6"/></g>
-<g class="dn" data-i="1"><line x1="27.4" y1="105.0" x2="27.4" y2="142.0"/><rect x="24.6" y="115.9" width="5.5" height="18.9"/></g>
-<g class="dn" data-i="2"><line x1="36.4" y1="131.1" x2="36.4" y2="153.3"/><rect x="33.6" y="134.8" width="5.5" height="15.7"/></g>
-<g class="dn" data-i="3"><line x1="45.3" y1="146.5" x2="45.3" y2="168.8"/><rect x="42.5" y="150.5" width="5.5" height="9.1"/></g>
-<g class="dn" data-i="4"><line x1="54.3" y1="155.3" x2="54.3" y2="171.8"/><rect x="51.5" y="159.5" width="5.5" height="7.0"/></g>
-<g class="dn" data-i="5"><line x1="63.2" y1="164.9" x2="63.2" y2="201.2"/><rect x="60.4" y="166.5" width="5.5" height="32.9"/></g>
-<g class="dn" data-i="6"><line x1="72.2" y1="184.5" x2="72.2" y2="209.5"/><rect x="69.4" y="190.7" width="5.5" height="9.4"/></g>
-<g class="up" data-i="7"><line x1="81.1" y1="163.7" x2="81.1" y2="210.0"/><rect x="78.3" y="173.0" width="5.5" height="33.4"/></g>
-<g class="up" data-i="8"><line x1="90.0" y1="154.1" x2="90.0" y2="175.8"/><rect x="87.3" y="162.1" width="5.5" height="10.8"/></g>
-<g class="up" data-i="9"><line x1="99.0" y1="120.4" x2="99.0" y2="164.6"/><rect x="96.2" y="128.4" width="5.5" height="33.8"/></g>
-<g class="dn" data-i="10"><line x1="107.9" y1="122.6" x2="107.9" y2="162.0"/><rect x="105.2" y="128.4" width="5.5" height="25.7"/></g>
-<g class="dn" data-i="11"><line x1="116.9" y1="151.0" x2="116.9" y2="182.6"/><rect x="114.1" y="154.0" width="5.5" height="26.6"/></g>
-<g class="dn" data-i="12"><line x1="125.8" y1="187.6" x2="125.8" y2="210.1"/><rect x="123.1" y="193.9" width="5.5" height="9.4"/></g>
-<g class="up" data-i="13"><line x1="134.8" y1="182.6" x2="134.8" y2="214.9"/><rect x="132.0" y="188.0" width="5.5" height="19.9"/></g>
-<g class="up" data-i="14"><line x1="143.7" y1="157.1" x2="143.7" y2="189.8"/><rect x="141.0" y="158.5" width="5.5" height="29.5"/></g>
-<g class="up" data-i="15"><line x1="152.7" y1="132.7" x2="152.7" y2="163.2"/><rect x="149.9" y="140.8" width="5.5" height="17.7"/></g>
-<g class="dn" data-i="16"><line x1="161.6" y1="132.1" x2="161.6" y2="179.0"/><rect x="158.9" y="140.8" width="5.5" height="36.9"/></g>
-<g class="dn" data-i="17"><line x1="170.6" y1="193.9" x2="170.6" y2="237.5"/><rect x="167.8" y="197.0" width="5.5" height="9.4"/></g>
-<g class="up" data-i="18"><line x1="179.5" y1="181.4" x2="179.5" y2="212.6"/><rect x="176.7" y="184.5" width="5.5" height="21.8"/></g>
-<line class="ar r" x1="170.6" y1="259.5" x2="170.6" y2="242.5"/>
-<text class="nt r" x="170.6" y="273.5" text-anchor="middle">Sweep</text></svg></div><div class="st-pic" data-s="2"><svg class="chs" viewBox="0 0 420 300" role="img" aria-label="How a trade works" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="300"/><g class="meta" data-x0="14.00" data-w="351.00" data-n="34" data-y0="22.00" data-h="252.00" data-lo="97.9306" data-hi="106.0097"></g>
-<rect class="zone r" x="199.8" y="184.5" width="165.2" height="62.4"/>
-<line class="ln k" x1="199.8" y1="184.5" x2="365.0" y2="184.5" stroke-dasharray="7 5"/>
-<text class="ll k" x="371.0" y="188.5">Entry</text>
-<line class="ln r" x1="199.8" y1="246.9" x2="365.0" y2="246.9" stroke-dasharray="7 5"/>
-<text class="ll r" x="371.0" y="250.9">Stop</text>
-<g class="dn" data-i="0"><line x1="19.2" y1="96.9" x2="19.2" y2="119.3"/><rect x="16.0" y="101.3" width="6.4" height="14.6"/></g>
-<g class="dn" data-i="1"><line x1="29.5" y1="105.0" x2="29.5" y2="142.0"/><rect x="26.3" y="115.9" width="6.4" height="18.9"/></g>
-<g class="dn" data-i="2"><line x1="39.8" y1="131.1" x2="39.8" y2="153.3"/><rect x="36.6" y="134.8" width="6.4" height="15.7"/></g>
-<g class="dn" data-i="3"><line x1="50.1" y1="146.5" x2="50.1" y2="168.8"/><rect x="46.9" y="150.5" width="6.4" height="9.1"/></g>
-<g class="dn" data-i="4"><line x1="60.5" y1="155.3" x2="60.5" y2="171.8"/><rect x="57.3" y="159.5" width="6.4" height="7.0"/></g>
-<g class="dn" data-i="5"><line x1="70.8" y1="164.9" x2="70.8" y2="201.2"/><rect x="67.6" y="166.5" width="6.4" height="32.9"/></g>
-<g class="dn" data-i="6"><line x1="81.1" y1="184.5" x2="81.1" y2="209.5"/><rect x="77.9" y="190.7" width="6.4" height="9.4"/></g>
-<g class="up" data-i="7"><line x1="91.4" y1="163.7" x2="91.4" y2="210.0"/><rect x="88.2" y="173.0" width="6.4" height="33.4"/></g>
-<g class="up" data-i="8"><line x1="101.8" y1="154.1" x2="101.8" y2="175.8"/><rect x="98.5" y="162.1" width="6.4" height="10.8"/></g>
-<g class="up" data-i="9"><line x1="112.1" y1="120.4" x2="112.1" y2="164.6"/><rect x="108.9" y="128.4" width="6.4" height="33.8"/></g>
-<g class="dn" data-i="10"><line x1="122.4" y1="122.6" x2="122.4" y2="162.0"/><rect x="119.2" y="128.4" width="6.4" height="25.7"/></g>
-<g class="dn" data-i="11"><line x1="132.7" y1="151.0" x2="132.7" y2="182.6"/><rect x="129.5" y="154.0" width="6.4" height="26.6"/></g>
-<g class="dn" data-i="12"><line x1="143.0" y1="187.6" x2="143.0" y2="210.1"/><rect x="139.8" y="193.9" width="6.4" height="9.4"/></g>
-<g class="up" data-i="13"><line x1="153.4" y1="182.6" x2="153.4" y2="214.9"/><rect x="150.2" y="188.0" width="6.4" height="19.9"/></g>
-<g class="up" data-i="14"><line x1="163.7" y1="157.1" x2="163.7" y2="189.8"/><rect x="160.5" y="158.5" width="6.4" height="29.5"/></g>
-<g class="up" data-i="15"><line x1="174.0" y1="132.7" x2="174.0" y2="163.2"/><rect x="170.8" y="140.8" width="6.4" height="17.7"/></g>
-<g class="dn" data-i="16"><line x1="184.3" y1="132.1" x2="184.3" y2="179.0"/><rect x="181.1" y="140.8" width="6.4" height="36.9"/></g>
-<g class="dn" data-i="17"><line x1="194.7" y1="193.9" x2="194.7" y2="237.5"/><rect x="191.5" y="197.0" width="6.4" height="9.4"/></g>
-<g class="up" data-i="18"><line x1="205.0" y1="181.4" x2="205.0" y2="212.6"/><rect x="201.8" y="184.5" width="6.4" height="21.8"/></g>
-<g class="up" data-i="19"><line x1="215.3" y1="173.8" x2="215.3" y2="216.0"/><rect x="212.1" y="181.4" width="6.4" height="24.4"/></g>
-<g class="up" data-i="20"><line x1="225.6" y1="162.1" x2="225.6" y2="190.9"/><rect x="222.4" y="165.0" width="6.4" height="16.4"/></g></svg></div><div class="st-pic" data-s="3"><svg class="chs" viewBox="0 0 420 300" role="img" aria-label="How a trade works" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="300"/><g class="meta" data-x0="14.00" data-w="312.00" data-n="34" data-y0="22.00" data-h="252.00" data-lo="97.9306" data-hi="106.0097"></g>
-<rect class="zone g" x="179.2" y="84.7" width="146.8" height="99.8"/>
-<line class="ln k" x1="179.2" y1="184.5" x2="326.0" y2="184.5" stroke-dasharray="7 5"/>
-<text class="ll k" x="332.0" y="188.5">Entry</text>
-<line class="ln r" x1="179.2" y1="246.9" x2="326.0" y2="246.9" stroke-dasharray="7 5"/>
-<text class="ll r" x="332.0" y="250.9">Stop</text>
-<line class="ln g" x1="179.2" y1="84.7" x2="326.0" y2="84.7" stroke-dasharray="7 5"/>
-<text class="ll g" x="332.0" y="88.7">Target 1:2</text>
-<g class="dn" data-i="0"><line x1="18.6" y1="96.9" x2="18.6" y2="119.3"/><rect x="15.7" y="101.3" width="5.7" height="14.6"/></g>
-<g class="dn" data-i="1"><line x1="27.8" y1="105.0" x2="27.8" y2="142.0"/><rect x="24.9" y="115.9" width="5.7" height="18.9"/></g>
-<g class="dn" data-i="2"><line x1="36.9" y1="131.1" x2="36.9" y2="153.3"/><rect x="34.1" y="134.8" width="5.7" height="15.7"/></g>
-<g class="dn" data-i="3"><line x1="46.1" y1="146.5" x2="46.1" y2="168.8"/><rect x="43.3" y="150.5" width="5.7" height="9.1"/></g>
-<g class="dn" data-i="4"><line x1="55.3" y1="155.3" x2="55.3" y2="171.8"/><rect x="52.4" y="159.5" width="5.7" height="7.0"/></g>
-<g class="dn" data-i="5"><line x1="64.5" y1="164.9" x2="64.5" y2="201.2"/><rect x="61.6" y="166.5" width="5.7" height="32.9"/></g>
-<g class="dn" data-i="6"><line x1="73.6" y1="184.5" x2="73.6" y2="209.5"/><rect x="70.8" y="190.7" width="5.7" height="9.4"/></g>
-<g class="up" data-i="7"><line x1="82.8" y1="163.7" x2="82.8" y2="210.0"/><rect x="80.0" y="173.0" width="5.7" height="33.4"/></g>
-<g class="up" data-i="8"><line x1="92.0" y1="154.1" x2="92.0" y2="175.8"/><rect x="89.2" y="162.1" width="5.7" height="10.8"/></g>
-<g class="up" data-i="9"><line x1="101.2" y1="120.4" x2="101.2" y2="164.6"/><rect x="98.3" y="128.4" width="5.7" height="33.8"/></g>
-<g class="dn" data-i="10"><line x1="110.4" y1="122.6" x2="110.4" y2="162.0"/><rect x="107.5" y="128.4" width="5.7" height="25.7"/></g>
-<g class="dn" data-i="11"><line x1="119.5" y1="151.0" x2="119.5" y2="182.6"/><rect x="116.7" y="154.0" width="5.7" height="26.6"/></g>
-<g class="dn" data-i="12"><line x1="128.7" y1="187.6" x2="128.7" y2="210.1"/><rect x="125.9" y="193.9" width="5.7" height="9.4"/></g>
-<g class="up" data-i="13"><line x1="137.9" y1="182.6" x2="137.9" y2="214.9"/><rect x="135.0" y="188.0" width="5.7" height="19.9"/></g>
-<g class="up" data-i="14"><line x1="147.1" y1="157.1" x2="147.1" y2="189.8"/><rect x="144.2" y="158.5" width="5.7" height="29.5"/></g>
-<g class="up" data-i="15"><line x1="156.2" y1="132.7" x2="156.2" y2="163.2"/><rect x="153.4" y="140.8" width="5.7" height="17.7"/></g>
-<g class="dn" data-i="16"><line x1="165.4" y1="132.1" x2="165.4" y2="179.0"/><rect x="162.6" y="140.8" width="5.7" height="36.9"/></g>
-<g class="dn" data-i="17"><line x1="174.6" y1="193.9" x2="174.6" y2="237.5"/><rect x="171.7" y="197.0" width="5.7" height="9.4"/></g>
-<g class="up" data-i="18"><line x1="183.8" y1="181.4" x2="183.8" y2="212.6"/><rect x="180.9" y="184.5" width="5.7" height="21.8"/></g>
-<g class="up" data-i="19"><line x1="192.9" y1="173.8" x2="192.9" y2="216.0"/><rect x="190.1" y="181.4" width="5.7" height="24.4"/></g>
-<g class="up" data-i="20"><line x1="202.1" y1="162.1" x2="202.1" y2="190.9"/><rect x="199.3" y="165.0" width="5.7" height="16.4"/></g>
-<g class="up" data-i="21"><line x1="211.3" y1="151.1" x2="211.3" y2="166.3"/><rect x="208.4" y="161.4" width="5.7" height="3.6"/></g>
-<g class="up" data-i="22"><line x1="220.5" y1="134.1" x2="220.5" y2="172.3"/><rect x="217.6" y="144.8" width="5.7" height="16.6"/></g>
-<g class="up" data-i="23"><line x1="229.6" y1="126.5" x2="229.6" y2="148.5"/><rect x="226.8" y="134.6" width="5.7" height="10.2"/></g>
-<g class="dn" data-i="24"><line x1="238.8" y1="124.1" x2="238.8" y2="148.5"/><rect x="236.0" y="134.6" width="5.7" height="11.2"/></g>
-<g class="dn" data-i="25"><line x1="248.0" y1="135.4" x2="248.0" y2="162.6"/><rect x="245.2" y="145.8" width="5.7" height="11.5"/></g>
-<g class="dn" data-i="26"><line x1="257.2" y1="147.9" x2="257.2" y2="168.8"/><rect x="254.3" y="157.4" width="5.7" height="2.2"/></g>
-<g class="up" data-i="27"><line x1="266.4" y1="140.8" x2="266.4" y2="161.8"/><rect x="263.5" y="151.2" width="5.7" height="8.4"/></g>
-<g class="up" data-i="28"><line x1="275.5" y1="122.6" x2="275.5" y2="154.9"/><rect x="272.7" y="126.2" width="5.7" height="25.0"/></g>
-<g class="up" data-i="29"><line x1="284.7" y1="109.9" x2="284.7" y2="129.5"/><rect x="281.9" y="113.4" width="5.7" height="12.8"/></g>
-<g class="up" data-i="30"><line x1="293.9" y1="80.9" x2="293.9" y2="117.1"/><rect x="291.0" y="91.1" width="5.7" height="22.3"/></g>
-<g class="up" data-i="31"><line x1="303.1" y1="71.0" x2="303.1" y2="98.3"/><rect x="300.2" y="78.3" width="5.7" height="12.8"/></g>
-<g class="up" data-i="32"><line x1="312.2" y1="59.4" x2="312.2" y2="79.5"/><rect x="309.4" y="66.0" width="5.7" height="12.3"/></g>
-<g class="dn" data-i="33"><line x1="321.4" y1="60.3" x2="321.4" y2="79.1"/><rect x="318.6" y="66.0" width="5.7" height="6.2"/></g>
-<line class="ar g" x1="312.2" y1="38.4" x2="312.2" y2="54.4"/>
-<text class="nt g" x="312.2" y="33.4" text-anchor="end">Target hit</text></svg></div></div></div>
-      <ol class="st-steps"><li class="st-step" data-s="0"><span class="st-n">1</span><h3>Find where the orders are</h3><p>Two lows at the same price. Lots of traders put their stop losses just below them. That pile of orders is called liquidity.</p></li><li class="st-step" data-s="1"><span class="st-n">2</span><h3>Wait for the sweep</h3><p>Price pokes below the lows, triggers those stops, then snaps straight back. The trap has been sprung, and you didn't fall in it.</p></li><li class="st-step" data-s="2"><span class="st-n">3</span><h3>Plan the trade before you click</h3><p>Entry once price is back above the lows. Stop below the sweep, where the idea is clearly wrong. You know your risk before you start.</p></li><li class="st-step" data-s="3"><span class="st-n">4</span><h3>Let it work</h3><p>Target at twice the risk. Win this one, and you can lose the next one and still be ahead. That's the whole game: plan, risk, patience.</p></li></ol>
-    </div>
-    <div class="go"><a class="pill" href="/learn/liquidity" data-goatcounter-click="nh-story-lesson">Learn this in the course</a><a class="more" href="/replay">Practise in the replay simulator</a></div>
-  </section>
-<!-- story:end -->
-
-  <!-- 2. TRY SOMETHING: the three quickest things to try, as tabs (was three full-screen sections) -->
-  <section class="alt ah-try">
-    <p class="k">Try something in 10 seconds</p>
-    <h2>Pick one. No&nbsp;sign&#8209;up.</h2>
-    <div class="ah-tabs" role="tablist" aria-label="Things to try">
-      <button type="button" role="tab" id="tt-risk" aria-controls="tp-risk" aria-selected="true">Size a trade</button>
-      <button type="button" role="tab" id="tt-clash" aria-controls="tp-clash" aria-selected="false" tabindex="-1">Daily chart game</button>
-      <button type="button" role="tab" id="tt-quiz" aria-controls="tp-quiz" aria-selected="false" tabindex="-1">Trader quiz</button>
-    </div>
-    <div class="ah-panel" role="tabpanel" id="tp-risk" aria-labelledby="tt-risk">
-      <p class="lead"><b>Know your size before you click.</b> Pick your market, type your stop, and see exactly how big to trade. Forex, gold, stocks, crypto and futures.</p>
-      <div class="go"><a class="pill" href="/risk">Work out my size</a><a class="more" href="/learn/position-sizing">Why risk comes first</a></div>
-      <a class="shot" href="/risk" aria-label="Open the risk calculator"><img src="/images/tools/shots/risk.webp?v=4" alt="The risk calculator showing a trade size" width="960" height="600" loading="lazy" decoding="async"></a>
-    </div>
-    <div class="ah-panel" role="tabpanel" id="tp-clash" aria-labelledby="tt-clash" hidden>
-      <p class="lead"><b>One chart. One call. Every day.</b> Twenty real candles are hidden. Higher or lower? Keep your streak and climb the weekly leaderboard.</p>
-      <div class="go"><a class="pill" href="/clash">Play today's chart</a><a class="more" href="/clash#lb">See the leaderboard</a></div>
-      <a class="shot" href="/clash" aria-label="Play Candle Clash"><img src="/images/tools/shots/clash.webp?v=4" alt="Candle Clash: a real NQ chart with the last candles hidden" width="960" height="600" loading="lazy" decoding="async"></a>
-    </div>
-    <div class="ah-panel" role="tabpanel" id="tp-quiz" aria-labelledby="tt-quiz" hidden>
-      <p class="lead"><b>What kind of trader are you?</b> Scalper, day trader, swing trader or position trader. Find the style that fits your life, and where to start.</p>
-      <div class="go"><a class="pill" href="/quiz" data-goatcounter-click="nh-quiz">Take the quiz</a></div>
-      <a class="shot" href="/quiz" aria-label="Take the quiz"><img src="/images/tools/shots/quiz.webp?v=1" alt="The trader style quiz" width="960" height="600" loading="lazy" decoding="async"></a>
-    </div>
-  </section>
-  <script>
-  (function () {
-    var tabs = [].slice.call(document.querySelectorAll(".ah-tabs [role=tab]"));
-    function pick(t, focus) {
-      tabs.forEach(function (x) {
-        var on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
-        document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
-      });
-      if (focus) t.focus();
-      try { window.goatcounter && goatcounter.count({ path: "home-try-" + t.id.slice(3), event: true }); } catch (e) {}
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { pick(t); });
-      t.addEventListener("keydown", function (e) {
-        var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-        if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
-      });
-    });
-  })();
-  </script>
-
-  <!-- 4. TILE GRID: everything else, one job per tile -->
+  <!-- 3. COMMUNITY -->
   <div class="ah-grid">
-    <p class="ah-row-h">More free tools <span>Swipe ›</span></p>
-    <div class="ah-row">
-    <div class="ah-tile">
-      <p class="k">Free course</p>
-      <h3>Trading Made Simple.</h3>
-      <p>55 short lessons and 9 level tests, from your first candle to your own plan.</p>
-      <div class="go"><a class="pill" href="/learn/">Start lesson 1</a><a class="more" href="/learn/">See all levels</a></div>
-      <a class="pic" href="/learn/"><img src="/images/tools/shots/learn.webp?v=4" alt="The free course page" width="960" height="600" loading="lazy" decoding="async"></a>
-    </div>
-    <div class="ah-tile">
-      <p class="k">Today</p>
-      <h3>What moves the market today.</h3>
-      <p>Big news, open markets and today's lesson on one page.</p>
-      <div class="go"><a class="pill" href="/today">Open Today</a><a class="more" href="/calendar">News calendar</a></div>
-      <a class="pic" href="/today"><img src="/images/tools/shots/today.webp?v=4" alt="The Today page" width="960" height="600" loading="lazy" decoding="async"></a>
-    </div>
-    <div class="ah-tile">
-      <p class="k">Journal</p>
-      <h3>See what actually works.</h3>
-      <p>Log a trade in a few taps. Your stats build themselves.</p>
-      <div class="go"><a class="pill" href="/journal">Log a trade</a></div>
-      <a class="pic" href="/journal"><img src="/images/tools/shots/journal.webp?v=4" alt="The trade journal with stats" width="960" height="600" loading="lazy" decoding="async"></a>
-    </div>
-    <div class="ah-tile">
-      <p class="k">Replay</p>
-      <h3>Practise on real charts.</h3>
-      <p>Play old sessions candle by candle. No money at risk.</p>
-      <div class="go"><a class="pill" href="/replay">Start a replay</a></div>
-      <a class="pic" href="/replay"><img src="/images/tools/shots/replay.webp?v=4" alt="The replay simulator" width="960" height="600" loading="lazy" decoding="async"></a>
-    </div>
-    </div>
     <div class="ah-tile wide dc">
       <p class="k">BX Trading Floor · free Discord</p>
       <p class="big"><span data-dc="members">660+</span> traders</p>
