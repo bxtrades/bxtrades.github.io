@@ -7,7 +7,7 @@ const CORE = [
   "/", "/tracker", "/prop-calculator", "/journal",
   "/sessions", "/calendar", "/calendar.css?v=32", "/calendar.js?v=29", "/data/us-calendar.json", "/glossary", "/cheatsheet", "/links", "/privacy", "/terms", "/404.html",
   "/videos", "/backtests", "/today", "/learn/", "/risk", "/pages.css?v=28", "/learn.js?v=9", "/today.js?v=3", "/risk.js?v=4", "/data/course.json", "/tools", "/community", "/replay",
-  "/style.css?v=41", "/site-extras.css?v=52", "/site-extras.js?v=62", "/extras-learn.js?v=2", "/desk-hero.css?v=36", "/images/desk-still-m.webp", "/tools.css?v=3", "/script.js?v=36", "/share.js", "/manifest.webmanifest",
+  "/style.css?v=41", "/site-extras.css?v=52", "/site-extras.js?v=63", "/extras-learn.js?v=2", "/desk-hero.css?v=36", "/images/desk-still-m.webp", "/tools.css?v=3", "/script.js?v=36", "/share.js", "/manifest.webmanifest",
   "/images/icon-192.png", "/images/apple-touch-icon.png"
 ];
 
