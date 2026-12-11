@@ -72,7 +72,7 @@ Updated Dec 2026 (spring clean): Boris asked for smooth animations and transitio
 
 Based on GoatCounter: most visitors come from TikTok on phones, and the pages people actually open are the cheat sheet, Candle Clash and the course.
 
-- **Top bar: six links on every page:** Free course, Cheat sheet, Candle Clash, News, Tools, Discord (plus Home on phones only). The Explore mega menu was removed. Everything else lives on `/tools` and in the footer site map. The nav markup is in every static page and in `NAV` in `_build/shell.py`, so change both.
+- **Top bar on every page:** Home, Free course, Cheat sheet, Candle Clash, News, Tools, Discord. Boris wanted Home kept visible on computers too, so there is always an obvious way back. The Explore mega menu was removed. Everything else lives on `/tools` and in the footer site map. The nav markup is in every static page and in `NAV` in `_build/shell.py`, so change both.
 - **Phone menu:** the same links as a big serif list. The button reads Menu/Close.
 - **New visitors:** the XP level chip is hidden until they have some XP. Sign in is a quiet outline button, so each page's yellow button is the one thing to press.
 - **Homepage:** hero (one yellow button to the cheat sheet, one link to the course) → "Start here" (cheat sheet big, then Clash and the course) → one "Also free" row of chips → Discord → deal line → FAQ → footer. About 5.5 phone screens (was ~8.6). The "every market" line, the scroll-story and the "Try something" tabs were removed. `_build/story.py` no longer has markers to write into, so don't run it unless the story comes back.
