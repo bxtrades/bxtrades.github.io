@@ -486,7 +486,7 @@ body.br-app .topbar,body.br-app .tabbar,body.br-app footer,body.br-app .site-ft,
 .br-deck.play.room .br-res .br-why{margin-bottom:.4rem}
 .br-board{display:none}
 @media (min-width:900px){
-  .br-deck.play.room,.br-deck.play.room.duel{left:auto;right:20px;top:72px;bottom:20px;width:460px;overflow:auto;pointer-events:auto;animation:brSide .4s cubic-bezier(.2,.9,.25,1)}
+  .br-deck.play.room,.br-deck.play.room.duel{left:auto;right:max(20px,calc(50vw - 640px));top:72px;bottom:20px;width:540px;overflow:auto;pointer-events:auto;animation:brSide .4s cubic-bezier(.2,.9,.25,1)}
   .br-deck.play.room .br-deck-in{height:auto;display:block;padding:0 4px 8px}
   .br-deck.play.room .br-deck-in>*{width:auto}
   .br-deck.play.room .br-qwrap{display:block}

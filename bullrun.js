@@ -139,6 +139,9 @@
   // duel:  bull on the left, bear on the right, one giant candle between them.
   // pen:   a paddock where everyone's bull wanders while the room fills up. Tap to walk yours.
   var FLAGS = [[50000, "🐂", "Calf"], [58000, "🐃", "Bull"], [66000, "🏔️", "Summit"], [76000, "👑", "Raging Bull"]];
+  // live rooms on wide screens: the question panel (540px) sits in from the right edge on big screens; must match bullrun.css
+  function roomRight(vw) { return Math.max(20, vw / 2 - 640); }
+  function roomSide(vw) { return 540 + roomRight(vw) + 20; }
   function World(el, mode, opts) {
     opts = opts || {};
     el.innerHTML = '<div class="bw bw-' + mode + '"><div class="bw-sky"></div><div class="bw-back" aria-hidden="true"><svg></svg></div><div class="bw-cam"><div class="bw-stars"></div><svg class="bw-mtn" aria-hidden="true"></svg><div class="bw-flags"></div><div class="bw-candles"></div><div class="bw-actors"></div><div class="bw-fx"></div><div class="bw-bear" aria-hidden="true">🐻</div></div>' +
@@ -152,7 +155,7 @@
     }
     function xOf(i) { return Math.max(56, uw * (.13 + .74 * i / 7)); }
     function size() {
-      vw = bw.clientWidth || window.innerWidth; vh = bw.clientHeight || window.innerHeight; th = vw >= 900 && !!opts.theatre; side = vw >= 900 && !opts.full && !th && !opts.mid ? 470 : 0; uw = vw - side; bw.style.setProperty("--side", side + "px");
+      vw = bw.clientWidth || window.innerWidth; vh = bw.clientHeight || window.innerHeight; th = vw >= 900 && !!opts.theatre; side = vw >= 900 && !opts.full && !th && !opts.mid ? (opts.room ? roomSide(vw) : 470) : 0; uw = vw - side; bw.style.setProperty("--side", side + "px");
       Hw = mode === "climb" ? Math.max(vh * 2.6, 1500) : vh;
       cam.style.height = Hw + "px"; skyEl.style.backgroundSize = "100% " + Hw + "px"; if (mode !== "climb") { skyEl.style.backgroundPosition = "0 0"; back.style.display = "none"; }
       if (mode === "climb") { drawMtn(); drawFlags(); redrawCandles(); } else if (mode === "pen") drawRange();
@@ -454,7 +457,7 @@
     if (world && world.destroy) world.destroy();
     if (deckClass !== "home" && typeof stopList === "function") stopList();
     root.innerHTML = '<div class="br-world" id="brWorld"></div><header class="br-top">' + top + "</header>" + (over ? '<div class="br-over">' + over + "</div>" : "") + '<section class="br-deck ' + (deckClass || "") + '" id="brDeck"><div class="br-deck-in">' + deck + "</div></section>";
-    world = World($("#brWorld"), mode, { full: deckClass === "home", theatre: /\bplay\b/.test(deckClass || "") && !/\broom\b/.test(deckClass || ""), mid: deckClass === "lobby" });
+    world = World($("#brWorld"), mode, { full: deckClass === "home", theatre: /\bplay\b/.test(deckClass || "") && !/\broom\b/.test(deckClass || ""), mid: deckClass === "lobby", room: /\broom\b/.test(deckClass || "") });
     if (deckClass === "lobby") { var ov = root.querySelector(".br-over"); if (ov) ov.classList.add("room"); }
     var mb = $("#brMute"); if (mb) mb.addEventListener("click", function () { muted = !muted; mb.textContent = muted ? "🔇" : "🔊"; try { localStorage.setItem("bxt-br-mute", muted ? "1" : "0"); } catch (e) {} });
     return world;
