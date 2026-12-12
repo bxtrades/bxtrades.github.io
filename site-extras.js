@@ -179,7 +179,7 @@
 })();
 
 // Optional accounts (sign in to save progress across devices): see /account.js.
-(function () { var s = document.createElement("script"); s.src = "/account.js?v=10"; s.defer = true; document.head.appendChild(s); })();
+(function () { var s = document.createElement("script"); s.src = "/account.js?v=11"; s.defer = true; document.head.appendChild(s); })();
 
 // Result numbers roll to their new value when you change an input (risk calculator, eval simulator),
 // so you can feel the result change. Always ends on the exact text the tool wrote.
@@ -284,7 +284,7 @@
   });
 })();
 
-// ----- Phone tab bar: Home, Tools, Learn, Clash, Discord, always one tap away (phones only, not on /links) -----
+// ----- Phone tab bar: Home, Tools, Learn, Bull Run, Discord, always one tap away (phones only, not on /links) -----
 (function () {
   var path = location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/") || "/";
   if (path === "/links" || !document.querySelector(".topbar")) return;
@@ -292,14 +292,14 @@
     home: '<path d="M4 11 12 4l8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
     tools: '<rect x="4" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>',
     learn: '<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/>',
-    clash: '<path d="M8 3v3M8 17v4M16 5v3M16 15v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="5.5" y="6" width="5" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="8" width="5" height="7" rx="1" fill="currentColor"/>',
+    bullrun: '<path d="M3 20l6.5-11 4 6 2.5-3.5L21 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 6.5c1-1.6 3-1.6 4 0M14 4.5l1.5 1.5L17 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',
     discord: '<path d="M18.6 5.6A15 15 0 0 0 14.9 4.5l-.5 1a13.8 13.8 0 0 0-4.8 0l-.5-1a15 15 0 0 0-3.7 1.1C3.1 9.2 2.5 12.7 2.8 16.2a15 15 0 0 0 4.6 2.3l1-1.6a9.8 9.8 0 0 1-1.6-.8l.4-.3a10.7 10.7 0 0 0 9.4 0l.4.3c-.5.3-1 .6-1.6.8l1 1.6a15 15 0 0 0 4.6-2.3c.4-4-.7-7.5-2.4-10.6zM9.3 14c-.9 0-1.7-.8-1.7-1.9s.7-1.9 1.7-1.9 1.7.9 1.7 1.9-.8 1.9-1.7 1.9zm5.4 0c-.9 0-1.7-.8-1.7-1.9s.7-1.9 1.7-1.9 1.7.9 1.7 1.9-.8 1.9-1.7 1.9z" fill="currentColor"/>'
   };
   var TABS = [
     ["home", "Home", "/", function (p) { return p === "/"; }],
     ["tools", "Tools", "/tools", function (p) { return /^\/(tools|risk|today|calendar|sessions|replay|journal|tracker|prop-calculator|simulator|backtests|cheatsheet)$/.test(p); }],
     ["learn", "Learn", "/learn/", function (p) { return p.indexOf("/learn") === 0 || p === "/glossary" || p === "/videos"; }],
-    ["clash", "Clash", "/clash", function (p) { return p === "/clash"; }],
+    ["bullrun", "Bull Run", "/bullrun", function (p) { return p === "/bullrun"; }],
     ["discord", "Discord", "https://discord.gg/6UCdDEGptX", function (p) { return p === "/community"; }]
   ];
   var nav = document.createElement("nav");
@@ -407,7 +407,7 @@
     var next = LEVELS[s.lv + 1], base = LEVELS[s.lv][0], pc = next ? Math.round(100 * (s.xp - base) / (next[0] - base)) : 100;
     chip.innerHTML = '<span class="xp-lv">Lv ' + (s.lv + 1) + '</span><span class="xp-pts">' + s.xp + ' XP</span><i style="width:' + pc + '%"></i>';
     chip.setAttribute("aria-label", "Level " + (s.lv + 1) + ", " + s.xp + " XP. Open your progress");
-    // New visitors (0 XP) don't see the level chip: it appears as a small reward after their first lesson, Clash day or quiz.
+    // New visitors (0 XP) don't see the level chip: it appears as a small reward after their first lesson, Bull Run day or quiz.
     chip.hidden = s.xp === 0;
   }
   function nextStep(s) {

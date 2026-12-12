@@ -430,7 +430,7 @@
     // Only worth saying once there's something to save (spring clean, Dec 2026): brand-new visitors see a calm page
     try { if (!window.BXXP || BXXP.compute().xp === 0) return; } catch (e) { return; }
     var h = document.createElement("div"); h.className = "ac-hint-pop"; h.setAttribute("role", "status");
-    h.innerHTML = '<b>Free account</b>Saves your journal, Clash streak and course progress, so they\'re on your phone and computer.<button type="button" aria-label="Close">×</button>';
+    h.innerHTML = '<b>Free account</b>Saves your journal and course progress, so they\'re on your phone and computer.<button type="button" aria-label="Close">×</button>';
     document.body.appendChild(h);
     function place() { var r = btn.getBoundingClientRect(); h.style.top = (r.bottom + window.scrollY + 10) + "px"; h.style.left = Math.max(12, Math.min(window.innerWidth - h.offsetWidth - 12, r.left + r.width / 2 - h.offsetWidth / 2)) + "px"; h.style.setProperty("--ax", (r.left + r.width / 2 - parseFloat(h.style.left)) + "px"); }
     place(); lsSet("bxt-ac-hint", "x");
