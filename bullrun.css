@@ -524,4 +524,9 @@ body.br-app .topbar,body.br-app .tabbar,body.br-app footer,body.br-app .site-ft,
 .br-who .ww{flex:1;min-width:0;color:var(--body-ink);text-align:right}
 .br-sp{font:600 .8rem var(--mono);color:var(--muted);margin-left:.3rem;white-space:nowrap}
 @keyframes ecPop{from{opacity:0;transform:scale(.92) translateY(14px)}}
+.br-first{margin:.4rem auto .1rem;max-width:30rem;text-align:center;font:800 .95rem var(--sans);color:#8a5a00;background:linear-gradient(90deg,#fff1c7,#ffe39a);border:1px solid #e9c56a;border-radius:999px;padding:.35rem .8rem;animation:brPopIn .4s}
+[data-theme="dark"] .br-first{color:#ffe39a;background:linear-gradient(90deg,#4a3a12,#5a4410);border-color:#8a6a20}
+.br-wager{grid-template-columns:1fr 1fr!important}
+.br-wager .br-o{justify-content:flex-start;font-weight:700}
+.br-wager .br-o:last-child{background:linear-gradient(135deg,color-mix(in srgb,#ff8a00 18%,var(--paper)),color-mix(in srgb,#ff3d6e 14%,var(--paper)))}
 @media (prefers-reduced-motion:reduce){.br *,.br *::before,.br *::after{animation:none!important;transition:none!important}}
