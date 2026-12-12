@@ -99,7 +99,7 @@
   if (toolsLink) {
     var shot = function (n) { return '<img src="/images/tools/shots/' + n + '.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async">'; };
     var FEAT = [["/risk", "risk", "Risk calculator", "How big to trade, any market"], ["/today", "today", "Today", "What's happening today"], ["/calendar", "calendar", "News calendar", "Big news, in your time"]];
-    var REST = [["/journal", "Trade journal", "See what works"], ["/replay", "Replay simulator", "Practise on old charts"], ["/sessions", "Session clock", "What's open now"], ["/clash", "Candle Clash", "Higher or lower?"], ["/tracker", "Eval tracker", "Prop firm evals"], ["/learn/", "Free course", "Lessons, charts and quizzes"]];
+    var REST = [["/journal", "Trade journal", "See what works"], ["/replay", "Replay simulator", "Practise on old charts"], ["/sessions", "Session clock", "What's open now"], ["/bullrun", "Bull Run", "The trading quiz game"], ["/tracker", "Eval tracker", "Prop firm evals"], ["/learn/", "Free course", "Lessons, charts and quizzes"]];
     caretFor(toolsLink);
     var toolsMenu = makeMenu(toolsLink, "mega-tools",
       '<div class="mt-feat">' + FEAT.map(function (f) {
@@ -179,7 +179,7 @@
 })();
 
 // Optional accounts (sign in to save progress across devices): see /account.js.
-(function () { var s = document.createElement("script"); s.src = "/account.js?v=9"; s.defer = true; document.head.appendChild(s); })();
+(function () { var s = document.createElement("script"); s.src = "/account.js?v=10"; s.defer = true; document.head.appendChild(s); })();
 
 // Result numbers roll to their new value when you change an input (risk calculator, eval simulator),
 // so you can feel the result change. Always ends on the exact text the tool wrote.
@@ -320,7 +320,7 @@
     risk: ["Risk calculator", "Size your trade from your stop."],
     journal: ["Trade journal", "Log the trade and watch your stats build."],
     replay: ["Replay simulator", "Practise the setup on real past charts."],
-    clash: ["Candle Clash", "Today's chart: higher or lower?"],
+    bullrun: ["Bull Run", "Today's Daily Charge or a 60-second Blitz."],
     today: ["Today", "What moves the market today."],
     calendar: ["News calendar", "Check when the big news hits."],
     sessions: ["Session clock", "Which markets are open right now."],
@@ -360,7 +360,8 @@
     [800, "Planner"], [1200, "Disciplined"], [1700, "Consistent"], [2300, "Funded-ready"], [3000, "Pro mindset"]];
   function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
-  function todayKey() { var p = {}; new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; }); return p.year + "-" + p.month + "-" + p.day; }  // UK date, same as Candle Clash
+  function todayKey() { var p = {}; new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; }); return p.year + "-" + p.month + "-" + p.day; }  // UK date, same as Bull Run
+  function brDay() { var a = todayKey().split("-").map(Number); return Math.round((Date.UTC(a[0], a[1] - 1, a[2]) - Date.UTC(2026, 11, 12)) / 864e5) + 1; }  // Bull Run day number
 
   function compute() {
     var course = (get("bxt-course-v1", {}) || {}).done || {};
@@ -377,8 +378,8 @@
     var rows = [
       ["Lessons finished", lessons, lessons * 30, "30 each"],
       ["Bull Run days played", fdays, fdays * 15 + fup * 10, "15 a day, +10 if you finish up"],
-      ["Candle Clash days played", days, days * 15 + right * 10, "15 a day, +10 if right"],
-      ["Clash practice rounds", Math.min(prac, 50), Math.min(prac, 50) * 2, "2 each, up to 50"],
+      ["Candle Clash days (old game)", days, days * 15 + right * 10, "15 a day, +10 if right"],
+      ["Clash practice rounds (old game)", Math.min(prac, 50), Math.min(prac, 50) * 2, "2 each, up to 50"],
       ["Trades in your journal", Math.min(journal.length, 100), Math.min(journal.length, 100) * 5, "5 each, up to 100"],
       ["Trader style quiz", get("bxt-trader-type", null) ? 1 : 0, get("bxt-trader-type", null) ? 20 : 0, "20 once"],
       ["Level tests passed", tests, tests * 50, "50 each"],
@@ -388,7 +389,7 @@
     ];
     var xp = rows.reduce(function (s, r) { return s + r[2]; }, 0), lv = 0;
     while (lv + 1 < LEVELS.length && xp >= LEVELS[lv + 1][0]) lv++;
-    return { xp: xp, lv: lv, rows: rows, playedToday: !!daily[todayKey()], course: course, quiz: !!get("bxt-trader-type", null), journal: journal.length, due: due, plan: planDone };
+    return { xp: xp, lv: lv, rows: rows, playedToday: !!fl[brDay()], course: course, quiz: !!get("bxt-trader-type", null), journal: journal.length, due: due, plan: planDone };
   }
 
   window.BXXP = { compute: compute, levels: LEVELS };
@@ -410,7 +411,7 @@
     chip.hidden = s.xp === 0;
   }
   function nextStep(s) {
-    if (!s.playedToday) return ["/clash", "Play today's Candle Clash", "+15 XP, +10 more if you're right"];
+    if (!s.playedToday) return ["/bullrun", "Play today's Bull Run", "+15 XP, +10 more if you finish up"];
     if (s.due) return ["/review", "Review " + s.due + " mistake" + (s.due === 1 ? "" : "s"), "+5 XP for each one you master"];
     if (lessons) {
       var tt = (get("bxt-trader-type", {}) || {}).t, path = window.BX_PATHS && BX_PATHS[tt], T = {};
@@ -470,7 +471,7 @@
   }
   checkUp();
   // Update straight away when a tool saves progress on this page, or another tab does
-  var WATCH = ["bxt-course-v1", "daily-direction-v1", "bxt-journal-v1", "bxt-trader-type", "bxt-tests-v1", "bxt-review-v1", "bxt-plan-v1", "bxt-mastery-v1", "bxt-saved-v1", "bxt-market"], timer = null;
+  var WATCH = ["bxt-course-v1", "daily-direction-v1", "bxt-floor-v1", "bxt-journal-v1", "bxt-trader-type", "bxt-tests-v1", "bxt-review-v1", "bxt-plan-v1", "bxt-mastery-v1", "bxt-saved-v1", "bxt-market"], timer = null;
   var rawSet = Storage.prototype.setItem;
   Storage.prototype.setItem = function (k, v) { rawSet.apply(this, arguments); if (this === localStorage && WATCH.indexOf(k) > -1) { clearTimeout(timer); timer = setTimeout(checkUp, 300); } };
   window.addEventListener("storage", function (e) { if (WATCH.indexOf(e.key) > -1) checkUp(); });
@@ -694,10 +695,11 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
 
   function summary() {
     var s = window.BXXP ? BXXP.compute() : { xp: 0, lv: 0, course: {}, due: 0, playedToday: false };
-    var clash = get("daily-direction-v1", {}) || {}, daily = clash.daily || {}, days = Object.keys(daily).sort();
-    var streak = 0, d = daily[ukDay(0)] ? 0 : 1;   // today not played yet still keeps yesterday's streak alive
-    while (daily[ukDay(-d - streak)]) streak++;
-    var right = days.filter(function (k) { return daily[k] && daily[k].correct; }).length;
+    // Bull Run (replaced Candle Clash in Dec 2026): days are keyed by day number
+    var fl = (get("bxt-floor-v1", {}) || {}).days || {}, days = Object.keys(fl).map(Number).sort(function (a, b) { return a - b; });
+    var streak = 0;
+    if (days.length) { var last = days[days.length - 1], ago = 0; try { var a = ukDay(0).split("-").map(Number); ago = Math.round((Date.UTC(a[0], a[1] - 1, a[2]) - Date.UTC(2026, 11, 12)) / 864e5) + 1 - last; } catch (e) {} if (ago <= 1) { while (fl[last - streak]) streak++; } }
+    var right = days.filter(function (k) { return fl[k] && fl[k].bal > 50000; }).length;
     var j = get("bxt-journal-v1", []); if (!Array.isArray(j)) j = [];
     var ms = window.BXMastery ? BXMastery.all() : {}, mc = [0, 0, 0, 0];
     Object.keys(ms).forEach(function (k) { if (k.charAt(0) !== "_" && ms[k] >= 0 && ms[k] <= 3) mc[ms[k]]++; });
@@ -738,7 +740,7 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
       sr.textContent = on ? " (" + label + ")" : "";
     }
     dot("/learn/", sum.due > 0, sum.due + " to review");
-    dot("/clash", sum.clashDays > 0 && !sum.playedToday, "today's chart not played");
+    dot("/bullrun", sum.clashDays > 0 && !sum.playedToday, "today's Daily Charge not played");
   }
   dots();
   document.addEventListener("bx-xpchange", dots);
@@ -755,7 +757,7 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
         var tiles = [];
         if (nl) tiles.push(["/learn/" + nl[0], nl[2] ? "Your path" : "Carry on", nl[1], "Lesson"]);
         if (sum.due) tiles.push(["/review", "Review", sum.due + " mistake" + (sum.due === 1 ? "" : "s") + " due", "5 min"]);
-        tiles.push(["/clash", "Candle Clash", sum.playedToday ? "Played today ✓" : "Today's chart", sum.streak ? sum.streak + " day streak" : "30 seconds"]);
+        tiles.push(["/bullrun", "Bull Run", sum.playedToday ? "Played today ✓" : "Today's Daily Charge", sum.streak ? sum.streak + " day streak" : "2 minutes"]);
         if (sum.league.on || sum.league.xp) tiles.push(["/league", "Weekly league", sum.league.xp + " XP this week", sum.league.on ? "See the table" : "Join free"]);
         if (sum.journal.length) tiles.push(["/journal#stats", "Journal", sum.journal.length + " trade" + (sum.journal.length === 1 ? "" : "s"), "Your stats"]);
         box.innerHTML = '<div class="wb-head"><h2>Welcome back</h2><a href="/progress">My progress ›</a></div><div class="wb-row">' +
@@ -898,7 +900,7 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
     dt.appendChild(btn({ u: "/glossary#" + id, t: name, k: "Word" }, true));
   });
   // Tools: on each tool's tile, and on the tool's own page next to its title
-  var TOOLS = { "/journal": "Trade journal", "/risk": "Risk calculator", "/calendar": "News calendar", "/clash": "Candle Clash", "/replay": "Replay simulator",
+  var TOOLS = { "/journal": "Trade journal", "/risk": "Risk calculator", "/calendar": "News calendar", "/bullrun": "Bull Run", "/replay": "Replay simulator",
     "/plan": "Trading plan builder", "/sessions": "Session clock", "/tracker": "Eval tracker", "/prop-calculator": "Prop firm calculator", "/simulator": "Pass simulator",
     "/templates": "Free templates", "/cheatsheet": "Cheat sheet", "/today": "Today", "/review": "Review my mistakes", "/league": "Weekly league" };
   document.querySelectorAll(".tl li > a[href]").forEach(function (a) {

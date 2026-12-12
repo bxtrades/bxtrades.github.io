@@ -2,10 +2,10 @@
 Keeps the head, top bar and footer the same as the rest of the site."""
 import html, json
 
-V = {"style": 41, "extras_css": 53, "extras_js": 65, "script": 36, "pages_css": 28}
+V = {"style": 41, "extras_css": 53, "extras_js": 66, "script": 36, "pages_css": 28}
 
 NAV = [("/", "Home", "nav-home"), ("/learn/", "Free course", ""), ("/cheatsheet", "Cheat sheet", ""),
-       ("/clash", "Candle Clash", ""), ("/calendar", "News", ""), ("/tools", "Tools", ""),
+       ("/bullrun", "Bull Run", ""), ("/calendar", "News", ""), ("/tools", "Tools", ""),
        ("https://discord.gg/6UCdDEGptX", "Discord", "nav-dc")]
 
 
@@ -87,7 +87,7 @@ def page(path, title, desc, main, current="", og="og-home.jpg", crumbs=None, hea
       <div><h2>Plan a trade</h2><ul>
         <li><a href="/plan">Trading plan builder</a></li><li><a href="/risk">Risk calculator</a></li><li><a href="/today">Today</a></li><li><a href="/calendar">News calendar</a></li><li><a href="/sessions">Session clock</a></li></ul></div>
       <div><h2>Practise and review</h2><ul>
-        <li><a href="/replay">Replay simulator</a></li><li><a href="/clash">Candle Clash</a></li><li><a href="/playground">Playgrounds</a></li><li><a href="/journal">Trade journal</a></li><li><a href="/templates">Free templates</a></li><li><a href="/backtests">Backtests</a></li></ul></div>
+        <li><a href="/replay">Replay simulator</a></li><li><a href="/bullrun">Bull Run</a></li><li><a href="/playground">Playgrounds</a></li><li><a href="/journal">Trade journal</a></li><li><a href="/templates">Free templates</a></li><li><a href="/backtests">Backtests</a></li></ul></div>
       <div><h2>Learn</h2><ul>
         <li><a href="/learn/">Free course</a></li><li><a href="/progress">My progress</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/cheatsheet">Cheat sheet</a></li><li><a href="/videos">Videos</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
       <div><h2>Prop firms and more</h2><ul>

@@ -261,7 +261,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        scripts='<script src="/learn.js?v=9"></script><script src="/nl.js?v=1" defer></script>' + ('<script src="/playground.js?v=1" defer></script>' if le.get("play") else "")))
+        scripts='<script src="/learn.js?v=9"></script><script src="/nl.js?v=2" defer></script>' + ('<script src="/playground.js?v=1" defer></script>' if le.get("play") else "")))
 
 # Remove pages for lessons that no longer exist
 for f in os.listdir(os.path.join(ROOT, "learn")):

@@ -14,7 +14,7 @@ TODAY = '''  <main class="page td" id="today">
       <section class="td-card"><h2>News today</h2><div id="td-news"><p class="td-none">Loading…</p></div><a class="more" href="/calendar">Full news calendar →</a></section>
       <section class="td-card"><h2>Markets right now</h2><ul class="td-ss" id="td-sess"></ul><a class="more" href="/sessions">Session clock →</a></section>
       <section class="td-card"><h2 id="td-lesson-k">Today's lesson</h2><div id="td-lesson"></div><a class="more" href="/learn/">Free course →</a></section>
-      <section class="td-card"><h2>Today's game</h2><p class="td-none">One real chart. Will the next candles go higher or lower? Keep your streak going.</p><a class="more" href="/clash">Play Candle Clash →</a></section>
+      <section class="td-card"><h2>Today's game</h2><p class="td-none">Bull Run: today's 7-question Daily Charge, or a 60-second Blitz. Same questions for everyone.</p><a class="more" href="/bullrun">Play Bull Run →</a></section>
       <section class="td-card wide"><h2>Big news this week</h2><div id="td-week"></div><a class="more" href="/week-ahead">The full week ahead →</a></section>
       <section class="td-card wide"><h2>Before you trade</h2>
         <ol class="l-pts">
@@ -30,8 +30,8 @@ TODAY = '''  <main class="page td" id="today">
 
 open(os.path.join(ROOT, "today.html"), "w", encoding="utf-8").write(page(
     "/today", "Today's market brief | BXTrades",
-    "Your daily market brief: today's news in your time zone, which markets are open, a 2-minute lesson and the daily Candle Clash.",
-    TODAY, current="/today", crumbs=[("Home", "/"), ("Today", "/today")], scripts='<script src="/today.js?v=2"></script><script src="/nl.js?v=1" defer></script>'))
+    "Your daily market brief: today's news in your time zone, which markets are open, a 2-minute lesson and the daily Bull Run game.",
+    TODAY, current="/today", crumbs=[("Home", "/"), ("Today", "/today")], scripts='<script src="/today.js?v=2"></script><script src="/nl.js?v=2" defer></script>'))
 
 if os.path.exists(os.path.join(os.path.dirname(__file__), "risk_main.html")):
     open(os.path.join(ROOT, "risk.html"), "w", encoding="utf-8").write(page(

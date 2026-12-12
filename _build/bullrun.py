@@ -100,7 +100,7 @@ def build_page():
     head = '<link rel="stylesheet" href="/bullrun.css?v=9">\n  <link rel="preload" href="/data/bullrun/bank.json?v=4" as="fetch" crossorigin>'
     scripts = '<script src="/clash-config.js"></script>\n  <script src="/bullrun.js?v=13" defer></script>'
     html = shell.page("/bullrun", "Bull Run: the daily trading game | BXTrades",
-                      "Charge up the market and dodge the bears. 7 trading questions a day, plus live 1v1 duels and group races. Free, no sign-up.",
+                      "Charge up the market and dodge the bears. 7 trading questions a day, a 60-second Blitz, plus live 1v1 duels and group races. Free, no sign-up.",
                       main, current="", crumbs=[("Home", "/"), ("Bull Run", "/bullrun")], head_extra=head, scripts=scripts, body_class="subpage br-page")
     with open(os.path.join(ROOT, "bullrun.html"), "w") as f:
         f.write(html)

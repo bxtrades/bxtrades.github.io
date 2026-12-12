@@ -48,11 +48,11 @@ open(os.path.join(ROOT, "plan.html"), "w", encoding="utf-8").write(page(
 # Weekly league
 open(os.path.join(ROOT, "league.html"), "w", encoding="utf-8").write(page(
     "/league", "Weekly XP league | BXTrades",
-    "A free weekly leaderboard: earn XP from lessons, tests, Candle Clash and your journal, and see who tops the table before it resets on Monday.",
+    "A free weekly leaderboard: earn XP from lessons, tests, Bull Run and your journal, and see who tops the table before it resets on Monday.",
     wrap('''    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/community">Community</a></li><li aria-current="page">Weekly league</li></ol></nav>
     <p class="kicker">Free · resets every Monday</p>
     <h1 class="page-title">Weekly league</h1>
-    <p class="lead">Earn XP from lessons, tests, Candle Clash and your journal. Whoever has the most by Sunday night wins the week.</p>
+    <p class="lead">Earn XP from lessons, tests, Bull Run and your journal. Whoever has the most by Sunday night wins the week.</p>
     <div id="lg" aria-live="polite"></div>''', cls="lg"),
     current="/community", crumbs=[("Home", "/"), ("Community", "/community"), ("Weekly league", "/league")],
     scripts=f'<script src="/league.js?v={V["league"]}"></script>'))

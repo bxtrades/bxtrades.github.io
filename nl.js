@@ -28,7 +28,7 @@
     if (done) { box.innerHTML = '<h2 id="' + id + '-h">You\'re on the list ✓</h2><p>The week ahead lands in your inbox on Sundays once it starts.</p>'; return; }
     box.innerHTML =
       '<h2 id="' + id + '-h">The week ahead, every Sunday</h2>' +
-      "<p>The big news days in your time, one lesson and last week's Candle Clash results. Free, a 2-minute read. First one coming soon.</p>" +
+      "<p>The big news days in your time, one lesson and last week's Bull Run results. Free, a 2-minute read. First one coming soon.</p>" +
       '<form novalidate><label class="sr-only" for="' + id + '">Your email</label>' +
       '<input type="email" id="' + id + '" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required>' +
       '<span class="nl-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>' +

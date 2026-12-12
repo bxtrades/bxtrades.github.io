@@ -29,7 +29,7 @@
     }
     return '<div class="pg-card pg-wide"><div class="pg-ch"><h2>Your activity</h2><span>' + active + " active day" + (active === 1 ? "" : "s") + " in 6 months</span></div>" +
       '<div class="pg-grid-wrap"><div class="pg-months" style="grid-template-columns:repeat(' + col + ',1fr)">' + months + '</div><div class="pg-grid" style="grid-template-columns:repeat(' + col + ',1fr)">' + cells + "</div></div>" +
-      '<p class="pg-key">Lessons, Candle Clash, journal trades and reviews all count. <span><i class="a0"></i><i class="a1"></i><i class="a2"></i><i class="a3"></i> more</span></p></div>';
+      '<p class="pg-key">Lessons, Bull Run, journal trades and reviews all count. <span><i class="a0"></i><i class="a1"></i><i class="a2"></i><i class="a3"></i> more</span></p></div>';
   }
 
   function draw(nl) {
@@ -39,8 +39,8 @@
     var jw = sum.journal.filter(function (t) { return t.r > 0; }).length;
     var mastered = sum.mastery[3], total = (BXMe.count && BXMe.count.lessons) || 55, nTests = (BXMe.count && BXMe.count.levels) || 9;
     var steps = [];
-    if (sum.clashDays && !sum.playedToday) steps.push(["/clash", "Play today's chart", sum.streak ? "Keep your " + sum.streak + " day streak" : "30 seconds"]);
-    else if (!sum.clashDays) steps.push(["/clash", "Play your first Candle Clash", "One chart, higher or lower"]);
+    if (sum.clashDays && !sum.playedToday) steps.push(["/bullrun", "Play today's Bull Run", sum.streak ? "Keep your " + sum.streak + " day streak" : "2 minutes"]);
+    else if (!sum.clashDays) steps.push(["/bullrun", "Play your first Bull Run", "7 quick trading questions"]);
     if (sum.due) steps.push(["/review", "Review " + sum.due + " mistake" + (sum.due === 1 ? "" : "s"), "Back on the day they're due"]);
     if (nl) steps.push(["/learn/" + nl[0], (nl[2] ? "Your path: " : "Next lesson: ") + nl[1], "+30 XP when you pass its quiz"]);
     if (!sum.plan && sum.done >= 5) steps.push(["/plan", "Write your trading plan", "Takes 5 minutes"]);
@@ -54,7 +54,7 @@
       '<div class="pg-tiles">' +
         tile("/learn/", "Course", sum.done + "<small>/" + total + "</small>", "lessons done · " + mastered + " mastered") +
         tile("/learn/", "Level tests", sum.testsPassed + "<small>/" + nTests + "</small>", sum.testsPassed >= nTests ? "all passed" : "passed") +
-        tile("/clash", "Clash streak", sum.streak + "<small> day" + (sum.streak === 1 ? "" : "s") + "</small>", sum.clashDays ? Math.round(sum.clashRight / sum.clashDays * 100) + "% right over " + sum.clashDays + " day" + (sum.clashDays === 1 ? "" : "s") : "not played yet") +
+        tile("/bullrun", "Bull Run streak", sum.streak + "<small> day" + (sum.streak === 1 ? "" : "s") + "</small>", sum.clashDays ? Math.round(sum.clashRight / sum.clashDays * 100) + "% finished up over " + sum.clashDays + " day" + (sum.clashDays === 1 ? "" : "s") : "not played yet") +
         tile("/league", "This week", sum.league.xp + "<small> XP</small>", sum.league.on ? "in the weekly league" : "join the weekly league") +
         tile("/journal#stats", "Journal", sum.journal.length + "<small> trades</small>", sum.journal.length ? fmtR(jr) + " total · " + Math.round(jw / sum.journal.length * 100) + "% wins" : "log your first trade") +
         tile("/review", "Review pile", sum.due + "<small> due</small>", ((get("bxt-review-v1", {}) || {})._m || 0) + " mistakes mastered") +

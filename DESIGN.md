@@ -264,3 +264,6 @@ Boris felt Candle Clash was too much like gambling, so Bull Run is a skill-based
 **Phone:** play hides the site's top bar, tab bar and footer (`body.br-on`). The result of each answer slides up as a bottom sheet. Sound comes from a WebAudio synth (with a mute button), vibration is used on Android, and the manifest has a Bull Run shortcut.
 
 **XP:** 15 per day played, +10 if you finish above $50k (`site-extras.js` → `compute()`, still reading the `bxt-floor-v1` storage key).
+
+## Candle Clash → Bull Run (Dec 2026)
+Bull Run replaced Candle Clash everywhere it was promoted: top nav, footer, homepage cards and FAQ, Tools, Today, Community, course "try it" links, Progress, League and the XP chip. `/clash` and `/challenge` now redirect to `/bullrun`. The "played today" dot, the welcome-back tile and the streak on Progress now read Bull Run (`bxt-floor-v1`). Old Candle Clash XP still counts, labelled "(old game)". The Candle Clash code (clash.js, Supabase tables) is still in the repo history if it is ever wanted back. The Discord `/clash` command (Supabase Edge Function in `_build/discord-bot`) still shows Candle Clash.

@@ -26,7 +26,7 @@
       html += '<form class="lg-join" id="lg-join"><label for="lg-nick">Pick a nickname to join</label><div class="lg-row">' +
         '<input id="lg-nick" maxlength="24" autocomplete="nickname" required value="' + esc(nick()) + '" placeholder="e.g. NQ Sniper">' +
         '<button class="btn primary" type="submit">Join the league</button></div>' +
-        '<p class="lg-note">Free, no account. Only your nickname and this week\'s XP are shown. It\'s the same name as your Candle Clash one.</p><p class="lg-err" role="status"></p></form>';
+        '<p class="lg-note">Free, no account. Only your nickname and this week\'s XP are shown. It\'s the same name as your Bull Run one.</p><p class="lg-err" role="status"></p></form>';
     }
     html += '<h2 class="lg-h">This week</h2>';
     if (rows === null) html += '<p class="lg-empty">Loading the table…</p>';
@@ -37,7 +37,7 @@
     }).join("") + "</ol>";
     if (last.length) html += '<h2 class="lg-h">Last week\'s winners</h2><ol class="lg-tbl lg-last">' + last.map(function (r) { return "<li>" + medal(r.pos) + '<span class="lg-nick">' + esc(r.nick) + "</span><b>" + r.xp + " XP</b></li>"; }).join("") + "</ol>";
     html += '<details class="lg-how"><summary>How to earn XP</summary><ul>' +
-      "<li><a href=\"/clash\">Candle Clash</a>: 15 a day, +10 if you're right</li><li><a href=\"/learn/\">Lessons</a>: 30 each, and 20 when you master one</li>" +
+      "<li><a href=\"/bullrun\">Bull Run</a>: 15 a day, +10 if you finish up</li><li><a href=\"/learn/\">Lessons</a>: 30 each, and 20 when you master one</li>" +
       "<li>Level tests: 50 each · <a href=\"/review\">Review my mistakes</a>: 5 per mistake mastered</li><li><a href=\"/journal\">Journal</a>: 5 per trade · <a href=\"/plan\">Trading plan</a>: 30</li></ul>" +
       "<p>Only XP you earn from Monday counts. Everyone starts from zero each week.</p></details>";
     if (L.on) html += '<p class="lg-leave"><button type="button" id="lg-leave">Leave the league</button></p>';

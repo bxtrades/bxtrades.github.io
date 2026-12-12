@@ -323,7 +323,7 @@
 
     body.innerHTML =
       '<h2 id="ac-h">Save your progress</h2>' +
-      '<p class="ac-sub">Sign in and your journal, Candle Clash streak, course progress and tool settings follow you to any device. Free, and every tool still works without an account.</p>' +
+      '<p class="ac-sub">Sign in and your journal, course progress and tool settings follow you to any device. Free, and every tool still works without an account.</p>' +
       (main.length ? '<div class="ac-main">' + main.map(pbtn).join("") + "</div>" : "") +
       (rest.length ? '<div class="ac-grid">' + rest.map(pbtn).join("") + "</div>" : "") +
       (tabs.length ? (shown.length ? '<p class="ac-or"><span>or use your email</span></p>' : "") +

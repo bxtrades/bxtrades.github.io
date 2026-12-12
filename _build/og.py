@@ -145,10 +145,7 @@ for k, (slug, name, line) in STYLES.items():
         f"/style/{slug}", f"I'm {art} {name}. What kind of trader are you?",
         "Take the free 1-minute quiz and find the trading style that fits your life.",
         f"og-style-{slug}.jpg", f'"/quiz?r={k}" + location.search.replace(/^\\?/, "&")', "/quiz"))
-open(os.path.join(ROOT, "challenge.html"), "w", encoding="utf-8").write(share_page(
-    "/challenge", "⚔️ Candle Clash challenge: can you beat my call?",
-    "One real NQ chart a day. Higher or lower? Make your call, then see who was right.",
-    "og-clash-challenge.jpg", '"/clash" + location.search', "/clash"))
+# /challenge used to forward to Candle Clash; Candle Clash is now Bull Run, so challenge.html is a plain redirect to /bullrun.
 open(os.path.join(ROOT, "certified.html"), "w", encoding="utf-8").write(share_page(
     "/certified", "🎓 I passed Trading Made Simple, a free trading course",
     f"{NL} short lessons and {NV} level tests, from reading a candle to your own trading plan. All free.",

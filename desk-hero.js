@@ -46,7 +46,7 @@ function drawChart(){
 
 // ---------- chat (right screen) ----------
 const M=[
- {n:'Candle Clash',c:'#e3c23a',a:'CC',bot:1,t:"Today's round is open. Will NQ close the 1h candle up or down?",poll:1},
+ {n:'Bull Run',c:'#e3c23a',a:'BR',bot:1,t:"Today's Daily Charge is live: 7 questions, same for everyone. Beat the bears 🐂"},
  {n:'BX',c:'#4fbf8a',a:'BX',t:"NY open in 10. Watching yesterday's high for a retest."},
  {n:'Welcome',c:'#9db5e0',a:'W',bot:1,t:'A new trader just joined the floor. Say hi 👋'},
  {n:'BX',c:'#4fbf8a',a:'BX',t:'Long the retest, stop under the wick. 2R target.'},
