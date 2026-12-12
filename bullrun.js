@@ -67,7 +67,7 @@
   function plan(n, fresh, o) {
     var k = fresh ? n % 1000003 : n, salt = fresh ? "r" + n : "", J = 0;
     function num(level) { var L = BANK.num.filter(function (q) { return q.l === level; }); var t = choose(L, "num" + level + salt, k + J); var q = t.id ? NUMQ[t.id](rng(hash("n" + n + t.id + (J || "")))) : JSON.parse(JSON.stringify(t)); q.kind = "num"; q.l = level; return q; }
-    function mc(level) { var L = BANK.mc.filter(function (q) { return q.l === level && (fresh || !q.d || q.d <= n); }); var c = JSON.parse(JSON.stringify(choose(L, "mc" + level + salt, k + J))); c.kind = "mc"; return c; }
+    function mc(level) { var L = BANK.mc.filter(function (q) { return q.l === level && (fresh || ((!q.d || q.d <= n) && q.tag !== "truefalse")); }); var c = JSON.parse(JSON.stringify(choose(L, "mc" + level + salt, k + J))); c.kind = "mc"; return c; }
     function chart(level) { var c = BANK.charts[level], i = perm(c, hash("ch" + level + salt))[(k + J) % c]; return { kind: "chart", l: level, src: "/data/bullrun/charts/L" + level + "/" + i + ".json" }; }
     function name() { var c = JSON.parse(JSON.stringify(choose(BANK.name, "name" + salt, Math.floor(k / 2) + J))); c.kind = "name"; return c; }
     var even = k % 2 === 0;
@@ -365,6 +365,7 @@
       if (q.kind === "mc") {
         qEl.textContent = q.q;
         var right = q.o[0], opts = q.o.slice(), r = rng(hash(q.q + (q.seed || ""))); for (var i = opts.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = opts[i]; opts[i] = opts[j]; opts[j] = t; }
+        if (opts.length === 2 && opts.indexOf("True") > -1) opts = ["True", "False"];
         body.innerHTML = '<div class="br-opts">' + opts.map(function (o, i) { return '<button type="button" class="br-o"><span class="br-key">' + "ABCD"[i] + "</span>" + esc(o) + "</button>"; }).join("") + "</div>";
         body.querySelectorAll(".br-o").forEach(function (b) {
           b.addEventListener("click", function () {
@@ -660,6 +661,7 @@
         $("#brLvl").textContent = LV[q.l]; $("#brLvl").className = "br-lvl l" + q.l;
         $("#brQ").textContent = q.q;
         var opts = q.o.slice(), r = rng(hash(q.q + seed)); for (var i = opts.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = opts[i]; opts[i] = opts[j]; opts[j] = t; }
+        if (opts.length === 2 && opts.indexOf("True") > -1) opts = ["True", "False"];
         var body = $("#brBody");
         body.innerHTML = '<div class="br-opts">' + opts.map(function (o, i) { return '<button type="button" class="br-o"><span class="br-key">' + (i + 1) + "</span>" + esc(o) + "</button>"; }).join("") + "</div>";
         body.querySelectorAll(".br-o").forEach(function (b) { b.addEventListener("click", function () { pick(b, q); }); });
