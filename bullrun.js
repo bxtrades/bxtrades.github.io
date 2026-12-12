@@ -150,14 +150,14 @@
     }
     function xOf(i) { return Math.max(56, uw * (.13 + .74 * i / 7)); }
     function size() {
-      vw = bw.clientWidth || window.innerWidth; vh = bw.clientHeight || window.innerHeight; th = vw >= 900 && !!opts.theatre; side = vw >= 900 && !opts.full && !th ? 470 : 0; uw = vw - side; bw.style.setProperty("--side", side + "px");
+      vw = bw.clientWidth || window.innerWidth; vh = bw.clientHeight || window.innerHeight; th = vw >= 900 && !!opts.theatre; side = vw >= 900 && !opts.full && !th && !opts.mid ? 470 : 0; uw = vw - side; bw.style.setProperty("--side", side + "px");
       Hw = mode === "climb" ? Math.max(vh * 2.6, 1500) : vh;
       cam.style.height = Hw + "px"; skyEl.style.backgroundSize = "100% " + Hw + "px"; if (mode !== "climb") { skyEl.style.backgroundPosition = "0 0"; back.style.display = "none"; }
       if (mode === "climb") { drawMtn(); drawFlags(); redrawCandles(); } else if (mode === "pen") drawRange();
       Object.keys(bulls).forEach(function (id) { place(id, true); });
       if (mode === "climb") aim(true);
     }
-    function B() { return { x0: .06, x1: Math.max(.3, uw / vw - .06), y0: .3, y1: side ? .9 : .52 }; }
+    function B() { if (opts.mid && vw >= 900) return { x0: .32, x1: .68, y0: .36, y1: .86 }; return { x0: .06, x1: Math.max(.3, uw / vw - .06), y0: .3, y1: side ? .9 : .52 }; }
     function ridge(r, x0, x1, ya, yb, n, jag) { var pts = []; for (var i = 0; i <= n; i++) { var t = i / n; pts.push([x0 + (x1 - x0) * t, ya + (yb - ya) * t + (i % 2 ? -1 : 1) * jag * (.4 + r() * .6) - (r() * jag * .5)]); } return pts; }
     function poly(pts, close) { return "M" + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join("L") + (close || ""); }
     // the landscape behind the action: far ranges, a big snow-capped peak and meadow hills.
@@ -452,7 +452,8 @@
     if (world && world.destroy) world.destroy();
     if (deckClass !== "home" && typeof stopList === "function") stopList();
     root.innerHTML = '<div class="br-world" id="brWorld"></div><header class="br-top">' + top + "</header>" + (over ? '<div class="br-over">' + over + "</div>" : "") + '<section class="br-deck ' + (deckClass || "") + '" id="brDeck"><div class="br-deck-in">' + deck + "</div></section>";
-    world = World($("#brWorld"), mode, { full: deckClass === "home", theatre: /\bplay\b/.test(deckClass || "") });
+    world = World($("#brWorld"), mode, { full: deckClass === "home", theatre: /\bplay\b/.test(deckClass || ""), mid: deckClass === "lobby" });
+    if (deckClass === "lobby") { var ov = root.querySelector(".br-over"); if (ov) ov.classList.add("room"); }
     var mb = $("#brMute"); if (mb) mb.addEventListener("click", function () { muted = !muted; mb.textContent = muted ? "🔇" : "🔊"; try { localStorage.setItem("bxt-br-mute", muted ? "1" : "0"); } catch (e) {} });
     return world;
   }
@@ -858,13 +859,16 @@
   function lobby() {
     if (!room) return; room.phase = "lobby";
     var M = MODES[room.mode] || MODES.stampede;
-    frame("pen", '<button type="button" class="br-ic" id="brLeave" aria-label="Leave room">✕</button><span class="br-n">' + M[1] + " " + M[0] + '</span><span class="br-ppl" id="brPpl">👥 ' + room.order.length + '</span><span class="br-code" id="brPen" title="' + (room.pub ? "Public room" : "Private room") + '">' + (room.pub ? "🌍 " : "🔒 ") + esc(room.code) + "</span>" + muteBtn(),
-      '<p class="br-hint">👆 Tap anywhere to walk your bull. Send an emote:</p>' +
+    var amHost0 = room.hostId === room.me;
+    if (room.setOpen == null) room.setOpen = amHost0 && window.innerWidth >= 900;
+    frame("pen", '<button type="button" class="br-ic" id="brLeave" aria-label="Leave room">✕</button><span class="br-n">Room lobby</span>' + muteBtn(),
+      '<div class="lb-host"><details class="br-set" id="brSet"' + (room.setOpen ? " open" : "") + '></details>' +
+      '<div id="brGoBox"></div><p class="br-copied" id="brCopied" role="status"></p></div>' +
+      '<div class="lb-social"><p class="br-hint">👆 Tap the grass to walk your bull. Send an emote:</p>' +
       '<div class="br-emotes">' + EMOTES.map(function (e) { return '<button type="button" class="br-emo" data-e="' + e + '">' + e + "</button>"; }).join("") + "</div>" +
-      '<div class="br-lchat"><ul class="br-chat-log"></ul>' + chatForm("l") + "</div>" +
-      '<div class="br-lobby-row"><span id="brCount2"></span><button class="br-btn ghost sm" id="brInv" type="button">🔗 Invite</button></div>' +
-      '<details class="br-set" id="brSet"' + (room.setOpen ? " open" : "") + '></details>' +
-      '<div id="brGoBox"></div><p class="br-copied" id="brCopied" role="status"></p>', "lobby");
+      '<div class="br-lchat"><ul class="br-chat-log"></ul>' + chatForm("l") + "</div></div>", "lobby",
+      '<div class="br-rh"><p class="rh-k">' + (room.pub ? "🌍 Public room" : "🔒 Private room") + '</p><h1><span class="rh-i">' + M[1] + "</span> " + M[0] + '</h1>' +
+      '<div class="rh-row"><span class="rh-ppl" id="brCount2"></span><span class="rh-code" id="brPen" title="Room code">' + esc(room.code) + '</span><button class="br-btn sm" id="brInv" type="button">🔗 Invite</button></div></div>');
     $("#brSet").addEventListener("toggle", function () { if (room) room.setOpen = this.open; });
     world.onTap(function (x, y) {
       if (!room || room.phase !== "lobby") return;
@@ -914,7 +918,7 @@
     if (!room || !world) return;
     var ids = room.order, amHost = room.hostId === room.me;
     world.pen(ids.map(function (id) { var p = room.players[id] || {}; return { id: id, nick: p.nick, me: id === room.me, icon: iconOf(id), x: id === room.me ? room.px : p.x, y: id === room.me ? room.py : p.y }; }));
-    var c = $("#brCount2"); if (c) c.textContent = ids.length + (room.mode === "bvb" ? "/2" : "") + " in the pen" + (room.mode === "bvb" && ids.length > 2 ? " (extra players watch)" : "");
+    var c = $("#brCount2"); if (c) c.textContent = "👥 " + (room.mode === "bvb" ? Math.min(ids.length, 2) + " / 2 players" + (ids.length > 2 ? " · " + (ids.length - 2) + " watching" : "") : ids.length + (ids.length === 1 ? " player" : " players"));
     var g = $("#brGoBox"); if (!g) return;
     g.innerHTML = amHost ? '<button class="br-btn big" id="brGo" type="button"' + (ids.length < 2 ? " disabled" : "") + ">" + (ids.length < 2 ? "Waiting for another player…" : "Ring the bell 🔔") + "</button>" : '<p class="br-wait">Waiting for <b>' + esc(nickOf(room.hostId)) + "</b> to ring the bell…</p>";
     if (amHost && $("#brGo")) $("#brGo").addEventListener("click", function () { if (room.order.length >= 2) startGame(); });
