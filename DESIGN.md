@@ -241,6 +241,12 @@ Boris felt Candle Clash was too much like gambling, so Bull Run is a skill-based
 
 **"Name one" answers:** matching forgives plurals, filler words ("indicator", "the"…) and small typos (edit distance scales with length), and says "Close enough". Every valid answer is counted in Supabase `br_name_counts` via `br_name_hit()`. Once a prompt has 25+ answers, the rarity tier comes from what players actually said (>15% common, 5–15% less common, <5% rare), with "X% of players said this".
 
+**Rarity names ("name one"):** 🐑 Herd pick (common), 🐂 Lone Bull (less common), 🦄 Unicorn (rare), 💎 Diamond (under 1.5% of players, once the crowd counts exist). Shown with a pop-in reveal.
+
+**Room chat:** a small chat in the pen (messages also pop up as speech bubbles over your bull), and a 💬 button with an unread badge during the game. Messages are filtered when sent *and* when received, so a modified client can't get round it: swear words and slurs are masked (including leetspeak, repeated letters and spaced-out letters), links are removed, "kill yourself" becomes ❤️, the 120-character limit applies, and each player can send at most 1 message per 1.2s (anything over 4 in 5s is ignored). Word lists are `BAD_SUB`/`BAD_WORD` in `bullrun.js`.
+
+**Home, questions and lobby have no white panel:** each option is its own floating card on the world. The end screen keeps a card so the leaderboard stays readable.
+
 **Wide screens (900px+):** the card becomes a side panel on the right, and the world uses the space to its left.
 
 **Live rooms:** Supabase Realtime (supabase-js loaded from jsDelivr only when a room opens), channel `bullrun-CODE`. Presence lists players. The host (creator, or the longest-connected player if they leave) broadcasts `start`/`q`/`rev`/`end`/`lobby`. Everyone broadcasts their own `a` (answer) and works out standings locally. Join with a 4-letter code or `/bullrun?room=CODE`. Each browser tab gets its own player id (sessionStorage).
