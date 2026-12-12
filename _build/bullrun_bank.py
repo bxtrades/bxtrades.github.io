@@ -795,3 +795,158 @@ MC_GENERAL += [
     (2, "True or false: Red Bull comes from Austria.", TF, "True.", "truefalse"),
     (2, "True or false: Coca-Cola owns Fanta.", TF, "True. Sprite too.", "truefalse"),
 ]
+
+# ---- re-levelled again (Dec 2026): easy = anyone, niche = hard ----
+def _by_prefix(pairs):
+    allq = [r[1] for r in MC + MC_GENERAL]
+    out = {}
+    for pre, lv in pairs:
+        m = [q for q in allq if q.startswith(pre)]
+        assert len(m) == 1, (pre, m)
+        out[m[0]] = lv
+    return out
+
+RELEVEL.update(_by_prefix([
+    # easy -> medium: you'd only know these from trading
+    ("What does 'paper trading' mean?", 2), ("Which session opens first", 2), ("Which market never closes", 2),
+    ("Which of these is a sensible place to learn", 2), ("What does 'volatility' mean?", 2), ("What's a 'broker'?", 2),
+    ("What does 'all-time high' (ATH) mean?", 2), ("In trading slang, 'to the moon'", 2), ("What's a trading journal for?", 2),
+    ("What does 'let your winners run' mean?", 2), ("Which is the safest habit for a new trader?", 2),
+    ("Which company's stock ticker is AAPL?", 2), ("Which company's stock ticker is TSLA?", 2), ("What was the Great Depression?", 2),
+    ("True or false: a stop loss can help", 2), ("True or false: the S&P 500 is made up", 2), ("True or false: the Nasdaq is in London.", 2),
+    # medium -> hard: niche trading knowledge
+    ("What time (UK) is US CPI", 3), ("What time (UK) does the US stock market normally open?", 3), ("What time (UK) does the US stock market normally close?", 3),
+    ("What time (UK) is the Fed's", 3), ("On which day is the US jobs report", 3), ("On which weekday are US weekly jobless", 3),
+    ("What does NFP measure?", 3), ("How many scheduled FOMC", 3), ("You risk 1R to make 2R", 3), ("You risk 1R to make 3R", 3),
+    ("What does VWAP stand for?", 3), ("RSI moves between", 3), ("By the usual settings, RSI above", 3), ("A 'golden cross' is when", 3),
+    ("Which Fibonacci retracement", 3), ("Bollinger Bands are usually", 3), ("MACD is built from", 3), ("A bullish engulfing pattern", 3),
+    ("A 'morning star' is how many", 3), ("What is 'slippage'?", 3), ("A buy stop order is placed", 3), ("A buy limit order is placed", 3),
+    ("What's a 'margin call'?", 3), ("What does a 'trailing stop' do?", 3), ("What does ATR measure?", 3),
+    ("'Cable' is the nickname", 3), ("'Fiber' is the nickname", 3), ("'The loonie' is a nickname", 3),
+    ("How many stocks are in the Dow", 3), ("The Nasdaq-100 holds", 3), ("The Russell 2000 tracks", 3), ("What does the VIX measure?", 3),
+    ("A 'change of character' (CHoCH)", 3), ("A 'break of structure' (BOS)", 3), ("A fair value gap (FVG)", 3), ("'Premium' in a price range", 3),
+    ("A 'liquidity sweep' is when", 3), ("Which is usually the busiest overlap", 3), ("What is 'scaling out'?", 3), ("Averaging down means", 3),
+    ("Moving your stop to 'breakeven'", 3), ("A 'double top' is usually", 3), ("Head and shoulders is usually", 3), ("In a bull flag, the 'flag'", 3),
+    ("A doji candle has", 3), ("What is a 'pip' in forex?", 3), ("In EUR/USD, which is the 'base'", 3), ("What does 'liquidity' mean in markets?", 3),
+    ("Which of these is NOT a candlestick pattern?", 3), ("A hammer candle has", 3), ("A shooting star candle has", 3),
+    ("Which country's currency is the krona?", 3), ("True or false: Apple was the first US company worth", 3), ("True or false: with leverage you can lose", 3),
+    # medium -> easy: most people know these
+    ("Which city is home to Wall Street?", 1), ("Steve Jobs and Steve Wozniak", 1), ("Who co-founded Microsoft with Paul Allen?", 1),
+    ("Which company did Mark Zuckerberg start", 1), ("Who founded Amazon?", 1), ("Toyota is a car company from", 1),
+    ("In 'The Wolf of Wall Street' (2013), who played", 1), ("Which band had a hit with 'Money, Money, Money'?", 1),
+    ("Tesco, Sainsbury's and Asda are all", 1), ("Markets crashed in March 2020", 1), ("Which country used the Deutsche Mark", 1),
+    ("In Deal or No Deal, players open", 1),
+]))
+
+# ---- batch 5 (Dec 2026): money sayings, shopping, holiday money, famous names, staying safe, big numbers ----
+MC_GENERAL += [
+    # money sayings
+    (1, "'Money doesn't grow on trees' means...", ["Money has to be earned, so spend it carefully", "Trees are valuable", "Banks plant trees", "Money is made from paper"], "A classic from parents everywhere.", "sayings"),
+    (1, "Something that 'costs an arm and a leg' is...", ["Very expensive", "Very cheap", "Dangerous", "Free"], "It costs a lot, not literally a limb.", "sayings"),
+    (1, "To 'break the bank' means...", ["To cost too much money", "To rob a bank", "To open an account", "To win the lottery"], "'One coffee won't break the bank.'", "sayings"),
+    (1, "If something is 'a steal', it's...", ["A really good price", "Stolen", "Overpriced", "Broken"], "So cheap it feels like stealing.", "sayings"),
+    (1, "'A penny saved is a penny earned' means...", ["Saving money is as good as earning it", "Pennies are worthless", "Spend your pennies", "Banks pay in pennies"], "Often credited to Benjamin Franklin.", "sayings"),
+    (1, "To 'bring home the bacon' means...", ["To earn money for the household", "To do the food shop", "To cook breakfast", "To win a prize"], "Nothing to do with pigs.", "sayings"),
+    (1, "Someone who's 'loaded' is...", ["Very rich", "Very tired", "In debt", "Very busy"], "Loaded with cash.", "sayings"),
+    (1, "Being 'strapped for cash' means...", ["Being short of money", "Carrying lots of cash", "Being rich", "Being paid in cash"], "Money's tight.", "sayings"),
+    (1, "A 'rainy day fund' is...", ["Savings for unexpected problems", "Money for umbrellas", "A holiday fund", "A weather tax"], "Save for a rainy day.", "sayings"),
+    (1, "'Time is money' means...", ["Wasting time wastes money", "Clocks are expensive", "You're paid by the hour", "Banks close early"], "Another Benjamin Franklin favourite.", "sayings"),
+    (2, "A business's 'cash cow' is...", ["Something that reliably brings in money", "A farm", "A cheap product", "A company that's broke"], "It keeps getting milked for profit.", "sayings"),
+    (2, "Being 'in the red' means...", ["Losing money or being overdrawn", "Making a profit", "Being angry", "Being rich"], "Old bank books showed losses in red ink.", "sayings"),
+    (2, "Being 'in the black' means...", ["Making a profit", "Losing money", "In mourning", "In debt"], "Profits were written in black ink.", "sayings"),
+    (2, "A 'nest egg' is...", ["Money saved for the future", "A bird's egg", "A gift", "A loan"], "Usually for retirement.", "sayings"),
+    (2, "'Throwing good money after bad' means...", ["Spending more trying to rescue something that's already losing", "Investing wisely", "Giving to charity", "Saving hard"], "Traders call it averaging down a loser.", "sayings"),
+    (3, "Someone who's 'penny wise, pound foolish' is...", ["Careful with small amounts but careless with big ones", "Good with all money", "Always broke", "Only uses coins"], "Cutting coupons, then buying a car on a whim.", "sayings"),
+
+    # shopping
+    (1, "Supermarket 'own brand' products are usually...", ["Cheaper than the big brands", "Always better", "Only sold online", "Free"], "Often made in the same factories as the big names.", "money"),
+    (1, "A 'reduced to clear' sticker means...", ["The item is discounted to sell quickly", "The price went up", "The item is brand new", "You can't buy it"], "Often found on food near its date.", "money"),
+    (1, "A '3 for 2' offer means...", ["Buy 3, pay for 2", "Buy 2, get 3 free", "Pay 3 times", "2 items for £3"], "One of the three is free.", "money"),
+    (1, "Which is usually cheaper per item?", ["Buying in bulk", "Buying one at a time", "They're always the same", "It depends on the weather"], "Usually, though check the price per item on the label.", "money"),
+    (1, "A supermarket loyalty card gives you...", ["Points or discounts for shopping there", "A loan", "Free delivery forever", "Shares in the shop"], "In return, the shop learns what you buy.", "money"),
+    (2, "'RRP' on a price tag stands for...", ["Recommended retail price", "Real reduced price", "Retail refund policy", "Rapid rate price"], "Shops can sell for less, or more.", "money"),
+    (2, "A 'price war' is when...", ["Shops keep cutting prices to beat each other", "Shops all raise prices", "The government sets prices", "Shops close down"], "Good for shoppers, hard on profits.", "money"),
+    (2, "'Shrinkflation' means...", ["Products getting smaller while the price stays the same", "Prices falling", "Shops getting smaller", "A smaller tax"], "Same price, fewer crisps in the bag.", "money"),
+
+    # holiday money
+    (1, "Swapping pounds for euros, the rate you get is called the...", ["Exchange rate", "Interest rate", "Tax rate", "Tip"], "It changes every day.", "general"),
+    (1, "Changing money at the airport is usually...", ["Worse value than elsewhere", "The best rate you'll find", "Free", "Required by law"], "You pay for the convenience.", "money"),
+    (1, "Which of these countries uses the euro?", ["France", "UK", "Switzerland", "Norway"], "The UK, Switzerland and Norway kept their own currencies.", "general"),
+    (2, "£1 buys €1.15. How many euros do you get for £100?", ["€115", "€100", "€85", "€1,150"], "£100 × 1.15.", "money"),
+    (2, "£1 buys $1.25. How many dollars do you get for £200?", ["$250", "$200", "$160", "$225"], "£200 × 1.25.", "money"),
+    (2, "Which of these countries does NOT use the euro?", ["Denmark", "Spain", "Italy", "Ireland"], "Denmark kept its krone.", "general"),
+    (2, "Turkey's currency is the...", ["Lira", "Dinar", "Rial", "Peso"], "The Turkish lira.", "general"),
+    (2, "Which country uses the baht?", ["Thailand", "Vietnam", "Indonesia", "Malaysia"], "Vietnam has the dong, Indonesia the rupiah, Malaysia the ringgit.", "general"),
+    (2, "What does 'duty-free' shopping mean?", ["Buying without certain taxes, usually at airports", "Free stuff", "A tax-free salary", "Free flights"], "Not always cheaper than the high street, though.", "money"),
+    (3, "Which country uses the dirham?", ["United Arab Emirates", "Egypt", "Turkey", "India"], "Morocco has a dirham too. Egypt uses the pound.", "general"),
+
+    # famous names
+    (1, "Who started SpaceX?", ["Elon Musk", "Jeff Bezos", "Richard Branson", "Bill Gates"], "Founded in 2002.", "brands"),
+    (1, "Oprah Winfrey is best known as a...", ["TV host and media boss", "Footballer", "Banker", "Chef"], "One of the most famous self-made billionaires.", "brands"),
+    (1, "J.K. Rowling became one of the richest authors ever thanks to...", ["Harry Potter", "Twilight", "The Lord of the Rings", "Narnia"], "The first book came out in 1997.", "brands"),
+    (1, "Lord Alan Sugar is the boss on which TV show?", ["The Apprentice", "Dragons' Den", "Bake Off", "Top Gear"], "'You're fired!'", "brands"),
+    (1, "Which brand's slogan is 'Just Do It'?", ["Nike", "Adidas", "Puma", "Under Armour"], "Since 1988.", "brands"),
+    (3, "Jeff Bezos's space company is called...", ["Blue Origin", "SpaceX", "Virgin Galactic", "Rocket Lab"], "SpaceX is Musk's, Virgin Galactic is Branson's.", "brands"),
+    (3, "Who wrote the money book 'Rich Dad Poor Dad'?", ["Robert Kiyosaki", "Warren Buffett", "Tony Robbins", "Dave Ramsey"], "First published in 1997.", "brands"),
+
+    # sport and business
+    (1, "When a football club buys a player from another club, it pays a...", ["Transfer fee", "Dividend", "Tax", "Mortgage"], "Some run into the hundreds of millions.", "general"),
+    (1, "What's a sponsor in sport?", ["A company that pays to put its brand on a team or event", "A referee", "A fan", "A coach"], "That's why shirts have logos on them.", "general"),
+
+    # staying safe with money
+    (1, "PayPal is mainly used for...", ["Sending and receiving money online", "Booking flights", "Streaming music", "Storing photos"], "Started in the late 1990s.", "money"),
+    (1, "Apple Pay and Google Pay let you...", ["Pay with your phone", "Get loans", "Only buy shares", "Mine crypto"], "Tap your phone like a contactless card.", "money"),
+    (1, "A 'phishing' email is...", ["A fake message trying to steal your details", "A fishing newsletter", "A bank statement", "A receipt"], "Check the sender and never click strange links.", "money"),
+    (1, "Your bank will never ask you to...", ["Tell them your full PIN or password", "Check your balance", "Use their app", "Update your address"], "Anyone asking for those is a scammer.", "money"),
+    (2, "Two-factor authentication (2FA) adds...", ["A second check, like a code sent to your phone", "A second bank account", "Double interest", "A second card"], "Even if someone steals your password, they still can't get in.", "money"),
+
+    # the economy and big companies
+    (1, "Which of these is a UK bank?", ["Barclays", "BP", "Vodafone", "Rolls-Royce"], "BP is oil, Vodafone is phones, Rolls-Royce makes engines.", "brands"),
+    (1, "BP is a company in which industry?", ["Oil and gas", "Banking", "Phones", "Fashion"], "One of the biggest companies in the FTSE 100.", "brands"),
+    (1, "Vodafone is a company in which industry?", ["Mobile phones and networks", "Oil", "Cars", "Food"], "It's British, based in Newbury.", "brands"),
+    (2, "Which country has the world's biggest economy?", ["USA", "China", "Japan", "Germany"], "China is second.", "general"),
+    (2, "OPEC is a group of countries that produce...", ["Oil", "Gold", "Coffee", "Cars"], "Organisation of the Petroleum Exporting Countries.", "general"),
+    (2, "The G7 is a group of...", ["Seven big, rich economies", "Seven banks", "Seven stock exchanges", "Seven currencies"], "USA, Japan, Germany, UK, France, Italy and Canada.", "general"),
+    (3, "Rolls-Royce, the company on the stock market, mainly makes...", ["Aircraft engines", "Phones", "Clothes", "Food"], "The luxury car brand is owned by BMW now.", "brands"),
+    (3, "Unilever owns brands like...", ["Dove and Hellmann's", "iPhone and Mac", "Nike and Jordan", "LEGO and Duplo"], "Soap, mayo and lots more in your cupboard.", "brands"),
+
+    # big numbers
+    (1, "How many zeros are in one million?", ["6", "3", "9", "12"], "1,000,000.", "general"),
+    (1, "Which is the biggest?", ["A trillion", "A billion", "A million", "A thousand"], "A trillion is a thousand billion.", "general"),
+    (1, "£50k means...", ["£50 thousand", "£50 million", "£50 billion", "£500"], "K stands for thousand (from 'kilo').", "general"),
+    (1, "$5M means...", ["$5 million", "$5 thousand", "$5 billion", "At least $5"], "M is for million.", "general"),
+    (2, "How many zeros are in one billion?", ["9", "6", "12", "8"], "1,000,000,000: a thousand million.", "general"),
+    (3, "£1 million in £50 notes is how many notes?", ["20,000", "2,000", "200,000", "50,000"], "£1,000,000 ÷ £50.", "general"),
+    (3, "Spending £1 every second, how long would £1 million last?", ["About 11.5 days", "About 1 day", "About a year", "About 3 hours"], "A million seconds is 11 and a half days. A billion seconds is about 32 years.", "general"),
+
+    # feelings and money
+    (1, "Panic selling means...", ["Selling in a rush because you're scared", "Selling slowly", "Buying cheap", "Holding on"], "Usually right at the bottom.", "psychology"),
+    (1, "Before any big purchase, a smart move is to...", ["Sleep on it", "Buy it immediately", "Borrow extra", "Ignore the price"], "If you still want it tomorrow, fair enough.", "psychology"),
+    (2, "Buying something just because everyone else is buying it is called...", ["Following the herd", "Diversifying", "Budgeting", "Hedging"], "Herd behaviour drives a lot of bubbles.", "psychology"),
+
+    # niche: hard level
+    (3, "What's a 'bond'?", ["A loan you make to a government or company", "A share in a company", "A crypto coin", "A savings app"], "They pay you interest and return the money at the end.", "markets"),
+    (4, "UK government bonds are nicknamed...", ["Gilts", "Treasuries", "Bunds", "Bobls"], "Originally the certificates had gilded (gold) edges. Treasuries are US, Bunds German.", "markets"),
+    (3, "'Stagflation' means...", ["High inflation while the economy stalls", "Prices falling fast", "A booming economy", "A stock split"], "The worst of both worlds. The 1970s are the classic example.", "markets"),
+    (3, "A 'dead cat bounce' is...", ["A brief rise in a falling market before it keeps falling", "A market bottom", "A new all-time high", "A type of order"], "Even a dead cat bounces if it falls far enough.", "markets"),
+    (3, "'Buy the rumour, sell the news' means...", ["Prices often rise before good news, then fall when it's announced", "Only trade after news", "News never moves prices", "Always buy on bad news"], "By the time it's announced, it's often already priced in.", "markets"),
+    (3, "A 'bear trap' is...", ["A drop that tricks traders into selling before price rises", "A falling market", "A wildlife reserve", "A broker fee"], "The bulls' version is a bull trap.", "markets"),
+    (4, "What's quantitative easing (QE)?", ["A central bank creating money to buy bonds", "A tax cut", "A stock split", "A trading strategy"], "Used heavily after 2008 and in 2020.", "markets"),
+    (3, "'Diamond hands' means...", ["Holding through big drops without selling", "Selling at the first scare", "Owning jewellery stocks", "Trading with borrowed money"], "The opposite of paper hands.", "psychology"),
+    (3, "Which of these is NOT a cryptocurrency?", ["Visa", "Solana", "Cardano", "Litecoin"], "Visa is a card payments company.", "crypto"),
+    (3, "Solana's ticker is...", ["SOL", "SLN", "SOLA", "SNA"], "Like BTC for Bitcoin and ETH for Ethereum.", "crypto"),
+    (3, "In crypto slang, 'WAGMI' stands for...", ["We're all gonna make it", "Wallets are getting more income", "Wait and go market in", "We always get money in"], "Usually said hopefully during a rally.", "crypto"),
+    (4, "Litecoin was created by...", ["Charlie Lee", "Vitalik Buterin", "Satoshi Nakamoto", "Changpeng Zhao"], "A former Google engineer, in 2011.", "crypto"),
+
+    # true or false
+    (1, "True or false: one million has six zeros.", TF, "True. 1,000,000.", "truefalse"),
+    (1, "True or false: your bank may ask for your full PIN over the phone.", FT, "False. Banks never ask for it. Hang up.", "truefalse"),
+    (1, "True or false: £50k means fifty thousand pounds.", TF, "True. K means thousand.", "truefalse"),
+    (1, "True or false: France uses the euro.", TF, "True.", "truefalse"),
+    (1, "True or false: Elon Musk started SpaceX.", TF, "True, in 2002.", "truefalse"),
+    (1, "True or false: changing money at the airport usually gets you the best rate.", FT, "False. It's usually one of the worst.", "truefalse"),
+    (2, "True or false: 'in the red' means you're making a profit.", FT, "False. It means losing money or being overdrawn.", "truefalse"),
+    (2, "True or false: Switzerland uses the euro.", FT, "False. It uses the Swiss franc.", "truefalse"),
+    (2, "True or false: shrinkflation means products get bigger for the same price.", FT, "False. They get smaller for the same price.", "truefalse"),
+    (3, "True or false: a bond is a type of loan.", TF, "True. You lend money and get interest back.", "truefalse"),
+]
