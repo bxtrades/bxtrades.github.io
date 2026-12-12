@@ -422,4 +422,16 @@ body.br-app .topbar,body.br-app .tabbar,body.br-app footer,body.br-app .site-ft,
   .br-deck.lobby .lb-social .br-hint{text-align:left}
   .br-deck.lobby .lb-social .br-emotes{justify-content:flex-start}
 }
+/* join a friend's room by code */
+.br-codebar{display:flex;align-items:center;gap:.7rem;border-radius:18px;background:rgba(17,24,45,.58);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 28px -14px rgba(0,0,0,.55);color:#fff;padding:.55rem .6rem .55rem .9rem;flex-wrap:wrap}
+.br-codebar label{font:800 .95rem var(--sans);white-space:nowrap;flex:1 1 auto}
+.br-codebar .row{display:flex;gap:.4rem;flex:0 1 230px;min-width:0}
+.br-codebar input{flex:1;min-width:0;width:6rem;font:800 1.1rem var(--mono);letter-spacing:.3em;text-transform:uppercase;text-align:center;padding:.5rem .6rem;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.14);color:#fff}
+.br-codebar input::placeholder{color:rgba(255,255,255,.55);letter-spacing:.3em}
+.br-codebar input:focus{outline:2px solid #f3e2a4;outline-offset:1px}
+.br-cb-err{flex-basis:100%;margin:0;font-size:.82rem;color:#ffd7d7}
+.br-cb-err:empty{display:none}
+.br-or{text-align:center;color:var(--muted);font:700 .85rem var(--sans);margin:.8rem 0 .4rem}
+.br-deck:not(.home) .br-codebar{margin-top:.2rem}
+@media (max-width:600px){.br-codebar .row{flex:1 1 100%}.br-codebar label{font-size:.9rem}}
 @media (prefers-reduced-motion:reduce){.br *,.br *::before,.br *::after{animation:none!important;transition:none!important}}

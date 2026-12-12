@@ -490,13 +490,14 @@
       '<button class="br-tile m-blitz" type="button" id="brBlitz"><span class="ti">⚡</span><b>Blitz</b><small>60-second sprint</small><span class="chip">' + (blitzBest() ? "Best " + kfmt(blitzBest()) : "Solo") + "</span></button>" +
       '<button class="br-tile m-bvb" type="button" id="brBvb"><span class="ti">🐂<i>vs</i>🐻</span><b>Bulls vs Bears</b><small>Live duel</small><span class="chip">1v1</span></button>' +
       '<button class="br-tile m-stamp" type="button" id="brStamp"><span class="ti">🏁</span><b>Stampede</b><small>Group race</small><span class="chip">2–20</span></button></div>' +
+      codeBar("brJoin") +
       '<section class="br-hub"><div class="br-tabs" role="tablist">' +
       '<button type="button" role="tab" data-t="lb" aria-selected="true">🏆 Leaderboard</button>' +
       '<button type="button" role="tab" data-t="rooms" aria-selected="false">🌍 Rooms<span class="br-tn" id="brRoomsN"></span></button>' +
       '<button type="button" role="tab" data-t="how" aria-selected="false">❓ Scoring</button></div>' +
       '<div class="br-pane" data-p="lb"><p class="br-pane-h">Daily Charge #' + N + ' · today\'s top traders</p><ol class="br-lb" id="brHomeLb"><li class="muted">Loading…</li></ol></div>' +
       '<div class="br-pane" data-p="rooms" hidden><ul class="br-rooms" id="brRooms"><li class="empty">Looking for rooms…</li></ul>' +
-      '<form class="br-join" id="brJoin" autocomplete="off"><input id="brCode" maxlength="4" placeholder="Got a room code?" autocapitalize="characters" aria-label="Room code"><button class="br-btn sm" type="submit">Join</button></form></div>' +
+      '</div>' +
       '<div class="br-pane" data-p="how" hidden><ul class="br-how-l"><li>❌ Bear swipe: wrong or out of time, −$2k</li><li>🟡 Close: a number within 15%, +$500</li><li>✅ Clean read: right, +$2k</li><li>⚡ Sharp: right and quick, +$3.5k</li><li>🎯 Sniper: rare answer, exact number or lightning chart read, +$5k</li><li>💀 The last question is the boss: double stakes</li></ul><p class="br-pane-h">Each answer builds a candle. Climb past the flags: 🐂 Calf · 🐃 Bull · 🏔️ Summit · 👑 Raging Bull</p></div>' +
       '</section>' +
       '<p class="br-alt"><button type="button" class="linkish" id="brPractice">Practice round</button>' + (/iPhone|iPad|Android/i.test(navigator.userAgent) && !(window.matchMedia && matchMedia("(display-mode: standalone)").matches) ? " · 📱 " + (/iPhone|iPad/i.test(navigator.userAgent) ? "Share → <b>Add to Home Screen</b> to play like an app" : "Menu → <b>Add to Home screen</b> to play like an app") : "") + "</p>",
@@ -520,7 +521,7 @@
     root.querySelectorAll(".br-tabs button").forEach(function (t) { t.addEventListener("click", function () { root.querySelectorAll(".br-tabs button").forEach(function (x) { x.setAttribute("aria-selected", x === t); }); root.querySelectorAll(".br-pane").forEach(function (p) { p.hidden = p.dataset.p !== t.dataset.t; }); }); });
     homeBoard();
     listRooms();
-    $("#brJoin").addEventListener("submit", function (e) { e.preventDefault(); var c = $("#brCode").value.toUpperCase().replace(/[^A-Z]/g, ""); if (c.length === 4) joinRoom(c); });
+    wireCode("brJoin");
   }
 
   // ---------- Daily Charge ----------
@@ -590,6 +591,17 @@
         if (bd.all.length > 1 && $("#brRankT")) $("#brRankT").textContent += " Better than " + Math.round(below / (bd.all.length - 1) * 100) + "% of traders today.";
       }).catch(function () { L.innerHTML = '<li class="muted">Couldn\'t load the leaderboard.</li>'; });
     }
+  }
+  // "Join a friend's room" code box (home screen and the room picker)
+  function codeBar(id) {
+    return '<form class="br-codebar" id="' + id + '" autocomplete="off"><label for="' + id + 'I"><span class="ck">🔑</span> Join a friend\'s room</label>' +
+      '<div class="row"><input id="' + id + 'I" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="4-letter room code"><button class="br-btn sm" type="submit">Join</button></div><p class="br-cb-err" role="status"></p></form>';
+  }
+  function wireCode(id) {
+    var f = document.getElementById(id); if (!f) return;
+    var i = f.querySelector("input"), err = f.querySelector(".br-cb-err");
+    i.addEventListener("input", function () { var v = i.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4); if (v !== i.value) i.value = v; err.textContent = ""; });
+    f.addEventListener("submit", function (e) { e.preventDefault(); var c = i.value.toUpperCase().replace(/[^A-Z]/g, ""); if (c.length === 4) { stopList(); joinRoom(c); } else err.textContent = "Room codes are 4 letters, like ABCD."; });
   }
   // today's Daily Charge scores with nicknames (rows sorted best first)
   function fetchBoard(limit) {
@@ -745,11 +757,13 @@
   function createRoom(mode, pub) { var c = code4(); try { history.replaceState(null, "", "/bullrun?room=" + c); } catch (e) {} ev("br-room-create-" + mode + (pub ? "-public" : "-private")); joinRoom(c, mode, true, pub); }
   function chooseVis(mode) {
     var M = MODES[mode];
-    $("#brDeck .br-deck-in").innerHTML = '<p class="k" style="text-align:center">' + M[1] + " " + M[0] + '</p><h2 class="br-h1">Who can join?</h2>' +
+    $("#brDeck .br-deck-in").innerHTML = '<p class="k" style="text-align:center">' + M[1] + " " + M[0] + '</p><h2 class="br-h1">Start a room</h2>' +
       '<button class="br-mode vis" type="button" data-p="1"><span class="mi">🌍</span><span class="mt"><b>Public room</b><small>Shows in the open rooms list, so anyone on Bull Run can jump in</small></span></button>' +
       '<button class="br-mode vis" type="button" data-p="0"><span class="mi">🔒</span><span class="mt"><b>Private room</b><small>Only people with your code or invite link</small></span></button>' +
+      '<p class="br-or">or</p>' + codeBar("brJoin2") +
       '<p class="br-alt"><button type="button" class="linkish" id="brVisBack">Back</button></p>';
     root.querySelectorAll(".br-mode.vis").forEach(function (b) { b.addEventListener("click", function () { createRoom(mode, b.dataset.p === "1"); }); });
+    wireCode("brJoin2");
     $("#brVisBack").addEventListener("click", home);
   }
   // ----- open rooms list (public rooms announce themselves on a shared lobby channel) -----
