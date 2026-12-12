@@ -60,13 +60,13 @@
 
   // ---------- questions ----------
   var BANK = null;
-  function loadBank() { return BANK ? Promise.resolve(BANK) : fetch("/data/bullrun/bank.json?v=4").then(function (r) { return r.json(); }).then(function (b) { BANK = b; return b; }); }
+  function loadBank() { return BANK ? Promise.resolve(BANK) : fetch("/data/bullrun/bank.json?v=5").then(function (r) { return r.json(); }).then(function (b) { BANK = b; return b; }); }
   function choose(list, key, n) { var p = perm(list.length, hash(key)); return list[p[((n % list.length) + list.length) % list.length]]; }
   // daily: n = day number. rooms/practice: n = a random seed (big number), so the set is fresh.
   function plan(n, fresh) {
     var k = fresh ? n % 1000003 : n, salt = fresh ? "r" + n : "";
     function num(level) { var L = BANK.num.filter(function (q) { return q.l === level; }); var t = choose(L, "num" + level + salt, k); var q = t.id ? NUMQ[t.id](rng(hash("n" + n + t.id))) : JSON.parse(JSON.stringify(t)); q.kind = "num"; q.l = level; return q; }
-    function mc(level) { var L = BANK.mc.filter(function (q) { return q.l === level; }); var c = JSON.parse(JSON.stringify(choose(L, "mc" + level + salt, k))); c.kind = "mc"; return c; }
+    function mc(level) { var L = BANK.mc.filter(function (q) { return q.l === level && (fresh || !q.d || q.d <= n); }); var c = JSON.parse(JSON.stringify(choose(L, "mc" + level + salt, k))); c.kind = "mc"; return c; }
     function chart(level) { var c = BANK.charts[level], i = perm(c, hash("ch" + level + salt))[k % c]; return { kind: "chart", l: level, src: "/data/bullrun/charts/L" + level + "/" + i + ".json" }; }
     function name() { var c = JSON.parse(JSON.stringify(choose(BANK.name, "name" + salt, Math.floor(k / 2)))); c.kind = "name"; return c; }
     var even = k % 2 === 0;
@@ -467,12 +467,19 @@
     frame("climb", '<a class="br-back" href="/">← BXTrades</a><span class="br-n"></span>' + muteBtn(),
       (vs && vs.b ? '<div class="br-vs">🐻 <b>' + esc(vs.n || "A friend") + "</b> finished Daily Charge #" + vs.d + " on <b>" + kfmt(vs.b) + "</b> " + esc(vs.g || "") + "<br>" + (vs.d === N ? "Same questions are waiting. Can you beat them?" : "That was a different day, but you can still try to beat it.") + "</div>" : "") +
       '<button class="br-mode m-daily" type="button" id="brDaily"><span class="mi">🐂</span><span class="mt"><b>Daily Charge</b><small>' + (done ? "✅ Done today · " + kfmt(done.bal) + " " + rank(done.bal)[1] + " · see result" : "7 questions · same for everyone · #" + N) + (S.streak ? " · 🔥" + S.streak : "") + '</small></span><span class="go">' + (done ? "›" : "Play") + "</span></button>" +
-      '<button class="br-mode m-blitz" type="button" id="brBlitz"><span class="mi">⚡</span><span class="mt"><b>Blitz</b><small>60 seconds · answer as many as you can' + (blitzBest() ? " · best " + kfmt(blitzBest()) : "") + '</small></span><span class="go">Go</span></button>' +
-      '<div class="br-duo"><button class="br-mode" type="button" id="brBvb"><span class="mi">🐂🆚🐻</span><span class="mt"><b>Bulls vs Bears</b><small>Live 1v1 duel</small></span></button>' +
-      '<button class="br-mode" type="button" id="brStamp"><span class="mi">🏁</span><span class="mt"><b>Stampede</b><small>Group race · 2–20</small></span></button></div>' +
-      '<h3 class="br-h3">🌍 Open rooms</h3><ul class="br-rooms" id="brRooms"><li class="empty">Looking for rooms…</li></ul>' +
-      '<form class="br-join" id="brJoin" autocomplete="off"><input id="brCode" maxlength="4" placeholder="Room code" autocapitalize="characters" aria-label="Room code"><button class="br-btn ghost" type="submit">Join</button></form>' +
-      '<details class="br-how-play"><summary>How scoring works</summary><ul><li>❌ Bear swipe: wrong or out of time, −$2k</li><li>🟡 Close: a number within 15%, +$500</li><li>✅ Clean read: right, +$2k</li><li>⚡ Sharp: right and quick, +$3.5k</li><li>🎯 Sniper: rare answer, exact number or lightning chart read, +$5k</li><li>💀 The last question is the boss: double stakes</li></ul><p>Each answer builds a candle. Climb past the flags: 🐂 Calf · 🐃 Bull · 🏔️ Summit · 👑 Raging Bull</p></details>' +
+      '<div class="br-tiles">' +
+      '<button class="br-tile m-blitz" type="button" id="brBlitz"><span class="ti">⚡</span><b>Blitz</b><small>60-second sprint</small><span class="chip">' + (blitzBest() ? "Best " + kfmt(blitzBest()) : "Solo") + "</span></button>" +
+      '<button class="br-tile m-bvb" type="button" id="brBvb"><span class="ti">🐂<i>vs</i>🐻</span><b>Bulls vs Bears</b><small>Live duel</small><span class="chip">1v1</span></button>' +
+      '<button class="br-tile m-stamp" type="button" id="brStamp"><span class="ti">🏁</span><b>Stampede</b><small>Group race</small><span class="chip">2–20</span></button></div>' +
+      '<section class="br-hub"><div class="br-tabs" role="tablist">' +
+      '<button type="button" role="tab" data-t="lb" aria-selected="true">🏆 Leaderboard</button>' +
+      '<button type="button" role="tab" data-t="rooms" aria-selected="false">🌍 Rooms<span class="br-tn" id="brRoomsN"></span></button>' +
+      '<button type="button" role="tab" data-t="how" aria-selected="false">❓ Scoring</button></div>' +
+      '<div class="br-pane" data-p="lb"><p class="br-pane-h">Daily Charge #' + N + ' · today\'s top traders</p><ol class="br-lb" id="brHomeLb"><li class="muted">Loading…</li></ol></div>' +
+      '<div class="br-pane" data-p="rooms" hidden><ul class="br-rooms" id="brRooms"><li class="empty">Looking for rooms…</li></ul>' +
+      '<form class="br-join" id="brJoin" autocomplete="off"><input id="brCode" maxlength="4" placeholder="Got a room code?" autocapitalize="characters" aria-label="Room code"><button class="br-btn sm" type="submit">Join</button></form></div>' +
+      '<div class="br-pane" data-p="how" hidden><ul class="br-how-l"><li>❌ Bear swipe: wrong or out of time, −$2k</li><li>🟡 Close: a number within 15%, +$500</li><li>✅ Clean read: right, +$2k</li><li>⚡ Sharp: right and quick, +$3.5k</li><li>🎯 Sniper: rare answer, exact number or lightning chart read, +$5k</li><li>💀 The last question is the boss: double stakes</li></ul><p class="br-pane-h">Each answer builds a candle. Climb past the flags: 🐂 Calf · 🐃 Bull · 🏔️ Summit · 👑 Raging Bull</p></div>' +
+      '</section>' +
       '<p class="br-alt"><button type="button" class="linkish" id="brPractice">Practice round</button>' + (/iPhone|iPad|Android/i.test(navigator.userAgent) && !(window.matchMedia && matchMedia("(display-mode: standalone)").matches) ? " · 📱 " + (/iPhone|iPad/i.test(navigator.userAgent) ? "Share → <b>Add to Home Screen</b> to play like an app" : "Menu → <b>Add to Home screen</b> to play like an app") : "") + "</p>",
       "home", '<h1>Bull Run</h1><p>Charge up the market. Dodge the bears.</p>');
     // a demo bull climbs in the background
@@ -491,6 +498,8 @@
     $("#brBvb").addEventListener("click", function () { chooseVis("bvb"); });
     $("#brBlitz").addEventListener("click", chooseBlitz);
     $("#brStamp").addEventListener("click", function () { chooseVis("stampede"); });
+    root.querySelectorAll(".br-tabs button").forEach(function (t) { t.addEventListener("click", function () { root.querySelectorAll(".br-tabs button").forEach(function (x) { x.setAttribute("aria-selected", x === t); }); root.querySelectorAll(".br-pane").forEach(function (p) { p.hidden = p.dataset.p !== t.dataset.t; }); }); });
+    homeBoard();
     listRooms();
     $("#brJoin").addEventListener("submit", function (e) { e.preventDefault(); var c = $("#brCode").value.toUpperCase().replace(/[^A-Z]/g, ""); if (c.length === 4) joinRoom(c); });
   }
@@ -555,18 +564,33 @@
     function lb() {
       var L = $("#brLb"); if (!L) return;
       if (!CFG.url) { L.innerHTML = '<li class="muted">Leaderboard unavailable.</li>'; return; }
-      api("floor_scores?select=player,bal,grid&day=eq." + today + "&order=bal.desc,created_at.asc&limit=200").then(function (rows) {
-        rows = rows || [];
-        if (!rows.length) { L.innerHTML = '<li class="muted">' + (nick() ? "No scores yet today. You could be first." : "Add a nickname above to put your score on the board.") + "</li>"; return; }
-        var ids = rows.slice(0, 20).map(function (r) { return r.player; });
-        return api("clash_players?select=id,nick&id=in.(" + ids.join(",") + ")").then(function (ps) {
-          var nm = {}; (ps || []).forEach(function (p) { nm[p.id] = p.nick; });
-          L.innerHTML = rows.slice(0, 20).map(function (r, i) { return '<li><span class="p">' + (["🥇", "🥈", "🥉"][i] || (i + 1) + ".") + '</span><span class="n">' + esc(nm[r.player] || "Trader") + " " + rank(r.bal)[1] + '</span><span class="b">' + kfmt(r.bal) + '</span><span class="gr">' + esc(r.grid) + "</span></li>"; }).join("");
-          var below = rows.filter(function (r) { return r.bal < bal; }).length;
-          if (rows.length > 1 && $("#brRankT")) $("#brRankT").textContent += " Better than " + Math.round(below / (rows.length - 1) * 100) + "% of traders today.";
-        });
+      fetchBoard(20).then(function (bd) {
+        if (!bd.rows.length) { L.innerHTML = '<li class="muted">' + (nick() ? "No scores yet today. You could be first." : "Add a nickname above to put your score on the board.") + "</li>"; return; }
+        L.innerHTML = boardHtml(bd.rows);
+        var below = bd.all.filter(function (r) { return r.bal < bal; }).length;
+        if (bd.all.length > 1 && $("#brRankT")) $("#brRankT").textContent += " Better than " + Math.round(below / (bd.all.length - 1) * 100) + "% of traders today.";
       }).catch(function () { L.innerHTML = '<li class="muted">Couldn\'t load the leaderboard.</li>'; });
     }
+  }
+  // today's Daily Charge scores with nicknames (rows sorted best first)
+  function fetchBoard(limit) {
+    return api("floor_scores?select=player,bal,grid&day=eq." + today + "&order=bal.desc,created_at.asc&limit=200").then(function (rows) {
+      rows = rows || []; if (!rows.length) return { rows: [], all: rows };
+      var top = rows.slice(0, limit), ids = top.map(function (r) { return r.player; });
+      return api("clash_players?select=id,nick&id=in.(" + ids.join(",") + ")").then(function (ps) {
+        var nm = {}; (ps || []).forEach(function (p) { nm[p.id] = p.nick; });
+        return { rows: top.map(function (r) { return { nick: nm[r.player] || "Trader", bal: r.bal, grid: r.grid }; }), all: rows };
+      });
+    });
+  }
+  function boardHtml(rows) { return rows.map(function (r, i) { return '<li><span class="p">' + (["🥇", "🥈", "🥉"][i] || (i + 1) + ".") + '</span><span class="n">' + esc(r.nick) + " " + rank(r.bal)[1] + '</span><span class="b">' + kfmt(r.bal) + '</span><span class="gr">' + esc(r.grid) + "</span></li>"; }).join(""); }
+  function homeBoard() {
+    var L = $("#brHomeLb"); if (!L) return;
+    if (!CFG.url) { L.innerHTML = '<li class="muted">Leaderboard unavailable.</li>'; return; }
+    fetchBoard(10).then(function (b) {
+      if (!$("#brHomeLb")) return;
+      L.innerHTML = b.rows.length ? boardHtml(b.rows) + (b.all.length > 10 ? '<li class="muted">+ ' + (b.all.length - 10) + " more traders today</li>" : "") : '<li class="muted">No scores yet today. Play the Daily Charge and take the top spot.</li>';
+    }).catch(function () { L.innerHTML = '<li class="muted">Couldn\'t load the leaderboard.</li>'; });
   }
   function countdown() {
     function tick() { var el = document.getElementById("brCount"); if (!el) return clearInterval(countdown.t); var p = ukParts(), s = 86400 - (+p.hour * 3600 + +p.minute * 60 + +p.second); el.textContent = Math.floor(s / 3600) + ":" + String(Math.floor(s % 3600 / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
@@ -721,7 +745,8 @@
         var st = lobbyCh.presenceState(), rooms = [];
         Object.keys(st).forEach(function (k) { var m = st[k][0]; if (m && m.code) rooms.push(m); });
         rooms.sort(function (a, b) { return (a.status === "waiting" ? 0 : 1) - (b.status === "waiting" ? 0 : 1) || b.n - a.n; });
-        el.innerHTML = rooms.length ? rooms.slice(0, 12).map(function (r) { var M = MODES[r.mode] || MODES.stampede, full = r.mode === "bvb" && r.n >= 2; return '<li><span class="ri">' + M[1] + '</span><span class="rt"><b>' + esc(r.host) + "'s " + M[0] + '</b><small>👥 ' + r.n + (r.mode === "bvb" ? "/2" : "") + " · " + (r.status === "waiting" ? "in the pen" : "racing now") + '</small></span><button class="br-btn sm' + (full || r.status !== "waiting" ? " ghost" : "") + '" type="button" data-code="' + esc(r.code) + '">' + (full ? "Watch" : r.status === "waiting" ? "Join" : "Join next") + "</button></li>"; }).join("") : '<li class="empty">No open rooms right now. Start one and your friends can jump in.</li>';
+        el.innerHTML = rooms.length ? rooms.slice(0, 12).map(function (r) { var M = MODES[r.mode] || MODES.stampede, full = r.mode === "bvb" && r.n >= 2; return '<li><span class="ri">' + M[1] + '</span><span class="rt"><b>' + esc(r.host) + "'s " + M[0] + '</b><small>👥 ' + r.n + (r.mode === "bvb" ? "/2" : "") + " · " + (r.status === "waiting" ? "in the pen" : "racing now") + '</small></span><button class="br-btn sm' + (full || r.status !== "waiting" ? " ghost" : "") + '" type="button" data-code="' + esc(r.code) + '">' + (full ? "Watch" : r.status === "waiting" ? "Join" : "Join next") + "</button></li>"; }).join("") : '<li class="empty">No open rooms right now. Start a Bulls vs Bears or Stampede room and your friends can jump in.</li>';
+        var rn = $("#brRoomsN"); if (rn) rn.textContent = rooms.length ? " " + rooms.length : "";
         el.querySelectorAll("button[data-code]").forEach(function (b) { b.addEventListener("click", function () { stopList(); joinRoom(b.dataset.code); }); });
       });
       lobbyCh.subscribe();
@@ -793,9 +818,12 @@
     room.order = Object.keys(P).sort(function (a, b) { return (P[a].at - P[b].at) || (a < b ? -1 : 1); });
     var h = room.order.filter(function (k) { return P[k].host; })[0] || room.order[0];
     var was = room.hostId === room.me; room.hostId = h;
-    room.mode = room.mode || (P[h] && P[h].mode) || "stampede"; if (P[h] && P[h].pub != null && h !== room.me) room.pub = !!P[h].pub;
+    // someone who joined by code learns the mode from the host (their first sync can arrive before the host's)
+    var oldMode = room.mode;
+    if (h !== room.me && P[h] && P[h].mode) room.mode = P[h].mode; else room.mode = room.mode || (P[h] && P[h].mode) || "stampede";
+    if (P[h] && P[h].pub != null && h !== room.me) room.pub = !!P[h].pub;
     if (h === room.me && !was && room.phase !== "lobby" && room.phase !== "end") resumeAsHost();
-    if (room.phase === "lobby") { if (!$("#brPen")) lobby(); else paintLobby(); } else paintRoom();
+    if (room.phase === "lobby") { if (!$("#brPen") || (oldMode && oldMode !== room.mode)) lobby(); else paintLobby(); } else paintRoom();
     announce(); ppl();
   }
   function ppl() { var el = document.getElementById("brPpl"); if (el && room) el.textContent = "👥 " + room.order.length; }

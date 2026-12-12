@@ -362,3 +362,73 @@ NUMFACT = [
     (4, "What year was the Bretton Woods agreement, which set up the post-war currency system?", 1944, "", "July 1944, before World War II had even ended.", "During World War II.", {"yr": 1}),
     (4, "What year did the US stop letting dollars be swapped for gold?", 1971, "", "The 'Nixon shock' in August 1971.", "The early 1970s.", {"yr": 1}),
 ]
+
+
+# ===================== EVERYDAY MONEY & MARKETS (added Dec 2026) =====================
+# General-knowledge questions anyone can have a go at, no trading jargon needed.
+# They join Blitz, practice and live rooms straight away, and the Daily Charge from Daily Charge #2
+# (so the questions for a day that's already been played never change).
+MC_GENERAL_FROM_DAY = 2
+MC_GENERAL = [
+    # ---- level 1: anyone can get these ----
+    (1, "What is a 'share' (or stock)?", ["A small piece of ownership in a company", "A loan to a company", "A type of bank account", "A company's logo"], "Own a share and you own a tiny slice of the company.", "general"),
+    (1, "What does a stock exchange do?", ["Gives buyers and sellers one place to trade", "Prints money", "Sets interest rates", "Collects taxes"], "It's a marketplace, just for shares instead of fruit and veg.", "general"),
+    (1, "You buy something for $10 and sell it for $15. What's your profit?", ["$5", "$15", "$25", "$1.50"], "Sell price minus buy price: $15 − $10 = $5.", "general"),
+    (1, "You buy at $20 and sell at $16. What happened?", ["A $4 loss", "A $4 profit", "A $16 profit", "You broke even"], "You sold for less than you paid: $16 − $20 = −$4.", "general"),
+    (1, "A price drops from $100 to $50. How much did it fall?", ["50%", "100%", "25%", "200%"], "It lost half its value, and half is 50%.", "general"),
+    (1, "Your $50,000 Bull Run account grows to $55,000. By what %?", ["10%", "5%", "15%", "50%"], "$5,000 is a tenth of $50,000, which is 10%.", "general"),
+    (1, "You have $1,000 and risk 1% on a trade. How much are you risking?", ["$10", "$100", "$1", "$50"], "1% of $1,000 is $10.", "risk"),
+    (1, "What's the currency of Japan?", ["Yen", "Yuan", "Won", "Rupee"], "Yuan is China, won is South Korea, rupee is India.", "general"),
+    (1, "What's the currency of the United Kingdom?", ["Pound sterling", "Euro", "Dollar", "Franc"], "The UK kept the pound and never joined the euro.", "general"),
+    (1, "Which currency do most EU countries use?", ["Euro", "Pound", "Franc", "Krone"], "Twenty-odd EU countries share the euro.", "general"),
+    (1, "Which of these is NOT a currency?", ["Nasdaq", "Peso", "Rand", "Krona"], "Nasdaq is a US stock exchange. The rest are money.", "general"),
+    (1, "Which of these is a cryptocurrency?", ["Bitcoin", "Nasdaq", "Visa", "FTSE"], "Nasdaq and FTSE are stock market names, Visa is a card company.", "crypto"),
+    (1, "What does 'diversify' mean when investing?", ["Spreading your money across different things", "Putting everything in one stock", "Only buying crypto", "Selling everything"], "If one thing goes wrong, the others can soften the blow.", "general"),
+    (1, "'Don't put all your eggs in one basket' is advice about...", ["Spreading your risk", "Buying more of one stock", "Trading faster", "Saving on fees"], "Drop one basket and you've not lost every egg.", "general"),
+    (1, "What is inflation?", ["Prices in general rising over time", "Prices in general falling", "A stock going up fast", "A bank raising its fees"], "A pint, a bus fare, a loaf: inflation is why they cost more than they used to.", "general"),
+    (1, "Prices rise 10% a year. What happens to cash kept under the mattress?", ["It buys less each year", "It grows 10% a year", "It stays worth exactly the same", "It doubles"], "The number stays the same, but each pound or dollar buys less.", "general"),
+    (1, "What's 'interest' on a savings account?", ["Money the bank pays you for keeping cash there", "A fee for opening the account", "Money you owe the bank", "A tax on savings"], "The bank uses your money, so it pays you a little for it.", "general"),
+    (1, "What's the UK's central bank called?", ["The Bank of England", "Barclays", "The Royal Mint", "The London Stock Exchange"], "It sets UK interest rates. The Royal Mint makes the coins.", "general"),
+    (1, "What does 'buy low, sell high' mean?", ["Buy cheap, then sell for more", "Only buy big companies", "Sell when the price is low", "Never sell"], "The oldest money-making idea there is. The hard part is doing it.", "basics"),
+    (1, "What's a 'portfolio'?", ["All the investments you own", "One single trade", "A trading app", "A broker's office"], "Your whole collection of shares, funds, crypto and so on.", "general"),
+    (1, "What's a 'broker'?", ["A company that lets you buy and sell in the markets", "A person who sets prices", "A type of order", "A chart pattern"], "You place the order, the broker gets it to the market.", "general"),
+    (1, "What does 'all-time high' (ATH) mean?", ["The highest price ever reached", "Today's highest price", "The opening price", "A price that can never be beaten"], "A new ATH means it's never been this high before.", "basics"),
+    (1, "What does 'HODL' mean in crypto slang?", ["Holding on and not selling", "Selling everything now", "Buying with borrowed money", "A type of coin"], "It started as a typo of 'hold' on a Bitcoin forum in 2013.", "crypto"),
+    (1, "In trading slang, 'to the moon' means...", ["Price is expected to rise a lot", "Price is crashing", "The market is closed", "A trade was stopped out"], "Rockets, moons and 🚀 emojis all mean: up, a lot.", "psychology"),
+    (1, "In trading slang, 'paper hands' means...", ["Selling at the first sign of trouble", "Trading on paper charts", "Never selling", "Only using a demo account"], "The opposite is 'diamond hands': holding through the scary bits.", "psychology"),
+    (1, "What's a trading journal for?", ["Writing down your trades so you can learn from them", "Reading market news", "Paying your taxes", "Messaging your broker"], "Notes on why you entered and how it went show your habits fast.", "psychology"),
+    (1, "What does 'cutting your losses' mean?", ["Getting out of a losing trade before it gets worse", "Lowering your fees", "Taking profit early", "Adding to a losing trade"], "A small loss is easy to recover. A big one isn't.", "risk"),
+    (1, "What does 'let your winners run' mean?", ["Don't close a good trade too early", "Close every trade quickly", "Trade more often", "Always use leverage"], "Big winners pay for lots of small losers, so give them room.", "risk"),
+    (1, "Which is the safest habit for a new trader?", ["Risk a small, fixed amount on each trade", "Go all in on one big trade", "Double your size after a loss", "Trade with your rent money"], "Small, steady risk keeps you in the game long enough to learn.", "risk"),
+    (1, "Which company's stock ticker is AAPL?", ["Apple", "Amazon", "Alphabet (Google)", "Airbnb"], "Amazon is AMZN, Alphabet is GOOGL, Airbnb is ABNB.", "markets"),
+    (1, "Which company's stock ticker is TSLA?", ["Tesla", "Target", "Toyota", "T-Mobile"], "Target is TGT, Toyota is TM, T-Mobile is TMUS.", "markets"),
+    (1, "Roughly how many big US companies are in the S&P 500?", ["500", "50", "5,000", "100"], "The clue's in the name. It's the classic 'US stock market' number.", "markets"),
+    (1, "The FTSE 100 tracks the biggest companies listed in...", ["The UK", "The USA", "Japan", "Germany"], "100 of the largest companies on the London Stock Exchange.", "markets"),
+    (1, "Which famous New York street is known for finance?", ["Wall Street", "Broadway", "Fifth Avenue", "Baker Street"], "Broadway is theatres, Fifth Avenue is shops, Baker Street is London (and Sherlock).", "general"),
+
+    # ---- level 2: a bit of thinking ----
+    (2, "What is 'compound interest'?", ["Earning interest on your interest too", "Interest paid only once", "A fee for paying late", "Interest that shrinks each year"], "Year two's interest is worked out on year one's total, so it snowballs.", "general"),
+    (2, "$100 grows 10%, then another 10% the next year. How much now?", ["$121", "$120", "$110", "$200"], "$100 → $110, then 10% of $110 is $11, so $121.", "general"),
+    (2, "A price falls 50%. How much must it rise to get back to where it started?", ["100%", "50%", "25%", "75%"], "$100 → $50. Getting back to $100 means doubling, which is +100%.", "risk"),
+    (2, "You have $5,000 and risk 2% on a trade. How much is that?", ["$100", "$10", "$1,000", "$250"], "2% of $5,000 is $100.", "risk"),
+    (2, "You win 3 trades of $100 and lose 2 of $50. Where are you?", ["Up $200", "Up $300", "Up $100", "Down $50"], "+$300 from the wins, −$100 from the losses.", "risk"),
+    (2, "Who usually sets a country's main interest rate?", ["Its central bank", "Its stock exchange", "Its biggest high street bank", "The prime minister or president"], "The Fed in the US, the Bank of England in the UK, the ECB for the euro.", "general"),
+    (2, "What's the central bank of the United States called?", ["The Federal Reserve (the Fed)", "The Treasury", "Wall Street", "The Bank of America"], "Bank of America is a normal bank. The Fed sets US rates.", "general"),
+    (2, "What is a 'recession'?", ["A stretch where the economy shrinks", "Stocks hitting a record high", "A bank putting rates up", "A company joining the stock market"], "A common rule of thumb is two quarters in a row of the economy shrinking.", "general"),
+    (2, "What does GDP measure?", ["The total value of what a country produces", "How much debt a government has", "A country's tax rate", "The size of its stock market"], "Gross Domestic Product: the economy's size in one number.", "news"),
+    (2, "Gold is often called a 'safe haven'. What does that mean?", ["People buy it when they're worried", "Its price never moves", "It's kept in a safe", "It always beats stocks"], "When fear rises, money often runs to gold.", "markets"),
+    (2, "What's a 'blue chip' stock?", ["A big, well-known, steady company", "A tiny brand-new company", "A crypto coin", "Any stock under $1"], "The name comes from poker, where blue chips were worth the most.", "markets"),
+    (2, "What's a 'penny stock'?", ["A very cheap, usually risky small-company share", "A share in a coin maker", "A share that pays a penny dividend", "A share that never moves"], "Cheap doesn't mean good value. They can swing wildly.", "markets"),
+    (2, "What's a 'bubble' in markets?", ["Prices rising far above what things are really worth", "A very quiet market", "A new company listing", "A chart with round candles"], "Bubbles inflate on hype, then pop.", "general"),
+    (2, "Which currency is traded the most in the world?", ["US dollar", "Euro", "Japanese yen", "British pound"], "The dollar is on one side of almost 9 in 10 forex trades.", "forex"),
+    (2, "Who created Bitcoin, using a made-up name?", ["Satoshi Nakamoto", "Vitalik Buterin", "Elon Musk", "Changpeng Zhao"], "Nobody knows for sure who Satoshi really is. Vitalik created Ethereum.", "crypto"),
+    (2, "Ethereum's own coin is called...", ["Ether (ETH)", "Bitcoin (BTC)", "Solana (SOL)", "Dogecoin (DOGE)"], "Ethereum is the network, ether is the coin that runs on it.", "crypto"),
+    (2, "Warren Buffett's famous Rule No. 1 is...", ["Never lose money", "Always use leverage", "Buy whatever's trending", "Sell in May"], "Rule No. 2: never forget Rule No. 1.", "psychology"),
+    (2, "In 'The Wolf of Wall Street' (2013), who played stockbroker Jordan Belfort?", ["Leonardo DiCaprio", "Brad Pitt", "Matt Damon", "Christian Bale"], "Directed by Martin Scorsese, based on Belfort's memoir.", "general"),
+    (2, "Which feeling makes traders hold losing trades too long?", ["Hope", "Boredom", "Patience", "Discipline"], "'It'll come back' is hope talking. A stop loss takes the choice away.", "psychology"),
+
+    # ---- level 3: general knowledge, a little trickier ----
+    (3, "A 2-for-1 stock split means...", ["You get 2 shares for each 1, each worth half as much", "The company splits into two companies", "Your money doubles", "The share price doubles"], "More slices, same pizza. Your total value doesn't change.", "markets"),
+    (3, "Where did the world's first proper stock exchange open, in the 1600s?", ["Amsterdam", "London", "New York", "Paris"], "Shares in the Dutch East India Company traded there from 1602.", "general"),
+    (3, "'Sell in May and go away' is an old saying about...", ["Markets often being quieter over the summer", "Selling your house in spring", "A tax deadline", "Crypto halvings"], "It's an old rule of thumb, not a guarantee.", "markets"),
+]

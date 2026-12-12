@@ -263,7 +263,7 @@ body.br-app .topbar,body.br-app .tabbar,body.br-app footer,body.br-app .site-ft,
 .br-deck.home,.br-deck.play,.br-deck.lobby{background:transparent;border:0!important;box-shadow:none}
 .br-deck.home::before,.br-deck.play::before,.br-deck.lobby::before{display:none}
 .br-deck.home{max-height:64dvh;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14px)}
-.br-deck.home .br-mode,.br-deck.home .br-rooms li,.br-deck.home .br-join input,.br-deck.home .br-join .br-btn,.br-deck.home .br-how-play,.br-deck.home .br-vs{background:color-mix(in srgb,var(--card) 94%,transparent);box-shadow:0 10px 28px -14px rgba(10,20,40,.55);border-color:color-mix(in srgb,var(--rule) 70%,transparent)}
+.br-deck.home .br-mode,.br-deck.home .br-vs{background:color-mix(in srgb,var(--card) 94%,transparent);box-shadow:0 10px 28px -14px rgba(10,20,40,.55);border-color:color-mix(in srgb,var(--rule) 70%,transparent)}
 .br-deck.home .br-mode.m-daily{background:linear-gradient(135deg,color-mix(in srgb,var(--hi) 55%,var(--card)),var(--card));box-shadow:0 14px 34px -14px rgba(10,20,40,.6)}
 .br-deck.home .br-h3,.br-deck.home .br-alt,.br-deck.lobby .br-hint,.br-deck.lobby .br-lobby-row,.br-deck.lobby .br-wait{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45),0 0 14px rgba(0,0,0,.25)}
 .br-deck.home .br-alt .linkish{color:#fff}
@@ -326,4 +326,45 @@ body.br-app .topbar,body.br-app .tabbar,body.br-app footer,body.br-app .site-ft,
 .br-pb{text-align:center;font-weight:800;margin:.2rem 0 .8rem}
 @keyframes brSide{from{transform:translateX(30px);opacity:0}}
 @keyframes brDeckC{from{transform:translate(-50%,30px);opacity:0}}
+/* ===== home: colour-coded modes + one glass panel for the board, rooms and scoring ===== */
+.br-deck.home .br-deck-in{display:flex;flex-direction:column;gap:.6rem}
+.br-deck.home .br-mode.m-daily{margin:0;border:0;padding:1rem 1.1rem;background:linear-gradient(120deg,#ffe36e,#ffc94a 55%,#ffb238);color:#2a1d00;box-shadow:0 14px 34px -14px rgba(120,70,0,.65),inset 0 1px 0 rgba(255,255,255,.55)}
+.br-deck.home .br-mode.m-daily .mt small{color:#5a4310}
+.br-deck.home .br-mode.m-daily .go{background:#2a1d00;color:#ffe36e;box-shadow:0 3px 0 #000}
+.br-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.br-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;min-width:0;text-align:left;font:inherit;color:#fff;border:0;border-radius:18px;padding:.8rem .85rem .85rem;cursor:pointer;overflow:hidden;box-shadow:0 12px 28px -14px rgba(10,20,40,.7),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s cubic-bezier(.2,.8,.2,1),filter .2s}
+.br-tile:hover{filter:brightness(1.07);transform:translateY(-2px)}.br-tile:active{transform:scale(.97)}
+.br-tile:focus-visible,.br-mode:focus-visible,.br-tabs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.br-tile .ti{font-size:1.9rem;line-height:1;white-space:nowrap;margin-bottom:.35rem;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.br-tile .ti i{font:900 .7rem var(--sans);font-style:normal;vertical-align:middle;margin:0 .15rem;background:rgba(0,0,0,.28);border-radius:6px;padding:.1rem .3rem;letter-spacing:.04em;text-transform:uppercase}
+.br-tile b{font:800 1.08rem/1.15 var(--serif);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.br-tile small{font:600 .8rem var(--sans);opacity:.92}
+.br-tile .chip{position:absolute;top:.6rem;right:.6rem;font:800 .68rem var(--sans);letter-spacing:.04em;background:rgba(0,0,0,.25);border-radius:999px;padding:.2rem .5rem;white-space:nowrap}
+.br-tile.m-blitz{background:linear-gradient(150deg,#ff9f1c,#ff4d6d)}
+.br-tile.m-bvb{background:linear-gradient(115deg,#1f9d55 0%,#1f9d55 46%,#d64545 54%,#d64545 100%)}
+.br-tile.m-stamp{background:linear-gradient(150deg,#6d6cf6,#9b4dea)}
+.br-hub{border-radius:20px;background:rgba(17,24,45,.58);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 34px -16px rgba(0,0,0,.6);color:#fff;overflow:hidden}
+.br-tabs{display:flex;gap:.25rem;padding:.35rem;background:rgba(0,0,0,.18)}
+.br-tabs button{flex:1;min-width:0;font:700 .86rem var(--sans);color:rgba(255,255,255,.78);background:none;border:0;border-radius:12px;padding:.55rem .4rem;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br-tabs button[aria-selected="true"]{background:rgba(255,255,255,.16);color:#fff}
+.br-tn{display:inline-block;min-width:1.2rem;margin-left:.3rem;font-size:.72rem;background:#ff4d6d;color:#fff;border-radius:999px;padding:0 .3rem}
+.br-tn:empty{display:none}
+.br-pane{padding:.55rem .75rem .75rem;max-height:200px;overflow:auto}
+.br-pane-h{margin:.1rem .1rem .4rem;font:600 .8rem var(--sans);color:rgba(255,255,255,.72)}
+.br-hub .br-lb{margin:0;max-width:none}
+.br-hub .br-lb li{border-bottom:1px solid rgba(255,255,255,.1);padding:.42rem .3rem;color:#fff}
+.br-hub .br-lb li:last-child{border-bottom:0}
+.br-hub .br-lb .muted{color:rgba(255,255,255,.75);text-align:center;font-size:.9rem}
+.br-hub .br-lb .gr{opacity:.85}
+.br-hub .br-rooms li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);color:#fff;box-shadow:none}
+.br-hub .br-rooms li.empty{color:rgba(255,255,255,.78);border-style:dashed;background:none}
+.br-hub .br-rooms .rt small{color:rgba(255,255,255,.7)}
+.br-hub .br-rooms .br-btn.ghost{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.2)}
+.br-hub .br-join{margin-top:.55rem}
+.br-hub .br-join input{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;box-shadow:none}
+.br-hub .br-join input::placeholder{color:rgba(255,255,255,.65)}
+.br-how-l{list-style:none;padding:0;margin:0 0 .4rem;display:grid;gap:.3rem;font-size:.9rem;line-height:1.4}
+.br-deck.home .br-alt{margin:.2rem 0 0}
+@media (max-width:420px){.br-tiles{gap:.45rem}.br-tile{padding:.7rem .6rem .75rem;border-radius:16px}.br-tile b{font-size:.95rem}.br-tile small{font-size:.72rem}.br-tile .ti{font-size:1.5rem}.br-tile .ti i{display:none}.br-tile.m-bvb .chip{display:none}.br-tile .chip{top:.45rem;right:.45rem;font-size:.62rem}.br-tabs button{font-size:.78rem}}
+@media (min-width:900px){.br-deck.home{width:640px;max-height:64dvh}}
 @media (prefers-reduced-motion:reduce){.br *,.br *::before,.br *::after{animation:none!important;transition:none!important}}
