@@ -679,3 +679,119 @@ _TO_HARD = [
 ]
 RELEVEL = dict([(q, 2) for q in _TO_MEDIUM] + [(q, 3) for q in _TO_HARD])
 RETAG = {"Which of these is a cryptocurrency?": "general"}
+
+# ---- batch 4 (Dec 2026): brands, money history, everyday maths, work and pay, habits, pop culture ----
+MC_GENERAL += [
+    # brands and mascots
+    (1, "Ronald McDonald is the mascot of...", ["McDonald's", "Burger King", "KFC", "Wendy's"], "He's been around since the 1960s.", "brands"),
+    (1, "Colonel Sanders is the face of...", ["KFC", "McDonald's", "Subway", "Pizza Hut"], "Harland Sanders founded Kentucky Fried Chicken.", "brands"),
+    (1, "Which brand's logo is three stripes?", ["Adidas", "Nike", "Puma", "Reebok"], "Nike has the swoosh, Puma the leaping cat.", "brands"),
+    (1, "Which company makes the MacBook?", ["Apple", "Microsoft", "Dell", "HP"], "Mac is short for Macintosh, a type of apple.", "brands"),
+    (1, "Which app was renamed 'X' in 2023?", ["Twitter", "Snapchat", "TikTok", "Instagram"], "The blue bird logo was swapped for an X.", "brands"),
+    (2, "Which company makes the Kindle e-reader?", ["Amazon", "Apple", "Google", "Sony"], "Fitting, since Amazon started out selling books.", "brands"),
+    (2, "LEGO comes from which country?", ["Denmark", "Germany", "Sweden", "Netherlands"], "The name comes from the Danish 'leg godt': play well.", "brands"),
+    (2, "Nokia is a company from...", ["Finland", "Sweden", "Japan", "Germany"], "It started as a paper mill in 1865.", "brands"),
+    (2, "Red Bull comes from which country?", ["Austria", "Germany", "USA", "UK"], "Based on a Thai drink called Krating Daeng.", "brands"),
+    (2, "Which company makes the Pixel phone?", ["Google", "Samsung", "Apple", "Sony"], "Samsung makes the Galaxy.", "brands"),
+    (2, "Tesco, Sainsbury's and Asda are all...", ["UK supermarkets", "Banks", "Phone networks", "Car brands"], "The biggest supermarket chains in Britain.", "brands"),
+    (2, "The arrow in Amazon's logo points from A to...", ["Z", "M", "N", "P"], "They sell everything from A to Z (and it looks like a smile).", "brands"),
+    (3, "Google's very first name was...", ["BackRub", "Googol", "SearchIt", "PageRank"], "Renamed after 'googol', the number 1 followed by 100 zeros.", "brands"),
+    (3, "Which company was first called Blue Ribbon Sports?", ["Nike", "Adidas", "Puma", "Reebok"], "Renamed after the Greek goddess of victory.", "brands"),
+    (3, "Which drink was first sold in 1886 at a pharmacy in Atlanta?", ["Coca-Cola", "Pepsi", "Fanta", "Sprite"], "It was sold as a tonic for 5 cents a glass.", "brands"),
+
+    # money through history
+    (1, "Swapping goods directly, without money, is called...", ["Bartering", "Banking", "Borrowing", "Budgeting"], "Like trading three chickens for a sack of flour.", "history"),
+    (1, "Which of these came first?", ["Coins", "Credit cards", "Cash machines", "Contactless payments"], "Coins go back over 2,500 years.", "history"),
+    (1, "Paying 'contactless' means...", ["Tapping your card or phone on the reader", "Posting a cheque", "Signing a receipt", "Paying cash only"], "No PIN needed for small amounts.", "money"),
+    (1, "Which is usually worth the most per gram?", ["Gold", "Silver", "Copper", "Iron"], "Gold is rare and doesn't rust, which is why it's been valued for thousands of years.", "general"),
+    (2, "What's a cheque?", ["A written note telling your bank to pay someone", "A type of coin", "A receipt", "A loan"], "Much rarer now that bank transfers are instant.", "money"),
+    (2, "Gold's chemical symbol is...", ["Au", "Go", "Gd", "Ag"], "From the Latin 'aurum'. Ag is silver.", "general"),
+    (2, "Gold stored in big bars by banks is called...", ["Bullion", "Nuggets", "Ore", "Tokens"], "A standard bar weighs about 12.4 kg.", "general"),
+    (2, "Fort Knox in the US is famous for storing...", ["Gold", "Oil", "Banknotes", "Diamonds"], "One of the most heavily guarded vaults in the world.", "history"),
+    (3, "Silver's chemical symbol is...", ["Ag", "Si", "Sv", "Au"], "From the Latin 'argentum'. Si is silicon.", "general"),
+    (3, "Which country is usually credited with inventing paper money?", ["China", "Italy", "England", "Egypt"], "It was in use there over 1,000 years ago.", "history"),
+    (3, "Who was on the UK's first plastic (polymer) £5 note in 2016?", ["Winston Churchill", "Charles Darwin", "Jane Austen", "Alan Turing"], "Polymer notes last longer and survive the washing machine.", "history"),
+    (3, "Alan Turing appears on which Bank of England note?", ["£50", "£5", "£10", "£20"], "The codebreaker and computer pioneer, since 2021.", "history"),
+    (3, "Jane Austen appears on which Bank of England note?", ["£10", "£5", "£20", "£50"], "Since 2017.", "history"),
+
+    # everyday maths
+    (1, "3 drinks at £2 each costs...", ["£6", "£5", "£2", "£9"], "3 × £2 = £6.", "money"),
+    (1, "A £40 meal and you leave a 10% tip. How much is the tip?", ["£4", "£10", "£40", "£1"], "10% means divide by 10.", "money"),
+    (1, "Buy one, get one free on a £4 item. What does each work out at?", ["£2", "£4", "£1", "£8"], "Two items for £4.", "money"),
+    (1, "What's 50% of £90?", ["£45", "£50", "£90", "£40"], "50% is half.", "money"),
+    (1, "£15 a week for 4 weeks adds up to...", ["£60", "£19", "£45", "£75"], "4 × £15 = £60.", "money"),
+    (1, "Dinner for 3 costs £75. What does each person pay?", ["£25", "£15", "£30", "£22.50"], "£75 ÷ 3 = £25.", "money"),
+    (2, "A £200 TV is 30% off. What do you pay?", ["£140", "£170", "£60", "£100"], "30% of £200 is £60 off.", "money"),
+    (2, "What's 20% of £45?", ["£9", "£4.50", "£20", "£12"], "10% is £4.50, so 20% is £9.", "money"),
+    (2, "You earn £2,000 and spend £1,700 a month. How much do you save in a year?", ["£3,600", "£300", "£1,700", "£24,000"], "£300 a month × 12.", "money"),
+    (2, "Which is more: 25% of £80 or 50% of £30?", ["25% of £80", "50% of £30", "They're the same", "You can't tell"], "£20 against £15.", "money"),
+    (2, "£500 is split 60/40 between two people. The bigger share is...", ["£300", "£200", "£250", "£340"], "60% of £500.", "money"),
+    (2, "A phone is £600 up front, or £30 a month for 24 months. How much more is the monthly plan?", ["£120", "£30", "£600", "£0"], "£30 × 24 = £720, which is £120 more.", "money"),
+    (3, "Prices rise 10%, then fall 10%. Compared with the start they are...", ["Slightly lower", "Exactly the same", "Slightly higher", "Double"], "£100 → £110 → £99. The fall is 10% of a bigger number.", "money"),
+    (3, "£1,000 drops 20%, then rises 20%. How much now?", ["£960", "£1,000", "£1,040", "£800"], "£1,000 → £800 → £960.", "risk"),
+
+    # work and pay
+    (1, "What's a wage?", ["Pay for work, often by the hour", "A tax", "A loan", "A savings account"], "A salary is a fixed yearly amount instead.", "money"),
+    (1, "What does a pay rise mean?", ["Your pay goes up", "A bonus for one month only", "A new tax", "A pension payment"], "Ideally by more than inflation.", "money"),
+    (2, "What's overtime?", ["Extra hours worked beyond your normal hours", "A long lunch break", "A holiday", "A pay cut"], "Often paid at a higher rate.", "money"),
+    (2, "Being self-employed means...", ["Working for yourself instead of an employer", "Being unemployed", "Working for the government", "Being retired"], "You sort out your own tax too.", "money"),
+    (2, "What's a payslip?", ["A record of your pay and deductions", "A bank card", "A shop receipt", "A loan form"], "Worth checking each month.", "money"),
+    (2, "What's a side hustle?", ["Extra work on top of your main job", "A dance move", "A tax", "A type of loan"], "Reselling, tutoring, freelancing, and so on.", "money"),
+    (2, "Being paid commission means...", ["You're paid based on how much you sell", "You're on a fixed salary", "You pay a tax", "You've been fined"], "Common in sales jobs.", "money"),
+    (2, "A freelancer usually...", ["Works for different clients on their own terms", "Works for free", "Is a full-time employee", "Is a student"], "They're self-employed.", "money"),
+
+    # money habits
+    (1, "Which is the best habit for saving?", ["Putting some aside as soon as you're paid", "Saving whatever's left at the end of the month", "Never checking your balance", "Spending first, then seeing"], "What's left at the end of the month is usually nothing.", "money"),
+    (1, "What's 'impulse buying'?", ["Buying things on a whim without planning", "Buying in bulk", "Saving up first", "Only buying online"], "Waiting 24 hours before buying is a classic fix.", "money"),
+    (1, "'Buy now, pay later' means...", ["You get it now and pay in instalments", "It's a free gift", "You get a refund", "You pay double up front"], "Easy to use, easy to overdo.", "money"),
+    (2, "'Pay yourself first' means...", ["Save a set amount before spending on anything else", "Buy yourself a treat first", "Take out a loan", "Pay your bills last"], "Automate it and you don't have to think about it.", "money"),
+    (2, "The 50/30/20 budget splits your money into...", ["Needs, wants and savings", "Rent, food and fun", "Tax, pension and bills", "Shares, gold and cash"], "50% needs, 30% wants, 20% savings.", "money"),
+    (2, "Which usually costs the most in the long run?", ["Only paying the minimum on a credit card", "Paying in cash", "Paying by debit card", "Paying a credit card off in full"], "The interest keeps stacking up.", "money"),
+
+    # the stock market, explained simply
+    (1, "Buy a share in a company and you become a...", ["Part-owner", "Customer", "Employee", "Lender"], "A very small part-owner, but an owner.", "general"),
+    (1, "A company does really well. Its share price usually...", ["Goes up", "Goes down", "Stays the same", "Disappears"], "More people want to own a piece of it.", "general"),
+    (1, "Lots of people want to sell a share and few want to buy. The price usually...", ["Falls", "Rises", "Stays the same", "Doubles"], "More sellers than buyers pushes the price down.", "general"),
+    (2, "Which city is home to both the NYSE and the Nasdaq?", ["New York", "Chicago", "Washington DC", "Boston"], "The two biggest stock exchanges in the world.", "markets"),
+    (2, "Which of these is a stock exchange?", ["Nasdaq", "FTSE 100", "DAX", "Nikkei 225"], "The others are indexes: lists of companies, not places to trade.", "markets"),
+    (2, "When a company 'goes public', it...", ["Starts selling its shares on a stock exchange", "Opens a new shop", "Gives its products away", "Closes down"], "Anyone can then buy its shares.", "markets"),
+    (2, "A stock market crash is...", ["A sudden, big fall in share prices across the market", "A computer failure", "A company going public", "A tax rise"], "Like 1929, 1987, 2008 and 2020.", "history"),
+    (2, "Which index is usually used to mean 'the US stock market'?", ["The S&P 500", "The FTSE 100", "The Nikkei 225", "The DAX"], "500 of the biggest US companies.", "markets"),
+
+    # crypto (hard)
+    (3, "Which of these is a well-known crypto exchange?", ["Coinbase", "Nasdaq", "Vanguard", "Barclays"], "Nasdaq is a stock exchange, Vanguard a fund company, Barclays a bank.", "crypto"),
+    (3, "A crypto 'cold wallet' is...", ["One kept offline", "One with no coins in it", "A frozen bank account", "A broken phone"], "Offline means hackers can't reach it over the internet.", "crypto"),
+    (3, "What does BTC stand for?", ["Bitcoin", "Big Trading Coin", "Blockchain Token Currency", "Bank Transfer Code"], "Its ticker, like a stock's.", "crypto"),
+    (3, "A crypto 'airdrop' is...", ["Free tokens sent to people's wallets", "A price crash", "A wallet hack", "A delivery by drone"], "Often used to promote a new coin. Watch out for fake ones.", "crypto"),
+    (4, "Bitcoin's very first block is called the...", ["Genesis block", "Alpha block", "Satoshi block", "Zero block"], "Mined on 3 January 2009.", "crypto"),
+
+    # history and the news
+    (1, "'Brexit' means...", ["The UK leaving the EU", "A breakfast deal", "A British stock index", "A bank"], "Britain + exit.", "history"),
+    (2, "The 'credit crunch' is another name for...", ["The 2007–2008 financial crisis", "The dot-com crash", "Black Monday", "The 1970s oil crisis"], "Banks stopped lending to each other.", "history"),
+    (3, "Euro notes and coins first went into people's pockets in...", ["2002", "1999", "1992", "2008"], "The euro existed on screens from 1999.", "history"),
+    (3, "Oil prices shot up in 1973 mainly because...", ["Oil-producing countries cut supply", "Cars were banned", "Oil ran out", "Electric cars took over"], "The OPEC oil embargo.", "history"),
+
+    # pop culture
+    (1, "In Monopoly, landing on which square sends you to jail?", ["Go To Jail", "Free Parking", "Income Tax", "Electric Company"], "Do not pass GO, do not collect £200.", "general"),
+    (1, "Scrooge McDuck is famous for diving into...", ["A vault full of gold coins", "A swimming pool of milk", "The sea", "A lake of chocolate"], "Disney's richest duck.", "general"),
+    (1, "Which TV quiz has contestants answering 15 questions for £1 million?", ["Who Wants to Be a Millionaire?", "The Chase", "Pointless", "Deal or No Deal"], "Phone a friend, ask the audience, 50:50.", "general"),
+    (2, "Which Dickens character is famous for being a miser?", ["Ebenezer Scrooge", "Oliver Twist", "Pip", "David Copperfield"], "From A Christmas Carol: 'Bah! Humbug!'", "general"),
+    (2, "In The Wolf of Wall Street, the famous challenge is 'Sell me this...'", ["Pen", "Phone", "Watch", "Car"], "A classic sales interview test.", "general"),
+    (2, "In Deal or No Deal, players open...", ["Boxes holding different cash amounts", "Doors to rooms", "Envelopes of questions", "Bank vaults"], "And the Banker keeps calling with offers.", "general"),
+    (2, "Which band had a hit with 'Money, Money, Money'?", ["ABBA", "Queen", "The Beatles", "Pink Floyd"], "From 1976.", "general"),
+    (3, "Which band's 1973 song 'Money' starts with cash-register sounds?", ["Pink Floyd", "ABBA", "The Beatles", "Queen"], "From The Dark Side of the Moon.", "general"),
+
+    # true or false
+    (1, "True or false: Adidas is a German company.", TF, "True. Founded by Adi Dassler in Bavaria.", "truefalse"),
+    (1, "True or false: LEGO is from Denmark.", TF, "True.", "truefalse"),
+    (1, "True or false: the Nasdaq is in London.", FT, "False. It's in New York.", "truefalse"),
+    (1, "True or false: owning a share makes you a part-owner of a company.", TF, "True. A tiny slice, but yours.", "truefalse"),
+    (1, "True or false: 'buy now, pay later' means the item is free.", FT, "False. You still pay, just over time.", "truefalse"),
+    (1, "True or false: the £ sign stands for the euro.", FT, "False. £ is the pound, € is the euro.", "truefalse"),
+    (1, "True or false: gold is worth more per gram than silver.", TF, "True, by a long way.", "truefalse"),
+    (2, "True or false: Fort Knox is famous for storing gold.", TF, "True. It's the US gold vault.", "truefalse"),
+    (2, "True or false: Nokia is a Japanese company.", FT, "False. It's Finnish.", "truefalse"),
+    (2, "True or false: if prices rise 10% then fall 10%, you're back where you started.", FT, "False. £100 → £110 → £99.", "truefalse"),
+    (2, "True or false: Red Bull comes from Austria.", TF, "True.", "truefalse"),
+    (2, "True or false: Coca-Cola owns Fanta.", TF, "True. Sprite too.", "truefalse"),
+]
