@@ -688,7 +688,7 @@
   function lobby() {
     if (!room) return; room.phase = "lobby";
     var M = MODES[room.mode] || MODES.stampede;
-    frame("pen", '<button type="button" class="br-ic" id="brLeave" aria-label="Leave room">✕</button><span class="br-n">' + M[1] + " " + M[0] + '</span><span class="br-code" id="brPen">' + esc(room.code) + "</span>" + muteBtn(),
+    frame("pen", '<button type="button" class="br-ic" id="brLeave" aria-label="Leave room">✕</button><span class="br-n">' + M[1] + " " + M[0] + '</span><span class="br-ppl" id="brPpl">👥 ' + room.order.length + '</span><span class="br-code" id="brPen" title="' + (room.pub ? "Public room" : "Private room") + '">' + (room.pub ? "🌍 " : "🔒 ") + esc(room.code) + "</span>" + muteBtn(),
       '<p class="br-hint">👆 Tap anywhere to walk your bull. Send an emote:</p>' +
       '<div class="br-emotes">' + EMOTES.map(function (e) { return '<button type="button" class="br-emo" data-e="' + e + '">' + e + "</button>"; }).join("") + "</div>" +
       '<div class="br-lobby-row"><span id="brCount2"></span><button class="br-btn ghost sm" id="brInv" type="button">🔗 Invite</button></div>' +
