@@ -567,7 +567,7 @@
       (practice ? "" : '<div class="br-acts"><button class="br-btn" id="brShare" type="button">Share result</button><button class="br-btn ghost" id="brChal" type="button">🐻 Challenge a friend</button></div><p class="br-copied" id="brCopied" role="status"></p>' +
         '<div class="br-nick"><label for="brNick">Your name on the leaderboard</label><div class="row"><input id="brNick" maxlength="24" autocomplete="nickname" placeholder="Nickname" value="' + esc(nick()) + '"><button class="br-btn ghost" id="brNickSave" type="button">Save</button></div></div>' +
         '<h2 class="br-h2">Today\'s top traders</h2><ol class="br-lb" id="brLb"><li class="muted">Loading…</li></ol><p class="br-next">Next Daily Charge in <b id="brCount">--:--:--</b></p>') +
-      '<div class="br-acts"><button class="br-btn ghost" id="brAgain" type="button">' + (practice ? "Another practice round" : "Practice round") + '</button><button class="br-btn ghost" id="brHome" type="button">All modes</button></div>',
+      '<div class="br-acts"><button class="br-btn ghost" id="brAgain" type="button">' + (practice ? "Another practice round" : "Practice round") + '</button><button class="br-btn ghost" id="brHome" type="button">All modes</button></div>' + daysLine(playDays()),
       "end");
     // replay the climb
     var st = steps || [], k = 0;
@@ -708,21 +708,42 @@
       show(); bz.t = setInterval(tick, 100); tick();
     }).catch(function () { alert("Couldn't load the questions. Check your connection and try again."); });
   }
+  // days in a row you've played any Bull Run mode (the "come back tomorrow" hook)
+  function playDays() {
+    var d = null; try { d = JSON.parse(localStorage.getItem("bxt-br-days") || "null"); } catch (e) {}
+    if (!d || typeof d.n !== "number") d = { last: 0, n: 0 };
+    if (d.last !== N) { d.n = d.last === N - 1 ? d.n + 1 : 1; d.last = N; try { localStorage.setItem("bxt-br-days", JSON.stringify(d)); } catch (e) {} }
+    return d.n;
+  }
+  function daysLine(n) {
+    return '<p class="ec-days"><span class="fl">🔥</span> ' + (n >= 2 ? "<b>" + n + "-day streak.</b> Play tomorrow to make it " + (n + 1) + "." : "<b>Day 1 of your streak.</b> Come back tomorrow to keep it going.") + "</p>";
+  }
   function endBlitz(r, steps) {
-    var pb = blitzBest(), isPb = r.bal - START > pb - START && r.bal > START;
-    if (isPb || !pb) { try { localStorage.setItem("bxt-br-blitz", String(Math.max(pb, r.bal))); } catch (e) {} }
+    var pb = blitzBest(), first = !pb, isPb = !first && r.bal > pb;
+    if (isPb || first) { try { localStorage.setItem("bxt-br-blitz", String(Math.max(pb, r.bal))); } catch (e) {} }
+    var bs = 0; try { bs = +localStorage.getItem("bxt-br-bstreak") || 0; } catch (e) {}
+    var newBs = r.best >= 3 && r.best > bs; if (r.best > bs) { try { localStorage.setItem("bxt-br-bstreak", String(r.best)); } catch (e) {} }
+    var days = playDays();
     ev("br-blitz-done");
-    var gain = r.bal - START, txt = "⚡ Bull Run Blitz\n" + r.right + " right in 60s · " + (gain >= 0 ? "+" : "") + kfmt(gain).replace("$-", "-$") + "\nbxtrades.com/bullrun";
-    frame("climb", '<button type="button" class="br-ic" id="brHome2" aria-label="All modes">✕</button><span class="br-n">⚡ Blitz</span><span class="br-bal ' + (r.bal >= START ? "g" : "r") + '">' + money(r.bal) + "</span>" + muteBtn(),
-      '<div class="br-rank"><span class="re">⚡</span><span class="rn">' + r.right + " right</span></div>" +
-      '<p class="br-rank-t">' + (gain >= 0 ? "You grew the account by " + money(gain) : "Down " + money(-gain)) + " in 60 seconds.<br>" + r.wrong + " wrong · best streak 🔥 " + r.best + "</p>" +
-      '<p class="br-pb">' + (isPb ? "🏆 New personal best!" : pb ? "Your best: " + money(Math.max(pb, r.bal)) : "") + "</p>" +
-      '<div class="br-acts"><button class="br-btn" id="brAgain" type="button">⚡ Go again</button><button class="br-btn ghost" id="brShare" type="button">Share</button></div><p class="br-copied" id="brCopied" role="status"></p>' +
-      '<div class="br-acts"><button class="br-btn ghost" id="brRace" type="button">Race friends in a room</button><button class="br-btn ghost" id="brHome" type="button">All modes</button></div>', "end");
+    var gain = r.bal - START, best = Math.max(pb, r.bal), up = gain >= 0;
+    var txt = "⚡ Bull Run Blitz\n" + r.right + " right in 60s · " + (up ? "+" : "") + kfmt(gain).replace("$-", "-$") + " · 🔥 " + r.best + " streak\nbxtrades.com/bullrun";
+    // how close to the personal best
+    var target = pb - START, pct = first || isPb ? 1 : Math.max(0, Math.min(1, gain / Math.max(1, target))), off = pb - r.bal;
+    var pbMsg = isPb ? "🏆 <b>New personal best!</b> Can you top it?" : first ? "First run done. <b>Now beat it.</b>" : pct >= .7 ? "<b>So close!</b> Just " + money(off) + " off your best." : up ? money(off) + " off your best. <b>One more go?</b>" : "The bears got you. <b>Shake it off and go again.</b>";
+    var again = isPb ? "⚡ Beat it again" : pct >= .7 && !first ? "⚡ Go again, so close!" : "⚡ Go again";
+    frame("climb", '<button type="button" class="br-ic" id="brHome2" aria-label="All modes">✕</button><span class="br-n">⚡ Blitz</span><span class="br-bal ' + (up ? "g" : "r") + '">' + money(r.bal) + "</span>" + muteBtn(),
+      '<div class="ec ' + (isPb ? "pb" : up ? "up" : "dn") + '">' +
+      '<div class="ec-hero"><p class="ec-k">⚡ Blitz · 60 seconds</p><p class="ec-big">' + r.right + ' <span>right</span></p><p class="ec-gain">' + (up ? "+" : "−") + money(Math.abs(gain)) + "</p>" + (isPb ? '<span class="ec-badge">🏆 New best</span>' : "") + "</div>" +
+      '<div class="ec-stats"><div class="st' + (newBs ? " hot" : "") + '"><b>🔥 ' + r.best + "</b><small>" + (newBs ? "new best streak!" : "best streak") + '</small></div><div class="st"><b>' + r.wrong + '</b><small>wrong</small></div><div class="st"><b>' + kfmt(best) + "</b><small>your best</small></div></div>" +
+      '<div class="ec-pb"><div class="bar"><i style="width:' + Math.round(pct * 100) + '%"></i></div><p>' + pbMsg + "</p></div>" +
+      '<button class="br-btn big ec-go" id="brAgain" type="button">' + again + "</button>" +
+      '<div class="ec-more"><button class="br-btn ghost sm" id="brShare" type="button">📤 Share</button><button class="br-btn ghost sm" id="brRace" type="button">🏁 Race friends</button><button class="br-btn ghost sm" id="brHome" type="button">All modes</button></div>' +
+      '<p class="br-copied" id="brCopied" role="status"></p>' + daysLine(days) + "</div>", "end");
     world.set([{ id: "me", bal: r.bal, i: Math.min(7, steps.length), me: true }]);
     world.resetCandles(steps.slice(-7).map(function (s, j) { return [j + 1, s[0], s[1]]; }));
     if (isPb) { SFX.top(); world.cheer("me", true); }
-    $("#brAgain").addEventListener("click", function () { runBlitz(Math.floor(Math.random() * 1e9)); });
+    $("#brAgain").addEventListener("click", function () { ev("br-blitz-again"); runBlitz(Math.floor(Math.random() * 1e9)); });
+    try { $("#brAgain").focus({ preventScroll: true }); } catch (e) {}
     $("#brShare").addEventListener("click", function () { ev("br-share-blitz"); share(txt, "Copied. Paste it anywhere.", $("#brCopied")); });
     $("#brRace").addEventListener("click", function () { home(); chooseVis("blitz"); });
     $("#brHome").addEventListener("click", home); $("#brHome2").addEventListener("click", home);
