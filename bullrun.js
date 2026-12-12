@@ -160,11 +160,11 @@
           var g = bulls[p.id];
           if (!g) {
             g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "bull" + (p.me ? " me" : ""));
-            g.innerHTML = '<text class="b" y="6">🐂</text>' + (list.length > 1 || p.nick ? '<text class="n" y="18">' + esc(p.me ? "You" : p.nick || "") + "</text>" : "");
+            g.innerHTML = '<text class="b" y="6">🐂</text>' + (list.length > 1 || p.nick ? '<text class="n" y="' + (list.length > 1 && k % 2 ? -20 : 18) + '">' + esc(p.me ? "You" : p.nick || "") + "</text>" : "");
             herd.appendChild(g); bulls[p.id] = g; place(g, 0, START, 0);
             g.getBoundingClientRect();
           }
-          var jit = list.length > 1 ? ((k % 5) - 2) * 7 : 0;
+          var jit = list.length > 1 ? ((k % 5) - 2) * 13 : 0;
           place(g, p.i, p.bal, jit);
           svg.querySelectorAll(".ledge").forEach(function (c) { c.classList.toggle("on", +c.dataset.i <= (list[0] || {}).i); });
         });
@@ -172,7 +172,7 @@
       },
       tug: function (L, R) {
         if (kind !== "tug") return;
-        var d = (L.bal - R.bal), h = Math.max(2, Math.min(80, Math.abs(d) / 400)), up = d >= 0;
+        var d = (L.bal - R.bal), h = Math.max(2, Math.min(80, Math.abs(d) / 120)), up = d >= 0;
         var c = svg.querySelector(".tug-c"), w = svg.querySelector(".tug-wick");
         c.setAttribute("y", up ? 100 - h : 100); c.setAttribute("height", h); c.setAttribute("class", "tug-c " + (d === 0 ? "" : up ? "up" : "dn"));
         w.setAttribute("y1", up ? 100 - h - 8 : 92); w.setAttribute("y2", up ? 108 : 100 + h + 8);
