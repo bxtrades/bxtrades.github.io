@@ -243,6 +243,10 @@ Boris felt Candle Clash was too much like gambling, so Bull Run is a skill-based
 
 **Question style:** general market knowledge, like a pub quiz for markets. Hard questions are hard because they're trivia ("what year was the NYSE founded?"), not because they need a futures account. Contract maths (ticks, point values, MNQ sizing, prop-firm drawdown) was removed. Number questions are mostly Krillion-style guesses (`NUMFACT` in `_build/bullrun_bank.py`). Year answers score by years away: exact 🎯, within 2 ✅, within 6 🟡. The only maths templates left are % change, recovery from a loss, and compounding losses.
 
+**⚡ Blitz:** 60 seconds of quick-fire multiple choice that gets harder as you go. Right = +$1,000 (+$250 more per streak step, up to +$2,000), wrong = −$1,000 and −3 seconds. The last 7 answers show as candles. Keys 1–4 work on a keyboard. Solo saves your personal best locally (`bxt-br-blitz`). In rooms everyone gets the same seeded question order and the same clock, scores broadcast live (`b` and `bd` messages), and the host ends the race when everyone's done (or after 65s).
+
+**Wide-screen layout (900px+) during questions:** Krillion style. The question card sits across the top, the answers along the bottom, and the climb fills the middle at full width. The side panel is only used for the lobby and end screens.
+
 **Rarity names ("name one"):** 🐑 Herd pick (common), 🐂 Lone Bull (less common), 🦄 Unicorn (rare), 💎 Diamond (under 1.5% of players, once the crowd counts exist). Shown with a pop-in reveal.
 
 **Room chat:** a small chat in the pen (messages also pop up as speech bubbles over your bull), and a 💬 button with an unread badge during the game. Messages are filtered when sent *and* when received, so a modified client can't get round it: swear words and slurs are masked (including leetspeak, repeated letters and spaced-out letters), links are removed, "kill yourself" becomes ❤️, the 120-character limit applies, and each player can send at most 1 message per 1.2s (anything over 4 in 5s is ignored). Word lists are `BAD_SUB`/`BAD_WORD` in `bullrun.js`.

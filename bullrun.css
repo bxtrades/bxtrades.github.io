@@ -285,9 +285,45 @@ body.br-app .topbar,body.br-app .tabbar,body.br-app footer,body.br-app .site-ft,
   .br-over{right:0;top:12dvh}
   .br-deck.home{left:50%;right:auto;top:auto;bottom:4dvh;width:560px;max-height:56dvh;transform:translateX(-50%);animation-name:brDeckC}
   .br-deck.play,.br-deck.lobby{top:84px}
-  .bw-duel{right:470px;height:100%;padding-top:0}
+  .bw-duel{right:0;top:20dvh;height:44dvh;padding-top:0}
   .br-deck.note{display:flex;flex-direction:column;justify-content:center}
 }
+/* ===== wide screens: question on top, answers along the bottom, the climb in the middle (Krillion style) ===== */
+@media (min-width:900px){
+  .br-deck.play,.br-deck.play.duel{left:0;right:0;top:62px;bottom:0;width:auto;max-height:none;overflow:visible;margin:0;border-radius:0;background:transparent;border:0;box-shadow:none;transform:none;pointer-events:none;animation:brFadeUp .45s cubic-bezier(.2,.9,.25,1)}
+  .br-deck.play .br-deck-in{height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;padding:4px 28px calc(26px + env(safe-area-inset-bottom))}
+  .br-deck.play .br-deck-in>*{width:min(940px,100%);pointer-events:auto}
+  .br-deck.play .br-qwrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;pointer-events:none;position:relative}
+  .br-deck.play .br-qwrap>*{pointer-events:auto}
+  .br-deck.play .br-fuse{height:10px;margin-bottom:.7rem}
+  .br-deck.play .br-q{text-align:center;font-size:clamp(1.55rem,2.2vw,2.2rem);line-height:1.2;padding:1.05rem 1.8rem;border-radius:22px;max-width:900px;margin:0 auto;width:100%;box-sizing:border-box}
+  .br-deck.play .br-help-t{max-width:760px;margin:.6rem auto 0}
+  .br-deck.play .br-body{margin-top:auto;padding-top:1rem}
+  .br-deck.play .br-opts:not(.br-row){grid-template-columns:1fr 1fr;gap:.8rem}
+  .br-deck.play .br-o{min-height:4.1rem;font-size:1.12rem;padding:.9rem 1.1rem;border-radius:18px}
+  .br-deck.play .br-row .br-o{min-height:3.4rem}
+  .br-deck.play .br-in{max-width:680px;margin:0 auto;flex-wrap:nowrap}
+  .br-deck.play .br-in .br-field input{font-size:1.15rem;padding:.95rem 1rem}
+  .br-deck.play .br-in .br-btn{padding-left:1.8rem;padding-right:1.8rem}
+  .br-deck.play .br-tiers{text-align:center}
+  .br-deck.play .br-ch{width:min(680px,100%,calc((100dvh - 330px) * 1.9));margin:0 auto}
+  .br-deck.play .br-res{margin-top:.8rem;max-height:34dvh;overflow:auto;border-radius:20px;text-align:center}
+  .br-deck.play.done .br-ch{width:min(620px,100%,calc((100dvh - 470px) * 1.9))}
+  .br-deck.play .br-wait,.br-deck.play .br-sub{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+}
+@keyframes brFadeUp{from{opacity:0;transform:translateY(16px)}}
+/* ⚡ Blitz */
+.br-mode.m-blitz{background:linear-gradient(135deg,color-mix(in srgb,#ffd84d 40%,var(--card)),var(--card))}
+.br-combo{font:800 .9rem var(--sans);color:#fff;background:linear-gradient(90deg,#ff8a00,#ff3d6e);border-radius:999px;padding:.2rem .7rem;box-shadow:0 4px 12px -4px rgba(255,61,110,.6);animation:brPopIn .25s}
+.br-combo:empty{display:none}
+.br-keys{display:none;text-align:center;font-size:.8rem;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);margin:.5rem 0 0}
+@media (hover:hover) and (min-width:900px){.br-keys{display:block}}
+.br-blitz .br-o{transition:transform .08s,background .15s,border-color .15s}
+.br-fuse.warn i{background:var(--red);animation:brPulse .5s infinite alternate}
+.br-pop{position:absolute;left:50%;top:40%;transform:translateX(-50%);font:900 2.4rem var(--sans);color:var(--red);text-shadow:0 2px 0 #fff,0 6px 18px rgba(0,0,0,.3);pointer-events:none;animation:brPopUp 1.1s ease-out forwards;z-index:5}
+@keyframes brPopUp{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-50px) scale(1)}}
+@keyframes brPopIn{from{transform:scale(.6);opacity:0}}
+.br-pb{text-align:center;font-weight:800;margin:.2rem 0 .8rem}
 @keyframes brSide{from{transform:translateX(30px);opacity:0}}
 @keyframes brDeckC{from{transform:translate(-50%,30px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.br *,.br *::before,.br *::after{animation:none!important;transition:none!important}}

@@ -45,11 +45,6 @@ MC = [
     (1, "What's a 'breakout'?", ["Price pushing through a key level", "A big loss", "The market opening", "A broker outage"], "Price leaves a range or clears support/resistance.", "levels"),
 
     # ===================== LEVEL 2: MEDIUM =====================
-    (2, "How much is one point on NQ (E-mini Nasdaq-100) worth?", ["$20", "$50", "$5", "$2"], "NQ = $20 a point. MNQ (the micro) = $2.", "futures"),
-    (2, "How much is one point on ES (E-mini S&P 500) worth?", ["$50", "$20", "$5", "$12.50"], "ES = $50 a point. MES (the micro) = $5.", "futures"),
-    (2, "How much is one point on MNQ (Micro Nasdaq) worth?", ["$2", "$5", "$20", "$0.50"], "Micros are a tenth of the E-mini: NQ $20, MNQ $2.", "futures"),
-    (2, "How much is one point on MES (Micro S&P) worth?", ["$5", "$2", "$50", "$1.25"], "ES is $50 a point, so the micro is $5.", "futures"),
-    (2, "What's the smallest move (tick) on NQ and ES?", ["0.25 points", "1 point", "0.01 points", "0.5 points"], "Both move in quarter points.", "futures"),
     (2, "What time (UK) is US CPI usually released?", ["13:30", "08:00", "15:00", "19:00"], "8:30am New York = 13:30 UK for most of the year.", "news"),
     (2, "What time (UK) does the US stock market normally open?", ["14:30", "13:30", "08:00", "15:30"], "9:30am New York = 14:30 UK for most of the year.", "sessions"),
     (2, "What time (UK) does the US stock market normally close?", ["21:00", "20:00", "22:00", "17:00"], "4pm New York = 21:00 UK for most of the year.", "sessions"),
@@ -80,9 +75,6 @@ MC = [
     (2, "'Cable' is the nickname for which forex pair?", ["GBP/USD", "EUR/USD", "USD/JPY", "AUD/USD"], "From the old transatlantic telegraph cable.", "forex"),
     (2, "'Fiber' is the nickname for which forex pair?", ["EUR/USD", "GBP/USD", "USD/CHF", "NZD/USD"], "The most traded pair in the world.", "forex"),
     (2, "'The loonie' is a nickname for which currency?", ["Canadian dollar", "Australian dollar", "New Zealand dollar", "Swiss franc"], "Named after the bird on the Canadian $1 coin.", "forex"),
-    (2, "On USD/JPY, a pip is...", ["0.01", "0.0001", "1.00", "0.001"], "Yen pairs are quoted to two decimal places, so a pip is 0.01.", "forex"),
-    (2, "A standard forex lot is how many units of the base currency?", ["100,000", "10,000", "1,000", "1,000,000"], "Mini = 10,000, micro = 1,000.", "forex"),
-    (2, "On EUR/USD, one pip on a standard lot is worth about...", ["$10", "$1", "$100", "$0.10"], "100,000 × 0.0001 = $10.", "forex"),
     (2, "How many stocks are in the Dow Jones Industrial Average?", ["30", "100", "500", "2,000"], "Just 30 big US companies, weighted by share price.", "stocks"),
     (2, "The Nasdaq-100 holds roughly...", ["The 100 biggest non-financial companies on the Nasdaq", "The 100 oldest US companies", "100 tech startups", "The top 100 banks"], "That's why it's so tech-heavy.", "stocks"),
     (2, "The Russell 2000 tracks...", ["US small-cap companies", "The 2,000 biggest world companies", "US banks", "Tech stocks only"], "It's the go-to small-cap index.", "stocks"),
@@ -137,8 +129,6 @@ MC = [
     # ===================== LEVEL 4: BOSS =====================
     (4, "You lose 3 trades in a row, risking 2% of your CURRENT balance each time. Total drawdown?", ["5.88%", "6%", "5.5%", "6.12%"], "0.98 × 0.98 × 0.98 = 0.9412, so you're down 5.88%.", "risk"),
     (4, "You lose 10 trades in a row risking 1% of your current balance each time. Roughly how much are you down?", ["9.6%", "10%", "11%", "8.5%"], "0.99^10 ≈ 0.904.", "risk"),
-    (4, "Futures trading ABOVE the spot price is called...", ["Contango", "Backwardation", "Arbitrage", "Basis risk"], "Common when holding the asset costs money (storage, interest).", "futures"),
-    (4, "Futures trading BELOW the spot price is called...", ["Backwardation", "Contango", "Convergence", "Inversion"], "Often a sign of tight supply right now.", "futures"),
     (4, "On which date did the 2010 'Flash Crash' happen?", ["6 May 2010", "15 September 2010", "19 October 2010", "1 January 2010"], "The Dow dropped nearly 1,000 points in minutes, then mostly recovered.", "history"),
     (4, "'Black Monday', the biggest one-day % drop in the Dow, happened in...", ["1987", "1929", "2008", "2001"], "19 October 1987: the Dow fell about 22.6% in a single day.", "history"),
     (4, "In January 2015, which central bank shocked markets by removing its currency's cap against the euro?", ["Swiss National Bank", "Bank of Japan", "Bank of England", "European Central Bank"], "EUR/CHF crashed in minutes and several brokers went bust.", "history"),
@@ -181,6 +171,13 @@ MC = [
     (4, "Dutch 'Tulip mania', often called the first bubble, happened in the...", ["1630s", "1720s", "1840s", "1920s"], "It peaked in early 1637.", "history"),
     (4, "Which was the world's first official stock exchange?", ["Amsterdam", "London", "New York", "Paris"], "Set up in 1602 to trade shares in the Dutch East India Company.", "history"),
     (4, "The US dollar stopped being convertible to gold in which year?", ["1971", "1933", "1945", "1987"], "The 'Nixon shock' ended the gold link.", "history"),
+    (2, "What does IPO stand for?", ["Initial public offering", "Internal price order", "International profit option", "Instant purchase order"], "It's when a private company first sells shares on the stock market.", "basics"),
+    (2, "What does ETF stand for?", ["Exchange-traded fund", "Electronic trading fee", "Equity transfer form", "Extra-time futures"], "One ETF can hold hundreds of stocks, like the whole S&P 500.", "basics"),
+    (2, "A dividend is...", ["Part of a company's profit paid to shareholders", "A fee for trading", "A type of stock chart", "A loan from your broker"], "Companies like Coca-Cola have paid them for decades.", "basics"),
+    (2, "A company's 'market cap' is...", ["Share price × number of shares", "Its yearly profit", "The most its stock can rise in a day", "Cash in the bank"], "It's what the whole company is worth on the stock market.", "basics"),
+    (2, "Which of these is NOT a stock market index?", ["Bitcoin", "FTSE 100", "S&P 500", "Nikkei 225"], "Bitcoin is a cryptocurrency, not a basket of stocks.", "basics"),
+    (2, "What is the FTSE 100 made up of?", ["The 100 biggest companies listed in London", "100 random UK shops", "The 100 oldest UK companies", "100 global tech companies"], "Firms like Shell, AstraZeneca and HSBC.", "basics"),
+    (2, "Which city is home to Wall Street?", ["New York", "Chicago", "London", "Washington DC"], "It's in Lower Manhattan.", "basics"),
 ]
 
 # "Name one": any valid answer counts, rarer answers score more.
