@@ -1067,11 +1067,11 @@
     else if (p.t === "b" || p.t === "bd") { var sb = ensure(p.id); sb.bal = p.bal; sb.c = p.c; sb.i = Math.min(7, (p.c || 0) + (p.w || 0)); sb.nick = p.n || sb.nick; if (p.t === "bd") sb.done = 1; if (p.id !== room.me) paintRoom(); if (p.t === "bd") checkBlitz(); }
     else if (p.t === "q") { if (room.seed !== p.seed || !room.Q) { setQ(p.seed, p.mode); room.mine = room.mine || []; } room.i = p.i; room.phase = "q"; active().forEach(ensure); showQ(p.i); }
     else if (p.t === "a") {
-      var s = ensure(p.id), prev = s.bal; s.bal = p.bal; s.grid = (p.g || "").match(/❌|🟡|✅|⚡|🎯/g) || []; s.i = p.i + 1; s.nick = p.n || s.nick; room.last[p.id] = { i: p.i, tier: p.tier }; if (isOut(p.id) && s.outAt == null) s.outAt = p.i;
+      var s = ensure(p.id), prev = s.bal; s.bal = p.bal; s.grid = (p.g || "").match(/❌|🟡|✅|⚡|🎯/g) || []; s.i = p.i + 1; s.nick = p.n || s.nick; room.last[p.id] = { i: p.i, tier: p.tier, pk: String(p.pk || "").slice(0, 48) }; if (isOut(p.id) && s.outAt == null) s.outAt = p.i;
       if (p.id !== room.me && world) { if (room.mode === "bvb") { var side = active().indexOf(p.id); if (p.tier === "miss") world.duelHit(side); else world.duelHop(side); } else if (p.tier === "miss") world.swipe(p.id); }
       paintRoom(); updateWait(); checkAll(p.i);
     }
-    else if (p.t === "rev") { room.phase = "rev"; if (room.myOpen === p.i) { if (cancelAsk) cancelAsk(); answer(p.i, "miss", "Out of time. " + (room.Q[p.i].why || "")); } showStand(p.i); }
+    else if (p.t === "rev") { room.phase = "rev"; if (room.myOpen === p.i) { if (cancelAsk) cancelAsk(); room.timedOut = true; answer(p.i, "miss", "Out of time. " + (room.Q[p.i].why || "")); } showStand(p.i); }
     else if (p.t === "end") { blitzStop(); room.phase = "end"; podium(); }
     else if (p.t === "lobby") { room.phase = "lobby"; room.scores = {}; room.Q = null; lobby(); announce(); }
   }
@@ -1100,14 +1100,23 @@
     room.myOpen = i;
     cur = ask(room.Q[i], function (tier, why, label) { answer(i, tier, why, label); });
   }
+  // the answer I gave, as text (shown to everyone after the reveal in "Who picked what")
+  function myPick(tier) {
+    if (room.timedOut) { room.timedOut = false; return ""; }
+    var b = root.querySelector("#brBody .br-o.wrong") || (tier !== "miss" ? root.querySelector("#brBody .br-o.right") : null);
+    if (b) return (b.querySelector(".br-key") ? b.lastChild.textContent : b.textContent).trim().slice(0, 48);
+    var inp = root.querySelector("#brBody input"); if (inp && inp.value.trim()) return inp.value.trim().slice(0, 32);
+    return "";
+  }
   function answer(i, tier, why, label) {
     if (room.myOpen !== i) return; room.myOpen = -1;
+    var pk = myPick(tier);
     var s = ensure(room.me), d = STEP[tier] * (room.Q[i].l === 4 ? 2 : 1), from = s.bal;
     s.bal += d; s.grid.push(EMO[tier]); s.i = i + 1;
     setBal(s.bal, d);
     if (room.mode === "bvb") { var side = active().indexOf(room.me); (SFX[tier] || SFX.ok)(); if (tier === "miss") { world.duelHit(side); buzz([60, 40, 60]); } else { world.duelHop(side); buzz(20); } }
     else { room.mine = room.mine || []; room.mine.push([i + 1, from, s.bal]); world.resetCandles(window7(room.mine)); paintRoom(); react(tier, room.me); }
-    send({ t: "a", id: room.me, n: nick(), i: i, tier: tier, bal: s.bal, g: s.grid.join("") });
+    send({ t: "a", id: room.me, n: nick(), i: i, tier: tier, bal: s.bal, g: s.grid.join(""), pk: pk });
     if (tier === "miss" && room.Q[i].kind === "mc") why = "Answer: " + room.Q[i].o[0] + ". " + (why || "");
     if (livesOn() && tier === "miss") { var lf = livesLeft(room.me); why = (lf ? "💔 You lost a life, " + lf + " left. " : "💀 That was your last life, so you're out. ") + (why || ""); paintLives(); }
     result(tier, d, why, null, label); updateWait();
@@ -1136,12 +1145,29 @@
       return '<li class="' + (p.me ? "me " : "") + (p.out ? "out" : "") + '"><span class="r">' + (k + 1) + '</span><span class="n">' + iconOf(p.id) + " " + esc(p.me ? "You" : p.nick) + '</span><span class="br-lv">' + lifeTag(p.id) + '</span><span class="b">' + kfmt(p.bal) + '</span><span class="s">' + st + "</span></li>";
     }).join("") + "</ol>";
   }
+  // after the reveal: everyone grouped by the answer they gave
+  function whoPicked(i) {
+    var groups = [], by = {};
+    active().forEach(function (id) {
+      var l = room.last[id], ok = l && l.i === i, tier = ok ? l.tier : "none";
+      var label = !ok || (tier === "miss" && !l.pk) ? "No answer" : l.pk || NAMES[tier];
+      var key = label.toLowerCase();
+      if (!by[key]) { by[key] = { label: label, tier: tier, who: [] }; groups.push(by[key]); }
+      by[key].who.push(id === room.me ? "You" : nickOf(id));
+    });
+    var rank = function (g) { return g.tier === "none" || g.label === "No answer" ? 3 : g.tier === "miss" ? 2 : g.tier === "close" ? 1 : 0; };
+    groups.sort(function (a, b) { return rank(a) - rank(b) || b.who.length - a.who.length; });
+    return '<div class="br-who"><p class="wk">Who picked what</p><ul>' + groups.map(function (g) {
+      var e = g.label === "No answer" ? "💤" : EMO[g.tier] || "•";
+      return '<li class="' + (rank(g) === 0 ? "ok" : rank(g) === 2 ? "no" : "") + '"><span class="we">' + e + '</span><span class="wa">' + esc(g.label) + '</span><span class="ww">' + g.who.map(esc).join(", ") + "</span></li>";
+    }).join("") + "</ul></div>";
+  }
   function showStand(i) {
     paintRoom();
     if (!$("#brRes")) return;
     if ($("#brRes").hidden) { $("#brTier").innerHTML = "<b>Round " + (i + 1) + " results</b>"; $("#brWhy").textContent = ""; $("#brNext").hidden = true; $("#brRes").hidden = false; $("#brDeck").classList.add("done"); }
     var L = standings(), tierOf = function (id) { var l = room.last[id]; return l && l.i === i ? EMO[l.tier] : "💤"; };
-    $("#brStand").innerHTML = '<ol class="br-standings">' + L.map(function (p, k) { return '<li class="' + (p.me ? "me" : "") + '"><span class="p">' + (["🥇", "🥈", "🥉"][k] || k + 1 + ".") + '</span><span class="n">' + iconOf(p.id) + " " + esc(p.me ? "You" : p.nick) + (livesOn() ? ' <small class="br-lv">' + lifeTag(p.id) + "</small>" : "") + '</span><span class="t">' + tierOf(p.id) + '</span><span class="b">' + kfmt(p.bal) + "</span></li>"; }).join("") + "</ol>" +
+    $("#brStand").innerHTML = whoPicked(i) + '<ol class="br-standings">' + L.map(function (p, k) { return '<li class="' + (p.me ? "me" : "") + '"><span class="p">' + (["🥇", "🥈", "🥉"][k] || k + 1 + ".") + '</span><span class="n">' + iconOf(p.id) + " " + esc(p.me ? "You" : p.nick) + (livesOn() ? ' <small class="br-lv">' + lifeTag(p.id) + "</small>" : "") + '</span><span class="t">' + tierOf(p.id) + '</span><span class="b">' + kfmt(p.bal) + "</span></li>"; }).join("") + "</ol>" +
       '<p class="br-wait" id="brCd"></p>';
     var n = 7; clearInterval(room.cd);
     function cdTxt() { n--; var el = document.getElementById("brCd"); if (!el || n <= 0) return clearInterval(room.cd); var last = i >= room.Q.length - 1 || (livesOn() && active().length >= 2 && alive().length <= 1); el.textContent = (last ? "Final results in " : "Next question in ") + n + "…"; }

@@ -512,4 +512,14 @@ body.br-app .topbar,body.br-app .tabbar,body.br-app footer,body.br-app .site-ft,
   .br-board{display:block}
   .br-deck.play.room:not(.duel) .br-res .br-standings{display:none}
 }
+/* who picked what (after each reveal in live rooms) */
+.br-who{margin:.5rem auto .2rem;max-width:30rem;text-align:left}
+.br-who .wk{margin:0 0 .3rem;font:800 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
+.br-who ul{list-style:none;margin:0;padding:0;display:grid;gap:.25rem}
+.br-who li{display:flex;align-items:baseline;gap:.5rem;padding:.35rem .6rem;border-radius:10px;background:var(--paper);border:1px solid var(--rule);font-size:.9rem}
+.br-who li.ok{background:color-mix(in srgb,var(--green) 13%,var(--paper));border-color:color-mix(in srgb,var(--green) 40%,var(--rule))}
+.br-who li.no{background:color-mix(in srgb,var(--red) 9%,var(--paper))}
+.br-who .we{flex:none}
+.br-who .wa{font-weight:700;color:var(--ink);flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:55%}
+.br-who .ww{flex:1;min-width:0;color:var(--body-ink);text-align:right}
 @media (prefers-reduced-motion:reduce){.br *,.br *::before,.br *::after{animation:none!important;transition:none!important}}
