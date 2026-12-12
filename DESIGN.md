@@ -222,15 +222,23 @@ Lessons can have extra click-the-chart exercises in a `drills` list in `data/cou
 - **Search pages** (`python3 _build/seo.py`, run after `_build/glossary.py`, then rebuild search): one `/what-is/<term>` page per glossary term (each needs a comparison in `_build/seo_analogies.py`), `/new-york-open-uk-time`, and the `/week/<monday>` pages plus `/week-ahead`. Re-run it after adding calendar dates or news results so the week pages pick them up. It also updates `sitemap.xml`.
 - **Candle Clash charts** live in `data/clash/<timeframe>.json` (candles only, same order as that timeframe's entries in `WINDOWS` inside clash.html, which holds just timeframe, start, end and candle length). The page fetches only the timeframe it needs. When adding charts, append to both and bump `CLASH_DATA_V`.
 
-## The Floor · Opening Bell (daily game, Dec 2026)
+## Bull Run (the trading game, Dec 2026)
 
-Boris felt Candle Clash was too much like gambling, so this is a skill-based daily game inspired by Krillion. Page: `/floor`. It isn't in the top bar yet; Boris is trying it first.
+Boris felt Candle Clash was too much like gambling, so Bull Run is a skill-based game inspired by Krillion. It lives at `/bullrun` (the old `/floor` prototype address redirects there) and isn't in the top bar yet.
 
-- **Format:** 7 questions a day (UK date), the same for everyone: 🟢 easy mc → 🟢 easy chart → 🔵 number → 🔵 "name one" (even days) or mc → ⚫ hard chart → ⚫ mc or number → 💀 boss (double stakes). 25s for mc/name, 30s for charts, 40s for numbers.
-- **Scoring:** start with $50k. ❌ −$2k, 🟡 close +$500, ✅ +$2k, ⚡ fast +$3.5k, 🎯 sniper +$5k (rare "name one" answer, exact number, or a very fast chart read). Boss doubles it.
-- **Questions:** `_build/floor_bank.py` (160 multiple choice across 4 levels, 13 "name one" prompts with rarity tiers). Number questions are templates in `floor.js` (`NUMQ`) with fresh numbers each day. Chart questions come from `_build/drillgen.py` (answers worked out from the chart) and are written to `data/floor/charts/L{1,2,3}/`. Run `python3 _build/floor.py` after editing the bank. It rebuilds `data/floor/` and `floor.html`.
-- **Rotation:** each slot walks through its own shuffled pool one step a day, so nothing repeats until that pool is used up (the mc pools last 35 to 114 days).
-- **Leaderboard:** Supabase `floor_scores` + `floor_submit()` (see `_build/floor.sql`), sharing players and nicknames with Candle Clash (`cc-player-key`, `cc-nick`). The first score of the day counts.
-- **Sharing:** emoji grid share text, plus a "challenge a friend" link (`/floor?vs=...`) that shows a head-to-head comparison once the friend finishes the same day.
-- **XP:** 15 per day played, +10 if you finish above $50k (in `site-extras.js` → `compute()`).
-- **Next:** live multiplayer rooms ("Last Trader Standing") on Supabase Realtime.
+**The world:** a candlestick mountain. Your 🐂 bull climbs left to right through 7 questions, and its height is your account balance (it starts at $50k, the dashed line). A 🐻 bear runs in and swipes on wrong answers. Drawn as SVG in `Scene()` in `bullrun.js` (emoji bull, flipped to face right).
+
+**Modes**
+- 🐂 **Daily Charge**: solo, 7 questions a day (UK date), the same for everyone: 🟢 easy mc → 🟢 easy chart → 🔵 number → 🔵 "name one" (even days) or mc → ⚫ hard chart → ⚫ mc or number → 💀 boss (double stakes). Leaderboard in Supabase `floor_scores` via `floor_submit()` (see `_build/bullrun.sql`), sharing players and nicknames with Candle Clash. "Challenge a friend" makes an async link (`/bullrun?vs=...`).
+- 🐂🆚🐻 **Bulls vs Bears**: a live 1v1 room. One candle between the players moves with the score gap.
+- 🏁 **Stampede**: a live group room (2 to 20). Everyone's bull races up the same mountain, with standings after each question and a podium at the end.
+
+**Live rooms:** Supabase Realtime (supabase-js loaded from jsDelivr only when a room opens), channel `bullrun-CODE`. Presence lists players. The host (creator, or the longest-connected player if they leave) broadcasts `start`/`q`/`rev`/`end`/`lobby`. Everyone broadcasts their own `a` (answer) and works out standings locally. Join with a 4-letter code or `/bullrun?room=CODE`. Each browser tab gets its own player id (sessionStorage).
+
+**Scoring:** ❌ −$2k, 🟡 close +$500, ✅ +$2k, ⚡ fast +$3.5k, 🎯 sniper +$5k. The boss doubles it. Finish ranks: 🐻 Mauled < $46k ≤ 🌱 Greenhorn < $50k ≤ 🐂 Calf < $58k ≤ 🐃 Bull < $66k ≤ 🏔️ Summit < $76k ≤ 👑 Raging Bull.
+
+**Questions:** `_build/bullrun_bank.py` (160 multiple choice, 13 "name one" prompts with rarity tiers). Number templates are `NUMQ` in `bullrun.js` (fresh numbers each time). Chart questions come from `_build/drillgen.py` and go to `data/bullrun/charts/`. Run `python3 _build/bullrun.py` after editing; it rebuilds `data/bullrun/`, `bullrun.html` and the `/floor` redirect. Each slot walks through its own shuffled pool one step a day, so nothing repeats until that pool runs out.
+
+**Phone:** play hides the site's top bar, tab bar and footer (`body.br-on`). The result of each answer slides up as a bottom sheet. Sound comes from a WebAudio synth (with a mute button), vibration is used on Android, and the manifest has a Bull Run shortcut.
+
+**XP:** 15 per day played, +10 if you finish above $50k (`site-extras.js` → `compute()`, still reading the `bxt-floor-v1` storage key).

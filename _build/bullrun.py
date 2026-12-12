@@ -1,21 +1,22 @@
-"""Builds The Floor (bxtrades.com/floor): the question bank, the chart question pool and the page.
+"""Builds Bull Run (bxtrades.com/bullrun): the question bank, the chart question pool and the page.
 
-  python3 _build/floor.py
+  python3 _build/bullrun.py
 
 Writes:
-  data/floor/bank.json         multiple choice + "name one" questions, and how many charts each level has
-  data/floor/charts/L{n}/{i}.json   one chart question each (SVG + answer), made by drillgen so the answer
-                                    is worked out from the chart itself
-  floor.html                   the page (game code is in floor.js, styles in floor.css)
+  data/bullrun/bank.json              multiple choice + "name one" questions, and how many charts each level has
+  data/bullrun/charts/L{n}/{i}.json   one chart question each (SVG + answer), made by drillgen so the answer
+                                      is worked out from the chart itself
+  bullrun.html                        the page (the game is drawn by bullrun.js, styles in bullrun.css)
+  floor.html                          redirect from the old prototype address
 """
 import hashlib, json, os, random, re, shutil, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import charts, drillgen as d  # noqa: E402
-from floor_bank import MC, NAME, NUM  # noqa: E402
+from bullrun_bank import MC, NAME, NUM  # noqa: E402
 import shell  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "data", "floor")
+OUT = os.path.join(ROOT, "data", "bullrun")
 
 
 def norm(s):
@@ -93,69 +94,23 @@ def build_bank(counts):
 
 
 def build_page():
-    main = '''<main class="fl" id="floor">
-  <section class="fl-home" id="flHome">
-    <p class="k">The Floor · daily game</p>
-    <h1>Opening Bell</h1>
-    <p class="lead">7 questions. 25 seconds each. Start with a <b>$50k funded account</b> and see how much you finish with.</p>
-    <ul class="fl-rules">
-      <li><span>🟢</span> Starts easy, ends with a 💀 boss question worth double</li>
-      <li><span>🎯</span> Rare answers, exact numbers and fast reads score the most</li>
-      <li><span>🔔</span> Same questions for everyone today. New ones at midnight (UK)</li>
-    </ul>
-    <div class="fl-vs" id="flVs" hidden></div>
-    <div class="go"><button class="pill fl-start" id="flStart" type="button">Ring the bell</button></div>
-    <p class="fl-sub" id="flSub"></p>
-    <p class="fl-alt"><button type="button" class="linkish" id="flPractice">Practice mode</button> · unlimited random questions that don't count for the leaderboard</p>
-  </section>
-
-  <section class="fl-play" id="flPlay" hidden aria-live="polite">
-    <div class="fl-top">
-      <span class="fl-n" id="flN">1 / 7</span>
-      <span class="fl-lvl" id="flLvl"></span>
-      <span class="fl-bal" id="flBal">$50,000</span>
-    </div>
-    <div class="fl-timer"><i id="flBar"></i></div>
-    <h2 class="fl-q" id="flQ"></h2>
-    <button type="button" class="fl-help" id="flHelpBtn" aria-expanded="false">? What does this mean</button>
-    <p class="fl-help-t" id="flHelp" hidden></p>
-    <div class="fl-body" id="flBody"></div>
-    <div class="fl-fb" id="flFb" hidden>
-      <p class="fl-tier" id="flTier"></p>
-      <p class="fl-why" id="flWhy"></p>
-      <button class="pill" id="flNext" type="button">Next</button>
-    </div>
-  </section>
-
-  <section class="fl-end" id="flEnd" hidden>
-    <p class="k" id="flEndK">Closing bell</p>
-    <p class="fl-final" id="flFinal">$0</p>
-    <p class="fl-grid" id="flGrid"></p>
-    <p class="fl-rank" id="flRank"></p>
-    <div class="fl-cmp" id="flCmp" hidden></div>
-    <div class="go">
-      <button class="pill" id="flShare" type="button">Share result</button>
-      <button class="pill ghost" id="flChallenge" type="button">Challenge a friend</button>
-    </div>
-    <p class="fl-copied" id="flCopied" role="status"></p>
-    <div class="fl-nick" id="flNickBox">
-      <label for="flNick">Your name on the leaderboard</label>
-      <div class="fl-nick-row"><input id="flNick" maxlength="24" autocomplete="nickname" placeholder="Nickname"><button class="pill ghost" id="flNickSave" type="button">Save</button></div>
-    </div>
-    <h2 class="fl-lb-h">Today's top traders</h2>
-    <ol class="fl-lb" id="flLb"><li class="muted">Loading…</li></ol>
-    <p class="fl-next">Next Opening Bell in <b id="flCount">--:--:--</b> · <button type="button" class="linkish" id="flPractice2">Keep practising</button></p>
-  </section>
+    main = '''<main class="br" id="br" aria-live="polite">
+  <noscript><p>Bull Run needs JavaScript turned on.</p></noscript>
 </main>'''
-    head = '<link rel="stylesheet" href="/floor.css?v=1">'
-    scripts = '<script src="/clash-config.js"></script>\n  <script src="/floor.js?v=1" defer></script>'
-    html = shell.page("/floor", "Opening Bell: the daily trading game | BXTrades",
-                      "7 trading questions a day, 25 seconds each. Charts, numbers and rare answers. Start with a $50k account and see what you finish with.",
-                      main, current="", crumbs=[("Home", "/"), ("Opening Bell", "/floor")], head_extra=head, scripts=scripts)
-    if "{scripts}" not in html and scripts not in html:
-        html = html.replace("</body>", scripts + "\n</body>")
-    with open(os.path.join(ROOT, "floor.html"), "w") as f:
+    head = '<link rel="stylesheet" href="/bullrun.css?v=1">\n  <link rel="preload" href="/data/bullrun/bank.json?v=1" as="fetch" crossorigin>'
+    scripts = '<script src="/clash-config.js"></script>\n  <script src="/bullrun.js?v=1" defer></script>'
+    html = shell.page("/bullrun", "Bull Run: the daily trading game | BXTrades",
+                      "Charge up the market and dodge the bears. 7 trading questions a day, plus live 1v1 duels and group races. Free, no sign-up.",
+                      main, current="", crumbs=[("Home", "/"), ("Bull Run", "/bullrun")], head_extra=head, scripts=scripts, body_class="subpage br-page")
+    with open(os.path.join(ROOT, "bullrun.html"), "w") as f:
         f.write(html)
+    # the old prototype address keeps working (and keeps challenge links)
+    with open(os.path.join(ROOT, "floor.html"), "w") as f:
+        f.write('''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Bull Run | BXTrades</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="https://bxtrades.com/bullrun">
+<script>location.replace("/bullrun" + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=/bullrun"></head><body><p><a href="/bullrun">Bull Run has moved here</a>.</p></body></html>
+''')
 
 
 if __name__ == "__main__":

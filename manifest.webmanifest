@@ -24,5 +24,23 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Bull Run",
+      "short_name": "Bull Run",
+      "description": "Today's Daily Charge",
+      "url": "/bullrun",
+      "icons": [
+        {
+          "src": "/images/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Candle Clash",
+      "url": "/clash"
+    }
   ]
 }
