@@ -118,7 +118,8 @@
   // duel:  bull on the left, bear on the right, one giant candle between them.
   // pen:   a paddock where everyone's bull wanders while the room fills up. Tap to walk yours.
   var FLAGS = [[50000, "🐂", "Calf"], [58000, "🐃", "Bull"], [66000, "🏔️", "Summit"], [76000, "👑", "Raging Bull"]];
-  function World(el, mode) {
+  function World(el, mode, opts) {
+    opts = opts || {};
     el.innerHTML = '<div class="bw bw-' + mode + '"><div class="bw-sky"></div><div class="bw-back" aria-hidden="true"><svg></svg></div><div class="bw-cam"><div class="bw-stars"></div><svg class="bw-mtn" aria-hidden="true"></svg><div class="bw-flags"></div><div class="bw-candles"></div><div class="bw-actors"></div><div class="bw-fx"></div><div class="bw-bear" aria-hidden="true">🐻</div></div>' +
       (mode === "duel" ? '<div class="bw-duel"><div class="dl-side l"><span class="dl-e">🐂</span><b class="dl-n"></b><span class="dl-b"></span></div><div class="dl-mid"><span class="dl-axis"></span><span class="dl-wick"></span><span class="dl-c"></span><p class="dl-t">Even</p></div><div class="dl-side r"><span class="dl-e">🐻</span><b class="dl-n"></b><span class="dl-b"></span></div></div>' : "") + "</div>";
     var bw = el.firstChild, cam = bw.querySelector(".bw-cam"), skyEl = bw.querySelector(".bw-sky"), back = bw.querySelector(".bw-back"), actors = bw.querySelector(".bw-actors"), candles = bw.querySelector(".bw-candles"), fx = bw.querySelector(".bw-fx"), bear = bw.querySelector(".bw-bear");
@@ -130,7 +131,7 @@
     }
     function xOf(i) { return Math.max(56, uw * (.13 + .74 * i / 7)); }
     function size() {
-      vw = bw.clientWidth || window.innerWidth; vh = bw.clientHeight || window.innerHeight; side = vw >= 900 ? 470 : 0; uw = vw - side; bw.style.setProperty("--side", side + "px");
+      vw = bw.clientWidth || window.innerWidth; vh = bw.clientHeight || window.innerHeight; side = vw >= 900 && !opts.full ? 470 : 0; uw = vw - side; bw.style.setProperty("--side", side + "px");
       Hw = mode === "climb" ? Math.max(vh * 2.6, 1500) : vh;
       cam.style.height = Hw + "px"; skyEl.style.backgroundSize = "100% " + Hw + "px"; if (mode !== "climb") { skyEl.style.backgroundPosition = "0 0"; back.style.display = "none"; }
       if (mode === "climb") { drawMtn(); drawFlags(); redrawCandles(); } else if (mode === "pen") drawRange();
@@ -427,7 +428,7 @@
     if (world && world.destroy) world.destroy();
     if (deckClass !== "home" && typeof stopList === "function") stopList();
     root.innerHTML = '<div class="br-world" id="brWorld"></div><header class="br-top">' + top + "</header>" + (over ? '<div class="br-over">' + over + "</div>" : "") + '<section class="br-deck ' + (deckClass || "") + '" id="brDeck"><div class="br-deck-in">' + deck + "</div></section>";
-    world = World($("#brWorld"), mode);
+    world = World($("#brWorld"), mode, { full: deckClass === "home" });
     var mb = $("#brMute"); if (mb) mb.addEventListener("click", function () { muted = !muted; mb.textContent = muted ? "🔇" : "🔊"; try { localStorage.setItem("bxt-br-mute", muted ? "1" : "0"); } catch (e) {} });
     return world;
   }
