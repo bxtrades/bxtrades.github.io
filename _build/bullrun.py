@@ -12,7 +12,7 @@ Writes:
 import hashlib, json, os, random, re, shutil, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import charts, drillgen as d  # noqa: E402
-from bullrun_bank import MC, NAME, NUM  # noqa: E402
+from bullrun_bank import MC, NAME, NUM, NUMFACT  # noqa: E402
 import shell  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -86,7 +86,7 @@ def build_bank(counts):
             als = sorted({norm(a) for a in al + [disp]})
             A.append({"t": tier, "d": disp, "k": als})
         nm.append({"l": l, "q": q, "a": A, "why": why})
-    bank = {"v": 1, "mc": mc, "name": nm, "num": [{"id": i, "l": l} for i, l in NUM], "charts": counts}
+    bank = {"v": 1, "mc": mc, "name": nm, "num": [{"id": i, "l": l} for i, l in NUM] + [dict({"l": l, "q": q, "a": a, "unit": u, "why": w, "hint": h}, **x) for l, q, a, u, w, h, x in NUMFACT], "charts": counts}
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "bank.json"), "w") as f:
         json.dump(bank, f, ensure_ascii=False, separators=(",", ":"))
@@ -97,8 +97,8 @@ def build_page():
     main = '''<main class="br" id="br" aria-live="polite">
   <noscript><p>Bull Run needs JavaScript turned on.</p></noscript>
 </main>'''
-    head = '<link rel="stylesheet" href="/bullrun.css?v=8">\n  <link rel="preload" href="/data/bullrun/bank.json?v=2" as="fetch" crossorigin>'
-    scripts = '<script src="/clash-config.js"></script>\n  <script src="/bullrun.js?v=10" defer></script>'
+    head = '<link rel="stylesheet" href="/bullrun.css?v=8">\n  <link rel="preload" href="/data/bullrun/bank.json?v=3" as="fetch" crossorigin>'
+    scripts = '<script src="/clash-config.js"></script>\n  <script src="/bullrun.js?v=11" defer></script>'
     html = shell.page("/bullrun", "Bull Run: the daily trading game | BXTrades",
                       "Charge up the market and dodge the bears. 7 trading questions a day, plus live 1v1 duels and group races. Free, no sign-up.",
                       main, current="", crumbs=[("Home", "/"), ("Bull Run", "/bullrun")], head_extra=head, scripts=scripts, body_class="subpage br-page")

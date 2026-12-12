@@ -60,12 +60,12 @@
 
   // ---------- questions ----------
   var BANK = null;
-  function loadBank() { return BANK ? Promise.resolve(BANK) : fetch("/data/bullrun/bank.json?v=2").then(function (r) { return r.json(); }).then(function (b) { BANK = b; return b; }); }
+  function loadBank() { return BANK ? Promise.resolve(BANK) : fetch("/data/bullrun/bank.json?v=3").then(function (r) { return r.json(); }).then(function (b) { BANK = b; return b; }); }
   function choose(list, key, n) { var p = perm(list.length, hash(key)); return list[p[((n % list.length) + list.length) % list.length]]; }
   // daily: n = day number. rooms/practice: n = a random seed (big number), so the set is fresh.
   function plan(n, fresh) {
     var k = fresh ? n % 1000003 : n, salt = fresh ? "r" + n : "";
-    function num(level) { var L = BANK.num.filter(function (q) { return q.l === level; }); var t = choose(L, "num" + level + salt, k); var q = NUMQ[t.id](rng(hash("n" + n + t.id))); q.kind = "num"; q.l = level; return q; }
+    function num(level) { var L = BANK.num.filter(function (q) { return q.l === level; }); var t = choose(L, "num" + level + salt, k); var q = t.id ? NUMQ[t.id](rng(hash("n" + n + t.id))) : JSON.parse(JSON.stringify(t)); q.kind = "num"; q.l = level; return q; }
     function mc(level) { var L = BANK.mc.filter(function (q) { return q.l === level; }); var c = JSON.parse(JSON.stringify(choose(L, "mc" + level + salt, k))); c.kind = "mc"; return c; }
     function chart(level) { var c = BANK.charts[level], i = perm(c, hash("ch" + level + salt))[k % c]; return { kind: "chart", l: level, src: "/data/bullrun/charts/L" + level + "/" + i + ".json" }; }
     function name() { var c = JSON.parse(JSON.stringify(choose(BANK.name, "name" + salt, Math.floor(k / 2)))); c.kind = "name"; return c; }
@@ -324,9 +324,10 @@
     $("#brHelp").hidden = true; $("#brHelpBtn").setAttribute("aria-expanded", "false");
     body.innerHTML = '<p class="br-loading">Loading…</p>'; qEl.textContent = "";
     function speed(chart) { var f = (Date.now() - t0) / 1000 / limit; if (chart && f <= .25) return "top"; return f <= .4 ? "fast" : "ok"; }
-    function fmtAns() { return (q.unit === "$" ? "$" : "") + fmt(q.a, q.int ? 0 : (q.dp || 0)) + (q.unit === "$" || q.unit === "price" ? "" : " " + q.unit); }
+    function fmtAns() { return (q.unit === "$" ? "$" : "") + (q.yr ? String(q.a) : fmt(q.a, q.int ? 0 : (q.dp != null ? q.dp : (q.a % 1 ? 1 : 0)))) + (q.unit === "$" || q.unit === "price" ? "" : " " + q.unit); }
     function numTier(v) {
       var a = q.a, err = Math.abs(v - a);
+      if (q.yr) return err === 0 ? "top" : err <= 2 ? "ok" : err <= 6 ? "close" : "miss";
       if (q.int) return err === 0 ? "top" : err <= Math.max(1, Math.abs(a) * .05) ? "close" : "miss";
       var ex = q.exact != null ? q.exact : q.abs != null ? q.abs : Math.max(Math.abs(a) * .005, Math.pow(10, -(q.dp || 0)) / 2 + 1e-9);
       if (err <= ex) return "top";
