@@ -1,6 +1,6 @@
 # BXTrades Discord commands
 
-`/size`, `/news`, `/clash` and `/league`, answered by a Supabase Edge Function (slug `discord`) on the candle-clash project.
+`/size`, `/news`, `/bullrun` and `/league`, answered by a Supabase Edge Function (slug `discord`) on the candle-clash project. (The old `/clash` command still works and shows Bull Run too, until it's re-registered as `/bullrun`.)
 Endpoint: https://slodbtbaxiibgvtggasj.supabase.co/functions/v1/discord (JWT check off; it checks Discord's signature instead).
 
 ## One-time setup (needs Boris's own Discord application)

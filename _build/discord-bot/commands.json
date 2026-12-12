@@ -8,6 +8,6 @@
      {"type": 10, "name": "risk_percent", "description": "Risk per trade in %, e.g. 0.5", "required": true, "min_value": 0.01, "max_value": 100},
      {"type": 10, "name": "stop", "description": "Stop size: points (futures), pips (forex) or dollars (gold)", "required": true, "min_value": 0.01}]},
   {"name": "news", "type": 1, "description": "The next big US news releases, in your own time zone"},
-  {"name": "clash", "type": 1, "description": "Today's Candle Clash: who's played and the top players"},
+  {"name": "bullrun", "type": 1, "description": "Today's Bull Run: who's played and the top traders"},
   {"name": "league", "type": 1, "description": "This week's XP league top 5"}
 ]

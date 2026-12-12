@@ -1,4 +1,4 @@
-// BXTrades Discord commands: /size, /news, /clash, /league  (a Supabase Edge Function, slug "discord")
+// BXTrades Discord commands: /size, /news, /bullrun (old /clash), /league  (a Supabase Edge Function, slug "discord")
 // Discord sends each slash command here as an HTTP request. We check it's really from Discord (Ed25519 signature
 // with the bot's PUBLIC key, which isn't a secret), then reply with a short message and a link to the full tool.
 // Settings (Supabase → Edge Functions → Secrets): DISCORD_PUBLIC_KEY. SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are built in.
@@ -102,23 +102,30 @@ async function news() {
   return reply("Next US news", lines, `${SITE}/calendar`, "Full news calendar");
 }
 
-// ---------- /clash ----------
-async function clash() {
-  const today = new Date().toISOString().slice(0, 10);
-  const [rows, players] = await Promise.all([
-    db("clash_scores?select=player,day,guess,correct&order=day.desc&limit=10000"),
-    db("clash_players?select=id,nick&limit=10000"),
-  ]) as [{ player: string; day: string; guess: string; correct: boolean | null }[], { id: string; nick: string }[]];
+// ---------- /bullrun (and the old /clash, which now shows Bull Run too) ----------
+// Bull Run replaced Candle Clash in Dec 2026. Daily Charge scores live in floor_scores (player, day, bal, grid).
+function ukDay(offset = 0) {
+  const d = new Date(Date.now() + offset * 864e5);
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+}
+const k = (n: number) => "$" + (Math.round(n / 100) / 10).toLocaleString("en-GB") + "k";
+async function bullrun() {
+  const today = ukDay(0), yday = ukDay(-1);
+  let day = today, rows = await db(`floor_scores?select=player,bal,grid&day=eq.${today}&order=bal.desc,created_at.asc&limit=200`) as { player: string; bal: number; grid: string }[];
+  if (!rows.length) { day = yday; rows = await db(`floor_scores?select=player,bal,grid&day=eq.${yday}&order=bal.desc,created_at.asc&limit=200`); }
+  const ids = rows.slice(0, 5).map((r) => r.player);
+  const players = ids.length ? await db(`clash_players?select=id,nick&id=in.(${ids.join(",")})`) as { id: string; nick: string }[] : [];
   const nick: Record<string, string> = {}; players.forEach((p) => nick[p.id] = p.nick);
-  const t = rows.filter((r) => r.day === today);
-  const up = t.filter((r) => /up|high|bull|long/i.test(String(r.guess))).length;
-  const wins: Record<string, number> = {};
-  rows.forEach((r) => { if (r.correct) wins[r.player] = (wins[r.player] ?? 0) + 1; });
-  const top = Object.entries(wins).sort((a, b) => b[1] - a[1]).slice(0, 5);
   const medal = ["🥇", "🥈", "🥉", "4.", "5."];
-  const lines = [t.length ? `**${t.length}** played today · **${Math.round(up / t.length * 100)}%** said higher` : "Nobody's played today's chart yet. Be first."];
-  if (top.length) lines.push("", "**Most correct calls**", ...top.map(([p, n], i) => `${medal[i]} ${nick[p] ?? "Player"}: ${n}`));
-  return reply("Candle Clash", lines, `${SITE}/clash`, "Play today's chart");
+  const lines: string[] = [];
+  if (!rows.length) lines.push("Nobody's played today's Daily Charge yet. Be first.");
+  else {
+    const up = rows.filter((r) => r.bal > 50000).length;
+    lines.push(`**${rows.length}** played ${day === today ? "today" : "yesterday"} · **${up}** finished up`);
+    lines.push("", `**Top traders ${day === today ? "today" : "yesterday"}**`, ...rows.slice(0, 5).map((r, i) => `${medal[i]} ${nick[r.player] || "Trader"}: ${k(r.bal)} ${r.grid ?? ""}`));
+  }
+  lines.push("", "7 questions, same for everyone. Or try a 60-second Blitz, or race friends live.");
+  return reply("🐂 Bull Run", lines, `${SITE}/bullrun`, "Play today's Daily Charge");
 }
 
 // ---------- /league ----------
@@ -126,7 +133,7 @@ async function league() {
   const rows = await rpc("league_board", { p_secret: "discord-bot-no-player-000" }) as { wk: string; pos: number; nick: string; xp: number }[];
   const cur = rows.filter((r) => r.wk === "this").slice(0, 5), last = rows.filter((r) => r.wk === "last");
   const medal = (n: number) => ["🥇", "🥈", "🥉"][n - 1] ?? `${n}.`;
-  const lines = cur.length ? cur.map((r) => `${medal(r.pos)} ${r.nick}: **${r.xp} XP**`) : ["No scores yet this week. Lessons, tests, the Clash and your journal all earn XP."];
+  const lines = cur.length ? cur.map((r) => `${medal(r.pos)} ${r.nick}: **${r.xp} XP**`) : ["No scores yet this week. Lessons, tests, Bull Run and your journal all earn XP."];
   if (last.length) lines.push("", `Last week's winner: **${last[0].nick}** (${last[0].xp} XP)`);
   lines.push("", "_Resets every Monday, UK time._");
   return reply("Weekly XP league", lines, `${SITE}/league`, "See the full table and join");
@@ -145,7 +152,7 @@ Deno.serve(async (req) => {
     switch (i.data.name) {
       case "size": return size(opts);
       case "news": return await news();
-      case "clash": return await clash();
+      case "clash": case "bullrun": return await bullrun();
       case "league": return await league();
     }
   } catch (_e) {
