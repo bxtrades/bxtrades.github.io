@@ -522,4 +522,5 @@ body.br-app .topbar,body.br-app .tabbar,body.br-app footer,body.br-app .site-ft,
 .br-who .we{flex:none}
 .br-who .wa{font-weight:700;color:var(--ink);flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:55%}
 .br-who .ww{flex:1;min-width:0;color:var(--body-ink);text-align:right}
+.br-sp{font:600 .8rem var(--mono);color:var(--muted);margin-left:.3rem;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.br *,.br *::before,.br *::after{animation:none!important;transition:none!important}}
