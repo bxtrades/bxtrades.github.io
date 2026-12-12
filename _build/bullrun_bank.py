@@ -950,3 +950,113 @@ MC_GENERAL += [
     (2, "True or false: shrinkflation means products get bigger for the same price.", FT, "False. They get smaller for the same price.", "truefalse"),
     (3, "True or false: a bond is a type of loan.", TF, "True. You lend money and get interest back.", "truefalse"),
 ]
+
+# ---- batch 6 (Dec 2026): home and bills, coins, brands and logos, money around the world, the economy, TV and films ----
+MC_GENERAL += [
+    # home and bills
+    (1, "Rent is money you pay to...", ["Live in a home someone else owns", "Buy a house outright", "Put into savings", "The council for bins"], "Paid to a landlord, usually monthly.", "money"),
+    (1, "When renting, a 'deposit' is...", ["Money held to cover any damage, then given back", "A monthly fee", "A tax", "A gift to the landlord"], "In England it has to be kept in a protection scheme.", "money"),
+    (1, "Council tax in the UK pays for...", ["Local services like bins and roads", "Your rent", "Your phone bill", "Your Netflix"], "Set by your local council.", "money"),
+    (1, "Gas and electricity bills are known as...", ["Energy bills", "Water bills", "Council tax", "Rent"], "Usually one of the biggest monthly costs.", "money"),
+    (1, "Turning the heating down by one degree usually...", ["Lowers your energy bill", "Raises your bill", "Changes nothing", "Breaks the boiler"], "Small changes add up over a winter.", "money"),
+    (1, "'Bills included' on a rental means...", ["Some bills are covered by the rent", "The rent is free", "You pay double", "There are never any bills"], "Check which ones. It's not always all of them.", "money"),
+    (2, "A 'first-time buyer' is someone...", ["Buying their first home", "Buying anything for the first time", "Opening a bank account", "Starting a job"], "There are often special deals for them.", "money"),
+    (2, "A 'fixed-rate' mortgage means...", ["Your interest rate stays the same for a set time", "The house price is fixed", "You can't move house", "Payments go up every month"], "Usually 2 or 5 years, then you choose a new deal.", "money"),
+    (2, "Which of these usually uses the most electricity at home?", ["A tumble dryer", "A phone charger", "An LED bulb", "A clock"], "Anything that heats things up uses lots of power.", "money"),
+
+    # cars
+    (1, "To drive a car on UK roads, car insurance is...", ["Required by law", "Optional", "Only for new cars", "Only for lorries"], "Driving without it can mean a fine and points.", "money"),
+    (2, "In the UK, an MOT is...", ["A yearly safety check for cars over 3 years old", "A driving test", "A car tax", "A parking fine"], "MOT stands for Ministry of Transport.", "money"),
+    (2, "A car usually loses value as it gets older. This is called...", ["Depreciation", "Inflation", "Appreciation", "Interest"], "New cars lose the most in their first couple of years.", "money"),
+    (2, "When something gains value over time, like a rare watch, it's called...", ["Appreciation", "Depreciation", "A dividend", "Deflation"], "The opposite of depreciation.", "money"),
+
+    # coins and pocket money
+    (1, "Which coin is worth the most?", ["£2", "£1", "50p", "20p"], "The £2 coin is the biggest everyday UK coin.", "money"),
+    (1, "How many 20p coins make £1?", ["5", "4", "10", "20"], "5 × 20p = 100p.", "money"),
+    (1, "A piggy bank is for...", ["Saving coins", "Feeding pigs", "Paying bills", "Borrowing money"], "Many people's first savings account.", "money"),
+    (1, "Pocket money is...", ["Money given regularly to kids to spend or save", "A salary", "A tax", "A loan"], "A good way to learn about budgeting early.", "money"),
+    (1, "Which of these is a 'want', not a need?", ["The latest trainers", "Food", "Water", "Somewhere to live"], "Nice to have, but you'd survive without them.", "money"),
+
+    # brands and logos
+    (1, "Which company made the iPod?", ["Apple", "Sony", "Microsoft", "Nokia"], "Launched in 2001: '1,000 songs in your pocket'.", "brands"),
+    (1, "Which company makes the Xbox?", ["Microsoft", "Sony", "Nintendo", "Sega"], "Sony makes the PlayStation.", "brands"),
+    (1, "Which car brand's logo is four rings?", ["Audi", "BMW", "Mercedes", "Volkswagen"], "The rings stand for four car companies that merged.", "brands"),
+    (1, "Starbucks mainly sells...", ["Coffee", "Burgers", "Phones", "Clothes"], "Founded in Seattle in 1971.", "brands"),
+    (1, "Netflix is a...", ["Streaming service for films and TV", "Bank", "Phone maker", "Supermarket"], "It started out posting DVDs.", "brands"),
+    (1, "Uber is best known for...", ["Booking rides through an app", "Delivering post", "Selling phones", "Banking"], "It also does food delivery.", "brands"),
+    (1, "Airbnb lets people...", ["Rent out their homes to travellers", "Book flights", "Buy airline shares", "Get loans"], "It started with airbeds on a living room floor.", "brands"),
+    (2, "Which company made the Walkman?", ["Sony", "Apple", "Samsung", "Philips"], "The portable cassette player from 1979.", "brands"),
+    (2, "Which car brand has a prancing horse logo?", ["Ferrari", "Lamborghini", "Jaguar", "Maserati"], "Lamborghini has a bull, Jaguar a big cat, Maserati a trident.", "brands"),
+    (2, "Lamborghini's logo is a...", ["Bull", "Horse", "Lion", "Jaguar"], "A charging bull. Fitting for this game.", "brands"),
+    (3, "Who owns the Mini car brand today?", ["BMW", "Ford", "Toyota", "Honda"], "Since 2000. The new Mini launched in 2001.", "brands"),
+    (3, "IKEA's name comes from...", ["The founder's initials, his farm and his village", "A Swedish word for 'home'", "A type of tree", "The founder's dog"], "Ingvar Kamprad, Elmtaryd, Agunnaryd.", "brands"),
+    (3, "Volvo's name is Latin for...", ["I roll", "I drive", "Safe", "Strong"], "Fitting for a company that started with ball bearings.", "brands"),
+    (3, "Audi's name is Latin for...", ["Listen", "Speed", "Win", "Drive"], "A play on the founder's surname, Horch, which means 'listen' in German.", "brands"),
+
+    # money around the world
+    (1, "Which city is the UK's main financial centre?", ["London", "Manchester", "Edinburgh", "Birmingham"], "The City and Canary Wharf.", "general"),
+    (2, "Which Swiss city is a famous banking centre?", ["Zurich", "Rome", "Lisbon", "Prague"], "Geneva is the other big one.", "general"),
+    (2, "Where are the Bank of Japan and the Tokyo Stock Exchange?", ["Tokyo", "Osaka", "Kyoto", "Seoul"], "Seoul is in South Korea.", "general"),
+    (3, "Where is the European Central Bank based?", ["Frankfurt", "Brussels", "Paris", "Luxembourg"], "It sets interest rates for the euro.", "general"),
+
+    # how the economy works
+    (1, "Governments collect money to pay for schools and hospitals through...", ["Taxes", "Dividends", "Tips", "Refunds"], "Income tax, VAT and plenty more.", "general"),
+    (1, "The minimum wage is...", ["The lowest hourly pay employers are allowed to pay", "The average pay", "A tax", "A bonus"], "It usually goes up every April in the UK.", "money"),
+    (1, "A strike at work is when...", ["Workers stop working to protest", "Workers get a bonus", "A company is sold", "Pay goes up automatically"], "Often about pay or conditions.", "general"),
+    (2, "When prices fall across the whole economy, it's called...", ["Deflation", "Inflation", "Recession", "Interest"], "The opposite of inflation.", "general"),
+    (2, "A trade deal between countries is about...", ["Making it easier to buy and sell with each other", "Swapping leaders", "Sharing football players", "Building roads"], "Often by cutting taxes on goods.", "general"),
+    (2, "Tariffs are...", ["Taxes on goods coming in from other countries", "Discounts", "Loans", "Bank fees"], "They make imported goods pricier.", "general"),
+    (2, "When interest rates go up, borrowing usually becomes...", ["More expensive", "Cheaper", "Free", "Banned"], "Mortgages and loans cost more.", "general"),
+    (2, "When interest rates go up, savings accounts usually pay...", ["More", "Less", "Nothing", "Exactly the same"], "Good news for savers, bad news for borrowers.", "general"),
+    (3, "When a country's currency gets weaker, its exports usually become...", ["Cheaper for buyers abroad", "More expensive", "Banned", "Free"], "Foreign buyers get more for their money.", "forex"),
+
+    # gifts and shopping days
+    (1, "Setting a spending limit for Christmas presents is called a...", ["Budget", "Loan", "Refund", "Mortgage"], "Decide it before you hit the shops.", "money"),
+    (1, "Secret Santa usually means...", ["Everyone buys one gift for one person, with a price limit", "Everyone gets cash", "Santa pays for everything", "Nobody gets a gift"], "A budget-friendly way to do presents.", "money"),
+    (1, "Black Friday is famous for...", ["Big shopping discounts", "A stock market crash", "Banks closing", "Tax day"], "The day after US Thanksgiving.", "money"),
+    (1, "Boxing Day in the UK is known for...", ["Big sales in the shops", "Paying taxes", "Banks closing for a week", "Boxing matches only"], "26 December.", "money"),
+
+    # TV, films and books
+    (1, "In the quiz show The Chase, contestants try to beat the...", ["Chaser", "Banker", "Dragon", "Judge"], "Win the cash builder, then outrun the Chaser.", "general"),
+    (1, "In Monopoly, what colour are Mayfair and Park Lane?", ["Dark blue", "Red", "Green", "Brown"], "The most expensive set on the UK board.", "general"),
+    (1, "Which Simpsons character is the super-rich owner of the nuclear power plant?", ["Mr Burns", "Ned Flanders", "Moe", "Krusty"], "'Excellent.'", "general"),
+    (1, "In Harry Potter, the wizard bank is called...", ["Gringotts", "Hogsmeade", "Diagon", "Ollivanders"], "Run by goblins.", "general"),
+    (2, "In Harry Potter, the gold coins are called...", ["Galleons", "Sickles", "Knuts", "Crowns"], "Sickles are silver and Knuts are bronze.", "general"),
+    (2, "Which TV show is about the Roy family fighting over a media empire?", ["Succession", "Billions", "Industry", "Suits"], "HBO, 2018 to 2023.", "general"),
+    (3, "In the film The Big Short, who plays Michael Burry?", ["Christian Bale", "Brad Pitt", "Steve Carell", "Ryan Gosling"], "The doctor turned investor who saw 2008 coming.", "general"),
+    (3, "The TV drama Industry is set in...", ["A London investment bank", "A car factory", "A hospital", "A football club"], "Graduates fighting for jobs at the fictional bank Pierpoint.", "general"),
+    (3, "The Monopoly mascot is known as...", ["Rich Uncle Pennybags", "Uncle Scrooge", "Mr Moneybags Jr", "Sir Cashalot"], "Now usually just called Mr. Monopoly.", "general"),
+
+    # investing, simply
+    (1, "What does 'risk' mean when investing?", ["The chance you could lose money", "A guaranteed profit", "A fee", "A type of share"], "Higher possible rewards usually come with more risk.", "risk"),
+    (1, "Which is usually the lowest-risk place for savings?", ["A savings account at a regulated bank", "Crypto", "One small company's shares", "A friend's business idea"], "In the UK, up to a limit per person per bank is protected.", "risk"),
+    (2, "A Stocks and Shares ISA is...", ["A UK account for investing where gains are tax-free", "A type of mortgage", "A credit card", "A pension"], "Cash ISAs are for saving, Stocks and Shares ISAs for investing.", "money"),
+    (2, "What's a 'pension pot'?", ["The money you've saved for retirement", "A cooking pot", "A tax", "A loan"], "It grows until you're old enough to take it out.", "money"),
+    (2, "When your employer adds money to your workplace pension, it's called...", ["An employer contribution", "A dividend", "A tip", "Overtime"], "Free money, basically.", "money"),
+    (2, "A 'bull run' is...", ["A long stretch of rising prices", "A rodeo event", "A crash", "A short dip"], "Like this game, hopefully.", "markets"),
+
+    # niche: hard level
+    (3, "What's a hedge fund?", ["An investment fund that uses lots of strategies to try to make money in any market", "A fund for gardeners", "A bank account", "A government fund"], "Usually only open to wealthy or professional investors.", "markets"),
+    (4, "What's an option in trading?", ["A contract giving the right, but not the duty, to buy or sell at a set price", "A free trade", "A share", "A loan"], "Calls are the right to buy, puts the right to sell.", "markets"),
+    (3, "Short selling means...", ["Selling something you've borrowed, hoping to buy it back cheaper", "Selling quickly", "Selling small amounts", "Selling at a loss"], "You profit if the price falls.", "markets"),
+    (3, "A market 'correction' is...", ["A fall of around 10% from a recent high", "Fixing a typo", "A 10% rise", "A new law"], "Less than the 20% fall that usually marks a bear market.", "markets"),
+    (3, "A bear market is usually defined as a fall of at least...", ["20%", "5%", "10%", "50%"], "From a recent high.", "markets"),
+    (3, "Which blockchain, co-founded by Vitalik Buterin, is known for smart contracts?", ["Ethereum", "Bitcoin", "Dogecoin", "Litecoin"], "Smart contracts are programs that run on the blockchain.", "crypto"),
+    (4, "In 2022, Ethereum switched from mining to staking in an event called...", ["The Merge", "The Halving", "The Fork", "The Split"], "It cut Ethereum's energy use by over 99%.", "crypto"),
+    (3, "A 'meme coin' is...", ["A crypto driven mostly by jokes and hype", "A stablecoin", "A government coin", "A gold-backed coin"], "Dogecoin was the first famous one.", "crypto"),
+    (3, "APY on a savings account or crypto product stands for...", ["Annual percentage yield", "Average price yearly", "Assets per year", "Automatic pay yield"], "It includes the effect of compounding.", "money"),
+
+    # true or false
+    (1, "True or false: Black Friday is known for big discounts.", TF, "True.", "truefalse"),
+    (1, "True or false: Netflix is a bank.", FT, "False. It's a streaming service.", "truefalse"),
+    (1, "True or false: tenants usually pay rent to a landlord.", TF, "True.", "truefalse"),
+    (1, "True or false: taxes help pay for schools and hospitals.", TF, "True.", "truefalse"),
+    (1, "True or false: Gringotts is the bank in Harry Potter.", TF, "True.", "truefalse"),
+    (1, "True or false: a £2 coin is worth more than two £1 coins.", FT, "False. They're worth exactly the same.", "truefalse"),
+    (2, "True or false: when interest rates rise, borrowing gets cheaper.", FT, "False. It gets more expensive.", "truefalse"),
+    (2, "True or false: Audi's logo is four rings.", TF, "True.", "truefalse"),
+    (2, "True or false: Lamborghini's logo is a bull.", TF, "True. A charging bull.", "truefalse"),
+    (2, "True or false: deflation means prices are falling.", TF, "True.", "truefalse"),
+    (2, "True or false: most cars gain value every year.", FT, "False. Most lose value (depreciate).", "truefalse"),
+    (3, "True or false: the European Central Bank is in Frankfurt.", TF, "True.", "truefalse"),
+]

@@ -60,7 +60,7 @@
 
   // ---------- questions ----------
   var BANK = null;
-  function loadBank() { return BANK ? Promise.resolve(BANK) : fetch("/data/bullrun/bank.json?v=8").then(function (r) { return r.json(); }).then(function (b) { BANK = b; return b; }); }
+  function loadBank() { return BANK ? Promise.resolve(BANK) : fetch("/data/bullrun/bank.json?v=9").then(function (r) { return r.json(); }).then(function (b) { BANK = b; return b; }); }
   function choose(list, key, n) { var p = perm(list.length, hash(key)); return list[p[((n % list.length) + list.length) % list.length]]; }
   // daily: n = day number. rooms/practice: n = a random seed (big number), so the set is fresh.
   // o (rooms only): { n: how many questions, diff: "easy" | "mixed" | "hard" }. No o = the classic 7.
