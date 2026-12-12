@@ -221,3 +221,16 @@ Lessons can have extra click-the-chart exercises in a `drills` list in `data/cou
 - Drawings can be selected (click/tap; hitDrawing() hit-tests each type), moved by dragging, and deleted with Backspace/Delete or the 🗑 button (#delBtn, phones hide Clear while it shows). Esc deselects. New drawings start selected.
 - **Search pages** (`python3 _build/seo.py`, run after `_build/glossary.py`, then rebuild search): one `/what-is/<term>` page per glossary term (each needs a comparison in `_build/seo_analogies.py`), `/new-york-open-uk-time`, and the `/week/<monday>` pages plus `/week-ahead`. Re-run it after adding calendar dates or news results so the week pages pick them up. It also updates `sitemap.xml`.
 - **Candle Clash charts** live in `data/clash/<timeframe>.json` (candles only, same order as that timeframe's entries in `WINDOWS` inside clash.html, which holds just timeframe, start, end and candle length). The page fetches only the timeframe it needs. When adding charts, append to both and bump `CLASH_DATA_V`.
+
+## The Floor · Opening Bell (daily game, Dec 2026)
+
+Boris felt Candle Clash was too much like gambling, so this is a skill-based daily game inspired by Krillion. Page: `/floor`. It isn't in the top bar yet; Boris is trying it first.
+
+- **Format:** 7 questions a day (UK date), the same for everyone: 🟢 easy mc → 🟢 easy chart → 🔵 number → 🔵 "name one" (even days) or mc → ⚫ hard chart → ⚫ mc or number → 💀 boss (double stakes). 25s for mc/name, 30s for charts, 40s for numbers.
+- **Scoring:** start with $50k. ❌ −$2k, 🟡 close +$500, ✅ +$2k, ⚡ fast +$3.5k, 🎯 sniper +$5k (rare "name one" answer, exact number, or a very fast chart read). Boss doubles it.
+- **Questions:** `_build/floor_bank.py` (160 multiple choice across 4 levels, 13 "name one" prompts with rarity tiers). Number questions are templates in `floor.js` (`NUMQ`) with fresh numbers each day. Chart questions come from `_build/drillgen.py` (answers worked out from the chart) and are written to `data/floor/charts/L{1,2,3}/`. Run `python3 _build/floor.py` after editing the bank. It rebuilds `data/floor/` and `floor.html`.
+- **Rotation:** each slot walks through its own shuffled pool one step a day, so nothing repeats until that pool is used up (the mc pools last 35 to 114 days).
+- **Leaderboard:** Supabase `floor_scores` + `floor_submit()` (see `_build/floor.sql`), sharing players and nicknames with Candle Clash (`cc-player-key`, `cc-nick`). The first score of the day counts.
+- **Sharing:** emoji grid share text, plus a "challenge a friend" link (`/floor?vs=...`) that shows a head-to-head comparison once the friend finishes the same day.
+- **XP:** 15 per day played, +10 if you finish above $50k (in `site-extras.js` → `compute()`).
+- **Next:** live multiplayer rooms ("Last Trader Standing") on Supabase Realtime.

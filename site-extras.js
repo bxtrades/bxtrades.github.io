@@ -372,9 +372,11 @@
     var due = Object.keys(rv).filter(function (k) { return k.charAt(0) !== "_" && rv[k].due <= now; }).length;
     var pl = get("bxt-plan-v1", null), planDone = !!(pl && pl.setup && pl.markets && pl.markets.length);
     var right = Object.keys(daily).filter(function (k) { return daily[k] && daily[k].correct; }).length;
+    var fl = (get("bxt-floor-v1", {}) || {}).days || {}, fdays = Object.keys(fl).length, fup = Object.keys(fl).filter(function (k) { return fl[k] && fl[k].bal > 50000; }).length;
     var ms = get("bxt-mastery-v1", {}) || {}, mlessons = Object.keys(ms).filter(function (k) { return ms[k] === 3; }).length;
     var rows = [
       ["Lessons finished", lessons, lessons * 30, "30 each"],
+      ["Opening Bell days played", fdays, fdays * 15 + fup * 10, "15 a day, +10 if you finish up"],
       ["Candle Clash days played", days, days * 15 + right * 10, "15 a day, +10 if right"],
       ["Clash practice rounds", Math.min(prac, 50), Math.min(prac, 50) * 2, "2 each, up to 50"],
       ["Trades in your journal", Math.min(journal.length, 100), Math.min(journal.length, 100) * 5, "5 each, up to 100"],
