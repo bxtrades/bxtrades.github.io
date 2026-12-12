@@ -139,9 +139,6 @@
   // duel:  bull on the left, bear on the right, one giant candle between them.
   // pen:   a paddock where everyone's bull wanders while the room fills up. Tap to walk yours.
   var FLAGS = [[50000, "🐂", "Calf"], [58000, "🐃", "Bull"], [66000, "🏔️", "Summit"], [76000, "👑", "Raging Bull"]];
-  // live rooms on wide screens: the question panel (540px) sits in from the right edge on big screens; must match bullrun.css
-  function roomRight(vw) { return Math.max(20, vw / 2 - 640); }
-  function roomSide(vw) { return 540 + roomRight(vw) + 20; }
   function World(el, mode, opts) {
     opts = opts || {};
     el.innerHTML = '<div class="bw bw-' + mode + '"><div class="bw-sky"></div><div class="bw-back" aria-hidden="true"><svg></svg></div><div class="bw-cam"><div class="bw-stars"></div><svg class="bw-mtn" aria-hidden="true"></svg><div class="bw-flags"></div><div class="bw-candles"></div><div class="bw-actors"></div><div class="bw-fx"></div><div class="bw-bear" aria-hidden="true">🐻</div></div>' +
@@ -155,7 +152,7 @@
     }
     function xOf(i) { return Math.max(56, uw * (.13 + .74 * i / 7)); }
     function size() {
-      vw = bw.clientWidth || window.innerWidth; vh = bw.clientHeight || window.innerHeight; th = vw >= 900 && !!opts.theatre; side = vw >= 900 && !opts.full && !th && !opts.mid ? (opts.room ? roomSide(vw) : 470) : 0; uw = vw - side; bw.style.setProperty("--side", side + "px");
+      vw = bw.clientWidth || window.innerWidth; vh = bw.clientHeight || window.innerHeight; th = vw >= 900 && !!opts.theatre; side = vw >= 900 && !opts.full && !th && !opts.mid ? 470 : 0; uw = vw - side; bw.style.setProperty("--side", side + "px");
       Hw = mode === "climb" ? Math.max(vh * 2.6, 1500) : vh;
       cam.style.height = Hw + "px"; skyEl.style.backgroundSize = "100% " + Hw + "px"; if (mode !== "climb") { skyEl.style.backgroundPosition = "0 0"; back.style.display = "none"; }
       if (mode === "climb") { drawMtn(); drawFlags(); redrawCandles(); } else if (mode === "pen") drawRange();
@@ -457,7 +454,7 @@
     if (world && world.destroy) world.destroy();
     if (deckClass !== "home" && typeof stopList === "function") stopList();
     root.innerHTML = '<div class="br-world" id="brWorld"></div><header class="br-top">' + top + "</header>" + (over ? '<div class="br-over">' + over + "</div>" : "") + '<section class="br-deck ' + (deckClass || "") + '" id="brDeck"><div class="br-deck-in">' + deck + "</div></section>";
-    world = World($("#brWorld"), mode, { full: deckClass === "home", theatre: /\bplay\b/.test(deckClass || "") && !/\broom\b/.test(deckClass || ""), mid: deckClass === "lobby", room: /\broom\b/.test(deckClass || "") });
+    world = World($("#brWorld"), mode, { full: deckClass === "home", theatre: /\bplay\b/.test(deckClass || ""), mid: deckClass === "lobby" });
     if (deckClass === "lobby") { var ov = root.querySelector(".br-over"); if (ov) ov.classList.add("room"); }
     var mb = $("#brMute"); if (mb) mb.addEventListener("click", function () { muted = !muted; mb.textContent = muted ? "🔇" : "🔊"; try { localStorage.setItem("bxt-br-mute", muted ? "1" : "0"); } catch (e) {} });
     return world;
@@ -1081,7 +1078,7 @@
   function playFrame() {
     var bvb = room.mode === "bvb";
     frame(bvb ? "duel" : "climb", hud("Get ready"), qDeck(), "play room" + (bvb ? " duel" : "")); wireQ();
-    root.insertAdjacentHTML("beforeend", '<aside class="br-board" id="brBoard" aria-label="Scoreboard"></aside>');
+    if (!bvb) root.insertAdjacentHTML("beforeend", '<aside class="br-board" id="brBoard" aria-label="Scoreboard"></aside>');
     $("#brN").insertAdjacentHTML("afterend", '<span class="br-ppl" id="brPpl">👥 ' + room.order.length + "</span>" + (livesOn() ? '<span class="br-lives" id="brLives"></span>' : ""));
     chatButton();
     $("#brQuit").addEventListener("click", function () { if (confirmLeave()) { leaveRoom(); home(); } });
@@ -1111,6 +1108,7 @@
     if (room.mode === "bvb") { var side = active().indexOf(room.me); (SFX[tier] || SFX.ok)(); if (tier === "miss") { world.duelHit(side); buzz([60, 40, 60]); } else { world.duelHop(side); buzz(20); } }
     else { room.mine = room.mine || []; room.mine.push([i + 1, from, s.bal]); world.resetCandles(window7(room.mine)); paintRoom(); react(tier, room.me); }
     send({ t: "a", id: room.me, n: nick(), i: i, tier: tier, bal: s.bal, g: s.grid.join("") });
+    if (tier === "miss" && room.Q[i].kind === "mc") why = "Answer: " + room.Q[i].o[0] + ". " + (why || "");
     if (livesOn() && tier === "miss") { var lf = livesLeft(room.me); why = (lf ? "💔 You lost a life, " + lf + " left. " : "💀 That was your last life, so you're out. ") + (why || ""); paintLives(); }
     result(tier, d, why, null, label); updateWait();
   }
