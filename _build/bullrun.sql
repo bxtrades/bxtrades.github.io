@@ -30,3 +30,15 @@ end;
 $f$;
 revoke all on function public.floor_submit(text, text, date, integer, text) from public;
 grant execute on function public.floor_submit(text, text, date, integer, text) to anon, authenticated;
+
+-- "Name one" answer counts, so rarity can come from what real players answer (like Krillion).
+create table if not exists public.br_name_counts (q text not null, a text not null, n integer not null default 0, primary key (q, a));
+alter table public.br_name_counts enable row level security;
+create policy "Anyone can read name counts" on public.br_name_counts for select to anon, authenticated using (true);
+create or replace function public.br_name_hit(p_q text, p_a text) returns void language plpgsql security definer set search_path to 'public' as $f$
+begin
+  if p_q is null or p_a is null or char_length(p_q) > 24 or char_length(p_a) > 48 or char_length(p_a) < 1 then raise exception 'bad answer'; end if;
+  insert into br_name_counts (q, a, n) values (p_q, p_a, 1) on conflict (q, a) do update set n = br_name_counts.n + 1;
+end;
+$f$;
+grant execute on function public.br_name_hit(text, text) to anon, authenticated;

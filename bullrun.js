@@ -58,7 +58,7 @@
 
   // ---------- questions ----------
   var BANK = null;
-  function loadBank() { return BANK ? Promise.resolve(BANK) : fetch("/data/bullrun/bank.json?v=1").then(function (r) { return r.json(); }).then(function (b) { BANK = b; return b; }); }
+  function loadBank() { return BANK ? Promise.resolve(BANK) : fetch("/data/bullrun/bank.json?v=2").then(function (r) { return r.json(); }).then(function (b) { BANK = b; return b; }); }
   function choose(list, key, n) { var p = perm(list.length, hash(key)); return list[p[((n % list.length) + list.length) % list.length]]; }
   // daily: n = day number. rooms/practice: n = a random seed (big number), so the set is fresh.
   function plan(n, fresh) {
@@ -119,42 +119,64 @@
   // pen:   a paddock where everyone's bull wanders while the room fills up. Tap to walk yours.
   var FLAGS = [[50000, "🐂", "Calf"], [58000, "🐃", "Bull"], [66000, "🏔️", "Summit"], [76000, "👑", "Raging Bull"]];
   function World(el, mode) {
-    el.innerHTML = '<div class="bw bw-' + mode + '"><div class="bw-cam"><div class="bw-sky"></div><div class="bw-stars"></div><svg class="bw-mtn" aria-hidden="true"></svg><div class="bw-flags"></div><div class="bw-candles"></div><div class="bw-actors"></div><div class="bw-fx"></div><div class="bw-bear" aria-hidden="true">🐻</div></div>' +
+    el.innerHTML = '<div class="bw bw-' + mode + '"><div class="bw-sky"></div><div class="bw-back" aria-hidden="true"><svg></svg></div><div class="bw-cam"><div class="bw-stars"></div><svg class="bw-mtn" aria-hidden="true"></svg><div class="bw-flags"></div><div class="bw-candles"></div><div class="bw-actors"></div><div class="bw-fx"></div><div class="bw-bear" aria-hidden="true">🐻</div></div>' +
       (mode === "duel" ? '<div class="bw-duel"><div class="dl-side l"><span class="dl-e">🐂</span><b class="dl-n"></b><span class="dl-b"></span></div><div class="dl-mid"><span class="dl-axis"></span><span class="dl-wick"></span><span class="dl-c"></span><p class="dl-t">Even</p></div><div class="dl-side r"><span class="dl-e">🐻</span><b class="dl-n"></b><span class="dl-b"></span></div></div>' : "") + "</div>";
-    var bw = el.firstChild, cam = bw.querySelector(".bw-cam"), actors = bw.querySelector(".bw-actors"), candles = bw.querySelector(".bw-candles"), fx = bw.querySelector(".bw-fx"), bear = bw.querySelector(".bw-bear");
-    var vw = 0, vh = 0, Hw = 0, bulls = {}, focusId = null, mine = [], wander = null, tapCb = null;
+    var bw = el.firstChild, cam = bw.querySelector(".bw-cam"), skyEl = bw.querySelector(".bw-sky"), back = bw.querySelector(".bw-back"), actors = bw.querySelector(".bw-actors"), candles = bw.querySelector(".bw-candles"), fx = bw.querySelector(".bw-fx"), bear = bw.querySelector(".bw-bear");
+    var vw = 0, vh = 0, Hw = 0, uw = 0, side = 0, bulls = {}, focusId = null, mine = [], wander = null, tapCb = null;
     function yOf(b) {
       b = Math.max(LO, Math.min(HI, b));
-      var y0 = Hw - vh * .46, yS = Hw - vh * .7, yT = vh * .2;
+      var y0 = Hw - vh * (side ? .14 : .46), yS = Hw - vh * (side ? .4 : .7), yT = vh * .22;
       return b <= START ? y0 + (yS - y0) * (b - LO) / (START - LO) : yS + (yT - yS) * (b - START) / (HI - START);
     }
-    function xOf(i) { return Math.max(56, vw * (.15 + .72 * i / 7)); }
+    function xOf(i) { return Math.max(56, uw * (.13 + .74 * i / 7)); }
     function size() {
-      vw = bw.clientWidth || window.innerWidth; vh = bw.clientHeight || window.innerHeight;
+      vw = bw.clientWidth || window.innerWidth; vh = bw.clientHeight || window.innerHeight; side = vw >= 900 ? 470 : 0; uw = vw - side; bw.style.setProperty("--side", side + "px");
       Hw = mode === "climb" ? Math.max(vh * 2.6, 1500) : vh;
-      cam.style.height = Hw + "px";
-      if (mode === "climb") { drawMtn(); drawFlags(); redrawCandles(); }
+      cam.style.height = Hw + "px"; skyEl.style.backgroundSize = "100% " + Hw + "px"; if (mode !== "climb") { skyEl.style.backgroundPosition = "0 0"; back.style.display = "none"; }
+      if (mode === "climb") { drawMtn(); drawFlags(); redrawCandles(); } else if (mode === "pen") drawRange();
       Object.keys(bulls).forEach(function (id) { place(id, true); });
       if (mode === "climb") aim(true);
     }
+    function B() { return { x0: .06, x1: Math.max(.3, uw / vw - .06), y0: .3, y1: side ? .9 : .52 }; }
+    function ridge(r, x0, x1, ya, yb, n, jag) { var pts = []; for (var i = 0; i <= n; i++) { var t = i / n; pts.push([x0 + (x1 - x0) * t, ya + (yb - ya) * t + (i % 2 ? -1 : 1) * jag * (.4 + r() * .6) - (r() * jag * .5)]); } return pts; }
+    function poly(pts, close) { return "M" + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join("L") + (close || ""); }
+    // the landscape behind the action: far ranges, a big snow-capped peak and meadow hills.
+    // It sits behind the camera and moves at a quarter of the speed, so the mountains sink below you as you climb.
+    var Hb = 0;
     function drawMtn() {
-      var r = rng(11), svg = bw.querySelector(".bw-mtn"), out = "", n = Math.round(vw / 16), w = vw / n;
-      svg.setAttribute("viewBox", "0 0 " + vw + " " + Hw); svg.setAttribute("width", vw); svg.setAttribute("height", Hw);
-      var p = yOf(LO) + 30;
-      for (var i = 0; i < n; i++) {
-        var t = i / (n - 1), target = yOf(LO) + 30 + (yOf(HI) - 40 - yOf(LO) - 30) * t, o = p, c = target + (r() - .5) * 60, up = c < o;
-        var x = i * w, cw = w * .55, hi = Math.min(o, c) - r() * 24, lo = Math.max(o, c) + r() * 24;
-        out += '<g class="' + (up ? "mu" : "md") + '"><line x1="' + (x + cw / 2) + '" x2="' + (x + cw / 2) + '" y1="' + hi + '" y2="' + lo + '"/><rect x="' + x + '" y="' + Math.min(o, c) + '" width="' + cw + '" height="' + Math.max(2, Math.abs(c - o)) + '" rx="2"/></g>';
-        p = c;
-      }
-      svg.innerHTML = out;
+      var r = rng(11), svg = back.querySelector("svg"); Hb = Math.round(vh * 1.25);
+      back.style.height = Hb + "px"; back.style.top = (vh - Hb) + "px";
+      svg.setAttribute("viewBox", "0 0 " + vw + " " + Hb); svg.setAttribute("width", vw); svg.setAttribute("height", Hb);
+      var far = ridge(r, -30, vw + 30, Hb * .44, Hb * .4, 16, 46);
+      var px = uw * .7, py = Hb * .14, pl = uw * .22, pr = Math.min(vw + 40, uw * 1.15);
+      var peakL = ridge(r, pl, px, Hb * .72, py, 11, 12).concat([[px, py]]), peakR = ridge(r, px, pr, py, Hb * .7, 9, 14); peakL.pop(); peakL.push([px, py]); peakR[0] = [px, py];
+      var peak = peakL.concat(peakR.slice(1));
+      var snowY = py + Hb * .1;
+      var mid = ridge(r, -30, vw + 30, Hb * .64, Hb * .6, 12, 28), hills = ridge(r, -30, vw + 30, Hb * .8, Hb * .76, 8, 18);
+      svg.innerHTML = '<defs><linearGradient id="bwRock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="rk1"/><stop offset=".55" class="rk2"/><stop offset="1" class="rk3"/></linearGradient></defs>' +
+        '<path class="far" d="' + poly(far, "L" + (vw + 30) + "," + Hb + "L-30," + Hb + "Z") + '"/>' +
+        '<path class="peak" fill="url(#bwRock)" d="' + poly(peak, "L" + pr + "," + Hb + "L" + pl + "," + Hb + "Z") + '"/>' +
+        '<clipPath id="bwSnow"><path d="M' + pl + ",0L" + pr + ",0" + (function () { var z = "", n = 14; for (var i = n; i >= 0; i--) { var x = pl + (pr - pl) * i / n; z += "L" + x.toFixed(1) + "," + (snowY + (i % 2 ? 4 : 22) + r() * 10).toFixed(1); } return z; })() + 'Z"/></clipPath>' +
+        '<path class="snow" clip-path="url(#bwSnow)" d="' + poly(peak, "Z") + '"/>' +
+        '<text class="peak-flag" x="' + px + '" y="' + (py - 2) + '">🚩</text>' +
+        '<path class="mid" d="' + poly(mid, "L" + (vw + 30) + "," + Hb + "L-30," + Hb + "Z") + '"/>' +
+        '<path class="hills" d="' + poly(hills, "L" + (vw + 30) + "," + Hb + "L-30," + Hb + "Z") + '"/>' +
+        '<g class="clouds"><text x="' + uw * .12 + '" y="' + Hb * .3 + '">☁️</text><text x="' + uw * .55 + '" y="' + Hb * .2 + '">☁️</text><text x="' + uw * .85 + '" y="' + Hb * .36 + '">☁️</text></g>';
+      bw.querySelector(".bw-mtn").innerHTML = "";
+    }
+    // mountains behind the paddock fence
+    function drawRange() {
+      var r = rng(4), svg = bw.querySelector(".bw-mtn"), top = vh * .07, bot = vh * .2;
+      svg.setAttribute("viewBox", "0 0 " + vw + " " + vh); svg.setAttribute("width", vw); svg.setAttribute("height", vh);
+      var far = ridge(r, -20, vw + 20, top + 10, top + 30, 12, 26), near = ridge(r, -20, vw + 20, top + 50, top + 40, 9, 22);
+      svg.innerHTML = '<path class="far" d="' + poly(far, "L" + (vw + 20) + "," + bot + "L-20," + bot + "Z") + '"/><path class="mid" d="' + poly(near, "L" + (vw + 20) + "," + bot + "L-20," + bot + "Z") + '"/>';
     }
     function drawFlags() {
-      bw.querySelector(".bw-flags").innerHTML = FLAGS.map(function (f) { return '<div class="bw-flag" style="top:' + yOf(f[0]) + 'px"><span>' + f[1] + " " + f[2] + " · " + kfmt(f[0]) + "</span></div>"; }).join("") + '<div class="bw-flag top" style="top:' + (yOf(HI) - 30) + 'px"><span>🚩 Summit of the market</span></div>';
+      bw.querySelector(".bw-flags").innerHTML = FLAGS.map(function (f) { return '<div class="bw-flag" style="top:' + yOf(f[0]) + "px;right:" + side + 'px"><span>' + f[1] + " " + f[2] + " · " + kfmt(f[0]) + "</span></div>"; }).join("") + "";
     }
     // your own candles: one per answer, from your old balance to your new one
     function redrawCandles() {
-      var cw = Math.max(14, Math.min(28, vw * .045));
+      var cw = Math.max(14, Math.min(30, uw * .045));
       candles.innerHTML = mine.map(function (c, k) {
         var a = yOf(c[1]), b = yOf(c[2]), top = Math.min(a, b), h = Math.max(6, Math.abs(a - b)), up = c[2] >= c[1];
         return '<div class="bw-c ' + (up ? "up" : "dn") + (k === mine.length - 1 ? " new" : "") + '" style="left:' + (xOf(c[0]) - cw / 2) + "px;top:" + top + "px;width:" + cw + "px;height:" + h + 'px;--o:' + (up ? "bottom" : "top") + '"></div>';
@@ -172,10 +194,13 @@
     }
     function aim(instant) {
       var g = bulls[focusId] || bulls[Object.keys(bulls)[0]]; if (!g) return;
-      var cy = Math.max(0, Math.min(Hw - vh, g.y - vh * .34));
-      if (instant) cam.style.transition = "none";
+      var cy = Math.max(0, Math.min(Hw - vh, g.y - vh * (side ? .5 : .34)));
+      var climb = Hw - vh - cy;
+      [cam, skyEl, back].forEach(function (x) { if (instant) x.style.transition = "none"; });
       cam.style.transform = "translateY(" + (-cy) + "px)";
-      if (instant) { void cam.offsetWidth; cam.style.transition = ""; }
+      skyEl.style.backgroundPosition = "0 " + (-cy) + "px";
+      back.style.transform = "translateY(" + (climb * .3) + "px)";
+      if (instant) { void cam.offsetWidth; [cam, skyEl, back].forEach(function (x) { x.style.transition = ""; }); }
     }
     function actor(id, p) {
       var d = document.createElement("div"); d.className = "bw-bull" + (p.me ? " me" : "");
@@ -190,7 +215,7 @@
           seen[p.id] = 1;
           var g = bulls[p.id];
           if (!g) { g = bulls[p.id] = { el: actor(p.id, p), i: 0, bal: START }; place(p.id, true); }
-          g.i = p.i; g.bal = p.bal; g.jit = list.length > 1 ? ((k % 5) - 2) * Math.min(18, vw * .035) : 0;
+          g.i = p.i; g.bal = p.bal; g.jit = list.length > 1 ? ((k % 5) - 2) * Math.min(18, uw * .035) : 0;
           if (p.me) focusId = p.id;
           if (!p.me && list.length > 1) g.el.querySelector(".bw-tag").textContent = p.nick || "";
           place(p.id);
@@ -202,10 +227,10 @@
       resetCandles: function (list) { mine = list ? list.slice() : []; redrawCandles(); },
       swipe: function (id) {
         if (reduced()) return; var g = bulls[id] || bulls[focusId]; if (!g) return;
-        bear.style.transition = "none"; bear.style.transform = "translate(" + (vw + 60) + "px," + (g.y + 10) + "px)"; void bear.offsetWidth;
+        bear.style.transition = "none"; bear.style.transform = "translate(" + (uw + 60) + "px," + (g.y + 10) + "px)"; void bear.offsetWidth;
         bear.style.transition = "transform .38s cubic-bezier(.3,1.4,.6,1)"; bear.style.transform = "translate(" + (g.x + 34) + "px," + g.y + "px)";
         setTimeout(function () { g.el.classList.add("hit"); }, 300);
-        setTimeout(function () { bear.style.transition = "transform .6s ease-in"; bear.style.transform = "translate(" + (vw + 80) + "px," + (g.y + 40) + "px)"; g.el.classList.remove("hit"); }, 900);
+        setTimeout(function () { bear.style.transition = "transform .6s ease-in"; bear.style.transform = "translate(" + (uw + 80) + "px," + (g.y + 40) + "px)"; g.el.classList.remove("hit"); }, 900);
       },
       cheer: function (id, big) {
         if (reduced()) return; var g = bulls[id] || bulls[focusId]; if (!g) return;
@@ -238,12 +263,13 @@
         Object.keys(bulls).forEach(function (id) { if (!seen[id]) { bulls[id].el.classList.add("bye"); var e = bulls[id].el; setTimeout(function () { e.remove(); }, 400); delete bulls[id]; } });
         if (!wander && !reduced()) wander = setInterval(function () {
           if (!bw.isConnected) return clearInterval(wander);
-          Object.keys(bulls).forEach(function (id) { var g = bulls[id]; if (g.me || Date.now() - (g.moved || 0) < 6000 || Math.random() < .5) return; api.walk(id, Math.max(.08, Math.min(.92, g.px + (Math.random() - .5) * .25)), Math.max(.27, Math.min(.5, g.py + (Math.random() - .5) * .12))); });
+          Object.keys(bulls).forEach(function (id) { var g = bulls[id]; if (g.me || Date.now() - (g.moved || 0) < 6000 || Math.random() < .5) return; api.walk(id, Math.max(B().x0, Math.min(B().x1, g.px + (Math.random() - .5) * .25)), Math.max(B().y0, Math.min(B().y1, g.py + (Math.random() - .5) * .12))); });
         }, 1800);
       },
       walk: function (id, x, y, manual) { var g = bulls[id]; if (!g) return; g.el.classList.toggle("flip", x < g.px); g.px = x; g.py = y; if (manual) g.moved = Date.now(); place(id); },
       emote: function (id, e) { var g = bulls[id]; if (!g) return; var b = g.el.querySelector(".bw-bubble"); b.textContent = e; b.classList.remove("on"); void b.offsetWidth; b.classList.add("on"); g.el.classList.remove("hop"); void g.el.offsetWidth; g.el.classList.add("hop"); },
       onTap: function (cb) { tapCb = cb; },
+      bounds: function () { return B(); },
       pos: function (id) { var g = bulls[id]; return g ? { x: g.px, y: g.py } : null; },
       destroy: function () { clearInterval(wander); window.removeEventListener("resize", onR); }
     };
@@ -255,6 +281,34 @@
     return api;
   }
   var LO = 34000, HI = 90000;
+
+  // "Name one" matching: exact, then forgiving (plurals, filler words, small typos), like Krillion
+  var FILLER = /\b(the|a|an|of|and|indicator|indicators|index|pattern|patterns|candle|candlestick|chart|futures|future|contract|currency|pair|bank|central|session|open|stock|inc|corp|company|coin|token)\b/g;
+  function edits(a, b) {
+    var m = a.length, n = b.length; if (Math.abs(m - n) > 3) return 9;
+    var d = []; for (var i = 0; i <= m; i++) { d[i] = [i]; } for (var j = 0; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) {
+      var c = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[m][n];
+  }
+  function matchName(list, raw) {
+    var v = norm(raw), v2 = norm(String(raw).toLowerCase().replace(FILLER, " ")), vs = v.replace(/s$/, "");
+    if (!v) return null;
+    var tries = [v, vs, v2, v2.replace(/s$/, "")];
+    for (var t = 0; t < tries.length; t++) { if (!tries[t]) continue; for (var i = 0; i < list.length; i++) if (list[i].k.indexOf(tries[t]) > -1) return { a: list[i], fuzzy: t > 1 }; }
+    var best = null, bd = 9;
+    list.forEach(function (a) {
+      a.k.forEach(function (k) {
+        if (k.length >= 5 && (v.indexOf(k) > -1 || (v.length >= 5 && k.indexOf(v) === 0))) { if (bd > .5) { best = a; bd = .5; } return; }
+        var lim = k.length <= 3 ? 0 : k.length <= 5 ? 1 : k.length <= 9 ? 2 : 3, e = Math.min(edits(v, k), v2 ? edits(v2, k) : 9);
+        if (e <= lim && e < bd) { best = a; bd = e; }
+      });
+    });
+    return best ? { a: best, fuzzy: true } : null;
+  }
 
   // ---------- asking one question (used by every mode) ----------
   var cancelAsk = null;
@@ -306,11 +360,21 @@
       } else if (q.kind === "name") {
         qEl.textContent = q.q;
         body.innerHTML = '<form class="br-in" autocomplete="off"><div class="br-field"><input id="brAns" enterkeyhint="done" placeholder="Type an answer" aria-label="Your answer" autocapitalize="off" spellcheck="false"></div><button class="br-btn" type="submit">Lock in</button></form><p class="br-tiers">Common ✅ · less common ⚡ · rare 🎯</p>';
+        // what real players have answered (Krillion-style rarity once enough people have played)
+        var crowd = null, qid = "n" + hash(q.q).toString(36);
+        if (CFG.url) api("br_name_counts?select=a,n&q=eq." + qid + "&limit=500").then(function (r) { crowd = r || []; }).catch(function () {});
         body.querySelector("form").addEventListener("submit", function (e) {
           e.preventDefault(); if (answered) return;
-          var v = norm($("#brAns").value); if (!v) return;
-          var hit = null; q.a.forEach(function (a) { if (!hit && a.k.indexOf(v) > -1) hit = a; });
-          finish(hit ? ["ok", "fast", "top"][hit.t - 1] : "miss", (hit ? "“" + hit.d + "” is a " + ["common", "less common", "rare"][hit.t - 1] + " answer. " : "That one isn't on our list of valid answers. ") + "Rare picks: " + rare() + ".");
+          var raw = $("#brAns").value, m = matchName(q.a, raw); if (!norm(raw)) return;
+          if (!m) return finish("miss", "That one isn't on our list of valid answers yet. Rare picks: " + rare() + ".");
+          var hit = m.a, tier = hit.t, share = null;
+          if (crowd) {
+            var tot = crowd.reduce(function (s, r) { return s + r.n; }, 0), mine = crowd.filter(function (r) { return r.a === hit.d; })[0];
+            if (tot >= 25) { share = (mine ? mine.n : 0) / tot; tier = share > .15 ? 1 : share > .05 ? 2 : 3; }
+          }
+          if (CFG.url) api("rpc/br_name_hit", { method: "POST", body: { p_q: qid, p_a: hit.d } }).catch(function () {});
+          finish(["ok", "fast", "top"][tier - 1], (m.fuzzy ? "Close enough, counted as “" + hit.d + "”. " : "“" + hit.d + "”: ") +
+            (share != null ? (share < .01 ? "almost nobody" : Math.round(share * 100) + "% of players") + " said this. " : "a " + ["common", "less common", "rare"][tier - 1] + " answer. ") + "Rare picks: " + rare() + ".");
         });
         setTimeout(function () { try { $("#brAns").focus({ preventScroll: true }); } catch (e) {} }, 80);
       } else {
@@ -361,6 +425,7 @@
   // every screen = a full-screen world + a slim top bar + a card (deck) at the bottom
   function frame(mode, top, deck, deckClass, over) {
     if (world && world.destroy) world.destroy();
+    if (deckClass !== "home" && typeof stopList === "function") stopList();
     root.innerHTML = '<div class="br-world" id="brWorld"></div><header class="br-top">' + top + "</header>" + (over ? '<div class="br-over">' + over + "</div>" : "") + '<section class="br-deck ' + (deckClass || "") + '" id="brDeck"><div class="br-deck-in">' + deck + "</div></section>";
     world = World($("#brWorld"), mode);
     var mb = $("#brMute"); if (mb) mb.addEventListener("click", function () { muted = !muted; mb.textContent = muted ? "🔇" : "🔊"; try { localStorage.setItem("bxt-br-mute", muted ? "1" : "0"); } catch (e) {} });
@@ -396,6 +461,7 @@
       '<button class="br-mode m-daily" type="button" id="brDaily"><span class="mi">🐂</span><span class="mt"><b>Daily Charge</b><small>' + (done ? "✅ Done today · " + kfmt(done.bal) + " " + rank(done.bal)[1] + " · see result" : "7 questions · same for everyone · #" + N) + (S.streak ? " · 🔥" + S.streak : "") + '</small></span><span class="go">' + (done ? "›" : "Play") + "</span></button>" +
       '<div class="br-duo"><button class="br-mode" type="button" id="brBvb"><span class="mi">🐂🆚🐻</span><span class="mt"><b>Bulls vs Bears</b><small>Live 1v1 duel</small></span></button>' +
       '<button class="br-mode" type="button" id="brStamp"><span class="mi">🏁</span><span class="mt"><b>Stampede</b><small>Group race · 2–20</small></span></button></div>' +
+      '<h3 class="br-h3">🌍 Open rooms</h3><ul class="br-rooms" id="brRooms"><li class="empty">Looking for rooms…</li></ul>' +
       '<form class="br-join" id="brJoin" autocomplete="off"><input id="brCode" maxlength="4" placeholder="Room code" autocapitalize="characters" aria-label="Room code"><button class="br-btn ghost" type="submit">Join</button></form>' +
       '<details class="br-how-play"><summary>How scoring works</summary><ul><li>❌ Bear swipe: wrong or out of time, −$2k</li><li>🟡 Close: a number within 15%, +$500</li><li>✅ Clean read: right, +$2k</li><li>⚡ Sharp: right and quick, +$3.5k</li><li>🎯 Sniper: rare answer, exact number or lightning chart read, +$5k</li><li>💀 The last question is the boss: double stakes</li></ul><p>Each answer builds a candle. Climb past the flags: 🐂 Calf · 🐃 Bull · 🏔️ Summit · 👑 Raging Bull</p></details>' +
       '<p class="br-alt"><button type="button" class="linkish" id="brPractice">Practice round</button>' + (/iPhone|iPad|Android/i.test(navigator.userAgent) && !(window.matchMedia && matchMedia("(display-mode: standalone)").matches) ? " · 📱 " + (/iPhone|iPad/i.test(navigator.userAgent) ? "Share → <b>Add to Home Screen</b> to play like an app" : "Menu → <b>Add to Home screen</b> to play like an app") : "") + "</p>",
@@ -413,8 +479,9 @@
     }, 1600);
     $("#brDaily").addEventListener("click", function () { if (S.days[N]) endDaily(S.days[N].bal, S.days[N].grid, true, false, S.days[N].steps); else daily(false); });
     $("#brPractice").addEventListener("click", function () { daily(true); });
-    $("#brBvb").addEventListener("click", function () { createRoom("bvb"); });
-    $("#brStamp").addEventListener("click", function () { createRoom("stampede"); });
+    $("#brBvb").addEventListener("click", function () { chooseVis("bvb"); });
+    $("#brStamp").addEventListener("click", function () { chooseVis("stampede"); });
+    listRooms();
     $("#brJoin").addEventListener("submit", function (e) { e.preventDefault(); var c = $("#brCode").value.toUpperCase().replace(/[^A-Z]/g, ""); if (c.length === 4) joinRoom(c); });
   }
 
@@ -511,7 +578,44 @@
   function myId() { var id = null; try { id = sessionStorage.getItem("bxt-br-id"); } catch (e) {} if (!id) { id = Math.random().toString(36).slice(2, 10); try { sessionStorage.setItem("bxt-br-id", id); } catch (e) {} } return id; }
   function code4() { var A = "ABCDEFGHJKMNPQRSTUVWXYZ", s = ""; for (var i = 0; i < 4; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
   function roomUrl(c) { return location.origin + "/bullrun?room=" + c; }
-  function createRoom(mode) { var c = code4(); try { history.replaceState(null, "", "/bullrun?room=" + c); } catch (e) {} ev("br-room-create-" + mode); joinRoom(c, mode, true); }
+  function createRoom(mode, pub) { var c = code4(); try { history.replaceState(null, "", "/bullrun?room=" + c); } catch (e) {} ev("br-room-create-" + mode + (pub ? "-public" : "-private")); joinRoom(c, mode, true, pub); }
+  function chooseVis(mode) {
+    var M = MODES[mode];
+    $("#brDeck .br-deck-in").innerHTML = '<p class="k" style="text-align:center">' + M[1] + " " + M[0] + '</p><h2 class="br-h1">Who can join?</h2>' +
+      '<button class="br-mode vis" type="button" data-p="1"><span class="mi">🌍</span><span class="mt"><b>Public room</b><small>Shows in the open rooms list, so anyone on Bull Run can jump in</small></span></button>' +
+      '<button class="br-mode vis" type="button" data-p="0"><span class="mi">🔒</span><span class="mt"><b>Private room</b><small>Only people with your code or invite link</small></span></button>' +
+      '<p class="br-alt"><button type="button" class="linkish" id="brVisBack">Back</button></p>';
+    root.querySelectorAll(".br-mode.vis").forEach(function (b) { b.addEventListener("click", function () { createRoom(mode, b.dataset.p === "1"); }); });
+    $("#brVisBack").addEventListener("click", home);
+  }
+  // ----- open rooms list (public rooms announce themselves on a shared lobby channel) -----
+  var lobbyCh = null, annCh = null;
+  function stopList() { if (lobbyCh) { try { SB.removeChannel(lobbyCh); } catch (e) {} lobbyCh = null; } }
+  function listRooms() {
+    var box = $("#brRooms"); if (!box || !CFG.url) return;
+    loadSB().then(function () {
+      SB = SB || window.supabase.createClient(CFG.url, CFG.key, { auth: { persistSession: false, autoRefreshToken: false } });
+      stopList();
+      lobbyCh = SB.channel("bullrun-lobby", { config: { presence: { key: "viewer-" + myId() } } });
+      lobbyCh.on("presence", { event: "sync" }, function () {
+        var el = $("#brRooms"); if (!el) return stopList();
+        var st = lobbyCh.presenceState(), rooms = [];
+        Object.keys(st).forEach(function (k) { var m = st[k][0]; if (m && m.code) rooms.push(m); });
+        rooms.sort(function (a, b) { return (a.status === "waiting" ? 0 : 1) - (b.status === "waiting" ? 0 : 1) || b.n - a.n; });
+        el.innerHTML = rooms.length ? rooms.slice(0, 12).map(function (r) { var M = MODES[r.mode] || MODES.stampede, full = r.mode === "bvb" && r.n >= 2; return '<li><span class="ri">' + M[1] + '</span><span class="rt"><b>' + esc(r.host) + "'s " + M[0] + '</b><small>👥 ' + r.n + (r.mode === "bvb" ? "/2" : "") + " · " + (r.status === "waiting" ? "in the pen" : "racing now") + '</small></span><button class="br-btn sm' + (full || r.status !== "waiting" ? " ghost" : "") + '" type="button" data-code="' + esc(r.code) + '">' + (full ? "Watch" : r.status === "waiting" ? "Join" : "Join next") + "</button></li>"; }).join("") : '<li class="empty">No open rooms right now. Start one and your friends can jump in.</li>';
+        el.querySelectorAll("button[data-code]").forEach(function (b) { b.addEventListener("click", function () { stopList(); joinRoom(b.dataset.code); }); });
+      });
+      lobbyCh.subscribe();
+    }).catch(function () { var el = $("#brRooms"); if (el) el.innerHTML = '<li class="empty">Couldn\'t load open rooms.</li>'; });
+  }
+  function announce() {
+    if (!room || !SB) return;
+    var me = room.hostId === room.me && room.pub;
+    if (!me) { if (annCh) { try { annCh.untrack(); SB.removeChannel(annCh); } catch (e) {} annCh = null; } return; }
+    var meta = { code: room.code, mode: room.mode, n: room.order.length, host: nick(), status: room.phase === "lobby" ? "waiting" : "playing", at: room.at };
+    if (!annCh) { annCh = SB.channel("bullrun-lobby", { config: { presence: { key: "room-" + room.code } } }); annCh.subscribe(function (st) { if (st === "SUBSCRIBED") annCh.track(meta); }); }
+    else annCh.track(meta);
+  }
   function note(title, body, acts) { frame("pen", '<a class="br-back" href="/bullrun">← Bull Run</a><span class="br-n"></span>' + muteBtn(), '<h2 class="br-h1">' + title + "</h2>" + (body ? '<p class="br-sub">' + body + "</p>" : "") + (acts || ""), "note"); }
 
   function askNick(cb) {
@@ -521,8 +625,9 @@
     $("#brNickF").addEventListener("submit", function (e) { e.preventDefault(); var v = $("#brNickI").value.trim().slice(0, 24); if (!v) return; setNick(v); cb(); });
   }
 
-  function joinRoom(code, mode, isHost) {
-    if (!nick()) return askNick(function () { joinRoom(code, mode, isHost); });
+  function joinRoom(code, mode, isHost, pub) {
+    stopList();
+    if (!nick()) return askNick(function () { joinRoom(code, mode, isHost, pub); });
     if (!CFG.url) { note("Live rooms are unavailable right now."); return; }
     note("Finding the herd…", "Room " + esc(code));
     try { history.replaceState(null, "", "/bullrun?room=" + code); } catch (e) {}
@@ -530,7 +635,7 @@
       SB = SB || window.supabase.createClient(CFG.url, CFG.key, { auth: { persistSession: false, autoRefreshToken: false } });
       if (room) leaveRoom(true);
       var me = myId();
-      room = { code: code, mode: mode || null, me: me, host: !!isHost, hostId: null, players: {}, order: [], scores: {}, last: {}, phase: "lobby", Q: null, i: -1, seed: 0, at: Date.now(), timers: [], px: .2 + Math.random() * .6, py: .3 + Math.random() * .16 };
+      room = { code: code, mode: mode || null, pub: !!pub, me: me, host: !!isHost, hostId: null, players: {}, order: [], scores: {}, last: {}, phase: "lobby", Q: null, i: -1, seed: 0, at: Date.now(), timers: [], px: .2 + Math.random() * .6, py: .3 + Math.random() * .16 };
       var ch = SB.channel("bullrun-" + code, { config: { broadcast: { self: true }, presence: { key: me } } });
       room.ch = ch;
       ch.on("presence", { event: "sync" }, onPresence);
@@ -542,7 +647,7 @@
       setTimeout(function () { if (room && !room.ok) roomError(); }, 9000);
     }).catch(roomError);
   }
-  function trackMe() { if (room) room.ch.track({ nick: nick(), at: room.at, host: room.host, mode: room.mode, x: room.px, y: room.py }); }
+  function trackMe() { if (room) room.ch.track({ nick: nick(), at: room.at, host: room.host, mode: room.mode, pub: room.pub, x: room.px, y: room.py }); }
   function roomError() {
     var c = room && room.code; leaveRoom(true);
     note("Couldn't reach the room", "Check your connection and try again.", '<div class="br-acts"><button class="br-btn" id="brRetry" type="button">Try again</button><button class="br-btn ghost" id="brBack2" type="button">All modes</button></div>');
@@ -552,6 +657,7 @@
   function leaveRoom(quiet) {
     if (!room) return;
     room.timers.forEach(clearTimeout); clearInterval(room.cd);
+    if (annCh) { try { annCh.untrack(); SB.removeChannel(annCh); } catch (e) {} annCh = null; }
     try { room.ch.untrack(); SB.removeChannel(room.ch); } catch (e) {}
     room = null; if (cancelAsk) cancelAsk();
     if (!quiet) { try { history.replaceState(null, "", "/bullrun"); } catch (e) {} }
@@ -567,10 +673,12 @@
     room.order = Object.keys(P).sort(function (a, b) { return (P[a].at - P[b].at) || (a < b ? -1 : 1); });
     var h = room.order.filter(function (k) { return P[k].host; })[0] || room.order[0];
     var was = room.hostId === room.me; room.hostId = h;
-    room.mode = room.mode || (P[h] && P[h].mode) || "stampede";
+    room.mode = room.mode || (P[h] && P[h].mode) || "stampede"; if (P[h] && P[h].pub != null && h !== room.me) room.pub = !!P[h].pub;
     if (h === room.me && !was && room.phase !== "lobby" && room.phase !== "end") resumeAsHost();
     if (room.phase === "lobby") { if (!$("#brPen")) lobby(); else paintLobby(); } else paintRoom();
+    announce(); ppl();
   }
+  function ppl() { var el = document.getElementById("brPpl"); if (el && room) el.textContent = "👥 " + room.order.length; }
   function active() { var ids = room.order.slice(); return room.mode === "bvb" ? ids.slice(0, 2) : ids.slice(0, 20); }
   function isPlayer(id) { return active().indexOf(id) > -1; }
   function nickOf(id) { return id === room.me ? nick() : (room.players[id] || {}).nick || (room.scores[id] || {}).nick || "Trader"; }
@@ -587,7 +695,7 @@
       '<div id="brGoBox"></div><p class="br-copied" id="brCopied" role="status"></p>', "lobby");
     world.onTap(function (x, y) {
       if (!room || room.phase !== "lobby") return;
-      x = Math.max(.08, Math.min(.92, x)); y = Math.max(.27, Math.min(.5, y));
+      var bb = world.bounds(); x = Math.max(bb.x0, Math.min(bb.x1, x)); y = Math.max(bb.y0, Math.min(bb.y1, y));
       room.px = x; room.py = y; send({ t: "mv", id: room.me, x: x, y: y }); clearTimeout(room.tk); room.tk = setTimeout(trackMe, 400);
     });
     $("#brLeave").addEventListener("click", function () { leaveRoom(); home(); });
@@ -623,7 +731,7 @@
     if (!room) return;
     if (p.t === "mv") { if (room.phase === "lobby" && world) world.walk(p.id, p.x, p.y, true); if (p.id !== room.me && room.players[p.id]) { room.players[p.id].x = p.x; room.players[p.id].y = p.y; } }
     else if (p.t === "emo") { if (world && world.emote) world.emote(p.id, p.e); if (p.id === room.me) SFX.tick(); }
-    else if (p.t === "start") { setQ(p.seed, p.mode); room.scores = {}; room.last = {}; room.i = -1; room.revealed = -1; room.mine = []; room.phase = "go"; active().forEach(ensure); getReady(); }
+    else if (p.t === "start") { room.phase = "go"; announce(); setQ(p.seed, p.mode); room.scores = {}; room.last = {}; room.i = -1; room.revealed = -1; room.mine = []; room.phase = "go"; active().forEach(ensure); getReady(); }
     else if (p.t === "q") { if (room.seed !== p.seed || !room.Q) { setQ(p.seed, p.mode); room.mine = room.mine || []; } room.i = p.i; room.phase = "q"; active().forEach(ensure); showQ(p.i); }
     else if (p.t === "a") {
       var s = ensure(p.id), prev = s.bal; s.bal = p.bal; s.grid = (p.g || "").match(/❌|🟡|✅|⚡|🎯/g) || []; s.i = p.i + 1; s.nick = p.n || s.nick; room.last[p.id] = { i: p.i, tier: p.tier };
@@ -632,11 +740,12 @@
     }
     else if (p.t === "rev") { room.phase = "rev"; if (room.myOpen === p.i) { if (cancelAsk) cancelAsk(); answer(p.i, "miss", "Out of time. " + (room.Q[p.i].why || "")); } showStand(p.i); }
     else if (p.t === "end") { room.phase = "end"; podium(); }
-    else if (p.t === "lobby") { room.phase = "lobby"; room.scores = {}; room.Q = null; lobby(); }
+    else if (p.t === "lobby") { room.phase = "lobby"; room.scores = {}; room.Q = null; lobby(); announce(); }
   }
   function playFrame() {
     var bvb = room.mode === "bvb";
     frame(bvb ? "duel" : "climb", hud("Get ready"), qDeck(), "play" + (bvb ? " duel" : "")); wireQ();
+    $("#brN").insertAdjacentHTML("afterend", '<span class="br-ppl" id="brPpl">👥 ' + room.order.length + "</span>");
     $("#brQuit").addEventListener("click", function () { if (confirmLeave()) { leaveRoom(); home(); } });
     if (room.mine && room.mine.length && !bvb) world.resetCandles(room.mine);
     paintRoom();

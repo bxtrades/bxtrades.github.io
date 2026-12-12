@@ -207,7 +207,7 @@ NAME = [
         (3, "OBV", ["obv", "onbalancevolume"]), (3, "CCI", ["cci", "commoditychannelindex"]), (3, "Keltner Channels", ["keltner", "keltnerchannels", "keltnerchannel"]),
         (3, "Williams %R", ["williamsr", "williams", "williamspercentr"]), (3, "Donchian Channels", ["donchian", "donchianchannels", "donchianchannel"]),
         (3, "Supertrend", ["supertrend"]), (3, "Volume profile", ["volumeprofile", "vpvr", "marketprofile"]), (3, "Pivot points", ["pivotpoints", "pivots", "pivot"]),
-        (3, "MFI", ["mfi", "moneyflowindex"]), (3, "Aroon", ["aroon"]), (3, "Hull MA", ["hullma", "hma", "hullmovingaverage"]), (3, "Envelopes", ["envelopes", "envelope"]),
+        (3, "MFI", ["mfi", "moneyflowindex"]), (3, "Aroon", ["aroon"]), (3, "ICT Killzones", ["ictkillzones", "killzones", "killzone", "ictkillzone", "killzonesindicator"]), (3, "Order blocks indicator", ["orderblocks", "orderblock", "orderblocksindicator"]), (3, "FVG indicator", ["fvgindicator", "fairvaluegaps", "fvgs"]), (3, "Session ranges", ["sessions", "sessionranges", "sessionindicator", "sessionhighlow"]), (3, "Market structure indicator", ["marketstructure", "luxalgo", "smartmoneyconcepts", "smc"]), (3, "ZigZag", ["zigzag"]), (3, "Elliott Wave", ["elliottwave", "elliott"]), (3, "TTM Squeeze", ["ttmsqueeze", "squeeze", "squeezemomentum"]), (3, "Relative volume", ["relativevolume", "rvol"]), (3, "Moving average ribbon", ["ribbon", "maribbon", "emaribbon"]), (3, "Opening range", ["openingrange", "orb", "openingrangebreakout"]), (3, "Hull MA", ["hullma", "hma", "hullmovingaverage"]), (3, "Envelopes", ["envelopes", "envelope"]),
         (3, "Chaikin", ["chaikin", "chaikinmoneyflow", "cmf"]), (3, "Awesome Oscillator", ["awesomeoscillator", "ao"]), (3, "Cumulative delta", ["cumulativedelta", "delta", "cvd"]),
     ], "RSI, MAs and MACD are the obvious ones. Aroon and Donchian are proper deep cuts."),
     (1, "Name a futures market (not ES or NQ)", [
@@ -311,7 +311,7 @@ NAME = [
         (2, "Tokyo", ["tokyo", "tokyoopen"]), (2, "Sydney", ["sydney", "sydneyopen"]), (3, "Frankfurt", ["frankfurt", "frankfurtopen", "xetra"]),
         (3, "Hong Kong", ["hongkong", "hk", "hongkongopen"]), (3, "Shanghai", ["shanghai"]), (3, "Singapore", ["singapore"]), (3, "Wellington", ["wellington", "newzealand", "nz"]),
         (3, "Toronto", ["toronto", "tsx"]), (3, "Zurich", ["zurich"]), (3, "Chicago", ["chicago", "cme", "cmeopen"]), (3, "Mumbai", ["mumbai", "india"]),
-        (3, "London close", ["londonclose"]), (3, "New York close", ["newyorkclose", "nyclose"]), (3, "Pre-market", ["premarket"]), (3, "After hours", ["afterhours", "postmarket"]),
+        (3, "London close", ["londonclose"]), (3, "New York close", ["newyorkclose", "nyclose"]), (3, "Pre-market", ["premarket"]), (3, "ICT Killzones", ["killzones", "ictkillzones", "killzone", "londonkillzone", "nykillzone", "newyorkkillzone"]), (3, "Silver Bullet", ["silverbullet", "ictsilverbullet"]), (3, "After hours", ["afterhours", "postmarket"]),
     ], "London and New York are what most people say. Wellington, the first to open each week, is a rare pick."),
 ]
 
