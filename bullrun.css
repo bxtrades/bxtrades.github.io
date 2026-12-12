@@ -70,7 +70,7 @@ body.br-app .topbar,body.br-app .tabbar,body.br-app footer,body.br-app .site-ft,
 .bw-decos{position:absolute;inset:0;pointer-events:none}.bw-deco{position:absolute;font-size:18px;opacity:.75;transform:translate(-50%,-50%)}
 /* duel */
 .bw-duel .bw-sky{background:linear-gradient(90deg,color-mix(in srgb,var(--green) 30%,var(--sky-haze)),var(--sky-haze) 45%,var(--sky-haze) 55%,color-mix(in srgb,var(--red) 28%,var(--sky-haze)))}
-.bw-duel{position:absolute;left:0;right:0;top:0;height:50%;display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;padding-top:44px}
+.bw-duel:not(.bw){position:absolute;left:0;right:0;top:0;height:50%;display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;padding-top:44px}
 .dl-side{display:flex;flex-direction:column;align-items:center;gap:.2rem}
 .dl-e{font-size:clamp(56px,16vw,96px);line-height:1;filter:drop-shadow(0 8px 8px rgba(0,0,0,.25))}
 .dl-side.l .dl-e{transform:scaleX(-1)}
@@ -285,7 +285,7 @@ body.br-app .topbar,body.br-app .tabbar,body.br-app footer,body.br-app .site-ft,
   .br-over{right:0;top:12dvh}
   .br-deck.home{left:50%;right:auto;top:auto;bottom:4dvh;width:560px;max-height:56dvh;transform:translateX(-50%);animation-name:brDeckC}
   .br-deck.play,.br-deck.lobby{top:84px}
-  .bw-duel{right:0;top:20dvh;height:44dvh;padding-top:0}
+  .bw-duel:not(.bw){right:0;top:20dvh;height:44dvh;padding-top:0}
   .br-deck.note{display:flex;flex-direction:column;justify-content:center}
 }
 /* ===== wide screens: question on top, answers along the bottom, the climb in the middle (Krillion style) ===== */
@@ -384,7 +384,7 @@ body.br-app .topbar,body.br-app .tabbar,body.br-app footer,body.br-app .site-ft,
 .br-set-n{margin:.1rem 0 0;font-size:.8rem;color:rgba(255,255,255,.72);line-height:1.4}
 .br-lives{font:800 .85rem var(--sans);color:var(--ink);background:color-mix(in srgb,var(--card) 88%,transparent);border-radius:999px;padding:.35rem .65rem;white-space:nowrap}
 .br-lives.out{background:var(--ink);color:var(--paper)}
-.br-standings .lv,.br-podium .lv{font-size:.78rem;margin-left:.2rem}
+.br-standings .br-lv,.br-podium .br-lv{font-size:.78rem;margin-left:.2rem}
 @media (max-width:420px){.br-set-r{grid-template-columns:1fr}.br-set-r .sl{margin-bottom:-.2rem}}
 /* ===== the pen: room header on top, start + settings and chat in their own panels ===== */
 .br-over.room{top:calc(max(10px,env(safe-area-inset-top)) + 52px);z-index:12}
@@ -474,4 +474,41 @@ body.br-app .topbar,body.br-app .tabbar,body.br-app footer,body.br-app .site-ft,
 .br-deck.end .br-deck-in > .ec-days{margin:1rem -16px -18px;border-radius:0}
 @media (min-width:900px){.br-deck.end .br-deck-in > .ec-days{margin:1rem -22px -24px}}
 @media (max-width:899px){.ec .ec-days{margin-bottom:-18px;margin-left:-16px;margin-right:-16px}}
+/* ===== live rooms in play: compact results, question panel on the side, scoreboard in the corner ===== */
+.br-standings{margin:.3rem auto 0;max-width:26rem}
+.br-standings li{display:flex;align-items:center;gap:.5rem;padding:.35rem .55rem;border-bottom:1px solid var(--rule);font-size:.92rem}
+.br-standings li:last-child{border-bottom:0}
+.br-standings .p{flex:none;width:1.6rem}
+.br-standings .n{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br-standings .t{flex:none}
+.br-standings .b{flex:none;font-size:.92rem}
+.br-deck.play.room .br-res{padding:.75rem .9rem}
+.br-deck.play.room .br-res .br-why{margin-bottom:.4rem}
+.br-board{display:none}
+@media (min-width:900px){
+  .br-deck.play.room,.br-deck.play.room.duel{left:auto;right:20px;top:72px;bottom:20px;width:460px;overflow:auto;pointer-events:auto;animation:brSide .4s cubic-bezier(.2,.9,.25,1)}
+  .br-deck.play.room .br-deck-in{height:auto;display:block;padding:0 4px 8px}
+  .br-deck.play.room .br-deck-in>*{width:auto}
+  .br-deck.play.room .br-qwrap{display:block}
+  .br-deck.play.room .br-q{font-size:1.4rem;padding:.9rem 1.1rem;text-align:left}
+  .br-deck.play.room .br-body{margin-top:.8rem;padding-top:0}
+  .br-deck.play.room .br-opts:not(.br-row){grid-template-columns:1fr;gap:.5rem}
+  .br-deck.play.room .br-o{min-height:3.2rem;font-size:1.02rem;padding:.7rem .9rem;border-radius:14px}
+  .br-deck.play.room .br-in{flex-wrap:wrap}
+  .br-deck.play.room .br-ch,.br-deck.play.room.done .br-ch{width:100%}
+  .br-deck.play.room .br-res{max-height:none;margin-top:.7rem}
+  .br-deck.play.room .br-res .br-standings{display:none}
+  .bw-duel:not(.bw){right:var(--side,0px)}
+  .br-board{display:block;position:absolute;z-index:15;left:16px;top:64px;width:250px;max-height:calc(100dvh - 90px);overflow:auto;background:rgba(17,24,45,.58);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);border-radius:16px;color:#fff;padding:.5rem .55rem;box-shadow:0 10px 28px -14px rgba(0,0,0,.55)}
+  .br-board .bh{margin:.1rem .3rem .35rem;font:800 .78rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+  .br-board ol{list-style:none;margin:0;padding:0;display:grid;gap:.2rem}
+  .br-board li{display:flex;align-items:center;gap:.4rem;padding:.35rem .4rem;border-radius:10px;font:600 .86rem var(--sans)}
+  .br-board li.me{background:rgba(243,226,164,.22)}
+  .br-board li.out{opacity:.5}
+  .br-board .r{flex:none;width:1.1rem;color:rgba(255,255,255,.6);font-weight:800}
+  .br-board .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .br-board .br-lv{flex:none;font-size:.78rem}
+  .br-board .b{flex:none;font:800 .84rem var(--mono)}
+  .br-board .s{flex:none;width:1.2rem;text-align:center}
+}
 @media (prefers-reduced-motion:reduce){.br *,.br *::before,.br *::after{animation:none!important;transition:none!important}}

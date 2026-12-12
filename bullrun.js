@@ -77,7 +77,9 @@
         mixed: ["mc1", "chart1", "num2", even ? "name" : "mc2", "chart3", even ? "mc3" : "num3", "mc2", "chart2", "mc1", even ? "num3" : "name", "mc3", "chart1", "mc2", "num2"],
         hard: ["mc2", "chart2", "num3", "mc3", "chart3", "name", "mc3", "chart3", "num3", "mc4", "chart3", "mc3", "num4", "mc4"]
       }[o.diff] || [], used = {}, out = [];
-      SLOTS.slice(0, Math.max(1, (o.n || 7) - 1)).forEach(function (sl) {
+      var want = Math.max(1, (o.n || 7) - 1), list = [];
+      for (var si = 0; si < want; si++) list.push(SLOTS[si % SLOTS.length]);
+      list.forEach(function (sl) {
         J = used[sl] = (used[sl] || 0) + 1; J--;
         var lv = +sl.slice(-1), kind = sl.replace(/\d$/, "");
         out.push(kind === "mc" ? mc(lv) : kind === "chart" ? chart(lv) : kind === "num" ? num(lv) : name());
@@ -452,7 +454,7 @@
     if (world && world.destroy) world.destroy();
     if (deckClass !== "home" && typeof stopList === "function") stopList();
     root.innerHTML = '<div class="br-world" id="brWorld"></div><header class="br-top">' + top + "</header>" + (over ? '<div class="br-over">' + over + "</div>" : "") + '<section class="br-deck ' + (deckClass || "") + '" id="brDeck"><div class="br-deck-in">' + deck + "</div></section>";
-    world = World($("#brWorld"), mode, { full: deckClass === "home", theatre: /\bplay\b/.test(deckClass || ""), mid: deckClass === "lobby" });
+    world = World($("#brWorld"), mode, { full: deckClass === "home", theatre: /\bplay\b/.test(deckClass || "") && !/\broom\b/.test(deckClass || ""), mid: deckClass === "lobby" });
     if (deckClass === "lobby") { var ov = root.querySelector(".br-over"); if (ov) ov.classList.add("room"); }
     var mb = $("#brMute"); if (mb) mb.addEventListener("click", function () { muted = !muted; mb.textContent = muted ? "🔇" : "🔊"; try { localStorage.setItem("bxt-br-mute", muted ? "1" : "0"); } catch (e) {} });
     return world;
@@ -917,11 +919,13 @@
   }
   // ----- room settings: the host changes them in the pen, everyone else sees them -----
   var DIFF = { easy: "Everyday", mixed: "Mixed", hard: "Pro" };
-  function defSet() { return { lives: 3, n: 7, diff: "mixed", secs: 60 }; }
+  function defSet() { return { lives: 3, n: 10, diff: "mixed", secs: 60 }; }
+  var UNTIL = 99;
+  function qCount(t) { return t.n >= UNTIL ? "until one's left" : t.n + " questions"; }
   function livesTxt(n) { return n ? "❤️ " + n + (n > 1 ? " lives" : " life") : "No lives"; }
   function setSummary() {
     var t = room.set, b = room.mode === "blitz";
-    return (b ? "⏱️ " + t.secs + "s" : livesTxt(t.lives) + " · " + t.n + " questions") + " · " + DIFF[t.diff] + " · " + (room.pub ? "🌍 Public" : "🔒 Private");
+    return (b ? "⏱️ " + t.secs + "s" : livesTxt(t.lives) + " · " + qCount(t)) + " · " + DIFF[t.diff] + " · " + (room.pub ? "🌍 Public" : "🔒 Private");
   }
   function paintSettings() {
     var el = $("#brSet"); if (!el || !room) return;
@@ -929,7 +933,7 @@
     var rows = [
       ["mode", "Mode", [["bvb", "🐂🆚🐻 1v1"], ["stampede", "🏁 Group"], ["blitz", "⚡ Blitz"]]],
       b ? null : ["lives", "Lives", [[0, "Off"], [1, "1"], [2, "2"], [3, "3"], [5, "5"]]],
-      b ? null : ["n", "Questions", [[7, "7"], [10, "10"], [15, "15"]]],
+      b ? null : ["n", "Questions", [[7, "7"], [10, "10"], [15, "15"]].concat(room.set.lives ? [[UNTIL, "Until one's left"]] : [])],
       b ? ["secs", "Time", [[30, "30s"], [60, "60s"], [90, "90s"]]] : null,
       ["diff", "Difficulty", [["easy", "Everyday"], ["mixed", "Mixed"], ["hard", "Pro"]]],
       ["pub", "Room", [[1, "🌍 Public"], [0, "🔒 Private"]]]
@@ -946,6 +950,7 @@
     if (k === "mode") { redraw = room.mode !== v; room.mode = v; }
     else if (k === "pub") { redraw = room.pub !== (v === "1"); room.pub = v === "1"; }
     else room.set[k] = k === "diff" ? v : +v;
+    if (k === "lives" && !room.set.lives && room.set.n >= UNTIL) room.set.n = 15;
     trackMe(); send({ t: "set", id: room.me, set: room.set, mode: room.mode, pub: room.pub }); announce();
     if (redraw) lobby(); else paintSettings();
   }
@@ -1072,7 +1077,8 @@
   }
   function playFrame() {
     var bvb = room.mode === "bvb";
-    frame(bvb ? "duel" : "climb", hud("Get ready"), qDeck(), "play" + (bvb ? " duel" : "")); wireQ();
+    frame(bvb ? "duel" : "climb", hud("Get ready"), qDeck(), "play room" + (bvb ? " duel" : "")); wireQ();
+    root.insertAdjacentHTML("beforeend", '<aside class="br-board" id="brBoard" aria-label="Scoreboard"></aside>');
     $("#brN").insertAdjacentHTML("afterend", '<span class="br-ppl" id="brPpl">👥 ' + room.order.length + "</span>" + (livesOn() ? '<span class="br-lives" id="brLives"></span>' : ""));
     chatButton();
     $("#brQuit").addEventListener("click", function () { if (confirmLeave()) { leaveRoom(); home(); } });
@@ -1081,13 +1087,13 @@
   }
   function getReady() {
     playFrame(); $("#brLvl").textContent = MODES[room.mode][1] + " " + MODES[room.mode][0]; $("#brHelpBtn").hidden = true;
-    var n = 3; $("#brQ").textContent = "The bell rings in 3…"; $("#brBody").innerHTML = '<p class="br-sub">' + active().length + " traders in this run. " + (room.mode === "blitz" ? (room.set.secs || 60) + " seconds, answer as many as you can. Wrong answers cost 3 seconds." : room.Q.length + " questions. " + (livesOn() ? livesTxt(room.set.lives) + " each: a wrong answer or running out of time costs one. Last one standing wins." : "Same questions, same clock. Go!")) + "</p>"; SFX.tick();
+    var n = 3; $("#brQ").textContent = "The bell rings in 3…"; $("#brBody").innerHTML = '<p class="br-sub">' + active().length + " traders in this run. " + (room.mode === "blitz" ? (room.set.secs || 60) + " seconds, answer as many as you can. Wrong answers cost 3 seconds." : (room.set.n >= UNTIL ? "Questions keep coming until one trader is left. " : room.Q.length + " questions. ") + (livesOn() ? livesTxt(room.set.lives) + " each: a wrong answer or running out of time costs one. Last one standing wins." : "Same questions, same clock. Go!")) + "</p>"; SFX.tick();
     clearInterval(room.cd); room.cd = setInterval(function () { n--; if (n > 0) { $("#brQ").textContent = "The bell rings in " + n + "…"; SFX.tick(); } else { clearInterval(room.cd); $("#brQ").textContent = "🔔"; SFX.bell(); } }, 1000);
   }
   function showQ(i) {
     if (!$("#brBody") || !world || !$("#brQwrap")) playFrame();
     clearInterval(room.cd); clearRes(); $("#brHelpBtn").hidden = false; $("#brDeck").scrollTop = 0;
-    $("#brN").textContent = (i + 1) + " / " + room.Q.length;
+    $("#brN").textContent = room.set.n >= UNTIL ? "Q" + (i + 1) : (i + 1) + " / " + room.Q.length;
     var mine = ensure(room.me); setBal(mine.bal); paintLives();
     if (isPlayer(room.me) && isOut(room.me)) { $("#brLvl").textContent = "💀 Out of lives"; $("#brHelpBtn").hidden = true; $("#brQ").textContent = "You're out! Watching the rest…"; $("#brBody").innerHTML = '<p class="br-wait">' + alive().length + " still standing. Cheer them on in the chat 💬</p>"; return; }
     if (!isPlayer(room.me)) { $("#brQ").textContent = "You're watching this one."; $("#brBody").innerHTML = '<p class="br-wait">The duel is full, so you\'re a spectator. Start your own room after!</p>'; return; }
@@ -1108,7 +1114,7 @@
   function updateWait() {
     if (!room || room.phase !== "q" || !$("#brStand") || $("#brRes").hidden) return;
     var ids = waitingOn(room.i), done = ids.filter(function (id) { return (room.last[id] || {}).i === room.i; }).length;
-    $("#brStand").innerHTML = '<p class="br-wait">⏳ ' + done + " of " + ids.length + " answered…</p>";
+    $("#brStand").innerHTML = '<p class="br-wait">⏳ ' + done + " of " + ids.length + " answered…</p>"; paintBoard();
   }
   function standings() { return active().map(function (id) { var s = ensure(id); return { id: id, nick: nickOf(id), bal: s.bal, grid: s.grid, i: s.i, me: id === room.me, out: isOut(id), outAt: s.outAt == null ? 99 : s.outAt }; }).sort(cmpP); }
   function cmpP(a, b) { return (a.out - b.out) || (b.outAt - a.outAt) || (b.bal - a.bal); }
@@ -1118,14 +1124,23 @@
       var ids = active(), a = ensure(ids[0]), b = ids[1] ? ensure(ids[1]) : { bal: START };
       if (world.duel) world.duel({ nick: (ids[0] === room.me ? "You" : nickOf(ids[0])) + " " + lifeTag(ids[0]), bal: a.bal }, { nick: ids[1] ? (ids[1] === room.me ? "You" : nickOf(ids[1])) + " " + lifeTag(ids[1]) : "…", bal: b.bal });
     } else world.set(standings().map(function (p) { return { id: p.id, nick: p.nick + (p.out ? " 💀" : ""), bal: p.bal, i: Math.min(7, Math.max(0, p.i)), me: p.me }; }));
-    paintLives();
+    paintLives(); paintBoard();
+  }
+  // the live scoreboard in the corner (wide screens): who's ahead, lives, and who has answered
+  function paintBoard() {
+    var el = document.getElementById("brBoard"); if (!el || !room) return;
+    var L = standings(), i = room.i;
+    el.innerHTML = '<p class="bh">' + (room.mode === "bvb" ? "🐂🆚🐻 Duel" : "🏁 Standings") + "</p><ol>" + L.map(function (p, k) {
+      var l = room.last[p.id], st = room.phase === "q" ? (l && l.i === i ? "✓" : p.out ? "" : "…") : (l && l.i === i ? EMO[l.tier] : "");
+      return '<li class="' + (p.me ? "me " : "") + (p.out ? "out" : "") + '"><span class="r">' + (k + 1) + '</span><span class="n">' + iconOf(p.id) + " " + esc(p.me ? "You" : p.nick) + '</span><span class="br-lv">' + lifeTag(p.id) + '</span><span class="b">' + kfmt(p.bal) + '</span><span class="s">' + st + "</span></li>";
+    }).join("") + "</ol>";
   }
   function showStand(i) {
     paintRoom();
     if (!$("#brRes")) return;
     if ($("#brRes").hidden) { $("#brTier").innerHTML = "<b>Round " + (i + 1) + " results</b>"; $("#brWhy").textContent = ""; $("#brNext").hidden = true; $("#brRes").hidden = false; $("#brDeck").classList.add("done"); }
     var L = standings(), tierOf = function (id) { var l = room.last[id]; return l && l.i === i ? EMO[l.tier] : "💤"; };
-    $("#brStand").innerHTML = '<ol class="br-standings">' + L.map(function (p, k) { return '<li class="' + (p.me ? "me" : "") + '"><span class="p">' + (["🥇", "🥈", "🥉"][k] || k + 1 + ".") + '</span><span class="n">' + iconOf(p.id) + " " + esc(p.me ? "You" : p.nick) + (livesOn() ? ' <small class="lv">' + lifeTag(p.id) + "</small>" : "") + '</span><span class="t">' + tierOf(p.id) + '</span><span class="b">' + kfmt(p.bal) + "</span></li>"; }).join("") + "</ol>" +
+    $("#brStand").innerHTML = '<ol class="br-standings">' + L.map(function (p, k) { return '<li class="' + (p.me ? "me" : "") + '"><span class="p">' + (["🥇", "🥈", "🥉"][k] || k + 1 + ".") + '</span><span class="n">' + iconOf(p.id) + " " + esc(p.me ? "You" : p.nick) + (livesOn() ? ' <small class="br-lv">' + lifeTag(p.id) + "</small>" : "") + '</span><span class="t">' + tierOf(p.id) + '</span><span class="b">' + kfmt(p.bal) + "</span></li>"; }).join("") + "</ol>" +
       '<p class="br-wait" id="brCd"></p>';
     var n = 7; clearInterval(room.cd);
     function cdTxt() { n--; var el = document.getElementById("brCd"); if (!el || n <= 0) return clearInterval(room.cd); var last = i >= room.Q.length - 1 || (livesOn() && active().length >= 2 && alive().length <= 1); el.textContent = (last ? "Final results in " : "Next question in ") + n + "…"; }
