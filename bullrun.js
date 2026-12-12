@@ -112,95 +112,149 @@
   };
   function buzz(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }
 
-  // ---------- the scene: candlestick mountain, bulls and a bear ----------
-  // y on the mountain = account balance, x = how far through the 7 questions
-  var W = 360, H = 200, LO = 34000, HI = 90000;
-  function yOf(b) { return 176 - (Math.max(LO, Math.min(HI, b)) - LO) / (HI - LO) * 146; }
-  function xOf(i) { return 26 + i * (300 / 7); }
-  function mountain(seed) {
-    var r = rng(seed), out = "", p = 168, n = 34;
-    for (var i = 0; i < n; i++) {
-      var x = 8 + i * (344 / n), target = 168 - i * (124 / n), o = p, c = target + (r() - .5) * 18;
-      var up = c < o, hi = Math.min(o, c) - r() * 7, lo = Math.max(o, c) + r() * 7, cw = 344 / n * .56;
-      out += '<g class="' + (up ? "mu" : "md") + '"><line x1="' + (x + cw / 2).toFixed(1) + '" x2="' + (x + cw / 2).toFixed(1) + '" y1="' + hi.toFixed(1) + '" y2="' + lo.toFixed(1) + '"/><rect x="' + x.toFixed(1) + '" y="' + Math.min(o, c).toFixed(1) + '" width="' + cw.toFixed(1) + '" height="' + Math.max(1.5, Math.abs(c - o)).toFixed(1) + '" rx="1"/></g>';
-      p = c;
+  // ---------- the world: full-screen, behind everything ----------
+  // climb: a tall mountain world. Your bull's height = your balance, and each answer builds a candle under it.
+  //        The camera follows the bull up, and the sky goes from meadow to clouds to space.
+  // duel:  bull on the left, bear on the right, one giant candle between them.
+  // pen:   a paddock where everyone's bull wanders while the room fills up. Tap to walk yours.
+  var FLAGS = [[50000, "🐂", "Calf"], [58000, "🐃", "Bull"], [66000, "🏔️", "Summit"], [76000, "👑", "Raging Bull"]];
+  function World(el, mode) {
+    el.innerHTML = '<div class="bw bw-' + mode + '"><div class="bw-cam"><div class="bw-sky"></div><div class="bw-stars"></div><svg class="bw-mtn" aria-hidden="true"></svg><div class="bw-flags"></div><div class="bw-candles"></div><div class="bw-actors"></div><div class="bw-fx"></div><div class="bw-bear" aria-hidden="true">🐻</div></div>' +
+      (mode === "duel" ? '<div class="bw-duel"><div class="dl-side l"><span class="dl-e">🐂</span><b class="dl-n"></b><span class="dl-b"></span></div><div class="dl-mid"><span class="dl-axis"></span><span class="dl-wick"></span><span class="dl-c"></span><p class="dl-t">Even</p></div><div class="dl-side r"><span class="dl-e">🐻</span><b class="dl-n"></b><span class="dl-b"></span></div></div>' : "") + "</div>";
+    var bw = el.firstChild, cam = bw.querySelector(".bw-cam"), actors = bw.querySelector(".bw-actors"), candles = bw.querySelector(".bw-candles"), fx = bw.querySelector(".bw-fx"), bear = bw.querySelector(".bw-bear");
+    var vw = 0, vh = 0, Hw = 0, bulls = {}, focusId = null, mine = [], wander = null, tapCb = null;
+    function yOf(b) {
+      b = Math.max(LO, Math.min(HI, b));
+      var y0 = Hw - vh * .46, yS = Hw - vh * .7, yT = vh * .2;
+      return b <= START ? y0 + (yS - y0) * (b - LO) / (START - LO) : yS + (yT - yS) * (b - START) / (HI - START);
     }
-    return out;
-  }
-  function Scene(el, kind) {
-    var s = '<svg viewBox="0 0 ' + W + " " + H + '" class="sc sc-' + kind + '" aria-hidden="true">' +
-      '<defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky1"/><stop offset="1" class="sky2"/></linearGradient></defs>' +
-      '<rect width="' + W + '" height="' + H + '" fill="url(#skyG)"/>' +
-      '<g class="clouds"><text x="40" y="34">☁️</text><text x="250" y="22">☁️</text><text x="170" y="48">☁️</text></g>';
-    if (kind === "tug") {
-      s += '<line class="tug-mid" x1="40" x2="320" y1="100" y2="100"/><line class="tug-axis" x1="180" x2="180" y1="18" y2="182"/>' +
-        '<line class="tug-wick" x1="180" x2="180" y1="100" y2="100"/><rect class="tug-c" x="164" y="99" width="32" height="2" rx="3"/>' +
-        '<g class="tb tb-l"><text x="62" y="118" class="big">🐂</text><text x="62" y="146" class="lbl tb-ln"></text><text x="62" y="162" class="bal tb-lb"></text></g>' +
-        '<g class="tb tb-r"><text x="298" y="118" class="big">🐻</text><text x="298" y="146" class="lbl tb-rn"></text><text x="298" y="162" class="bal tb-rb"></text></g>' +
-        '<text class="tug-txt" x="180" y="14">Even</text>';
-    } else {
-      s += '<g class="mtn">' + mountain(7) + "</g>" +
-        '<line class="start" x1="8" x2="352" y1="' + yOf(START) + '" y2="' + yOf(START) + '"/><text class="start-t" x="350" y="' + (yOf(START) - 4) + '">$50k</text>' +
-        '<text class="summit" x="340" y="28">🚩</text>';
-      for (var i = 0; i <= 7; i++) s += '<circle class="ledge" cx="' + xOf(i) + '" cy="190" r="2.6" data-i="' + i + '"/>';
-      s += '<g class="herd"></g><g class="bear"><text>🐻</text></g>';
+    function xOf(i) { return vw * (.12 + .76 * i / 7); }
+    function size() {
+      vw = bw.clientWidth || window.innerWidth; vh = bw.clientHeight || window.innerHeight;
+      Hw = mode === "climb" ? Math.max(vh * 2.6, 1500) : vh;
+      cam.style.height = Hw + "px";
+      if (mode === "climb") { drawMtn(); drawFlags(); redrawCandles(); }
+      Object.keys(bulls).forEach(function (id) { place(id, true); });
+      if (mode === "climb") aim(true);
     }
-    s += '<g class="fx"></g></svg>';
-    el.innerHTML = s;
-    var svg = el.querySelector("svg"), herd = svg.querySelector(".herd"), bearG = svg.querySelector(".bear"), fx = svg.querySelector(".fx"), bulls = {};
-    if (bearG) bearG.style.transform = "translate(410px,240px)";
-    function place(g, i, b, jit) { g.style.transform = "translate(" + (xOf(i) + (jit || 0)) + "px," + yOf(b) + "px)"; }
+    function drawMtn() {
+      var r = rng(11), svg = bw.querySelector(".bw-mtn"), out = "", n = Math.round(vw / 16), w = vw / n;
+      svg.setAttribute("viewBox", "0 0 " + vw + " " + Hw); svg.setAttribute("width", vw); svg.setAttribute("height", Hw);
+      var p = yOf(LO) + 30;
+      for (var i = 0; i < n; i++) {
+        var t = i / (n - 1), target = yOf(LO) + 30 + (yOf(HI) - 40 - yOf(LO) - 30) * t, o = p, c = target + (r() - .5) * 60, up = c < o;
+        var x = i * w, cw = w * .55, hi = Math.min(o, c) - r() * 24, lo = Math.max(o, c) + r() * 24;
+        out += '<g class="' + (up ? "mu" : "md") + '"><line x1="' + (x + cw / 2) + '" x2="' + (x + cw / 2) + '" y1="' + hi + '" y2="' + lo + '"/><rect x="' + x + '" y="' + Math.min(o, c) + '" width="' + cw + '" height="' + Math.max(2, Math.abs(c - o)) + '" rx="2"/></g>';
+        p = c;
+      }
+      svg.innerHTML = out;
+    }
+    function drawFlags() {
+      bw.querySelector(".bw-flags").innerHTML = FLAGS.map(function (f) { return '<div class="bw-flag" style="top:' + yOf(f[0]) + 'px"><span>' + f[1] + " " + f[2] + " · " + kfmt(f[0]) + "</span></div>"; }).join("") + '<div class="bw-flag top" style="top:' + (yOf(HI) - 30) + 'px"><span>🚩 Summit of the market</span></div>';
+    }
+    // your own candles: one per answer, from your old balance to your new one
+    function redrawCandles() {
+      var cw = Math.max(14, Math.min(28, vw * .045));
+      candles.innerHTML = mine.map(function (c, k) {
+        var a = yOf(c[1]), b = yOf(c[2]), top = Math.min(a, b), h = Math.max(6, Math.abs(a - b)), up = c[2] >= c[1];
+        return '<div class="bw-c ' + (up ? "up" : "dn") + (k === mine.length - 1 ? " new" : "") + '" style="left:' + (xOf(c[0]) - cw / 2) + "px;top:" + top + "px;width:" + cw + "px;height:" + h + 'px;--o:' + (up ? "bottom" : "top") + '"></div>';
+      }).join("");
+    }
+    function place(id, instant) {
+      var g = bulls[id]; if (!g) return;
+      var x, y;
+      if (mode === "pen") { x = g.px * vw; y = g.py * vh; }
+      else { x = xOf(g.i) + (g.jit || 0); y = yOf(g.bal); }
+      if (instant) g.el.style.transition = "none";
+      g.el.style.transform = "translate(" + x + "px," + y + "px)";
+      if (instant) { void g.el.offsetWidth; g.el.style.transition = ""; }
+      g.x = x; g.y = y;
+    }
+    function aim(instant) {
+      var g = bulls[focusId] || bulls[Object.keys(bulls)[0]]; if (!g) return;
+      var cy = Math.max(0, Math.min(Hw - vh, g.y - vh * .34));
+      if (instant) cam.style.transition = "none";
+      cam.style.transform = "translateY(" + (-cy) + "px)";
+      if (instant) { void cam.offsetWidth; cam.style.transition = ""; }
+    }
+    function actor(id, p) {
+      var d = document.createElement("div"); d.className = "bw-bull" + (p.me ? " me" : "");
+      d.innerHTML = '<span class="bw-bubble"></span><span class="bw-e">' + (p.icon || "🐂") + '</span><span class="bw-tag">' + esc(p.me ? (p.nick ? p.nick + " (you)" : "You") : p.nick || "") + "</span>";
+      actors.appendChild(d); return d;
+    }
     var api = {
       // list: [{id, nick, bal, i, me}]
       set: function (list) {
-        if (kind === "tug") return;
         var seen = {};
         list.forEach(function (p, k) {
           seen[p.id] = 1;
           var g = bulls[p.id];
-          if (!g) {
-            g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "bull" + (p.me ? " me" : ""));
-            g.innerHTML = '<text class="b" y="6">🐂</text>' + (list.length > 1 || p.nick ? '<text class="n" y="' + (list.length > 1 && k % 2 ? -20 : 18) + '">' + esc(p.me ? "You" : p.nick || "") + "</text>" : "");
-            herd.appendChild(g); bulls[p.id] = g; place(g, 0, START, 0);
-            g.getBoundingClientRect();
-          }
-          var jit = list.length > 1 ? ((k % 5) - 2) * 13 : 0;
-          place(g, p.i, p.bal, jit);
-          svg.querySelectorAll(".ledge").forEach(function (c) { c.classList.toggle("on", +c.dataset.i <= (list[0] || {}).i); });
+          if (!g) { g = bulls[p.id] = { el: actor(p.id, p), i: 0, bal: START }; place(p.id, true); }
+          g.i = p.i; g.bal = p.bal; g.jit = list.length > 1 ? ((k % 5) - 2) * Math.min(18, vw * .035) : 0;
+          if (p.me) focusId = p.id;
+          if (!p.me && list.length > 1) g.el.querySelector(".bw-tag").textContent = p.nick || "";
+          place(p.id);
         });
-        Object.keys(bulls).forEach(function (id) { if (!seen[id]) { bulls[id].remove(); delete bulls[id]; } });
+        Object.keys(bulls).forEach(function (id) { if (!seen[id]) { bulls[id].el.remove(); delete bulls[id]; } });
+        if (mode === "climb") setTimeout(function () { aim(); }, 60);
       },
-      tug: function (L, R) {
-        if (kind !== "tug") return;
-        var d = (L.bal - R.bal), h = Math.max(2, Math.min(80, Math.abs(d) / 120)), up = d >= 0;
-        var c = svg.querySelector(".tug-c"), w = svg.querySelector(".tug-wick");
-        c.setAttribute("y", up ? 100 - h : 100); c.setAttribute("height", h); c.setAttribute("class", "tug-c " + (d === 0 ? "" : up ? "up" : "dn"));
-        w.setAttribute("y1", up ? 100 - h - 8 : 92); w.setAttribute("y2", up ? 108 : 100 + h + 8);
-        svg.querySelector(".tb-ln").textContent = L.nick; svg.querySelector(".tb-rn").textContent = R.nick;
-        svg.querySelector(".tb-lb").textContent = kfmt(L.bal); svg.querySelector(".tb-rb").textContent = kfmt(R.bal);
-        svg.querySelector(".tug-txt").textContent = d === 0 ? "Even" : (up ? "🐂 Bulls lead by " : "🐻 Bears lead by ") + kfmt(Math.abs(d));
-      },
-      // the bear runs in and swipes a bull
+      candle: function (i, from, to) { mine.push([i, from, to]); redrawCandles(); },
+      resetCandles: function (list) { mine = list ? list.slice() : []; redrawCandles(); },
       swipe: function (id) {
-        if (reduced() || !bearG) return;
-        var g = bulls[id] || bulls[Object.keys(bulls)[0]]; if (!g) return;
-        var m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(g.style.transform) || [0, 180, 120];
-        bearG.style.transition = "transform .35s cubic-bezier(.3,1.4,.6,1)"; bearG.style.transform = "translate(" + (+m[1] + 22) + "px," + (+m[2] + 4) + "px)";
-        g.classList.add("hit");
-        setTimeout(function () { bearG.style.transition = "transform .6s ease-in"; bearG.style.transform = "translate(410px,240px)"; g.classList.remove("hit"); }, 650);
+        if (reduced()) return; var g = bulls[id] || bulls[focusId]; if (!g) return;
+        bear.style.transition = "none"; bear.style.transform = "translate(" + (vw + 60) + "px," + (g.y + 10) + "px)"; void bear.offsetWidth;
+        bear.style.transition = "transform .38s cubic-bezier(.3,1.4,.6,1)"; bear.style.transform = "translate(" + (g.x + 34) + "px," + g.y + "px)";
+        setTimeout(function () { g.el.classList.add("hit"); }, 300);
+        setTimeout(function () { bear.style.transition = "transform .6s ease-in"; bear.style.transform = "translate(" + (vw + 80) + "px," + (g.y + 40) + "px)"; g.el.classList.remove("hit"); }, 900);
       },
       cheer: function (id, big) {
-        if (reduced()) return;
-        var g = bulls[id] || bulls[Object.keys(bulls)[0]]; if (!g) return;
-        var m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(g.style.transform) || [0, 180, 120];
-        var n = big ? 10 : 5, html = "";
-        for (var i = 0; i < n; i++) { var a = (i / n) * Math.PI * 2; html += '<text class="spark" style="--dx:' + (Math.cos(a) * 26).toFixed(0) + "px;--dy:" + (Math.sin(a) * 22 - 10).toFixed(0) + 'px" x="' + m[1] + '" y="' + (m[2] - 8) + '">' + (big ? ["✨", "💚", "🎯"][i % 3] : "✨") + "</text>"; }
-        fx.innerHTML = html; setTimeout(function () { fx.innerHTML = ""; }, 900);
-        g.classList.add("hop"); setTimeout(function () { g.classList.remove("hop"); }, 500);
-      }
+        if (reduced()) return; var g = bulls[id] || bulls[focusId]; if (!g) return;
+        var n = big ? 14 : 7, h = "";
+        for (var i = 0; i < n; i++) { var a = (i / n) * Math.PI * 2; h += '<span class="bw-spark" style="left:' + g.x + "px;top:" + (g.y - 30) + "px;--dx:" + (Math.cos(a) * (big ? 70 : 44)).toFixed(0) + "px;--dy:" + (Math.sin(a) * (big ? 60 : 36) - 20).toFixed(0) + 'px">' + (big ? ["✨", "💚", "🎯", "🚀"][i % 4] : ["✨", "💚"][i % 2]) + "</span>"; }
+        fx.innerHTML = h; setTimeout(function () { fx.innerHTML = ""; }, 1100);
+        g.el.classList.remove("hop"); void g.el.offsetWidth; g.el.classList.add("hop");
+      },
+      duel: function (L, R) {
+        var c0 = bw.querySelector(".dl-c"); if (!c0) return;
+        var d = L.bal - R.bal, max = vh * .3, h = Math.max(6, Math.min(max, Math.abs(d) / 9000 * max)), up = d >= 0, c = bw.querySelector(".dl-c"), w = bw.querySelector(".dl-wick");
+        c.style.height = h + "px"; c.style.transform = up ? "translateY(-100%)" : "none"; c.className = "dl-c " + (d === 0 ? "" : up ? "up" : "dn");
+        w.style.height = (h + 30) + "px"; w.style.transform = up ? "translateY(calc(-100% + 15px))" : "translateY(-15px)";
+        var s = bw.querySelectorAll(".dl-side");
+        s[0].querySelector(".dl-n").textContent = L.nick; s[0].querySelector(".dl-b").textContent = kfmt(L.bal);
+        s[1].querySelector(".dl-n").textContent = R.nick; s[1].querySelector(".dl-b").textContent = kfmt(R.bal);
+        s[0].classList.toggle("lead", d > 0); s[1].classList.toggle("lead", d < 0);
+        bw.querySelector(".dl-t").textContent = d === 0 ? "Even" : (up ? "🐂 Bulls lead by " : "🐻 Bears lead by ") + kfmt(Math.abs(d));
+      },
+      duelHit: function (side) { if (mode !== "duel") return; var e = bw.querySelectorAll(".dl-side")[side]; if (!e) return; e.classList.remove("hit", "hop"); void e.offsetWidth; e.classList.add("hit"); },
+      duelHop: function (side) { if (mode !== "duel") return; var e = bw.querySelectorAll(".dl-side")[side]; if (!e) return; e.classList.remove("hit", "hop"); void e.offsetWidth; e.classList.add("hop"); },
+      // ----- pen -----
+      pen: function (list) {
+        var seen = {};
+        list.forEach(function (p) {
+          seen[p.id] = 1;
+          if (!bulls[p.id]) { var r = rng(hash(p.id)); bulls[p.id] = { el: actor(p.id, p), px: p.x != null ? p.x : .15 + r() * .7, py: p.y != null ? p.y : .3 + r() * .16, me: p.me }; place(p.id, true); bulls[p.id].el.classList.add("pop"); }
+          else if (!p.me) bulls[p.id].el.querySelector(".bw-tag").textContent = p.nick || "";
+        });
+        Object.keys(bulls).forEach(function (id) { if (!seen[id]) { bulls[id].el.classList.add("bye"); var e = bulls[id].el; setTimeout(function () { e.remove(); }, 400); delete bulls[id]; } });
+        if (!wander && !reduced()) wander = setInterval(function () {
+          if (!bw.isConnected) return clearInterval(wander);
+          Object.keys(bulls).forEach(function (id) { var g = bulls[id]; if (g.me || Date.now() - (g.moved || 0) < 6000 || Math.random() < .5) return; api.walk(id, Math.max(.08, Math.min(.92, g.px + (Math.random() - .5) * .25)), Math.max(.27, Math.min(.5, g.py + (Math.random() - .5) * .12))); });
+        }, 1800);
+      },
+      walk: function (id, x, y, manual) { var g = bulls[id]; if (!g) return; g.el.classList.toggle("flip", x < g.px); g.px = x; g.py = y; if (manual) g.moved = Date.now(); place(id); },
+      emote: function (id, e) { var g = bulls[id]; if (!g) return; var b = g.el.querySelector(".bw-bubble"); b.textContent = e; b.classList.remove("on"); void b.offsetWidth; b.classList.add("on"); g.el.classList.remove("hop"); void g.el.offsetWidth; g.el.classList.add("hop"); },
+      onTap: function (cb) { tapCb = cb; },
+      pos: function (id) { var g = bulls[id]; return g ? { x: g.px, y: g.py } : null; },
+      destroy: function () { clearInterval(wander); window.removeEventListener("resize", onR); }
     };
+    bw.addEventListener("click", function (e) { if (!tapCb || e.target.closest("button,a,input")) return; var r = bw.getBoundingClientRect(); tapCb((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
+    if (mode === "pen") { var dr = rng(5), dh = ""; for (var di = 0; di < 14; di++) dh += '<span class="bw-deco" style="left:' + (4 + dr() * 92).toFixed(1) + "%;top:" + (22 + dr() * 70).toFixed(1) + '%">' + ["🌼", "🌾", "🌱", "🌼", "🪨", "🌾"][di % 6] + "</span>"; actors.insertAdjacentHTML("beforebegin", '<div class="bw-decos">' + dh + "</div>"); }
+    var rt = null; function onR() { clearTimeout(rt); rt = setTimeout(size, 120); }
+    window.addEventListener("resize", onR);
+    size();
     return api;
   }
+  var LO = 34000, HI = 90000;
 
   // ---------- asking one question (used by every mode) ----------
   var cancelAsk = null;
@@ -299,56 +353,65 @@
   }
 
   // ---------- screens ----------
-  var S = store(), today = ukDate(), N = dayNum(today), vs = null, scene = null, cur = null;
+  var S = store(), today = ukDate(), N = dayNum(today), vs = null, world = null, cur = null;
   try { var m = location.search.match(/[?&]vs=([^&]+)/); if (m) vs = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, "+").replace(/_/g, "/"))))); } catch (e) { vs = null; }
-  function playing(on) { document.body.classList.toggle("br-on", !!on); }
+  document.body.classList.add("br-app");
+  function confirmLeave() { return window.confirm("Leave this game? Your progress in this round will be lost."); }
 
-  function playShell(title) {
-    root.innerHTML = '<section class="br-play">' +
-      '<div class="br-hud"><button type="button" class="br-x" id="brQuit" aria-label="Leave game">✕</button><span class="br-n" id="brN"></span><span class="br-lvl" id="brLvl"></span><span class="br-bal" id="brBal">$50,000</span><button type="button" class="br-mute" id="brMute" aria-label="Sound on or off">' + (muted ? "🔇" : "🔊") + "</button></div>" +
-      '<div class="br-scene" id="brScene"></div>' +
-      '<div class="br-fuse"><i id="brBar"></i></div>' +
-      '<h2 class="br-q" id="brQ"></h2>' +
-      '<button type="button" class="br-help" id="brHelpBtn" aria-expanded="false">? What does this mean</button><p class="br-help-t" id="brHelp" hidden></p>' +
-      '<div class="br-body" id="brBody"></div>' +
-      '<div class="br-sheet" id="brSheet" hidden><div class="br-sheet-in"><p class="br-tier" id="brTier"></p><p class="br-why" id="brWhy"></p><div class="br-stand" id="brStand"></div><button class="br-btn" id="brNext" type="button">Next</button></div></div>' +
-      "</section>";
-    playing(true); window.scrollTo(0, 0);
-    $("#brMute").addEventListener("click", function () { muted = !muted; this.textContent = muted ? "🔇" : "🔊"; try { localStorage.setItem("bxt-br-mute", muted ? "1" : "0"); } catch (e) {} });
-    $("#brHelpBtn").addEventListener("click", function () { var h = $("#brHelp"), on = h.hidden; h.hidden = !on; h.textContent = cur && cur.help ? cur.help() : ""; this.setAttribute("aria-expanded", on); });
+  // every screen = a full-screen world + a slim top bar + a card (deck) at the bottom
+  function frame(mode, top, deck, deckClass, over) {
+    if (world && world.destroy) world.destroy();
+    root.innerHTML = '<div class="br-world" id="brWorld"></div><header class="br-top">' + top + "</header>" + (over ? '<div class="br-over">' + over + "</div>" : "") + '<section class="br-deck ' + (deckClass || "") + '" id="brDeck"><div class="br-deck-in">' + deck + "</div></section>";
+    world = World($("#brWorld"), mode);
+    var mb = $("#brMute"); if (mb) mb.addEventListener("click", function () { muted = !muted; mb.textContent = muted ? "🔇" : "🔊"; try { localStorage.setItem("bxt-br-mute", muted ? "1" : "0"); } catch (e) {} });
+    return world;
   }
+  function muteBtn() { return '<button type="button" class="br-ic" id="brMute" aria-label="Sound on or off">' + (muted ? "🔇" : "🔊") + "</button>"; }
+  function hud(label) {
+    return '<button type="button" class="br-ic" id="brQuit" aria-label="Leave game">✕</button><span class="br-n" id="brN">' + (label || "") + '</span><span class="br-bal" id="brBal">$50,000</span>' + muteBtn();
+  }
+  function qDeck() {
+    return '<div class="br-qwrap" id="brQwrap"><div class="br-fuse"><i id="brBar"></i></div><div class="br-qhead"><span class="br-lvl" id="brLvl"></span><button type="button" class="br-help" id="brHelpBtn" aria-expanded="false" aria-label="What does this mean">?</button></div>' +
+      '<h2 class="br-q" id="brQ"></h2><p class="br-help-t" id="brHelp" hidden></p><div class="br-body" id="brBody"></div></div>' +
+      '<div class="br-res" id="brRes" hidden><p class="br-tier" id="brTier"></p><p class="br-why" id="brWhy"></p><div class="br-stand" id="brStand"></div><button class="br-btn" id="brNext" type="button">Next</button></div>';
+  }
+  function wireQ() { $("#brHelpBtn").addEventListener("click", function () { var h = $("#brHelp"), on = h.hidden; h.hidden = !on; h.textContent = cur && cur.help ? cur.help() : ""; this.setAttribute("aria-expanded", on); }); }
   function setBal(b, d) { var el = $("#brBal"); if (!el) return; el.textContent = money(b); el.classList.remove("up", "dn"); void el.offsetWidth; if (d) el.classList.add(d > 0 ? "up" : "dn"); }
-  function sheet(tier, d, why, nextLabel) {
+  function clearRes() { $("#brRes").hidden = true; $("#brStand").innerHTML = ""; $("#brDeck").classList.remove("done"); }
+  function result(tier, d, why, nextLabel) {
     $("#brTier").innerHTML = '<span class="e">' + EMO[tier] + "</span> <b>" + NAMES[tier] + '</b> <span class="' + (d >= 0 ? "g" : "r") + '">' + (d >= 0 ? "+" : "") + money(d) + "</span>";
     $("#brWhy").textContent = why || ""; $("#brStand").innerHTML = "";
     var n = $("#brNext"); n.hidden = !nextLabel; n.textContent = nextLabel || "";
-    $("#brSheet").hidden = false;
-    setTimeout(function () { try { if (nextLabel) n.focus({ preventScroll: true }); } catch (e) {} }, 60);
+    $("#brRes").hidden = false; $("#brDeck").classList.add("done");
+    setTimeout(function () { var dk = $("#brDeck"); if (dk) dk.scrollTo({ top: dk.scrollHeight, behavior: "smooth" }); try { if (nextLabel) n.focus({ preventScroll: true }); } catch (e) {} }, 80);
   }
-  function react(tier, id) { (SFX[tier] || SFX.ok)(); if (tier === "miss") { scene.swipe(id); buzz([60, 40, 60]); } else { scene.cheer(id, tier === "top"); buzz(20); } }
+  function react(tier, id) { (SFX[tier] || SFX.ok)(); if (tier === "miss") { world.swipe(id); buzz([60, 40, 60]); } else { world.cheer(id, tier === "top"); buzz(20); } }
 
   // ---------- home ----------
   function home() {
-    playing(false); if (room) leaveRoom();
+    if (room) leaveRoom();
     var done = S.days[N];
-    root.innerHTML = '<section class="br-home">' +
-      '<div class="br-hero"><div class="br-scene br-sc-hero" id="brHero"></div>' +
-      '<div class="br-title"><p class="k">BXTrades · free trading game</p><h1>Bull Run</h1><p class="lead">Charge up the market. Dodge the bears.</p></div></div>' +
-      (vs && vs.b ? '<div class="br-vs">🐻 <b>' + esc(vs.n || "A friend") + "</b> finished Daily Charge #" + vs.d + " on <b>" + kfmt(vs.b) + "</b> " + esc(vs.g || "") + "<br>" + (vs.d === N ? "Same questions are waiting for you. Can you beat them?" : "That was a different day, but you can still try to beat their score.") + "</div>" : "") +
-      '<div class="br-modes">' +
-      '<article class="br-mode m-daily"><div class="mi">🐂</div><div class="mt"><h2>Daily Charge</h2><p>7 questions, 25 seconds each, the same for everyone today. Start with a $50k account and climb.</p><small>' + (done ? "✅ Done today: " + kfmt(done.bal) + " " + rank(done.bal)[1] : "Daily Charge #" + N) + (S.streak ? " · 🔥 " + S.streak + "-day streak" : "") + '</small></div><button class="br-btn" type="button" id="brDaily">' + (done ? "See result" : "Charge 🐂") + "</button></article>" +
-      '<article class="br-mode"><div class="mi">🐂<span>🆚</span>🐻</div><div class="mt"><h2>Bulls vs Bears</h2><p>Live 1v1. Same questions, one candle between you. Push it your way.</p><small>Send a friend the link</small></div><button class="br-btn ghost" type="button" id="brBvb">Start a duel</button></article>' +
-      '<article class="br-mode"><div class="mi">🏁</div><div class="mt"><h2>Stampede</h2><p>Live group race for 2 to 20. Everyone charges up the same mountain.</p><small>Great for Discord nights and lives</small></div><button class="br-btn ghost" type="button" id="brStamp">Open a room</button></article>' +
-      '<form class="br-join" id="brJoin" autocomplete="off"><label for="brCode">Got a room code?</label><input id="brCode" maxlength="4" placeholder="ABCD" autocapitalize="characters"><button class="br-btn ghost" type="submit">Join</button></form>' +
-      "</div>" +
-      '<details class="br-how-play"><summary>How scoring works</summary><ul><li>❌ Bear swipe: wrong or out of time, −$2k</li><li>🟡 Close: a number answer within 15%, +$500</li><li>✅ Clean read: right, +$2k</li><li>⚡ Sharp: right and quick, +$3.5k</li><li>🎯 Sniper: a rare answer, an exact number or a lightning chart read, +$5k</li><li>💀 The last question is the boss: double stakes</li></ul><p>Finish ranks: 🐻 Mauled · 🌱 Greenhorn · 🐂 Calf · 🐃 Bull · 🏔️ Summit · 👑 Raging Bull</p></details>' +
-      '<p class="br-alt"><button type="button" class="linkish" id="brPractice">Practice round</button> · random questions, not on the leaderboard</p>' +
-      (/iPhone|iPad|Android/i.test(navigator.userAgent) && !(window.matchMedia && matchMedia("(display-mode: standalone)").matches) ? '<p class="br-alt">📱 Play it like an app: ' + (/iPhone|iPad/i.test(navigator.userAgent) ? "tap Share, then <b>Add to Home Screen</b>." : "open your browser menu, then <b>Add to Home screen</b>.") + "</p>" : "") +
-      "</section>";
-    scene = Scene($("#brHero"), "solo"); var demo = [START, 52000, 55500, 53500, 58500, 62000, 60000, 66500], di = 0;
-    scene.set([{ id: "me", bal: START, i: 0, me: false }]);
-    clearInterval(home.t); if (!reduced()) home.t = setInterval(function () { if (!document.getElementById("brHero")) return clearInterval(home.t); di = (di + 1) % demo.length; scene.set([{ id: "me", bal: demo[di], i: di }]); if (demo[di] < demo[(di + demo.length - 1) % demo.length]) scene.swipe("me"); }, 1500);
-    $("#brDaily").addEventListener("click", function () { if (S.days[N]) { endDaily(S.days[N].bal, S.days[N].grid, true); } else daily(false); });
+    frame("climb", '<a class="br-back" href="/">← BXTrades</a><span class="br-n"></span>' + muteBtn(),
+      (vs && vs.b ? '<div class="br-vs">🐻 <b>' + esc(vs.n || "A friend") + "</b> finished Daily Charge #" + vs.d + " on <b>" + kfmt(vs.b) + "</b> " + esc(vs.g || "") + "<br>" + (vs.d === N ? "Same questions are waiting. Can you beat them?" : "That was a different day, but you can still try to beat it.") + "</div>" : "") +
+      '<button class="br-mode m-daily" type="button" id="brDaily"><span class="mi">🐂</span><span class="mt"><b>Daily Charge</b><small>' + (done ? "✅ Done today · " + kfmt(done.bal) + " " + rank(done.bal)[1] + " · see result" : "7 questions · same for everyone · #" + N) + (S.streak ? " · 🔥" + S.streak : "") + '</small></span><span class="go">' + (done ? "›" : "Play") + "</span></button>" +
+      '<div class="br-duo"><button class="br-mode" type="button" id="brBvb"><span class="mi">🐂🆚🐻</span><span class="mt"><b>Bulls vs Bears</b><small>Live 1v1 duel</small></span></button>' +
+      '<button class="br-mode" type="button" id="brStamp"><span class="mi">🏁</span><span class="mt"><b>Stampede</b><small>Group race · 2–20</small></span></button></div>' +
+      '<form class="br-join" id="brJoin" autocomplete="off"><input id="brCode" maxlength="4" placeholder="Room code" autocapitalize="characters" aria-label="Room code"><button class="br-btn ghost" type="submit">Join</button></form>' +
+      '<details class="br-how-play"><summary>How scoring works</summary><ul><li>❌ Bear swipe: wrong or out of time, −$2k</li><li>🟡 Close: a number within 15%, +$500</li><li>✅ Clean read: right, +$2k</li><li>⚡ Sharp: right and quick, +$3.5k</li><li>🎯 Sniper: rare answer, exact number or lightning chart read, +$5k</li><li>💀 The last question is the boss: double stakes</li></ul><p>Each answer builds a candle. Climb past the flags: 🐂 Calf · 🐃 Bull · 🏔️ Summit · 👑 Raging Bull</p></details>' +
+      '<p class="br-alt"><button type="button" class="linkish" id="brPractice">Practice round</button>' + (/iPhone|iPad|Android/i.test(navigator.userAgent) && !(window.matchMedia && matchMedia("(display-mode: standalone)").matches) ? " · 📱 " + (/iPhone|iPad/i.test(navigator.userAgent) ? "Share → <b>Add to Home Screen</b> to play like an app" : "Menu → <b>Add to Home screen</b> to play like an app") : "") + "</p>",
+      "home", '<h1>Bull Run</h1><p>Charge up the market. Dodge the bears.</p>');
+    // a demo bull climbs in the background
+    var demo = [START, 52000, 55500, 53500, 58500, 63500, 61500, 68000], di = 0, prev = START;
+    world.set([{ id: "demo", bal: START, i: 0 }]);
+    clearInterval(home.t);
+    if (!reduced()) home.t = setInterval(function () {
+      if (!document.getElementById("brDaily")) return clearInterval(home.t);
+      di++; if (di >= demo.length) { di = 0; prev = START; world.resetCandles(); world.set([{ id: "demo", bal: START, i: 0 }]); return; }
+      world.candle(di, prev, demo[di]); world.set([{ id: "demo", bal: demo[di], i: di }]);
+      if (demo[di] < prev) world.swipe("demo"); else world.cheer("demo", false);
+      prev = demo[di];
+    }, 1600);
+    $("#brDaily").addEventListener("click", function () { if (S.days[N]) endDaily(S.days[N].bal, S.days[N].grid, true, false, S.days[N].steps); else daily(false); });
     $("#brPractice").addEventListener("click", function () { daily(true); });
     $("#brBvb").addEventListener("click", function () { createRoom("bvb"); });
     $("#brStamp").addEventListener("click", function () { createRoom("stampede"); });
@@ -358,58 +421,55 @@
   // ---------- Daily Charge ----------
   function daily(practice) {
     loadBank().then(function () {
-      var Q = plan(practice ? Math.floor(Math.random() * 1e9) : N, practice), i = 0, bal = START, grid = [];
+      var Q = plan(practice ? Math.floor(Math.random() * 1e9) : N, practice), i = 0, bal = START, grid = [], steps = [];
       Q.forEach(function (q) { q.seed = N; });
-      playShell(); scene = Scene($("#brScene"), "solo"); scene.set([{ id: "me", bal: bal, i: 0, me: true }]);
+      frame("climb", hud("1 / 7"), qDeck(), "play"); wireQ();
+      world.set([{ id: "me", bal: bal, i: 0, me: true, nick: "" }]);
       SFX.bell(); ev(practice ? "br-practice-start" : "br-daily-start");
       $("#brQuit").addEventListener("click", function () { if (confirmLeave()) { if (cancelAsk) cancelAsk(); home(); } });
       function next() {
-        $("#brSheet").hidden = true; $("#brN").textContent = (i + 1) + " / 7"; window.scrollTo({ top: 0, behavior: "smooth" });
+        clearRes(); $("#brN").textContent = (i + 1) + " / 7"; $("#brDeck").scrollTop = 0;
         cur = ask(Q[i], function (tier, why) {
-          var d = STEP[tier] * (Q[i].l === 4 ? 2 : 1); bal += d; grid.push(EMO[tier]);
-          setBal(bal, d); scene.set([{ id: "me", bal: bal, i: i + 1, me: true }]); react(tier, "me");
-          sheet(tier, d, why, i === 6 ? "See where you finished" : "Next");
+          var d = STEP[tier] * (Q[i].l === 4 ? 2 : 1), from = bal; bal += d; grid.push(EMO[tier]); steps.push([i + 1, from, bal]);
+          setBal(bal, d); world.candle(i + 1, from, bal); world.set([{ id: "me", bal: bal, i: i + 1, me: true }]); react(tier, "me");
+          result(tier, d, why, i === 6 ? "See where you finished" : "Next");
         });
       }
-      $("#brNext").addEventListener("click", function () { if (i < 6) { i++; next(); } else { if (!practice) record(bal, grid); endDaily(bal, grid, false, practice); } });
+      $("#brNext").addEventListener("click", function () { if (i < 6) { i++; next(); } else { if (!practice) record(bal, grid, steps); endDaily(bal, grid, false, practice, steps); } });
       next();
     }).catch(function () { alert("Couldn't load the questions. Check your connection and try again."); });
   }
-  function confirmLeave() { return window.confirm("Leave this game? Your progress in this round will be lost."); }
-  function record(bal, grid) {
-    var y = N - 1;
-    S.streak = S.days[y] ? (S.streak || 0) + 1 : 1;
-    S.days[N] = { bal: bal, grid: grid, at: Date.now() }; save(S); ev("br-daily-done");
+  function record(bal, grid, steps) {
+    S.streak = S.days[N - 1] ? (S.streak || 0) + 1 : 1;
+    S.days[N] = { bal: bal, grid: grid, steps: steps, at: Date.now() }; save(S); ev("br-daily-done");
     if (CFG.url && nick()) api("rpc/floor_submit", { method: "POST", body: { p_secret: secret(), p_nick: nick(), p_day: today, p_bal: Math.round(bal), p_grid: grid.join("") } }).catch(function () {});
   }
   function shareText(bal, grid) { var r = rank(bal); return "🐂 Bull Run · Daily Charge #" + N + "\n" + r[1] + " " + r[2] + " · " + kfmt(bal) + "\n" + grid.join("") + "\nbxtrades.com/bullrun"; }
   function challengeUrl(bal, grid) { var p = btoa(unescape(encodeURIComponent(JSON.stringify({ n: nick() || "A friend", b: bal, g: grid.join(""), d: N })))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); return location.origin + "/bullrun?vs=" + p; }
   function share(t, msg, el) {
     if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) { navigator.share({ text: t }).catch(function () {}); return; }
-    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { el.textContent = msg; }, function () { el.textContent = t; });
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { if (el) el.textContent = msg; }, function () { if (el) el.textContent = t; });
   }
-  function endDaily(bal, grid, already, practice) {
-    playing(false); if (cancelAsk) cancelAsk();
+  function endDaily(bal, grid, already, practice, steps) {
+    if (cancelAsk) cancelAsk();
     var r = rank(bal);
-    root.innerHTML = '<section class="br-end">' +
-      '<div class="br-scene" id="brEndScene"></div>' +
-      '<p class="k">' + (practice ? "Practice round" : "Daily Charge #" + N) + "</p>" +
+    frame("climb", '<button type="button" class="br-ic" id="brHome2" aria-label="All modes">✕</button><span class="br-n">' + (practice ? "Practice" : "Daily Charge #" + N) + '</span><span class="br-bal ' + (bal >= START ? "g" : "r") + '">' + money(bal) + "</span>" + muteBtn(),
       '<div class="br-rank"><span class="re">' + r[1] + '</span><span class="rn">' + r[2] + "</span></div>" +
-      '<p class="br-final ' + (bal >= START ? "g" : "r") + '">' + money(bal) + "</p>" +
       '<p class="br-grid">' + grid.join(" ") + "</p>" +
       '<p class="br-rank-t" id="brRankT">' + (practice ? "Practice rounds don't go on the leaderboard." : bal >= START ? "You grew the account by " + money(bal - START) + "." : "The bears got you today: down " + money(START - bal) + ".") + "</p>" +
-      (vs && vs.d === N && !practice ? '<div class="br-cmp"><p><b>You</b> 🐂 ' + kfmt(bal) + " " + grid.join("") + "</p><p><b>" + esc(vs.n || "Friend") + "</b> 🐻 " + kfmt(vs.b) + " " + esc(vs.g || "") + '</p><p class="res">' + (bal === vs.b ? "Dead heat 🤝" : bal > vs.b ? "🐂 Bulls win! You beat them." : "🐻 " + esc(vs.n || "They") + " wins this one. Rematch tomorrow?") + "</p></div>" : "") +
-      (practice ? "" : '<div class="br-acts"><button class="br-btn" id="brShare" type="button">Share result</button><button class="br-btn ghost" id="brChal" type="button">🐻 Challenge a friend</button></div><p class="br-copied" id="brCopied" role="status"></p>') +
-      (practice ? "" : '<div class="br-nick"><label for="brNick">Your name on the leaderboard</label><div class="row"><input id="brNick" maxlength="24" autocomplete="nickname" placeholder="Nickname" value="' + esc(nick()) + '"><button class="br-btn ghost" id="brNickSave" type="button">Save</button></div></div>' +
-        '<h2 class="br-h2">Today\'s top traders</h2><ol class="br-lb" id="brLb"><li class="muted">Loading…</li></ol>' +
-        '<p class="br-next">Next Daily Charge in <b id="brCount">--:--:--</b></p>') +
-      '<div class="br-acts"><button class="br-btn ghost" id="brAgain" type="button">' + (practice ? "Another practice round" : "Practice round") + '</button><button class="br-btn ghost" id="brHome" type="button">All modes</button></div>' +
-      "</section>";
-    window.scrollTo(0, 0);
-    scene = Scene($("#brEndScene"), "solo"); scene.set([{ id: "me", bal: START, i: 0, me: true }]); setTimeout(function () { scene.set([{ id: "me", bal: bal, i: 7, me: true }]); if (bal >= 66000) scene.cheer("me", true); }, 250);
-    if (!already && !practice) { if (bal >= 58000) SFX.top(); }
+      (vs && vs.d === N && !practice ? '<div class="br-cmp"><p><b>You</b> 🐂 ' + kfmt(bal) + " " + grid.join("") + "</p><p><b>" + esc(vs.n || "Friend") + "</b> 🐻 " + kfmt(vs.b) + " " + esc(vs.g || "") + '</p><p class="res">' + (bal === vs.b ? "Dead heat 🤝" : bal > vs.b ? "🐂 Bulls win! You beat them." : "🐻 " + esc(vs.n || "They") + " wins this one.") + "</p></div>" : "") +
+      (practice ? "" : '<div class="br-acts"><button class="br-btn" id="brShare" type="button">Share result</button><button class="br-btn ghost" id="brChal" type="button">🐻 Challenge a friend</button></div><p class="br-copied" id="brCopied" role="status"></p>' +
+        '<div class="br-nick"><label for="brNick">Your name on the leaderboard</label><div class="row"><input id="brNick" maxlength="24" autocomplete="nickname" placeholder="Nickname" value="' + esc(nick()) + '"><button class="br-btn ghost" id="brNickSave" type="button">Save</button></div></div>' +
+        '<h2 class="br-h2">Today\'s top traders</h2><ol class="br-lb" id="brLb"><li class="muted">Loading…</li></ol><p class="br-next">Next Daily Charge in <b id="brCount">--:--:--</b></p>') +
+      '<div class="br-acts"><button class="br-btn ghost" id="brAgain" type="button">' + (practice ? "Another practice round" : "Practice round") + '</button><button class="br-btn ghost" id="brHome" type="button">All modes</button></div>',
+      "end");
+    // replay the climb
+    var st = steps || [], k = 0;
+    world.set([{ id: "me", bal: START, i: 0, me: true }]);
+    (function step() { if (!document.getElementById("brRankT")) return; if (k < st.length) { world.candle(st[k][0], st[k][1], st[k][2]); world.set([{ id: "me", bal: st[k][2], i: st[k][0], me: true }]); k++; setTimeout(step, reduced() ? 0 : 380); } else { world.set([{ id: "me", bal: bal, i: 7, me: true }]); if (bal >= 66000) world.cheer("me", true); } })();
+    if (!already && !practice && bal >= 58000) SFX.top();
     $("#brAgain").addEventListener("click", function () { daily(true); });
-    $("#brHome").addEventListener("click", home);
+    $("#brHome").addEventListener("click", home); $("#brHome2").addEventListener("click", home);
     if (practice) return;
     $("#brShare").addEventListener("click", function () { ev("br-share"); share(shareText(bal, grid), "Result copied. Paste it anywhere.", $("#brCopied")); });
     $("#brChal").addEventListener("click", function () { ev("br-challenge"); share("🐂 vs 🐻 Can you beat my Bull Run? I got " + kfmt(bal) + " " + grid.join("") + "\n" + challengeUrl(bal, grid), "Challenge link copied. Send it to a friend.", $("#brCopied")); });
@@ -437,12 +497,13 @@
   }
 
   // ---------- live rooms: Bulls vs Bears (1v1) and Stampede (group) ----------
-  // Supabase Realtime: everyone in the room joins channel "bullrun-CODE". Presence lists the players;
-  // broadcast messages run the game. The host (room creator, or the longest-connected player if they leave)
-  // starts the game, sends each question and decides when to reveal. Everyone works out the scores
-  // from the answers everyone sends, so there's no server code.
+  // Supabase Realtime: channel "bullrun-CODE". Presence lists the players; broadcast messages run the game.
+  // The host (room creator, or the longest-connected player if they leave) starts the game, sends each
+  // question and decides when to reveal. Everyone works out scores from the answers everyone sends.
+  // In the lobby ("the pen") taps and emotes are broadcast too, so you see each other's bulls move.
   var room = null, SB = null;
-  var MODES = { bvb: ["Bulls vs Bears", "🐂🆚🐻", "Live 1v1. Same questions, one candle between you."], stampede: ["Stampede", "🏁", "Live group race. Everyone charges up the same mountain."] };
+  var MODES = { bvb: ["Bulls vs Bears", "🐂🆚🐻", "Live 1v1 duel"], stampede: ["Stampede", "🏁", "Live group race"] };
+  var EMOTES = ["🔥", "📈", "📉", "😂", "🐂", "💎"];
   function loadSB() {
     if (window.supabase && window.supabase.createClient) return Promise.resolve();
     return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
@@ -451,37 +512,43 @@
   function code4() { var A = "ABCDEFGHJKMNPQRSTUVWXYZ", s = ""; for (var i = 0; i < 4; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
   function roomUrl(c) { return location.origin + "/bullrun?room=" + c; }
   function createRoom(mode) { var c = code4(); try { history.replaceState(null, "", "/bullrun?room=" + c); } catch (e) {} ev("br-room-create-" + mode); joinRoom(c, mode, true); }
-  function simple(html) { playing(false); root.innerHTML = '<section class="br-room">' + html + "</section>"; window.scrollTo(0, 0); }
+  function note(title, body, acts) { frame("pen", '<a class="br-back" href="/bullrun">← Bull Run</a><span class="br-n"></span>' + muteBtn(), '<h2 class="br-h1">' + title + "</h2>" + (body ? '<p class="br-sub">' + body + "</p>" : "") + (acts || ""), "note"); }
 
   function askNick(cb) {
-    simple('<p class="k">Live room</p><h1 class="br-h1">Pick your trader name</h1><p class="lead">This is what everyone in the room sees.</p><form class="br-in" id="brNickF" autocomplete="off"><div class="br-field"><input id="brNickI" maxlength="24" placeholder="Nickname" autocomplete="nickname"></div><button class="br-btn" type="submit">Join</button></form><p class="br-alt"><button type="button" class="linkish" id="brBack">Back</button></p>');
-    $("#brNickI").focus();
+    note("Pick your trader name", "This is what everyone in the room sees.", '<form class="br-in" id="brNickF" autocomplete="off"><div class="br-field"><input id="brNickI" maxlength="24" placeholder="Nickname" autocomplete="nickname"></div><button class="br-btn" type="submit">Join</button></form>');
+    world.pen([{ id: "x", nick: "", me: true }]);
+    setTimeout(function () { try { $("#brNickI").focus(); } catch (e) {} }, 100);
     $("#brNickF").addEventListener("submit", function (e) { e.preventDefault(); var v = $("#brNickI").value.trim().slice(0, 24); if (!v) return; setNick(v); cb(); });
-    $("#brBack").addEventListener("click", function () { try { history.replaceState(null, "", "/bullrun"); } catch (e) {} home(); });
   }
 
   function joinRoom(code, mode, isHost) {
     if (!nick()) return askNick(function () { joinRoom(code, mode, isHost); });
-    if (!CFG.url) { simple("<p>Live rooms are unavailable right now.</p>"); return; }
-    simple('<p class="k">Room ' + esc(code) + '</p><h1 class="br-h1">Connecting…</h1><p class="lead">Finding the herd.</p>');
+    if (!CFG.url) { note("Live rooms are unavailable right now."); return; }
+    note("Finding the herd…", "Room " + esc(code));
     try { history.replaceState(null, "", "/bullrun?room=" + code); } catch (e) {}
     Promise.all([loadSB(), loadBank()]).then(function () {
       SB = SB || window.supabase.createClient(CFG.url, CFG.key, { auth: { persistSession: false, autoRefreshToken: false } });
       if (room) leaveRoom(true);
       var me = myId();
-      room = { code: code, mode: mode || null, me: me, host: !!isHost, hostId: null, players: {}, order: [], scores: {}, last: {}, phase: "lobby", Q: null, i: -1, seed: 0, at: Date.now(), timers: [] };
+      room = { code: code, mode: mode || null, me: me, host: !!isHost, hostId: null, players: {}, order: [], scores: {}, last: {}, phase: "lobby", Q: null, i: -1, seed: 0, at: Date.now(), timers: [], px: .2 + Math.random() * .6, py: .3 + Math.random() * .16 };
       var ch = SB.channel("bullrun-" + code, { config: { broadcast: { self: true }, presence: { key: me } } });
       room.ch = ch;
       ch.on("presence", { event: "sync" }, onPresence);
       ch.on("broadcast", { event: "m" }, function (m) { try { onMsg(m.payload || {}); } catch (e) { console.error(e); } });
       ch.subscribe(function (st) {
-        if (st === "SUBSCRIBED") { ch.track({ nick: nick(), at: room.at, host: room.host, mode: room.mode }); ev("br-room-join"); lobby(); }
-        else if ((st === "CHANNEL_ERROR" || st === "TIMED_OUT") && room && room.phase === "lobby" && !room.ok) roomError();
+        if (st === "SUBSCRIBED") { trackMe(); ev("br-room-join"); }
+        else if ((st === "CHANNEL_ERROR" || st === "TIMED_OUT") && room && !room.ok) roomError();
       });
       setTimeout(function () { if (room && !room.ok) roomError(); }, 9000);
     }).catch(roomError);
   }
-  function roomError() { simple('<h1 class="br-h1">Couldn\'t reach the room</h1><p class="lead">Check your connection and try again.</p><div class="br-acts"><button class="br-btn" id="brRetry" type="button">Try again</button><button class="br-btn ghost" id="brBack" type="button">All modes</button></div>'); var c = room && room.code; leaveRoom(true); $("#brRetry").addEventListener("click", function () { if (c) joinRoom(c); else home(); }); $("#brBack").addEventListener("click", function () { try { history.replaceState(null, "", "/bullrun"); } catch (e) {} home(); }); }
+  function trackMe() { if (room) room.ch.track({ nick: nick(), at: room.at, host: room.host, mode: room.mode, x: room.px, y: room.py }); }
+  function roomError() {
+    var c = room && room.code; leaveRoom(true);
+    note("Couldn't reach the room", "Check your connection and try again.", '<div class="br-acts"><button class="br-btn" id="brRetry" type="button">Try again</button><button class="br-btn ghost" id="brBack2" type="button">All modes</button></div>');
+    $("#brRetry").addEventListener("click", function () { if (c) joinRoom(c); else home(); });
+    $("#brBack2").addEventListener("click", function () { try { history.replaceState(null, "", "/bullrun"); } catch (e) {} home(); });
+  }
   function leaveRoom(quiet) {
     if (!room) return;
     room.timers.forEach(clearTimeout); clearInterval(room.cd);
@@ -501,121 +568,138 @@
     var h = room.order.filter(function (k) { return P[k].host; })[0] || room.order[0];
     var was = room.hostId === room.me; room.hostId = h;
     room.mode = room.mode || (P[h] && P[h].mode) || "stampede";
-    var amHost = h === room.me;
-    if (amHost && !was && room.phase !== "lobby" && room.phase !== "end") resumeAsHost();
-    if (room.phase === "lobby") lobby(); else paintRoom();
+    if (h === room.me && !was && room.phase !== "lobby" && room.phase !== "end") resumeAsHost();
+    if (room.phase === "lobby") { if (!$("#brPen")) lobby(); else paintLobby(); } else paintRoom();
   }
   function active() { var ids = room.order.slice(); return room.mode === "bvb" ? ids.slice(0, 2) : ids.slice(0, 20); }
   function isPlayer(id) { return active().indexOf(id) > -1; }
   function nickOf(id) { return id === room.me ? nick() : (room.players[id] || {}).nick || (room.scores[id] || {}).nick || "Trader"; }
+  function iconOf(id) { if (room.mode !== "bvb") return "🐂"; var k = room.order.indexOf(id); return k === 0 ? "🐂" : k === 1 ? "🐻" : "👀"; }
 
-  // ----- lobby -----
+  // ----- the pen (lobby) -----
   function lobby() {
     if (!room) return; room.phase = "lobby";
-    var M = MODES[room.mode] || MODES.stampede, amHost = room.hostId === room.me, ids = room.order, need = 2, full = room.mode === "bvb" && ids.length > 2;
-    playing(false);
-    root.innerHTML = '<section class="br-room br-lobby">' +
-      '<p class="k">' + M[1] + " " + M[0] + "</p>" +
-      '<h1 class="br-h1">Room <span class="br-code">' + esc(room.code) + "</span></h1>" +
-      '<p class="lead">' + M[2] + "</p>" +
-      '<div class="br-invite"><input readonly value="' + esc(roomUrl(room.code)) + '" aria-label="Invite link"><button class="br-btn" id="brInv" type="button">Copy invite link</button></div><p class="br-copied" id="brCopied" role="status"></p>' +
-      '<h2 class="br-h2">Players (' + ids.length + (room.mode === "bvb" ? "/2" : "") + ")</h2>" +
-      '<ul class="br-players">' + ids.map(function (id, k) { var p = room.players[id]; return '<li class="' + (id === room.me ? "me" : "") + (room.mode === "bvb" && k > 1 ? " spec" : "") + '"><span class="av">' + (room.mode === "bvb" ? (k === 0 ? "🐂" : k === 1 ? "🐻" : "👀") : "🐂") + "</span><b>" + esc(p.nick) + "</b>" + (id === room.hostId ? '<span class="tag">host</span>' : "") + (id === room.me ? '<span class="tag you">you</span>' : "") + (room.mode === "bvb" && k > 1 ? '<span class="tag">watching</span>' : "") + "</li>"; }).join("") + "</ul>" +
-      (amHost ? '<button class="br-btn big" id="brGo" type="button"' + (ids.length < need ? " disabled" : "") + ">" + (ids.length < need ? "Waiting for players…" : "Start the run 🔔") + "</button>" : '<p class="br-wait">Waiting for <b>' + esc(nickOf(room.hostId)) + "</b> to start…</p>") +
-      (full && !isPlayer(room.me) ? '<p class="br-wait">This duel is full. You can watch.</p>' : "") +
-      '<p class="br-alt"><button type="button" class="linkish" id="brLeave">Leave room</button></p></section>';
-    $("#brInv").addEventListener("click", function () { var t = "🐂 Join my Bull Run " + M[0] + " room: " + roomUrl(room.code); share(t, "Invite copied. Send it to your friends or Discord.", $("#brCopied")); });
+    var M = MODES[room.mode] || MODES.stampede;
+    frame("pen", '<button type="button" class="br-ic" id="brLeave" aria-label="Leave room">✕</button><span class="br-n">' + M[1] + " " + M[0] + '</span><span class="br-code" id="brPen">' + esc(room.code) + "</span>" + muteBtn(),
+      '<p class="br-hint">👆 Tap anywhere to walk your bull. Send an emote:</p>' +
+      '<div class="br-emotes">' + EMOTES.map(function (e) { return '<button type="button" class="br-emo" data-e="' + e + '">' + e + "</button>"; }).join("") + "</div>" +
+      '<div class="br-lobby-row"><span id="brCount2"></span><button class="br-btn ghost sm" id="brInv" type="button">🔗 Invite</button></div>' +
+      '<div id="brGoBox"></div><p class="br-copied" id="brCopied" role="status"></p>', "lobby");
+    world.onTap(function (x, y) {
+      if (!room || room.phase !== "lobby") return;
+      x = Math.max(.08, Math.min(.92, x)); y = Math.max(.27, Math.min(.5, y));
+      room.px = x; room.py = y; send({ t: "mv", id: room.me, x: x, y: y }); clearTimeout(room.tk); room.tk = setTimeout(trackMe, 400);
+    });
     $("#brLeave").addEventListener("click", function () { leaveRoom(); home(); });
-    if (amHost && $("#brGo")) $("#brGo").addEventListener("click", function () { if (room.order.length < 2) return; startGame(); });
+    $("#brInv").addEventListener("click", function () { share("🐂 Join my Bull Run " + M[0] + " room: " + roomUrl(room.code), "Invite link copied. Send it to friends or your Discord.", $("#brCopied")); });
+    root.querySelectorAll(".br-emo").forEach(function (b) { b.addEventListener("click", function () { send({ t: "emo", id: room.me, e: b.dataset.e }); }); });
+    paintLobby();
+  }
+  function paintLobby() {
+    if (!room || !world) return;
+    var ids = room.order, amHost = room.hostId === room.me;
+    world.pen(ids.map(function (id) { var p = room.players[id] || {}; return { id: id, nick: p.nick, me: id === room.me, icon: iconOf(id), x: id === room.me ? room.px : p.x, y: id === room.me ? room.py : p.y }; }));
+    var c = $("#brCount2"); if (c) c.textContent = ids.length + (room.mode === "bvb" ? "/2" : "") + " in the pen" + (room.mode === "bvb" && ids.length > 2 ? " (extra players watch)" : "");
+    var g = $("#brGoBox"); if (!g) return;
+    g.innerHTML = amHost ? '<button class="br-btn big" id="brGo" type="button"' + (ids.length < 2 ? " disabled" : "") + ">" + (ids.length < 2 ? "Waiting for another player…" : "Ring the bell 🔔") + "</button>" : '<p class="br-wait">Waiting for <b>' + esc(nickOf(room.hostId)) + "</b> to ring the bell…</p>";
+    if (amHost && $("#brGo")) $("#brGo").addEventListener("click", function () { if (room.order.length >= 2) startGame(); });
   }
 
   // ----- host controls -----
-  function startGame() { var seed = Math.floor(Math.random() * 1e9); send({ t: "start", seed: seed, mode: room.mode }); later(function () { sendQ(0); }, 3200); }
+  function startGame() { var seed = Math.floor(Math.random() * 1e9); send({ t: "start", seed: seed, mode: room.mode }); later(function () { sendQ(0); }, 3600); }
   function sendQ(i) {
     send({ t: "q", i: i, seed: room.seed, mode: room.mode });
     var q = room.Q[i], lim = (TIME[q.kind] + (q.kind === "chart" ? 1.5 : .5)) * 1000 + 1200;
     room.qDeadline = setTimeout(function () { if (room && room.i === i && room.phase === "q") reveal(i); }, lim); room.timers.push(room.qDeadline);
   }
   function reveal(i) { if (!room || room.revealed === i) return; room.revealed = i; clearTimeout(room.qDeadline); send({ t: "rev", i: i }); later(function () { if (i < 6) sendQ(i + 1); else send({ t: "end" }); }, 6000); }
-  function checkAll(i) { if (room.hostId !== room.me || room.phase !== "q" || room.i !== i) return; var ids = active(), done = ids.every(function (id) { return (room.last[id] || {}).i === i; }); if (done) later(function () { reveal(i); }, 700); }
+  function checkAll(i) { if (room.hostId !== room.me || room.phase !== "q" || room.i !== i) return; if (active().every(function (id) { return (room.last[id] || {}).i === i; })) later(function () { reveal(i); }, 700); }
   function resumeAsHost() { if (room.phase === "q") later(function () { reveal(room.i); }, 4000); else if (room.phase === "rev") later(function () { if (room.i < 6) sendQ(room.i + 1); else send({ t: "end" }); }, 4000); }
 
   // ----- everyone -----
   function ensure(id) { if (!room.scores[id]) room.scores[id] = { bal: START, grid: [], i: 0, nick: nickOf(id) }; return room.scores[id]; }
+  function setQ(seed, mode) { room.seed = seed; room.mode = mode || room.mode; room.Q = plan(seed, true); room.Q.forEach(function (q) { q.seed = seed; }); }
   function onMsg(p) {
     if (!room) return;
-    if (p.t === "start") { room.seed = p.seed; room.mode = p.mode || room.mode; room.Q = plan(p.seed, true); room.Q.forEach(function (q) { q.seed = p.seed; }); room.scores = {}; room.last = {}; room.i = -1; room.revealed = -1; room.phase = "go"; active().forEach(ensure); getReady(); }
-    else if (p.t === "q") {
-      if (room.seed !== p.seed || !room.Q) { room.seed = p.seed; room.mode = p.mode || room.mode; room.Q = plan(p.seed, true); room.Q.forEach(function (q) { q.seed = p.seed; }); room.scores = room.scores || {}; }
-      room.i = p.i; room.phase = "q"; active().forEach(ensure); showQ(p.i);
+    if (p.t === "mv") { if (room.phase === "lobby" && world) world.walk(p.id, p.x, p.y, true); if (p.id !== room.me && room.players[p.id]) { room.players[p.id].x = p.x; room.players[p.id].y = p.y; } }
+    else if (p.t === "emo") { if (world && world.emote) world.emote(p.id, p.e); if (p.id === room.me) SFX.tick(); }
+    else if (p.t === "start") { setQ(p.seed, p.mode); room.scores = {}; room.last = {}; room.i = -1; room.revealed = -1; room.mine = []; room.phase = "go"; active().forEach(ensure); getReady(); }
+    else if (p.t === "q") { if (room.seed !== p.seed || !room.Q) { setQ(p.seed, p.mode); room.mine = room.mine || []; } room.i = p.i; room.phase = "q"; active().forEach(ensure); showQ(p.i); }
+    else if (p.t === "a") {
+      var s = ensure(p.id), prev = s.bal; s.bal = p.bal; s.grid = (p.g || "").match(/❌|🟡|✅|⚡|🎯/g) || []; s.i = p.i + 1; s.nick = p.n || s.nick; room.last[p.id] = { i: p.i, tier: p.tier };
+      if (p.id !== room.me && world) { if (room.mode === "bvb") { var side = active().indexOf(p.id); if (p.tier === "miss") world.duelHit(side); else world.duelHop(side); } else if (p.tier === "miss") world.swipe(p.id); }
+      paintRoom(); updateWait(); checkAll(p.i);
     }
-    else if (p.t === "a") { var s = ensure(p.id); s.bal = p.bal; s.grid = (p.g || "").match(/❌|🟡|✅|⚡|🎯/g) || []; s.i = p.i + 1; s.nick = p.n || s.nick; room.last[p.id] = { i: p.i, tier: p.tier }; paintRoom(); updateWait(); checkAll(p.i); }
     else if (p.t === "rev") { room.phase = "rev"; if (room.myOpen === p.i) { if (cancelAsk) cancelAsk(); answer(p.i, "miss", "Out of time. " + (room.Q[p.i].why || "")); } showStand(p.i); }
     else if (p.t === "end") { room.phase = "end"; podium(); }
     else if (p.t === "lobby") { room.phase = "lobby"; room.scores = {}; room.Q = null; lobby(); }
   }
-  function getReady() {
-    playShell(); $("#brN").textContent = "Get ready"; $("#brLvl").textContent = MODES[room.mode][1] + " " + MODES[room.mode][0];
+  function playFrame() {
+    var bvb = room.mode === "bvb";
+    frame(bvb ? "duel" : "climb", hud("Get ready"), qDeck(), "play" + (bvb ? " duel" : "")); wireQ();
     $("#brQuit").addEventListener("click", function () { if (confirmLeave()) { leaveRoom(); home(); } });
-    $("#brHelpBtn").hidden = true;
-    scene = Scene($("#brScene"), room.mode === "bvb" ? "tug" : "herd"); paintRoom();
-    var n = 3; $("#brQ").textContent = "The bell rings in 3…"; SFX.tick();
+    if (room.mine && room.mine.length && !bvb) world.resetCandles(room.mine);
+    paintRoom();
+  }
+  function getReady() {
+    playFrame(); $("#brLvl").textContent = MODES[room.mode][1] + " " + MODES[room.mode][0]; $("#brHelpBtn").hidden = true;
+    var n = 3; $("#brQ").textContent = "The bell rings in 3…"; $("#brBody").innerHTML = '<p class="br-sub">' + active().length + " traders in this run. Same questions, same clock. Go!</p>"; SFX.tick();
     clearInterval(room.cd); room.cd = setInterval(function () { n--; if (n > 0) { $("#brQ").textContent = "The bell rings in " + n + "…"; SFX.tick(); } else { clearInterval(room.cd); $("#brQ").textContent = "🔔"; SFX.bell(); } }, 1000);
-    $("#brNext").addEventListener("click", function () { $("#brSheet").hidden = true; });
   }
   function showQ(i) {
-    if (!$("#brBody") || !scene) getReady();
-    clearInterval(room.cd); $("#brSheet").hidden = true; $("#brHelpBtn").hidden = false;
-    $("#brN").textContent = (i + 1) + " / 7"; window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!$("#brBody") || !world || !$("#brQwrap")) playFrame();
+    clearInterval(room.cd); clearRes(); $("#brHelpBtn").hidden = false; $("#brDeck").scrollTop = 0;
+    $("#brN").textContent = (i + 1) + " / 7";
     var mine = ensure(room.me); setBal(mine.bal);
-    if (!isPlayer(room.me)) { $("#brQ").textContent = "You're watching this one."; $("#brBody").innerHTML = '<p class="br-wait">The duel is full, so you\'re a spectator. Join the next room!</p>'; return; }
+    if (!isPlayer(room.me)) { $("#brQ").textContent = "You're watching this one."; $("#brBody").innerHTML = '<p class="br-wait">The duel is full, so you\'re a spectator. Start your own room after!</p>'; return; }
     room.myOpen = i;
     cur = ask(room.Q[i], function (tier, why) { answer(i, tier, why); });
   }
   function answer(i, tier, why) {
     if (room.myOpen !== i) return; room.myOpen = -1;
-    var s = ensure(room.me), d = STEP[tier] * (room.Q[i].l === 4 ? 2 : 1);
+    var s = ensure(room.me), d = STEP[tier] * (room.Q[i].l === 4 ? 2 : 1), from = s.bal;
     s.bal += d; s.grid.push(EMO[tier]); s.i = i + 1;
-    setBal(s.bal, d); react(tier, room.me);
+    setBal(s.bal, d);
+    if (room.mode === "bvb") { var side = active().indexOf(room.me); (SFX[tier] || SFX.ok)(); if (tier === "miss") { world.duelHit(side); buzz([60, 40, 60]); } else { world.duelHop(side); buzz(20); } }
+    else { room.mine = room.mine || []; room.mine.push([i + 1, from, s.bal]); world.candle(i + 1, from, s.bal); paintRoom(); react(tier, room.me); }
     send({ t: "a", id: room.me, n: nick(), i: i, tier: tier, bal: s.bal, g: s.grid.join("") });
-    sheet(tier, d, why, null); updateWait();
+    result(tier, d, why, null); updateWait();
   }
   function updateWait() {
-    if (!room || room.phase !== "q" || !$("#brStand") || $("#brSheet").hidden) return;
+    if (!room || room.phase !== "q" || !$("#brStand") || $("#brRes").hidden) return;
     var ids = active(), done = ids.filter(function (id) { return (room.last[id] || {}).i === room.i; }).length;
     $("#brStand").innerHTML = '<p class="br-wait">⏳ ' + done + " of " + ids.length + " answered…</p>";
   }
   function standings() { return active().map(function (id) { var s = ensure(id); return { id: id, nick: nickOf(id), bal: s.bal, grid: s.grid, i: s.i, me: id === room.me }; }).sort(function (a, b) { return b.bal - a.bal; }); }
   function paintRoom() {
-    if (!room || !scene || !$("#brScene")) return;
-    var L = standings();
+    if (!room || !world || !$("#brWorld") || room.phase === "lobby") return;
     if (room.mode === "bvb") {
       var ids = active(), a = ensure(ids[0]), b = ids[1] ? ensure(ids[1]) : { bal: START };
-      scene.tug({ nick: ids[0] === room.me ? "You" : nickOf(ids[0]), bal: a.bal }, { nick: ids[1] ? (ids[1] === room.me ? "You" : nickOf(ids[1])) : "…", bal: b.bal });
-    } else scene.set(L.map(function (p) { return { id: p.id, nick: p.nick, bal: p.bal, i: Math.max(0, p.i), me: p.me }; }));
+      if (world.duel) world.duel({ nick: ids[0] === room.me ? "You" : nickOf(ids[0]), bal: a.bal }, { nick: ids[1] ? (ids[1] === room.me ? "You" : nickOf(ids[1])) : "…", bal: b.bal });
+    } else world.set(standings().map(function (p) { return { id: p.id, nick: p.nick, bal: p.bal, i: Math.max(0, p.i), me: p.me }; }));
   }
   function showStand(i) {
     paintRoom();
-    if ($("#brSheet").hidden) { $("#brTier").innerHTML = "<b>Round " + (i + 1) + " results</b>"; $("#brWhy").textContent = ""; $("#brNext").hidden = true; $("#brSheet").hidden = false; }
-    var L = standings();
-    var tierOf = function (id) { var l = room.last[id]; return l && l.i === i ? EMO[l.tier] : "💤"; };
-    $("#brStand").innerHTML = '<ol class="br-standings">' + L.map(function (p, k) { return '<li class="' + (p.me ? "me" : "") + '"><span class="p">' + (["🥇", "🥈", "🥉"][k] || k + 1 + ".") + '</span><span class="n">' + esc(p.me ? "You" : p.nick) + '</span><span class="t">' + tierOf(p.id) + '</span><span class="b">' + kfmt(p.bal) + "</span></li>"; }).join("") + "</ol>" +
+    if (!$("#brRes")) return;
+    if ($("#brRes").hidden) { $("#brTier").innerHTML = "<b>Round " + (i + 1) + " results</b>"; $("#brWhy").textContent = ""; $("#brNext").hidden = true; $("#brRes").hidden = false; $("#brDeck").classList.add("done"); }
+    var L = standings(), tierOf = function (id) { var l = room.last[id]; return l && l.i === i ? EMO[l.tier] : "💤"; };
+    $("#brStand").innerHTML = '<ol class="br-standings">' + L.map(function (p, k) { return '<li class="' + (p.me ? "me" : "") + '"><span class="p">' + (["🥇", "🥈", "🥉"][k] || k + 1 + ".") + '</span><span class="n">' + iconOf(p.id) + " " + esc(p.me ? "You" : p.nick) + '</span><span class="t">' + tierOf(p.id) + '</span><span class="b">' + kfmt(p.bal) + "</span></li>"; }).join("") + "</ol>" +
       '<p class="br-wait" id="brCd">' + (i < 6 ? "Next question in 6…" : "Final results in 6…") + "</p>";
     var n = 6; clearInterval(room.cd); room.cd = setInterval(function () { n--; var el = document.getElementById("brCd"); if (!el || n <= 0) return clearInterval(room.cd); el.textContent = (i < 6 ? "Next question in " : "Final results in ") + n + "…"; }, 1000);
+    setTimeout(function () { var dk = $("#brDeck"); if (dk) dk.scrollTo({ top: dk.scrollHeight, behavior: "smooth" }); }, 60);
   }
   function podium() {
-    if (cancelAsk) cancelAsk(); clearInterval(room.cd); playing(false);
+    if (cancelAsk) cancelAsk(); clearInterval(room.cd);
     var L = standings(), me = L.filter(function (p) { return p.me; })[0], pos = L.indexOf(me) + 1, amHost = room.hostId === room.me, bvb = room.mode === "bvb";
-    var head = bvb ? (L.length > 1 && L[0].bal === L[1].bal ? "Dead heat 🤝" : (active()[0] === L[0].id ? "🐂 Bulls win!" : "🐻 Bears win!")) : "🏁 Stampede results";
-    root.innerHTML = '<section class="br-end br-pod">' +
-      '<div class="br-scene" id="brEndScene"></div>' +
-      '<p class="k">' + MODES[room.mode][1] + " " + MODES[room.mode][0] + " · Room " + esc(room.code) + "</p>" +
-      '<h1 class="br-h1">' + head + "</h1>" +
-      (me ? '<p class="br-rank-t">' + (bvb ? (pos === 1 && L[0].bal !== (L[1] || {}).bal ? "You won the duel" : pos === 2 ? "You lost this one" : "Even") : "You finished " + ordinal(pos) + " of " + L.length) + " with <b>" + kfmt(me.bal) + "</b> " + rank(me.bal)[1] + "</p>" : "") +
-      '<ol class="br-podium">' + L.slice(0, 20).map(function (p, k) { var r = rank(p.bal); return '<li class="' + (p.me ? "me" : "") + '"><span class="p">' + (["🥇", "🥈", "🥉"][k] || k + 1 + ".") + '</span><span class="n">' + esc(p.me ? "You" : p.nick) + " " + r[1] + '</span><span class="b">' + kfmt(p.bal) + '</span><span class="gr">' + p.grid.join("") + "</span></li>"; }).join("") + "</ol>" +
-      '<div class="br-acts">' + (amHost ? '<button class="br-btn" id="brRe" type="button">Rematch 🔁</button>' : '<p class="br-wait">Waiting for the host to start a rematch…</p>') + '<button class="br-btn ghost" id="brShareR" type="button">Share</button><button class="br-btn ghost" id="brLeave" type="button">Leave</button></div><p class="br-copied" id="brCopied" role="status"></p></section>';
-    window.scrollTo(0, 0);
-    scene = Scene($("#brEndScene"), bvb ? "tug" : "herd"); paintRoom(); if (me && pos === 1) { SFX.top(); scene.cheer(room.me, true); }
+    var tie = L.length > 1 && L[0].bal === L[1].bal;
+    var head = bvb ? (tie ? "Dead heat 🤝" : (active()[0] === L[0].id ? "🐂 Bulls win!" : "🐻 Bears win!")) : "🏁 " + esc(L[0] ? (L[0].me ? "You" : L[0].nick) : "") + " wins the Stampede!";
+    frame(bvb ? "duel" : "climb", '<button type="button" class="br-ic" id="brLeave" aria-label="Leave room">✕</button><span class="br-n">' + MODES[room.mode][1] + " Room " + esc(room.code) + "</span>" + (me ? '<span class="br-bal">' + kfmt(me.bal) + "</span>" : "") + muteBtn(),
+      '<h2 class="br-h1">' + head + "</h2>" +
+      (me ? '<p class="br-rank-t">' + (bvb ? (tie ? "Even" : pos === 1 ? "You won the duel" : "You lost this one") : "You finished " + ordinal(pos) + " of " + L.length) + " · " + rank(me.bal)[1] + " " + rank(me.bal)[2] + "</p>" : "") +
+      '<ol class="br-podium">' + L.slice(0, 20).map(function (p, k) { return '<li class="' + (p.me ? "me" : "") + '"><span class="p">' + (["🥇", "🥈", "🥉"][k] || k + 1 + ".") + '</span><span class="n">' + iconOf(p.id) + " " + esc(p.me ? "You" : p.nick) + " " + rank(p.bal)[1] + '</span><span class="b">' + kfmt(p.bal) + '</span><span class="gr">' + p.grid.join("") + "</span></li>"; }).join("") + "</ol>" +
+      '<div class="br-acts">' + (amHost ? '<button class="br-btn" id="brRe" type="button">Back to the pen 🔁</button>' : '<p class="br-wait">Waiting for the host to call a rematch…</p>') + '<button class="br-btn ghost" id="brShareR" type="button">Share</button></div><p class="br-copied" id="brCopied" role="status"></p>', "end");
+    if (room.mine && room.mine.length && !bvb) world.resetCandles(room.mine);
+    paintRoom(); if (me && pos === 1 && !tie) { SFX.top(); if (bvb) world.duelHop(active().indexOf(room.me)); else world.cheer(room.me, true); }
     if (amHost) $("#brRe").addEventListener("click", function () { send({ t: "lobby" }); });
     $("#brLeave").addEventListener("click", function () { leaveRoom(); home(); });
     $("#brShareR").addEventListener("click", function () { share("🐂 Bull Run " + MODES[room.mode][0] + ": I finished " + ordinal(pos) + " of " + L.length + " with " + kfmt(me ? me.bal : START) + " " + (me ? me.grid.join("") : "") + "\nPlay: bxtrades.com/bullrun", "Copied. Paste it anywhere.", $("#brCopied")); });

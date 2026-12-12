@@ -226,7 +226,10 @@ Lessons can have extra click-the-chart exercises in a `drills` list in `data/cou
 
 Boris felt Candle Clash was too much like gambling, so Bull Run is a skill-based game inspired by Krillion. It lives at `/bullrun` (the old `/floor` prototype address redirects there) and isn't in the top bar yet.
 
-**The world:** a candlestick mountain. Your 🐂 bull climbs left to right through 7 questions, and its height is your account balance (it starts at $50k, the dashed line). A 🐻 bear runs in and swipes on wrong answers. Drawn as SVG in `Scene()` in `bullrun.js` (emoji bull, flipped to face right).
+**The world (full screen):** `World()` in `bullrun.js` draws a full-screen world behind everything, with a card ("the deck") floating at the bottom for questions and menus. The site's top bar, tab bar and footer are hidden on this page (`body.br-app`); the game has its own slim top bar.
+- **climb:** a tall mountain world. Your 🐂's height is your balance, and each answer builds a green or red candle under it, so you draw your own chart. The camera follows you up, the sky goes from meadow to clouds to stars, and dashed rank flags (Calf $50k, Bull $58k, Summit $66k, Raging Bull $76k) mark the way. A 🐻 runs in and swipes on wrong answers.
+- **duel:** a full-screen standoff, with the bull on the left, the bear on the right and a giant candle between them that tips towards the leader.
+- **pen:** the room lobby, a fenced paddock. Everyone's bull wanders. Tap to walk yours there (broadcast `mv`) and send emotes (`emo`) that pop above your bull for everyone.
 
 **Modes**
 - 🐂 **Daily Charge**: solo, 7 questions a day (UK date), the same for everyone: 🟢 easy mc → 🟢 easy chart → 🔵 number → 🔵 "name one" (even days) or mc → ⚫ hard chart → ⚫ mc or number → 💀 boss (double stakes). Leaderboard in Supabase `floor_scores` via `floor_submit()` (see `_build/bullrun.sql`), sharing players and nicknames with Candle Clash. "Challenge a friend" makes an async link (`/bullrun?vs=...`).
