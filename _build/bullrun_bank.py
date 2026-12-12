@@ -547,3 +547,135 @@ MC_GENERAL += [
     (2, "True or false: Apple was the first US company worth $1 trillion.", TF, "True. It got there in August 2018.", "truefalse"),
     (2, "True or false: with leverage you can lose more than you put in.", TF, "True on some products, like futures. Many UK retail CFD accounts have protection that stops your balance going below zero.", "truefalse"),
 ]
+
+# ---- batch 3 (Dec 2026): more everyday knowledge, no trading needed ----
+MC_GENERAL += [
+    # currencies around the world
+    (1, "What's the currency of the United States?", ["US dollar", "Euro", "Pound", "Peso"], "The US dollar is also the world's most traded currency.", "general"),
+    (1, "What's the currency of India?", ["Rupee", "Yen", "Rand", "Won"], "The Indian rupee.", "general"),
+    (1, "What's the currency of Mexico?", ["Peso", "Real", "Dollar", "Euro"], "Several Latin American countries use pesos.", "general"),
+    (1, "What's the currency of Canada?", ["Canadian dollar", "Pound", "Euro", "Peso"], "Traders nickname it the 'loonie', after the bird on the $1 coin.", "general"),
+    (1, "Australia's currency is the...", ["Australian dollar", "Pound", "Rand", "Rupee"], "Traders call it the 'Aussie'.", "general"),
+    (1, "Which symbol is the euro?", ["€", "£", "$", "¥"], "£ is the pound, $ the dollar, ¥ the yen.", "general"),
+    (1, "Which symbol is the British pound?", ["£", "€", "$", "¥"], "The £ comes from 'L' for libra, a Roman pound weight.", "general"),
+    (2, "What's the currency of Brazil?", ["Real", "Peso", "Escudo", "Dollar"], "The Brazilian real, launched in 1994.", "general"),
+    (2, "What's the currency of South Africa?", ["Rand", "Naira", "Shilling", "Dollar"], "Named after the Witwatersrand, where gold was found. Naira is Nigeria.", "general"),
+    (2, "What's the currency of China?", ["Yuan (renminbi)", "Yen", "Won", "Baht"], "Yen is Japan, won is Korea, baht is Thailand.", "general"),
+    (2, "What's the currency of Switzerland?", ["Swiss franc", "Euro", "Krone", "Pound"], "Switzerland is surrounded by euro countries but kept the franc.", "general"),
+    (2, "Which country uses the won?", ["South Korea", "Vietnam", "Thailand", "Japan"], "Vietnam uses the dong, Thailand the baht.", "general"),
+    (2, "Which country's currency is the krona?", ["Sweden", "Norway", "Denmark", "Finland"], "Norway and Denmark spell theirs 'krone'. Finland uses the euro.", "general"),
+
+    # everyday maths
+    (1, "A £50 item is half price. What do you pay?", ["£25", "£50", "£10", "£5"], "Half of £50 is £25.", "money"),
+    (1, "You pay for a £13 item with a £20 note. How much change?", ["£7", "£3", "£13", "£33"], "£20 − £13 = £7.", "money"),
+    (1, "What's 10% of £250?", ["£25", "£2.50", "£10", "£50"], "To find 10%, divide by 10.", "money"),
+    (1, "A £3 coffee every weekday for 4 weeks costs...", ["£60", "£12", "£84", "£20"], "5 days × 4 weeks = 20 coffees × £3.", "money"),
+    (1, "You save £10 a week for a year. How much is that?", ["£520", "£120", "£365", "£1,000"], "52 weeks × £10.", "money"),
+    (1, "How many pence are in a pound?", ["100", "10", "1,000", "12"], "Since 1971, anyway. See the next level for before that.", "money"),
+    (2, "What's 15% of £80?", ["£12", "£8", "£15", "£1.20"], "10% is £8, 5% is £4, together £12.", "money"),
+    (2, "A £40 game goes up to £50. By what %?", ["25%", "10%", "20%", "50%"], "It went up £10, and £10 is a quarter of £40.", "money"),
+    (2, "A £50 shirt drops to £40. By what %?", ["20%", "10%", "25%", "40%"], "It dropped £10, and £10 is a fifth of £50.", "money"),
+    (2, "Which is the cheapest per can?", ["6 cans for £3", "4 cans for £2.40", "2 cans for £1.20", "10 cans for £6"], "50p a can. All the others work out at 60p.", "money"),
+    (2, "£1,000 earns 5% interest a year. How much interest in the first year?", ["£50", "£5", "£500", "£105"], "5% of £1,000 is £50.", "money"),
+    (2, "Rent is £800 a month. How much is that a year?", ["£9,600", "£8,000", "£960", "£12,000"], "£800 × 12 months.", "money"),
+    (3, "Before 1971, how many pennies were in a British pound?", ["240", "100", "12", "20"], "12 pennies made a shilling, and 20 shillings made a pound.", "money"),
+
+    # money words
+    (1, "What's a loan?", ["Money you borrow and pay back", "Money you're given for free", "A type of savings", "A tax"], "Usually you pay back a bit extra as interest.", "money"),
+    (1, "What does 'debt' mean?", ["Money you owe", "Money you've saved", "Money you've earned", "Money you gave away"], "Debt is what's left to pay back.", "money"),
+    (1, "What's a salary?", ["Fixed pay for a job, usually paid monthly", "A tip", "A one-off bonus", "A loan"], "Hourly pay is called a wage.", "money"),
+    (1, "What does insurance do?", ["Pays out if something goes wrong, in return for a regular fee", "Grows your savings", "Lends you money", "Lowers your tax"], "Car, home, travel, phone: you pay a little so a disaster costs you less.", "money"),
+    (1, "Which is a common sign of a money scam?", ["A promise of big guaranteed returns, fast", "A clear list of the risks", "A company that's properly regulated", "Being told to take your time"], "If it sounds too good to be true, it usually is.", "money"),
+    (1, "An 'investment' that guarantees to double your money in a week is most likely...", ["A scam", "A great deal", "A savings account", "A government bond"], "Real investments never guarantee returns like that.", "money"),
+    (2, "What's a direct debit?", ["A regular automatic payment from your bank account", "A one-off card payment", "A loan", "A cash withdrawal"], "Handy for bills, but check them now and then.", "money"),
+    (2, "What's an overdraft?", ["Borrowing by going below £0 in your current account", "A savings bonus", "A tax refund", "A cash machine fee"], "Often one of the most expensive ways to borrow.", "money"),
+    (2, "What's income tax?", ["Tax taken from the money you earn", "Tax on things you buy", "Tax on your house", "Tax on savings only"], "In the UK, most people pay it through PAYE, straight from their pay.", "money"),
+    (2, "In the UK, VAT is a tax on...", ["Things you buy", "Your salary", "Your house", "Only cars"], "Value Added Tax. The standard rate is added to most prices.", "money"),
+
+    # brands and business people
+    (1, "Which company is famous for the Big Mac?", ["McDonald's", "Burger King", "KFC", "Subway"], "Burger King's big one is the Whopper.", "brands"),
+    (1, "Which company's logo is an apple with a bite taken out?", ["Apple", "Android", "Samsung", "Microsoft"], "One of the most famous logos in the world.", "brands"),
+    (1, "Which company makes Galaxy phones?", ["Samsung", "Apple", "Google", "Nokia"], "Google makes the Pixel, Apple the iPhone.", "brands"),
+    (1, "Which company runs Prime delivery?", ["Amazon", "eBay", "Netflix", "Royal Mail"], "Prime also includes Amazon's video streaming.", "brands"),
+    (1, "Which company makes the Switch games console?", ["Nintendo", "Sony", "Microsoft", "Sega"], "Nintendo is also behind Mario and Pokémon games.", "brands"),
+    (1, "BMW is a car brand from...", ["Germany", "Italy", "Japan", "Sweden"], "Bayerische Motoren Werke: Bavarian Motor Works.", "brands"),
+    (1, "Ferrari is a car brand from...", ["Italy", "France", "Germany", "Spain"], "Based in Maranello, northern Italy.", "brands"),
+    (1, "Coca-Cola's biggest rival is usually said to be...", ["Pepsi", "Fanta", "Sprite", "Lucozade"], "Fanta and Sprite are both Coca-Cola brands.", "brands"),
+    (2, "Which company owns Sprite and Fanta?", ["Coca-Cola", "PepsiCo", "Nestlé", "Red Bull"], "Pepsi's lemon-lime rival is 7 Up in many countries.", "brands"),
+    (2, "Which company makes Android?", ["Google", "Apple", "Samsung", "Microsoft"], "Samsung phones run Android, but Google makes it.", "brands"),
+    (2, "Who founded Google?", ["Larry Page and Sergey Brin", "Bill Gates and Paul Allen", "Steve Jobs and Steve Wozniak", "Jeff Bezos and Elon Musk"], "They started it as Stanford students in 1998.", "brands"),
+    (2, "Who founded Amazon?", ["Jeff Bezos", "Elon Musk", "Bill Gates", "Larry Page"], "In 1994, from a garage near Seattle.", "brands"),
+    (2, "Who founded the Virgin group (Virgin Atlantic, Virgin Media)?", ["Richard Branson", "Alan Sugar", "James Dyson", "Elon Musk"], "It started as a record shop and label in the 1970s.", "brands"),
+    (2, "James Dyson is famous for inventing...", ["A bagless vacuum cleaner", "The smartphone", "The electric car", "The cash machine"], "It took him over 5,000 prototypes.", "brands"),
+    (2, "On the TV show Dragons' Den, the dragons...", ["Invest their own money in people's businesses", "Lend money on behalf of a bank", "Judge cooking", "Buy houses"], "Usually in return for a share of the business.", "brands"),
+    (3, "The world's first cash machine opened in 1967 in...", ["London", "New York", "Tokyo", "Paris"], "At a Barclays branch in Enfield, north London.", "history"),
+
+    # how the economy works
+    (1, "Lots of people want something and there isn't much of it. The price usually...", ["Goes up", "Goes down", "Stays the same", "Drops to zero"], "Supply and demand: scarce and popular means pricier.", "general"),
+    (1, "A shop has loads of stock nobody wants. Prices usually...", ["Go down", "Go up", "Stay the same", "Double"], "That's what a sale is.", "general"),
+    (1, "What does 'import' mean?", ["Buying goods from another country", "Selling goods abroad", "Making goods at home", "Taxing goods"], "Imports come in, exports go out.", "general"),
+    (1, "What does 'export' mean?", ["Selling goods to another country", "Buying goods from abroad", "Making goods at home", "Storing goods"], "Exports go out, imports come in.", "general"),
+    (1, "What does 'profit' mean for a business?", ["Money left over after paying all its costs", "All the money coming in", "Money it borrowed", "Money paid in tax"], "Money in minus money out.", "general"),
+    (1, "A business spends more than it brings in. It's making a...", ["Loss", "Profit", "Dividend", "Bonus"], "Costs bigger than sales = loss.", "general"),
+    (1, "What's a startup?", ["A new, young company", "The first trade of the day", "A type of loan", "A pension"], "Many tech giants were startups in a garage once.", "general"),
+    (1, "What does CEO stand for?", ["Chief executive officer", "Company earnings officer", "Central economic office", "Chief equity owner"], "The person running the company day to day.", "general"),
+    (1, "What's a shareholder?", ["Someone who owns shares in a company", "The company's boss", "A bank", "A customer"], "Own one share and you're a shareholder.", "general"),
+    (1, "What happens when the stock market's opening bell rings?", ["Trading for the day begins", "Prices reset to zero", "Dividends are paid", "The exchange closes"], "There's a closing bell at the end of the day too.", "general"),
+    (2, "What's 'unemployment'?", ["People who want a job but can't find one", "People who've retired", "People in school", "People on holiday"], "The unemployment rate is one of the big numbers markets watch.", "news"),
+    (2, "A monopoly is when...", ["One company controls a whole market", "Two companies merge", "The government sets prices", "A board game is sold"], "With no rivals, prices tend to go up.", "general"),
+    (2, "What's a company's revenue?", ["All the money coming in from sales", "Money left after costs", "Money it owes", "Tax it pays"], "Revenue minus costs = profit.", "general"),
+    (2, "What's an index fund?", ["A fund that buys every company in an index, like the S&P 500", "A savings account", "A single share", "A type of loan"], "A cheap, simple way to own a slice of the whole market.", "markets"),
+    (2, "Why do many people invest for the long term?", ["Markets have tended to rise over long periods", "Prices never fall", "Returns are guaranteed", "There's no risk"], "Tended to, not guaranteed to, and with plenty of drops along the way.", "general"),
+    (2, "'Time in the market beats timing the market' means...", ["Staying invested usually beats trying to guess the perfect moment", "Trade every hour", "Only buy at the open", "Sell at night"], "Missing just a handful of the best days can hurt returns a lot.", "psychology"),
+    (1, "Greed and fear are said to be the two big emotions in...", ["Trading and investing", "Cooking", "Gardening", "Sleeping"], "Greed makes people chase, fear makes them panic-sell.", "psychology"),
+
+    # films, games and fun facts
+    (1, "In Monopoly, how much do you collect for passing GO?", ["£200", "£100", "£500", "£50"], "On the classic UK board, anyway.", "general"),
+    (1, "In Monopoly, what do you build before a hotel?", ["Houses", "Stations", "Banks", "Shops"], "Four houses, then you can swap up to a hotel.", "general"),
+    (2, "What's the most expensive property on the UK Monopoly board?", ["Mayfair", "Park Lane", "Bond Street", "Oxford Street"], "Park Lane is the other dark blue, and a bit cheaper.", "general"),
+    (2, "In which film does Michael Douglas say 'Greed is good'?", ["Wall Street", "The Big Short", "Margin Call", "Trading Places"], "He plays Gordon Gekko in the 1987 film.", "general"),
+    (3, "In the film Trading Places (1983), the big final trade is in...", ["Orange juice futures", "Gold", "Pork bellies", "Oil"], "Frozen concentrated orange juice, on the trading floor in New York.", "general"),
+
+    # true or false
+    (1, "True or false: the Bank of England sets UK interest rates.", TF, "True. Its Monetary Policy Committee votes on them.", "truefalse"),
+    (1, "True or false: there are 100 pence in a pound.", TF, "True. Since decimalisation in 1971.", "truefalse"),
+    (1, "True or false: share prices can go down as well as up.", TF, "True. That's why every investment ad warns you.", "truefalse"),
+    (1, "True or false: Japan uses the yuan.", FT, "False. Japan uses the yen. China uses the yuan.", "truefalse"),
+    (1, "True or false: savings accounts usually pay you interest.", TF, "True. The bank pays you for keeping your money there.", "truefalse"),
+    (1, "True or false: IKEA is a German company.", FT, "False. It's Swedish.", "truefalse"),
+    (1, "True or false: Nintendo is a Japanese company.", TF, "True. It started out making playing cards in 1889.", "truefalse"),
+    (1, "True or false: a 'bull' expects prices to fall.", FT, "False. Bulls expect prices to rise.", "truefalse"),
+    (1, "True or false: a loss means you got back less than you paid.", TF, "True. Sold for less than you bought.", "truefalse"),
+    (2, "True or false: the Wall Street Crash happened in 1929.", TF, "True. October 1929.", "truefalse"),
+    (2, "True or false: a recession means the economy is growing fast.", FT, "False. A recession means the economy is shrinking.", "truefalse"),
+    (2, "True or false: Google's parent company is called Alphabet.", TF, "True. Since 2015.", "truefalse"),
+    (2, "True or false: VAT is added to most things you buy in the UK.", TF, "True. Though some things, like most food, are zero-rated.", "truefalse"),
+    (2, "True or false: if inflation is 3% and your savings earn 1%, your money buys more each year.", FT, "False. Prices rise faster than your savings grow, so it buys less.", "truefalse"),
+]
+
+# ---- re-levelled (Dec 2026) ----
+# Easy (level 1) is for things anyone can answer without trading. Trading words move up to medium,
+# and crypto (a bit niche for most people) moves up to hard. Older Daily Charges keep their old levels.
+_TO_MEDIUM = [
+    "What does a green (bullish) candle mean?", "What does a red (bearish) candle mean?", "What do the thin lines (wicks) on a candle show?",
+    "What's a stop loss for?", "What's a take profit order for?", "Going 'long' means you make money when price...", "Going 'short' means you make money when price...",
+    "An uptrend is made of...", "A downtrend is made of...", "Price keeps bouncing up from the same level. That level is called...",
+    "Price keeps turning down from the same level. That level is called...", "What's the 'spread'?",
+    "Which order buys or sells straight away at the best price available?", "Which order only fills at your price or better?",
+    "'Timeframe' on a chart means...", "A doji candle has...", "'Revenge trading' means...", "What is a 'pip' in forex?",
+    "In EUR/USD, which is the 'base' currency?", "A 'gap' on a chart is...", "What does 'liquidity' mean in markets?",
+    "Which of these is NOT a candlestick pattern?", "What does 'risk to reward' compare?", "A hammer candle has...", "A shooting star candle has...",
+    "Which chart shows open, high, low and close for each period?", "What's a 'breakout'?",
+    "In trading slang, 'paper hands' means...", "True or false: a red candle means the price went up.",
+]
+_TO_HARD = [
+    "What's the maximum supply of Bitcoin?", "What does 'HODL' mean in crypto slang?", "Who created Bitcoin, using a made-up name?",
+    "Ethereum's own coin is called...", "Crypto runs on a technology called...", "What's a crypto 'wallet' for?", "Dogecoin's mascot is which dog breed?",
+    "A crypto 'whale' is...", "Someone online asks for your wallet's seed phrase. You should...", "What's a 'seed phrase'?", "What's a 'stablecoin'?",
+    "Which of these is a stablecoin?", "What does 'mining' Bitcoin mean?", "What's an 'altcoin'?", "What's an NFT?", "In crypto slang, 'FUD' stands for...",
+    "What's a 'rug pull'?", "'Not your keys, not your coins' means...", "'DeFi' is short for...", "Which crypto was started as a joke in 2013?",
+    "True or false: crypto can be traded at weekends.", "True or false: you should give your seed phrase to support staff if they ask.",
+    "True or false: Bitcoin has a limited supply.", "True or false: Dogecoin started as a joke.",
+]
+RELEVEL = dict([(q, 2) for q in _TO_MEDIUM] + [(q, 3) for q in _TO_HARD])
+RETAG = {"Which of these is a cryptocurrency?": "general"}

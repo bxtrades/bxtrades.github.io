@@ -12,7 +12,7 @@ Writes:
 import hashlib, json, os, random, re, shutil, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import charts, drillgen as d  # noqa: E402
-from bullrun_bank import MC, MC_GENERAL, MC_GENERAL_FROM_DAY, NAME, NUM, NUMFACT  # noqa: E402
+from bullrun_bank import MC, MC_GENERAL, MC_GENERAL_FROM_DAY, NAME, NUM, NUMFACT, RELEVEL, RETAG  # noqa: E402
 import shell  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -78,9 +78,18 @@ def build_charts():
 
 
 def build_bank(counts):
-    mc = [{"l": l, "q": q, "o": o, "why": w, "tag": t} for (l, q, o, w, t) in MC]
     # "d" = the first Daily Charge number a question can appear in (older days keep the same 7 questions)
-    mc += [{"l": l, "q": q, "o": o, "why": w, "tag": t, "d": MC_GENERAL_FROM_DAY} for (l, q, o, w, t) in MC_GENERAL]
+    # "w" = the level it had before being re-levelled; Daily Charges before day "d" still use it
+    mc = []
+    for (l, q, o, w, t) in MC:
+        r = {"l": RELEVEL.get(q, l), "q": q, "o": o, "why": w, "tag": RETAG.get(q, t)}
+        if r["l"] != l:
+            r["w"], r["wd"] = l, MC_GENERAL_FROM_DAY
+        mc.append(r)
+    mc += [{"l": RELEVEL.get(q, l), "q": q, "o": o, "why": w, "tag": RETAG.get(q, t), "d": MC_GENERAL_FROM_DAY} for (l, q, o, w, t) in MC_GENERAL]
+    missing = set(RELEVEL) | set(RETAG)
+    missing -= {r["q"] for r in mc}
+    assert not missing, missing
     nm = []
     for (l, q, ans, why) in NAME:
         A = []
@@ -99,8 +108,8 @@ def build_page():
     main = '''<main class="br" id="br" aria-live="polite">
   <noscript><p>Bull Run needs JavaScript turned on.</p></noscript>
 </main>'''
-    head = '<link rel="stylesheet" href="/bullrun.css?v=10">\n  <link rel="preload" href="/data/bullrun/bank.json?v=5" as="fetch" crossorigin>'
-    scripts = '<script src="/clash-config.js"></script>\n  <script src="/bullrun.js?v=14" defer></script>'
+    head = '<link rel="stylesheet" href="/bullrun.css?v=11">\n  <link rel="preload" href="/data/bullrun/bank.json?v=6" as="fetch" crossorigin>'
+    scripts = '<script src="/clash-config.js"></script>\n  <script src="/bullrun.js?v=15" defer></script>'
     html = shell.page("/bullrun", "Bull Run: the daily trading game | BXTrades",
                       "Charge up the market and dodge the bears. 7 trading questions a day, a 60-second Blitz, plus live 1v1 duels and group races. Free, no sign-up.",
                       main, current="", crumbs=[("Home", "/"), ("Bull Run", "/bullrun")], head_extra=head, scripts=scripts, body_class="subpage br-page")
