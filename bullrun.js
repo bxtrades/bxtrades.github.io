@@ -988,7 +988,7 @@
     if (cancelAsk) cancelAsk(); clearInterval(room.cd);
     var L = standings(), me = L.filter(function (p) { return p.me; })[0], pos = L.indexOf(me) + 1, amHost = room.hostId === room.me, bvb = room.mode === "bvb";
     var tie = L.length > 1 && L[0].bal === L[1].bal;
-    var head = bvb ? (tie ? "Dead heat 🤝" : (active()[0] === L[0].id ? "🐂 Bulls win!" : "🐻 Bears win!")) : (room.mode === "blitz" ? "⚡ " : "🏁 ") + esc(L[0] ? (L[0].me ? "You" : L[0].nick) : "") + " wins the " + MODES[room.mode][0] + "!";
+    var head = bvb ? (tie ? "Dead heat 🤝" : (active()[0] === L[0].id ? "🐂 Bulls win!" : "🐻 Bears win!")) : (room.mode === "blitz" ? "⚡ " : "🏁 ") + (L[0] && L[0].me ? "You win" : esc(L[0] ? L[0].nick : "") + " wins") + " the " + MODES[room.mode][0] + "!";
     frame(bvb ? "duel" : "climb", '<button type="button" class="br-ic" id="brLeave" aria-label="Leave room">✕</button><span class="br-n">' + MODES[room.mode][1] + " Room " + esc(room.code) + "</span>" + (me ? '<span class="br-bal">' + kfmt(me.bal) + "</span>" : "") + muteBtn(),
       '<h2 class="br-h1">' + head + "</h2>" +
       (me ? '<p class="br-rank-t">' + (bvb ? (tie ? "Even" : pos === 1 ? "You won the duel" : "You lost this one") : "You finished " + ordinal(pos) + " of " + L.length) + " · " + rank(me.bal)[1] + " " + rank(me.bal)[2] + "</p>" : "") +
