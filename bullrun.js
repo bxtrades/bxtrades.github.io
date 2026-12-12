@@ -467,7 +467,7 @@
     if (world && world.destroy) world.destroy();
     if (deckClass !== "home" && typeof stopList === "function") stopList();
     root.innerHTML = '<div class="br-world" id="brWorld"></div><header class="br-top">' + top + "</header>" + (over ? '<div class="br-over">' + over + "</div>" : "") + '<section class="br-deck ' + (deckClass || "") + '" id="brDeck"><div class="br-deck-in">' + deck + "</div></section>";
-    world = World($("#brWorld"), mode, { full: deckClass === "home", theatre: /\bplay\b/.test(deckClass || ""), mid: deckClass === "lobby" });
+    world = World($("#brWorld"), mode, { full: deckClass === "home" || deckClass === "end", theatre: /\bplay\b/.test(deckClass || ""), mid: deckClass === "lobby" });
     if (deckClass === "lobby") { var ov = root.querySelector(".br-over"); if (ov) ov.classList.add("room"); }
     var mb = $("#brMute"); if (mb) mb.addEventListener("click", function () { muted = !muted; mb.textContent = muted ? "🔇" : "🔊"; try { localStorage.setItem("bxt-br-mute", muted ? "1" : "0"); } catch (e) {} });
     return world;
