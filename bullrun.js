@@ -16,7 +16,7 @@
   var TIME = { mc: 25, name: 25, chart: 30, num: 40 };
   // Krillion-style rarity names for "name one" answers
   var RARE = { 1: { k: "herd", e: "🐑", n: "Herd pick" }, 2: { k: "lone", e: "🐂", n: "Lone Bull" }, 3: { k: "uni", e: "🦄", n: "Unicorn" }, diamond: { k: "dia", e: "💎", n: "Diamond: almost nobody said that" } };
-  var RANKS = [[0, "🐻", "Mauled"], [46000, "🌱", "Greenhorn"], [50000, "🐂", "Calf"], [58000, "🐃", "Bull"], [66000, "🏔️", "Summit"], [76000, "👑", "Raging Bull"]];
+  var RANKS = [[0, "🐻", "Mauled"], [46000, "🌱", "Greenhorn"], [50000, "🐂", "Calf"], [58000, "🐃", "Bull"], [66000, "🏔️", "Summit"], [76000, "👑", "Raging Bull"], [100000, "☁️", "Cloud Nine"], [130000, "🚀", "Liftoff"], [180000, "🌙", "To the Moon"], [260000, "🪐", "Deep Space"]];
   var CFG = window.CLASH_CFG || {};
 
   // ---------- helpers ----------
@@ -145,7 +145,9 @@
       (mode === "duel" ? '<div class="bw-duel"><div class="dl-side l"><span class="dl-e">🐂</span><b class="dl-n"></b><span class="dl-b"></span></div><div class="dl-mid"><span class="dl-axis"></span><span class="dl-wick"></span><span class="dl-c"></span><p class="dl-t">Even</p></div><div class="dl-side r"><span class="dl-e">🐻</span><b class="dl-n"></b><span class="dl-b"></span></div></div>' : "") + "</div>";
     var bw = el.firstChild, cam = bw.querySelector(".bw-cam"), skyEl = bw.querySelector(".bw-sky"), back = bw.querySelector(".bw-back"), actors = bw.querySelector(".bw-actors"), candles = bw.querySelector(".bw-candles"), fx = bw.querySelector(".bw-fx"), bear = bw.querySelector(".bw-bear");
     var vw = 0, vh = 0, Hw = 0, uw = 0, side = 0, th = false, bulls = {}, focusId = null, mine = [], wander = null, tapCb = null;
+    var hi = HI, lo = LO;
     function yOf(b) {
+      var LO = lo, HI = hi;
       b = Math.max(LO, Math.min(HI, b));
       var y0 = Hw - vh * (side ? .14 : th ? .31 : .46), yS = Hw - vh * (side ? .4 : th ? .5 : .7), yT = vh * (th ? .36 : .22);
       return b <= START ? y0 + (yS - y0) * (b - LO) / (START - LO) : yS + (yT - yS) * (b - START) / (HI - START);
@@ -153,7 +155,7 @@
     function xOf(i) { return Math.max(56, uw * (.13 + .74 * i / 7)); }
     function size() {
       vw = bw.clientWidth || window.innerWidth; vh = bw.clientHeight || window.innerHeight; th = vw >= 900 && !!opts.theatre; side = vw >= 900 && !opts.full && !th && !opts.mid ? 470 : 0; uw = vw - side; bw.style.setProperty("--side", side + "px");
-      Hw = mode === "climb" ? Math.max(vh * 2.6, 1500) : vh;
+      Hw = mode === "climb" ? Math.max(vh * 2.6, 1500) * (hi > HI ? 1 + Math.log(hi / HI) / Math.LN2 * .7 : 1) : vh;
       cam.style.height = Hw + "px"; skyEl.style.backgroundSize = "100% " + Hw + "px"; if (mode !== "climb") { skyEl.style.backgroundPosition = "0 0"; back.style.display = "none"; }
       if (mode === "climb") { drawMtn(); drawFlags(); redrawCandles(); } else if (mode === "pen") drawRange();
       Object.keys(bulls).forEach(function (id) { place(id, true); });
@@ -193,8 +195,15 @@
       var far = ridge(r, -20, vw + 20, top + 10, top + 30, 12, 26), near = ridge(r, -20, vw + 20, top + 50, top + 40, 9, 22);
       svg.innerHTML = '<path class="far" d="' + poly(far, "L" + (vw + 20) + "," + bot + "L-20," + bot + "Z") + '"/><path class="mid" d="' + poly(near, "L" + (vw + 20) + "," + bot + "L-20," + bot + "Z") + '"/>';
     }
+    // someone's above $90k (Blitz, long rooms): raise the sky instead of pinning them to the ceiling
+    function stretch(b) {
+      var nh = hi, nl = lo;
+      if (b > hi * .96) { nh = STEPS.filter(function (x) { return x > b * 1.08; })[0] || Math.ceil(b * 1.5 / 1e5) * 1e5; }
+      if (b < lo + 1500) nl = Math.max(0, Math.floor((b - 8000) / 5000) * 5000);
+      if (nh !== hi || nl !== lo) { hi = nh; lo = nl; size(); }
+    }
     function drawFlags() {
-      bw.querySelector(".bw-flags").innerHTML = FLAGS.map(function (f) { return '<div class="bw-flag" style="top:' + yOf(f[0]) + "px;right:" + side + 'px"><span>' + f[1] + " " + f[2] + " · " + kfmt(f[0]) + "</span></div>"; }).join("") + "";
+      bw.querySelector(".bw-flags").innerHTML = FLAGS.concat(SKY).filter(function (f) { return f[0] <= hi; }).map(function (f) { return '<div class="bw-flag" style="top:' + yOf(f[0]) + "px;right:" + side + 'px"><span>' + f[1] + " " + f[2] + " · " + kfmt(f[0]) + "</span></div>"; }).join("") + "";
     }
     // your own candles: one per answer, from your old balance to your new one
     function redrawCandles() {
@@ -237,6 +246,7 @@
           seen[p.id] = 1;
           var g = bulls[p.id];
           if (!g) { g = bulls[p.id] = { el: actor(p.id, p), i: 0, bal: START }; place(p.id, true); }
+          if (mode === "climb") stretch(p.bal);
           g.i = p.i; g.bal = p.bal; g.jit = list.length > 1 ? ((k % 5) - 2) * Math.min(18, uw * .035) : 0;
           if (p.me) focusId = p.id;
           if (!p.me && list.length > 1) g.el.querySelector(".bw-tag").textContent = p.nick || "";
@@ -304,6 +314,8 @@
     return api;
   }
   var LO = 34000, HI = 90000;
+  var STEPS = [140000, 200000, 300000, 450000, 700000, 1000000];
+  var SKY = [[100000, "☁️", "Cloud Nine"], [130000, "🚀", "Liftoff"], [180000, "🌙", "To the Moon"], [260000, "🪐", "Deep Space"], [400000, "🌌", "Galaxy Brain"]];
 
   // "Name one" matching: exact, then forgiving (plurals, filler words, small typos), like Krillion
   var FILLER = /\b(the|a|an|of|and|indicator|indicators|index|pattern|patterns|candle|candlestick|chart|futures|future|contract|currency|pair|bank|central|session|open|stock|inc|corp|company|coin|token)\b/g;
@@ -636,9 +648,27 @@
   // Solo, or in a room where everyone gets the same questions in the same order and races the same clock.
   var BLITZ = 60, bz = null;
   function blitzStop() { if (bz) { clearInterval(bz.t); clearTimeout(bz.nx); document.removeEventListener("keydown", bz.key); bz = null; } }
-  function blitzQs(seed, diff) {
-    var r = rng(seed >>> 0 || 7), by = [1, 2, 3, 4].map(function (l) { var L = BANK.mc.filter(function (q) { return q.l === l && (diff === "easy" ? l <= 2 : diff === "hard" ? l >= 2 : true); }), p = perm(L.length, Math.floor(r() * 1e9)); return p.map(function (i) { return L[i]; }); }), out = [];
-    function take(l, n) { while (n-- > 0 && by[l].length) out.push(by[l].shift()); }
+  // questions you've seen recently in solo Blitz (kept on this device), so each run serves fresh ones first
+  var SEEN_MAX = 450;
+  function seenList() { try { return JSON.parse(localStorage.getItem("bxt-br-seen") || "[]"); } catch (e) { return []; } }
+  function markSeen(q) { try { var L = seenList(), h = hash(q.q); if (L.indexOf(h) > -1) L.splice(L.indexOf(h), 1); L.push(h); if (L.length > SEEN_MAX) L = L.slice(-SEEN_MAX); localStorage.setItem("bxt-br-seen", JSON.stringify(L)); } catch (e) {} }
+  function blitzQs(seed, diff, fresh) {
+    var seen = {}; if (fresh) seenList().forEach(function (h, k) { seen[h] = k + 1; });
+    var r = rng(seed >>> 0 || 7), by = [1, 2, 3, 4].map(function (l) {
+      var L = BANK.mc.filter(function (q) { return q.l === l && (diff === "easy" ? l <= 2 : diff === "hard" ? l >= 2 : true); }), p = perm(L.length, Math.floor(r() * 1e9)), out = p.map(function (i) { return L[i]; });
+      // never-seen first (in random order), then the ones you saw longest ago
+      return fresh ? out.map(function (q, k) { return [seen[hash(q.q)] || 0, k, q]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; }) : out;
+    }), out = [];
+    // fresh mode: if a level has run out of questions you haven't seen, borrow an unseen one from the nearest level
+    function unseen(l) { return by[l] && by[l].length && !seen[hash(by[l][0].q)]; }
+    function take(l, n) {
+      while (n-- > 0) {
+        var use = l;
+        if (fresh && !unseen(l)) { var near = [l - 1, l + 1, l - 2, l + 2, l - 3, l + 3].filter(function (x) { return x >= 0 && x <= 3 && unseen(x); })[0]; if (near != null) use = near; }
+        if (!by[use].length) { if (!by[l].length) return; use = l; }
+        out.push(by[use].shift());
+      }
+    }
     take(0, 4); take(1, 7);
     while (by[1].length || by[2].length || by[3].length) { take(1, 1); take(2, 2); take(3, 1); }
     take(0, 99);
@@ -652,7 +682,7 @@
   function runBlitz(seed, inRoom) {
     loadBank().then(function () {
       var dur = inRoom && room.set ? room.set.secs || BLITZ : BLITZ;
-      var Q = blitzQs(seed, inRoom && room.set ? room.set.diff : ""), k = 0, bal = START, streak = 0, best = 0, right = 0, wrong = 0, steps = [], end = Date.now() + dur * 1000, lastS = 99, lock = false;
+      var Q = blitzQs(seed, inRoom && room.set ? room.set.diff : "", !inRoom), k = 0, bal = START, streak = 0, best = 0, right = 0, wrong = 0, steps = [], end = Date.now() + dur * 1000, lastS = 99, lock = false;
       if (inRoom) { playFrame(); $("#brQwrap").outerHTML = blitzDeck(); var rs = $("#brRes"); if (rs) rs.remove(); room.phase = "blitz"; room.mine = []; }
       else {
         frame("climb", hud("⚡ " + BLITZ + "s"), blitzDeck(), "play blitz");
@@ -672,7 +702,7 @@
       }
       function show() {
         if (!bz) return; lock = false;
-        var q = Q[k % Q.length]; k++;
+        var q = Q[k % Q.length]; k++; if (!inRoom) markSeen(q);
         $("#brLvl").textContent = LV[q.l]; $("#brLvl").className = "br-lvl l" + q.l;
         $("#brQ").textContent = q.q;
         var opts = q.o.slice(), r = rng(hash(q.q + seed)); for (var i = opts.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = opts[i]; opts[i] = opts[j]; opts[j] = t; }
