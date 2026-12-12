@@ -128,7 +128,7 @@
       var y0 = Hw - vh * .46, yS = Hw - vh * .7, yT = vh * .2;
       return b <= START ? y0 + (yS - y0) * (b - LO) / (START - LO) : yS + (yT - yS) * (b - START) / (HI - START);
     }
-    function xOf(i) { return vw * (.12 + .76 * i / 7); }
+    function xOf(i) { return Math.max(56, vw * (.15 + .72 * i / 7)); }
     function size() {
       vw = bw.clientWidth || window.innerWidth; vh = bw.clientHeight || window.innerHeight;
       Hw = mode === "climb" ? Math.max(vh * 2.6, 1500) : vh;
