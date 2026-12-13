@@ -530,3 +530,6 @@ body.br-app .topbar,body.br-app .tabbar,body.br-app footer,body.br-app .site-ft,
 .br-wager .br-o{justify-content:flex-start;font-weight:700}
 .br-wager .br-o:last-child{background:linear-gradient(135deg,color-mix(in srgb,#ff8a00 18%,var(--paper)),color-mix(in srgb,#ff3d6e 14%,var(--paper)))}
 @media (prefers-reduced-motion:reduce){.br *,.br *::before,.br *::after{animation:none!important;transition:none!important}}
+
+/* reconnecting pill */
+.br-net{position:fixed;z-index:60;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#1b1b1b;color:#fff;font:700 .85rem var(--sans);padding:.45rem .9rem;border-radius:999px;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);animation:brPulse 1s infinite alternate}

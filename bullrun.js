@@ -856,8 +856,9 @@
     var me = room.hostId === room.me && room.pub;
     if (!me) { if (annCh) { try { annCh.untrack(); SB.removeChannel(annCh); } catch (e) {} annCh = null; } return; }
     var meta = { code: room.code, mode: room.mode, n: room.order.length, host: nick(), status: room.phase === "lobby" ? "waiting" : "playing", at: room.at };
-    if (!annCh) { annCh = SB.channel("bullrun-lobby", { config: { presence: { key: "room-" + room.code } } }); annCh.subscribe(function (st) { if (st === "SUBSCRIBED") annCh.track(meta); }); }
-    else annCh.track(meta);
+    var js = JSON.stringify(meta); if (annCh && annCh.js === js) return;
+    if (!annCh) { annCh = SB.channel("bullrun-lobby", { config: { presence: { key: "room-" + room.code } } }); annCh.js = js; annCh.subscribe(function (st) { if (st === "SUBSCRIBED" && annCh) annCh.track(JSON.parse(annCh.js)); }); }
+    else { annCh.js = js; clearTimeout(annCh.t); annCh.t = setTimeout(function () { if (annCh) annCh.track(JSON.parse(annCh.js)); }, 1500); }
   }
   function note(title, body, acts) { frame("pen", '<a class="br-back" href="/bullrun">← Bull Run</a><span class="br-n"></span>' + muteBtn(), '<h2 class="br-h1">' + title + "</h2>" + (body ? '<p class="br-sub">' + body + "</p>" : "") + (acts || ""), "note"); }
 
@@ -868,7 +869,7 @@
     $("#brNickF").addEventListener("submit", function (e) { e.preventDefault(); var v = $("#brNickI").value.trim().slice(0, 24); if (!v) return; setNick(v); cb(); });
   }
 
-  function joinRoom(code, mode, isHost, pub) {
+  function joinRoom(code, mode, isHost, pub, tries) {
     stopList();
     if (!nick()) return askNick(function () { joinRoom(code, mode, isHost, pub); });
     if (!CFG.url) { note("Live rooms are unavailable right now."); return; }
@@ -877,30 +878,53 @@
     Promise.all([loadSB(), loadBank()]).then(function () {
       SB = SB || window.supabase.createClient(CFG.url, CFG.key, { auth: { persistSession: false, autoRefreshToken: false } });
       if (room) leaveRoom(true);
-      var me = myId();
-      room = { code: code, mode: mode || null, pub: !!pub, me: me, host: !!isHost, hostId: null, players: {}, order: [], scores: {}, last: {}, phase: "lobby", set: defSet(), Q: null, i: -1, seed: 0, at: Date.now(), timers: [], px: .2 + Math.random() * .6, py: .3 + Math.random() * .16 };
+      var me = myId(), mem = roomMem(code);
+      if (isHost) mem = { host: 1, at: Date.now() }; else if (!mem) mem = { host: 0, at: Date.now() };
+      roomMem(code, mem);
+      room = { code: code, mode: mode || mem.mode || null, pub: pub != null ? !!pub : !!mem.pub, me: me, host: !!mem.host, hostId: null, players: {}, order: [], scores: {}, last: {}, phase: "lobby", set: mem.set || defSet(), Q: null, i: -1, seed: 0, at: mem.at, timers: [], px: .2 + Math.random() * .6, py: .3 + Math.random() * .16 };
       var ch = SB.channel("bullrun-" + code, { config: { broadcast: { self: true }, presence: { key: me } } });
       room.ch = ch;
       ch.on("presence", { event: "sync" }, onPresence);
       ch.on("broadcast", { event: "m" }, function (m) { try { onMsg(m.payload || {}); } catch (e) { console.error(e); } });
+      var R = room;
       ch.subscribe(function (st) {
-        if (st === "SUBSCRIBED") { trackMe(); ev("br-room-join"); }
-        else if ((st === "CHANNEL_ERROR" || st === "TIMED_OUT") && room && !room.ok) roomError();
+        if (room !== R) return;
+        if (st === "SUBSCRIBED") { R.live = true; clearTimeout(R.rj); netNote(false); trackMe(true); if (!R.joinedOnce) { R.joinedOnce = true; ev("br-room-join"); } }
+        else if (st === "CHANNEL_ERROR" || st === "TIMED_OUT" || st === "CLOSED") {
+          R.live = false;
+          if (!R.ok) return;               // first join: the timer below handles it
+          netNote(true);                   // supabase-js reconnects by itself; if it's still down after 12s, rejoin from scratch
+          clearTimeout(R.rj); R.rj = setTimeout(function () { if (room === R && !R.live) rejoin(); }, 12000);
+        }
       });
-      setTimeout(function () { if (room && !room.ok) roomError(); }, 9000);
+      // first join: give slow phone networks 15s, then one silent retry before showing an error
+      setTimeout(function () { if (room === R && !R.ok) { if (!tries) { tries = 1; joinRoom(code, mode, isHost, pub, 1); } else roomError(); } }, 15000);
     }).catch(roomError);
   }
-  function trackMe() { if (room) room.ch.track({ nick: nick(), at: room.at, host: room.host, mode: room.mode, pub: room.pub, set: room.set, x: room.px, y: room.py }); }
+  // Presence updates are rate-limited across the whole project (20 a second on the free plan), and going over it
+  // disconnects people. So we only re-track when something that matters changes, at most every 1.5s.
+  // Walking around the pen is sent as a normal broadcast ("mv"), never as a presence update.
+  function trackMe(force) {
+    if (!room) return;
+    var meta = { nick: nick(), at: room.at, host: room.host, mode: room.mode, pub: room.pub, set: room.set, x: room.px, y: room.py }, js = JSON.stringify(meta);
+    if (!force && js === room.tjs) return;
+    var wait = force ? 0 : Math.max(0, 1500 - (Date.now() - (room.tAt || 0)));
+    clearTimeout(room.tt);
+    room.tt = setTimeout(function () { if (!room) return; room.tjs = js; room.tAt = Date.now(); try { room.ch.track(meta); } catch (e) {} }, wait);
+  }
+  function roomMem(code, v) { var k = "bxt-br-room-" + code; try { if (v === undefined) return JSON.parse(sessionStorage.getItem(k) || "null"); sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  function netNote(on) { var el = document.getElementById("brNet"); if (on && !el) { root.insertAdjacentHTML("beforeend", '<div class="br-net" id="brNet" role="status">Reconnecting…</div>'); } else if (!on && el) el.remove(); }
+  function rejoin() { if (!room) return; var r = room; roomMem(r.code, { host: r.host ? 1 : 0, at: r.at, mode: r.mode, pub: r.pub, set: r.set }); joinRoom(r.code, r.mode, r.host, r.pub); }
   function roomError() {
     var c = room && room.code; leaveRoom(true);
     note("Couldn't reach the room", "Check your connection and try again.", '<div class="br-acts"><button class="br-btn" id="brRetry" type="button">Try again</button><button class="br-btn ghost" id="brBack2" type="button">All modes</button></div>');
-    $("#brRetry").addEventListener("click", function () { if (c) joinRoom(c); else home(); });
+    $("#brRetry").addEventListener("click", function () { if (c) joinRoom(c); else home(); });   // host status is remembered per room, so retrying keeps it
     $("#brBack2").addEventListener("click", function () { try { history.replaceState(null, "", "/bullrun"); } catch (e) {} home(); });
   }
   function leaveRoom(quiet) {
     if (!room) return;
     blitzStop();
-    room.timers.forEach(clearTimeout); clearInterval(room.cd);
+    room.timers.forEach(clearTimeout); clearInterval(room.cd); clearTimeout(room.tt); clearTimeout(room.rj); netNote(false);
     if (annCh) { try { annCh.untrack(); SB.removeChannel(annCh); } catch (e) {} annCh = null; }
     try { room.ch.untrack(); SB.removeChannel(room.ch); } catch (e) {}
     room = null; if (cancelAsk) cancelAsk();
@@ -913,9 +937,11 @@
     if (!room) return; room.ok = true;
     var st = room.ch.presenceState(), P = {};
     Object.keys(st).forEach(function (k) { var m = st[k][0]; if (m) P[k] = m; });
+    var fresh = Object.keys(P).some(function (k) { return k !== room.me && !room.players[k]; });
     room.players = P;
+    if (fresh && room.phase === "lobby") { clearTimeout(room.hi); room.hi = setTimeout(function () { if (room) send({ t: "mv", id: room.me, x: room.px, y: room.py }); }, 300 + Math.random() * 600); }
     room.order = Object.keys(P).sort(function (a, b) { return (P[a].at - P[b].at) || (a < b ? -1 : 1); });
-    var h = room.order.filter(function (k) { return P[k].host; })[0] || room.order[0];
+    var h = room.order.filter(function (k) { return P[k].host; })[0] || room.order[0];   // order is by join time, so everyone picks the same one
     var was = room.hostId === room.me; room.hostId = h;
     // someone who joined by code learns the mode from the host (their first sync can arrive before the host's)
     var oldMode = room.mode;
@@ -924,7 +950,7 @@
     if (P[h] && P[h].pub != null && h !== room.me) room.pub = !!P[h].pub;
     if (P[h] && P[h].set && h !== room.me) room.set = P[h].set;
     if (h === room.me && !was && room.phase !== "lobby" && room.phase !== "end") resumeAsHost();
-    if (room.phase === "lobby") { if (!$("#brPen") || (oldMode && oldMode !== room.mode) || oldPub !== room.pub) lobby(); else paintLobby(); } else paintRoom();
+    if (room.phase === "lobby") { if (!$("#brPen") || (oldMode && oldMode !== room.mode) || oldPub !== room.pub) lobby(); else { paintLobby(); if (was !== (h === room.me)) paintSettings(); } } else paintRoom();
     announce(); ppl();
   }
   function ppl() { var el = document.getElementById("brPpl"); if (el && room) el.textContent = "👥 " + room.order.length; }
@@ -951,7 +977,7 @@
     world.onTap(function (x, y) {
       if (!room || room.phase !== "lobby") return;
       var bb = world.bounds(); x = Math.max(bb.x0, Math.min(bb.x1, x)); y = Math.max(bb.y0, Math.min(bb.y1, y));
-      room.px = x; room.py = y; send({ t: "mv", id: room.me, x: x, y: y }); clearTimeout(room.tk); room.tk = setTimeout(trackMe, 400);
+      room.px = x; room.py = y; send({ t: "mv", id: room.me, x: x, y: y });
     });
     $("#brLeave").addEventListener("click", function () { leaveRoom(); home(); });
     $("#brInv").addEventListener("click", function () { share("🐂 Join my Bull Run " + M[0] + " room: " + roomUrl(room.code), "Invite link copied. Send it to friends or your Discord.", $("#brCopied")); });
@@ -992,6 +1018,7 @@
     else if (k === "pub") { redraw = room.pub !== (v === "1"); room.pub = v === "1"; }
     else room.set[k] = k === "diff" ? v : +v;
     if (k === "lives" && !room.set.lives && room.set.n >= UNTIL) room.set.n = 15;
+    roomMem(room.code, { host: 1, at: room.at, mode: room.mode, pub: room.pub, set: room.set });
     trackMe(); send({ t: "set", id: room.me, set: room.set, mode: room.mode, pub: room.pub }); announce();
     if (redraw) lobby(); else paintSettings();
   }
@@ -1001,6 +1028,8 @@
     world.pen(ids.map(function (id) { var p = room.players[id] || {}; return { id: id, nick: p.nick, me: id === room.me, icon: iconOf(id), x: id === room.me ? room.px : p.x, y: id === room.me ? room.py : p.y }; }));
     var c = $("#brCount2"); if (c) c.textContent = "👥 " + (room.mode === "bvb" ? Math.min(ids.length, 2) + " / 2 players" + (ids.length > 2 ? " · " + (ids.length - 2) + " watching" : "") : ids.length + (ids.length === 1 ? " player" : " players"));
     var g = $("#brGoBox"); if (!g) return;
+    var sig = (amHost ? "h" : "g:" + nickOf(room.hostId)) + ":" + (ids.length >= 2);
+    if (g.dataset.sig === sig) return; g.dataset.sig = sig;
     g.innerHTML = amHost ? '<button class="br-btn big" id="brGo" type="button"' + (ids.length < 2 ? " disabled" : "") + ">" + (ids.length < 2 ? "Waiting for another player…" : "Ring the bell 🔔") + "</button>" : '<p class="br-wait">Waiting for <b>' + esc(nickOf(room.hostId)) + "</b> to ring the bell…</p>";
     if (amHost && $("#brGo")) $("#brGo").addEventListener("click", function () { if (room.order.length >= 2) startGame(); });
   }
