@@ -60,7 +60,7 @@
 
   // ---------- questions ----------
   var BANK = null;
-  function loadBank() { return BANK ? Promise.resolve(BANK) : fetch("/data/bullrun/bank.json?v=12").then(function (r) { return r.json(); }).then(function (b) { BANK = b; return b; }); }
+  function loadBank() { return BANK ? Promise.resolve(BANK) : fetch("/data/bullrun/bank.json?v=13").then(function (r) { return r.json(); }).then(function (b) { BANK = b; return b; }); }
   function choose(list, key, n) { var p = perm(list.length, hash(key)); return list[p[((n % list.length) + list.length) % list.length]]; }
   // daily: n = day number. rooms/practice: n = a random seed (big number), so the set is fresh.
   // o (rooms only): { n: how many questions, diff: "easy" | "mixed" | "hard" }. No o = the classic 7.
@@ -84,8 +84,9 @@
         var lv = +sl.slice(-1), kind = sl.replace(/\d$/, "");
         out.push(kind === "mc" ? mc(lv) : kind === "chart" ? chart(lv) : kind === "num" ? num(lv) : name());
       });
-      J = 0;
-      var boss = o.diff === "easy" ? mc(2) : even ? num(4) : mc(4); boss.l = 4; out.push(boss);
+      var bk = o.diff === "easy" ? "mc2" : even ? "num4" : "mc4";
+      J = used[bk] || 0;   // carry on from where that slot type got to, so the boss is never a repeat of an earlier question
+      var boss = o.diff === "easy" ? mc(2) : even ? num(4) : mc(4); boss.l = 4; out.push(boss); J = 0;
       out.forEach(function (q) { q.l = q.l || 2; });
       return out;
     }
@@ -349,6 +350,7 @@
   var cancelAsk = null;
   function ask(q, done) {
     if (cancelAsk) cancelAsk();
+    markSeen(q);
     var answered = false, timer = null, t0 = 0, limit = q.tlim || TIME[q.kind], lastTick = 99;
     var body = $("#brBody"), qEl = $("#brQ"), bar = $("#brBar");
     $("#brLvl").textContent = LV[q.l]; $("#brLvl").className = "br-lvl l" + q.l;
@@ -552,7 +554,7 @@
   // ---------- Daily Charge ----------
   function daily(practice) {
     loadBank().then(function () {
-      var Q = plan(practice ? Math.floor(Math.random() * 1e9) : N, practice), i = 0, bal = START, grid = [], steps = [];
+      var Q = plan(practice ? freshSeed(function (sd) { return plan(sd, true); }) : N, practice), i = 0, bal = START, grid = [], steps = [];
       Q.forEach(function (q) { q.seed = N; });
       frame("climb", hud("1 / 7"), qDeck(), "play"); wireQ();
       world.set([{ id: "me", bal: bal, i: 0, me: true, nick: "" }]);
@@ -660,9 +662,22 @@
   var BLITZ = 60, bz = null;
   function blitzStop() { if (bz) { clearInterval(bz.t); clearTimeout(bz.nx); document.removeEventListener("keydown", bz.key); bz = null; } }
   // questions you've seen recently in solo Blitz (kept on this device), so each run serves fresh ones first
-  var SEEN_MAX = 450;
+  var SEEN_MAX = 900;
   function seenList() { try { return JSON.parse(localStorage.getItem("bxt-br-seen") || "[]"); } catch (e) { return []; } }
-  function markSeen(q) { try { var L = seenList(), h = hash(q.q); if (L.indexOf(h) > -1) L.splice(L.indexOf(h), 1); L.push(h); if (L.length > SEEN_MAX) L = L.slice(-SEEN_MAX); localStorage.setItem("bxt-br-seen", JSON.stringify(L)); } catch (e) {} }
+  function qKey(q) { return hash(q.q || q.src || ""); }
+  function seenSet() { var o = {}; seenList().forEach(function (h) { o[h] = 1; }); return o; }
+  // Try a handful of seeds and keep the one whose questions you've seen least. Everyone in a room builds the
+  // questions from the same seed, so the host choosing a good seed gives the whole room fresher questions.
+  function freshSeed(build, look) {
+    var S = seenSet(), best = null, bestN = 1e9;
+    for (var t = 0; t < 40; t++) {
+      var sd = Math.floor(Math.random() * 1e9), Q = build(sd).slice(0, look || 99), n = 0;
+      Q.forEach(function (q) { if (S[qKey(q)]) n++; });
+      if (n < bestN) { best = sd; bestN = n; if (!n) break; }
+    }
+    return best;
+  }
+  function markSeen(q) { try { var L = seenList(), h = qKey(q); if (L.indexOf(h) > -1) L.splice(L.indexOf(h), 1); L.push(h); if (L.length > SEEN_MAX) L = L.slice(-SEEN_MAX); localStorage.setItem("bxt-br-seen", JSON.stringify(L)); } catch (e) {} }
   function blitzQs(seed, diff, fresh) {
     var seen = {}; if (fresh) seenList().forEach(function (h, k) { seen[h] = k + 1; });
     var r = rng(seed >>> 0 || 7), by = [1, 2, 3, 4].map(function (l) {
@@ -713,7 +728,7 @@
       }
       function show() {
         if (!bz) return; lock = false;
-        var q = Q[k % Q.length]; k++; if (!inRoom) markSeen(q); bz.qt = Date.now();
+        var q = Q[k % Q.length]; k++; markSeen(q); bz.qt = Date.now();
         $("#brLvl").textContent = LV[q.l]; $("#brLvl").className = "br-lvl l" + q.l;
         $("#brQ").textContent = q.q;
         var opts = q.o.slice(), r = rng(hash(q.q + seed)); for (var i = opts.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = opts[i]; opts[i] = opts[j]; opts[j] = t; }
@@ -1097,7 +1112,9 @@
   }
 
   // ----- host controls -----
-  function startGame() { var seed = Math.floor(Math.random() * 1e9); send({ t: "start", seed: seed, mode: room.mode, set: room.set }); if (room.mode === "blitz") later(function () { if (room && room.phase !== "end") send({ t: "end" }); }, 3200 + (room.set.secs || BLITZ) * 1000 + 5000); else later(function () { sendQ(0); }, 3600); }
+  function startGame() {
+    var seed = room.mode === "blitz" ? freshSeed(function (sd) { return blitzQs(sd, room.set.diff, false); }, 40)
+      : freshSeed(function (sd) { return plan(sd, true, { n: room.set.n || 7, diff: room.set.diff || "mixed" }); }); send({ t: "start", seed: seed, mode: room.mode, set: room.set }); if (room.mode === "blitz") later(function () { if (room && room.phase !== "end") send({ t: "end" }); }, 3200 + (room.set.secs || BLITZ) * 1000 + 5000); else later(function () { sendQ(0); }, 3600); }
   function checkBlitz() { if (!room || room.hostId !== room.me || room.mode !== "blitz" || room.phase === "end") return; if (active().every(function (id) { return ensure(id).done; })) later(function () { if (room && room.phase !== "end") send({ t: "end" }); }, 1500); }
   function sendQ(i) {
     send({ t: "q", i: i, seed: room.seed, mode: room.mode });
@@ -1254,7 +1271,8 @@
   // ----- sudden death: if the top players finish level, one quick question decides it (fastest right answer wins) -----
   function isTB(i) { return !!(room && room.tb && i >= room.tb.start); }
   function tbQ(seed, idx) {
-    var L = BANK.mc.filter(function (q) { return q.l === 2 && q.tag !== "truefalse"; });
+    var used = {}; (room.Q || []).forEach(function (x) { if (x && x.q) used[x.q] = 1; });
+    var L = BANK.mc.filter(function (q) { return q.l === 2 && q.tag !== "truefalse" && !used[q.q]; });
     var q = JSON.parse(JSON.stringify(L[Math.abs(hash("tb" + seed + ":" + idx)) % L.length])); q.kind = "mc"; q.seed = seed; q.tlim = 15; return q;
   }
   function topTie() {

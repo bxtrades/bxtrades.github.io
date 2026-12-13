@@ -429,7 +429,6 @@ MC_GENERAL = [
 
     # ---- level 3: general knowledge, a little trickier ----
     (3, "A 2-for-1 stock split means...", ["You get 2 shares for each 1, each worth half as much", "The company splits into two companies", "Your money doubles", "The share price doubles"], "More slices, same pizza. Your total value doesn't change.", "markets"),
-    (3, "Where did the world's first proper stock exchange open, in the 1600s?", ["Amsterdam", "London", "New York", "Paris"], "Shares in the Dutch East India Company traded there from 1602.", "general"),
     (3, "'Sell in May and go away' is an old saying about...", ["Markets often being quieter over the summer", "Selling your house in spring", "A tax deadline", "Crypto halvings"], "It's an old rule of thumb, not a guarantee.", "markets"),
 ]
 
@@ -1077,7 +1076,6 @@ MC_GENERAL += [
     (4, "When a company buys back its own shares, it usually...", ["Reduces the number of shares out there", "Creates new shares", "Pays a fine", "Leaves the stock market"], "Each remaining share then owns a bigger slice.", "markets"),
     (4, "The 'January effect' is the idea that...", ["Small-company shares often rise in January", "Markets close for January", "Taxes are due in January", "Bonds always fall in January"], "It's weaker than it used to be.", "markets"),
     (4, "In the original 'FAANG' stocks, the letters stood for...", ["Facebook, Apple, Amazon, Netflix, Google", "Ford, Apple, Adidas, Nike, GM", "Facebook, AMD, Amazon, Nvidia, Google", "Fidelity, Allianz, Aviva, Nomura, Goldman"], "A nickname for the big US tech names of the 2010s.", "markets"),
-    (4, "Which of these is NOT one of the 'Magnificent Seven' US tech stocks?", ["Netflix", "Nvidia", "Tesla", "Meta"], "The seven: Apple, Microsoft, Alphabet, Amazon, Nvidia, Meta and Tesla.", "markets"),
     (4, "What's a SPAC?", ["A shell company that lists on the market to buy a private company", "A type of savings account", "A crypto coin", "A government bond"], "Special Purpose Acquisition Company. Very popular in 2020 and 2021.", "markets"),
     (4, "Bonds rated below investment grade are nicknamed...", ["Junk bonds", "Gilts", "Blue bonds", "Gold bonds"], "Riskier, so they pay higher interest.", "markets"),
     (4, "When interest rates rise, existing bonds' prices usually...", ["Fall", "Rise", "Stay the same", "Double"], "New bonds pay more, so old ones become less attractive.", "markets"),
@@ -1411,9 +1409,7 @@ MC_GENERAL += [
     (1, "True or false: in a bear market, investors are usually feeling confident.", FT, "False. Bear markets are gloomy.", "truefalse"),
     (1, "True or false: inflation makes cash under the bed worth more over time.", FT, "False. It buys less each year.", "truefalse"),
     (1, "True or false: Nintendo shareholders own part of the company behind Mario.", TF, "True.", "truefalse"),
-    (2, "True or false: when interest rates rise, mortgages usually get cheaper.", FT, "False. They usually get more expensive.", "truefalse"),
     (2, "True or false: a sell-off pushes prices down.", TF, "True.", "truefalse"),
     (2, "True or false: PepsiCo owns Walkers crisps.", TF, "True.", "truefalse"),
-    (2, "True or false: if a share rises 20% then falls 20%, you're back where you started.", FT, "False. You're down 4%.", "truefalse"),
     (2, "True or false: companies sell shares to raise money.", TF, "True.", "truefalse"),
 ]
