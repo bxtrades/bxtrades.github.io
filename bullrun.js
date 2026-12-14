@@ -546,10 +546,31 @@
     $("#brBlitz").addEventListener("click", chooseBlitz);
     $("#brStamp").addEventListener("click", function () { chooseVis("stampede"); });
     root.querySelectorAll(".br-tabs button").forEach(function (t) { t.addEventListener("click", function () { root.querySelectorAll(".br-tabs button").forEach(function (x) { x.setAttribute("aria-selected", x === t); }); root.querySelectorAll(".br-pane").forEach(function (p) { p.hidden = p.dataset.p !== t.dataset.t; }); }); });
+    homeSides();
     homeBoard();
     listRooms();
     wireCode("brJoin");
   }
+  // wide screens: public rooms on the left and the leaderboard on the right, in line with the game modes in the middle
+  var WIDE = window.matchMedia ? matchMedia("(min-width: 1280px)") : null;
+  function homeSides() {
+    if (!WIDE || !WIDE.matches) return;
+    var deck = $("#brDeck"), inn = deck && deck.querySelector(".br-deck-in");
+    var lb = root.querySelector('.br-pane[data-p="lb"]'), rm = root.querySelector('.br-pane[data-p="rooms"]'), how = root.querySelector('.br-pane[data-p="how"]');
+    if (!inn || !lb || !rm || !how) return;
+    var mid = document.createElement("div"); mid.className = "br-mid";
+    while (inn.firstChild) mid.appendChild(inn.firstChild);
+    inn.insertAdjacentHTML("beforeend", '<aside class="br-side l" aria-label="Public rooms"><div class="si"><p class="bh">🌍 Public rooms</p></div></aside>');
+    inn.appendChild(mid);
+    inn.insertAdjacentHTML("beforeend", '<aside class="br-side r" aria-label="Leaderboard"><div class="si"><p class="bh">🏆 Leaderboard</p></div></aside>');
+    var L = inn.querySelector(".br-side.l .si"), R = inn.querySelector(".br-side.r .si");
+    L.querySelector(".bh").appendChild($("#brRoomsN")); rm.hidden = false; L.appendChild(rm);
+    R.appendChild(lb); lb.hidden = false;
+    root.querySelectorAll('.br-tabs button[data-t="lb"],.br-tabs button[data-t="rooms"]').forEach(function (t) { t.remove(); });
+    root.querySelector('.br-tabs button[data-t="how"]').setAttribute("aria-selected", "true"); how.hidden = false;
+    deck.classList.add("sides");
+  }
+  if (WIDE) { var onWide = function () { if (document.getElementById("brDaily") && !room) home(); }; if (WIDE.addEventListener) WIDE.addEventListener("change", onWide); else if (WIDE.addListener) WIDE.addListener(onWide); }
 
   // ---------- Daily Charge ----------
   function daily(practice) {
