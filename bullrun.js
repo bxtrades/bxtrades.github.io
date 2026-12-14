@@ -567,7 +567,11 @@
     L.querySelector(".bh").appendChild($("#brRoomsN")); rm.hidden = false; L.appendChild(rm);
     R.appendChild(lb); lb.hidden = false;
     root.querySelectorAll('.br-tabs button[data-t="lb"],.br-tabs button[data-t="rooms"]').forEach(function (t) { t.remove(); });
-    root.querySelector('.br-tabs button[data-t="how"]').setAttribute("aria-selected", "true"); how.hidden = false;
+    // Scoring folds away so the middle fits without scrolling: tap to open or close it
+    var ht = root.querySelector('.br-tabs button[data-t="how"]'), ht2 = ht.cloneNode(true);
+    ht.parentNode.replaceChild(ht2, ht); ht2.removeAttribute("role"); ht2.removeAttribute("aria-selected"); ht2.setAttribute("aria-expanded", "false");
+    ht2.innerHTML = '❓ How scoring works <span class="br-chev" aria-hidden="true">▾</span>'; how.hidden = true;
+    ht2.addEventListener("click", function () { how.hidden = !how.hidden; ht2.setAttribute("aria-expanded", !how.hidden); });
     deck.classList.add("sides");
   }
   if (WIDE) { var onWide = function () { if (document.getElementById("brDaily") && !room) home(); }; if (WIDE.addEventListener) WIDE.addEventListener("change", onWide); else if (WIDE.addListener) WIDE.addListener(onWide); }

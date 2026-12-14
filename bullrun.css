@@ -556,3 +556,16 @@ body.br-app .topbar,body.br-app .tabbar,body.br-app footer,body.br-app .site-ft,
   .br-side .br-rooms .rt small{color:rgba(255,255,255,.7)}
   .br-side .br-rooms .br-btn.ghost{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.2)}
 }
+
+/* home: lighter frosted glass so the panels sit in the scenery instead of looking like black boxes */
+.br-deck.home .br-hub,.br-deck.home .br-codebar,.br-deck.home .br-side .si{background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.05)),rgba(28,44,74,.3);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.3);box-shadow:0 12px 30px -18px rgba(10,20,40,.4),inset 0 1px 0 rgba(255,255,255,.28)}
+.br-deck.home .br-hub,.br-deck.home .br-codebar,.br-deck.home .br-side{text-shadow:0 1px 2px rgba(10,20,40,.35)}
+.br-deck.home .br-tabs{background:rgba(255,255,255,.08)}
+.br-deck.home .br-tabs button[aria-selected="true"],.br-deck.home .br-tabs button[aria-expanded="true"]{background:rgba(255,255,255,.2)}
+.br-deck.home .br-codebar input{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3)}
+.br-deck.home .br-side .bh,.br-deck.home .br-side .br-pane-h{color:rgba(255,255,255,.9)}
+.br-chev{display:inline-block;margin-left:.25rem;transition:transform .2s}
+.br-tabs button[aria-expanded="true"] .br-chev{transform:rotate(180deg)}
+/* no scrollbars on the home screen (it still scrolls with a finger, wheel or trackpad) */
+.br-deck.home,.br-deck.home .br-pane{scrollbar-width:none}
+.br-deck.home::-webkit-scrollbar,.br-deck.home .br-pane::-webkit-scrollbar{display:none}
