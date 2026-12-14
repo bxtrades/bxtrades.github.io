@@ -709,7 +709,7 @@
     loadBank().then(function () {
       var dur = inRoom && room.set ? room.set.secs || BLITZ : BLITZ;
       var Q = blitzQs(seed, inRoom && room.set ? room.set.diff : "", !inRoom), k = 0, bal = START, streak = 0, best = 0, right = 0, wrong = 0, steps = [], end = Date.now() + dur * 1000, lastS = 99, lock = false;
-      if (inRoom) { playFrame(); $("#brQwrap").outerHTML = blitzDeck(); var rs = $("#brRes"); if (rs) rs.remove(); room.phase = "blitz"; room.mine = []; }
+      if (inRoom) { clearInterval(room.cd); playFrame(); $("#brQwrap").outerHTML = blitzDeck(); var rs = $("#brRes"); if (rs) rs.remove(); room.phase = "blitz"; room.mine = []; }
       else {
         frame("climb", hud("⚡ " + BLITZ + "s"), blitzDeck(), "play blitz");
         $("#brQuit").addEventListener("click", function () { if (confirmLeave()) home(); });
@@ -1208,7 +1208,7 @@
   function getReady() {
     playFrame(); $("#brLvl").textContent = MODES[room.mode][1] + " " + MODES[room.mode][0]; $("#brHelpBtn").hidden = true;
     var n = 3; $("#brQ").textContent = "The bell rings in 3…"; $("#brBody").innerHTML = '<p class="br-sub">' + active().length + " traders in this run. " + (room.mode === "blitz" ? (room.set.secs || 60) + " seconds, answer as many as you can. Wrong answers cost 3 seconds." : (room.set.n >= UNTIL ? "Questions keep coming until one trader is left, and the clock gets faster every round. " : room.Q.length + " questions. ") + (livesOn() ? livesTxt(room.set.lives) + " each: a wrong answer or running out of time costs one. Last one standing wins." : "Same questions, same clock. Go!")) + "</p>"; SFX.tick();
-    clearInterval(room.cd); room.cd = setInterval(function () { n--; if (n > 0) { $("#brQ").textContent = "The bell rings in " + n + "…"; SFX.tick(); } else { clearInterval(room.cd); $("#brQ").textContent = "🔔"; SFX.bell(); } }, 1000);
+    clearInterval(room.cd); room.cd = setInterval(function () { if (!room || room.phase !== "go") return clearInterval(room && room.cd); n--; if (n > 0) { $("#brQ").textContent = "The bell rings in " + n + "…"; SFX.tick(); } else { clearInterval(room.cd); $("#brQ").textContent = "🔔"; SFX.bell(); } }, 1000);
   }
   function showQ(i) {
     if (!$("#brBody") || !world || !$("#brQwrap")) playFrame();
