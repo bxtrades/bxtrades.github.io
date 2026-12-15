@@ -214,6 +214,9 @@ body.br-app .topbar,body.br-app .tabbar,body.br-app footer,body.br-app .site-ft,
 .br-field input{flex:1;min-width:0;font:700 1.2rem var(--mono);padding:.8rem 1rem;border:0;background:none;color:var(--ink);outline:none}
 .br-unit{font:600 .88rem var(--mono);color:var(--muted)}
 .br-tiers{color:var(--muted);font-size:.84rem;margin:.45rem 0 0}
+.br-retry{margin:.45rem 0 0;color:var(--red);font-size:.9rem;font-weight:600}
+.br-in.shake .br-field{animation:brShake .35s}
+.br-deck.play .br-retry{text-align:center;color:#ffb4b4;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 .br-ch{margin:0;background:var(--paper);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
 .br-ch svg{display:block;width:100%;height:auto}
 .br-ch .chs .bg{fill:var(--paper)}

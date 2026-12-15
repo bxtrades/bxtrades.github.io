@@ -367,6 +367,13 @@
       var rel = a ? err / Math.abs(a) : err;
       return rel <= .05 ? "ok" : rel <= .15 ? "close" : "miss";
     }
+    // an answer that can't count (not on the list, not a number) doesn't lose the question: shake, explain, type again
+    function retry(msg) {
+      var f = body.querySelector(".br-in"), i = $("#brAns"); if (!f || !i) return;
+      var n = body.querySelector(".br-retry"); if (!n) { n = document.createElement("p"); n.className = "br-retry"; n.setAttribute("role", "status"); f.insertAdjacentElement("afterend", n); }
+      n.textContent = msg; f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake");
+      i.value = ""; try { i.focus({ preventScroll: true }); } catch (e) {} SFX.tick();
+    }
     function rare() { return q.a.filter(function (a) { return a.t === 3; }).slice(0, 4).map(function (a) { return a.d; }).join(", "); }
     function finish(tier, why, label) {
       if (answered) return; answered = true; clearInterval(timer);
@@ -395,7 +402,7 @@
       } else if (q.kind === "num") {
         qEl.textContent = q.q;
         body.innerHTML = '<form class="br-in" autocomplete="off"><div class="br-field"><input id="brAns" inputmode="decimal" enterkeyhint="done" placeholder="Your answer" aria-label="Your answer"><span class="br-unit">' + esc(q.unit === "price" ? "" : q.unit) + '</span></div><button class="br-btn" type="submit">Lock in</button></form>';
-        body.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); if (answered) return; var v = parseFloat(String($("#brAns").value).replace(/[£$,%\sR]/gi, "").replace(/^\+/, "")); if (isNaN(v)) return; var t = numTier(v); finish(t, (t === "top" ? "Exactly right. " : "Answer: " + fmtAns() + ". ") + q.why); });
+        body.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); if (answered) return; var v = parseFloat(String($("#brAns").value).replace(/[£$,%\sR]/gi, "").replace(/^\+/, "")); if (isNaN(v)) return retry("Type a number."); var t = numTier(v); finish(t, (t === "top" ? "Exactly right. " : "Answer: " + fmtAns() + ". ") + q.why); });
         setTimeout(function () { try { $("#brAns").focus({ preventScroll: true }); } catch (e) {} }, 80);
       } else if (q.kind === "name") {
         qEl.textContent = q.q;
@@ -406,7 +413,7 @@
         body.querySelector("form").addEventListener("submit", function (e) {
           e.preventDefault(); if (answered) return;
           var raw = $("#brAns").value, m = matchName(q.a, raw); if (!norm(raw)) return;
-          if (!m) return finish("miss", "That one isn't on our list of valid answers yet. Rare picks: " + rare() + ".");
+          if (!m) return retry("“" + raw.trim().slice(0, 40) + "” isn't on the list. Try another!");
           var hit = m.a, tier = hit.t, share = null;
           if (crowd) {
             var tot = crowd.reduce(function (s, r) { return s + r.n; }, 0), mine = crowd.filter(function (r) { return r.a === hit.d; })[0];
@@ -454,7 +461,7 @@
     var p = q.kind === "chart" && !q.svg ? fetch(q.src).then(function (r) { return r.json(); }).then(function (c) { Object.assign(q, c); }) : Promise.resolve();
     p.then(render, function () { qEl.textContent = "This question didn't load."; finish("close", "Connection hiccup, so you get a small free point."); });
     cancelAsk = function () { answered = true; clearInterval(timer); };
-    return { help: function () { return q.kind === "chart" || q.kind === "num" ? q.hint : q.kind === "name" ? "Type any correct answer. Common answers score ✅, less common ⚡, rare ones 🎯." : "Not sure? A wrong answer costs the same as running out of time, so always have a go."; } };
+    return { help: function () { return q.kind === "chart" || q.kind === "num" ? q.hint : q.kind === "name" ? "Type any correct answer. If it isn't on the list you can just try another. Common answers score ✅, less common ⚡, rare ones 🎯." : "Not sure? A wrong answer costs the same as running out of time, so always have a go."; } };
   }
 
   // ---------- screens ----------
