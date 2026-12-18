@@ -439,6 +439,9 @@
        "hint": "Look for the longest thin line above a body.",
        "explain": "Sellers pushed price back down from up there."
       }
+     ],
+     "play": [
+      "candle"
      ]
     },
     {
@@ -2022,6 +2025,9 @@
        "hint": "Compare the peaks and dips from left to right.",
        "explain": "The same top and bottom over and over: a range."
       }
+     ],
+     "play": [
+      "zoom"
      ]
     },
     {
@@ -4277,6 +4283,9 @@
        "hint": "Look for a wick that pokes past the line, then closes back on the other side.",
        "explain": "It poked past the equal lows, triggered the stops there, and turned around."
       }
+     ],
+     "play": [
+      "hunt"
      ]
     },
     {

@@ -8,7 +8,7 @@ esc = lambda s: _html.escape(str(s), quote=True)  # noqa: E731
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = json.load(open(os.path.join(ROOT, "data/course.json"), encoding="utf-8"))
-V = {"review": 2, "certificate": 1, "plan": 2, "league": 1, "progress": 2, "templates": 1, "playground": 1}
+V = {"review": 2, "certificate": 1, "plan": 2, "league": 1, "progress": 2, "templates": 1, "playground": 2}
 
 def wrap(inner, cls="tst"):
     return f'''  <main class="page {cls}" id="main">
@@ -99,21 +99,33 @@ open(os.path.join(ROOT, "templates.html"), "w", encoding="utf-8").write(page(
     current="/tools", crumbs=[("Home", "/"), ("Tools", "/tools"), ("Templates", "/templates")]))
 # Playgrounds
 open(os.path.join(ROOT, "playground.html"), "w", encoding="utf-8").write(page(
-    "/playground", "Trading playgrounds: see risk, stops and leverage in action | BXTrades",
-    "Free interactive trading playgrounds: watch 20 traders take 100 trades at different risk levels, drag a stop loss to see position size change, and compare leverage side by side.",
+    "/playground", "Trading playgrounds: build a candle, watch a stop hunt, see risk and leverage in action | BXTrades",
+    "Free interactive trading explainers: build your own candle, zoom from 5 minutes to daily, watch a stop hunt, see what risk does over 100 trades, drag a stop loss and compare leverage.",
     wrap('''    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">Playgrounds</li></ol></nav>
     <p class="kicker">Free · learn by playing</p>
     <h1 class="page-title">Trading playgrounds</h1>
-    <p class="lead">Three things every trader should see, not just read. Slide, drag and watch what happens.</p>
-    <h2 class="pgp-h">1. What risk does over 100 trades</h2>
+    <p class="lead">Six things every trader should see, not just read. Slide, drag and watch what happens.</p>
+    <h2 class="pgp-h">1. Build your own candle</h2>
+    <p>Drag the open, high, low and close and watch the candle (and its name) change.</p>
+    <div class="pgd" data-pg="candle"></div>
+    <p class="pgp-more">From the lesson <a href="/learn/candlesticks">Candlesticks</a>.</p>
+    <h2 class="pgp-h">2. Zoom from 5 minutes to daily</h2>
+    <p>One market, one moment. Watch a "crash" turn into a dip in an uptrend as you zoom out.</p>
+    <div class="pgd" data-pg="zoom"></div>
+    <p class="pgp-more">From the lesson <a href="/learn/timeframes">Timeframes</a>.</p>
+    <h2 class="pgp-h">3. Watch a stop hunt happen</h2>
+    <p>Stops pile up above an obvious high. Price sweeps them, then reverses.</p>
+    <div class="pgd" data-pg="hunt"></div>
+    <p class="pgp-more">From the lesson <a href="/learn/liquidity">Liquidity</a>.</p>
+    <h2 class="pgp-h">4. What risk does over 100 trades</h2>
     <p>Twenty traders with exactly the same skill. The only thing you change is how much they risk.</p>
     <div class="pgd" data-pg="ruin"></div>
     <p class="pgp-more">From the lessons <a href="/learn/risk-to-reward">Risk to reward</a> and <a href="/learn/losing-streaks">Losing streaks</a>.</p>
-    <h2 class="pgp-h">2. Drag the stop, watch the size</h2>
+    <h2 class="pgp-h">5. Drag the stop, watch the size</h2>
     <p>Your loss is set by your risk. Your stop only decides how big you trade.</p>
     <div class="pgd" data-pg="stop"></div>
     <p class="pgp-more">From the lessons <a href="/learn/position-sizing">Position sizing</a> and <a href="/learn/stop-loss-placement">Stop loss placement</a>. Size a real trade with the <a href="/risk">risk calculator</a>.</p>
-    <h2 class="pgp-h">3. The same move at different leverage</h2>
+    <h2 class="pgp-h">6. The same move at different leverage</h2>
     <p>One ordinary price move. Four very different outcomes.</p>
     <div class="pgd" data-pg="leverage"></div>
     <p class="pgp-more">From the lesson <a href="/learn/leverage">Leverage</a>.</p>''', cls="pgp"),

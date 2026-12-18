@@ -287,3 +287,10 @@ Boris wanted people to build their own strategies and test them automatically on
 - **Saving:** `bxt-bt-v1` (`last` + up to 20 `saved`), synced with accounts. Share links carry the rules in `#s=` (base64url JSON).
 - **Phones:** results come after the form, with a floating result bar (`.bt-mini`) while the results are off screen.
 - Linked from Tools (Practise), the footer, related-tool hints, the tab bar's Tools highlight, sitemap and search.
+
+## Chart explainers (Dec 2026)
+Three animated/interactive explainers in `playground.js`, same `.pgd[data-pg]` system as the playgrounds, switched on per lesson with `"play"` in data/course.json and also shown on /playground (now six):
+- `candle` (Candlesticks): drag Open/High/Low/Close handles (pointer or arrow keys); names the shape (doji, hammer, shooting star, marubozu...) and shows body and range. Presets: Strong buyers, Doji, Hammer, Shooting star.
+- `zoom` (Timeframes): one made-up 20-day series of 5-minute candles, aggregated live to 15m, 1h, 4h and daily with a slider; "today" is shaded so you see a "crash" shrink into a dip in an uptrend.
+- `hunt` (Liquidity): play / step through 14 candles; red dots (short sellers' stops) pile above an equal high, the sweep candle triggers them, price closes back below and drops. Reduced motion jumps to the end; Back/Next still step.
+They read colours at draw time and redraw on `themechange`. GoatCounter: play-candle, play-zoom, play-hunt. Homepage "Start here" now leads with the free course (big card), then Bull Run, then the cheat sheet (Boris asked, Dec 2026).

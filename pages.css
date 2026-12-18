@@ -1078,3 +1078,24 @@
   .l-lvl,.lesson .cdots .st,.lesson .l-vid,.lesson .qz-o,.lesson .l-test,.lesson .l-next.btn.primary,.l-next-go,.tst .tst-opts button,.tst-l,.tst-seg i,.tst .tst-go{transition:none}
   .tst #tst > *{animation:none}
 }
+
+/* ===== Chart explainers (Dec 2026): build a candle, timeframe zoom, stop hunt. Code in playground.js ===== */
+.pg-btns{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .8rem}
+.pg-btns .pg-btn{margin:0}
+.pg-btn.pg-chip{font-size:.84rem;min-height:36px;padding:.35rem .85rem}
+.pg-btn.pg-play{background:var(--hi);color:var(--on-hi);border-color:color-mix(in srgb,var(--hi) 60%,var(--ink));min-width:6.5rem}
+.pg-btn:hover{box-shadow:var(--shadow-sm)}
+.pg-two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1rem;align-items:center}
+.pg-cdl-name{font:700 1.35rem var(--serif);margin:0 0 .3rem}
+.pg-cdl p{margin:0 0 .5rem;font-size:.95rem;line-height:1.5}
+.pg-cdl .pg-stats{margin-top:.6rem}
+.pg-drag .pg-h{cursor:ns-resize}
+.pg-drag .pg-h:focus rect:nth-of-type(2){stroke-width:3}
+.pg-zoom{display:flex;flex-direction:column;gap:.35rem;margin:0 0 .8rem}
+.pg-zoomsl{width:100%;accent-color:#c39a2c;height:28px;margin:0}
+.pg-ticks{display:flex;justify-content:space-between;gap:.3rem}
+.pg-ticks button{flex:1;font:600 .78rem var(--mono);padding:.35rem .2rem;border-radius:999px;border:1px solid var(--soft-line);background:var(--paper);color:var(--muted);cursor:pointer}
+.pg-ticks button[aria-pressed="true"]{background:color-mix(in srgb,var(--hi) 40%,var(--card));color:var(--ink);border-color:color-mix(in srgb,var(--hi) 70%,var(--soft-line-strong))}
+.pg-zoomcap,.pgd .pg-note{min-height:3em}
+@media (max-width:700px){.pg-two{grid-template-columns:1fr}.pg-ticks button{font-size:.7rem}}
+.pg-drag,.pg-drag text{-webkit-user-select:none;user-select:none}
