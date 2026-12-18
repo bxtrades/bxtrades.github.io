@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free NQ strategy backtester: test your trading rules on real data | BXTrades</title>
+  <meta name="description" content="Build a trading strategy from simple blocks and backtest it on real Nasdaq futures (NQ) candles. Opening range breakouts, liquidity sweeps, fair value gaps, EMA and RSI. Free, no sign-up.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BXTrades">
+  <meta property="og:title" content="Free NQ strategy backtester: test your trading rules on real data | BXTrades">
+  <meta property="og:description" content="Build a trading strategy from simple blocks and backtest it on real Nasdaq futures (NQ) candles. Opening range breakouts, liquidity sweeps, fair value gaps, EMA and RSI. Free, no sign-up.">
+  <meta property="og:image" content="https://bxtrades.com/images/og-home.jpg">
+  <meta property="og:url" content="https://bxtrades.com/backtester">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bxtrades.com/images/og-home.jpg">
+  <link rel="icon" href="/images/bx-icon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/images/bx-icon-48.png?v=2" sizes="48x48" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=41">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BXTrades">
+  <script>try{var t=localStorage.getItem("bxt-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <script>window.goatcounter={referrer:function(){var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}</script>
+  <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <link rel="canonical" href="https://bxtrades.com/backtester">
+  <link rel="stylesheet" href="/site-extras.css?v=53">
+  <link rel="stylesheet" href="/pages.css?v=30">
+  <script src="/site-extras.js?v=68" defer></script>
+  <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://bxtrades.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Strategy backtester", "item": "https://bxtrades.com/backtester"}]}</script>
+  <link rel="stylesheet" href="/backtester.css?v=1">
+</head>
+<body id="top" class="subpage">
+  <!-- ===== TOP BAR (same on every page) ===== -->
+  <div class="topbar">
+    <header class="bar">
+      <a href="/" class="logo"><img src="/images/logo-bx.png" alt="" width="36" height="36">BXTrades <span>by Boris</span></a>
+      <nav class="links" aria-label="Main">
+        <a href="/" class="nav-home">Home</a>
+        <a href="/learn/">Free course</a>
+        <a href="/cheatsheet">Cheat sheet</a>
+        <a href="/bullrun">Bull Run</a>
+        <a href="/calendar">News</a>
+        <a href="/tools" aria-current="page">Tools</a>
+        <a href="https://discord.gg/6UCdDEGptX" class="nav-dc" target="_blank" rel="noopener">Discord</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Switch dark mode" title="Dark / light mode" onclick="(function(){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('bxt-theme',d)}catch(e){}document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=d==='dark'?'#161719':'#f3efe6'});window.dispatchEvent(new Event('themechange'))})()"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <button class="menu-btn" aria-label="Open menu" onclick="document.body.classList.toggle('menu-open')">Menu</button>
+    </header>
+  </div>
+
+  <main class="page bt-page" id="bt">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">Strategy backtester</li></ol></nav>
+    <p class="kicker">Free tool · real NQ futures data</p>
+    <h1 class="page-title">Strategy <span class="hl">backtester</span></h1>
+    <p class="lead">Build a strategy from simple blocks and see how it would have done on real Nasdaq futures candles. Every trade is shown on the chart, so you can check it.</p>
+    <div class="bt-tpls"><p class="mega-h">Start from a template</p><div class="bt-chips"><button type="button" class="bt-chip" data-tpl="orb" aria-pressed="true">Opening range breakout</button><button type="button" class="bt-chip" data-tpl="pdhl" aria-pressed="false">Yesterday's high/low sweep</button><button type="button" class="bt-chip" data-tpl="onhl" aria-pressed="false">Overnight high/low sweep</button><button type="button" class="bt-chip" data-tpl="fvg" aria-pressed="false">Fair value gap retest</button><button type="button" class="bt-chip" data-tpl="ema" aria-pressed="false">EMA crossover</button><button type="button" class="bt-chip" data-tpl="rsi" aria-pressed="false">RSI bounce</button><button type="button" class="bt-chip" data-tpl="brk" aria-pressed="false">20-candle breakout</button></div><p class="bt-tpl-note" id="bt-tpl-note">Mark the high and low of the first 15 minutes after the New York open. Trade the first close outside it.</p>
+      <div id="bt-saved" hidden><p class="mega-h">Your saved strategies</p><ul class="bt-saved" id="bt-saved-list"></ul></div></div>
+    <div class="bt-grid">
+      <aside class="bt-side">
+      <form class="bt-form" onsubmit="return false" aria-label="Strategy rules">
+        <fieldset class="bt-blk">
+          <legend><i>1</i>Market</legend>
+          <div class="bt-row">
+            <label class="bt-f "><span>Timeframe</span><select name="tf"><option value="5m">5 minute (~3 months)</option><option value="15m">15 minute (~3 months)</option><option value="1h">1 hour (~2.5 years)</option></select></label>
+            <label class="bt-f "><span>Contract</span><select name="contract"><option value="NQ">NQ ($20 a point)</option><option value="MNQ">MNQ ($2 a point)</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset class="bt-blk">
+          <legend><i>2</i>Entry</legend>
+          <label class="bt-f "><span>Trade when</span><select name="etype"><option value="orb">Opening range breakout</option><option value="sweep">Liquidity sweep</option><option value="fvg">Fair value gap retest</option><option value="ema">EMA crossover</option><option value="rsi">RSI bounce</option><option value="breakout">N-candle breakout</option></select></label>
+          <div class="bt-row">
+            <label class="bt-f " data-for="orb"><span>Range length (minutes)</span><input name="orb_mins" type="number" min="5" max="120" step="5"></label>
+            <label class="bt-f bt-wide" data-for="sweep"><span>Level swept</span><select name="sweep_level"><option value="pdhl">Yesterday's high and low</option><option value="onhl">Overnight high and low</option></select></label>
+            <label class="bt-f " data-for="ema"><span>Fast EMA</span><input name="ema_fast" type="number" min="2" max="200"></label>
+            <label class="bt-f " data-for="ema"><span>Slow EMA</span><input name="ema_slow" type="number" min="3" max="400"></label>
+            <label class="bt-f " data-for="rsi"><span>RSI length</span><input name="rsi_len" type="number" min="2" max="50"></label>
+            <label class="bt-f " data-for="rsi"><span>Buy back above</span><input name="rsi_lo" type="number" min="1" max="50"></label>
+            <label class="bt-f " data-for="rsi"><span>Sell back below</span><input name="rsi_hi" type="number" min="50" max="99"></label>
+            <label class="bt-f " data-for="fvg"><span>Smallest gap (points)</span><input name="fvg_min" type="number" min="0" max="200" step="0.25"></label>
+            <label class="bt-f " data-for="breakout"><span>Candles to look back</span><input name="brk_bars" type="number" min="2" max="200"></label>
+          </div>
+          <p class="bt-note" id="bt-orb-note" hidden>The opening range needs 5m or 15m candles. 1h candles start on the hour, so there's no 9:30 range to mark.</p>
+          <div class="bt-seg" role="group" aria-label="Direction"><button type="button" data-dir="both" aria-pressed="true">Both ways</button><button type="button" data-dir="long" aria-pressed="false">Longs only</button><button type="button" data-dir="short" aria-pressed="false">Shorts only</button></div>
+        </fieldset>
+        <fieldset class="bt-blk">
+          <legend><i>3</i>When</legend>
+          <div class="bt-row">
+            <label class="bt-f "><span>Trade from (New York)</span><input name="w_from" type="time" step="300"></label><small class="bt-uk" data-uk="w_from"></small>
+            <label class="bt-f "><span>Until (New York)</span><input name="w_to" type="time" step="300"></label><small class="bt-uk" data-uk="w_to"></small>
+          </div>
+          <div class="bt-days" role="group" aria-label="Days"><button type="button" data-day="1" aria-pressed="true">Mon</button><button type="button" data-day="2" aria-pressed="true">Tue</button><button type="button" data-day="3" aria-pressed="true">Wed</button><button type="button" data-day="4" aria-pressed="true">Thu</button><button type="button" data-day="5" aria-pressed="true">Fri</button></div>
+          <div class="bt-row">
+            <label class="bt-f "><span>Max trades a day (0 = no limit)</span><input name="max_day" type="number" min="0" max="20"></label>
+            <label class="bt-f bt-chk"><input type="checkbox" name="exit_on"><span>Close everything at a set time</span></label>
+            <span data-x><label class="bt-f "><span>Close at (New York)</span><input name="exit_at" type="time" step="300"></label><small class="bt-uk" data-uk="exit_at"></small></span>
+          </div>
+        </fieldset>
+        <fieldset class="bt-blk">
+          <legend><i>4</i>Stop and target</legend>
+          <div class="bt-row">
+            <label class="bt-f bt-wide"><span>Stop loss</span><select name="stype"><option value="structure">At the setup's own level</option><option value="points">A fixed number of points</option><option value="atr">A multiple of ATR</option></select></label>
+            <label class="bt-f " data-s="pts"><span>Points</span><input name="s_pts" type="number" min="1" max="1000" step="0.25"></label>
+            <label class="bt-f " data-s="atr"><span>× ATR(14)</span><input name="s_atr" type="number" min="0.25" max="10" step="0.25"></label>
+          </div>
+          <p class="bt-note">Setup's own level here means <span id="bt-struct">the other side of the opening range</span>, plus one tick.</p>
+          <div class="bt-row">
+            <label class="bt-f bt-wide"><span>Take profit</span><select name="ttype"><option value="r">A multiple of the risk (R)</option><option value="points">A fixed number of points</option><option value="none">No target (stop or time only)</option></select></label>
+            <label class="bt-f " data-t="r"><span>R</span><input name="t_r" type="number" min="0.25" max="20" step="0.25"></label>
+            <label class="bt-f " data-t="pts"><span>Points</span><input name="t_pts" type="number" min="1" max="2000" step="0.25"></label>
+          </div>
+          <div class="bt-row"><label class="bt-f bt-wide"><span>Move stop to breakeven at (R, 0 = off)</span><input name="be" type="number" min="0" max="10" step="0.25"></label></div>
+        </fieldset>
+        <details class="bt-blk bt-more">
+          <summary><i>5</i>Filters and costs</summary>
+          <div class="bt-row">
+            <label class="bt-f "><span>Trend filter</span><select name="trend"><option value="0">Off</option><option value="50">With the 50 EMA</option><option value="100">With the 100 EMA</option><option value="200">With the 200 EMA</option></select></label>
+            <label class="bt-f "><span>Skip if stop is bigger than (points)</span><input name="max_stop" type="number" min="0" step="0.25" placeholder="no limit"></label>
+          </div>
+          <div class="bt-row">
+            <label class="bt-f "><span>Slippage (ticks each way)</span><input name="slip" type="number" min="0" max="20"></label>
+            <label class="bt-f "><span>Commission ($ round trip)</span><input name="comm" type="number" min="0" max="50" step="0.1"></label>
+          </div>
+        </details>
+      </form>
+      </aside>
+      <section class="bt-res" aria-live="polite" aria-label="Results">
+        <div class="bt-card bt-head">
+          <p class="bt-k">Your strategy</p>
+          <p class="bt-sum" id="bt-sum"></p>
+          <p class="bt-status mono" id="bt-status">Loading…</p>
+          <div class="bt-acts"><button type="button" class="btn primary" id="bt-save">Save strategy</button><button type="button" class="btn" id="bt-share">Copy share link</button></div>
+        </div>
+        <div class="bt-verdict" id="bt-verdict"></div>
+        <div class="bt-kpis" id="bt-kpis"></div>
+        <div class="bt-card"><h2>Equity curve <small>in R, trade by trade</small></h2><canvas id="bt-eq" class="bt-cv" role="img" aria-label="Running total of results in R after each trade"></canvas><p class="bt-extra" id="bt-extra"></p></div>
+        <div class="bt-card bt-tc"><h2 id="bt-tc-h">Trade on the chart</h2><p class="bt-tc-why" id="bt-tc-why"></p><canvas id="bt-tc" class="bt-cv" role="img" aria-label="The selected trade on the chart with entry, stop and target"></canvas><p class="bt-small">Tap any trade in the list to see it here.</p></div>
+        <div class="bt-split">
+          <div class="bt-card"><h2>By day</h2><div id="bt-byday" class="bt-bars"></div></div>
+          <div class="bt-card"><h2>Longs vs shorts</h2><div id="bt-bydir" class="bt-bars"></div></div>
+        </div>
+        <div class="bt-card"><h2>By entry time <small>half-hours, New York time (hover for UK)</small></h2><div id="bt-byhour" class="bt-bars"></div></div>
+        <div class="bt-card"><h2>By month</h2><div id="bt-bymonth" class="bt-bars"></div></div>
+        <div class="bt-card"><h2>Every trade <small id="bt-tcount"></small></h2>
+          <div class="bt-tw"><table id="bt-trades" class="bt-table"><thead><tr><th>Date</th><th>Time (NY)</th><th>Side</th><th>Entry</th><th>Exit</th><th>Why it closed</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+          <button type="button" class="btn" id="bt-more" hidden>Show more</button>
+        </div>
+        <details class="bt-card bt-how"><summary>How the test works</summary>
+          <ul>
+            <li><b>Real candles.</b> NQ front-month futures from a free public feed: about 3 months of 5-minute candles and about 2.5 years of 1-hour candles. Some early days have gaps; trades never run across a gap.</li>
+            <li><b>No peeking.</b> Signals are checked when a candle closes, and the trade fills at the next candle's open.</li>
+            <li><b>Worst case.</b> If the stop and the target are both inside the same candle, we count it as a loss.</li>
+            <li><b>Costs included.</b> Slippage and commission come off every trade (set them under Filters and costs).</li>
+            <li><b>Results in R.</b> 1R is what you risked on that trade, so +2R means you made twice your risk. That treats every trade as the same size. The dollar figure is different: it trades 1 contract every time, so trades with wider stops count for more, and it can disagree with the R total.</li>
+            <li><b>One trade at a time,</b> and times are New York time (the exchange's clock), with UK time shown next to them.</li>
+          </ul>
+          <p>A backtest shows what happened, not what will happen. Use it to rule ideas out, then practise the ones that survive in the <a href="/replay">replay simulator</a> before risking money.</p>
+        </details>
+        <p class="bt-disc small muted">Education only, not financial advice. Past results don't guarantee future results. Trading futures carries a high risk of loss.</p>
+      </section>
+    </div>
+    <button type="button" class="bt-mini" id="bt-mini" aria-label="Jump to the results"></button>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-ft">
+    <nav class="ft-dir" aria-label="Site map">
+      <div><h2>Plan a trade</h2><ul>
+        <li><a href="/plan">Trading plan builder</a></li><li><a href="/risk">Risk calculator</a></li><li><a href="/today">Today</a></li><li><a href="/calendar">News calendar</a></li><li><a href="/sessions">Session clock</a></li></ul></div>
+      <div><h2>Practise and review</h2><ul>
+        <li><a href="/replay">Replay simulator</a></li><li><a href="/bullrun">Bull Run</a></li><li><a href="/playground">Playgrounds</a></li><li><a href="/journal">Trade journal</a></li><li><a href="/templates">Free templates</a></li><li><a href="/backtests">Backtests</a></li></ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="/learn/">Free course</a></li><li><a href="/progress">My progress</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/cheatsheet">Cheat sheet</a></li><li><a href="/videos">Videos</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
+      <div><h2>Prop firms and more</h2><ul>
+        <li><a href="/tracker">Eval tracker</a></li><li><a href="/prop-calculator">Prop calculator</a></li><li><a href="/simulator">Pass simulator</a></li><li><a href="/#deal">TradersScale 40% off</a></li>
+        <li><a href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">Discord</a></li><li><a href="https://www.tiktok.com/@bxtrades_" target="_blank" rel="noopener">TikTok</a></li><li><a href="/about">About BX</a></li><li><a href="/vote">Vote on what's next</a></li><li><a href="/media">Media kit</a></li></ul></div>
+    </nav>
+    <div class="ft-foot">
+      <p><strong>Not a broker.</strong> BXTrades is my personal education site. I'm not a broker or investment firm, I never manage anyone's money, and I'll never DM you asking you to invest.</p>
+      <p><strong>Disclaimer:</strong> Everything here is for education and entertainment, not financial advice. I'm not a financial adviser. Results shown are from a paper (simulated) account or backtests. Trading carries a high risk of loss and isn't suitable for everyone. Past performance doesn't guarantee future results.</p>
+      <p>Brand deals or questions: <a href="mailto:bxtrades1@gmail.com">bxtrades1@gmail.com</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+      <p class="mono">© <span id="year">2026</span> BXTrades · <span id="updated"></span></p>
+    </div>
+  </footer>
+
+  <script src="/script.js?v=36"></script>
+  <script src="/engine/backtest.js?v=1"></script><script src="/backtester.js?v=1"></script>
+</body>
+</html>

@@ -179,7 +179,7 @@
 })();
 
 // Optional accounts (sign in to save progress across devices): see /account.js.
-(function () { var s = document.createElement("script"); s.src = "/account.js?v=11"; s.defer = true; document.head.appendChild(s); })();
+(function () { var s = document.createElement("script"); s.src = "/account.js?v=12"; s.defer = true; document.head.appendChild(s); })();
 
 // Result numbers roll to their new value when you change an input (risk calculator, eval simulator),
 // so you can feel the result change. Always ends on the exact text the tool wrote.
@@ -297,7 +297,7 @@
   };
   var TABS = [
     ["home", "Home", "/", function (p) { return p === "/"; }],
-    ["tools", "Tools", "/tools", function (p) { return /^\/(tools|risk|today|calendar|sessions|replay|journal|tracker|prop-calculator|simulator|backtests|cheatsheet)$/.test(p); }],
+    ["tools", "Tools", "/tools", function (p) { return /^\/(tools|risk|today|calendar|sessions|replay|backtester|journal|tracker|prop-calculator|simulator|backtests|cheatsheet)$/.test(p); }],
     ["learn", "Learn", "/learn/", function (p) { return p.indexOf("/learn") === 0 || p === "/glossary" || p === "/videos"; }],
     ["bullrun", "Bull Run", "/bullrun", function (p) { return p === "/bullrun"; }],
     ["discord", "Discord", "https://discord.gg/6UCdDEGptX", function (p) { return p === "/community"; }]
@@ -320,6 +320,7 @@
     risk: ["Risk calculator", "Size your trade from your stop."],
     journal: ["Trade journal", "Log the trade and watch your stats build."],
     replay: ["Replay simulator", "Practise the setup on real past charts."],
+    backtester: ["Strategy backtester", "Test a whole strategy on real NQ data in seconds."],
     bullrun: ["Bull Run", "Today's Daily Charge or a 60-second Blitz."],
     today: ["Today", "What moves the market today."],
     calendar: ["News calendar", "Check when the big news hits."],
@@ -332,7 +333,7 @@
     glossary: ["Glossary", "Every trading word in plain English."]
   };
   var NEXT = {
-    "/risk": ["journal", "calendar"], "/plan": ["journal", "risk"], "/journal": ["replay", "risk"], "/replay": ["journal", "clash"],
+    "/risk": ["journal", "calendar"], "/plan": ["journal", "risk"], "/journal": ["replay", "risk"], "/replay": ["backtester", "journal"], "/backtester": ["replay", "journal"],
     "/clash": ["replay", "learn"], "/today": ["calendar", "risk"], "/calendar": ["today", "sessions"],
     "/sessions": ["calendar", "today"], "/tracker": ["prop-calculator", "simulator"],
     "/prop-calculator": ["simulator", "tracker"], "/simulator": ["tracker", "risk"],
@@ -900,7 +901,7 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
     dt.appendChild(btn({ u: "/glossary#" + id, t: name, k: "Word" }, true));
   });
   // Tools: on each tool's tile, and on the tool's own page next to its title
-  var TOOLS = { "/journal": "Trade journal", "/risk": "Risk calculator", "/calendar": "News calendar", "/bullrun": "Bull Run", "/replay": "Replay simulator",
+  var TOOLS = { "/journal": "Trade journal", "/risk": "Risk calculator", "/calendar": "News calendar", "/bullrun": "Bull Run", "/replay": "Replay simulator", "/backtester": "Strategy backtester",
     "/plan": "Trading plan builder", "/sessions": "Session clock", "/tracker": "Eval tracker", "/prop-calculator": "Prop firm calculator", "/simulator": "Pass simulator",
     "/templates": "Free templates", "/cheatsheet": "Cheat sheet", "/today": "Today", "/review": "Review my mistakes", "/league": "Weekly league" };
   document.querySelectorAll(".tl li > a[href]").forEach(function (a) {
@@ -916,7 +917,7 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
 
 // ----- Tool colours (like Stripe's product pages): one soft colour per tool, used only in small places -----
 (function () {
-  var C = { "/journal": "#3f8f63", "/risk": "#c39a2c", "/calendar": "#4f7aa8", "/clash": "#b8574a", "/replay": "#7b62a6", "/plan": "#3a8a8a",
+  var C = { "/journal": "#3f8f63", "/risk": "#c39a2c", "/calendar": "#4f7aa8", "/clash": "#b8574a", "/replay": "#7b62a6", "/backtester": "#7b62a6", "/plan": "#3a8a8a",
     "/sessions": "#c27a3a", "/tracker": "#9a6a8a", "/prop-calculator": "#9a6a8a", "/simulator": "#9a6a8a", "/templates": "#8a7a52",
     "/learn": "#5a6fae", "/playground": "#5a6fae", "/glossary": "#6f7680", "/cheatsheet": "#6f7680", "/today": "#c39a2c", "/review": "#5a6fae", "/league": "#b38f0f", "/progress": "#3f8f63" };
   function key(h) { if (!h) return ""; h = h.replace(/\.html$/, "").replace(/[#?].*$/, ""); if (/^\/learn\//.test(h)) return "/learn"; return h.replace(/\/$/, ""); }
@@ -935,6 +936,7 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
     "/calendar": '<rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/>',
     "/sessions": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
     "/replay": '<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6M3 3v4.5h4.5"/><path d="M10 9v6l5-3z" fill="currentColor"/>',
+    "/backtester": '<path d="M3 3v18h18"/><path d="M6.5 15l3.5-4 3 2.5 5-6.5"/><circle cx="18" cy="7" r="1.4" fill="currentColor" stroke="none"/>',
     "/clash": '<path d="M7 3v3M7 15v6M17 3v5M17 17v4"/><rect x="4.5" y="6" width="5" height="9" rx="1"/><rect x="14.5" y="8" width="5" height="9" rx="1"/>',
     "/journal": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4M12 16h3"/>',
     "/templates": '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
