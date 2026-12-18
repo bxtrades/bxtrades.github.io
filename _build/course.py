@@ -47,9 +47,52 @@ def thumb(le):
     return f'/images/videos/{t}'
 
 
+def _words(o):
+    if isinstance(o, str):
+        return len(re.sub(r"<[^>]+>", " ", o).split())
+    if isinstance(o, list):
+        return sum(_words(x) for x in o)
+    if isinstance(o, dict):
+        return sum(_words(v) for k, v in o.items() if k not in ("id", "thumb", "pic", "video", "ep"))
+    return 0
+
+
+def lesson_min(le):
+    """Rough time for one lesson: reading at 200 words a minute, plus about 2.5 minutes for the charts, drill and quiz."""
+    w = _words({k: v for k, v in le.items() if k not in ("drill", "drills", "quiz", "level", "lnum", "n")})
+    return max(3, round(w / 200 + 2.5))
+
+
+# Small drawings for each level (trading shapes, not icons). Keyed by level id; anything new gets the candles.
+_C = 'class="g-c"'
+GLYPH = {
+    "foundations": '<line x1="14" y1="8" x2="14" y2="34"/><rect class="g-up" x="10" y="14" width="8" height="14" rx="1.5"/><line x1="32" y1="5" x2="32" y2="30"/><rect class="g-dn" x="28" y="11" width="8" height="13" rx="1.5"/><line x1="50" y1="3" x2="50" y2="27"/><rect class="g-up" x="46" y="7" width="8" height="15" rx="1.5"/>',
+    "price-action": '<line class="g-dash" x1="22" y1="13" x2="62" y2="13"/><polyline class="g-ln" points="3,33 14,21 22,27 34,13 41,19 58,4"/><circle class="g-dot-up" cx="45" cy="13" r="2.6"/>',
+    "chart-patterns": '<line class="g-dash" x1="2" y1="28" x2="62" y2="28"/><polyline class="g-ln" points="3,35 13,20 20,28 32,7 44,28 51,20 61,35"/>',
+    "indicators": '<polyline class="g-ln" points="3,30 9,24 14,27 20,17 26,21 32,12 38,16 44,9 50,14 56,6 61,9"/><path class="g-ma" d="M3 33 C 18 28, 26 22, 34 18 S 52 11, 61 10"/>',
+    "news-and-economy": '<polyline class="g-ln" points="3,27 10,25 17,28 24,26 31,27 38,25"/><line x1="48" y1="2" x2="48" y2="38"/><rect class="g-up" x="44" y="7" width="8" height="25" rx="1.5"/><circle class="g-dot-dn" cx="9" cy="9" r="3.2"/>',
+    "markets": '<rect class="g-box" x="2" y="2" width="28" height="16" rx="3"/><rect class="g-box" x="34" y="2" width="28" height="16" rx="3"/><rect class="g-box" x="2" y="22" width="28" height="16" rx="3"/><rect class="g-box" x="34" y="22" width="28" height="16" rx="3"/><polyline class="g-ln g-up-ln" points="6,14 12,11 17,12 22,7 27,6"/><polyline class="g-ln g-dn-ln" points="38,6 43,9 48,8 53,13 58,14"/><polyline class="g-ln g-up-ln" points="6,34 11,30 16,32 21,27 27,25"/><polyline class="g-ln" points="38,30 43,27 48,32 53,26 58,29"/>',
+    "risk": '<rect class="g-tp" x="6" y="4" width="52" height="16" rx="2"/><rect class="g-sl" x="6" y="20" width="52" height="9" rx="2"/><line x1="6" y1="20" x2="58" y2="20"/><polyline class="g-ln" points="2,34 12,28 20,31 30,22 38,24 48,12 56,7"/>',
+    "psychology": '<polyline class="g-ln" points="2,20 6,7 10,33 14,10 18,30 23,14 28,26 34,18 40,22 47,19.5 54,20.5 62,20"/>',
+    "putting-it-together": '<polyline class="g-ln" points="3,34 12,27 18,30 27,21 33,24 44,13 52,15 60,6"/><circle class="g-dot-up" cx="18" cy="30" r="2.6"/><line x1="60" y1="6" x2="60" y2="0"/><path class="g-flag" d="M60 0 L 52 2.5 L 60 5 Z"/>',
+}
+
+
+def glyph(lid):
+    return (f'<svg class="lt-g" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false">'
+            f'{GLYPH.get(lid, GLYPH["foundations"])}</svg>')
+
+
+TEST_ICON = ('<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">'
+             '<circle cx="20" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/>'
+             '<circle cx="20" cy="17" r="7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.2"/>'
+             '<path d="M15.8 17.2l2.9 2.9 5.6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+             '<path d="M13.5 26l-3 10 5.2-2.4 3 4.4 2.3-10.8M26.5 26l3 10-5.2-2.4-3 4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>')
+
+
 # ---------- course page ----------
 # Level tiles act as tabs: pick a level, see its lessons. Without JavaScript every level shows.
-tiles, panels = [], []
+tiles, panels, LV_MIN = [], [], {}
 for li, lv in enumerate(C["levels"]):
     rows = []
     lv_lessons = [x for x in flat if x["level"] is lv]
@@ -57,26 +100,49 @@ for li, lv in enumerate(C["levels"]):
         vid = '<span class="ls-v" title="Has a video">▶</span>' if le.get("video") else ""
         rows.append(f'''<li data-id="{le["id"]}" data-title="{esc(le["title"])}"><a href="/learn/{le["id"]}"><span class="ls-n">{le["n"]:02d}</span><span class="ls-t">{esc(le["title"])}<small>{esc(le["idea"][:96].rsplit(" ", 1)[0] + ("…" if len(le["idea"]) > 96 else ""))}</small></span>{vid}<span class="ls-s" aria-hidden="true"></span><span class="sr-only ls-sr"></span></a></li>''')
     n = len(rows)
+    mins = sum(lesson_min(x) for x in lv_lessons)
+    vids = sum(1 for x in lv_lessons if x.get("video"))
+    LV_MIN[lv["id"]] = mins
+    nq, npass = test_size(lv)
     tiles.append(f'''<button type="button" class="lt" role="tab" id="lt-{lv["id"]}" aria-controls="lv-{lv["id"]}" aria-selected="false" data-level="{lv["id"]}">
+        <span class="lt-top"><span class="lt-n mono" aria-hidden="true">{li + 1:02d}</span><span class="lt-tag" data-lt-tag></span>{glyph(lv["id"])}</span>
         <span class="lt-k">Level {li + 1}</span><b>{esc(lv["title"])}</b><span class="lt-b">{esc(lv["blurb"])}</span>
-        <span class="lt-p"><i style="width:0"></i></span><span class="lt-c mono"><span data-lv-done>0</span>/{n} done</span></button>''')
+        <span class="lt-p"><i style="width:0"></i></span><span class="lt-c mono"><span data-lv-done>0</span>/{n} done<span class="lt-min"> · ~{mins} min</span></span></button>''')
+    meta = [f"{n} lessons", f"~{mins} min"] + ([f"{vids} video{'s' if vids != 1 else ''}"] if vids else [])
     panels.append(f'''
     <section class="lv" id="lv-{lv["id"]}" role="tabpanel" aria-labelledby="lt-{lv["id"]}" data-level="{lv["id"]}">
-      <header class="lv-head"><p class="lv-k">Level {li + 1} of {len(C["levels"])}</p><h2>{esc(lv["title"])}</h2><p class="lv-b">{esc(lv["blurb"])}</p><p class="lv-p mono"><span data-lv-done>0</span> of {n} done</p>{pdf_link(lv, li + 1)}</header>
+      <header class="lv-head"><span class="lv-n" aria-hidden="true">{li + 1:02d}</span><p class="lv-k">Level {li + 1} of {len(C["levels"])}</p><h2>{esc(lv["title"])}</h2><p class="lv-b">{esc(lv["blurb"])}</p><ul class="lv-meta mono">{"".join(f"<li>{m}</li>" for m in meta)}</ul><p class="lv-p mono"><span data-lv-done>0</span> of {n} done</p>{pdf_link(lv, li + 1)}</header>
+      <div class="lv-body">
       <ol class="ls">{"".join(rows)}</ol>
-      <a class="lv-test" href="/learn/test-{lv["id"]}" data-test="{lv["id"]}"><b>Level {li + 1} test</b><span>{test_size(lv)[0]} questions · get {test_size(lv)[1]} right to pass</span><em data-test-res></em></a>
+      <a class="lv-test" href="/learn/test-{lv["id"]}" data-test="{lv["id"]}"><span class="lv-test-i">{TEST_ICON}</span><span class="lv-test-t"><b>Level {li + 1} test</b><span>{nq} questions · get {npass} right to pass</span><em data-test-res></em></span><span class="lv-test-go">Take the test <span aria-hidden="true">→</span></span></a>
+      </div>
     </section>''')
 levels_html = ['<div class="lts" role="tablist" aria-label="Course levels">' + "".join(tiles) + '</div>'] + panels
+ALL_MIN = sum(LV_MIN.values())
+HOURS = f"{ALL_MIN / 60:.1f}".rstrip("0").rstrip(".")
+RING_C = 326.7  # 2πr for r=52 in the progress ring
 
 hub_main = f'''  <main class="page course" data-total="{TOTAL}" data-ids="{" ".join(ids)}">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Free course</li></ol></nav>
-    <p class="kicker">Free course · by Boris</p>
-    <h1 class="page-title">Trading Made <span class="hl">Simple</span></h1>
-    <p class="lead">{TOTAL} short lessons, from reading a candle to managing risk and your own mindset. Each one has simple explanations with charts, a practice drill and a quick quiz.</p>
-    <div class="cprog">
-      <div class="cprog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="{TOTAL}" aria-valuenow="0" aria-label="Course progress"><i style="width:0"></i></div>
-      <p class="mono"><b data-done>0</b> of {TOTAL} lessons done</p>
-      <a class="btn primary" id="c-go" href="/learn/{ids[0]}">Start lesson 1 →</a>
+    <div class="c-hero">
+      <div class="c-hero-t">
+        <p class="kicker">Free course · by Boris</p>
+        <h1 class="page-title">Trading Made <span class="hl">Simple</span></h1>
+        <p class="lead">{TOTAL} short lessons, from reading a candle to managing risk and your own mindset. Each one has simple explanations with charts, a practice drill and a quick quiz.</p>
+        <dl class="c-stats">
+          <div><dt>Lessons</dt><dd class="mono">{TOTAL}</dd></div>
+          <div><dt>Levels</dt><dd class="mono">{len(C["levels"])}</dd></div>
+          <div><dt>Hours</dt><dd class="mono">~{HOURS}</dd></div>
+          <div><dt>Cost</dt><dd class="mono">£0</dd></div>
+        </dl>
+      </div>
+      <div class="cprog">
+        <span class="cprog-k">Your progress</span>
+        <div class="c-ring" aria-hidden="true"><svg viewBox="0 0 120 120" width="120" height="120"><circle class="c-ring-bg" cx="60" cy="60" r="52"/><circle class="c-ring-fg" cx="60" cy="60" r="52" stroke-dasharray="{RING_C}" stroke-dashoffset="{RING_C}"/></svg><span class="c-ring-n mono"><b data-pct>0</b>%</span></div>
+        <div class="cprog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="{TOTAL}" aria-valuenow="0" aria-label="Course progress"><i style="width:0"></i></div>
+        <p class="mono"><b data-done>0</b> of {TOTAL} lessons done</p>
+        <a class="btn primary" id="c-go" href="/learn/{ids[0]}">Start lesson 1 →</a>
+      </div>
     </div>
     <p class="lts-h mega-h">Pick a level</p>
     {"".join(levels_html)}
@@ -109,7 +175,7 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free beginner trading course in {TOTAL} short lessons: candlesticks, timeframes, support and resistance, liquidity, fair value gaps, sessions, risk to reward and leverage.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    scripts='<script src="/learn.js?v=9"></script>'))
+    scripts='<script src="/learn.js?v=10"></script>'))
 
 # ---------- lesson pages ----------
 for i, le in enumerate(flat):
@@ -261,7 +327,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        scripts='<script src="/learn.js?v=9"></script><script src="/nl.js?v=2" defer></script>' + ('<script src="/playground.js?v=1" defer></script>' if le.get("play") else "")))
+        scripts='<script src="/learn.js?v=10"></script><script src="/nl.js?v=2" defer></script>' + ('<script src="/playground.js?v=1" defer></script>' if le.get("play") else "")))
 
 # Remove pages for lessons that no longer exist
 for f in os.listdir(os.path.join(ROOT, "learn")):

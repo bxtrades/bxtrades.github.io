@@ -26,6 +26,23 @@
         tile.classList.toggle("done", c === t);
       }
     });
+    // Course page: the progress ring, "Up next" on the next lesson and a tag on each level tile
+    var nx = ids.filter(function (id) { return !d.done[id]; })[0];
+    document.querySelectorAll(".ls li[data-id]").forEach(function (li) { li.classList.toggle("next", li.dataset.id === nx); });
+    var ring = document.querySelector(".c-ring-fg");
+    if (ring) {
+      var C = parseFloat(ring.getAttribute("stroke-dasharray")) || 326.7, pct = ids.length ? done.length / ids.length : 0;
+      ring.style.strokeDashoffset = (C * (1 - pct)).toFixed(1);
+      var pn = document.querySelector("[data-pct]"); if (pn) pn.textContent = Math.round(pct * 100);
+    }
+    var curLv = nx && document.querySelector('.ls li[data-id="' + nx + '"]');
+    curLv = curLv ? curLv.closest(".lv").dataset.level : null;
+    document.querySelectorAll(".lt").forEach(function (t) {
+      var tag = t.querySelector("[data-lt-tag]"); if (!tag) return;
+      var full = t.classList.contains("done"), here = t.dataset.level === curLv && done.length > 0;
+      tag.textContent = full ? "Done" : here ? "You're here" : "";
+      t.classList.toggle("here", here && !full);
+    });
     var bar = document.querySelector(".cprog-bar");
     if (bar) {
       bar.querySelector("i").style.width = (100 * done.length / ids.length) + "%";
@@ -52,7 +69,11 @@
     main.classList.add("js-tabs");
     var pick = function (id, focus) {
       tiles.forEach(function (t) { var on = t.dataset.level === id; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
-      document.querySelectorAll(".lv").forEach(function (p) { p.hidden = p.dataset.level !== id; });
+      document.querySelectorAll(".lv").forEach(function (p) {
+        var show = p.dataset.level === id, was = !p.hidden;
+        p.hidden = !show;
+        if (show && !was) { p.classList.remove("lv-in"); void p.offsetWidth; p.classList.add("lv-in"); }
+      });
       try { history.replaceState(null, "", "#" + id); } catch (e) {}
     };
     tiles.forEach(function (t, i) {

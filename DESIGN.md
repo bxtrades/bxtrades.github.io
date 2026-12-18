@@ -267,3 +267,11 @@ Boris felt Candle Clash was too much like gambling, so Bull Run is a skill-based
 
 ## Candle Clash → Bull Run (Dec 2026)
 Bull Run replaced Candle Clash everywhere it was promoted: top nav, footer, homepage cards and FAQ, Tools, Today, Community, course "try it" links, Progress, League and the XP chip. `/clash` and `/challenge` now redirect to `/bullrun`. The "played today" dot, the welcome-back tile and the streak on Progress now read Bull Run (`bxt-floor-v1`). Old Candle Clash XP still counts, labelled "(old game)". The Candle Clash code (clash.js, Supabase tables) is still in the repo history if it is ever wanted back. The Discord `/clash` command (Supabase Edge Function in `_build/discord-bot`) still shows Candle Clash.
+
+## Course page: premium look (Dec 2026)
+Boris asked for the course page and levels to feel more premium. All of it is in `_build/course.py` (markup), the "COURSE PAGE: PREMIUM" block at the end of `pages.css`, and the ring/tag code in `learn.js` `paint()`.
+- **Cover:** title and lead on the left with a stats row (lessons, levels, hours, cost, worked out from data/course.json), and a "Your progress" card on the right with a progress ring (`.c-ring`), mastery line and the one yellow button. The old `.cprog-bar` is still there for screen readers but hidden.
+- **Level map:** 3×3 grid (a swipe row on phones). Each tile has a big light numeral, a status tag (`[data-lt-tag]`: "You're here" on the level with your next lesson, "Done" when finished) and a small drawing of a trading shape for that level (`GLYPH` in course.py; a new level falls back to the candles). Time per level is rough: words ÷ 200 + 2.5 min per lesson (`lesson_min`).
+- **Level panel:** outlined serif numeral, meta pills, sticky on computers. Lessons sit on a timeline rail: numbers in circles, done = green tick (the rail turns green between done lessons), next lesson = yellow circle with a soft pulse and an "Up next" pill.
+- **Level test:** a card with a rosette drawing and a "Take the test" pill (it turns quiet once you have a score).
+- Switching levels fades the panel in and staggers the rows. All motion is off for reduced motion.
