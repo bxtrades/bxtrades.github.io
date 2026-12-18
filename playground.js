@@ -341,6 +341,271 @@
     draw(); window.addEventListener("themechange", draw);
   }
 
-  var MAKERS = { ruin: ruin, stop: stop, leverage: leverage, candle: candle, zoom: zoom, hunt: hunt };
+  // Made-up candles that walk through set turning points. Returns { c: candles, piv: index of each turning point }
+  function walk(points, per, seed, noise) {
+    var s = seed || 1, r = function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+    var c = [], piv = [0], p = points[0];
+    for (var k = 1; k < points.length; k++) {
+      var a = points[k - 1], b = points[k], n = per[k - 1] || per;
+      for (var i = 1; i <= n; i++) {
+        var o = p, cl = a + (b - a) * i / n + (i < n ? (r() - .5) * noise : 0);
+        var up = b > a, h = Math.max(o, cl) + r() * noise * .5, l = Math.min(o, cl) - r() * noise * .5;
+        if (i === n) { if (up) h = Math.max(h, b + noise * .15); else l = Math.min(l, b - noise * .15); }
+        c.push([o, h, l, cl]); p = cl;
+      }
+      piv.push(c.length - 1);
+    }
+    return { c: c, piv: piv };
+  }
+  function stepper(box, total, start, onDraw, name) {
+    var st = { n: start, timer: null };
+    function stop() { if (st.timer) { clearInterval(st.timer); st.timer = null; } }
+    function draw() { onDraw(st.n); playB.textContent = st.timer ? "Pause" : st.n >= total ? "Play again" : "Play"; }
+    function step(d) { stop(); st.n = Math.max(1, Math.min(total, st.n + d)); draw(); track(name); }
+    function play() {
+      if (st.timer) { stop(); draw(); return; }
+      if (st.n >= total) st.n = start;
+      if (reduce) { st.n = total; draw(); return; }
+      st.timer = setInterval(function () { st.n++; if (st.n >= total) { st.n = total; stop(); } draw(); }, 420); draw(); track(name);
+    }
+    var row = btns([["Play", play, "pg-play"], ["← Back", function () { step(-1); }], ["Next →", function () { step(1); }]]), playB = row.firstChild;
+    box.appendChild(row);
+    return { draw: draw, st: st };
+  }
+  function grid(k, W, H, y, lo, hi, every, left) {
+    var g = ""; for (var v = Math.ceil(lo / every) * every; v <= hi; v += every) g += '<line x1="' + (left || 10) + '" x2="' + (W - 10) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + k.rule + '" opacity=".45"/>';
+    return g;
+  }
+
+  // ---------- 7. Break of structure: swings label themselves until price closes past one ----------
+  function bos(box) {
+    var pts = [100, 104, 102, 107, 104.5, 109, 106.2, 108, 103.8], per = [4, 3, 5, 3, 4, 3, 3, 5];
+    var w = walk(pts, per, 41, .55), c = w.c, piv = w.piv;
+    var LAB = ["", "H", "HL", "HH", "HL", "HH", "HL", "LH", "LL"];
+    // where a candle CLOSES past the level that matters
+    function firstClose(from, lvl, up) { for (var i = from; i < c.length; i++) if (up ? c[i][3] > lvl : c[i][3] < lvl) return i; return -1; }
+    var EV = [
+      { at: firstClose(piv[2] + 1, pts[1], true), lvl: pts[1], from: piv[1], up: true, t: "BOS" },
+      { at: firstClose(piv[4] + 1, pts[3], true), lvl: pts[3], from: piv[3], up: true, t: "BOS" },
+      { at: firstClose(piv[7] + 1, pts[6], false), lvl: pts[6], from: piv[6], up: false, t: "CHoCH" }
+    ];
+    var narrow = (box.clientWidth || 600) < 520, W = narrow ? 420 : 720, H = narrow ? 320 : 330;
+    var svg = mkSvg(W, H), cap = el("p", { class: "pg-note", "aria-live": "polite" });
+    var hi = 110.3, lo = 98.8, y = function (v) { return 18 + (hi - v) / (hi - lo) * (H - 40); }, cw = (W - 20) / c.length, X = function (i) { return 10 + cw * (i + .5); };
+    box.appendChild(el("p", { class: "pg-k", html: "Explainer · mark the swings, spot the break" }));
+    var S = stepper(box, c.length, piv[2] + 1, function (n) {
+      var k = C(), g = grid(k, W, H, y, lo, hi, 2);
+      c.slice(0, n).forEach(function (b, i) { g += candleSvg(X(i), b[0], b[1], b[2], b[3], cw * .6, y, k); });
+      // swing labels once confirmed (the next leg has started)
+      piv.forEach(function (pi, j) {
+        if (!LAB[j] || pi + 2 > n - 1) return;
+        var isHigh = pts[j] > pts[j - 1], yy = isHigh ? y(c[pi][1]) - 10 : y(c[pi][2]) + 18;
+        var col = LAB[j] === "LH" || LAB[j] === "LL" ? k.red : k.ink;
+        g += txt(X(pi), yy, LAB[j], { fill: col, anchor: "middle", fs: 12, w: 700, mono: 1 });
+      });
+      var last = null;
+      EV.forEach(function (e) {
+        if (e.at < 0) return;
+        var reached = n - 1 >= e.at, col = e.t === "CHoCH" ? k.red : k.green;
+        if (n - 1 < e.from + 2) return;
+        var x2 = reached ? X(e.at) : X(n - 1) + cw;
+        g += '<line x1="' + X(e.from) + '" x2="' + x2 + '" y1="' + y(e.lvl) + '" y2="' + y(e.lvl) + '" stroke="' + (reached ? col : k.muted) + '" stroke-width="1.4" stroke-dasharray="5 4"/>';
+        if (reached) { g += txt((X(e.from) + X(e.at)) / 2, y(e.lvl) + (e.up ? -6 : 16), e.t, { fill: col, anchor: "middle", fs: 12, w: 700, mono: 1 }); last = e; }
+      });
+      svg.innerHTML = g;
+      var nextEv = EV.filter(function (e) { return e.at >= n - 1 || n - 1 < e.at; })[0];
+      cap.innerHTML = !last ? "<b>An uptrend: higher highs (HH) and higher lows (HL).</b> The dashed line is the last high. Watch for a candle to <i>close</i> above it." :
+        last === EV[0] && n - 1 < EV[1].at ? "<b>Break of structure (BOS).</b> A candle closed above the last high, so the uptrend is carrying on. Now that new high is the line to watch." :
+        last === EV[1] ? "<b>Another BOS.</b> Same thing again: a close above the last high. As long as this keeps happening, the trend is up." :
+        "<b>Change of character (CHoCH).</b> Price made a lower high (LH), then closed below the last higher low. The uptrend's pattern broke, so the trend might be turning.";
+      svg.setAttribute("aria-label", n + " candles. " + cap.textContent);
+    }, "bos");
+    box.appendChild(svg); box.appendChild(cap);
+    box.appendChild(el("p", { class: "pg-try", html: "Try this: press Next slowly near each dashed line. A wick poking through isn't enough; it only counts when a candle closes past it." }));
+    S.draw(); window.addEventListener("themechange", S.draw);
+  }
+
+  // ---------- 8. Fair value gap: three candles, the gap shades in, then price comes back ----------
+  function fvg(box) {
+    var c = [[100, 100.6, 99.5, 100.3], [100.3, 100.9, 99.9, 100.1], [100.1, 100.7, 99.7, 100.5], [100.5, 101.1, 100.2, 100.9],
+      [100.9, 101.3, 100.6, 101.1], [101.1, 104.4, 101, 104.2], [104.2, 105.3, 102.6, 105], [105, 105.6, 104.4, 105.3],
+      [105.3, 105.9, 104.6, 104.8], [104.8, 105, 103.8, 104], [104, 104.2, 102.4, 102.8], [102.8, 104.1, 102.3, 103.9],
+      [103.9, 105.6, 103.7, 105.4], [105.4, 106.8, 105.2, 106.6], [106.6, 107.4, 106.2, 107.1]];
+    var A = 4, Bc = 5, Cc = 6, top = c[Cc][2], bot = c[A][1];
+    var narrow = (box.clientWidth || 600) < 520, W = narrow ? 420 : 720, H = narrow ? 320 : 330;
+    var svg = mkSvg(W, H), cap = el("p", { class: "pg-note", "aria-live": "polite" });
+    var hi = 108, lo = 99, y = function (v) { return 16 + (hi - v) / (hi - lo) * (H - 36); }, cw = (W - 20) / c.length, X = function (i) { return 10 + cw * (i + .5); };
+    box.appendChild(el("p", { class: "pg-k", html: "Explainer · watch a fair value gap form and fill" }));
+    var S = stepper(box, c.length, 5, function (n) {
+      var k = C(), g = grid(k, W, H, y, lo, hi, 1);
+      var formed = n > Cc, touched = n > 10;
+      if (formed) {
+        g += '<rect x="' + (X(A) - cw * .4) + '" y="' + y(top) + '" width="' + (W - 10 - X(A) + cw * .4) + '" height="' + (y(bot) - y(top)) + '" fill="' + k.hi + '" opacity="' + (touched ? .5 : .32) + '" rx="3"/>';
+        g += txt(W - 14, y(top) - 6, touched ? "gap filled, price bounced" : "fair value gap", { fill: k.ink, anchor: "end", fs: 12, w: 700 });
+        g += '<line x1="' + X(A) + '" x2="' + (W - 10) + '" y1="' + y(bot) + '" y2="' + y(bot) + '" stroke="' + k.ink + '" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>';
+        g += '<line x1="' + X(Cc) + '" x2="' + (W - 10) + '" y1="' + y(top) + '" y2="' + y(top) + '" stroke="' + k.ink + '" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>';
+      }
+      c.slice(0, n).forEach(function (b, i) { g += candleSvg(X(i), b[0], b[1], b[2], b[3], cw * .58, y, k); });
+      if (n > A) [A, Bc, Cc].forEach(function (i, j) { if (i < n) g += '<circle cx="' + X(i) + '" cy="' + (H - 14) + '" r="9" fill="' + (formed ? k.hi : k.card) + '" stroke="' + k.ink + '" stroke-width="1"/>' + txt(X(i), H - 10, j + 1, { fill: k.ink, anchor: "middle", fs: 11, w: 700, mono: 1 }); });
+      svg.innerHTML = g;
+      cap.innerHTML = n <= A + 1 ? "<b>Price is drifting sideways.</b> Then buyers step in hard: watch candle 2 of the next three." :
+        n <= Cc ? "<b>A big fast candle (2).</b> It moved so quickly that not much trading happened on the way up. Now look at candle 3." :
+        n <= 9 ? "<b>The gap:</b> candle 1's high and candle 3's low don't overlap. That empty space (yellow) is the fair value gap, an area price skipped through." :
+        n <= 11 ? "<b>Price comes back into the gap.</b> Gaps often act like a magnet. Traders watch for price to fill some or all of it." :
+        "<b>And it bounces.</b> The gap acted as support, and the move carried on. It doesn't always happen, which is why traders still use a stop.";
+      svg.setAttribute("aria-label", n + " candles. " + cap.textContent);
+    }, "fvg");
+    box.appendChild(svg); box.appendChild(cap);
+    box.appendChild(el("p", { class: "pg-try", html: "Try this: stop on the candle after 3 and check the wicks. The gap is only the bit where candle 1 and candle 3 don't overlap." }));
+    S.draw(); window.addEventListener("themechange", S.draw);
+  }
+
+  // ---------- 9. Trading sessions: drag through 24 hours of UK time ----------
+  function sessions(box) {
+    var SES = [["Asia (Tokyo)", 0, 9, "Quiet. Builds a range."], ["London", 8, 16.5, "Wakes up. Often the first big move."], ["New York", 14.5, 21, "The busiest. Big US news lands at 13:30 just before."]];
+    function busy(h) { var v = .12; SES.forEach(function (s, i) { if (h >= s[1] && h < s[2]) v += [.18, .38, .5][i]; }); if (h >= 13.5 && h < 16.5) v += .25; if (h >= 13.5 && h < 13.75) v += .2; return Math.min(1, v); }
+    var now = new Date(), uk = 12;
+    try { var p = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hour12: false }).format(now).split(":"); uk = (+p[0] % 24) + (+p[1]) / 60; } catch (e) {}
+    var st = { h: Math.round(uk * 4) / 4 };
+    var narrow = (box.clientWidth || 600) < 520, W = narrow ? 420 : 720, H = narrow ? 268 : 230, L = 12, R = W - 12;
+    var svg = mkSvg(W, H, "pg-drag"), cap = el("div", { class: "pg-stats", "aria-live": "polite" });
+    var X = function (h) { return L + h / 24 * (R - L); };
+    function hm(h) { var m = Math.round(h * 60) % 1440; return (m < 600 ? "0" : "") + Math.floor(m / 60) + ":" + ((m % 60) < 10 ? "0" : "") + (m % 60); }
+    function draw() {
+      var k = C(), g = "", cols = [k.muted, k.green, k.red], top = narrow ? 120 : 108;
+      // activity curve
+      var d = ""; for (var i = 0; i <= 96; i++) { var h = i / 4; d += (i ? "L" : "M") + X(h).toFixed(1) + " " + (top - 8 - busy(h) * (top - 30)).toFixed(1); }
+      g += '<path d="' + d + "L" + X(24) + " " + (top - 8) + "L" + X(0) + " " + (top - 8) + 'Z" fill="' + k.hi + '" opacity=".35"/><path d="' + d + '" fill="none" stroke="#c39a2c" stroke-width="2"/>';
+      g += txt(L, 16, "how busy it usually is", { fill: k.muted, fs: narrow ? 13 : 11, mono: 1, w: 600 });
+      g += '<rect x="' + X(13.5) + '" y="20" width="' + (X(16.5) - X(13.5)) + '" height="' + (top + 3 * 26 - 14) + '" fill="' + k.hi + '" opacity=".18"/>' + txt((X(13.5) + X(16.5)) / 2, 34, "overlap", { fill: k.ink, anchor: "middle", fs: 11, w: 700 });
+      SES.forEach(function (s, i) {
+        var yy = top + i * (narrow ? 30 : 26), bh = narrow ? 24 : 18, on = st.h >= s[1] && st.h < s[2];
+        g += '<rect x="' + X(s[1]) + '" y="' + yy + '" width="' + (X(s[2]) - X(s[1])) + '" height="' + bh + '" rx="' + bh / 2 + '" fill="' + cols[i] + '" opacity="' + (on ? .95 : .35) + '"/>';
+        g += txt(X(s[1]) + 8, yy + bh * .72, narrow ? s[0].replace(" (Tokyo)", "") : s[0], { fill: "#fff", fs: narrow ? 13 : 11, w: 700 });
+      });
+      for (var t = 0; t <= 24; t += narrow ? 6 : 3) g += txt(X(t), H - 6, (t < 10 ? "0" : "") + t + ":00", { fill: k.muted, anchor: t === 0 ? "start" : t === 24 ? "end" : "middle", fs: narrow ? 13 : 10.5, mono: 1 });
+      var xh = X(st.h);
+      g += '<g class="pg-h" data-d="t" tabindex="0" role="slider" aria-label="UK time" aria-valuetext="' + hm(st.h) + '"><rect x="' + (xh - 18) + '" y="0" width="36" height="' + (H - 16) + '" fill="transparent"/><line x1="' + xh + '" x2="' + xh + '" y1="20" y2="' + (H - 20) + '" stroke="' + k.ink + '" stroke-width="2"/>' +
+        '<rect x="' + (xh - 26) + '" y="2" width="52" height="20" rx="10" fill="' + k.ink + '"/>' + txt(xh, 16, hm(st.h), { fill: k.paper, anchor: "middle", fs: 11, w: 700, mono: 1 }) + "</g>";
+      svg.innerHTML = g;
+      var open = SES.filter(function (s) { return st.h >= s[1] && st.h < s[2]; }), lvl = busy(st.h);
+      cap.innerHTML = '<div><b>' + hm(st.h) + "</b><span>UK time</span></div><div><b>" + (open.length ? open.map(function (s) { return s[0].replace(" (Tokyo)", ""); }).join(" + ") : "Gap") + "</b><span>" + (open.length ? "open now" : "between sessions") + "</span></div><div><b>" + (lvl > .75 ? "Very busy" : lvl > .45 ? "Busy" : lvl > .25 ? "Steady" : "Quiet") + "</b><span>usually</span></div>" +
+        '<p class="pg-note">' + (st.h >= 13.5 && st.h < 16.5 ? "London and New York overlap. The most traders are active at once, so this is usually when price moves the most." : open.length ? open[open.length - 1][3] : "Late US evening. Few traders around, so moves tend to be small and choppy.") + "</p>";
+      svg.setAttribute("aria-label", "Sessions in UK time. At " + hm(st.h) + ": " + (open.map(function (s) { return s[0]; }).join(" and ") || "no main session") + " open.");
+    }
+    var drag = false;
+    function at(e) { var r = svg.getBoundingClientRect(), x = ((e.touches ? e.touches[0].clientX : e.clientX) - r.left) / r.width * W; return Math.max(0, Math.min(23.75, Math.round((x - L) / (R - L) * 96) / 4)); }
+    svg.addEventListener("pointerdown", function (e) { drag = true; svg.setPointerCapture(e.pointerId); st.h = at(e); draw(); e.preventDefault(); track("sessions"); });
+    svg.addEventListener("pointermove", function (e) { if (drag) { st.h = at(e); draw(); } });
+    svg.addEventListener("pointerup", function () { drag = false; });
+    svg.addEventListener("keydown", function (e) { if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return; st.h = (st.h + (e.key === "ArrowRight" ? .25 : -.25) + 24) % 24; draw(); svg.querySelector("[data-d]").focus(); e.preventDefault(); });
+    box.appendChild(el("p", { class: "pg-k", html: "Explainer · drag the line through a day (UK time)" }));
+    box.appendChild(btns([["Asia", function () { st.h = 3; draw(); }, "pg-chip"], ["London open", function () { st.h = 8; draw(); }, "pg-chip"], ["US news 13:30", function () { st.h = 13.5; draw(); }, "pg-chip"], ["New York open", function () { st.h = 14.5; draw(); }, "pg-chip"], ["Now", function () { st.h = Math.round(uk * 4) / 4; draw(); }, "pg-chip"]]));
+    box.appendChild(svg); box.appendChild(cap);
+    box.appendChild(el("p", { class: "pg-try", html: "Try this: drag from 13:00 to 17:00 and watch it go from busy to the busiest hours of the day, then calm down. Times are UK winter time; for a couple of weeks in spring and autumn New York shifts by an hour." }));
+    draw(); window.addEventListener("themechange", draw);
+  }
+
+  // ---------- 10 & 11. Moving average and RSI: change the period and watch the line ----------
+  function series() { return walk([100, 108, 103, 111, 106.5, 104, 109.5, 101.5, 105, 98.5], [12, 8, 13, 7, 6, 11, 14, 8, 10], 77, 1.1).c; }
+  function sma(v, n) { var o = [], s = 0; for (var i = 0; i < v.length; i++) { s += v[i]; if (i >= n) s -= v[i - n]; o.push(i >= n - 1 ? s / n : null); } return o; }
+  function emaArr(v, n) { var o = [], k = 2 / (n + 1), e = null; for (var i = 0; i < v.length; i++) { e = e == null ? v[i] : v[i] * k + e * (1 - k); o.push(i >= n - 1 ? e : null); } return o; }
+  function rsiArr(v, n) { var o = [null], g = 0, l = 0; for (var i = 1; i < v.length; i++) { var ch = v[i] - v[i - 1], u = Math.max(ch, 0), d = Math.max(-ch, 0); if (i <= n) { g += u / n; l += d / n; o.push(i === n ? (l ? 100 - 100 / (1 + g / l) : 100) : null); } else { g = (g * (n - 1) + u) / n; l = (l * (n - 1) + d) / n; o.push(l ? 100 - 100 / (1 + g / l) : 100); } } return o; }
+  function avg(box) {
+    var c = series(), cl = c.map(function (b) { return b[3]; }), st = { n: 20, ema: false };
+    var narrow = (box.clientWidth || 600) < 520, W = narrow ? 420 : 720, H = narrow ? 290 : 300;
+    var svg = mkSvg(W, H), out = el("div", { class: "pg-stats", "aria-live": "polite" });
+    var hi = Math.max.apply(null, c.map(function (b) { return b[1]; })) + .5, lo = Math.min.apply(null, c.map(function (b) { return b[2]; })) - .5;
+    var y = function (v) { return 12 + (hi - v) / (hi - lo) * (H - 24); }, cw = (W - 20) / c.length, X = function (i) { return 10 + cw * (i + .5); };
+    function draw() {
+      var k = C(), g = grid(k, W, H, y, lo, hi, 2), ma = (st.ema ? emaArr : sma)(cl, st.n), d = "", crosses = 0, prev = null;
+      c.forEach(function (b, i) { g += candleSvg(X(i), b[0], b[1], b[2], b[3], Math.max(2, cw * .6), y, k); });
+      ma.forEach(function (v, i) { if (v == null) return; d += (d ? "L" : "M") + X(i).toFixed(1) + " " + y(v).toFixed(1); var side = cl[i] > v; if (prev != null && side !== prev) crosses++; prev = side; });
+      g += '<path d="' + d + '" fill="none" stroke="#5a6fae" stroke-width="2.6" stroke-linejoin="round"/>';
+      svg.innerHTML = g;
+      out.innerHTML = '<div><b>' + st.n + "</b><span>candles averaged</span></div><div><b>" + crosses + "</b><span>times price crossed the line</span></div>" +
+        '<p class="pg-note">' + (st.n <= 10 ? "<b>Short average:</b> it hugs price and reacts fast, but it gets crossed all the time, so it gives lots of false signals." : st.n >= 50 ? "<b>Long average:</b> smooth and calm, and it shows the big trend clearly. But it's slow: it turns long after price has." : "<b>Middle ground:</b> it follows the trend without reacting to every wiggle. This is why 20 is a popular setting.") + (st.ema ? " An EMA puts more weight on recent candles, so it turns a bit sooner than a simple average." : "") + "</p>";
+      svg.setAttribute("aria-label", (st.ema ? "EMA " : "Simple moving average ") + st.n + ", crossed " + crosses + " times");
+    }
+    box.appendChild(el("p", { class: "pg-k", html: "Explainer · change the length, watch the line" }));
+    var tog = btns([["Simple (SMA)", function () { st.ema = false; mark(); draw(); }, "pg-chip"], ["Exponential (EMA)", function () { st.ema = true; mark(); draw(); }, "pg-chip"]]);
+    function mark() { tog.children[0].setAttribute("aria-pressed", String(!st.ema)); tog.children[1].setAttribute("aria-pressed", String(st.ema)); }
+    box.appendChild(el("div", { class: "pg-ctl pg-ctl1" }, [slider("Average length", 3, 60, 1, st.n, function (v) { return v + " candles"; }, function (v) { st.n = v; draw(); track("avg"); })]));
+    box.appendChild(tog); box.appendChild(svg); box.appendChild(out);
+    box.appendChild(el("p", { class: "pg-try", html: "Try this: slide to 5, then to 50. Count how often price crosses the line each time." }));
+    mark(); draw(); window.addEventListener("themechange", draw);
+  }
+  function rsiToy(box) {
+    var c = series(), cl = c.map(function (b) { return b[3]; }), st = { n: 14 };
+    var narrow = (box.clientWidth || 600) < 520, W = narrow ? 420 : 720, H = narrow ? 340 : 330, ph = H * .56;
+    var svg = mkSvg(W, H), out = el("div", { class: "pg-stats", "aria-live": "polite" });
+    var hi = Math.max.apply(null, c.map(function (b) { return b[1]; })) + .5, lo = Math.min.apply(null, c.map(function (b) { return b[2]; })) - .5;
+    var y = function (v) { return 8 + (hi - v) / (hi - lo) * (ph - 16); }, ry = function (v) { return ph + 14 + (100 - v) / 100 * (H - ph - 26); }, cw = (W - 46) / c.length, X = function (i) { return 10 + cw * (i + .5); };
+    function draw() {
+      var k = C(), g = "", r = rsiArr(cl, st.n), d = "", ob = 0, os = 0;
+      c.forEach(function (b, i) { g += candleSvg(X(i), b[0], b[1], b[2], b[3], Math.max(2, cw * .6), y, k); });
+      g += '<rect x="10" y="' + ry(100) + '" width="' + (W - 46) + '" height="' + (ry(0) - ry(100)) + '" fill="' + k.paper + '" stroke="' + k.rule + '" rx="4"/>';
+      g += '<rect x="10" y="' + ry(100) + '" width="' + (W - 46) + '" height="' + (ry(70) - ry(100)) + '" fill="' + k.red + '" opacity=".08"/><rect x="10" y="' + ry(30) + '" width="' + (W - 46) + '" height="' + (ry(0) - ry(30)) + '" fill="' + k.green + '" opacity=".08"/>';
+      [70, 50, 30].forEach(function (v) { g += '<line x1="10" x2="' + (W - 36) + '" y1="' + ry(v) + '" y2="' + ry(v) + '" stroke="' + (v === 50 ? k.rule : v === 70 ? k.red : k.green) + '" stroke-dasharray="4 3"/>' + txt(W - 32, ry(v) + 4, v, { fill: k.muted, fs: 10.5, mono: 1 }); });
+      r.forEach(function (v, i) { if (v == null) return; d += (d ? "L" : "M") + X(i).toFixed(1) + " " + ry(v).toFixed(1); if (v > 70) ob++; if (v < 30) os++; });
+      g += '<path d="' + d + '" fill="none" stroke="#5a6fae" stroke-width="2.2" stroke-linejoin="round"/>' + txt(14, ph + 26, "RSI(" + st.n + ")", { fill: k.muted, fs: 11, w: 700, mono: 1 });
+      svg.innerHTML = g;
+      out.innerHTML = '<div><b class="neg">' + ob + "</b><span>candles above 70 (overbought)</span></div><div><b class=\"pos\">" + os + "</b><span>candles below 30 (oversold)</span></div>" +
+        '<p class="pg-note">' + (st.n <= 7 ? "<b>Short RSI:</b> jumpy. It hits 70 and 30 all the time, so the signals mean less." : st.n >= 21 ? "<b>Long RSI:</b> calm. It rarely reaches 70 or 30, so when it does it's a bigger deal, but you get fewer signals." : "<b>14 is the standard setting.</b> A balance between reacting quickly and not crying wolf.") + " Overbought doesn't mean price must fall: in a strong trend RSI can sit above 70 for a long time.</p>";
+      svg.setAttribute("aria-label", "RSI " + st.n + ": " + ob + " candles overbought, " + os + " oversold");
+    }
+    box.appendChild(el("p", { class: "pg-k", html: "Explainer · change the RSI length" }));
+    box.appendChild(el("div", { class: "pg-ctl pg-ctl1" }, [slider("RSI length", 2, 30, 1, st.n, function (v) { return v; }, function (v) { st.n = v; draw(); track("rsi"); })]));
+    box.appendChild(svg); box.appendChild(out);
+    box.appendChild(el("p", { class: "pg-try", html: "Try this: set it to 3 and count the red and green zones it touches, then set it to 25." }));
+    draw(); window.addEventListener("themechange", draw);
+  }
+
+  // ---------- 12. Fibonacci: drag the swing low and swing high ----------
+  function fib(box) {
+    var w = walk([104, 100.6, 119.6, 108.2, 109, 124], [3, 11, 6, 1, 7], 231, .5), c = w.c, piv = w.piv;
+    var st = { a: piv[1], b: piv[2] };
+    var LV = [[0, "0%"], [.236, "23.6%"], [.382, "38.2%"], [.5, "50%"], [.618, "61.8%"], [1, "100%"]];
+    var narrow = (box.clientWidth || 600) < 520, W = narrow ? 420 : 720, H = narrow ? 320 : 330, RW = narrow ? 58 : 66;
+    var svg = mkSvg(W, H, "pg-drag"), out = el("div", { class: "pg-stats", "aria-live": "polite" });
+    var hi = 125.5, lo = 99, y = function (v) { return 12 + (hi - v) / (hi - lo) * (H - 24); }, cw = (W - 20 - RW) / c.length, X = function (i) { return 10 + cw * (i + .5); };
+    function draw() {
+      var k = C(), g = "", A = c[st.a][2], B = c[st.b][1], up = st.b > st.a, lowP = up ? A : c[st.a][2], highP = up ? B : c[st.b][1];
+      if (!up) { lowP = c[st.b][2]; highP = c[st.a][1]; }
+      var rng = highP - lowP, lvl = function (f) { return up ? highP - rng * f : lowP + rng * f; };
+      var after = c.slice(Math.max(st.a, st.b) + 1), deep = after.length ? (up ? Math.min.apply(null, after.map(function (b) { return b[2]; })) : Math.max.apply(null, after.map(function (b) { return b[1]; }))) : null;
+      var depth = deep != null && rng > 0 ? (up ? (highP - deep) / rng : (deep - lowP) / rng) : null;
+      LV.forEach(function (l) {
+        var v = lvl(l[0]), golden = l[0] >= .5 && l[0] <= .618;
+        g += '<line x1="' + X(Math.min(st.a, st.b)) + '" x2="' + (W - RW) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + (golden ? "#c39a2c" : k.muted) + '" stroke-width="' + (golden ? 1.6 : 1) + '" stroke-dasharray="' + (l[0] % 1 ? "4 3" : "") + '"/>' + txt(W - RW + 6, y(v) + 4, l[1], { fill: golden ? k.ink : k.muted, fs: 11, w: golden ? 700 : 500, mono: 1 });
+      });
+      g += '<rect x="' + X(Math.min(st.a, st.b)) + '" y="' + y(lvl(.5)) + '" width="' + (W - RW - X(Math.min(st.a, st.b))) + '" height="' + Math.abs(y(lvl(.618)) - y(lvl(.5))) + '" fill="' + k.hi + '" opacity=".3"/>';
+      if (rng > 0) g += '<line x1="' + X(st.a) + '" y1="' + y(up ? lowP : highP) + '" x2="' + X(st.b) + '" y2="' + y(up ? highP : lowP) + '" stroke="' + k.ink + '" stroke-width="1.2" stroke-dasharray="2 3"/>';
+      c.forEach(function (b, i) { g += candleSvg(X(i), b[0], b[1], b[2], b[3], Math.max(2, cw * .6), y, k); });
+      [["a", st.a, up ? lowP : highP, up ? "Swing low" : "Swing high"], ["b", st.b, up ? highP : lowP, up ? "Swing high" : "Swing low"]].forEach(function (h) {
+        g += '<g class="pg-h pg-hx" data-d="' + h[0] + '" tabindex="0" role="slider" aria-label="' + h[3] + ' candle" aria-valuenow="' + h[1] + '"><circle cx="' + X(h[1]) + '" cy="' + y(h[2]) + '" r="18" fill="transparent"/><circle cx="' + X(h[1]) + '" cy="' + y(h[2]) + '" r="8" fill="' + k.ink + '" stroke="' + k.card + '" stroke-width="2"/>' +
+          txt(X(h[1]), y(h[2]) + (h[3] === "Swing low" ? 24 : -14), h[3], { fill: k.ink, anchor: "middle", fs: 11, w: 700 }) + "</g>";
+      });
+      svg.innerHTML = g;
+      var near = depth == null ? null : LV.slice(1, 5).reduce(function (a, l) { return Math.abs(l[0] - depth) < Math.abs(a[0] - depth) ? l : a; });
+      out.innerHTML = depth == null ? '<p class="pg-note">Move the second point earlier to leave room for a pullback after it.</p>' :
+        '<div><b>' + Math.round(depth * 1000) / 10 + "%</b><span>how deep the pullback went</span></div><div><b>" + near[1] + "</b><span>nearest level</span></div>" +
+        '<p class="pg-note">' + (depth > 1 ? "The pullback went past 100%, so this swing didn't hold. Try another pair of points." : depth >= .45 && depth <= .68 ? "<b>The pullback stopped in the 50% to 61.8% zone (yellow)</b>, the area many traders watch for the trend to carry on." : depth < .45 ? "A shallow pullback. Shallow ones often stop around 38.2%." : "A deep pullback, past 61.8%. The deeper it goes, the weaker the trend usually is.") + "</p>";
+      svg.setAttribute("aria-label", "Fibonacci from candle " + st.a + " to " + st.b + (depth != null ? ", pullback " + Math.round(depth * 100) + "%" : ""));
+    }
+    var drag = null;
+    function at(e) { var r = svg.getBoundingClientRect(), x = ((e.touches ? e.touches[0].clientX : e.clientX) - r.left) / r.width * W; return Math.max(0, Math.min(c.length - 1, Math.round((x - 10) / cw - .5))); }
+    svg.addEventListener("pointerdown", function (e) { var t = e.target.closest("[data-d]"); if (!t) return; drag = t.dataset.d; svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+    svg.addEventListener("pointermove", function (e) { if (!drag) return; var i = at(e); if (i === st[drag === "a" ? "b" : "a"]) return; st[drag] = i; draw(); track("fib"); });
+    svg.addEventListener("pointerup", function () { drag = null; });
+    svg.addEventListener("keydown", function (e) { var t = e.target.closest("[data-d]"); if (!t || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return; var kk = t.dataset.d, i = Math.max(0, Math.min(c.length - 1, st[kk] + (e.key === "ArrowRight" ? 1 : -1))); if (i !== st[kk === "a" ? "b" : "a"]) st[kk] = i; draw(); svg.querySelector('[data-d="' + kk + '"]').focus(); e.preventDefault(); });
+    box.appendChild(el("p", { class: "pg-k", html: "Explainer · drag the two points along the chart" }));
+    box.appendChild(btns([["Reset to the big swing", function () { st.a = piv[1]; st.b = piv[2]; draw(); }, "pg-chip"]]));
+    box.appendChild(svg); box.appendChild(out);
+    box.appendChild(el("p", { class: "pg-try", html: "Try this: drag the swing high one candle left or right and see how the levels move. Fibonacci depends on which points you pick, which is why it's a guide, not a rule." }));
+    draw(); window.addEventListener("themechange", draw);
+  }
+
+  var MAKERS = { ruin: ruin, stop: stop, leverage: leverage, candle: candle, zoom: zoom, hunt: hunt, bos: bos, fvg: fvg, sessions: sessions, avg: avg, rsi: rsiToy, fib: fib };
   document.querySelectorAll(".pgd[data-pg]").forEach(function (b) { if (MAKERS[b.dataset.pg] && !b.dataset.ready) { b.dataset.ready = 1; MAKERS[b.dataset.pg](b); } });
 })();

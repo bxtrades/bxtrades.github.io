@@ -8,7 +8,7 @@ esc = lambda s: _html.escape(str(s), quote=True)  # noqa: E731
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = json.load(open(os.path.join(ROOT, "data/course.json"), encoding="utf-8"))
-V = {"review": 2, "certificate": 1, "plan": 2, "league": 1, "progress": 2, "templates": 1, "playground": 2}
+V = {"review": 2, "certificate": 1, "plan": 2, "league": 1, "progress": 2, "templates": 1, "playground": 3}
 
 def wrap(inner, cls="tst"):
     return f'''  <main class="page {cls}" id="main">
@@ -104,7 +104,7 @@ open(os.path.join(ROOT, "playground.html"), "w", encoding="utf-8").write(page(
     wrap('''    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">Playgrounds</li></ol></nav>
     <p class="kicker">Free · learn by playing</p>
     <h1 class="page-title">Trading playgrounds</h1>
-    <p class="lead">Six things every trader should see, not just read. Slide, drag and watch what happens.</p>
+    <p class="lead">Twelve things every trader should see, not just read. Slide, drag and watch what happens. <a href="#price-action">Price action</a> · <a href="#indicators">Indicators</a> · <a href="#risk">Risk</a></p>
     <h2 class="pgp-h">1. Build your own candle</h2>
     <p>Drag the open, high, low and close and watch the candle (and its name) change.</p>
     <div class="pgd" data-pg="candle"></div>
@@ -117,15 +117,39 @@ open(os.path.join(ROOT, "playground.html"), "w", encoding="utf-8").write(page(
     <p>Stops pile up above an obvious high. Price sweeps them, then reverses.</p>
     <div class="pgd" data-pg="hunt"></div>
     <p class="pgp-more">From the lesson <a href="/learn/liquidity">Liquidity</a>.</p>
-    <h2 class="pgp-h">4. What risk does over 100 trades</h2>
+    <h2 class="pgp-h" id="price-action">4. Spot the break of structure</h2>
+    <p>Higher highs, higher lows, and the close that confirms the trend (or warns it's turning).</p>
+    <div class="pgd" data-pg="bos"></div>
+    <p class="pgp-more">From the lesson <a href="/learn/break-of-structure">Break of structure</a>.</p>
+    <h2 class="pgp-h">5. Watch a fair value gap form and fill</h2>
+    <p>Three candles, one gap, and what price often does next.</p>
+    <div class="pgd" data-pg="fvg"></div>
+    <p class="pgp-more">From the lesson <a href="/learn/fair-value-gaps">Fair value gaps</a>.</p>
+    <h2 class="pgp-h">6. Drag through a trading day</h2>
+    <p>Asia, London and New York in UK time, and when it's busiest.</p>
+    <div class="pgd" data-pg="sessions"></div>
+    <p class="pgp-more">From the lesson <a href="/learn/trading-sessions">Trading sessions</a>. For live times, use the <a href="/sessions">session clock</a>.</p>
+    <h2 class="pgp-h">7. Drag the Fibonacci swing</h2>
+    <p>Pick the swing low and high and see where the pullback stopped.</p>
+    <div class="pgd" data-pg="fib"></div>
+    <p class="pgp-more">From the lesson <a href="/learn/fibonacci">Fibonacci retracements</a>.</p>
+    <h2 class="pgp-h" id="indicators">8. Change a moving average's length</h2>
+    <p>Fast and jumpy, or slow and smooth.</p>
+    <div class="pgd" data-pg="avg"></div>
+    <p class="pgp-more">From the lesson <a href="/learn/moving-averages">Moving averages</a>.</p>
+    <h2 class="pgp-h">9. Change the RSI length</h2>
+    <p>See how the setting changes how often it shouts "overbought".</p>
+    <div class="pgd" data-pg="rsi"></div>
+    <p class="pgp-more">From the lesson <a href="/learn/rsi">RSI</a>.</p>
+    <h2 class="pgp-h" id="risk">10. What risk does over 100 trades</h2>
     <p>Twenty traders with exactly the same skill. The only thing you change is how much they risk.</p>
     <div class="pgd" data-pg="ruin"></div>
     <p class="pgp-more">From the lessons <a href="/learn/risk-to-reward">Risk to reward</a> and <a href="/learn/losing-streaks">Losing streaks</a>.</p>
-    <h2 class="pgp-h">5. Drag the stop, watch the size</h2>
+    <h2 class="pgp-h">11. Drag the stop, watch the size</h2>
     <p>Your loss is set by your risk. Your stop only decides how big you trade.</p>
     <div class="pgd" data-pg="stop"></div>
     <p class="pgp-more">From the lessons <a href="/learn/position-sizing">Position sizing</a> and <a href="/learn/stop-loss-placement">Stop loss placement</a>. Size a real trade with the <a href="/risk">risk calculator</a>.</p>
-    <h2 class="pgp-h">6. The same move at different leverage</h2>
+    <h2 class="pgp-h">12. The same move at different leverage</h2>
     <p>One ordinary price move. Four very different outcomes.</p>
     <div class="pgd" data-pg="leverage"></div>
     <p class="pgp-more">From the lesson <a href="/learn/leverage">Leverage</a>.</p>''', cls="pgp"),

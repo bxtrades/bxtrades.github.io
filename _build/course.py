@@ -208,7 +208,9 @@ for i, le in enumerate(flat):
         secs.append("".join(h))
     # Playgrounds: hands-on toys (playground.js) for lessons where dragging and sliding teaches more than reading
     PLAY_T = {"ruin": "See what risk does over 100 trades", "stop": "Drag the stop, watch the size", "leverage": "The same move at different leverage",
-              "candle": "Build your own candle", "zoom": "Zoom from 5 minutes to daily", "hunt": "Watch a stop hunt happen"}
+              "candle": "Build your own candle", "zoom": "Zoom from 5 minutes to daily", "hunt": "Watch a stop hunt happen",
+              "bos": "Spot the break, candle by candle", "fvg": "Watch a gap form and fill", "sessions": "Drag through a trading day",
+              "avg": "Change the length, watch the line", "rsi": "Change the RSI length", "fib": "Drag the swing, watch the levels"}
     play_html = "".join(f'<section class="l-sec pgd-sec" id="play-{k}"><h2>Play with it: {PLAY_T[k]}</h2><div class="pgd" data-pg="{k}"></div></section>' for k in le.get("play", []))
     steps_html = ('<section class="l-sec" id="step-by-step"><h2>Step by step</h2><ol class="l-steps">' + "".join(f"<li>{esc(x)}</li>" for x in le["steps"]) + "</ol></section>") if le.get("steps") else ""
     words_html = ('<section class="l-sec"><h2>Key words</h2><div class="l-words">' + "".join(f"<div><b>{esc(w)}</b><span>{esc(d)}</span></div>" for w, d in le["words"]) + "</div></section>") if le.get("words") else ""
@@ -334,7 +336,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        scripts='<script src="/learn.js?v=10"></script><script src="/nl.js?v=2" defer></script>' + ('<script src="/playground.js?v=2" defer></script>' if le.get("play") else "")))
+        scripts='<script src="/learn.js?v=10"></script><script src="/nl.js?v=2" defer></script>' + ('<script src="/playground.js?v=3" defer></script>' if le.get("play") else "")))
 
 # Remove pages for lessons that no longer exist
 for f in os.listdir(os.path.join(ROOT, "learn")):

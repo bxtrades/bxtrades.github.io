@@ -1099,3 +1099,9 @@
 .pg-zoomcap,.pgd .pg-note{min-height:3em}
 @media (max-width:700px){.pg-two{grid-template-columns:1fr}.pg-ticks button{font-size:.7rem}}
 .pg-drag,.pg-drag text{-webkit-user-select:none;user-select:none}
+.pg-ctl.pg-ctl1{grid-template-columns:minmax(0,26rem)}
+.pg-btn.pg-chip[aria-pressed="true"]{background:color-mix(in srgb,var(--hi) 40%,var(--card));border-color:color-mix(in srgb,var(--hi) 70%,var(--soft-line-strong))}
+.pg-drag .pg-hx{cursor:ew-resize}
+.pg-drag .pg-h[data-d="t"]{cursor:ew-resize}
+.pgd .pg-stats .pg-note{min-height:0}
+.pgd .pg-stats .pg-note b{display:inline;font:inherit;font-weight:700;line-height:inherit}

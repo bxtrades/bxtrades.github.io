@@ -4867,6 +4867,9 @@
        "hint": "Wicks don't count. You need the body to finish past the dashed line.",
        "explain": "That candle closed past the level: a break of structure."
       }
+     ],
+     "play": [
+      "bos"
      ]
     },
     {
@@ -6982,6 +6985,9 @@
        "hint": "Find the big candle, then the space between the wick of the candle before it and the candle after it.",
        "explain": "The gap sits between candle 1's wick and candle 3's wick. Price often comes back to fill it."
       }
+     ],
+     "play": [
+      "fvg"
      ]
     },
     {
@@ -7915,6 +7921,9 @@
        "hint": "In the London part of the chart, find the candle that pokes above the Asia high.",
        "explain": "Early London grabbed the stops beyond the Asia range, then price reversed."
       }
+     ],
+     "play": [
+      "sessions"
      ]
     }
    ]
@@ -11105,6 +11114,9 @@
        "hint": "38.2% of the 20-point move is 7.6. Count down from the high.",
        "explain": "120 − 7.64 = 112.36."
       }
+     ],
+     "play": [
+      "fib"
      ]
     }
    ]
@@ -11400,6 +11412,9 @@
        "hint": "Follow price as it turns. Find the first body that finishes on the other side of the yellow line.",
        "explain": "That close through the moving average was the first sign the trend was turning."
       }
+     ],
+     "play": [
+      "avg"
      ]
     },
     {
@@ -11780,6 +11795,9 @@
        "hint": "Look at the RSI panel underneath, find where the line first crosses the dashed level, then click the candle above it.",
        "explain": "That's where the move first got stretched. It's a warning, not a signal on its own."
       }
+     ],
+     "play": [
+      "rsi"
      ]
     },
     {
