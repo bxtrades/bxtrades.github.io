@@ -4,7 +4,14 @@
   var T = window.BX_TEST, box = document.getElementById("tst");
   if (!T || !box) return;
   var KEY = "bxt-tests-v1", N = Math.min(10, T.qs.length), PASS = Math.ceil(N * 0.8);
-  var picked = [], i = 0, right = 0, missed = [];
+  var picked = [], i = 0, right = 0, missed = [], hist = [];
+  // Keys 1-4 or A-D answer the current question
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || "")) return;
+    var opts = box.querySelector(".tst-opts"); if (!opts || opts.dataset.done) return;
+    var k = "1234".indexOf(e.key); if (k < 0) k = "abcd".indexOf(String(e.key).toLowerCase());
+    var b = k >= 0 && opts.querySelectorAll("button")[k]; if (b) { e.preventDefault(); b.click(); }
+  });
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   // Review pile: wrong answers come back on /review, about a day later (shared format with the level tests)
   function bxReviewAdd(it) {
@@ -18,14 +25,19 @@
   function shuffle(a) { for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
 
   function start() {
-    var best = store()[T.id];
+    var best = store()[T.id], passed = best != null && best >= 80;
     box.innerHTML =
+      '<div class="tst-card">' +
+      '<div class="tst-top"><span class="tst-num mono" aria-hidden="true">' + (T.n < 10 ? "0" : "") + T.n + "</span>" + (T.glyph || "") + "</div>" +
       '<p class="tst-k">Free course · Level ' + T.n + " test</p>" +
       "<h1>" + esc(T.title) + "</h1>" +
       '<p class="tst-lead">' + N + " questions picked at random from this level's lessons. Get " + PASS + " right to pass. Every try is different.</p>" +
-      (best != null ? '<p class="tst-best">' + (best >= 80 ? "✓ Passed. " : "") + "Your best so far: <b>" + best + "%</b></p>" : "") +
-      '<button type="button" class="tst-go" id="tst-start">' + (best != null ? "Take it again" : "Start the test") + "</button>" +
-      '<p class="tst-small"><a href="/learn/#lv-' + T.id + '">‹ Back to the Level ' + T.n + " lessons</a></p>";
+      '<ul class="tst-pills mono"><li>' + N + " questions</li><li>" + PASS + " to pass</li><li>~" + Math.max(3, Math.round(N * 0.4)) + " min</li></ul>" +
+      (best != null ? '<p class="tst-best' + (passed ? " ok" : "") + '">' + (passed ? (T.icon ? '<span class="tst-seal">' + T.icon + "</span>" : "") + "Passed · " : "") + "Your best so far: <b>" + best + "%</b></p>" : "") +
+      '<button type="button" class="tst-go" id="tst-start">' + (best != null ? "Take it again" : "Start the test") + " →</button>" +
+      "</div>" +
+      (T.ls && T.ls.length ? '<div class="tst-cover"><p class="tst-k">Questions come from</p><ol>' + T.ls.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol></div>" : "") +
+      '<p class="tst-small"><a href="/learn/#' + T.id + '">‹ Back to the Level ' + T.n + " lessons</a></p>";
     document.getElementById("tst-start").addEventListener("click", begin);
   }
   function begin() {
@@ -33,22 +45,23 @@
       var order = shuffle(q.a.map(function (_, k) { return k; }));
       return { q: q.q, a: order.map(function (k) { return q.a[k]; }), c: order.indexOf(q.c), l: q.l, t: q.t };
     });
-    i = 0; right = 0; missed = []; ask();
+    i = 0; right = 0; missed = []; hist = []; ask();
     if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "test-start-" + T.id, title: "Level test started", event: true });
   }
   function ask() {
     var q = picked[i];
     box.innerHTML =
-      '<div class="tst-bar" aria-hidden="true"><i style="width:' + (100 * i / N) + '%"></i></div>' +
+      '<div class="tst-seg" aria-hidden="true">' + picked.map(function (_, j) { return '<i class="' + (j < i ? (hist[j] ? "ok" : "bad") : j === i ? "now" : "") + '"></i>'; }).join("") + "</div>" +
       '<p class="tst-k">Question ' + (i + 1) + " of " + N + ' · <span class="tst-score">' + right + " right</span></p>" +
       '<h2 class="tst-q">' + esc(q.q) + "</h2>" +
-      '<div class="tst-opts" role="group">' + q.a.map(function (a, k) { return '<button type="button" data-k="' + k + '">' + esc(a) + "</button>"; }).join("") + "</div>" +
+      '<div class="tst-opts" role="group">' + q.a.map(function (a, k) { return '<button type="button" data-k="' + k + '"><span class="tst-l mono" aria-hidden="true">' + "ABCDEF".charAt(k) + "</span>" + esc(a) + "</button>"; }).join("") + "</div>" +
       '<p class="tst-f" role="status"></p><button type="button" class="tst-go tst-next" hidden>' + (i + 1 < N ? "Next question ›" : "See my score ›") + "</button>";
     var opts = box.querySelector(".tst-opts"), f = box.querySelector(".tst-f"), next = box.querySelector(".tst-next");
     opts.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b || opts.dataset.done) return;
       opts.dataset.done = "1";
       var k = +b.dataset.k, ok = k === q.c;
+      hist[i] = ok;
       if (ok) right++; else { missed.push(q); bxReviewAdd(q); }
       if (window.BXMastery) BXMastery.mixed(q.l, ok);
       opts.querySelectorAll("button").forEach(function (x, j) { x.disabled = true; if (j === q.c) x.classList.add("ok"); });
@@ -69,6 +82,7 @@
     box.innerHTML =
       '<p class="tst-k">Level ' + T.n + " test · " + esc(T.title) + "</p>" +
       '<div class="tst-res ' + (passed ? "pass" : "fail") + '"><p class="tst-big">' + right + "<span>/" + N + "</span></p>" +
+      '<div class="tst-seg tst-seg-end" aria-hidden="true">' + hist.map(function (h) { return '<i class="' + (h ? "ok" : "bad") + '"></i>'; }).join("") + "</div>" +
       "<h2>" + (passed ? (right === N ? "Perfect score! Level " + T.n + " passed." : "Passed! Level " + T.n + " done.") : "Not quite. You need " + PASS + " to pass.") + "</h2>" +
       "<p>" + (passed ? (firstPass ? "+50 XP. " : "") + (T.next ? "On to Level " + T.next.n + ": " + esc(T.next.title) + "." : "That's the whole course. Brilliant work.") : "Have another look at the lessons below, then try again. You'll get different questions.") + "</p></div>" +
       (missed.length ? '<div class="tst-miss"><h3>Worth another look</h3><ul>' + Object.keys(lessons).map(function (id) { return '<li><a href="/learn/' + id + '">' + esc(lessons[id]) + " ›</a></li>"; }).join("") + '</ul><p class="tst-rev">The ' + (missed.length === 1 ? "question you missed is" : missed.length + " questions you missed are") + ' in your <a href="/review">review pile</a>. They\'ll come back tomorrow so they stick.</p></div>' : "") +

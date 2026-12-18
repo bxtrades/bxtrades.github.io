@@ -254,13 +254,16 @@ for i, le in enumerate(flat):
         order = list(range(len(q["a"])))[k:] + list(range(len(q["a"])))[:k]
         opts = "".join(f'<button type="button" class="qz-o" data-i="{pos}">{esc(q["a"][oi])}</button>' for pos, oi in enumerate(order))
         qs.append(f'<li class="qz-q" data-c="{order.index(q["c"])}"><p class="qz-t">{qi + 1}. {esc(q["q"])}</p><div class="qz-os">{opts}</div><p class="qz-f" role="status"></p></li>')
-    steps = "".join(f'<a href="/learn/{x["id"]}" data-id="{x["id"]}" class="st{" here" if x is le else ""}" title="{esc(x["title"])}"{" aria-current=\"page\"" if x is le else ""}><span class="sr-only">Lesson {x["n"]}: {esc(x["title"])}</span></a>' for x in flat)
+    lv_flat = [x for x in flat if x["level"] is lv]
+    pos = lv_flat.index(le) + 1
+    steps = "".join(f'<a href="/learn/{x["id"]}" data-id="{x["id"]}" class="st{" here" if x is le else ""}" title="{esc(x["title"])}"{" aria-current=\"page\"" if x is le else ""}><span class="sr-only">Lesson {x["n"]}: {esc(x["title"])}</span></a>' for x in lv_flat)
     nav = '<nav class="l-nav" aria-label="Lessons">'
     nav += f'<a class="l-prev" href="/learn/{prev["id"]}">← <span>{esc(prev["title"])}</span></a>' if prev else '<a class="l-prev" href="/learn/">← <span>All lessons</span></a>'
-    nav += f'<a class="l-next btn primary" href="/learn/{nxt["id"]}">Next: {esc(nxt["title"])} →</a>' if nxt else '<a class="l-next btn primary" href="/learn/">Finish the course →</a>'
+    nav += (f'<a class="l-next btn primary" href="/learn/{nxt["id"]}"><span class="l-next-k">Up next · Lesson {nxt["n"]}</span><b>{esc(nxt["title"])}</b>{glyph(nxt["level"]["id"])}<span class="l-next-go" aria-hidden="true">→</span></a>'
+            if nxt else '<a class="l-next btn primary" href="/learn/"><span class="l-next-k">That\'s every lesson</span><b>Finish the course</b><span class="l-next-go" aria-hidden="true">→</span></a>')
     nav += "</nav>"
     if not nxt or nxt["level"] is not lv:
-        nav = (f'<a class="l-test" href="/learn/test-{lv["id"]}" data-test="{lv["id"]}"><span>You\'ve reached the end of Level {le["lnum"]}</span>'
+        nav = (f'<a class="l-test" href="/learn/test-{lv["id"]}" data-test="{lv["id"]}"><i class="l-test-i">{TEST_ICON}</i><span>You\'ve reached the end of Level {le["lnum"]}</span>'
                f'<b>Take the Level {le["lnum"]} test ›</b><small>{test_size(lv)[0]} questions from this level · get {test_size(lv)[1]} right to pass</small></a>') + nav
     # 60-second version: 4 swipeable cards built from the lesson's own idea, picture, recap and mistake (like Duolingo: no textbook feel)
     charts = [sec for sec in le.get("sections", []) if sec.get("chart")]
@@ -282,14 +285,17 @@ for i, le in enumerate(flat):
                   '</div><div class="qk-nav"><button type="button" class="btn qk-prev" aria-label="Previous card">←</button><button type="button" class="btn primary qk-next">Next →</button></div></div></section>')
     main = f'''  <main class="page lesson" data-id="{le["id"]}" data-total="{TOTAL}" data-ids="{" ".join(ids)}">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">{esc(le["title"])}</li></ol></nav>
-    <div class="cdots" aria-label="Course progress">{steps}</div>
-    <p class="kicker">Level {le["lnum"]}: {esc(lv["title"])} · Lesson {le["n"]} of {TOTAL}</p>
+    <div class="l-hero">
+      <a class="l-lvl" href="/learn/#{lv["id"]}">{glyph(lv["id"])}<span><small>Level {le["lnum"]}</small>{esc(lv["title"])}</span></a>
+      <div class="l-track"><div class="cdots" aria-label="Lessons in this level">{steps}</div><span class="l-track-n mono">{pos} of {len(lv_flat)}</span></div>
+    </div>
+    <p class="kicker">Lesson {le["n"]} of {TOTAL}</p>
     <h1 class="page-title">{esc(le["title"])}</h1>
     {quick_html}
     <div class="l-grid">
       <aside class="l-side">{vid_html}{toc_html}</aside>
       <div class="l-body">
-        <p class="l-idea">{esc(le["idea"])}</p>
+        <div class="l-idea-w"><p class="l-idea-k">The big idea</p><p class="l-idea">{esc(le["idea"])}</p></div>
         <div class="l-box"><p class="l-h">Picture it</p><p>{esc(le["picture"])}</p></div>
         {why_html}
         {pic}
@@ -339,7 +345,7 @@ for li, lv in enumerate(C["levels"]):
     lv_lessons = [x for x in flat if x["level"] is lv]
     qs = [{"q": q["q"], "a": q["a"], "c": q["c"], "l": x["id"], "t": x["title"]} for x in lv_lessons for q in x.get("quiz", [])]
     nxt_lv = C["levels"][li + 1] if li + 1 < len(C["levels"]) else None
-    data = json.dumps({"id": lv["id"], "n": li + 1, "title": lv["title"], "qs": qs, "levels": [x["id"] for x in C["levels"]],
+    data = json.dumps({"id": lv["id"], "n": li + 1, "title": lv["title"], "qs": qs, "levels": [x["id"] for x in C["levels"]], "glyph": glyph(lv["id"]), "icon": TEST_ICON, "ls": [x["title"] for x in lv_lessons],
                        "next": ({"id": nxt_lv["id"], "n": li + 2, "title": nxt_lv["title"], "first": [x for x in flat if x["level"] is nxt_lv][0]["id"]} if nxt_lv else None)}, ensure_ascii=False)
     tmain = f'''  <main class="page tst" id="main">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">Level {li + 1} test</li></ol></nav>
