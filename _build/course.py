@@ -15,6 +15,10 @@ C = json.load(open(os.path.join(ROOT, "data/course.json"), encoding="utf-8"))
 
 import math
 
+FX_V = 1  # bump when course-fx.css / course-fx.js change (and in sw.js)
+FX_CSS = f'<link rel="stylesheet" href="/course-fx.css?v={FX_V}">'
+FX_JS = f'<script src="/course-fx.js?v={FX_V}"></script>'
+
 
 def pdf_link(lv, n, lesson=False):
     """Download link for the level's PDF (built by _build/pdf.py). Shows the file size when the PDF exists."""
@@ -175,7 +179,7 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free beginner trading course in {TOTAL} short lessons: candlesticks, timeframes, support and resistance, liquidity, fair value gaps, sessions, risk to reward and leverage.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    scripts='<script src="/learn.js?v=10"></script>'))
+    head_extra=FX_CSS, scripts='<script src="/learn.js?v=10"></script>' + FX_JS))
 
 # ---------- lesson pages ----------
 for i, le in enumerate(flat):
@@ -336,7 +340,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        scripts='<script src="/learn.js?v=10"></script><script src="/nl.js?v=2" defer></script>' + ('<script src="/playground.js?v=3" defer></script>' if le.get("play") else "")))
+        head_extra=FX_CSS, scripts='<script src="/learn.js?v=10"></script>' + FX_JS + '<script src="/nl.js?v=2" defer></script>' + ('<script src="/playground.js?v=3" defer></script>' if le.get("play") else "")))
 
 # Remove pages for lessons that no longer exist
 for f in os.listdir(os.path.join(ROOT, "learn")):
@@ -358,6 +362,6 @@ for li, lv in enumerate(C["levels"]):
         f'/learn/test-{lv["id"]}', f'Level {li + 1} test: {lv["title"]} | Free trading course | BXTrades',
         f'Test yourself on Level {li + 1} of the free trading course: {lv["title"].lower()}. 10 quick questions, get 8 right to pass.', tmain,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (f"Level {li + 1} test", f'/learn/test-{lv["id"]}')],
-        scripts=f'<script>window.BX_TEST = {data};</script>\n<script>{TEST_JS}</script>'))
+        head_extra=FX_CSS, scripts=f'<script>window.BX_TEST = {data};</script>\n<script>{TEST_JS}</script>' + FX_JS))
 
 print(f"Built the course: {TOTAL} lessons in {len(C['levels'])} levels, plus {len(C['levels'])} level tests")
