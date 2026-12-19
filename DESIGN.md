@@ -322,3 +322,12 @@ Boris asked for the whole site to feel more professional and premium, with more 
 - Journal and prop calculator (the two older pages on tools.css, which don't load style.css): cream background, frosted top bar, normal sans-serif menu, breadcrumb spacing, and no more black buttons or black active tab (yellow, like everywhere else). site-fx.css gives them the missing colour variables.
 - Phone footer: the four link groups fold up (tap a heading to open), so pages no longer end in a very long list. Keyboard works too.
 - New screenshot of the course for the homepage, tools page and "What's next?" cards (`images/tools/shots/learn.webp`, now ?v=5): it showed the old "42 lessons".
+
+## Bigger polish pass (Dec 2026)
+- **Session clock:** soft 20px cards; the big status box has a tinted glow (green open, yellow quiet, red closed) instead of a thick coloured edge; session cards have a coloured dot, a thin top line and a soft pill ("Open" pulses green); clocks sit in one tidy 4-up row (2x2 on phones); the timeline has rounded bars and a dot on the "now" line, and says "No sessions open today" at weekends instead of looking empty. CSS in site-fx.css; the weekend line is in sessions.html.
+- **Videos:** a shelf of 9:16 video cards (5 across on computers, 2 on phones) with rounded posters, a lift, a gentle zoom and a play button on hover. Scoped to `.episodes[data-all]`, so other episode lists are untouched.
+- **Journal + prop calculator:** tools.css now points their old variable names (--bg, --surface, --line, --soft, --accent...) at the site's own colours, light and dark, so both pages finally have dark mode and match everything else. Yellow primary buttons, softer section cards (thin coloured top line, tinted header), yellow selected chips (they were black). tools.css is ?v=4.
+- **Page headings:** About and Vote now have the "Home ›" trail; the journal gets the save-for-later bookmark like the other tools (it has no <main>); site-fx.js lifts the bookmark out while the title animates, so tool pages get the same title reveal as everything else.
+- **Screenshots:** fresh pictures of 14 tools in images/tools/shots (?v=5), taken with the top bar hidden, starting at the breadcrumb. Quiz, Bull Run and Candle Clash kept their old ones.
+- Course page: the drifting light no longer pokes past the screen edge on phones (course-fx v2).
+- Found while doing this: a stray `}` in site-fx.css had been swallowing the rule after the phone footer. Check brace balance after editing it.

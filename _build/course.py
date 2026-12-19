@@ -15,7 +15,7 @@ C = json.load(open(os.path.join(ROOT, "data/course.json"), encoding="utf-8"))
 
 import math
 
-FX_V = 1  # bump when course-fx.css / course-fx.js change (and in sw.js)
+FX_V = 2  # bump when course-fx.css / course-fx.js change (and in sw.js)
 FX_CSS = f'<link rel="stylesheet" href="/course-fx.css?v={FX_V}">'
 FX_JS = f'<script src="/course-fx.js?v={FX_V}"></script>'
 

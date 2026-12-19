@@ -159,6 +159,7 @@ print("review.html, certificate.html, plan.html, league.html, progress.html, tem
 
 # ---------- About page (trust): only facts Boris has already published (media kit, FAQ, terms) ----------
 ABOUT = '''  <main class="page ab" id="about">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">About</li></ol></nav>
     <p class="kicker">About</p>
     <h1 class="page-title">Who's behind BXTrades?</h1>
     <p class="lead">I'm Boris, or BX. I'm an engineering student learning to trade ES and NQ futures in public, and explaining one idea at a time in plain English.</p>
@@ -210,6 +211,7 @@ VOTE_OPTS = [
     ("clash-leagues", "Private Clash leagues", "Make a league code and play Candle Clash against your friends."),
 ]
 VOTE = '''  <main class="page vt" id="vote">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Vote</li></ol></nav>
     <p class="kicker">Have your say</p>
     <h1 class="page-title">What should I build next?</h1>
     <p class="lead">Pick up to 3. I build the most-wanted ones first and post the results in the Discord each month.</p>

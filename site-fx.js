@@ -10,7 +10,7 @@
 
   function ready(fn) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else fn(); }
   ready(function () {
-    var main = document.querySelector("main");
+    var main = document.querySelector("main") || document.querySelector("body > .wrap");
     var vh = window.innerHeight;
     // the course has its own, fuller version of these
     var course = !!document.querySelector("main.course, main.lesson");
@@ -55,6 +55,9 @@
     // ---------- page title: words rise in, the bits under it follow ----------
     if (main && !course && !main.classList.contains("ah")) {
       var h1 = main.querySelector("h1");
+      // the save-for-later bookmark sits beside some titles: lift it out, animate the words, put it back
+      var keep = h1 ? Array.prototype.slice.call(h1.querySelectorAll(".sv")) : [];
+      keep.forEach(function (k) { k.remove(); });
       if (h1 && h1.getBoundingClientRect().top < vh && !h1.querySelector("input,button,a") && h1.textContent.trim().length < 90) {
         var n = 0, frag = document.createDocumentFragment();
         Array.prototype.slice.call(h1.childNodes).forEach(function (nd) {
@@ -83,6 +86,7 @@
         }
         after.forEach(function (x, i) { x.classList.add("sfx-after"); x.style.setProperty("--d", i); });
       }
+      keep.forEach(function (k) { h1.appendChild(k); k.classList.add("sfx-after"); k.style.setProperty("--d", 3); });
     }
     requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add("sfx-go"); }); });
 

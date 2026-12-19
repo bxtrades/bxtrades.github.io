@@ -346,7 +346,7 @@
   sec.innerHTML = '<h2 id="nx-h">What’s next?</h2><div class="nx-row">' + picks.map(function (k) {
     var href = k === "learn" ? "/learn/" : "/" + k, shot = k === "learn" ? "learn" : k;
     return '<a class="nx-card" href="' + href + '" data-goatcounter-click="next-' + path.slice(1) + "-" + k + '">' +
-      '<img src="/images/tools/shots/' + shot + '.webp?v=4" alt="" width="960" height="600" loading="lazy" decoding="async">' +
+      '<img src="/images/tools/shots/' + shot + '.webp?v=5" alt="" width="960" height="600" loading="lazy" decoding="async">' +
       "<span><b>" + (T[k] || [k, ""])[0] + " ›</b><small>" + (T[k] || [k, ""])[1] + "</small></span></a>";
   }).join("") + "</div>";
   foot.parentNode.insertBefore(sec, foot);
@@ -910,7 +910,7 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
   });
   var path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
   if (TOOLS[path]) {
-    var title = document.querySelector("main h1");
+    var title = document.querySelector("main h1") || document.querySelector(".wrap > header h1, h1");
     if (title && !title.querySelector(".sv")) { var b = btn({ u: path, t: TOOLS[path], k: "Tool" }, true); b.classList.add("sv-h1"); title.appendChild(b); }
   }
 })();
