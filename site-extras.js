@@ -334,10 +334,10 @@
   };
   var NEXT = {
     "/risk": ["journal", "calendar"], "/plan": ["journal", "risk"], "/journal": ["replay", "risk"], "/replay": ["backtester", "journal"], "/backtester": ["replay", "journal"],
-    "/clash": ["replay", "learn"], "/today": ["calendar", "risk"], "/calendar": ["today", "sessions"],
+    "/clash": ["replay", "learn"], "/bullrun": ["learn", "replay"], "/today": ["calendar", "risk"], "/calendar": ["today", "sessions"],
     "/sessions": ["calendar", "today"], "/tracker": ["prop-calculator", "simulator"],
     "/prop-calculator": ["simulator", "tracker"], "/simulator": ["tracker", "risk"],
-    "/glossary": ["learn", "clash"], "/cheatsheet": ["learn", "glossary"], "/backtests": ["journal", "replay"]
+    "/glossary": ["learn", "bullrun"], "/cheatsheet": ["learn", "glossary"], "/backtests": ["journal", "replay"]
   };
   var picks = NEXT[path], foot = document.querySelector("body > footer, footer");
   if (!picks || !foot) return;
@@ -347,7 +347,7 @@
     var href = k === "learn" ? "/learn/" : "/" + k, shot = k === "learn" ? "learn" : k;
     return '<a class="nx-card" href="' + href + '" data-goatcounter-click="next-' + path.slice(1) + "-" + k + '">' +
       '<img src="/images/tools/shots/' + shot + '.webp?v=4" alt="" width="960" height="600" loading="lazy" decoding="async">' +
-      "<span><b>" + T[k][0] + " ›</b><small>" + T[k][1] + "</small></span></a>";
+      "<span><b>" + (T[k] || [k, ""])[0] + " ›</b><small>" + (T[k] || [k, ""])[1] + "</small></span></a>";
   }).join("") + "</div>";
   foot.parentNode.insertBefore(sec, foot);
 })();

@@ -39,7 +39,7 @@ html.bx-scrolled .topbar{background:color-mix(in srgb,var(--paper) 80%,transpare
 
 /* ---------- A soft glow across the top of each page ---------- */
 body.subpage{position:relative}
-body.subpage::after{content:"";position:absolute;left:50%;top:-120px;width:min(1400px,140vw);height:620px;transform:translateX(-50%);z-index:-1;pointer-events:none;
+body.subpage::after{content:"";position:absolute;left:0;right:0;top:0;height:560px;z-index:-1;pointer-events:none;
   background:radial-gradient(ellipse 38% 50% at 30% 40%,color-mix(in srgb,var(--hi) 22%,transparent),transparent 70%),
              radial-gradient(ellipse 30% 42% at 75% 30%,color-mix(in srgb,var(--green) 9%,transparent),transparent 70%)}
 :root[data-theme="dark"] body.subpage::after{opacity:.5}
@@ -123,3 +123,30 @@ main .text-link:hover,main .more:hover,.site-ft .ft-dir a:hover{background-size:
   ::view-transition-old(root),::view-transition-new(root){animation:none}
 }
 @media print{html.sfx .sfx-rv,html.sfx .sfx-after{opacity:1!important;transform:none!important}body.subpage::after{display:none}}
+
+/* ---------- Older tool pages (journal, prop calculator): bring them in line with the rest ---------- */
+html:has(link[href*="tools.css"]){background:#f3efe6;--paper:#f3efe6;--paper-2:#ebe5d8;--card:#fbf9f4;--hi:#f6d64a;--on-hi:#1d1c1a;--rule:#cfc7b6;--green:#1f7a4d;--red:#b5392b;--sans:"IBM Plex Sans",system-ui,sans-serif}
+html:has(link[href*="tools.css"]) .topbar .bar{font-family:"IBM Plex Sans",system-ui,sans-serif}
+html:has(link[href*="tools.css"]) .topbar .logo{font-family:"Source Serif 4",Georgia,serif}
+html:has(link[href*="tools.css"]) body{background-color:var(--paper,#f3efe6)!important}
+html:has(link[href*="tools.css"]) .wrap>.crumbs{padding-top:1.6rem}
+html:has(link[href*="tools.css"]) .btn.primary,html:has(link[href*="tools.css"]) .savebtn{background:var(--hi,#f6d64a)!important;border-color:color-mix(in srgb,var(--hi,#f6d64a) 70%,#8a6d00)!important;color:var(--on-hi,#1d1c1a)!important}
+.jump{background:color-mix(in srgb,var(--paper,#f3efe6) 80%,transparent)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.jump a{transition:background-color .25s,border-color .25s,color .25s,transform .25s var(--sfx-ease)}
+.jump a:hover{transform:translateY(-1px)}
+.jump a[aria-current="true"]{background:color-mix(in srgb,var(--hi,#f6d64a) 38%,var(--card,#fbf9f4))!important;color:var(--ink)!important;border-color:color-mix(in srgb,var(--hi,#f6d64a) 80%,#8a6d00)!important}
+.jump a[aria-current="true"] b{background:var(--hi,#f6d64a)!important;color:var(--on-hi,#1d1c1a)!important}
+/* the "go" chip on Candle Clash / challenge */
+main .go{transition:transform .25s var(--sfx-ease)}
+
+/* ---------- Footer on phones: four tidy folding groups instead of one long list ---------- */
+@media (max-width:700px){
+  .site-ft .ft-dir.sfx-fold{display:block!important}
+  .site-ft .ft-dir.sfx-fold>div{border-bottom:1px solid var(--rule,#cfc7b6);padding:0!important}
+  .site-ft .ft-dir.sfx-fold h2{margin:0!important;padding:.95rem 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;-webkit-tap-highlight-color:transparent}
+  .site-ft .ft-dir.sfx-fold h2::after{content:"";width:9px;height:9px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .35s var(--sfx-ease);opacity:.6}
+  .site-ft .ft-dir.sfx-fold>div.open h2::after{transform:translateY(2px) rotate(-135deg)}
+  .site-ft .ft-dir.sfx-fold>div>ul{max-height:0;opacity:0;overflow:hidden;margin:0!important;transition:max-height .45s var(--sfx-ease),opacity .3s,padding .45s var(--sfx-ease)}
+  .site-ft .ft-dir.sfx-fold>div.open>ul{max-height:30rem;opacity:1;padding-bottom:.9rem}
+}
+}

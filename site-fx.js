@@ -29,6 +29,19 @@
       links.addEventListener("pointerleave", function () { pill.classList.remove("on"); });
     }
 
+    // ---------- footer on phones: fold the four link groups ----------
+    var dir = document.querySelector(".site-ft .ft-dir");
+    if (dir && window.matchMedia && matchMedia("(max-width: 700px)").matches) {
+      dir.classList.add("sfx-fold");
+      $$(":scope > div", dir).forEach(function (g) {
+        var h = g.querySelector("h2"); if (!h) return;
+        h.setAttribute("role", "button"); h.setAttribute("tabindex", "0"); h.setAttribute("aria-expanded", "false");
+        var tog = function () { var on = g.classList.toggle("open"); h.setAttribute("aria-expanded", String(on)); };
+        h.addEventListener("click", tog);
+        h.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tog(); } });
+      });
+    }
+
     // ---------- images fade in once they've loaded ----------
     $$("main img").forEach(function (img) {
       if (img.complete && img.naturalWidth) return;

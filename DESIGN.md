@@ -315,3 +315,10 @@ Boris asked for the whole site to feel more professional and premium, with more 
 - **Numbers** in the homepage proof line and `.stat`s count up the first time you see them.
 - **Phones:** the bottom tab bar is frosted glass too, and the icon bounces when tapped.
 - **Page changes:** with view transitions (Chrome, Safari), the old page fades up and away and the new one rises in, with the top bar and tab bar staying put.
+
+## Clean-up pass (Dec 2026)
+- Phones: the top-of-page glow in site-fx.css was wider than the screen, so most pages could wiggle sideways. It now spans exactly the page width.
+- Glossary: a broken "What's next?" pick (`clash`, which no longer has a card) threw an error; it now suggests Bull Run, and missing cards fail quietly.
+- Journal and prop calculator (the two older pages on tools.css, which don't load style.css): cream background, frosted top bar, normal sans-serif menu, breadcrumb spacing, and no more black buttons or black active tab (yellow, like everywhere else). site-fx.css gives them the missing colour variables.
+- Phone footer: the four link groups fold up (tap a heading to open), so pages no longer end in a very long list. Keyboard works too.
+- New screenshot of the course for the homepage, tools page and "What's next?" cards (`images/tools/shots/learn.webp`, now ?v=5): it showed the old "42 lessons".
