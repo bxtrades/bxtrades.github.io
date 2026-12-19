@@ -2,7 +2,7 @@
 Keeps the head, top bar and footer the same as the rest of the site."""
 import html, json
 
-V = {"style": 41, "extras_css": 53, "extras_js": 68, "script": 36, "pages_css": 32}
+V = {"style": 41, "extras_css": 53, "extras_js": 68, "script": 36, "pages_css": 32, "site_fx": 1}
 
 NAV = [("/", "Home", "nav-home"), ("/learn/", "Free course", ""), ("/cheatsheet", "Cheat sheet", ""),
        ("/bullrun", "Bull Run", ""), ("/calendar", "News", ""), ("/tools", "Tools", ""),
@@ -61,8 +61,10 @@ def page(path, title, desc, main, current="", og="og-home.jpg", crumbs=None, hea
   <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <link rel="canonical" href="{url}">
   <link rel="stylesheet" href="/site-extras.css?v={V['extras_css']}">
+  <link rel="stylesheet" href="/site-fx.css?v={V['site_fx']}">
   <link rel="stylesheet" href="/pages.css?v={V['pages_css']}">
   <script src="/site-extras.js?v={V['extras_js']}" defer></script>
+  <script src="/site-fx.js?v={V['site_fx']}" defer></script>
   {ld}
   {head_extra}
 </head>

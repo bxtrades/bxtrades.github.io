@@ -304,3 +304,14 @@ Boris asked for the free course to feel even more premium (layout and animations
 - **Carry-on pill (`.fx-dock`):** once the progress card scrolls away, a frosted pill at the bottom (above the phone tab bar) shows your % and the next lesson; it hides at the footer and pushes the back-to-top button up.
 - **Lesson pages:** reading progress bar along the very top (`.fx-read`), title reveal, level dots pop in, the big idea card's yellow edge grows, charts build themselves when reached (candles grow in turn, lines draw, levels fade in), drills/quiz/next cards slide up, a glowing marker slides down the "In this lesson" list, right answers pop and wrong ones shake, a solved drill gets a little burst and finishing the quiz throws candle-shaped confetti (`window.BXConfetti`). Passing a level test also throws confetti.
 - **Fix in the same pass:** the premium answer style had been covering the green/red answer colours, so a right answer looked blank; `course-fx.css` restores them.
+
+## Site-wide premium layer (Dec 2026)
+Boris asked for the whole site to feel more professional and premium, with more animation. It is one extra pair of files on every page, after site-extras: `site-fx.css` and `site-fx.js` (version `site_fx` in `_build/shell.py`'s V dict; hand-written pages like index.html link them directly, so bump `?v=` in every HTML and sw.js when they change). JS adds `html.sfx`; nothing is hidden without JavaScript, and it all switches off for reduced motion.
+- **Basics:** smoother font rendering, balanced headings (`text-wrap`), yellow text selection, one consistent focus ring, slim scrollbars, smooth in-page scrolling.
+- **Top bar:** frosted glass (the page shows softly through it); a soft grey pill glides under whichever menu link you point at; the BX logo tilts on hover; the dark-mode button spins.
+- **Every subpage:** a faint yellow/green glow across the top; the first h1 rises in word by word (the course uses its own version), with the kicker and the next few things fading up after it.
+- **Cards** (tool list, Today, templates, homepage tiles, anything ending in `-card`...): lift with a soft shadow, a yellow glow follows the mouse, tool screenshots zoom gently. Below-the-screen cards and headings ease in as you scroll, staggered.
+- **Buttons:** lift on hover, press down on click, the yellow button gets a light sweep and a warm glow. Chips press in. Text links draw their underline in.
+- **Numbers** in the homepage proof line and `.stat`s count up the first time you see them.
+- **Phones:** the bottom tab bar is frosted glass too, and the icon bounces when tapped.
+- **Page changes:** with view transitions (Chrome, Safari), the old page fades up and away and the new one rises in, with the top bar and tab bar staying put.

@@ -1,0 +1,125 @@
+/* ===== SITE-WIDE PREMIUM LAYER (Dec 2026) =====
+   On every page, after site-extras.css. Logic in /site-fx.js (adds html.sfx; nothing is hidden without JS).
+   Calm, Apple-like: glass top bar, a gliding pill in the menu, page titles that rise in, cards that lift
+   and glow under the mouse, smoother buttons, and things easing in as you scroll. All off for reduced motion. */
+:root{--sfx-ease:cubic-bezier(.2,.8,.2,1);--sfx-spring:cubic-bezier(.34,1.45,.55,1)}
+
+/* ---------- Professional basics ---------- */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,h2,h3,.page-title{text-wrap:balance}
+main p,main li{text-wrap:pretty}
+::selection{background:color-mix(in srgb,var(--hi) 70%,transparent);color:var(--ink)}
+:focus-visible{outline:2.5px solid color-mix(in srgb,var(--hi) 85%,var(--ink));outline-offset:3px;border-radius:6px}
+html{scrollbar-color:color-mix(in srgb,var(--ink) 22%,transparent) transparent}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 20%,transparent);border-radius:99px;border:3px solid var(--paper)}
+::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--ink) 34%,transparent)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+img{transition:opacity .6s var(--sfx-ease)}
+html.sfx img.sfx-load{opacity:0}
+
+/* ---------- Glass top bar ---------- */
+.topbar{background:color-mix(in srgb,var(--paper) 72%,transparent)!important;-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px)}
+html.bx-scrolled .topbar{background:color-mix(in srgb,var(--paper) 80%,transparent)!important}
+.topbar .bar{transition:padding .35s var(--sfx-ease)}
+.topbar .logo img{transition:transform .6s var(--sfx-spring)}
+.topbar .logo:hover img{transform:rotate(-12deg) scale(1.06)}
+/* a soft pill glides under the menu link you point at */
+@media (min-width:761px){
+  .topbar .links{position:relative}
+  .sfx-pill{position:absolute;top:0;left:0;height:34px;border-radius:999px;pointer-events:none;z-index:-1;opacity:0;
+    background:color-mix(in srgb,var(--ink) 6.5%,transparent);transition:transform .42s var(--sfx-ease),width .42s var(--sfx-ease),opacity .25s}
+  .sfx-pill.on{opacity:1}
+  html.sfx .topbar .links a:not(.nav-dc)::after{bottom:-8px;height:2.5px}
+}
+/* the theme / search / menu round buttons */
+.topbar .theme-btn,.topbar .bar .ac-btn,.topbar [class*="search"]{transition:transform .25s var(--sfx-ease),background-color .2s,box-shadow .25s}
+.topbar .theme-btn:hover{transform:rotate(180deg)}
+.topbar .theme-btn{transition:transform .6s var(--sfx-ease),background-color .2s}
+
+/* ---------- A soft glow across the top of each page ---------- */
+body.subpage{position:relative}
+body.subpage::after{content:"";position:absolute;left:50%;top:-120px;width:min(1400px,140vw);height:620px;transform:translateX(-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 38% 50% at 30% 40%,color-mix(in srgb,var(--hi) 22%,transparent),transparent 70%),
+             radial-gradient(ellipse 30% 42% at 75% 30%,color-mix(in srgb,var(--green) 9%,transparent),transparent 70%)}
+:root[data-theme="dark"] body.subpage::after{opacity:.5}
+
+/* ---------- Page titles rise out of a mask ---------- */
+.sfx-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.sfx-w>*{display:inline-block}
+html.sfx .sfx-hero .sfx-w>*{transform:translateY(108%);transition:transform 1s var(--sfx-ease);transition-delay:calc(var(--d,0) * 65ms + 60ms)}
+html.sfx.sfx-go .sfx-hero .sfx-w>*{transform:none}
+html.sfx .sfx-hero .hl{background-size:0% 100%;background-repeat:no-repeat;transition:transform 1s var(--sfx-ease),background-size .8s .7s var(--sfx-ease)}
+html.sfx.sfx-go .sfx-hero .hl{background-size:100% 100%}
+html.sfx .sfx-after{opacity:0;transform:translateY(14px);transition:opacity .9s var(--sfx-ease),transform .9s var(--sfx-ease);transition-delay:calc(var(--d,0) * 70ms + 200ms)}
+html.sfx.sfx-go .sfx-after{opacity:1;transform:none}
+
+/* ---------- Things ease in as you scroll ---------- */
+html.sfx .sfx-rv{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .9s var(--sfx-ease),transform .9s var(--sfx-ease);transition-delay:var(--rd,0s)}
+html.sfx .sfx-rv.sfx-in{opacity:1;transform:none}
+html.sfx h2.sfx-rv{transform:translateY(16px)}
+
+/* ---------- Cards: lift, soft shadow, a glow that follows the mouse ---------- */
+.sfx-card{transition:transform .45s var(--sfx-ease),box-shadow .45s var(--sfx-ease),border-color .3s,background-color .3s}
+@media (hover:hover) and (pointer:fine){
+  .sfx-card:hover{transform:translateY(-4px);box-shadow:0 22px 44px -22px rgba(29,28,26,.35),0 3px 10px -4px rgba(29,28,26,.10)}
+  :root[data-theme="dark"] .sfx-card:hover{box-shadow:0 22px 44px -20px rgba(0,0,0,.75),0 3px 10px -4px rgba(0,0,0,.4)}
+  .sfx-card:active{transform:translateY(-1px) scale(.992);transition-duration:.15s}
+}
+.sfx-card.sfx-pos{position:relative}
+.sfx-glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;z-index:0;
+  background:radial-gradient(22rem circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--hi) 22%,transparent),transparent 62%)}
+.sfx-card:hover>.sfx-glow{opacity:1}
+/* tool screenshots zoom gently */
+.tl a img,.tp-img img,.sig-pic img{transition:transform .8s var(--sfx-ease)}
+.tl a:hover img,.tp:hover .tp-img img,.sig-card:hover .sig-pic img{transform:scale(1.05)}
+.tl a{overflow:hidden}
+
+/* ---------- Buttons ---------- */
+.btn{transition:transform .3s var(--sfx-ease),box-shadow .3s var(--sfx-ease),background-color .2s,border-color .2s,color .2s}
+@media (hover:hover){
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(29,28,26,.4)}
+  .btn.primary:hover{box-shadow:0 12px 26px -10px color-mix(in srgb,var(--hi) 85%,#7a5b00)}
+}
+.btn:active{transform:translateY(0) scale(.97);transition-duration:.12s}
+.btn.primary{position:relative;overflow:hidden;isolation:isolate}
+.btn.primary::before{content:"";position:absolute;top:0;bottom:0;left:-70%;width:50%;z-index:-1;pointer-events:none;transform:skewX(-20deg);
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transition:left .8s var(--sfx-ease)}
+.btn.primary:hover::before{left:130%}
+/* pill chips (filters, segments) */
+main button[aria-pressed],main [role="tab"],.chip,.pill{transition:background-color .25s,color .25s,border-color .25s,transform .25s var(--sfx-ease),box-shadow .25s}
+main button[aria-pressed]:active,main [role="tab"]:active{transform:scale(.96)}
+
+/* ---------- Text links inside content: underline that draws in ---------- */
+main .text-link,main .more,.site-ft a{background:linear-gradient(currentColor,currentColor) 0 100%/0% 1.5px no-repeat;transition:background-size .35s var(--sfx-ease),color .2s}
+main .text-link:hover,main .more:hover,.site-ft .ft-dir a:hover{background-size:100% 1.5px;text-decoration:none}
+
+/* ---------- Footer ---------- */
+.site-ft{position:relative}
+.site-ft::before{content:"";position:absolute;left:8%;right:8%;top:0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ink) 18%,transparent),transparent)}
+.site-ft .ft-dir a{text-decoration:none}
+.site-ft h2{letter-spacing:.06em}
+
+/* ---------- Phone tab bar: glass, and the icon bounces when tapped ---------- */
+@media (max-width:900px){
+  .tabbar{background:color-mix(in srgb,var(--card,#fbf9f4) 76%,transparent)!important;-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px)}
+  .tabbar a svg{transition:transform .35s var(--sfx-spring),background-color .25s}
+  .tabbar a:active svg{transform:scale(.82)}
+  .tabbar a[aria-current="page"] svg{animation:sfxTab .5s var(--sfx-spring)}
+}
+@keyframes sfxTab{40%{transform:translateY(-3px) scale(1.12)}}
+
+/* ---------- Page change: the page rises in softly (browsers that support it) ---------- */
+::view-transition-old(root){animation:sfxOut .22s ease both}
+::view-transition-new(root){animation:sfxIn .42s var(--sfx-ease) both}
+@keyframes sfxOut{to{opacity:0;transform:translateY(-6px)}}
+@keyframes sfxIn{from{opacity:0;transform:translateY(10px)}}
+
+@media (prefers-reduced-motion:reduce){
+  html.sfx .sfx-rv,html.sfx .sfx-after,html.sfx .sfx-hero .sfx-w>*{opacity:1!important;transform:none!important;transition:none!important}
+  .sfx-card,.btn,.tl a img,.topbar .logo img,.topbar .theme-btn{transition:none!important}
+  .sfx-card:hover,.btn:hover{transform:none!important}
+  .btn.primary::before,.tabbar a[aria-current="page"] svg{display:none;animation:none}
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+}
+@media print{html.sfx .sfx-rv,html.sfx .sfx-after{opacity:1!important;transform:none!important}body.subpage::after{display:none}}
