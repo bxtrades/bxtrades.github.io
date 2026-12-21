@@ -1,0 +1,19 @@
+{
+  "updated": "2026-12-21T21:24:00Z",
+  "date": "2026-12-21",
+  "day": "Mon 21 Dec",
+  "close": 28184,
+  "chg_pts": 54,
+  "chg_pct": 0.2,
+  "range": 360,
+  "move": "-236 pts in 30 mins from 2:30pm UK",
+  "move_note": "the first half hour after the open",
+  "why": [
+    "Stocks rose for a fourth straight day as some AI stocks bounced back.",
+    "Anthropic fell 4.2% on its first day in the Nasdaq 100, while new entry GM rose 7.4%."
+  ],
+  "source": "AP",
+  "news": [],
+  "next_label": "Tomorrow",
+  "next": []
+}

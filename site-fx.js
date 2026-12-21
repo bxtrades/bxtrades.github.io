@@ -135,6 +135,7 @@
 
     // ---------- numbers count up when you first see them ----------
     $$("[data-count], .ah-proof b, .stat b, .stat strong").forEach(function (el) {
+      if (el.hasAttribute("data-dc")) return; // live Discord numbers: filled in by script.js, never animated
       if (el.children.length) return;
       var m = el.textContent.trim().match(/^([^\d-]*)(-?[\d,]*\.?\d+)(.*)$/); if (!m) return;
       var raw = m[2].replace(/,/g, ""), to = parseFloat(raw), dec = (raw.split(".")[1] || "").length, comma = m[2].indexOf(",") > -1;

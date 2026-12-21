@@ -161,3 +161,30 @@
     c.levels.forEach(function (l) { l.lessons.forEach(function (x) { lessons.push(x); }); }); lessonOfDay();
   }).catch(function () {});
 })();
+
+// Last night's NQ recap: the same recap the Discord bot posts every weekday evening,
+// saved to /data/recap.json by that job.
+(function () {
+  var box = document.getElementById("td-recap"), card = document.getElementById("recap");
+  if (!box || !card) return;
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var n = function (v) { return Number(v).toLocaleString("en-GB"); };
+  var list = function (a) { return "<ul>" + a.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>"; };
+  fetch("/data/recap.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j || !j.close) return;
+    var up = j.chg_pts >= 0, s = up ? "+" : "";
+    var old = (Date.now() - Date.parse(j.updated)) > 4 * 864e5;
+    box.innerHTML =
+      '<p class="rc-k">' + esc(j.day) + (old ? " · the latest recap" : "") + "</p>" +
+      '<p class="rc-top"><b>NQ closed ' + n(j.close) + '</b><span class="' + (up ? "up" : "dn") + '">' + s + j.chg_pct + "% · " + s + n(j.chg_pts) + " pts</span></p>" +
+      '<dl class="rc-dl">' +
+      "<div><dt>Day's range</dt><dd>" + n(j.range) + " pts</dd></div>" +
+      "<div><dt>Biggest move</dt><dd>" + esc(j.move) + (j.move_note ? "<small>" + esc(j.move_note) + "</small>" : "") + "</dd></div>" +
+      "</dl>" +
+      (j.why && j.why.length ? '<h3>Why it moved</h3>' + list(j.why) + (j.source ? '<p class="rc-src">Source: ' + esc(j.source) + "</p>" : "") : "") +
+      (j.news && j.news.length ? "<h3>News that day</h3>" + list(j.news) : "") +
+      "<h3>" + esc(j.next_label || "Next") + "</h3>" + (j.next && j.next.length ? list(j.next) : '<p class="td-none">No big US news.</p>') +
+      '<p class="rc-note">Times in UK time.</p>';
+    card.hidden = false;
+  }).catch(function () {});
+})();

@@ -1154,3 +1154,19 @@
 @media (max-width:560px){.lv-nav{grid-template-columns:1fr}.lv-nc-next{text-align:left}.lv-nc.is-off{display:none}.lv-step{display:none}}
 @media (prefers-reduced-motion:reduce){.lt[aria-selected="true"] .lt-go-i,.lv-flash{animation:none}}
 .course.js-tabs .lv-head .lv-k{display:none}
+
+/* Today: last night's NQ recap */
+.td-recap .rc-k{font:500 .85rem var(--mono);color:var(--muted);margin:-.3rem 0 .4rem}
+.td-recap .rc-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin:0 0 .9rem}
+.td-recap .rc-top b{font:600 1.6rem var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.td-recap .rc-top span{font:600 1rem var(--mono);font-variant-numeric:tabular-nums}
+.td-recap .rc-top .up{color:var(--green)}
+.td-recap .rc-top .dn{color:var(--red)}
+.td-recap .rc-dl{display:flex;flex-wrap:wrap;gap:.6rem 2rem;margin:0 0 1rem}
+.td-recap .rc-dl dt{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.td-recap .rc-dl dd{margin:.15rem 0 0;font:500 .95rem var(--mono);color:var(--ink)}
+.td-recap .rc-dl dd small{display:block;font:400 .85rem var(--sans);color:var(--muted)}
+.td-recap h3{font-family:var(--serif);font-size:1.05rem;margin:1rem 0 .4rem}
+.td-recap ul{margin:0;padding-left:1.1rem;color:var(--body-ink)}
+.td-recap li{margin:.25rem 0}
+.td-recap .rc-src,.td-recap .rc-note{font-size:.85rem;color:var(--muted);margin:.4rem 0 0}

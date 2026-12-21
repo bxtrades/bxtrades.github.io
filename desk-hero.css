@@ -276,3 +276,18 @@ body.desk-ok #bx-desk .desk-still{opacity:0;pointer-events:none}
 @media(max-width:700px){#bx-desk{height:auto;aspect-ratio:700/610}#bx-desk .desk-still{position:relative}}
 /* Without the 3D (phones, or if it can't load): hide the live screens it would draw on, and the tabs that switch them */
 body:not(.desk-ok) #bx-desk .scr,body:not(.desk-ok) #bxd-tabs{display:none!important}
+
+/* Recap screen (left monitor): last night's NQ recap from /data/recap.json */
+#bx-desk .rc-s{display:flex;flex-direction:column;height:100%;padding:18px 20px 16px;box-sizing:border-box;color:#1d1c1a;background:#fff;text-decoration:none}
+#bx-desk .rc-top{display:flex;align-items:baseline;gap:12px;margin:8px 0 4px}
+#bx-desk .rc-top b{font:600 30px/1.1 var(--mono);font-variant-numeric:tabular-nums}
+#bx-desk .rc-top em{font:600 15px var(--mono);font-style:normal;font-variant-numeric:tabular-nums}
+#bx-desk .rc-top em.up{color:#1f7a4d}
+#bx-desk .rc-top em.dn{color:#b5392b}
+#bx-desk .rc-meta{font:500 12px var(--mono);color:#6a645a;margin-bottom:12px}
+#bx-desk .rc-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--soft-line, rgba(29,28,26,.14));background:#fbf9f4;border-radius:var(--radius, 12px)}
+#bx-desk .rc-why span{font:400 13.5px/1.35 var(--sans);color:#3b3832;padding-left:14px;position:relative}
+#bx-desk .rc-why span::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:#cfc7b6}
+#bx-desk .rc-why small{font:500 11px var(--mono);color:#8a8375}
+#bx-desk .rc-s .td-go{margin-top:auto}
+#bx-desk .rc-s:hover .td-go{background:#ffe066}

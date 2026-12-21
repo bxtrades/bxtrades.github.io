@@ -8,7 +8,7 @@ const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='d
 // ---------- tabs ----------
 document.querySelectorAll('#bx-desk [role=tablist]').forEach(list=>{
   const tabs=[...list.querySelectorAll('.tab')];
-  tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(o=>{o.setAttribute('aria-selected',o===t);const p=document.getElementById(o.dataset.pane);p.classList.toggle('on',o===t);if(p.style.display!==undefined&&p.id!=='bxd-pChart'&&p.id!=='bxd-pTools'&&p.id!=='bxd-pJournal'&&p.id!=='bxd-pToday')p.style.display=o===t?(p.id==='bxd-pFeed'?'grid':'block'):'none'});drawChart()}));
+  tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(o=>{o.setAttribute('aria-selected',o===t);const p=document.getElementById(o.dataset.pane);p.classList.toggle('on',o===t);if(p.style.display!==undefined&&p.id!=='bxd-pChart'&&p.id!=='bxd-pTools'&&p.id!=='bxd-pJournal'&&p.id!=='bxd-pToday'&&p.id!=='bxd-pRecap')p.style.display=o===t?(p.id==='bxd-pFeed'?'grid':'block'):'none'});drawChart()}));
 });
 document.getElementById('bxd-pClash').style.display='none';
 
@@ -227,11 +227,28 @@ if(el('bxd-pToday')){
 }
 }
 
+// ---------- Recap screen: last night's NQ recap (same data as /today and the Discord recap) ----------
+{
+const el=id=>document.getElementById(id);
+if(el('bxd-pRecap')){
+  const n=v=>Number(v).toLocaleString('en-GB');
+  fetch('/data/recap.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{
+    if(!j||!j.close)return;
+    const up=j.chg_pts>=0,s=up?'+':'';
+    el('bxd-rday').textContent='Last session · '+j.day;
+    el('bxd-rclose').textContent='NQ '+n(j.close);
+    const c=el('bxd-rchg');c.textContent=s+j.chg_pct+'%  '+s+n(j.chg_pts)+' pts';c.className=up?'up':'dn';
+    el('bxd-rmeta').textContent='Range '+n(j.range)+' pts · Biggest move '+j.move;
+    el('bxd-rwhy').innerHTML=(j.why||[]).slice(0,2).map(t=>'<span>'+t.replace(/[&<>]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]))+'</span>').join('')+(j.source?'<small>Source: '+j.source.replace(/[&<>]/g,'')+'</small>':'');
+  }).catch(()=>{el('bxd-rmeta').textContent='Open the recap on the Today page.'});
+}
+}
+
 // ---------- hero tabs under the monitor ----------
 {
 const bar=document.getElementById('bxd-tabs');
 if(bar){
-  const MAP={today:[0,'bxd-pToday'],chart:[0,'bxd-pChart'],tools:[0,'bxd-pTools'],discord:[1,'bxd-pFeed'],clash:[1,'bxd-pClash']};
+  const MAP={today:[0,'bxd-pToday'],recap:[0,'bxd-pRecap'],chart:[0,'bxd-pChart'],tools:[0,'bxd-pTools'],discord:[1,'bxd-pFeed'],clash:[1,'bxd-pClash']};
   const btns=[...bar.querySelectorAll('[data-go]')];let idx=0,auto=!still,timer=null;
   function go(i,user){
     idx=i;const key=btns[i].dataset.go,[scr,pane]=MAP[key];
