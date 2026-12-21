@@ -116,10 +116,11 @@
     var d0 = load(), nextId = ids.filter(function (id) { return !d0.done[id]; })[0] || ids[0];
     var nextRow = document.querySelector('.ls li[data-id="' + nextId + '"]');
     var start = location.hash.slice(1);
-    if (!document.getElementById("lt-" + start)) start = nextRow ? nextRow.closest(".lv").dataset.level : tiles[0].dataset.level;
+    var linked = !!document.getElementById("lt-" + start); // check before pick(), which writes the level into the address itself
+    if (!linked) start = nextRow ? nextRow.closest(".lv").dataset.level : tiles[0].dataset.level;
     pick(start);
     // Arrived from a link to one level (e.g. the level badge on a lesson): open on that level's lessons
-    if (document.getElementById("lt-" + location.hash.slice(1))) setTimeout(function () { reveal(start); }, 120);
+    if (linked) setTimeout(function () { reveal(start); }, 120);
     window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if (document.getElementById("lt-" + h)) { pick(h); reveal(h); } });
   }
 

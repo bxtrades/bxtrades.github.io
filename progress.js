@@ -37,7 +37,7 @@
     var pc = next ? Math.round(100 * (sum.xp - base) / (next[0] - base)) : 100;
     var jr = sum.journal.reduce(function (s, t) { return s + (typeof t.r === "number" ? t.r : 0); }, 0);
     var jw = sum.journal.filter(function (t) { return t.r > 0; }).length;
-    var mastered = sum.mastery[3], total = (BXMe.count && BXMe.count.lessons) || 55, nTests = (BXMe.count && BXMe.count.levels) || 9;
+    var mastered = sum.mastery[3], total = (BXMe.count && BXMe.count.lessons) || 64, nTests = (BXMe.count && BXMe.count.levels) || 12;
     var steps = [];
     if (sum.clashDays && !sum.playedToday) steps.push(["/bullrun", "Play today's Bull Run", sum.streak ? "Keep your " + sum.streak + " day streak" : "2 minutes"]);
     else if (!sum.clashDays) steps.push(["/bullrun", "Play your first Bull Run", "7 quick trading questions"]);
@@ -89,7 +89,7 @@
     draw(null);
     BXMe.lessons().then(function (all) {
       var lv = {}; all.forEach(function (x) { if (x[2]) lv[x[2]] = 1; });
-      BXMe.count = { lessons: all.length, levels: Object.keys(lv).length || 9 };
+      BXMe.count = { lessons: all.length, levels: Object.keys(lv).length || 12 };
       return BXMe.nextLesson(BXMe.summary());
     }).then(draw);
   }

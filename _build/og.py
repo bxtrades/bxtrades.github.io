@@ -130,7 +130,7 @@ async def render(jobs):
         await b.close()
 
 CERT = page("<p class='k'>Free trading course</p><h1 style='font-size:76px'>🎓 I passed <span class='hl'>Trading Made Simple</span></h1>"
-            f"<p class='line'>{NL} short lessons and {NV} level tests, from reading a candle to your own trading plan. All free.</p>"
+            f"<p class='line'>{NL} short lessons and {NV} level tests, from knowing nothing to your own trading plan. All free.</p>"
             "<div class='foot'><span class='cta'>Start the course ›</span><span class='url'>bxtrades.com/learn</span></div>")
 PLAN = page("<p class='k'>Free tool</p><h1 style='font-size:80px'>Build your <span class='hl'>trading plan</span> in 5 minutes</h1>"
             "<p class='line'>Markets, setup, entry checklist, risk rules and when not to trade. Print it or use it in your journal.</p>"
@@ -148,6 +148,6 @@ for k, (slug, name, line) in STYLES.items():
 # /challenge used to forward to Candle Clash; Candle Clash is now Bull Run, so challenge.html is a plain redirect to /bullrun.
 open(os.path.join(ROOT, "certified.html"), "w", encoding="utf-8").write(share_page(
     "/certified", "🎓 I passed Trading Made Simple, a free trading course",
-    f"{NL} short lessons and {NV} level tests, from reading a candle to your own trading plan. All free.",
+    f"{NL} short lessons and {NV} level tests, from knowing nothing to your own trading plan. All free.",
     "og-certificate.jpg", '"/learn/"', "/learn/"))
 asyncio.run(render(jobs))

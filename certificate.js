@@ -5,7 +5,12 @@
   if (!box || !C) return;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
-  var tests = get("bxt-tests-v1", {}), passed = C.levels.filter(function (l) { return tests[l.id] >= 80; });
+  var tests = get("bxt-tests-v1", {});
+  // The course grew from 9 to 12 levels in Dec 2026. Anyone who had already passed the original nine keeps their certificate.
+  var FIRST9 = ["foundations", "price-action", "chart-patterns", "indicators", "news-and-economy", "markets", "risk", "psychology", "putting-it-together"];
+  if (FIRST9.every(function (id) { return tests[id] >= 80; }) && !C.levels.every(function (l) { return tests[l.id] >= 80; }))
+    C.levels = C.levels.filter(function (l) { return FIRST9.indexOf(l.id) > -1; });
+  var passed = C.levels.filter(function (l) { return tests[l.id] >= 80; });
 
   if (passed.length < C.levels.length) {
     box.innerHTML = '<p class="tst-k">Free course · certificate</p><h1>Your course certificate</h1>' +

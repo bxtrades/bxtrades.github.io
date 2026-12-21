@@ -70,6 +70,9 @@ def lesson_min(le):
 # Small drawings for each level (trading shapes, not icons). Keyed by level id; anything new gets the candles.
 _C = 'class="g-c"'
 GLYPH = {
+    "start-here": '<line class="g-dash" x1="2" y1="34" x2="62" y2="34"/><polyline class="g-ln" points="6,30 22,30 22,22 38,22 38,14 54,14"/><circle class="g-dot-up" cx="54" cy="8" r="2.6"/>',
+    "first-trade": '<line class="g-dash" x1="2" y1="8" x2="62" y2="8"/><line class="g-dash" x1="2" y1="33" x2="62" y2="33"/><polyline class="g-ln" points="4,14 14,26 24,22 34,27 60,9"/><circle class="g-dot-up" cx="34" cy="27" r="2.6"/>',
+    "prop-firms": '<polyline class="g-ln" points="3,24 14,18 22,21 34,12 42,15 60,4"/><polyline class="g-ma" points="3,36 14,32 22,32 34,26 42,26 60,19"/>',
     "foundations": '<line x1="14" y1="8" x2="14" y2="34"/><rect class="g-up" x="10" y="14" width="8" height="14" rx="1.5"/><line x1="32" y1="5" x2="32" y2="30"/><rect class="g-dn" x="28" y="11" width="8" height="13" rx="1.5"/><line x1="50" y1="3" x2="50" y2="27"/><rect class="g-up" x="46" y="7" width="8" height="15" rx="1.5"/>',
     "price-action": '<line class="g-dash" x1="22" y1="13" x2="62" y2="13"/><polyline class="g-ln" points="3,33 14,21 22,27 34,13 41,19 58,4"/><circle class="g-dot-up" cx="45" cy="13" r="2.6"/>',
     "chart-patterns": '<line class="g-dash" x1="2" y1="28" x2="62" y2="28"/><polyline class="g-ln" points="3,35 13,20 20,28 32,7 44,28 51,20 61,35"/>',
@@ -148,7 +151,7 @@ hub_main = f'''  <main class="page course" data-total="{TOTAL}" data-ids="{" ".j
       <div class="c-hero-t">
         <p class="kicker">Free course · by Boris</p>
         <h1 class="page-title">Trading Made <span class="hl">Simple</span></h1>
-        <p class="lead">{TOTAL} short lessons, from reading a candle to managing risk and your own mindset. Each one has simple explanations with charts, a practice drill and a quick quiz.</p>
+        <p class="lead">Never traded before? Start at lesson 1 and go in order. {TOTAL} short lessons, each one building on the last, with charts, a practice drill and a quick quiz.</p>
         <dl class="c-stats">
           <div><dt>Lessons</dt><dd class="mono">{TOTAL}</dd></div>
           <div><dt>Levels</dt><dd class="mono">{len(C["levels"])}</dd></div>
@@ -164,13 +167,22 @@ hub_main = f'''  <main class="page course" data-total="{TOTAL}" data-ids="{" ".j
         <a class="btn primary" id="c-go" href="/learn/{ids[0]}">Start lesson 1 →</a>
       </div>
     </div>
-    <div class="lts-head"><p class="lts-h mega-h">Pick a level</p><p class="lts-hint">Tap a level and its lessons open just below.</p></div>
+    <div class="lts-head"><p class="lts-h mega-h">Your path, in order</p><p class="lts-hint">New? Start at Level 1. Tap a level to see its lessons.</p></div>
     {"".join(levels_html)}
     <a class="c-play" href="/playground" data-goatcounter-click="course-playground"><b>Try the playgrounds</b><span>Slide and drag to see what risk, stops and leverage really do. 2 minutes, no reading.</span></a>
     <p class="small muted c-note">Your progress saves in this browser. Use <b>Sign in</b> at the top if you want it on every device.</p>
   </main>'''
 
-SEO_TITLES = {  # lesson titles that don't read well with "explained simply" on the end
+SEO_TITLES = {
+    "What is trading?": "What is trading? A simple explanation for beginners",
+    "What to expect (the honest version)": "Do most traders lose money? The honest numbers",
+    "What you need to get started": "What you need to start trading (it's mostly free)",
+    "Your first practice trade": "How to place your first practice trade, step by step",
+    "How drawdown really works": "Prop firm drawdown explained: trailing, EOD, intraday",
+    "Daily limits and consistency rules": "Prop firm consistency rule and daily loss limit",
+    "Sizing trades for an eval": "How to size trades for a prop firm eval",
+    "Your eval game plan": "How to pass a prop firm eval: a simple game plan",
+    "After you pass: funded and payouts": "Funded accounts and payouts explained",  # lesson titles that don't read well with "explained simply" on the end
     "A full trade, start to finish": "A full trade from start to finish, step by step",
     "How and why the market moves": "Why does the market move? A simple explanation",
     "How to backtest": "How to backtest a trading strategy, step by step",
@@ -193,9 +205,9 @@ def seo_title(t):
 
 open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
-    f"A free beginner trading course in {TOTAL} short lessons: candlesticks, timeframes, support and resistance, liquidity, fair value gaps, sessions, risk to reward and leverage.",
+    f"A free trading course for complete beginners: {TOTAL} short lessons in order, from what trading is to your first practice trade, risk, strategy and prop firm evals.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    head_extra=FX_CSS, scripts='<script src="/learn.js?v=11"></script>' + FX_JS))
+    head_extra=FX_CSS, scripts='<script src="/learn.js?v=12"></script>' + FX_JS))
 
 # ---------- lesson pages ----------
 for i, le in enumerate(flat):
@@ -356,7 +368,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        head_extra=FX_CSS, scripts='<script src="/learn.js?v=11"></script>' + FX_JS + '<script src="/nl.js?v=2" defer></script>' + ('<script src="/playground.js?v=3" defer></script>' if le.get("play") else "")))
+        head_extra=FX_CSS, scripts='<script src="/learn.js?v=12"></script>' + FX_JS + '<script src="/nl.js?v=2" defer></script>' + ('<script src="/playground.js?v=3" defer></script>' if le.get("play") else "")))
 
 # Remove pages for lessons that no longer exist
 for f in os.listdir(os.path.join(ROOT, "learn")):

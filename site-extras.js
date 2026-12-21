@@ -228,7 +228,7 @@
 
   function load() {
     if (data) return Promise.resolve(data);
-    return fetch("/data/search.json?v=5").then(function (r) { return r.json(); }).then(function (j) { data = j; return j; });
+    return fetch("/data/search.json?v=6").then(function (r) { return r.json(); }).then(function (j) { data = j; return j; });
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function score(e, q, words) {
@@ -445,7 +445,7 @@
   function refresh() { var s = compute(); paintChip(s); if (!panel.hidden) paintPanel(s); return s; }
   function open() {
     var s = refresh(); paintPanel(s); panel.hidden = false; place(); chip.setAttribute("aria-expanded", "true");
-    if (!lessons) fetch("/data/lessons.json?v=2").then(function (r) { return r.json(); }).then(function (j) { lessons = j; if (!panel.hidden) paintPanel(compute()); }).catch(function () {});
+    if (!lessons) fetch("/data/lessons.json?v=3").then(function (r) { return r.json(); }).then(function (j) { lessons = j; if (!panel.hidden) paintPanel(compute()); }).catch(function () {});
     if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "xp-open", title: "XP panel opened", event: true });
   }
   function close() { panel.hidden = true; chip.setAttribute("aria-expanded", "false"); }
@@ -505,10 +505,10 @@
 
 // ----- Learning paths: 8 lessons picked for each trading style (from the /quiz result) -----
 window.BX_PATHS = {
-  s: ["candlesticks", "setting-up-your-charts", "timeframes", "order-types", "pips-lots-and-spreads", "position-sizing", "stop-loss-placement", "trading-sessions", "fomo-and-overtrading", "a-daily-routine"],
-  d: ["candlesticks", "setting-up-your-charts", "trading-sessions", "support-and-resistance", "liquidity", "break-of-structure", "order-blocks", "trading-indices-and-futures", "cpi-and-inflation", "position-sizing", "a-daily-routine", "a-full-trade"],
-  w: ["candlesticks", "setting-up-your-charts", "timeframes", "trends-and-ranges", "support-and-resistance", "supply-and-demand", "trend-lines-and-channels", "fibonacci", "trading-forex", "risk-to-reward", "trading-plan"],
-  p: ["what-you-can-trade", "how-the-market-moves", "interest-rates", "cpi-and-inflation", "risk-on-risk-off", "trading-gold", "moving-averages", "leverage", "position-sizing", "losing-streaks"]
+  s: ["what-is-trading", "candlesticks", "timeframes", "setting-up-your-charts", "pips-lots-and-spreads", "order-types", "stop-loss-placement", "position-sizing", "trading-sessions", "fomo-and-overtrading", "a-daily-routine"],
+  d: ["what-is-trading", "candlesticks", "support-and-resistance", "setting-up-your-charts", "position-sizing", "liquidity", "break-of-structure", "order-blocks", "trading-sessions", "cpi-and-inflation", "trading-indices-and-futures", "a-daily-routine", "a-full-trade"],
+  w: ["what-is-trading", "candlesticks", "trends-and-ranges", "support-and-resistance", "timeframes", "setting-up-your-charts", "risk-to-reward", "position-sizing", "trend-lines-and-channels", "fibonacci", "supply-and-demand", "trading-forex", "trading-plan"],
+  p: ["what-is-trading", "what-you-can-trade", "how-the-market-moves", "position-sizing", "leverage", "moving-averages", "interest-rates", "cpi-and-inflation", "risk-on-risk-off", "trading-gold", "losing-streaks"]
 };
 (function () {
   var anchor = document.querySelector("main.course .lts-head") || document.querySelector("main.course .lts-h");
@@ -521,11 +521,11 @@ window.BX_PATHS = {
   box.className = "lpath"; box.id = "your-path";
   anchor.parentNode.insertBefore(box, anchor);
   if (!type || !BX_PATHS[type]) {
-    box.innerHTML = '<p class="lpath-k">Not sure where to start?</p><h2>Get your own learning path</h2><p>Take the 1-minute quiz and get 8 lessons picked for the way you trade.</p><a class="lpath-go" href="/quiz">Take the quiz ›</a>';
+    box.innerHTML = '<p class="lpath-k">Not sure where to start?</p><h2>Get your own learning path</h2><p>Take the 1-minute quiz and get lessons picked for the way you trade.</p><a class="lpath-go" href="/quiz">Take the quiz ›</a>';
     return;
   }
   var ids = BX_PATHS[type];
-  fetch("/data/lessons.json?v=2").then(function (r) { return r.json(); }).then(function (all) {
+  fetch("/data/lessons.json?v=3").then(function (r) { return r.json(); }).then(function (all) {
     var T = {}; all.forEach(function (l) { T[l[0]] = l[1]; });
     var n = ids.filter(function (id) { return done[id]; }).length, next = ids.filter(function (id) { return !done[id]; })[0];
     box.innerHTML = '<p class="lpath-k">Your path · ' + NAMES[type] + '</p><h2>' + (next ? n + " of 8 done" : "Path complete 🎉") + "</h2>" +
@@ -691,7 +691,7 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
     return p.year + "-" + p.month + "-" + p.day;
   }
   var lessonsP = null;
-  function lessons() { if (!lessonsP) lessonsP = fetch("/data/lessons.json?v=2").then(function (r) { return r.json(); }).catch(function () { return []; }); return lessonsP; }
+  function lessons() { if (!lessonsP) lessonsP = fetch("/data/lessons.json?v=3").then(function (r) { return r.json(); }).catch(function () { return []; }); return lessonsP; }
 
   function summary() {
     var s = window.BXXP ? BXXP.compute() : { xp: 0, lv: 0, course: {}, due: 0, playedToday: false };
