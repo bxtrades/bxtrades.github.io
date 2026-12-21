@@ -2,7 +2,7 @@
 Keeps the head, top bar and footer the same as the rest of the site."""
 import html, json
 
-V = {"style": 41, "extras_css": 53, "extras_js": 71, "script": 36, "pages_css": 33, "site_fx": 3}
+V = {"style": 41, "extras_css": 53, "extras_js": 72, "script": 36, "pages_css": 33, "site_fx": 3}
 
 NAV = [("/", "Home", "nav-home"), ("/learn/", "Free course", ""), ("/cheatsheet", "Cheat sheet", ""),
        ("/bullrun", "Bull Run", ""), ("/calendar", "News", ""), ("/tools", "Tools", ""),
@@ -93,7 +93,7 @@ def page(path, title, desc, main, current="", og="og-home.jpg", crumbs=None, hea
       <div><h2>Learn</h2><ul>
         <li><a href="/learn/">Free course</a></li><li><a href="/progress">My progress</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/cheatsheet">Cheat sheet</a></li><li><a href="/videos">Videos</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
       <div><h2>Prop firms and more</h2><ul>
-        <li><a href="/tracker">Eval tracker</a></li><li><a href="/prop-calculator">Prop calculator</a></li><li><a href="/simulator">Pass simulator</a></li><li><a href="/#deal">TradersScale 40% off</a></li>
+        <li><a href="/prop-firms">Prop firm comparison</a></li><li><a href="/tracker">Eval tracker</a></li><li><a href="/prop-calculator">Prop calculator</a></li><li><a href="/simulator">Pass simulator</a></li><li><a href="/#deal">TradersScale 40% off</a></li>
         <li><a href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">Discord</a></li><li><a href="https://www.tiktok.com/@bxtrades_" target="_blank" rel="noopener">TikTok</a></li><li><a href="/about">About BX</a></li><li><a href="/vote">Vote on what's next</a></li><li><a href="/media">Media kit</a></li></ul></div>
     </nav>
     <div class="ft-foot">

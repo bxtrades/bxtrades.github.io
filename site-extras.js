@@ -99,7 +99,7 @@
   if (toolsLink) {
     var shot = function (n) { return '<img src="/images/tools/shots/' + n + '.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async">'; };
     var FEAT = [["/risk", "risk", "Risk calculator", "How big to trade, any market"], ["/today", "today", "Today", "What's happening today"], ["/calendar", "calendar", "News calendar", "Big news, in your time"]];
-    var REST = [["/journal", "Trade journal", "See what works"], ["/replay", "Replay simulator", "Practise on old charts"], ["/sessions", "Session clock", "What's open now"], ["/bullrun", "Bull Run", "The trading quiz game"], ["/tracker", "Eval tracker", "Prop firm evals"], ["/learn/", "Free course", "Lessons, charts and quizzes"]];
+    var REST = [["/journal", "Trade journal", "See what works"], ["/replay", "Replay simulator", "Practise on old charts"], ["/sessions", "Session clock", "What's open now"], ["/bullrun", "Bull Run", "The trading quiz game"], ["/tracker", "Eval tracker", "Prop firm evals"], ["/prop-firms", "Prop firm comparison", "Six firms side by side"]];
     caretFor(toolsLink);
     var toolsMenu = makeMenu(toolsLink, "mega-tools",
       '<div class="mt-feat">' + FEAT.map(function (f) {
@@ -297,7 +297,7 @@
   };
   var TABS = [
     ["home", "Home", "/", function (p) { return p === "/"; }],
-    ["tools", "Tools", "/tools", function (p) { return /^\/(tools|risk|today|calendar|sessions|replay|backtester|journal|tracker|prop-calculator|simulator|backtests|cheatsheet)$/.test(p); }],
+    ["tools", "Tools", "/tools", function (p) { return /^\/(tools|risk|today|calendar|sessions|replay|backtester|journal|tracker|prop-calculator|prop-firms|simulator|backtests|cheatsheet)$/.test(p); }],
     ["learn", "Learn", "/learn/", function (p) { return p.indexOf("/learn") === 0 || p === "/glossary" || p === "/videos"; }],
     ["bullrun", "Bull Run", "/bullrun", function (p) { return p === "/bullrun"; }],
     ["discord", "Discord", "https://discord.gg/6UCdDEGptX", function (p) { return p === "/community"; }]
@@ -335,7 +335,7 @@
   var NEXT = {
     "/risk": ["journal", "calendar"], "/plan": ["journal", "risk"], "/journal": ["replay", "risk"], "/replay": ["backtester", "journal"], "/backtester": ["replay", "journal"],
     "/clash": ["replay", "learn"], "/bullrun": ["learn", "replay"], "/today": ["calendar", "risk"], "/calendar": ["today", "sessions"],
-    "/sessions": ["calendar", "today"], "/tracker": ["prop-calculator", "simulator"],
+    "/sessions": ["calendar", "today"], "/tracker": ["prop-calculator", "simulator"], "/prop-firms": ["prop-calculator", "simulator"],
     "/prop-calculator": ["simulator", "tracker"], "/simulator": ["tracker", "risk"],
     "/glossary": ["learn", "bullrun"], "/cheatsheet": ["learn", "glossary"], "/backtests": ["journal", "replay"]
   };
@@ -902,7 +902,7 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
   });
   // Tools: on each tool's tile, and on the tool's own page next to its title
   var TOOLS = { "/journal": "Trade journal", "/risk": "Risk calculator", "/calendar": "News calendar", "/bullrun": "Bull Run", "/replay": "Replay simulator", "/backtester": "Strategy backtester",
-    "/plan": "Trading plan builder", "/sessions": "Session clock", "/tracker": "Eval tracker", "/prop-calculator": "Prop firm calculator", "/simulator": "Pass simulator",
+    "/plan": "Trading plan builder", "/sessions": "Session clock", "/tracker": "Eval tracker", "/prop-calculator": "Prop firm calculator", "/prop-firms": "Prop firm comparison", "/simulator": "Pass simulator",
     "/templates": "Free templates", "/cheatsheet": "Cheat sheet", "/today": "Today", "/review": "Review my mistakes", "/league": "Weekly league" };
   document.querySelectorAll(".tl li > a[href]").forEach(function (a) {
     var u = a.getAttribute("href"); if (!TOOLS[u]) return;
@@ -918,7 +918,7 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
 // ----- Tool colours (like Stripe's product pages): one soft colour per tool, used only in small places -----
 (function () {
   var C = { "/journal": "#3f8f63", "/risk": "#c39a2c", "/calendar": "#4f7aa8", "/clash": "#b8574a", "/replay": "#7b62a6", "/backtester": "#7b62a6", "/plan": "#3a8a8a",
-    "/sessions": "#c27a3a", "/tracker": "#9a6a8a", "/prop-calculator": "#9a6a8a", "/simulator": "#9a6a8a", "/templates": "#8a7a52",
+    "/sessions": "#c27a3a", "/tracker": "#9a6a8a", "/prop-calculator": "#9a6a8a", "/prop-firms": "#9a6a8a", "/simulator": "#9a6a8a", "/templates": "#8a7a52",
     "/learn": "#5a6fae", "/playground": "#5a6fae", "/glossary": "#6f7680", "/cheatsheet": "#6f7680", "/today": "#c39a2c", "/review": "#5a6fae", "/league": "#b38f0f", "/progress": "#3f8f63" };
   function key(h) { if (!h) return ""; h = h.replace(/\.html$/, "").replace(/[#?].*$/, ""); if (/^\/learn\//.test(h)) return "/learn"; return h.replace(/\/$/, ""); }
   var me = key(location.pathname);
