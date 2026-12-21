@@ -1,0 +1,137 @@
+/* BXTrades tool kit: one look for every tool. Loaded LAST on tool pages, after each page's own styles.
+   Change a box, button, card or heading here and every tool changes together. See DESIGN.md, "Tool kit". */
+html{--tk-line:var(--soft-line,rgba(29,28,26,.14));--tk-line-2:var(--soft-line-strong,rgba(29,28,26,.28));--tk-r:10px;--tk-R:16px;
+  --tk-sh:0 1px 2px rgba(29,28,26,.04),0 12px 32px -20px rgba(29,28,26,.22);--tk-on:color-mix(in srgb,var(--hi) 32%,var(--card));
+  --tk-on-line:color-mix(in srgb,var(--hi) 62%,#7a6000)}
+html[data-theme="dark"]{--tk-sh:0 1px 2px rgba(0,0,0,.3),0 16px 36px -22px rgba(0,0,0,.8)}
+
+/* ---- Page frame: same width, same start point ---- */
+html body .wrap:not(:has(#cv)){max-width:1200px;padding:2rem 24px 3rem}
+html body .wrap:not(:has(#cv))>.crumbs{padding-top:0;margin-bottom:1.2rem}
+html body .wrap>header{max-width:none;margin:0 0 1.75rem;padding:0}
+html body .wrap>header h1{font:600 clamp(2.2rem,5vw,3.2rem)/1.05 var(--serif);letter-spacing:-.02em;margin:.5rem 0 1rem}
+html body .wrap>header :is(.lead,.eyebrow~p){font-size:1.1rem;line-height:1.6;color:var(--body-ink);max-width:40rem;margin:0}
+html body .wrap>header .eyebrow{font:500 .85rem/1.6 var(--sans);margin:0}
+html body .wrap>header p a{color:var(--ink);text-underline-offset:3px}
+html body .page.rk{max-width:1200px}
+html body .site-footer{max-width:1200px}
+html body .topbar .logo span{font-style:normal}
+
+/* ---- Cards ---- */
+html body :is(.rk-in,.rk-out,.box,.pl-s,.td-card,.wrap:not(:has(#cv)) .panel){border:1px solid var(--tk-line);border-radius:var(--tk-R);box-shadow:var(--tk-sh)}
+html body :is(.rk-in,.rk-out,.box,.wrap>.grid>.panel,.results .panel){padding:clamp(1.1rem,2.2vw,1.6rem)}
+
+/* ---- Headings inside tools ---- */
+html body :is(.grp h2,.group h2){font:600 1.12rem/1.3 var(--serif);letter-spacing:-.01em;text-transform:none;color:var(--ink);margin:0 0 .7rem}
+html body .box .grp{margin-bottom:1.9rem}
+html body .group{margin-bottom:1.75rem}
+html body :is(.bt-page,.page,.wrap) :is(label,.f){font-family:var(--sans)}
+
+/* ---- Boxes you type in ---- */
+html body :is(main,.wrap:not(:has(#cv))) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),select,textarea):not(.input *,.inp *,.nl *,[data-nl] *,.ac-modal *),
+html body :is(.input,.inp){min-height:46px;box-sizing:border-box;border:1px solid var(--tk-line-2);border-radius:var(--tk-r);background-color:var(--paper);color:var(--ink);
+  transition:border-color .15s,box-shadow .15s,background-color .15s}
+html body :is(.input,.inp){padding:0 .75rem}
+html body :is(.input,.inp) input{font:500 1.02rem var(--mono);font-variant-numeric:tabular-nums}
+html body :is(main,.wrap:not(:has(#cv))) :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea):not(.input *,.inp *):hover,
+html body :is(.input,.inp):hover{border-color:color-mix(in srgb,var(--ink) 45%,transparent)}
+html body :is(main,.wrap) :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea):not(.input *,.inp *):focus,
+html body :is(.input,.inp):focus-within{border-color:var(--tk-on-line);background-color:var(--card);box-shadow:0 0 0 3px color-mix(in srgb,var(--hi) 45%,transparent);outline:0!important}
+html body :is(.input,.inp) input:focus{outline:0!important}
+html body ::placeholder{color:color-mix(in srgb,var(--muted) 75%,transparent);opacity:1}
+/* one arrow for every drop-down */
+html body :is(main,.wrap) select{appearance:none;-webkit-appearance:none;padding-right:2.3rem;cursor:pointer;text-overflow:ellipsis;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238a8375' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .85rem center}
+html body .selectwrap::after{display:none}
+html body input[type=number]{-moz-appearance:textfield;appearance:textfield}
+html body input[type=number]::-webkit-inner-spin-button,html body input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+html body input[type=checkbox]{accent-color:var(--green)}
+
+/* ---- Choice buttons ---- */
+html body :is(main,.wrap:not(:has(#cv))) :is(.rk-mk,.rk-chips,.seg:not(.bt-page .seg),.filter)>button{font:600 .93rem var(--sans);min-height:42px;padding:.5rem .95rem;border:1px solid var(--tk-line-2);border-radius:var(--tk-r);background:var(--card);color:var(--ink);box-shadow:none;cursor:pointer;
+  transition:background-color .15s,border-color .15s,transform .15s}
+html body :is(main,.wrap:not(:has(#cv))) :is(.rk-mk,.rk-chips,.seg:not(.bt-page .seg),.filter)>button:hover{background:var(--paper-2)}
+html body :is(main,.wrap:not(:has(#cv))) :is(.rk-mk,.rk-chips,.seg:not(.bt-page .seg),.filter)>button:active{transform:scale(.97)}
+html body :is(main,.wrap:not(:has(#cv))) :is(.rk-mk,.rk-chips,.seg:not(.bt-page .seg),.filter)>button[aria-pressed="true"]{background:var(--tk-on);border-color:var(--tk-on-line);color:var(--ink)}
+html body :is(main,.wrap) button{font-family:var(--sans)}
+html body main .btn,html body .wrap:not(:has(#cv)) :is(.btn,.savebtn){border-radius:var(--tk-r)}
+
+/* ---- Results ---- */
+html body :is(.stat-row){border-color:var(--tk-line);border-radius:12px;overflow:hidden}
+html body .stat-row div{border-color:var(--tk-line);padding:.9rem 1rem}
+html body .stat-row span{font-size:.82rem}
+html body .stats .stat{background:var(--paper);border:1px solid var(--tk-line);border-radius:12px}
+html body .split{height:10px;border:0;border-radius:99px;overflow:hidden;gap:2px}
+html body #paths{border-color:var(--tk-line);border-radius:12px}
+html body .legend{font-family:var(--sans);font-size:.85rem}
+html body .bx-share .bx-preview{border:1px solid var(--tk-line);border-radius:12px;background:var(--paper);max-width:none;padding:.9rem 1rem}
+html body .bx-share .btn{min-height:46px;padding:0 1.15rem;font:600 .95rem var(--sans);display:inline-flex;align-items:center}
+html body .feedback{border:1px solid var(--tk-line);border-radius:var(--tk-R)}
+html body .warns li{border:1px solid var(--tk-line);border-left:3px solid var(--hi);border-radius:var(--tk-r);padding:.6rem .8rem;background:var(--paper)}
+html body .warns li.bad{border-left-color:var(--red)}html body .warns li.ok{border-left-color:var(--green)}
+
+/* ---- Risk calculator ---- */
+html body .rk-mk{margin-bottom:1.25rem}
+html body .rk-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:1.25rem}
+html body .rk-f{margin-bottom:1.25rem}
+html body .rk-chips{margin:.55rem 0 .6rem}
+html body .rk-chips>button{font-family:var(--mono)}
+html body .rk-out .k{font:600 .85rem var(--sans);letter-spacing:0;text-transform:none;display:flex;align-items:center;gap:.5rem}
+html body .rk-big{font-size:clamp(2.6rem,6vw,3.7rem);letter-spacing:-.03em;margin:.45rem 0 .25rem}
+html[data-theme="dark"] body .rk-big{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--hi) 42%,var(--card)) 62%,color-mix(in srgb,var(--hi) 42%,var(--card)) 92%,transparent 92%)}
+html body .rk-unit{color:var(--body-ink)}
+html body .rk-lines,html body .rk-lines li{border-color:var(--tk-line)}
+html body .rk-lines li{padding:.65rem 0;font-size:.95rem}
+html body .rk-warn{border-radius:var(--tk-r);background:var(--tk-on);color:var(--ink);padding:.7rem .85rem}
+.rk-ex{display:none;font:600 .78rem var(--sans);padding:.18rem .55rem;border-radius:99px;background:var(--paper-2);color:var(--body-ink)}
+.rk[data-ex] .rk-ex{display:inline-block}
+.rk-lad{list-style:none;margin:1.35rem 0 0;padding:0;position:relative}
+.rk-lad-h{font:600 1.02rem var(--serif);color:var(--ink);margin:1.5rem 0 -.6rem}
+.rk-lad li{display:grid;grid-template-columns:14px 4.6rem 1fr auto;gap:.7rem;align-items:center;padding:.5rem 0;font-size:.93rem;position:relative}
+.rk-lad li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--c);box-sizing:border-box;z-index:1}
+.rk-lad li:not(:last-child)::after{content:"";position:absolute;left:5px;top:50%;height:100%;width:2px;background:var(--c)}
+.rk-lad .t{--c:var(--green)}.rk-lad .e{--c:var(--muted)}.rk-lad .s{--c:var(--red)}
+.rk-lad .e:not(:last-child)::after{background:var(--red)!important}
+.rk-lad .s:not(:last-child)::after{background:var(--red)!important}
+.rk-lad.short .e:not(:last-child)::after{background:var(--green)!important}
+.rk-lad b{font-weight:600}.rk-lad span{font:500 .93rem var(--mono);color:var(--body-ink);font-variant-numeric:tabular-nums}
+.rk-lad i{font:600 .95rem var(--mono);font-style:normal;font-variant-numeric:tabular-nums}
+.rk-lad .t i{color:var(--green)}.rk-lad .s i{color:var(--red)}.rk-lad .e i{color:var(--muted);font-weight:500}
+body:has(#rk[data-ex]) .ans-bar{display:none!important}
+@media(max-width:760px){html body .rk-grid{grid-template-columns:minmax(0,1fr)}.rk-lad li{grid-template-columns:14px 3.7rem 1fr auto;gap:.55rem}}
+
+/* ---- Replay simulator ---- */
+html body .wrap:has(#cv){padding-top:1.1rem}
+html body .wrap:has(#cv)>.top{gap:.5rem;margin-bottom:1rem}
+html body .wrap:has(#cv)>.top .crumbs{flex:0 0 100%;margin:0}
+html body .wrap:has(#cv)>.top h1{font-size:clamp(1.45rem,2vw,1.8rem);margin:0 .3rem 0 0}
+html body .wrap:has(#cv)>.top>a{display:none}
+html body .wrap:has(#cv) .panel{border:1px solid var(--tk-line);border-radius:var(--tk-R);box-shadow:var(--tk-sh);overflow:clip}
+html body .wrap:has(#cv) .ph{background:none;border-bottom:1px solid var(--tk-line);padding:.8rem .9rem;border-radius:0}
+html body .wrap:has(#cv) .ph h2{font:600 1.05rem/1.2 var(--serif)}
+html body .wrap:has(#cv) .ph h2::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sec);margin-right:.5rem;vertical-align:.08em}
+html body .wrap:has(#cv) :is(select,input[type=number],.b){border:1px solid var(--tk-line-2);border-radius:var(--tk-r);min-height:42px}
+html body .wrap:has(#cv) :is(select,.b){font-family:var(--sans);font-weight:600;font-size:.9rem}
+html body .wrap:has(#cv)>.top>select{max-width:15.5rem}
+html body .wrap:has(#cv)>.top .seg button{padding:.4rem .5rem;min-width:36px}
+html body .wrap:has(#cv) .b.small{min-height:32px}
+html body .wrap:has(#cv) .seg{border-color:var(--tk-line-2);border-radius:var(--tk-r)}
+html body .wrap:has(#cv) .chartwrap{border-color:var(--tk-line);border-radius:12px}
+html body .wrap:has(#cv) .rb{border-radius:14px;box-shadow:var(--tk-sh);padding:.45rem .7rem}
+html body .wrap:has(#cv) .rb label{font:600 .8rem var(--sans);text-transform:none}
+html body .wrap:has(#cv) .rb button{border-radius:var(--tk-r);border-color:var(--tk-line-2)}
+html body .wrap:has(#cv) .rb button.play{background:var(--hi);border-color:var(--tk-on-line);color:var(--on-hi)}
+html body .wrap:has(#cv) :is(.quick button,.rr){border-radius:var(--tk-r)}
+html body .wrap:has(#cv) .rr{font-family:var(--sans)}
+@media(max-width:700px){
+  html body .wrap:has(#cv)>.top>select{flex:1 1 100%;min-width:0;width:100%;max-width:none}
+  html body .wrap:has(#cv)>.top .seg{flex:1 1 100%;display:flex}
+  html body .wrap:has(#cv)>.top .seg button{flex:1;min-width:0;padding:.4rem 0}
+  html body .wrap:not(:has(#cv)){padding:1.5rem 24px 2.5rem}
+  html body .wrap>header{margin-bottom:1.4rem}
+}
+
+/* ---- Eval tracker, backtester, today ---- */
+html body :is(.bt-page .bt-k,.bt-page .bt-l,.bt-page label>span){font-family:var(--sans)}
+html body .td>.mk{margin-bottom:1.2rem}
+@media(prefers-reduced-motion:reduce){html body *{transition-duration:.001ms!important}}

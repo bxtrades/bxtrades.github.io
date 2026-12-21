@@ -334,3 +334,8 @@ Boris asked for the whole site to feel more professional and premium, with more 
 - **Screenshots:** fresh pictures of 14 tools in images/tools/shots (?v=5), taken with the top bar hidden, starting at the breadcrumb. Quiz, Bull Run and Candle Clash kept their old ones.
 - Course page: the drifting light no longer pokes past the screen edge on phones (course-fx v2).
 - Found while doing this: a stray `}` in site-fx.css had been swallowing the rule after the phone footer. Check brace balance after editing it.
+
+## Tool kit (Dec 2026)
+- `tool-kit.css` loads **last** on every tool page and gives them one look: same page width and heading position, 46px input boxes with one drop-down arrow, matching choice buttons, cards and result boxes. Change it there, not in each tool. `_build/shell.py` adds it to built pages listed in `TOOL_PAGES`; static tool pages link it just before `</head>`.
+- **Risk calculator:** opens on a worked example (marked "Example") until someone types their own prices, and shows a price ladder with the stop, entry and 1R/2R/3R. The money on the ladder uses the rounded size, so it's what the trade would really win or lose. Built-in exchange rates carry a date (`RATES_FROM` in risk.js): when you refresh `PER_USD`, change the date too, so saved copies of old rates are dropped. Refresh the example prices (`PH`, `PHX`) at the same time.
+- **One animation per number.** Rolling numbers are owned by site-extras.js (`SEL` list) or site-fx.js, never both. A new value must always cancel the old roll, even when the new value is 0 or "–".

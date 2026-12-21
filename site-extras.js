@@ -193,10 +193,9 @@
     obs = new MutationObserver(function () {
       var next = el.textContent.trim(), a = RE.exec(last), b = RE.exec(next);
       var from = a ? parseFloat(a[2].replace(/,/g, "")) : NaN, to = b ? parseFloat(b[2].replace(/,/g, "")) : NaN;
-      last = next;
+      last = next; cancelAnimationFrame(raf); // a new answer always stops the old roll, or it could write an out-of-date number
       if (!b || isNaN(from) || isNaN(to) || from === to) return;
       var dec = (b[2].split(".")[1] || "").length, comma = b[2].indexOf(",") > -1, t0 = performance.now(), dur = 380;
-      cancelAnimationFrame(raf);
       function step(t) {
         var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3), v = from + (to - from) * e;
         var n = v.toFixed(dec); if (comma) n = Number(n).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
@@ -981,9 +980,10 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
   if (big && !calm && window.MutationObserver) {
     // Only the newest count-up may write: typing fast starts a new one each keystroke, and an older one
     // finishing late used to put an out-of-date number back (e.g. "0.00 lots").
-    var busy = false, last = 0, run = 0, mine = null;
-    new MutationObserver(function () {
-      if (busy || big.textContent === mine) return;   // our own in-between frames come back here too: ignore them
+    var last = 0, run = 0;
+    // Our own frames are thrown away with takeRecords(), never by comparing text: the first frame says "0", and a real
+    // answer of 0 used to be mistaken for it, leaving the previous (too big) size on screen.
+    var mo = new MutationObserver(function () {
       var me = ++run;
       var txt = big.textContent, m = txt.match(/^([\d,]*\.?\d+)(.*)$/); if (!m) { last = 0; return; }
       var to = parseFloat(m[1].replace(/,/g, "")), rest = m[2], dec = (m[1].split(".")[1] || "").length, from = last; last = to;
@@ -992,10 +992,11 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
       (function step(now) {
         if (me !== run) return;
         var k = Math.min(1, (now - t0) / 320), v = from + (to - from) * (1 - Math.pow(1 - k, 3));
-        busy = true; mine = k < 1 ? fmt.format(v) + rest : txt; big.textContent = mine; busy = false;
+        big.textContent = k < 1 ? fmt.format(v) + rest : txt; mo.takeRecords();
         if (k < 1) requestAnimationFrame(step);
       })(t0);
-    }).observe(big, { childList: true, characterData: true, subtree: true });
+    });
+    mo.observe(big, { childList: true, characterData: true, subtree: true });
   }
 })();
 

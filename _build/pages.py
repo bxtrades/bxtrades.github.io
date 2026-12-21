@@ -11,6 +11,7 @@ TODAY = '''  <main class="page td" id="today">
     <h1 class="page-title" id="td-date">Today</h1>
     <p class="td-day" id="td-day"><i aria-hidden="true"></i><span>Loading today…</span></p>
     <div class="td-grid">
+      <section class="td-card wide td-recap" id="recap" hidden><h2>Last night's Nasdaq recap</h2><div id="td-recap"></div><a class="more" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener" data-goatcounter-click="recap-discord">Talk about it in the Discord →</a></section>
       <section class="td-card"><h2>News today</h2><div id="td-news"><p class="td-none">Loading…</p></div><a class="more" href="/calendar">Full news calendar →</a></section>
       <section class="td-card"><h2>Markets right now</h2><ul class="td-ss" id="td-sess"></ul><a class="more" href="/sessions">Session clock →</a></section>
       <section class="td-card"><h2 id="td-lesson-k">Today's lesson</h2><div id="td-lesson"></div><a class="more" href="/learn/">Free course →</a></section>
@@ -31,7 +32,7 @@ TODAY = '''  <main class="page td" id="today">
 open(os.path.join(ROOT, "today.html"), "w", encoding="utf-8").write(page(
     "/today", "Today's market brief | BXTrades",
     "Your daily market brief: today's news in your time zone, which markets are open, a 2-minute lesson and the daily Bull Run game.",
-    TODAY, current="/today", crumbs=[("Home", "/"), ("Today", "/today")], scripts='<script src="/today.js?v=2"></script><script src="/nl.js?v=2" defer></script>'))
+    TODAY, current="/today", crumbs=[("Home", "/"), ("Today", "/today")], scripts='<script src="/today.js?v=3"></script><script src="/nl.js?v=2" defer></script>'))
 
 if os.path.exists(os.path.join(os.path.dirname(__file__), "risk_main.html")):
     open(os.path.join(ROOT, "risk.html"), "w", encoding="utf-8").write(page(
@@ -40,7 +41,7 @@ if os.path.exists(os.path.join(os.path.dirname(__file__), "risk_main.html")):
         open(os.path.join(os.path.dirname(__file__), "risk_main.html"), encoding="utf-8").read().replace("</main>",
             '<p class="mkp-more">Guides for each market: <a href="/forex-position-size-calculator">Forex lot size</a> · <a href="/gold-lot-size-calculator">Gold lot size</a> · <a href="/futures-position-size-calculator">NQ and ES contracts</a> · <a href="/crypto-position-size-calculator">Crypto</a> · <a href="/stock-position-size-calculator">Stocks</a></p>\n  </main>', 1),
         current="/tools", og="og-calc.jpg", crumbs=[("Home", "/"), ("Tools", "/tools"), ("Risk calculator", "/risk")],
-        scripts='<script src="/risk.js?v=4"></script>'))
+        scripts='<script src="/risk.js?v=5"></script>'))
 print("Built today.html" + (" and risk.html" if os.path.exists(os.path.join(ROOT, "risk.html")) else ""))
 
 # ---------- Market calculator pages (for people searching "gold lot size calculator" etc.) ----------
@@ -131,5 +132,5 @@ if _RM:
         open(os.path.join(ROOT, mk["slug"] + ".html"), "w", encoding="utf-8").write(page(
             "/" + mk["slug"], mk["title"], mk["desc"], body, current="/tools", og="og-calc.jpg",
             crumbs=[("Home", "/"), ("Tools", "/tools"), ("Risk calculator", "/risk"), (mk["short"], "/" + mk["slug"])],
-            scripts='<script src="/risk.js?v=4"></script>'))
+            scripts='<script src="/risk.js?v=5"></script>'))
     print("Built", len(MKT), "market calculator pages")

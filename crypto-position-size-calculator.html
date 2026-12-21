@@ -31,11 +31,12 @@
   <link rel="canonical" href="https://bxtrades.com/crypto-position-size-calculator">
   <link rel="stylesheet" href="/site-extras.css?v=53">
   <link rel="stylesheet" href="/site-fx.css?v=4">
-  <link rel="stylesheet" href="/pages.css?v=33">
-  <script src="/site-extras.js?v=72" defer></script>
-  <script src="/site-fx.js?v=3" defer></script>
+  <link rel="stylesheet" href="/pages.css?v=34">
+  <script src="/site-extras.js?v=73" defer></script>
+  <script src="/site-fx.js?v=5" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://bxtrades.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Risk calculator", "item": "https://bxtrades.com/risk"}, {"@type": "ListItem", "position": 4, "name": "Crypto", "item": "https://bxtrades.com/crypto-position-size-calculator"}]}</script>
   
+  <link rel="stylesheet" href="/tool-kit.css?v=1">
 </head>
 <body id="top" class="subpage">
   <!-- ===== TOP BAR (same on every page) ===== -->
@@ -92,10 +93,12 @@
       </div>
 
       <div class="rk-out" aria-live="polite">
-        <p class="k">Trade</p>
+        <p class="k">Your trade size <span class="rk-ex">Example</span></p>
         <p class="rk-big" id="rk-big">–</p>
         <p class="rk-unit" id="rk-unit">Fill in your trade</p>
         <ul class="rk-lines" id="rk-lines"></ul>
+        <p class="rk-lad-h" id="rk-lad-h" hidden>If price gets to…</p>
+        <ul class="rk-lad" id="rk-lad"></ul>
         <p class="rk-warn" id="rk-warn" hidden></p>
         <p class="rk-note" id="rk-note"></p>
       </div>
@@ -137,6 +140,6 @@
   </footer>
 
   <script src="/script.js?v=36"></script>
-  <script src="/risk.js?v=4"></script>
+  <script src="/risk.js?v=5"></script>
 </body>
 </html>

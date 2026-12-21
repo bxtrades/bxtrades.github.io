@@ -135,6 +135,7 @@
 
     // ---------- numbers count up when you first see them ----------
     $$("[data-count], .ah-proof b, .stat b, .stat strong").forEach(function (el) {
+      if (el.matches("#contracts,#lives,#dailyLosses,#winsNeeded,#passPct")) return; // site-extras.js already rolls these: two animations on one number froze it at 0
       if (el.hasAttribute("data-dc")) return; // live Discord numbers: filled in by script.js, never animated
       if (el.children.length) return;
       var m = el.textContent.trim().match(/^([^\d-]*)(-?[\d,]*\.?\d+)(.*)$/); if (!m) return;

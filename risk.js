@@ -7,13 +7,20 @@
   function $(id) { return document.getElementById(id); }
   // Rough units of each currency per 1 USD. Only used when the account and the price are in different currencies,
   // and the visitor can overwrite the rate.
-  var PER_USD = { USD: 1, GBP: 0.75, EUR: 0.86, JPY: 150, CAD: 1.38, CHF: 0.8, AUD: 1.52, NZD: 1.72 };
+  var RATES_FROM = "21 Dec 2026", PER_USD = { USD: 1, GBP: 0.783, EUR: 0.934, JPY: 161.7, CAD: 1.437, CHF: 0.866, AUD: 1.54, NZD: 1.861 };
   var PAIRS = ["EUR/USD", "GBP/USD", "USD/JPY", "AUD/USD", "USD/CAD", "USD/CHF", "NZD/USD", "EUR/GBP", "GBP/JPY", "EUR/JPY"];
   var FUT = [["MES", "Micro S&P 500 (MES)", 5], ["ES", "S&P 500 (ES)", 50], ["MNQ", "Micro Nasdaq (MNQ)", 2], ["NQ", "Nasdaq (NQ)", 20],
     ["MYM", "Micro Dow (MYM)", 0.5], ["YM", "Dow (YM)", 5], ["M2K", "Micro Russell (M2K)", 5], ["RTY", "Russell (RTY)", 50],
     ["MGC", "Micro gold (MGC)", 10], ["GC", "Gold (GC)", 100], ["MCL", "Micro crude oil (MCL)", 100], ["CL", "Crude oil (CL)", 1000]];
-  var PH = { forex: ["1.1650", "1.1630"], gold: ["2650.00", "2640.00"], stocks: ["150.00", "145.00"],
-    crypto: ["90000", "88500"], futures: ["21000", "20980"] };
+  var PH = { forex: ["1.0710", "1.0690"], gold: ["3645.00", "3635.00"], stocks: ["150.00", "145.00"],
+    crypto: ["45000", "44250"], futures: ["28250", "28230"] };
+  // Example prices for the pairs and contracts that trade at a very different price from the default one
+  var PHX = { "GBP/USD": ["1.2780", "1.2760"], "USD/JPY": ["161.70", "161.40"], "AUD/USD": ["0.6495", "0.6475"], "USD/CAD": ["1.4370", "1.4350"],
+    "USD/CHF": ["0.8660", "0.8640"], "NZD/USD": ["0.5375", "0.5355"], "EUR/GBP": ["0.8380", "0.8360"], "GBP/JPY": ["206.60", "206.20"], "EUR/JPY": ["173.10", "172.70"],
+    ES: ["7430", "7420"], MES: ["7430", "7420"], GC: ["3645", "3635"], MGC: ["3645", "3635"] };
+  // No tidy example for these contracts, so they wait for the visitor's own prices
+  var NOEX = { YM: 1, MYM: 1, RTY: 1, M2K: 1, CL: 1, MCL: 1 };
+  function ph() { var k = st.m === "forex" ? st.pair : st.m === "futures" ? st.fut : ""; return NOEX[k] ? ["", ""] : PHX[k] || PH[st.m]; }
 
   $("rk-pair").innerHTML = PAIRS.map(function (p) { return "<option>" + p + "</option>"; }).join("");
   $("rk-fut").innerHTML = FUT.map(function (f) { return '<option value="' + f[0] + '">' + f[1] + "</option>"; }).join("");
@@ -21,6 +28,8 @@
   var st = { m: "forex", acc: 10000, ccy: "GBP", pct: 1, pair: "EUR/USD", fut: "MNQ", entry: "", stop: "", fx: {} };
   var had = false;
   try { var s = JSON.parse(localStorage.getItem(KEY)); if (s) { had = true; for (var k in s) st[k] = s[k]; } } catch (e) {}
+  // Built-in rates get refreshed now and then: drop saved copies of the old ones
+  if (st.fxv !== RATES_FROM) { st.fx = {}; st.fxv = RATES_FROM; }
   // First visit: open on the market they told us they trade (site-wide setting, bxt-market)
   if (!had) { try { var pm = localStorage.getItem("bxt-market"); if (pm && PH[pm]) st.m = pm; } catch (e) {} }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
@@ -49,7 +58,7 @@
     root.querySelectorAll(".rk-chips button").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.r === +st.pct)); });
     $("rk-acc").value = st.acc; $("rk-ccy").value = st.ccy; $("rk-pct").value = st.pct; $("rk-pair").value = st.pair; $("rk-fut").value = st.fut;
     $("rk-entry").value = st.entry; $("rk-stop").value = st.stop;
-    $("rk-entry").placeholder = PH[st.m][0]; $("rk-stop").placeholder = PH[st.m][1];
+    $("rk-entry").placeholder = ph()[0]; $("rk-stop").placeholder = ph()[1];
   }
 
   function calc() {
@@ -61,7 +70,13 @@
       if (document.activeElement !== $("rk-fx")) $("rk-fx").value = st.fx[fxKey];
     }
     var rate = need ? +st.fx[fxKey] : 1;
-    var acc = +st.acc, pct = +st.pct, e = +st.entry, s = +st.stop, dist = Math.round(Math.abs(e - s) * 1e8) / 1e8;
+    // Both price boxes empty: work through the example prices shown in them, clearly labelled as an example
+    var ex = String(st.entry) === "" && String(st.stop) === "" && ph()[0] !== "";
+    var eT = ex ? ph()[0] : String(st.entry), sT = ex ? ph()[1] : String(st.stop);
+    if (ex) root.setAttribute("data-ex", ""); else root.removeAttribute("data-ex");
+    var lossE = 0; // what the rounded size really loses at the stop, in account currency
+    $("rk-lad").innerHTML = ""; $("rk-lad-h").hidden = true;
+    var acc = +st.acc, pct = +st.pct, e = +eT, s = +sT, dist = Math.round(Math.abs(e - s) * 1e8) / 1e8;
     var big = $("rk-big"), unit = $("rk-unit"), lines = [], warn = "", note = "";
     if (!(acc > 0) || !(pct > 0)) { big.textContent = "–"; unit.textContent = "Enter your account size and risk"; $("rk-lines").innerHTML = ""; $("rk-warn").hidden = true; $("rk-note").textContent = ""; return; }
     var risk = acc * pct / 100, riskP = risk * rate; // money at risk, in account currency and in the price's currency
@@ -73,17 +88,20 @@
       big.textContent = num(lots, 2) + " lots"; unit.textContent = "= " + num(Math.floor(units), 0) + " units of " + st.pair.split("/")[0];
       lines.push(["Stop distance", num(dist / pip, 1) + " pips"]);
       if (lots < 0.01) warn = "Your stop is too wide for this risk. Even the smallest trade (0.01 lots) would lose more. Use a tighter stop or a bigger account.";
+      lossE = lots * 100000 * dist / rate;
       note = "1 lot = 100,000 units. 0.1 = mini lot, 0.01 = micro lot.";
     } else if (st.m === "gold") {
       var oz = riskP / dist + 1e-9, gl = Math.floor(oz) / 100;
       big.textContent = num(gl, 2) + " lots"; unit.textContent = "= " + num(oz, 1) + " ounces of gold";
       lines.push(["Stop distance", "$" + num(dist, 2)]);
       if (gl < 0.01) warn = "Your stop is too wide for this risk. Even 0.01 lots would lose more.";
+      lossE = gl * 100 * dist / rate;
       note = "Gold (XAU/USD): 1 lot = 100 ounces, so a $1 move is $100 per lot. Some brokers differ, so check yours.";
     } else if (st.m === "stocks") {
       var sh = Math.floor(risk / dist + 1e-9);
       big.textContent = num(sh, 0); unit.textContent = sh === 1 ? "share" : "shares";
       lines.push(["Stop distance", money(dist, st.ccy) + " a share"], ["Position value", money(sh * e, st.ccy)]);
+      lossE = sh * dist;
       if (sh < 1) warn = "Your stop is wider than your risk allows, even for 1 share.";
       else if (sh * e > acc) warn = "That's more than your account. You'd need margin (borrowed money) to buy this many.";
       note = "Enter prices in your account currency.";
@@ -91,12 +109,14 @@
       var u = risk / dist, val = u * e;
       big.textContent = num(u, u < 1 ? 5 : 3); unit.textContent = "coins";
       lines.push(["Stop distance", money(dist, st.ccy)], ["Position value", money(val, st.ccy)]);
+      lossE = u * dist;
       if (val > acc) warn = "That's " + num(val / acc, 1) + "× your account, so you'd need leverage. Remember: leverage makes losses grow just as fast.";
       note = "Enter prices in your account currency.";
     } else if (st.m === "futures") {
       var f = FUT.filter(function (x) { return x[0] === st.fut; })[0], per = f[2], c = Math.floor(riskP / (dist * per) + 1e-9);
       big.textContent = num(c, 0); unit.textContent = (c === 1 ? "contract" : "contracts") + " of " + f[0];
       lines.push(["Stop distance", num(dist, 2) + " points"], ["One contract loses", money(dist * per, "USD")]);
+      lossE = c * dist * per / rate;
       if (c < 1) {
         var micro = { ES: "MES", NQ: "MNQ", YM: "MYM", RTY: "M2K", GC: "MGC", CL: "MCL" }[f[0]];
         warn = "Even 1 contract would lose more than your risk." + (micro ? " Try the micro (" + micro + "), which is 10× smaller." : " Use a tighter stop or risk less.");
@@ -104,8 +124,24 @@
       note = f[0] + " is $" + per + " per point per contract.";
     }
     if (need) note += " Worked out with 1 " + st.ccy + " = " + rate + " " + pc + ".";
+    if (ex) note = "These are example prices. Type your own entry and stop to replace them. " + note;
+    ladder(e, s, dist, eT, sT, lossE);
     $("rk-lines").innerHTML = lines.map(function (l) { return "<li><span>" + l[0] + "</span><b>" + l[1] + "</b></li>"; }).join("");
     $("rk-warn").hidden = !warn; $("rk-warn").textContent = warn; $("rk-note").textContent = note;
+  }
+
+  // The trade as a ladder: stop, entry, then 1R, 2R and 3R (R = what you lose if the stop is hit)
+  function ladder(e, s, dist, eT, sT, loss) {
+    if (!(loss > 0) || !dist) return;
+    var up = e > s, dec = Math.max((eT.split(".")[1] || "").length, (sT.split(".")[1] || "").length);
+    var p = function (v) { return v.toLocaleString("en-GB", { minimumFractionDigits: dec, maximumFractionDigits: dec }); };
+    var rows = [3, 2, 1].map(function (r) { return ["t", r + "R", e + (up ? 1 : -1) * r * dist, "+" + money(loss * r, st.ccy)]; });
+    rows.push(["e", "Entry", e, up ? "Buy" : "Sell"], ["s", "Stop", s, "−" + money(loss, st.ccy)]);
+    if (rows[0][2] <= 0) return;
+    if (!up) rows.reverse(); // selling: stop at the top, targets underneath, like on a chart
+    $("rk-lad").className = "rk-lad" + (up ? "" : " short");
+    $("rk-lad").innerHTML = rows.map(function (r) { return '<li class="' + r[0] + '"><b>' + r[1] + "</b><span>" + p(r[2]) + "</span><i>" + r[3] + "</i></li>"; }).join("");
+    $("rk-lad-h").hidden = false;
   }
 
   function update() { save(); calc(); }
@@ -121,7 +157,7 @@
     $(p[0]).addEventListener("input", function () { st[p[1]] = this.value; if (p[1] === "pct") root.querySelectorAll(".rk-chips button").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.r === +st.pct)); }); update(); });
   });
   [["rk-ccy", "ccy"], ["rk-pair", "pair"], ["rk-fut", "fut"]].forEach(function (p) {
-    $(p[0]).addEventListener("change", function () { st[p[1]] = this.value; update(); });
+    $(p[0]).addEventListener("change", function () { st[p[1]] = this.value; if (p[1] !== "ccy") paintInputs(); update(); });
   });
   $("rk-fx").addEventListener("input", function () { st.fx[st.ccy + priceCcy()] = +this.value; update(); });
   paintInputs(); calc();

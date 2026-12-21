@@ -2,11 +2,17 @@
 Keeps the head, top bar and footer the same as the rest of the site."""
 import html, json
 
-V = {"style": 41, "extras_css": 53, "extras_js": 72, "script": 36, "pages_css": 33, "site_fx": 4}
+V = {"style": 41, "extras_css": 53, "extras_js": 73, "script": 36, "pages_css": 34, "site_fx": 4, "site_fx_js": 5}
 
 NAV = [("/", "Home", "nav-home"), ("/learn/", "Free course", ""), ("/cheatsheet", "Cheat sheet", ""),
        ("/bullrun", "Bull Run", ""), ("/calendar", "News", ""), ("/tools", "Tools", ""),
        ("https://discord.gg/6UCdDEGptX", "Discord", "nav-dc")]
+
+
+# Tools share one look: tool-kit.css loads last on these pages (static tool pages link it by hand)
+TOOLKIT = '<link rel="stylesheet" href="/tool-kit.css?v=1">'
+TOOL_PAGES = {"/risk", "/plan", "/backtester", "/prop-firms", "/today", "/playground", "/forex-position-size-calculator", "/gold-lot-size-calculator",
+              "/futures-position-size-calculator", "/crypto-position-size-calculator", "/stock-position-size-calculator"}
 
 
 def nav_html(current):
@@ -64,9 +70,10 @@ def page(path, title, desc, main, current="", og="og-home.jpg", crumbs=None, hea
   <link rel="stylesheet" href="/site-fx.css?v={V['site_fx']}">
   <link rel="stylesheet" href="/pages.css?v={V['pages_css']}">
   <script src="/site-extras.js?v={V['extras_js']}" defer></script>
-  <script src="/site-fx.js?v={V['site_fx']}" defer></script>
+  <script src="/site-fx.js?v={V['site_fx_js']}" defer></script>
   {ld}
   {head_extra}
+  {TOOLKIT if path in TOOL_PAGES else ""}
 </head>
 <body id="top" class="{body_class}">
   <!-- ===== TOP BAR (same on every page) ===== -->
