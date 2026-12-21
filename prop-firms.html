@@ -42,8 +42,10 @@
 .pf-meta{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
 .pf-meta li{font:500 .78rem var(--mono);color:var(--muted);padding:.25rem .65rem;border:1px solid var(--soft-line);border-radius:999px;background:var(--card)}
 .pf-meta li.ok{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,var(--soft-line))}
-.pf-picks{list-style:none;padding:0;margin:0 0 2rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
-.pf-picks li{display:grid;grid-template-columns:auto 1fr;column-gap:.7rem;row-gap:.15rem;padding:.9rem 1rem;background:var(--card);border:1px solid var(--soft-line);border-radius:calc(var(--radius) + 2px);box-shadow:var(--shadow-sm)}
+.pf-sec.pf-wide{max-width:none}
+.pf-sec .pf-picks{padding-left:0}
+.pf-picks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.pf-picks li{display:grid;grid-template-columns:auto 1fr;column-gap:.7rem;row-gap:.15rem;align-content:start;padding:.9rem 1rem;background:var(--card);border:1px solid var(--soft-line);border-radius:calc(var(--radius) + 2px);box-shadow:var(--shadow-sm)}
 .pf-pi{grid-row:1/span 2;font-size:1.3rem;line-height:1.2}
 .pf-picks b{font:700 1rem/1.25 var(--serif)}
 .pf-picks span:not(.pf-pi){font-size:.88rem;color:var(--body-ink)}
@@ -96,6 +98,26 @@ th[aria-sort=descending] .pf-sort span::after{content:"↓";opacity:1;color:var(
 .pf-next b{font:700 1.05rem var(--serif)}
 .pf-next span{font-size:.86rem;color:var(--body-ink)}
 .pf-src{columns:2;font-size:.86rem}
+.pf-find{margin:0 0 1.4rem;padding:1.1rem 1.2rem 1rem;border:1px solid color-mix(in srgb,var(--hi) 55%,var(--soft-line));border-radius:calc(var(--radius) + 4px);background:color-mix(in srgb,var(--hi) 12%,var(--card));box-shadow:var(--shadow-sm)}
+.pf-find-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem 1rem;margin:0 0 .8rem}
+.pf-find h2{margin:0;font-family:var(--serif);font-size:1.4rem}
+.pf-find-top p{margin:0;font-size:.9rem;color:var(--body-ink)}
+.pf-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.pf-chip{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .9rem;border-radius:999px;border:1px solid var(--soft-line-strong);background:var(--card);font-weight:600;font-size:.9rem;color:var(--ink);transition:background-color .2s,border-color .2s,transform .15s}
+.pf-chip::before{content:"";width:14px;height:14px;border-radius:4px;border:1.5px solid var(--soft-line-strong);background:var(--card);display:grid;place-items:center;font-size:.7rem;transition:background-color .2s}
+.pf-chip:hover{transform:translateY(-1px)}
+.pf-chip:focus-visible,.pf-reset:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.pf-chip[aria-pressed=true]{background:var(--hi);border-color:transparent;color:var(--on-hi)}
+.pf-chip[aria-pressed=true]::before{content:"✓";background:var(--card);border-color:transparent;color:var(--ink)}
+.pf-budget{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .8rem;margin:.9rem 0 0;font-size:.9rem}
+.pf-budget select{font:600 .9rem var(--sans);padding:.4rem .7rem;border-radius:10px;border:1px solid var(--soft-line-strong);background:var(--card);color:var(--ink)}
+.pf-count{margin:.9rem 0 0;font-size:.9rem;color:var(--body-ink);display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.pf-count b{font:700 1rem var(--mono);color:var(--ink)}
+.pf-reset{all:unset;cursor:pointer;font-weight:600;font-size:.85rem;text-decoration:underline;color:var(--ink)}
+.pf-none{margin:.6rem 0 0;padding:.6rem .8rem;border-radius:10px;background:var(--card);border:1px dashed var(--soft-line-strong);font-size:.9rem}
+.pf-t tbody tr.pf-in{animation:pfIn .35s ease}
+@keyframes pfIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pf-t tbody tr.pf-in{animation:none}.pf-chip{transition:none}}
 @media (max-width:900px){.pf-picks,.pf-next{grid-template-columns:1fr 1fr}.pf-src{columns:1}}
 @media (max-width:600px){.pf-picks,.pf-next,.pf-dd{grid-template-columns:1fr}.pf-t th[scope=row],.pf-t thead th:first-child{min-width:8.5rem}}
 @media (prefers-reduced-motion:reduce){.pf-next a,.pf-t tbody tr{transition:none}}
@@ -125,15 +147,30 @@ th[aria-sort=descending] .pf-sort span::after{content:"↓";opacity:1;color:var(
     <header class="pf-hero">
       <p class="kicker">Futures prop firms · 50K accounts</p>
       <h1 class="page-title">Prop firm <span class="hl">comparison</span></h1>
-      <p class="lead">The six biggest futures prop firms' 50K evaluations, side by side: what it really costs, how the drawdown works and what you keep. Tap a column to sort it.</p>
+      <p class="lead">The six biggest futures prop firms' 50K evaluations, side by side: what it really costs, how the drawdown works and what you keep. Filter by what matters to you, or tap a column to sort it.</p>
       <ul class="pf-meta"><li class="ok">✓ Checked 21 December 2026</li><li>From each firm's own site</li><li>No affiliate links</li></ul>
     </header>
 
-    <ul class="pf-picks" aria-label="Quick facts"><li><span class="pf-pi" aria-hidden="true">💷</span><b>Lowest list price</b><span>Lucid Trading: $130 all-in, one-time, no activation fee.</span></li><li><span class="pf-pi" aria-hidden="true">📉</span><b>End-of-day drawdown even when funded</b><span>Topstep, Apex Trader Funding, Lucid Trading and Tradeify.</span></li><li><span class="pf-pi" aria-hidden="true">🚫</span><b>No daily loss limit</b><span>Tradeify, Take Profit Trader and My Funded Futures (Lucid and Topstep make it optional).</span></li><li><span class="pf-pi" aria-hidden="true">⚡</span><b>Fewest days to pass</b><span>Apex Trader Funding: 1 day, with no best-day rule in the evaluation.</span></li><li><span class="pf-pi" aria-hidden="true">💰</span><b>Biggest split</b><span>Apex Trader Funding: 100% of each payout, but only 6 payouts per account.</span></li><li><span class="pf-pi" aria-hidden="true">🔓</span><b>No activation fee</b><span>Lucid Trading, Tradeify and My Funded Futures.</span></li></ul>
 
+
+    <section class="pf-find" aria-labelledby="pf-find-h">
+      <div class="pf-find-top"><h2 id="pf-find-h">Find your firm</h2><p>Turn on what matters to you. Firms that don't match drop out of the table.</p></div>
+      <div class="pf-chips" role="group" aria-label="Filters">
+        <button type="button" class="pf-chip" aria-pressed="false" data-f="noact">No activation fee</button>
+        <button type="button" class="pf-chip" aria-pressed="false" data-f="onetime">Pay once, no monthly fee</button>
+        <button type="button" class="pf-chip" aria-pressed="false" data-f="nodll">No forced daily loss limit</button>
+        <button type="button" class="pf-chip" aria-pressed="false" data-f="eod">Stays end-of-day when funded</button>
+        <button type="button" class="pf-chip" aria-pressed="false" data-f="fast">Pass in 2 days or fewer</button>
+        <button type="button" class="pf-chip" aria-pressed="false" data-f="split">Keep 90% or more</button>
+      </div>
+      <div class="pf-budget"><label for="pf-max">Most you'll pay (list price, all-in)</label>
+        <select id="pf-max"><option value="0">Any</option><option value="150">Under $150</option><option value="200">Under $200</option><option value="300">Up to $300</option></select></div>
+      <p class="pf-count" role="status" aria-live="polite"><b data-n>6</b> of 6 firms match<button type="button" class="pf-reset" hidden>Clear filters</button></p>
+      <p class="pf-none" hidden>No firm matches all of those. <span data-close></span></p>
+    </section>
     <div class="pf-bar"><h2>The full table</h2><p class="pf-hint">Scroll sideways on a phone →</p></div>
     <div class="pf-tw" tabindex="0" role="region" aria-label="Prop firm comparison table">
-      <table class="pf-t"><thead><tr><th scope="col">Firm</th><th scope="col" aria-sort="none"><button type="button" class="pf-sort" data-col="1">All-in to get funded<span aria-hidden="true"></span></button><i class="pf-tip" tabindex="0" role="note" aria-label="List price for one try, plus the fee to switch on your funded account." data-tip="List price for one try, plus the fee to switch on your funded account.">?</i></th><th scope="col" aria-sort="none"><button type="button" class="pf-sort" data-col="2">Evaluation price<span aria-hidden="true"></span></button><i class="pf-tip" tabindex="0" role="note" aria-label="Before any discount code." data-tip="Before any discount code.">?</i></th><th scope="col" aria-sort="none"><button type="button" class="pf-sort" data-col="3">Activation fee<span aria-hidden="true"></span></button><i class="pf-tip" tabindex="0" role="note" aria-label="Paid once when you pass." data-tip="Paid once when you pass.">?</i></th><th scope="col" aria-sort="none"><button type="button" class="pf-sort" data-col="4">Profit target<span aria-hidden="true"></span></button></th><th scope="col" aria-sort="none"><button type="button" class="pf-sort" data-col="5">Max loss<span aria-hidden="true"></span></button><i class="pf-tip" tabindex="0" role="note" aria-label="How far you can fall before you fail. All six trail at end of day during the evaluation." data-tip="How far you can fall before you fail. All six trail at end of day during the evaluation.">?</i></th><th scope="col" aria-sort="none"><button type="button" class="pf-sort" data-col="6">Drawdown once funded<span aria-hidden="true"></span></button><i class="pf-tip" tabindex="0" role="note" aria-label="End of day is easier to live with. Intraday moves with every tick." data-tip="End of day is easier to live with. Intraday moves with every tick.">?</i></th><th scope="col" aria-sort="none"><button type="button" class="pf-sort" data-col="7">Daily loss limit<span aria-hidden="true"></span></button><i class="pf-tip" tabindex="0" role="note" aria-label="A cap on one day&#x27;s loss." data-tip="A cap on one day&#x27;s loss.">?</i></th><th scope="col" aria-sort="none"><button type="button" class="pf-sort" data-col="8">Best-day rule<span aria-hidden="true"></span></button><i class="pf-tip" tabindex="0" role="note" aria-label="Your best day must be under this share of your total profit to pass." data-tip="Your best day must be under this share of your total profit to pass.">?</i></th><th scope="col" aria-sort="none"><button type="button" class="pf-sort" data-col="9">Min. days<span aria-hidden="true"></span></button><i class="pf-tip" tabindex="0" role="note" aria-label="Fewest trading days you can pass in." data-tip="Fewest trading days you can pass in.">?</i></th><th scope="col" aria-sort="none"><button type="button" class="pf-sort" data-col="10">Your profit split<span aria-hidden="true"></span></button><i class="pf-tip" tabindex="0" role="note" aria-label="Share of each payout you keep." data-tip="Share of each payout you keep.">?</i></th></tr></thead><tbody><tr data-firm="topstep">
+      <table class="pf-t"><thead><tr><th scope="col">Firm</th><th scope="col" aria-sort="none"><button type="button" class="pf-sort" data-col="1">All-in to get funded<span aria-hidden="true"></span></button><i class="pf-tip" tabindex="0" role="note" aria-label="List price for one try, plus the fee to switch on your funded account." data-tip="List price for one try, plus the fee to switch on your funded account.">?</i></th><th scope="col" aria-sort="none"><button type="button" class="pf-sort" data-col="2">Evaluation price<span aria-hidden="true"></span></button><i class="pf-tip" tabindex="0" role="note" aria-label="Before any discount code." data-tip="Before any discount code.">?</i></th><th scope="col" aria-sort="none"><button type="button" class="pf-sort" data-col="3">Activation fee<span aria-hidden="true"></span></button><i class="pf-tip" tabindex="0" role="note" aria-label="Paid once when you pass." data-tip="Paid once when you pass.">?</i></th><th scope="col" aria-sort="none"><button type="button" class="pf-sort" data-col="4">Profit target<span aria-hidden="true"></span></button></th><th scope="col" aria-sort="none"><button type="button" class="pf-sort" data-col="5">Max loss<span aria-hidden="true"></span></button><i class="pf-tip" tabindex="0" role="note" aria-label="How far you can fall before you fail. All six trail at end of day during the evaluation." data-tip="How far you can fall before you fail. All six trail at end of day during the evaluation.">?</i></th><th scope="col" aria-sort="none"><button type="button" class="pf-sort" data-col="6">Drawdown once funded<span aria-hidden="true"></span></button><i class="pf-tip" tabindex="0" role="note" aria-label="End of day is easier to live with. Intraday moves with every tick." data-tip="End of day is easier to live with. Intraday moves with every tick.">?</i></th><th scope="col" aria-sort="none"><button type="button" class="pf-sort" data-col="7">Daily loss limit<span aria-hidden="true"></span></button><i class="pf-tip" tabindex="0" role="note" aria-label="A cap on one day&#x27;s loss." data-tip="A cap on one day&#x27;s loss.">?</i></th><th scope="col" aria-sort="none"><button type="button" class="pf-sort" data-col="8">Best-day rule<span aria-hidden="true"></span></button><i class="pf-tip" tabindex="0" role="note" aria-label="Your best day must be under this share of your total profit to pass." data-tip="Your best day must be under this share of your total profit to pass.">?</i></th><th scope="col" aria-sort="none"><button type="button" class="pf-sort" data-col="9">Min. days<span aria-hidden="true"></span></button><i class="pf-tip" tabindex="0" role="note" aria-label="Fewest trading days you can pass in." data-tip="Fewest trading days you can pass in.">?</i></th><th scope="col" aria-sort="none"><button type="button" class="pf-sort" data-col="10">Your profit split<span aria-hidden="true"></span></button><i class="pf-tip" tabindex="0" role="note" aria-label="Share of each payout you keep." data-tip="Share of each payout you keep.">?</i></th></tr></thead><tbody><tr data-firm="topstep" data-act="149" data-monthly="1" data-dll="1" data-fdd="eod" data-days="2" data-split="90" data-allin="198" data-name="Topstep">
         <th scope="row"><a href="https://www.topstep.com/" rel="noopener nofollow" target="_blank">Topstep</a><small>Trading Combine 50K</small></th>
         <td data-v="198" class="pf-allin"><b>$198</b><small>first month + fee</small></td>
         <td data-v="49">$49<small>/month</small></td>
@@ -145,7 +182,7 @@ th[aria-sort=descending] .pf-sort span::after{content:"↓";opacity:1;color:var(
         <td data-v="55" class="">55%</td>
         <td data-v="2">2</td>
         <td data-v="90" class="good">90%</td>
-      </tr><tr data-firm="apex">
+      </tr><tr data-firm="apex" data-act="149" data-monthly="0" data-dll="2" data-fdd="eod" data-days="1" data-split="100" data-allin="748" data-name="Apex Trader Funding">
         <th scope="row"><a href="https://apextraderfunding.com/" rel="noopener nofollow" target="_blank">Apex Trader Funding</a><small>50K EOD Trail</small></th>
         <td data-v="748" class="pf-allin"><b>$748</b><small>price + fee</small></td>
         <td data-v="599">$599<small> one-time</small></td>
@@ -157,7 +194,7 @@ th[aria-sort=descending] .pf-sort span::after{content:"↓";opacity:1;color:var(
         <td data-v="100" class="good">None</td>
         <td data-v="1">1</td>
         <td data-v="100" class="good">100%</td>
-      </tr><tr data-firm="lucid">
+      </tr><tr data-firm="lucid" data-act="0" data-monthly="0" data-dll="1" data-fdd="eod" data-days="3" data-split="90" data-allin="130" data-name="Lucid Trading">
         <th scope="row"><a href="https://lucidtrading.com/" rel="noopener nofollow" target="_blank">Lucid Trading</a><small>LucidFlex 50K</small></th>
         <td data-v="130" class="pf-allin"><b>$130</b><small>price + fee</small></td>
         <td data-v="130">$130<small> one-time</small></td>
@@ -169,7 +206,7 @@ th[aria-sort=descending] .pf-sort span::after{content:"↓";opacity:1;color:var(
         <td data-v="40" class="">40%</td>
         <td data-v="3">3</td>
         <td data-v="90" class="good">90%</td>
-      </tr><tr data-firm="tradeify">
+      </tr><tr data-firm="tradeify" data-act="0" data-monthly="0" data-dll="0" data-fdd="eod" data-days="3" data-split="90" data-allin="174" data-name="Tradeify">
         <th scope="row"><a href="https://tradeify.co/" rel="noopener nofollow" target="_blank">Tradeify</a><small>Select 50K</small></th>
         <td data-v="174" class="pf-allin"><b>$174</b><small>price + fee</small></td>
         <td data-v="174">$174<small> one-time</small></td>
@@ -181,7 +218,7 @@ th[aria-sort=descending] .pf-sort span::after{content:"↓";opacity:1;color:var(
         <td data-v="40" class="">40%</td>
         <td data-v="3">3</td>
         <td data-v="90" class="good">90%</td>
-      </tr><tr data-firm="tpt">
+      </tr><tr data-firm="tpt" data-act="130" data-monthly="1" data-dll="0" data-fdd="intraday" data-days="3" data-split="80" data-allin="300" data-name="Take Profit Trader">
         <th scope="row"><a href="https://takeprofittrader.com/" rel="noopener nofollow" target="_blank">Take Profit Trader</a><small>Classic 50K Test</small></th>
         <td data-v="300" class="pf-allin"><b>$300</b><small>first month + fee</small></td>
         <td data-v="170">$170<small>/month</small></td>
@@ -193,7 +230,7 @@ th[aria-sort=descending] .pf-sort span::after{content:"↓";opacity:1;color:var(
         <td data-v="50" class="">50%</td>
         <td data-v="3">3</td>
         <td data-v="80" class="warn">80% (90% live)</td>
-      </tr><tr data-firm="mffu">
+      </tr><tr data-firm="mffu" data-act="0" data-monthly="0" data-dll="0" data-fdd="intraday" data-days="2" data-split="90" data-allin="209" data-name="My Funded Futures">
         <th scope="row"><a href="https://myfundedfutures.com/" rel="noopener nofollow" target="_blank">My Funded Futures</a><small>Rapid 50K</small></th>
         <td data-v="209" class="pf-allin"><b>$209</b><small>price + fee</small></td>
         <td data-v="209">$209<small> one-time</small></td>
@@ -208,6 +245,11 @@ th[aria-sort=descending] .pf-sort span::after{content:"↓";opacity:1;color:var(
       </tr></tbody></table>
     </div>
     <p class="pf-key"><span><b class="good">Green</b> = friendlier for the trader</span><span><b class="warn">Red</b> = worth knowing before you buy</span><span>Prices are list prices in US dollars. Discount codes usually cut them a lot.</span></p>
+
+    <section class="pf-sec pf-wide">
+      <h2>At a glance</h2>
+      <ul class="pf-picks" aria-label="Quick facts"><li><span class="pf-pi" aria-hidden="true">💷</span><b>Lowest list price</b><span>Lucid Trading: $130 all-in, one-time, no activation fee.</span></li><li><span class="pf-pi" aria-hidden="true">📉</span><b>End-of-day drawdown even when funded</b><span>Topstep, Apex Trader Funding, Lucid Trading and Tradeify.</span></li><li><span class="pf-pi" aria-hidden="true">🚫</span><b>No daily loss limit</b><span>Tradeify, Take Profit Trader and My Funded Futures (Lucid and Topstep make it optional).</span></li><li><span class="pf-pi" aria-hidden="true">⚡</span><b>Fewest days to pass</b><span>Apex Trader Funding: 1 day, with no best-day rule in the evaluation.</span></li><li><span class="pf-pi" aria-hidden="true">💰</span><b>Biggest split</b><span>Apex Trader Funding: 100% of each payout, but only 6 payouts per account.</span></li><li><span class="pf-pi" aria-hidden="true">🔓</span><b>No activation fee</b><span>Lucid Trading, Tradeify and My Funded Futures.</span></li></ul>
+    </section>
 
     <section class="pf-sec">
       <h2>The small print that matters</h2>
@@ -284,6 +326,46 @@ th[aria-sort=descending] .pf-sort span::after{content:"↓";opacity:1;color:var(
       rows.forEach(function (r) { body.appendChild(r); });
     });
   });
+  // Filters: each chip is a test a firm must pass
+  var TESTS = {
+    noact: function (d) { return +d.act === 0; },
+    onetime: function (d) { return d.monthly === "0"; },
+    nodll: function (d) { return +d.dll < 2; },
+    eod: function (d) { return d.fdd === "eod"; },
+    fast: function (d) { return +d.days <= 2; },
+    split: function (d) { return +d.split >= 90; }
+  };
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".pf-chip")), max = document.getElementById("pf-max");
+  var count = document.querySelector("[data-n]"), reset = document.querySelector(".pf-reset"), none = document.querySelector(".pf-none");
+  function apply() {
+    var on = chips.filter(function (c) { return c.getAttribute("aria-pressed") === "true"; }).map(function (c) { return c.dataset.f; });
+    var cap = +max.value, shown = 0;
+    Array.prototype.forEach.call(body.rows, function (r) {
+      var d = r.dataset, miss = on.filter(function (k) { return !TESTS[k](d); }).length + (cap && +d.allin > cap ? 1 : 0);
+      var was = r.hidden; r.hidden = miss > 0;
+      if (!miss) { shown++; if (was) { r.classList.remove("pf-in"); void r.offsetWidth; r.classList.add("pf-in"); } }
+    });
+    count.textContent = shown;
+    reset.hidden = !on.length && !cap;
+    none.hidden = shown > 0;
+    if (!shown) {
+      // Suggest the one filter whose removal brings back the most firms
+      var keys = on.slice(); if (cap) keys.push("cap");
+      var pick = null, most = 0;
+      keys.forEach(function (k) {
+        var n = Array.prototype.filter.call(body.rows, function (r) {
+          var d = r.dataset;
+          return on.every(function (o) { return o === k || TESTS[o](d); }) && (k === "cap" || !cap || +d.allin <= cap);
+        }).length;
+        if (n > most) { most = n; pick = k; }
+      });
+      var label = pick === "cap" ? "your budget" : (pick ? '"' + document.querySelector('.pf-chip[data-f="' + pick + '"]').textContent + '"' : "");
+      none.querySelector("[data-close]").textContent = pick ? "Turn off " + label + " to see " + most + " firm" + (most > 1 ? "s" : "") + "." : "Try turning one off.";
+    }
+  }
+  chips.forEach(function (c) { c.addEventListener("click", function () { c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") === "true" ? "false" : "true"); apply(); }); });
+  max.addEventListener("change", apply);
+  reset.addEventListener("click", function () { chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); }); max.value = "0"; apply(); });
 })();
 </script>
 </body>

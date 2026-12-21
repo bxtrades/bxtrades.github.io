@@ -78,7 +78,7 @@ for f in FIRMS:
     fdd_t, fdd_c = DD[f["fdd"]]
     price = f'{money(f["price"])}<small>{"/month" if f["monthly"] else " one-time"}</small>'
     act = money(f["act"]) + (f'<small>{esc(f["act_note"])}</small>' if f["act_note"] else "")
-    rows.append(f'''<tr data-firm="{f["id"]}">
+    rows.append(f'''<tr data-firm="{f["id"]}" data-act="{f["act"]}" data-monthly="{1 if f["monthly"] else 0}" data-dll="{f["dll_k"]}" data-fdd="{f["fdd"]}" data-days="{f["days"]}" data-split="{f["split_n"]}" data-allin="{f["allin"]}" data-name="{esc(f["name"])}">
         <th scope="row"><a href="{f["url"]}" rel="noopener nofollow" target="_blank">{esc(f["name"])}</a><small>{esc(f["plan"])}</small></th>
         <td data-v="{f["allin"]}" class="pf-allin"><b>{money(f["allin"])}</b><small>{"first month + fee" if f["monthly"] else "price + fee"}</small></td>
         <td data-v="{f["price"]}">{price}</td>
@@ -153,8 +153,10 @@ CSS = '''<style>
 .pf-meta{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
 .pf-meta li{font:500 .78rem var(--mono);color:var(--muted);padding:.25rem .65rem;border:1px solid var(--soft-line);border-radius:999px;background:var(--card)}
 .pf-meta li.ok{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,var(--soft-line))}
-.pf-picks{list-style:none;padding:0;margin:0 0 2rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
-.pf-picks li{display:grid;grid-template-columns:auto 1fr;column-gap:.7rem;row-gap:.15rem;padding:.9rem 1rem;background:var(--card);border:1px solid var(--soft-line);border-radius:calc(var(--radius) + 2px);box-shadow:var(--shadow-sm)}
+.pf-sec.pf-wide{max-width:none}
+.pf-sec .pf-picks{padding-left:0}
+.pf-picks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.pf-picks li{display:grid;grid-template-columns:auto 1fr;column-gap:.7rem;row-gap:.15rem;align-content:start;padding:.9rem 1rem;background:var(--card);border:1px solid var(--soft-line);border-radius:calc(var(--radius) + 2px);box-shadow:var(--shadow-sm)}
 .pf-pi{grid-row:1/span 2;font-size:1.3rem;line-height:1.2}
 .pf-picks b{font:700 1rem/1.25 var(--serif)}
 .pf-picks span:not(.pf-pi){font-size:.88rem;color:var(--body-ink)}
@@ -207,6 +209,26 @@ th[aria-sort=descending] .pf-sort span::after{content:"↓";opacity:1;color:var(
 .pf-next b{font:700 1.05rem var(--serif)}
 .pf-next span{font-size:.86rem;color:var(--body-ink)}
 .pf-src{columns:2;font-size:.86rem}
+.pf-find{margin:0 0 1.4rem;padding:1.1rem 1.2rem 1rem;border:1px solid color-mix(in srgb,var(--hi) 55%,var(--soft-line));border-radius:calc(var(--radius) + 4px);background:color-mix(in srgb,var(--hi) 12%,var(--card));box-shadow:var(--shadow-sm)}
+.pf-find-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem 1rem;margin:0 0 .8rem}
+.pf-find h2{margin:0;font-family:var(--serif);font-size:1.4rem}
+.pf-find-top p{margin:0;font-size:.9rem;color:var(--body-ink)}
+.pf-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.pf-chip{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .9rem;border-radius:999px;border:1px solid var(--soft-line-strong);background:var(--card);font-weight:600;font-size:.9rem;color:var(--ink);transition:background-color .2s,border-color .2s,transform .15s}
+.pf-chip::before{content:"";width:14px;height:14px;border-radius:4px;border:1.5px solid var(--soft-line-strong);background:var(--card);display:grid;place-items:center;font-size:.7rem;transition:background-color .2s}
+.pf-chip:hover{transform:translateY(-1px)}
+.pf-chip:focus-visible,.pf-reset:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.pf-chip[aria-pressed=true]{background:var(--hi);border-color:transparent;color:var(--on-hi)}
+.pf-chip[aria-pressed=true]::before{content:"✓";background:var(--card);border-color:transparent;color:var(--ink)}
+.pf-budget{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .8rem;margin:.9rem 0 0;font-size:.9rem}
+.pf-budget select{font:600 .9rem var(--sans);padding:.4rem .7rem;border-radius:10px;border:1px solid var(--soft-line-strong);background:var(--card);color:var(--ink)}
+.pf-count{margin:.9rem 0 0;font-size:.9rem;color:var(--body-ink);display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.pf-count b{font:700 1rem var(--mono);color:var(--ink)}
+.pf-reset{all:unset;cursor:pointer;font-weight:600;font-size:.85rem;text-decoration:underline;color:var(--ink)}
+.pf-none{margin:.6rem 0 0;padding:.6rem .8rem;border-radius:10px;background:var(--card);border:1px dashed var(--soft-line-strong);font-size:.9rem}
+.pf-t tbody tr.pf-in{animation:pfIn .35s ease}
+@keyframes pfIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pf-t tbody tr.pf-in{animation:none}.pf-chip{transition:none}}
 @media (max-width:900px){.pf-picks,.pf-next{grid-template-columns:1fr 1fr}.pf-src{columns:1}}
 @media (max-width:600px){.pf-picks,.pf-next,.pf-dd{grid-template-columns:1fr}.pf-t th[scope=row],.pf-t thead th:first-child{min-width:8.5rem}}
 @media (prefers-reduced-motion:reduce){.pf-next a,.pf-t tbody tr{transition:none}}
@@ -226,6 +248,46 @@ JS = '''<script>
       rows.forEach(function (r) { body.appendChild(r); });
     });
   });
+  // Filters: each chip is a test a firm must pass
+  var TESTS = {
+    noact: function (d) { return +d.act === 0; },
+    onetime: function (d) { return d.monthly === "0"; },
+    nodll: function (d) { return +d.dll < 2; },
+    eod: function (d) { return d.fdd === "eod"; },
+    fast: function (d) { return +d.days <= 2; },
+    split: function (d) { return +d.split >= 90; }
+  };
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".pf-chip")), max = document.getElementById("pf-max");
+  var count = document.querySelector("[data-n]"), reset = document.querySelector(".pf-reset"), none = document.querySelector(".pf-none");
+  function apply() {
+    var on = chips.filter(function (c) { return c.getAttribute("aria-pressed") === "true"; }).map(function (c) { return c.dataset.f; });
+    var cap = +max.value, shown = 0;
+    Array.prototype.forEach.call(body.rows, function (r) {
+      var d = r.dataset, miss = on.filter(function (k) { return !TESTS[k](d); }).length + (cap && +d.allin > cap ? 1 : 0);
+      var was = r.hidden; r.hidden = miss > 0;
+      if (!miss) { shown++; if (was) { r.classList.remove("pf-in"); void r.offsetWidth; r.classList.add("pf-in"); } }
+    });
+    count.textContent = shown;
+    reset.hidden = !on.length && !cap;
+    none.hidden = shown > 0;
+    if (!shown) {
+      // Suggest the one filter whose removal brings back the most firms
+      var keys = on.slice(); if (cap) keys.push("cap");
+      var pick = null, most = 0;
+      keys.forEach(function (k) {
+        var n = Array.prototype.filter.call(body.rows, function (r) {
+          var d = r.dataset;
+          return on.every(function (o) { return o === k || TESTS[o](d); }) && (k === "cap" || !cap || +d.allin <= cap);
+        }).length;
+        if (n > most) { most = n; pick = k; }
+      });
+      var label = pick === "cap" ? "your budget" : (pick ? '"' + document.querySelector('.pf-chip[data-f="' + pick + '"]').textContent + '"' : "");
+      none.querySelector("[data-close]").textContent = pick ? "Turn off " + label + " to see " + most + " firm" + (most > 1 ? "s" : "") + "." : "Try turning one off.";
+    }
+  }
+  chips.forEach(function (c) { c.addEventListener("click", function () { c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") === "true" ? "false" : "true"); apply(); }); });
+  max.addEventListener("change", apply);
+  reset.addEventListener("click", function () { chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); }); max.value = "0"; apply(); });
 })();
 </script>'''
 
@@ -242,17 +304,37 @@ MAIN = f'''  <main class="page pf">
     <header class="pf-hero">
       <p class="kicker">Futures prop firms · 50K accounts</p>
       <h1 class="page-title">Prop firm <span class="hl">comparison</span></h1>
-      <p class="lead">The six biggest futures prop firms' 50K evaluations, side by side: what it really costs, how the drawdown works and what you keep. Tap a column to sort it.</p>
+      <p class="lead">The six biggest futures prop firms' 50K evaluations, side by side: what it really costs, how the drawdown works and what you keep. Filter by what matters to you, or tap a column to sort it.</p>
       <ul class="pf-meta"><li class="ok">✓ Checked {CHECKED}</li><li>From each firm's own site</li><li>No affiliate links</li></ul>
     </header>
 
-    <ul class="pf-picks" aria-label="Quick facts">{picks}</ul>
 
+
+    <section class="pf-find" aria-labelledby="pf-find-h">
+      <div class="pf-find-top"><h2 id="pf-find-h">Find your firm</h2><p>Turn on what matters to you. Firms that don't match drop out of the table.</p></div>
+      <div class="pf-chips" role="group" aria-label="Filters">
+        <button type="button" class="pf-chip" aria-pressed="false" data-f="noact">No activation fee</button>
+        <button type="button" class="pf-chip" aria-pressed="false" data-f="onetime">Pay once, no monthly fee</button>
+        <button type="button" class="pf-chip" aria-pressed="false" data-f="nodll">No forced daily loss limit</button>
+        <button type="button" class="pf-chip" aria-pressed="false" data-f="eod">Stays end-of-day when funded</button>
+        <button type="button" class="pf-chip" aria-pressed="false" data-f="fast">Pass in 2 days or fewer</button>
+        <button type="button" class="pf-chip" aria-pressed="false" data-f="split">Keep 90% or more</button>
+      </div>
+      <div class="pf-budget"><label for="pf-max">Most you'll pay (list price, all-in)</label>
+        <select id="pf-max"><option value="0">Any</option><option value="150">Under $150</option><option value="200">Under $200</option><option value="300">Up to $300</option></select></div>
+      <p class="pf-count" role="status" aria-live="polite"><b data-n>6</b> of 6 firms match<button type="button" class="pf-reset" hidden>Clear filters</button></p>
+      <p class="pf-none" hidden>No firm matches all of those. <span data-close></span></p>
+    </section>
     <div class="pf-bar"><h2>The full table</h2><p class="pf-hint">Scroll sideways on a phone →</p></div>
     <div class="pf-tw" tabindex="0" role="region" aria-label="Prop firm comparison table">
       <table class="pf-t"><thead><tr>{thead}</tr></thead><tbody>{"".join(rows)}</tbody></table>
     </div>
     <p class="pf-key"><span><b class="good">Green</b> = friendlier for the trader</span><span><b class="warn">Red</b> = worth knowing before you buy</span><span>Prices are list prices in US dollars. Discount codes usually cut them a lot.</span></p>
+
+    <section class="pf-sec pf-wide">
+      <h2>At a glance</h2>
+      <ul class="pf-picks" aria-label="Quick facts">{picks}</ul>
+    </section>
 
     <section class="pf-sec">
       <h2>The small print that matters</h2>
