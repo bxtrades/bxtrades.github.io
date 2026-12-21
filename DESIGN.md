@@ -33,7 +33,7 @@ Soft-look tokens live at the top of `site-extras.css` (loaded on every page): `-
 
 - **Source Serif 4** (`--serif`): headings and card titles.
 - **IBM Plex Sans** (`--sans`): body text and buttons.
-- **IBM Plex Mono** (`--mono`): numbers, prices, times, small labels, kicker lines.
+- **IBM Plex Mono** (`--mono`): numbers only: prices, scores, times, counts. Not for words. (Dec 2026 premium pass: labels and kickers moved to IBM Plex Sans, small spaced capitals.)
 
 Don't add Inter, Space Grotesk, Instrument Serif or any other font. Put numbers in mono with `font-variant-numeric: tabular-nums` so they line up.
 
@@ -46,7 +46,10 @@ Don't add Inter, Space Grotesk, Instrument Serif or any other font. Put numbers 
 - **Highlighter:** `.hl` puts a yellow band behind one key phrase per heading, at most.
 - **Kicker line** (small mono text above a title): use it on tool pages, but not on the homepage hero.
 - **Icons:** draw real trading shapes instead, such as candles, levels and charts. No emoji in headings, and no generic icon packs in rows of three.
-- **Background:** a faint chart-paper grid on `body` (in `site-extras.css`). Keep it faint. It's switched off when printing.
+- **Background:** plain cream paper. The faint chart-paper grid only sits behind the homepage hero, and there's no coloured glow at the top of pages (Dec 2026 premium pass, overrides at the end of `site-fx.css`).
+- **Yellow is precious:** use it for the one main button, the `.hl` highlighter and "you are here" states only. Banners and feature panels are plain `--card` with a soft shadow, never yellow-tinted.
+- **Phones:** the bottom tab bar is the only floating thing. No back-to-top button, course dock or Discord bar on top of it.
+- **Space:** be generous between sections. When unsure, add more room, not more lines or boxes.
 
 ## Layout
 

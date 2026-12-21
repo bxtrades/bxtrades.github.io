@@ -188,7 +188,7 @@ th[aria-sort=descending] .pf-sort span::after{content:"↓";opacity:1;color:var(
 .pf-key{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:.7rem 0 0;font-size:.82rem;color:var(--muted)}
 .pf-key b.good{color:var(--green)}
 .pf-key b.warn{color:color-mix(in srgb,var(--red) 80%,var(--ink))}
-.pf-sec{max-width:46rem;margin:2.6rem 0 0}
+.pf-sec{max-width:46rem;margin:3.6rem 0 0}
 .pf-sec h2{font-family:var(--serif);font-size:1.6rem;margin:0 0 .6rem}
 .pf-sec ul{padding-left:1.1rem}
 .pf-sec li{margin:.35rem 0}
@@ -209,7 +209,7 @@ th[aria-sort=descending] .pf-sort span::after{content:"↓";opacity:1;color:var(
 .pf-next b{font:700 1.05rem var(--serif)}
 .pf-next span{font-size:.86rem;color:var(--body-ink)}
 .pf-src{columns:2;font-size:.86rem}
-.pf-find{margin:0 0 1.4rem;padding:1.1rem 1.2rem 1rem;border:1px solid color-mix(in srgb,var(--hi) 55%,var(--soft-line));border-radius:calc(var(--radius) + 4px);background:color-mix(in srgb,var(--hi) 12%,var(--card));box-shadow:var(--shadow-sm)}
+.pf-find{margin:0 0 1.8rem;padding:1.2rem 1.3rem 1.1rem;border:1px solid var(--soft-line);border-radius:calc(var(--radius) + 4px);background:var(--card);box-shadow:var(--shadow)}
 .pf-find-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem 1rem;margin:0 0 .8rem}
 .pf-find h2{margin:0;font-family:var(--serif);font-size:1.4rem}
 .pf-find-top p{margin:0;font-size:.9rem;color:var(--body-ink)}

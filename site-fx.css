@@ -212,3 +212,49 @@ main .go{transition:transform .25s var(--sfx-ease)}
 @media (max-width:700px){.episodes[data-all]{grid-template-columns:1fr 1fr;gap:1.3rem .85rem}.episodes[data-all] .poster{border-radius:14px}.episodes[data-all] h4{font-size:.98rem!important}.episodes[data-all] p{-webkit-line-clamp:2;font-size:.82rem!important}.episodes[data-all] .poster::after{width:42px;height:42px;margin:-21px 0 0 -21px;background-size:19px}}
 .episodes[data-all] a>*{align-self:stretch!important;text-align:left!important;grid-column:auto!important;grid-row:auto!important}
 @media (hover:none){.episodes[data-all] .poster::after{display:none}}
+
+/* =====================================================================
+   PREMIUM PASS (Dec 2026): calmer, more consistent, more trustworthy.
+   1. Yellow only for the main action, the highlighter and "you are here"
+   2. Plain paper behind reading pages; the grid stays in the homepage hero
+   3. Labels in the body font; mono only for numbers
+   5. One floating thing at a time on phones
+   6. More breathing room between sections
+   Loaded after site-extras.css; html-prefixed so it beats page styles.
+   ===================================================================== */
+
+/* 2. Background: no page-top glow, no grid on reading pages, grid only behind the homepage hero */
+html body.subpage::after{display:none}
+html body:not(:has(> main.ah))::before{display:none}
+html body:has(> main.ah)::before{bottom:auto;height:1050px;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+
+/* 3. Labels: small spaced capitals in the body font instead of the typewriter font */
+html .kicker,html .ah .k,html .l-h,html .l-idea-k,html .lts-h,html .mega-h,html .lv-k,html .lv-step,html .lv-nc-k,
+html .cprog-k,html .lpath-k,html .c-stats dt,html .lt-k,html .pf-t thead th,html .ml-lv span,html .l-next-k{
+  font-family:var(--sans)!important;font-weight:600;font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+html .kicker{text-transform:none;letter-spacing:.01em;font-size:.85rem;font-weight:500}
+html .crumbs{font:500 .85rem var(--sans)}
+html .pf-meta li{font-family:var(--sans)}
+
+/* 1. Yellow restraint: banners and feature panels go back to plain cards; buttons and "current" states keep it */
+html .sig-main,html .ah-tile.dc,html .lpath,html .course .lv-test,html .lv-test{background:var(--card)}
+html .ah-tile.dc,html .lpath,html .course .lv-test{border:1px solid var(--soft-line);box-shadow:var(--shadow)}
+html .course .lv-test{border-color:var(--soft-line)}
+
+/* 6. Breathing room */
+html .ah section{padding-top:clamp(4.2rem,10vw,7.6rem);padding-bottom:clamp(4.2rem,10vw,7.6rem)}
+html .ah-grid{gap:20px}
+html .ah-grid.ah-grid{padding-bottom:clamp(4rem,9vw,6.5rem)}
+html .l-sec{margin-top:3rem}
+html .section{padding-top:clamp(3rem,6vw,4.5rem);padding-bottom:clamp(3rem,6vw,4.5rem)}
+
+/* 5. Phones: the tab bar is the one floating thing; no back-to-top, course dock or Discord bar on top of it */
+@media (max-width:760px){
+  html .to-top{display:none!important}
+  html body.has-tabbar .fx-dock,html body.has-tabbar .dc-float{display:none!important}
+}
+html .ah-game{background:var(--card);border:1px solid var(--soft-line);box-shadow:var(--shadow-sm)}
+html .ah-game:hover{box-shadow:var(--shadow-lg)}
+html .l-toc p,html .l-toc>b,html .l-toc-h{font-family:var(--sans)}
+html .ah-proof{font-family:var(--sans)!important;font-size:.92rem}
+html .ah-proof b{font-family:var(--mono)}
