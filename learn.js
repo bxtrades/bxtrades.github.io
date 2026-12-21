@@ -26,6 +26,15 @@
         tile.classList.toggle("done", c === t);
       }
     });
+    // Course page: each level's own Start / Carry on button
+    document.querySelectorAll("[data-lv-go]").forEach(function (b) {
+      var lv = b.closest(".lv"), rows = Array.prototype.slice.call(lv.querySelectorAll(".ls li[data-id]"));
+      var todo = rows.filter(function (r) { return !d.done[r.dataset.id]; });
+      if (!rows.length) return;
+      if (!todo.length) { b.textContent = "Level done ✓ Review lesson 1 →"; b.href = "/learn/" + rows[0].dataset.id; b.classList.remove("primary"); }
+      else if (todo.length === rows.length) { b.textContent = "Start with lesson " + parseInt(rows[0].querySelector(".ls-n").textContent, 10) + " →"; b.href = "/learn/" + rows[0].dataset.id; }
+      else { b.textContent = "Carry on: " + todo[0].dataset.title + " →"; b.href = "/learn/" + todo[0].dataset.id; }
+    });
     // Course page: the progress ring, "Up next" on the next lesson and a tag on each level tile
     var nx = ids.filter(function (id) { return !d.done[id]; })[0];
     document.querySelectorAll(".ls li[data-id]").forEach(function (li) { li.classList.toggle("next", li.dataset.id === nx); });
@@ -76,12 +85,31 @@
       });
       try { history.replaceState(null, "", "#" + id); } catch (e) {}
     };
+    var calm = function () { return matchMedia("(prefers-reduced-motion: reduce)").matches; };
+    var reveal = function (id) {
+      var pn = document.getElementById("lv-" + id); if (!pn) return;
+      pn.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
+      pn.classList.remove("lv-flash"); void pn.offsetWidth; pn.classList.add("lv-flash");
+      try { pn.focus({ preventScroll: true }); } catch (e) {}
+    };
     tiles.forEach(function (t, i) {
-      t.addEventListener("click", function () { pick(t.dataset.level); if (window.innerWidth < 900) { var pn = document.getElementById("lv-" + t.dataset.level); if (pn) pn.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); } });
+      t.addEventListener("click", function () { pick(t.dataset.level); reveal(t.dataset.level); });
       t.addEventListener("keydown", function (e) {
         var j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : -1;
         if (j < 0 && e.key !== "ArrowLeft") return; e.preventDefault();
         pick(tiles[(j + tiles.length) % tiles.length].dataset.level, true);
+      });
+    });
+    // Previous / next level links inside a panel
+    document.querySelectorAll("[data-lv-jump]").forEach(function (a) {
+      a.addEventListener("click", function (e) { e.preventDefault(); pick(a.dataset.lvJump); reveal(a.dataset.lvJump); });
+    });
+    // "All levels": back up to the level cards, on the one you were looking at
+    document.querySelectorAll("[data-lv-all]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var box = document.querySelector(".lts-head") || document.querySelector(".lts");
+        box.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
+        var on = document.querySelector('.lt[aria-selected="true"]'); if (on) try { on.focus({ preventScroll: true }); } catch (e) {}
       });
     });
     // Start on the level in the address (#price-action), else the level with your next lesson
@@ -90,7 +118,9 @@
     var start = location.hash.slice(1);
     if (!document.getElementById("lt-" + start)) start = nextRow ? nextRow.closest(".lv").dataset.level : tiles[0].dataset.level;
     pick(start);
-    window.addEventListener("hashchange", function () { if (document.getElementById("lt-" + location.hash.slice(1))) pick(location.hash.slice(1)); });
+    // Arrived from a link to one level (e.g. the level badge on a lesson): open on that level's lessons
+    if (document.getElementById("lt-" + location.hash.slice(1))) setTimeout(function () { reveal(start); }, 120);
+    window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if (document.getElementById("lt-" + h)) { pick(h); reveal(h); } });
   }
 
   // Quiz

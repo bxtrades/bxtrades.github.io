@@ -94,6 +94,19 @@ TEST_ICON = ('<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"
              '<path d="M13.5 26l-3 10 5.2-2.4 3 4.4 2.3-10.8M26.5 26l3 10-5.2-2.4-3 4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>')
 
 
+# Previous / next level links inside each level panel (plain #links, so they work without JavaScript too)
+LVS = C["levels"]
+def lv_arrow(j, kind):
+    lab = "Previous level" if kind == "prev" else "Next level"
+    if not 0 <= j < len(LVS):
+        return f'<span class="lv-arr is-off" aria-hidden="true">{"←" if kind == "prev" else "→"}</span>'
+    return f'<a class="lv-arr" href="#{LVS[j]["id"]}" data-lv-jump="{LVS[j]["id"]}" aria-label="{lab}: {esc(LVS[j]["title"])}" title="{lab}">{"←" if kind == "prev" else "→"}</a>'
+def lv_card(j, kind):
+    if not 0 <= j < len(LVS):
+        return '<span class="lv-nc is-off"></span>'
+    k = "Previous level" if kind == "prev" else "Next level"
+    return f'<a class="lv-nc lv-nc-{kind}" href="#{LVS[j]["id"]}" data-lv-jump="{LVS[j]["id"]}"><span class="lv-nc-k mono">{"← " if kind == "prev" else ""}{k} · {j + 1:02d}{" →" if kind == "next" else ""}</span><b>{esc(LVS[j]["title"])}</b><span class="lv-nc-b">{esc(LVS[j]["blurb"])}</span></a>'
+
 # ---------- course page ----------
 # Level tiles act as tabs: pick a level, see its lessons. Without JavaScript every level shows.
 tiles, panels, LV_MIN = [], [], {}
@@ -111,14 +124,17 @@ for li, lv in enumerate(C["levels"]):
     tiles.append(f'''<button type="button" class="lt" role="tab" id="lt-{lv["id"]}" aria-controls="lv-{lv["id"]}" aria-selected="false" data-level="{lv["id"]}">
         <span class="lt-top"><span class="lt-n mono" aria-hidden="true">{li + 1:02d}</span><span class="lt-tag" data-lt-tag></span>{glyph(lv["id"])}</span>
         <span class="lt-k">Level {li + 1}</span><b>{esc(lv["title"])}</b><span class="lt-b">{esc(lv["blurb"])}</span>
-        <span class="lt-p"><i style="width:0"></i></span><span class="lt-c mono"><span data-lv-done>0</span>/{n} done<span class="lt-min"> · ~{mins} min</span></span></button>''')
+        <span class="lt-p"><i style="width:0"></i></span><span class="lt-c mono"><span data-lv-done>0</span>/{n} done<span class="lt-min"> · ~{mins} min</span></span>
+        <span class="lt-go"><span class="lt-go-a">See {n} lessons</span><span class="lt-go-b">Showing below</span><span class="lt-go-i" aria-hidden="true">↓</span></span></button>''')
     meta = [f"{n} lessons", f"~{mins} min"] + ([f"{vids} video{'s' if vids != 1 else ''}"] if vids else [])
     panels.append(f'''
-    <section class="lv" id="lv-{lv["id"]}" role="tabpanel" aria-labelledby="lt-{lv["id"]}" data-level="{lv["id"]}">
-      <header class="lv-head"><span class="lv-n" aria-hidden="true">{li + 1:02d}</span><p class="lv-k">Level {li + 1} of {len(C["levels"])}</p><h2>{esc(lv["title"])}</h2><p class="lv-b">{esc(lv["blurb"])}</p><ul class="lv-meta mono">{"".join(f"<li>{m}</li>" for m in meta)}</ul><p class="lv-p mono"><span data-lv-done>0</span> of {n} done</p>{pdf_link(lv, li + 1)}</header>
+    <section class="lv" id="lv-{lv["id"]}" role="tabpanel" aria-labelledby="lt-{lv["id"]}" data-level="{lv["id"]}" tabindex="-1">
+      <div class="lv-top"><button type="button" class="lv-all" data-lv-all><span aria-hidden="true">↑</span> All levels</button><span class="lv-step mono">Level {li + 1} of {len(C["levels"])}</span><span class="lv-arrows">{lv_arrow(li - 1, "prev")}{lv_arrow(li + 1, "next")}</span></div>
+      <header class="lv-head"><span class="lv-n" aria-hidden="true">{li + 1:02d}</span><p class="lv-k">Level {li + 1} of {len(C["levels"])}</p><h2>{esc(lv["title"])}</h2><p class="lv-b">{esc(lv["blurb"])}</p><ul class="lv-meta mono">{"".join(f"<li>{m}</li>" for m in meta)}</ul><p class="lv-p mono"><span data-lv-done>0</span> of {n} done</p><a class="btn primary lv-go" data-lv-go href="/learn/{lv_lessons[0]["id"]}">Start with lesson {lv_lessons[0]["n"]} →</a>{pdf_link(lv, li + 1)}</header>
       <div class="lv-body">
       <ol class="ls">{"".join(rows)}</ol>
       <a class="lv-test" href="/learn/test-{lv["id"]}" data-test="{lv["id"]}"><span class="lv-test-i">{TEST_ICON}</span><span class="lv-test-t"><b>Level {li + 1} test</b><span>{nq} questions · get {npass} right to pass</span><em data-test-res></em></span><span class="lv-test-go">Take the test <span aria-hidden="true">→</span></span></a>
+      <nav class="lv-nav" aria-label="Other levels">{lv_card(li - 1, "prev")}{lv_card(li + 1, "next")}</nav>
       </div>
     </section>''')
 levels_html = ['<div class="lts" role="tablist" aria-label="Course levels">' + "".join(tiles) + '</div>'] + panels
@@ -148,7 +164,7 @@ hub_main = f'''  <main class="page course" data-total="{TOTAL}" data-ids="{" ".j
         <a class="btn primary" id="c-go" href="/learn/{ids[0]}">Start lesson 1 →</a>
       </div>
     </div>
-    <p class="lts-h mega-h">Pick a level</p>
+    <div class="lts-head"><p class="lts-h mega-h">Pick a level</p><p class="lts-hint">Tap a level and its lessons open just below.</p></div>
     {"".join(levels_html)}
     <a class="c-play" href="/playground" data-goatcounter-click="course-playground"><b>Try the playgrounds</b><span>Slide and drag to see what risk, stops and leverage really do. 2 minutes, no reading.</span></a>
     <p class="small muted c-note">Your progress saves in this browser. Use <b>Sign in</b> at the top if you want it on every device.</p>
@@ -179,7 +195,7 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free beginner trading course in {TOTAL} short lessons: candlesticks, timeframes, support and resistance, liquidity, fair value gaps, sessions, risk to reward and leverage.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    head_extra=FX_CSS, scripts='<script src="/learn.js?v=10"></script>' + FX_JS))
+    head_extra=FX_CSS, scripts='<script src="/learn.js?v=11"></script>' + FX_JS))
 
 # ---------- lesson pages ----------
 for i, le in enumerate(flat):
@@ -340,7 +356,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        head_extra=FX_CSS, scripts='<script src="/learn.js?v=10"></script>' + FX_JS + '<script src="/nl.js?v=2" defer></script>' + ('<script src="/playground.js?v=3" defer></script>' if le.get("play") else "")))
+        head_extra=FX_CSS, scripts='<script src="/learn.js?v=11"></script>' + FX_JS + '<script src="/nl.js?v=2" defer></script>' + ('<script src="/playground.js?v=3" defer></script>' if le.get("play") else "")))
 
 # Remove pages for lessons that no longer exist
 for f in os.listdir(os.path.join(ROOT, "learn")):

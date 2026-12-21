@@ -512,7 +512,7 @@ window.BX_PATHS = {
   p: ["what-you-can-trade", "how-the-market-moves", "interest-rates", "cpi-and-inflation", "risk-on-risk-off", "trading-gold", "moving-averages", "leverage", "position-sizing", "losing-streaks"]
 };
 (function () {
-  var anchor = document.querySelector("main.course .lts-h");
+  var anchor = document.querySelector("main.course .lts-head") || document.querySelector("main.course .lts-h");
   if (!anchor) return;
   var NAMES = { s: "Scalper", d: "Day trader", w: "Swing trader", p: "Position trader" };
   var type = null, done = {};
