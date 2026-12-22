@@ -165,6 +165,15 @@
 // Last night's NQ recap: the same recap the Discord bot posts every weekday evening,
 // saved to /data/recap.json by that job.
 (function () {
+  // recap.json is written in UK time; add New York time next to it for the many US visitors
+  function both(s, date) {
+    var d = new Date(date + "T12:00:00Z"), h = function (z) { return +new Intl.DateTimeFormat("en-GB", { timeZone: z, hour: "numeric", hourCycle: "h23" }).format(d); };
+    var gap = h("Europe/London") - h("America/New_York");
+    return String(s).replace(/(\d{1,2})(:\d\d)?\s?(am|pm) UK/g, function (m, a, b, ap) {
+      var x = (+a % 12 + (ap === "pm" ? 12 : 0) - gap + 24) % 24;
+      return m + " / " + (x % 12 || 12) + (b || "") + (x < 12 ? "am" : "pm") + " New York";
+    });
+  }
   var box = document.getElementById("td-recap"), card = document.getElementById("recap");
   if (!box || !card) return;
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
@@ -179,12 +188,12 @@
       '<p class="rc-top"><b>NQ closed ' + n(j.close) + '</b><span class="' + (up ? "up" : "dn") + '">' + s + j.chg_pct + "% · " + s + n(j.chg_pts) + " pts</span></p>" +
       '<dl class="rc-dl">' +
       "<div><dt>Day's range</dt><dd>" + n(j.range) + " pts</dd></div>" +
-      "<div><dt>Biggest move</dt><dd>" + esc(j.move) + (j.move_note ? "<small>" + esc(j.move_note) + "</small>" : "") + "</dd></div>" +
+      "<div><dt>Biggest move</dt><dd>" + esc(both(j.move, j.date)) + (j.move_note ? "<small>" + esc(j.move_note) + "</small>" : "") + "</dd></div>" +
       "</dl>" +
       (j.why && j.why.length ? '<h3>Why it moved</h3>' + list(j.why) + (j.source ? '<p class="rc-src">Source: ' + esc(j.source) + "</p>" : "") : "") +
-      (j.news && j.news.length ? "<h3>News that day</h3>" + list(j.news) : "") +
-      "<h3>" + esc(j.next_label || "Next") + "</h3>" + (j.next && j.next.length ? list(j.next) : '<p class="td-none">No big US news.</p>') +
-      '<p class="rc-note">Times in UK time.</p>';
+      (j.news && j.news.length ? "<h3>News that day</h3>" + list(j.news.map(function (t) { return both(t, j.date); })) : "") +
+      "<h3>" + esc(j.next_label || "Next") + "</h3>" + (j.next && j.next.length ? list(j.next.map(function (t) { return both(t, j.date); })) : '<p class="td-none">No big US news.</p>') +
+      "";
     card.hidden = false;
   }).catch(function () {});
 })();

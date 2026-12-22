@@ -489,7 +489,7 @@
         '<rect x="' + (xh - 26) + '" y="2" width="52" height="20" rx="10" fill="' + k.ink + '"/>' + txt(xh, 16, hm(st.h), { fill: k.paper, anchor: "middle", fs: 11, w: 700, mono: 1 }) + "</g>";
       svg.innerHTML = g;
       var open = SES.filter(function (s) { return st.h >= s[1] && st.h < s[2]; }), lvl = busy(st.h);
-      cap.innerHTML = '<div><b>' + hm(st.h) + "</b><span>UK time</span></div><div><b>" + (open.length ? open.map(function (s) { return s[0].replace(" (Tokyo)", ""); }).join(" + ") : "Gap") + "</b><span>" + (open.length ? "open now" : "between sessions") + "</span></div><div><b>" + (lvl > .75 ? "Very busy" : lvl > .45 ? "Busy" : lvl > .25 ? "Steady" : "Quiet") + "</b><span>usually</span></div>" +
+      cap.innerHTML = '<div><b>' + hm(st.h) + "</b><span>UK time · " + hm((st.h + 19) % 24) + " New York</span></div><div><b>" + (open.length ? open.map(function (s) { return s[0].replace(" (Tokyo)", ""); }).join(" + ") : "Gap") + "</b><span>" + (open.length ? "open now" : "between sessions") + "</span></div><div><b>" + (lvl > .75 ? "Very busy" : lvl > .45 ? "Busy" : lvl > .25 ? "Steady" : "Quiet") + "</b><span>usually</span></div>" +
         '<p class="pg-note">' + (st.h >= 13.5 && st.h < 16.5 ? "London and New York overlap. The most traders are active at once, so this is usually when price moves the most." : open.length ? open[open.length - 1][3] : "Late US evening. Few traders around, so moves tend to be small and choppy.") + "</p>";
       svg.setAttribute("aria-label", "Sessions in UK time. At " + hm(st.h) + ": " + (open.map(function (s) { return s[0]; }).join(" and ") || "no main session") + " open.");
     }
