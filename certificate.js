@@ -6,7 +6,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   var tests = get("bxt-tests-v1", {});
-  // The course grew from 9 to 12 levels in Dec 2026. Anyone who had already passed the original nine keeps their certificate.
+  // The course grew from 9 to 12 to 16 levels in Dec 2026. Anyone who had already passed the original nine keeps their certificate.
   var FIRST9 = ["foundations", "price-action", "chart-patterns", "indicators", "news-and-economy", "markets", "risk", "psychology", "putting-it-together"];
   if (FIRST9.every(function (id) { return tests[id] >= 80; }) && !C.levels.every(function (l) { return tests[l.id] >= 80; }))
     C.levels = C.levels.filter(function (l) { return FIRST9.indexOf(l.id) > -1; });
@@ -64,8 +64,11 @@
     // levels row
     ctx.font = "500 22px 'IBM Plex Mono', monospace"; ctx.fillStyle = "#1f7a4d";
     var lv = C.levels.map(function (l) { return "✓ " + l.title; });
-    ctx.fillText(lv.slice(0, 4).join("   "), W / 2, 720);
-    ctx.fillText(lv.slice(4).join("   "), W / 2, 758);
+    // as many level names per line as fit
+    var rows = [], line = "";
+    lv.forEach(function (t) { var next = line ? line + "   " + t : t; if (ctx.measureText(next).width > W - 300 && line) { rows.push(line); line = t; } else line = next; });
+    if (line) rows.push(line);
+    rows.forEach(function (r, i) { ctx.fillText(r, W / 2, 690 + i * 34); });
     // footer
     ctx.strokeStyle = "rgba(29,28,26,.18)"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(230, 900); ctx.lineTo(650, 900); ctx.moveTo(W - 650, 900); ctx.lineTo(W - 230, 900); ctx.stroke();

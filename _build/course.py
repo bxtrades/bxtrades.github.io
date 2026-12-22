@@ -20,7 +20,7 @@ C = json.load(open(os.path.join(ROOT, "data/course.json"), encoding="utf-8"))
 
 import math
 
-FX_V = 2  # bump when course-fx.css / course-fx.js change (and in sw.js)
+FX_V = 3  # bump when course-fx.css / course-fx.js change (and in sw.js)
 FX_CSS = f'<link rel="stylesheet" href="/course-fx.css?v={FX_V}">'
 FX_JS = f'<script src="/course-fx.js?v={FX_V}"></script>'
 
@@ -86,6 +86,10 @@ GLYPH = {
     "markets": '<rect class="g-box" x="2" y="2" width="28" height="16" rx="3"/><rect class="g-box" x="34" y="2" width="28" height="16" rx="3"/><rect class="g-box" x="2" y="22" width="28" height="16" rx="3"/><rect class="g-box" x="34" y="22" width="28" height="16" rx="3"/><polyline class="g-ln g-up-ln" points="6,14 12,11 17,12 22,7 27,6"/><polyline class="g-ln g-dn-ln" points="38,6 43,9 48,8 53,13 58,14"/><polyline class="g-ln g-up-ln" points="6,34 11,30 16,32 21,27 27,25"/><polyline class="g-ln" points="38,30 43,27 48,32 53,26 58,29"/>',
     "risk": '<rect class="g-tp" x="6" y="4" width="52" height="16" rx="2"/><rect class="g-sl" x="6" y="20" width="52" height="9" rx="2"/><line x1="6" y1="20" x2="58" y2="20"/><polyline class="g-ln" points="2,34 12,28 20,31 30,22 38,24 48,12 56,7"/>',
     "psychology": '<polyline class="g-ln" points="2,20 6,7 10,33 14,10 18,30 23,14 28,26 34,18 40,22 47,19.5 54,20.5 62,20"/>',
+    "stay-safe": '<path class="g-ln" d="M32 4 L48 9 V20 C48 29 41 34 32 37 C23 34 16 29 16 20 V9 Z"/><polyline class="g-ln g-up-ln" points="25,20 30,25 40,14"/>',
+    "trading-day": '<rect class="g-box" x="3" y="12" width="18" height="17" rx="2"/><line class="g-dash" x1="21" y1="12" x2="62" y2="12"/><line class="g-dash" x1="21" y1="29" x2="62" y2="29"/><polyline class="g-ln" points="5,20 10,14 15,27 21,19 30,24 38,10 44,14 60,4"/>',
+    "setups": '<polyline class="g-ln" points="3,34 18,16 28,25 34,22 60,5"/><circle class="g-dot-up" cx="28" cy="25" r="2.6"/><line class="g-dash" x1="22" y1="32" x2="62" y2="32"/>',
+    "your-numbers": '<line x1="3" y1="24" x2="61" y2="24"/><rect class="g-up" x="7" y="8" width="8" height="16" rx="1.5"/><rect class="g-dn" x="20" y="24" width="8" height="9" rx="1.5"/><rect class="g-dn" x="33" y="24" width="8" height="9" rx="1.5"/><rect class="g-up" x="46" y="4" width="8" height="20" rx="1.5"/>',
     "putting-it-together": '<polyline class="g-ln" points="3,34 12,27 18,30 27,21 33,24 44,13 52,15 60,6"/><circle class="g-dot-up" cx="18" cy="30" r="2.6"/><line x1="60" y1="6" x2="60" y2="0"/><path class="g-flag" d="M60 0 L 52 2.5 L 60 5 Z"/>',
 }
 
@@ -376,7 +380,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=1">', scripts='<script src="/learn.js?v=13"></script>' + FX_JS + '<script src="/nl.js?v=2" defer></script>' + ('<script src="/playground.js?v=3" defer></script>' if le.get("play") else "")))
+        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=2">', scripts='<script src="/learn.js?v=13"></script>' + FX_JS + '<script src="/nl.js?v=2" defer></script>' + ('<script src="/playground.js?v=3" defer></script>' if le.get("play") else "")))
 
 # Remove pages for lessons that no longer exist
 for f in os.listdir(os.path.join(ROOT, "learn")):

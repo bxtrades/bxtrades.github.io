@@ -386,7 +386,7 @@ def draw_bars(spec, x0, y0, w, h):
     o = []
     if spec.get("title"):
         o.append(f'<text class="tt" x="{x0 + PAD_L}" y="{y0 + 15}">{esc(spec["title"])}</text>')
-    top, bot = y0 + 40, y0 + h - 34
+    top, bot = y0 + 50, y0 + h - 34
     bw = (w - 2 * PAD_L) / len(bars)
     for k, bar in enumerate(bars):
         lab, val, c = bar[:3]

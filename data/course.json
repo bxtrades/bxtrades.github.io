@@ -6365,6 +6365,716 @@
    ]
   },
   {
+   "id": "stay-safe",
+   "title": "Stay safe",
+   "blurb": "Scams, brokers and costs. Read this before you send anyone money.",
+   "lessons": [
+    {
+     "id": "spotting-trading-scams",
+     "title": "Spotting trading scams",
+     "idea": "If someone promises you profit, it's a scam or a lie. Nobody can guarantee a result in trading, not even the best traders in the world.",
+     "picture": "It's like a stranger selling a machine that prints £20 notes for £50. If it worked, why would they sell it?",
+     "why": "New traders are the main target. The money lost to scams is often far bigger than anything a beginner would lose on a chart, and it's very hard to get back.",
+     "sections": [
+      {
+       "h": "The common ones",
+       "p": [
+        "Most trading scams are one of these, with a new name on top."
+       ],
+       "table": {
+        "head": [
+         "What you see",
+         "What's really going on"
+        ],
+        "rows": [
+         [
+          "\"Send me £200 and I'll turn it into £2,000\"",
+          "They keep the £200"
+         ],
+         [
+          "\"I'll trade your account for you\"",
+          "They want your login or your money"
+         ],
+         [
+          "A trading site you can only find through a chat or advert",
+          "The prices and the balance are made up"
+         ],
+         [
+          "\"We can recover the money you lost\"",
+          "A second scam, aimed at people already scammed once"
+         ],
+         [
+          "A message from a trader you follow, asking for money",
+          "A copy of their account"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "How the fake platform works",
+       "p": [
+        "This one catches smart people, because it seems to work at first. You put in a little, the balance grows, and you may even be allowed to take some out. So you add more.",
+        "Then you try to take out the big amount. Suddenly there's a tax, a fee or a \"verification deposit\" to pay first. There was never any trade. The balance was only a number on a screen."
+       ],
+       "chart": {
+        "type": "line",
+        "h": 270,
+        "title": "The balance they show you",
+        "series": [
+         [
+          0,
+          250
+         ],
+         [
+          1,
+          310
+         ],
+         [
+          2,
+          420
+         ],
+         [
+          3,
+          560
+         ],
+         [
+          4,
+          1900
+         ],
+         [
+          5,
+          2700
+         ],
+         [
+          6,
+          3900
+         ]
+        ],
+        "notes": [
+         {
+          "at": [
+           1,
+           310
+          ],
+          "text": "Withdrawal works",
+          "c": "g",
+          "anchor": "start"
+         },
+         {
+          "at": [
+           4,
+           1900
+          ],
+          "text": "You add more",
+          "c": "k",
+          "anchor": "end"
+         },
+         {
+          "at": [
+           6,
+           3900
+          ],
+          "text": "Withdrawal blocked",
+          "c": "r",
+          "anchor": "end"
+         }
+        ]
+       },
+       "cap": "A smooth line that only goes up is a warning sign. Real accounts have losing days. Illustration."
+      },
+      {
+       "h": "The four red flags",
+       "p": [
+        "Guaranteed or \"risk-free\" returns. Pressure to act today. Being asked to pay by crypto, gift card or bank transfer to a person. Being asked to keep it quiet.",
+        "One is enough to walk away. You never need a second one to be sure."
+       ]
+      }
+     ],
+     "steps": [
+      "Stop when someone promises a result.",
+      "Never give anyone your login, a code from your phone, or control of your computer.",
+      "Never pay a fee to get your own money out.",
+      "If you've already sent money, call your bank straight away and report it. In England, Wales and Northern Ireland that's Report Fraud. In Scotland, call the police on 101."
+     ],
+     "mistake": "Sending more money to unlock money you've already lost. The fee is the scam.",
+     "words": [
+      [
+       "Guaranteed return",
+       "A promise of profit. Nobody honest can make it."
+      ],
+      [
+       "Recovery scam",
+       "Someone offering to get your lost money back, for a fee."
+      ],
+      [
+       "Impersonator",
+       "A copy of a real person's account, used to message their followers."
+      ]
+     ],
+     "points": [
+      "Nobody can guarantee a trading profit.",
+      "A balance on a screen isn't money until it's in your bank.",
+      "Any fee to withdraw your own money is a scam."
+     ],
+     "quiz": [
+      {
+       "q": "Someone promises 20% a month, guaranteed. What is it?",
+       "a": [
+        "A scam",
+        "A good fund",
+        "Normal for a skilled trader"
+       ],
+       "c": 0
+      },
+      {
+       "q": "A site wants a 'tax payment' before you can withdraw. You should…",
+       "a": [
+        "not pay, and contact your bank",
+        "pay it quickly",
+        "deposit more to reach the limit"
+       ],
+       "c": 0
+      },
+      {
+       "q": "A trader you follow messages you first, asking for money. It's most likely…",
+       "a": [
+        "someone copying their account",
+        "a special offer",
+        "a mistake"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "Which of these messages is the safest?",
+      "options": [
+       "\"I'll double your money by Friday\"",
+       "\"Here's my free video on stop losses\"",
+       "\"Give me your login and I'll trade for you\""
+      ],
+      "answer": 1,
+      "hint": "Which one isn't asking for money or access?",
+      "explain": "Free teaching asks for nothing. The other two want your money or your account."
+     },
+     "try": [
+      "/glossary",
+      "Look up any trading word you're unsure about"
+     ],
+     "drills": [
+      {
+       "type": "choice",
+       "task": "Your balance on a new site has tripled in two weeks, with no losing days. What should you do first?",
+       "options": [
+        "Add more while it's working",
+        "Try to withdraw all of it, and add nothing",
+        "Tell your friends to join"
+       ],
+       "answer": 1,
+       "hint": "Is a balance the same as money?",
+       "explain": "Real trading has losing days. Try to take it all out, and never pay a fee to do it."
+      }
+     ]
+    },
+    {
+     "id": "how-to-check-a-broker",
+     "title": "How to check a broker",
+     "idea": "A broker holds your money, so check who they are before you send any. It takes five minutes, and you do it on the regulator's website, not the broker's.",
+     "picture": "You wouldn't hand your car keys to someone just because they're wearing a valet's jacket. You'd check they work at the hotel.",
+     "why": "If an unregulated broker disappears, your money usually goes with it. A regulated one has to follow rules about how it treats you and your money.",
+     "sections": [
+      {
+       "h": "Regulated, and by whom",
+       "p": [
+        "A regulator is the official body that decides which firms are allowed to operate. In the UK it's the FCA. In the US, futures and forex firms answer to the CFTC and the NFA. Most countries have their own.",
+        "A logo at the bottom of a website proves nothing, because anyone can paste one in. Look the firm up yourself."
+       ]
+      },
+      {
+       "h": "Watch for clones",
+       "p": [
+        "A clone is a scam using a real firm's name. The name checks out, but the website, email or phone number is different.",
+        "So check two things: that the firm is on the list, and that the contact details you were given match the ones on the list."
+       ],
+       "table": {
+        "head": [
+         "Check",
+         "Good sign",
+         "Walk away"
+        ],
+        "rows": [
+         [
+          "On the regulator's list",
+          "Yes, with permission for what you want",
+          "Not found"
+         ],
+         [
+          "Contact details",
+          "The same as on the list",
+          "Different, or only a chat app"
+         ],
+         [
+          "Taking money out",
+          "Clear, free or cheap",
+          "Vague, or needs a fee first"
+         ],
+         [
+          "Leverage",
+          "Limited for beginners",
+          "1:1000 as a selling point"
+         ],
+         [
+          "How they found you",
+          "You found them",
+          "They messaged you"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "Same brand, different company",
+       "p": [
+        "Some brokers run several companies in different countries. The website looks identical, but the protection depends on which company your account is with.",
+        "Read the name of the company in the account agreement, and look up that exact one. Being offered an overseas account to get more leverage means giving up protection."
+       ]
+      },
+      {
+       "h": "Prop firms aren't brokers",
+       "p": [
+        "A prop firm sells you a test on a practice account. You aren't depositing money to trade, so a regulator's list usually won't help. Look at how long they've been around, their payout rules and what real customers say instead. The last level covers them."
+       ]
+      }
+     ],
+     "steps": [
+      "Find the exact company name in the small print.",
+      "Look it up on the regulator's own website.",
+      "Match the web address and phone number.",
+      "Send a small amount first, then take it back out before adding more."
+     ],
+     "mistake": "Trusting the logo on the broker's own website instead of checking it on the regulator's.",
+     "words": [
+      [
+       "Regulator",
+       "The official body that allows financial firms to operate. The UK's is the FCA."
+      ],
+      [
+       "Clone firm",
+       "A scam that copies the name and details of a real firm."
+      ],
+      [
+       "Withdrawal",
+       "Taking your money back out of the account."
+      ]
+     ],
+     "points": [
+      "Check on the regulator's website, never the broker's.",
+      "The name and the contact details both have to match.",
+      "Test a withdrawal before you trust a broker with more."
+     ],
+     "quiz": [
+      {
+       "q": "Where should you check if a broker is regulated?",
+       "a": [
+        "On the regulator's own website",
+        "At the bottom of the broker's website",
+        "In the reviews"
+       ],
+       "c": 0
+      },
+      {
+       "q": "The firm's name is on the list, but the phone number is different. It could be…",
+       "a": [
+        "a clone",
+        "fine, numbers change",
+        "a better branch"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What should you do before sending a large amount?",
+       "a": [
+        "Test a small withdrawal",
+        "Ask for a bonus",
+        "Pick the highest leverage"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "Three brokers. Which one passes the check?",
+      "options": [
+       "On the regulator's list, but the web address is different",
+       "On the regulator's list, and all the details match",
+       "Not on the list, but offers a 100% bonus"
+      ],
+      "answer": 1,
+      "hint": "Two things have to match.",
+      "explain": "The first could be a clone. The third isn't on the list at all. Only the second passes both checks."
+     },
+     "try": [
+      "/glossary",
+      "Look up any word in a broker's small print"
+     ]
+    },
+    {
+     "id": "what-a-trade-really-costs",
+     "title": "What a trade really costs",
+     "idea": "Every trade starts slightly behind, because you pay to enter. The closer your stop is, the bigger that cost is compared to what you're risking.",
+     "picture": "It's like paying £2 to get into a car park. For a week's stay you'd never notice. For five minutes, it hurts.",
+     "why": "A strategy can win on paper and lose in real life, only because of costs. Knowing yours tells you how small a trade is too small.",
+     "sections": [
+      {
+       "h": "The four costs",
+       "p": [
+        "You won't always pay all four, but you should know which ones apply to you."
+       ],
+       "table": {
+        "head": [
+         "Cost",
+         "What it is",
+         "When you pay"
+        ],
+        "rows": [
+         [
+          "Spread",
+          "The gap between the buy and sell price",
+          "Every trade"
+         ],
+         [
+          "Commission",
+          "A fixed fee to the broker or exchange",
+          "Every trade, on some accounts"
+         ],
+         [
+          "Slippage",
+          "Getting a worse price than you asked for",
+          "Mostly in fast markets"
+         ],
+         [
+          "Overnight fee",
+          "Interest for holding a position",
+          "Each night you stay in"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "Compare it to your stop",
+       "p": [
+        "Here's the useful way to look at it. Take the spread and divide it by the distance to your stop. That's how much of your risk is gone before you start.",
+        "With a 1 pip spread, a 5 pip stop loses 20% of the risk to costs. A 50 pip stop loses 2%."
+       ],
+       "chart": {
+        "type": "bars",
+        "h": 270,
+        "title": "Cost as a share of your risk, with a 1 pip spread",
+        "bars": [
+         [
+          "5 pip stop",
+          20,
+          "r"
+         ],
+         [
+          "10 pip stop",
+          10,
+          "r"
+         ],
+         [
+          "20 pip stop",
+          5,
+          "ink"
+         ],
+         [
+          "50 pip stop",
+          2,
+          "g"
+         ]
+        ],
+        "suffix": "%"
+       },
+       "cap": "Same market, same spread. Tight stops pay far more of their risk in costs."
+      },
+      {
+       "h": "What that does over 100 trades",
+       "p": [
+        "Say you risk £50 a trade and pay £5 in costs each time."
+       ],
+       "example": [
+        "Cost per trade: £5, which is 10% of your £50 risk.",
+        "100 trades: £500 in costs.",
+        "That's 10 full losing trades, before you've been wrong once."
+       ],
+       "after": "This is why trading more isn't the same as earning more. Fewer, better trades cost less."
+      },
+      {
+       "h": "When costs jump",
+       "p": [
+        "Spreads get wider when few people are trading: late at night, on holidays and in the seconds around big news. A stop that looks safe at 2pm can be hit by the spread alone at 10pm."
+       ]
+      }
+     ],
+     "steps": [
+      "Find your broker's typical spread and commission.",
+      "Divide the cost by your risk on a normal trade.",
+      "If it's more than about 10%, use a wider stop with a smaller size, or trade less often.",
+      "Write costs in your journal, not only wins and losses."
+     ],
+     "mistake": "Testing a strategy without costs, then wondering why it loses with real money.",
+     "words": [
+      [
+       "Spread",
+       "The gap between the buy price and the sell price."
+      ],
+      [
+       "Slippage",
+       "The difference between the price you wanted and the price you got."
+      ],
+      [
+       "Overnight fee",
+       "A charge for holding a trade past the end of the day. Also called swap or financing."
+      ]
+     ],
+     "points": [
+      "You start every trade slightly behind.",
+      "The tighter your stop, the more costs matter.",
+      "Trading less often is the easiest way to pay less."
+     ],
+     "quiz": [
+      {
+       "q": "The spread is 1 pip and your stop is 10 pips away. How much of your risk is cost?",
+       "a": [
+        "10%",
+        "1%",
+        "50%"
+       ],
+       "c": 0
+      },
+      {
+       "q": "When are spreads usually widest?",
+       "a": [
+        "When few people are trading",
+        "In the busiest hours",
+        "They never change"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What's slippage?",
+       "a": [
+        "Getting a worse price than you asked for",
+        "Missing a trade",
+        "A type of stop loss"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "You risk £40 a trade and pay £4 in costs. How much do 50 trades cost you?",
+      "options": [
+       "£40",
+       "£200",
+       "£400"
+      ],
+      "answer": 1,
+      "hint": "Cost per trade × number of trades.",
+      "explain": "£4 × 50 = £200. That's the same as five full losing trades."
+     },
+     "try": [
+      "/risk",
+      "See your risk on any trade in the risk calculator"
+     ],
+     "drills": [
+      {
+       "type": "choice",
+       "task": "Spread is 2 points. Which stop loses the smallest share of its risk to costs?",
+       "options": [
+        "5 points",
+        "10 points",
+        "40 points"
+       ],
+       "answer": 2,
+       "hint": "Divide the spread by the stop.",
+       "explain": "2 ÷ 40 is 5%. For the 5 point stop it's 40%."
+      }
+     ]
+    },
+    {
+     "id": "signals-and-gurus",
+     "title": "Signals, courses and gurus",
+     "idea": "Copying someone's trades doesn't teach you to trade. Before you pay anyone, ask how they make their money: from trading, or from you?",
+     "picture": "Copying signals is like copying homework. You might get the mark, but you'll be stuck in the exam.",
+     "why": "Most beginners pay for help at some point. Some of it is good. Knowing what to ask saves you money and bad habits.",
+     "sections": [
+      {
+       "h": "What's wrong with signals",
+       "p": [
+        "A signal says buy here, stop there, target there. By the time you see it, the price has often moved. So you get a worse entry, with a stop that no longer fits.",
+        "And when it loses, you don't know why. You can't tell a normal loss from a bad idea, so you quit at the worst moment."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          6,
+          101
+         ],
+         [
+          9,
+          100.4
+         ],
+         [
+          13,
+          105.5
+         ],
+         [
+          17,
+          103.6
+         ],
+         [
+          24,
+          107.5
+         ]
+        ],
+        "n": 25,
+        "seed": 811,
+        "noise": 0.4,
+        "wick": 0.45,
+        "lines": [
+         {
+          "y": 100.8,
+          "from": 9,
+          "label": "Their entry",
+          "c": "g"
+         },
+         {
+          "y": 104.6,
+          "from": 12,
+          "label": "Your entry",
+          "c": "r"
+         }
+        ]
+       },
+       "cap": "They got in at the start of the move. The people copying got in near the end of it. Illustration."
+      },
+      {
+       "h": "How to read a results screenshot",
+       "p": [
+        "A picture of a big win tells you almost nothing. It doesn't show the losses, how many trades it took, or if the money was real."
+       ],
+       "table": {
+        "head": [
+         "They show",
+         "Ask instead"
+        ],
+        "rows": [
+         [
+          "One huge winning trade",
+          "What do your last 100 trades look like?"
+         ],
+         [
+          "A 90% win rate",
+          "How big are the losses in the other 10%?"
+         ],
+         [
+          "A payout certificate",
+          "How many tests did you buy to get it?"
+         ],
+         [
+          "A car",
+          "Is that from trading or from selling a course?"
+         ]
+        ]
+       },
+       "after": "A 90% win rate can still lose money. Win £10 nine times, lose £100 once, and you're £10 down."
+      },
+      {
+       "h": "How people like me get paid",
+       "p": [
+        "It's fair to ask. Many creators earn a commission when you use their link or code, and that includes some links on this site. Honest ones tell you, and you can still say no.",
+        "What matters is that the advice stays the same if you never click anything."
+       ]
+      }
+     ],
+     "steps": [
+      "Ask how the person makes money.",
+      "Ask for a full record, not highlights.",
+      "Learn everything you can for free first. The basics are the same everywhere.",
+      "If you do pay, pay for teaching and feedback, not for trade calls."
+     ],
+     "mistake": "Jumping from one guru to the next after every losing week, so you never learn any one way properly.",
+     "words": [
+      [
+       "Signal",
+       "A message telling you what to buy or sell, and where."
+      ],
+      [
+       "Copy trading",
+       "Your account automatically copies someone else's trades."
+      ],
+      [
+       "Affiliate link",
+       "A link that pays the person who shared it."
+      ]
+     ],
+     "points": [
+      "Copied trades come late and teach you nothing.",
+      "A win rate means nothing without the size of the losses.",
+      "Ask how someone gets paid before you follow their advice."
+     ],
+     "quiz": [
+      {
+       "q": "Why do copied signals often do worse than the original?",
+       "a": [
+        "You get in later, at a worse price",
+        "The market blocks copies",
+        "They use more candles"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Someone wins £10 nine times and loses £100 once. They are…",
+       "a": [
+        "£10 down",
+        "£80 up",
+        "breaking even"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What's the best proof that someone can trade?",
+       "a": [
+        "A long record that includes the losses",
+        "A screenshot of a big win",
+        "A lot of followers"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "Which question tells you the most about a trader's results?",
+      "options": [
+       "What's your biggest win?",
+       "Can I see your last 100 trades?",
+       "How many followers do you have?"
+      ],
+      "answer": 1,
+      "hint": "Which one shows the losses as well?",
+      "explain": "Only a long run of trades shows both sides. Anyone can have one big win."
+     },
+     "try": [
+      "/journal",
+      "Build your own record in the free journal"
+     ]
+    }
+   ]
+  },
+  {
    "id": "chart-patterns",
    "title": "Chart patterns",
    "blurb": "The shapes traders look for, and what they mean.",
@@ -15665,6 +16375,1313 @@
    ]
   },
   {
+   "id": "trading-day",
+   "title": "Reading the trading day",
+   "blurb": "The levels to mark each morning, and how to tell what kind of day it is.",
+   "lessons": [
+    {
+     "id": "previous-day-high-and-low",
+     "title": "Yesterday's high and low",
+     "idea": "Before you trade, mark yesterday's highest and lowest price. They're the first two places the market is likely to react today.",
+     "picture": "They're like the walls of yesterday's room. Today, the price either stays inside, or it has to break through one.",
+     "why": "Everyone can see these two levels, so lots of orders sit around them. Marking them takes 30 seconds and gives you a map for the whole day.",
+     "sections": [
+      {
+       "h": "Why these levels matter",
+       "p": [
+        "You've learned that stop losses gather above obvious highs and below obvious lows. Yesterday's high and low are about as obvious as it gets.",
+        "So when the price reaches one, something usually happens. It might push through and keep going, or poke through and turn back."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          103
+         ],
+         [
+          4,
+          108
+         ],
+         [
+          9,
+          101
+         ],
+         [
+          13,
+          105
+         ],
+         [
+          14,
+          104.5
+         ],
+         [
+          18,
+          107.4
+         ],
+         [
+          21,
+          104
+         ],
+         [
+          27,
+          109.8
+         ]
+        ],
+        "n": 28,
+        "seed": 821,
+        "noise": 0.4,
+        "wick": 0.45,
+        "lines": [
+         {
+          "y": 108.4,
+          "from": 0,
+          "label": "High",
+          "c": "r"
+         },
+         {
+          "y": 100.4,
+          "from": 0,
+          "label": "Low",
+          "c": "g"
+         }
+        ],
+        "zones": [
+         {
+          "y1": 99.6,
+          "y2": 109.9,
+          "from": 0,
+          "to": 13,
+          "c": "m",
+          "label": "Yesterday"
+         }
+        ]
+       },
+       "cap": "Today's price turned near yesterday's high on the first try, then broke it on the second."
+      },
+      {
+       "h": "Break or rejection?",
+       "p": [
+        "Wait for the candle to close. A close beyond the level says buyers or sellers are happy up there. A long wick with a close back inside says they aren't."
+       ],
+       "chart": {
+        "type": "panels",
+        "h": 250,
+        "panels": [
+         {
+          "keys": [
+           [
+            0,
+            100
+           ],
+           [
+            7,
+            104
+           ],
+           [
+            9,
+            106.2
+           ],
+           [
+            14,
+            109
+           ]
+          ],
+          "n": 15,
+          "seed": 822,
+          "noise": 0.4,
+          "wick": 0.45,
+          "title": "Break: closes above",
+          "lines": [
+           {
+            "y": 105,
+            "from": 0,
+            "c": "k"
+           }
+          ]
+         },
+         {
+          "keys": [
+           [
+            0,
+            100
+           ],
+           [
+            7,
+            104
+           ],
+           [
+            9,
+            104.2
+           ],
+           [
+            14,
+            100
+           ]
+          ],
+          "n": 15,
+          "seed": 823,
+          "noise": 0.4,
+          "wick": 0.45,
+          "set": {
+           "8": [
+            104,
+            107,
+            103.7,
+            104.2
+           ]
+          },
+          "title": "Rejection: wick only",
+          "lines": [
+           {
+            "y": 105,
+            "from": 0,
+            "c": "k"
+           }
+          ]
+         }
+        ]
+       },
+       "cap": "Dashed line: yesterday's high. Same level, two different stories."
+      },
+      {
+       "h": "The overnight range",
+       "p": [
+        "Futures and forex also trade while you're asleep. Many day traders mark the overnight high and low too, from last night's close to this morning's open.",
+        "That gives you four lines at most. If your chart has 15, delete some."
+       ]
+      }
+     ],
+     "steps": [
+      "Mark yesterday's high and low.",
+      "If you trade futures or forex, add the overnight high and low.",
+      "Decide what you'll do at each one before the price gets there.",
+      "Wait for the candle to close before you act."
+     ],
+     "mistake": "Buying just below yesterday's high because the chart looks strong. That's exactly where a lot of buyers take profit.",
+     "words": [
+      [
+       "Previous day high",
+       "The highest price reached yesterday. Often written PDH."
+      ],
+      [
+       "Previous day low",
+       "The lowest price reached yesterday. Often written PDL."
+      ],
+      [
+       "Overnight range",
+       "The high and low made between yesterday's close and today's open."
+      ]
+     ],
+     "points": [
+      "Yesterday's high and low are today's first two levels.",
+      "A close beyond is a break. A wick beyond is a rejection.",
+      "Four lines are plenty."
+     ],
+     "quiz": [
+      {
+       "q": "What should you mark before the day starts?",
+       "a": [
+        "Yesterday's high and low",
+        "Every candle's high",
+        "The price you hope for"
+       ],
+       "c": 0
+      },
+      {
+       "q": "The price pokes above yesterday's high and the candle closes back below it. That's…",
+       "a": [
+        "a rejection",
+        "a break",
+        "a gap"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Why do lots of orders sit near yesterday's high?",
+       "a": [
+        "Everyone can see it",
+        "The exchange puts them there",
+        "It's a round number"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "level",
+      "task": "The shaded part is yesterday. Tap yesterday's high.",
+      "answer": [
+       108.2,
+       109.6
+      ],
+      "hint": "Look for the highest wick inside the shaded part only.",
+      "explain": "The high is the very top of the highest wick, not the top of the body. Ignore anything from today.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         102
+        ],
+        [
+         5,
+         108.4
+        ],
+        [
+         10,
+         101
+        ],
+        [
+         14,
+         104
+        ],
+        [
+         15,
+         104
+        ],
+        [
+         22,
+         106
+        ]
+       ],
+       "n": 26,
+       "seed": 824,
+       "noise": 0.4,
+       "wick": 0.45,
+       "set": {
+        "5": [
+         107.4,
+         108.9,
+         107,
+         108.4
+        ]
+       },
+       "zones": [
+        {
+         "y1": 99.5,
+         "y2": 110.5,
+         "from": 0,
+         "to": 14,
+         "c": "m",
+         "label": "Yesterday"
+        }
+       ]
+      }
+     },
+     "try": [
+      "/replay",
+      "Mark yesterday's levels in the replay simulator"
+     ],
+     "drills": [
+      {
+       "type": "choice",
+       "task": "The dashed line is yesterday's high. What just happened?",
+       "options": [
+        "It broke and held",
+        "It was rejected",
+        "It never got there"
+       ],
+       "answer": 1,
+       "hint": "Where did the candle close?",
+       "explain": "The wick went above, but the candle closed back below and sellers took over. That's a rejection.",
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          9,
+          104.5
+         ],
+         [
+          10,
+          104.3
+         ],
+         [
+          16,
+          100
+         ]
+        ],
+        "n": 17,
+        "seed": 825,
+        "noise": 0.4,
+        "wick": 0.45,
+        "set": {
+         "10": [
+          104.5,
+          107.4,
+          104.1,
+          104.3
+         ]
+        },
+        "lines": [
+         {
+          "y": 105.4,
+          "from": 0,
+          "c": "k"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "the-opening-range",
+     "title": "The opening range",
+     "idea": "The opening range is the high and low of the first few minutes after the market opens. A break of it is often the first real clue about which way the day will go.",
+     "picture": "It's like the first few minutes of a football match. Both teams test each other, then one starts to take control.",
+     "why": "The open is the busiest and messiest part of the day. The opening range gives you a reason to wait, and a clear line for when to stop waiting.",
+     "sections": [
+      {
+       "h": "How to draw it",
+       "p": [
+        "Pick a length: 5, 15 or 30 minutes. For US stocks and indices like NQ, the open is 9:30am in New York, which is 2:30pm in the UK for most of the year.",
+        "When that time is up, mark the highest and lowest price so far. That box is your opening range."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          102
+         ],
+         [
+          2,
+          104.6
+         ],
+         [
+          4,
+          100.6
+         ],
+         [
+          6,
+          103.5
+         ],
+         [
+          9,
+          102
+         ],
+         [
+          12,
+          105.8
+         ],
+         [
+          15,
+          104.9
+         ],
+         [
+          24,
+          112
+         ]
+        ],
+        "n": 25,
+        "seed": 831,
+        "noise": 0.4,
+        "wick": 0.45,
+        "zones": [
+         {
+          "y1": 100,
+          "y2": 105.1,
+          "from": 0,
+          "to": 6,
+          "c": "hi"
+         }
+        ],
+        "lines": [
+         {
+          "y": 105.1,
+          "from": 7,
+          "label": "Range high",
+          "c": "g"
+         },
+         {
+          "y": 100,
+          "from": 7,
+          "label": "Range low",
+          "c": "r"
+         }
+        ]
+       },
+       "cap": "The yellow box is the opening range. The price breaks above it, comes back to test it, then carries on."
+      },
+      {
+       "h": "Three ways to use it",
+       "p": [
+        "As a trigger: wait for a candle to close outside the box, then look for an entry in that direction.",
+        "As a filter: stay out while the price is inside the box.",
+        "As a stop: if you buy the break, the other side of the box, or the middle, shows where the idea is wrong."
+       ]
+      },
+      {
+       "h": "When it fails",
+       "p": [
+        "Lots of breaks fail, especially when nothing has changed overnight and the box is very wide. The price comes out one side, then goes back in.",
+        "If it closes back inside the box, the break has failed. Take the small loss and leave it."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          102
+         ],
+         [
+          2,
+          104.4
+         ],
+         [
+          5,
+          100.8
+         ],
+         [
+          8,
+          103.4
+         ],
+         [
+          11,
+          106.2
+         ],
+         [
+          14,
+          103
+         ],
+         [
+          22,
+          98
+         ]
+        ],
+        "n": 23,
+        "seed": 832,
+        "noise": 0.4,
+        "wick": 0.45,
+        "zones": [
+         {
+          "y1": 100.2,
+          "y2": 105,
+          "from": 0,
+          "to": 6,
+          "c": "hi"
+         }
+        ],
+        "lines": [
+         {
+          "y": 105,
+          "from": 7,
+          "c": "g"
+         },
+         {
+          "y": 100.2,
+          "from": 7,
+          "c": "r"
+         }
+        ],
+        "notes": [
+         {
+          "i": 11,
+          "at": "high",
+          "text": "Failed break",
+          "c": "r"
+         }
+        ]
+       },
+       "cap": "The box is the opening range. Out of the top, straight back in, then out of the bottom."
+      }
+     ],
+     "steps": [
+      "Choose one length, like 15 minutes, and keep it.",
+      "Mark the high and low when the time is up.",
+      "Do nothing while the price is inside.",
+      "Wait for a close outside, then look for your entry."
+     ],
+     "mistake": "Trading inside the first few minutes because it's moving fast. Fast isn't the same as clear.",
+     "words": [
+      [
+       "Opening range",
+       "The high and low of the first minutes after the open."
+      ],
+      [
+       "The open",
+       "When the main session starts. 9:30am New York time for US stocks."
+      ],
+      [
+       "Failed break",
+       "The price leaves the range, then closes back inside it."
+      ]
+     ],
+     "points": [
+      "Let the first few minutes draw the box for you.",
+      "Inside the box, wait. Outside, look for an entry.",
+      "A close back inside means the break failed."
+     ],
+     "quiz": [
+      {
+       "q": "What's the opening range?",
+       "a": [
+        "The high and low of the first minutes after the open",
+        "The whole day's high and low",
+        "The gap between buy and sell"
+       ],
+       "c": 0
+      },
+      {
+       "q": "The price is inside the opening range. What do you do?",
+       "a": [
+        "Wait",
+        "Buy",
+        "Sell"
+       ],
+       "c": 0
+      },
+      {
+       "q": "The price breaks out, then closes back inside. That's…",
+       "a": [
+        "a failed break",
+        "a stronger signal",
+        "a new opening range"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "candle",
+      "task": "Tap the first candle that closed above the opening range.",
+      "answer": [
+       10
+      ],
+      "hint": "A wick above the line doesn't count. Look for the first body that finishes above it.",
+      "explain": "The yellow box is the opening range. The earlier candle only poked above with its wick. This one closed above, so it's the first real break.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         102
+        ],
+        [
+         2,
+         104
+        ],
+        [
+         4,
+         101
+        ],
+        [
+         6,
+         103
+        ],
+        [
+         8,
+         104.2
+        ],
+        [
+         9,
+         104
+        ],
+        [
+         10,
+         106.4
+        ],
+        [
+         18,
+         111
+        ]
+       ],
+       "n": 19,
+       "seed": 833,
+       "noise": 0.25,
+       "wick": 0.45,
+       "set": {
+        "8": [
+         103.6,
+         106,
+         103.4,
+         104.2
+        ],
+        "9": [
+         104.2,
+         104.7,
+         103.5,
+         104
+        ],
+        "10": [
+         104,
+         106.8,
+         103.8,
+         106.4
+        ]
+       },
+       "zones": [
+        {
+         "y1": 100.4,
+         "y2": 105,
+         "from": 0,
+         "to": 6,
+         "c": "hi"
+        }
+       ],
+       "lines": [
+        {
+         "y": 105,
+         "from": 7,
+         "c": "k"
+        }
+       ]
+      }
+     },
+     "try": [
+      "/new-york-open-uk-time",
+      "Check the New York open in UK time"
+     ],
+     "drills": [
+      {
+       "type": "choice",
+       "task": "The 15-minute range is 20,100 to 20,160. The price is 20,130. What does the plan say?",
+       "options": [
+        "Buy, it's in the middle",
+        "Wait for a close outside",
+        "Sell, it's in the middle"
+       ],
+       "answer": 1,
+       "hint": "Is 20,130 inside or outside?",
+       "explain": "20,130 is inside the box. Until a candle closes above 20,160 or below 20,100, there's nothing to do."
+      }
+     ]
+    },
+    {
+     "id": "trend-days-and-range-days",
+     "title": "Trend days and range days",
+     "idea": "Some days the price goes one way and hardly looks back. Most days it goes back and forth. Working out which one you're in tells you which trades to take.",
+     "picture": "A trend day is a motorway. A range day is a roundabout. You'd get lost using motorway rules on a roundabout.",
+     "why": "Good traders lose money when they use the right setup on the wrong kind of day. Buying dips works well on a trend day and badly on a range day.",
+     "sections": [
+      {
+       "h": "What each one looks like",
+       "p": [
+        "On a trend day, the pullbacks are small and the price stays on one side of VWAP. On a range day, the price keeps crossing the middle and turning around at the edges."
+       ],
+       "chart": {
+        "type": "panels",
+        "h": 270,
+        "panels": [
+         {
+          "keys": [
+           [
+            0,
+            100
+           ],
+           [
+            4,
+            102.5
+           ],
+           [
+            6,
+            101.8
+           ],
+           [
+            11,
+            106
+           ],
+           [
+            13,
+            105
+           ],
+           [
+            19,
+            110
+           ],
+           [
+            21,
+            109.2
+           ],
+           [
+            25,
+            112
+           ]
+          ],
+          "n": 26,
+          "seed": 841,
+          "noise": 0.3,
+          "wick": 0.45,
+          "title": "Trend day"
+         },
+         {
+          "keys": [
+           [
+            0,
+            104
+           ],
+           [
+            4,
+            108
+           ],
+           [
+            9,
+            101
+           ],
+           [
+            14,
+            107.6
+           ],
+           [
+            19,
+            101.2
+           ],
+           [
+            25,
+            106
+           ]
+          ],
+          "n": 26,
+          "seed": 842,
+          "noise": 0.3,
+          "wick": 0.45,
+          "title": "Range day",
+          "lines": [
+           {
+            "y": 108.6,
+            "from": 0,
+            "c": "r"
+           },
+           {
+            "y": 100.4,
+            "from": 0,
+            "c": "g"
+           }
+          ]
+         }
+        ]
+       },
+       "cap": "Left: small dips, steady climb. Right: turned back at both edges."
+      },
+      {
+       "h": "The clues",
+       "p": [
+        "You can't know at the open, but the clues build up over the first hour or so."
+       ],
+       "table": {
+        "head": [
+         "Clue",
+         "Trend day",
+         "Range day"
+        ],
+        "rows": [
+         [
+          "Opening range break",
+          "Holds",
+          "Fails and goes back in"
+         ],
+         [
+          "Pullbacks",
+          "Small and quick",
+          "Deep, back to the middle"
+         ],
+         [
+          "VWAP",
+          "Stays on one side",
+          "Crosses it again and again"
+         ],
+         [
+          "Yesterday's range",
+          "Price leaves it",
+          "Price stays inside it"
+         ],
+         [
+          "News",
+          "Often a real surprise",
+          "Often a quiet calendar"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "What to do on each",
+       "p": [
+        "On a trend day, buy the small pullbacks (or sell the small rallies) and give winners room. Don't try to pick the top.",
+        "On a range day, trade from the edges towards the middle, take profit quickly, and leave the middle alone.",
+        "Can't tell? That's an answer too. Trade smaller, or not at all."
+       ]
+      }
+     ],
+     "steps": [
+      "Mark yesterday's levels and the opening range.",
+      "After the first hour, count the clues in the table.",
+      "Pick one set of rules: trend or range.",
+      "If you're wrong twice, stop and look again."
+     ],
+     "mistake": "Selling again and again on a trend day because the price \"has to come down\". It doesn't have to.",
+     "words": [
+      [
+       "Trend day",
+       "A day that moves mostly one way and closes near its high or low."
+      ],
+      [
+       "Range day",
+       "A day that moves back and forth between two levels."
+      ],
+      [
+       "Choppy",
+       "Messy, with no clear direction. A good time to do nothing."
+      ]
+     ],
+     "points": [
+      "The kind of day decides which setup fits.",
+      "Trend day: trade with it. Range day: trade the edges.",
+      "If you can't tell, trade smaller or wait."
+     ],
+     "quiz": [
+      {
+       "q": "Which is a sign of a trend day?",
+       "a": [
+        "Small pullbacks, and the price stays on one side of VWAP",
+        "The price keeps crossing the middle",
+        "Every break fails"
+       ],
+       "c": 0
+      },
+      {
+       "q": "On a range day, where are the best trades?",
+       "a": [
+        "At the edges",
+        "In the middle",
+        "Outside the range"
+       ],
+       "c": 0
+      },
+      {
+       "q": "You can't tell which kind of day it is. What's sensible?",
+       "a": [
+        "Trade smaller or wait",
+        "Trade bigger to make up for it",
+        "Take every signal"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "What kind of day is this?",
+      "options": [
+       "Trend day",
+       "Range day"
+      ],
+      "answer": 0,
+      "hint": "How deep are the pullbacks?",
+      "explain": "Lower and lower, with only small bounces. A trend day, down.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         112
+        ],
+        [
+         5,
+         109
+        ],
+        [
+         7,
+         109.8
+        ],
+        [
+         13,
+         104.6
+        ],
+        [
+         15,
+         105.4
+        ],
+        [
+         22,
+         99.5
+        ],
+        [
+         25,
+         99
+        ]
+       ],
+       "n": 26,
+       "seed": 843,
+       "noise": 0.3,
+       "wick": 0.45
+      }
+     },
+     "try": [
+      "/replay",
+      "Replay a day and decide which kind it is"
+     ],
+     "drills": [
+      {
+       "type": "choice",
+       "task": "What kind of day is this?",
+       "options": [
+        "Trend day",
+        "Range day"
+       ],
+       "answer": 1,
+       "hint": "Where does it keep turning around?",
+       "explain": "Two highs in the same area and two lows in the same area. A range day.",
+       "chart": {
+        "keys": [
+         [
+          0,
+          103
+         ],
+         [
+          4,
+          100.6
+         ],
+         [
+          9,
+          107
+         ],
+         [
+          14,
+          100.9
+         ],
+         [
+          19,
+          106.8
+         ],
+         [
+          25,
+          102.5
+         ]
+        ],
+        "n": 26,
+        "seed": 844,
+        "noise": 0.3,
+        "wick": 0.45
+       }
+      },
+      {
+       "type": "choice",
+       "task": "It's a clear trend day up. Which trade fits?",
+       "options": [
+        "Sell the new high",
+        "Buy a small pullback",
+        "Sell because it's gone up a lot"
+       ],
+       "answer": 1,
+       "hint": "With the motorway, not against it.",
+       "explain": "On a trend day you go with the move. A small pullback gives you a better price and a place for your stop."
+      }
+     ]
+    },
+    {
+     "id": "price-gaps",
+     "title": "Gaps",
+     "idea": "A gap is an empty space on the chart where the price jumped without trading in between. It happens when news arrives while the market is closed.",
+     "picture": "You leave a film to get a drink, and when you're back the story has jumped ahead. You missed a bit, and so did the chart.",
+     "why": "Gaps set the mood for the day. They're also why a stop loss can't always save you at the exact price you chose.",
+     "sections": [
+      {
+       "h": "What a gap looks like",
+       "p": [
+        "A market closes at 100. Good news comes out overnight, and the next morning the first trade is at 105. Nobody traded at 101, 102, 103 or 104.",
+        "You'll see gaps most on stocks. On futures, look at the start of the week and at the 9:30am New York open compared with yesterday's 4pm close."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          97
+         ],
+         [
+          6,
+          99
+         ],
+         [
+          11,
+          100
+         ],
+         [
+          12,
+          105.6
+         ],
+         [
+          16,
+          107
+         ],
+         [
+          23,
+          110
+         ]
+        ],
+        "n": 24,
+        "seed": 851,
+        "noise": 0.3,
+        "wick": 0.45,
+        "set": {
+         "12": [
+          105,
+          106.2,
+          104.7,
+          105.6
+         ]
+        },
+        "zones": [
+         {
+          "y1": 100.4,
+          "y2": 104.6,
+          "from": 11,
+          "to": 18,
+          "c": "hi",
+          "label": "Gap",
+          "lx": 14
+         }
+        ]
+       },
+       "cap": "No candles in the shaded space. That's the gap."
+      },
+      {
+       "h": "Fill or go",
+       "p": [
+        "Sometimes the price comes back to cover the empty space. That's called filling the gap. Sometimes it keeps going and never looks back.",
+        "You'll hear that all gaps fill. Many do in the end, but \"in the end\" can mean months. It isn't a reason to trade on its own."
+       ],
+       "chart": {
+        "type": "panels",
+        "h": 250,
+        "panels": [
+         {
+          "keys": [
+           [
+            0,
+            99
+           ],
+           [
+            6,
+            100
+           ],
+           [
+            7,
+            105
+           ],
+           [
+            9,
+            105.8
+           ],
+           [
+            17,
+            100.3
+           ]
+          ],
+          "n": 18,
+          "seed": 852,
+          "noise": 0.3,
+          "wick": 0.45,
+          "set": {
+           "7": [
+            104.6,
+            105.6,
+            104.3,
+            105
+           ]
+          },
+          "lines": [
+           {
+            "y": 100,
+            "from": 6,
+            "c": "k"
+           }
+          ],
+          "title": "Gap fills"
+         },
+         {
+          "keys": [
+           [
+            0,
+            99
+           ],
+           [
+            6,
+            100
+           ],
+           [
+            7,
+            105
+           ],
+           [
+            10,
+            104.2
+           ],
+           [
+            17,
+            109
+           ]
+          ],
+          "n": 18,
+          "seed": 853,
+          "noise": 0.3,
+          "wick": 0.45,
+          "set": {
+           "7": [
+            104.6,
+            105.6,
+            104.3,
+            105
+           ]
+          },
+          "lines": [
+           {
+            "y": 100,
+            "from": 6,
+            "c": "k"
+           }
+          ],
+          "title": "Gap and go"
+         }
+        ]
+       },
+       "cap": "Dashed line: yesterday's close."
+      },
+      {
+       "h": "Gaps and your stop loss",
+       "p": [
+        "A stop loss is an order to get out at the next price available. If the price jumps over it, the next price could be a lot worse."
+       ],
+       "example": [
+        "You buy at £100 with a stop at £98, and hold overnight.",
+        "Bad news. The market opens at £94.",
+        "You're out at about £94. You lost £6, not £2."
+       ],
+       "after": "That's three times the loss you planned. It's the main reason many day traders close everything before the market does."
+      },
+      {
+       "h": "Not the same as a fair value gap",
+       "p": [
+        "They sound alike. A fair value gap is a space left by one fast candle while the market is open. The gap in this lesson is a real jump between one session and the next."
+       ]
+      }
+     ],
+     "steps": [
+      "Compare today's open with yesterday's close.",
+      "Mark the gap as a zone.",
+      "See if the opening range holds above or below it.",
+      "If you hold overnight, size for a gap going against you."
+     ],
+     "mistake": "Shorting every gap up because \"gaps always fill\". Strong ones can run all day.",
+     "words": [
+      [
+       "Gap",
+       "A jump between one session's close and the next one's open."
+      ],
+      [
+       "Filling the gap",
+       "When the price returns to cover the empty space."
+      ],
+      [
+       "Overnight risk",
+       "The chance that news moves the price while you can't get out."
+      ]
+     ],
+     "points": [
+      "A gap is a jump with no trades in between.",
+      "Some fill and some run, so wait for a reason.",
+      "A stop loss can't protect you from a jump."
+     ],
+     "quiz": [
+      {
+       "q": "What causes most gaps?",
+       "a": [
+        "News while the market is closed",
+        "Too many indicators",
+        "A broken chart"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Your stop is at £98 and the market opens at £94. You get out at…",
+       "a": [
+        "about £94",
+        "exactly £98",
+        "£100"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Do all gaps fill quickly?",
+       "a": [
+        "No, some take months or never do",
+        "Yes, the same day",
+        "Only on Mondays"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "level",
+      "task": "The market gapped up. Tap the price it has to reach to fill the gap completely.",
+      "answer": [
+       99.2,
+       100.6
+      ],
+      "hint": "Look at where the price closed just before the jump.",
+      "explain": "The gap is full once the price is back at the last close before the jump, around 100.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         97
+        ],
+        [
+         5,
+         98.6
+        ],
+        [
+         9,
+         100
+        ],
+        [
+         10,
+         106
+        ],
+        [
+         13,
+         107
+        ],
+        [
+         18,
+         104.5
+        ]
+       ],
+       "n": 19,
+       "seed": 854,
+       "noise": 0.25,
+       "wick": 0.3,
+       "set": {
+        "9": [
+         99.3,
+         100.1,
+         99.1,
+         99.9
+        ],
+        "10": [
+         105.4,
+         106.5,
+         105.1,
+         106
+        ]
+       }
+      }
+     },
+     "try": [
+      "/calendar",
+      "See which news is coming before you hold overnight"
+     ],
+     "drills": [
+      {
+       "type": "choice",
+       "task": "You hold 10 shares overnight with a £2 stop. The price opens £5 against you. Roughly what do you lose?",
+       "options": [
+        "£20",
+        "£50",
+        "£100"
+       ],
+       "answer": 1,
+       "hint": "Your stop fills at the next price available.",
+       "explain": "10 × £5 = £50. You planned to lose £20, but the price jumped over your stop."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "news-and-economy",
    "title": "News and the economy",
    "blurb": "What moves whole markets, and how to handle it.",
@@ -17929,6 +19946,1602 @@
        "answer": 0,
        "explain": "High leverage turns small moves into liquidations. Size by your stop and your risk per trade instead.",
        "hint": "Remember liquidation."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "setups",
+   "title": "Four setups, step by step",
+   "blurb": "Everything so far, turned into trades with clear rules. Pick one.",
+   "lessons": [
+    {
+     "id": "what-makes-a-setup",
+     "title": "What makes a setup",
+     "idea": "A setup is a trade you can describe before it happens: what you need to see, where you get in, where you're wrong, and where you get out.",
+     "picture": "It's a recipe. The same ingredients in the same order, so when dinner goes wrong you can work out why.",
+     "why": "You now know plenty of ideas. Using all of them at once is how beginners get stuck. One written setup is something you can practise, test and improve.",
+     "sections": [
+      {
+       "h": "The five parts",
+       "p": [
+        "Every setup in this level fills in the same five lines. If you can't fill one in, you don't have a trade yet."
+       ],
+       "table": {
+        "head": [
+         "Part",
+         "The question it answers"
+        ],
+        "rows": [
+         [
+          "Market",
+          "Is it trending or ranging? Which way?"
+         ],
+         [
+          "Place",
+          "Which level or zone am I waiting for?"
+         ],
+         [
+          "Trigger",
+          "What has to happen there before I enter?"
+         ],
+         [
+          "Stop",
+          "Which price proves me wrong?"
+         ],
+         [
+          "Target",
+          "Where will I take profit, and is it worth the risk?"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "On a chart",
+       "p": [
+        "Here are all five on one trade. The market is going up. The place is old resistance. The trigger is a green candle closing off it. The stop goes under the low, and the target is the last high or beyond."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          97
+         ],
+         [
+          5,
+          103
+         ],
+         [
+          8,
+          101
+         ],
+         [
+          12,
+          107.5
+         ],
+         [
+          17,
+          103.2
+         ],
+         [
+          18,
+          104.4
+         ],
+         [
+          27,
+          111
+         ]
+        ],
+        "n": 28,
+        "seed": 861,
+        "noise": 0.3,
+        "wick": 0.45,
+        "zones": [
+         {
+          "y1": 102.4,
+          "y2": 103.6,
+          "from": 4,
+          "to": 19,
+          "c": "hi",
+          "label": "Place",
+          "lx": 12.6
+         }
+        ],
+        "lines": [
+         {
+          "y": 104.5,
+          "from": 18,
+          "label": "Entry",
+          "c": "k"
+         },
+         {
+          "y": 101.8,
+          "from": 16,
+          "label": "Stop",
+          "c": "r"
+         },
+         {
+          "y": 110,
+          "from": 18,
+          "label": "Target",
+          "c": "g"
+         }
+        ],
+        "notes": [
+         {
+          "i": 8,
+          "at": "low",
+          "text": "Market: up",
+          "c": "g"
+         }
+        ]
+       },
+       "cap": "Risk about 2.7 to make about 5.5. Roughly 1:2."
+      },
+      {
+       "h": "Yes or no, not maybe",
+       "p": [
+        "Write each part so a friend could check it. \"The price looks strong\" can't be checked. \"A 5-minute candle closed above yesterday's high\" can."
+       ],
+       "example": [
+        "Vague: buy when it bounces nicely.",
+        "Clear: buy when a 15-minute candle closes back above support after touching it."
+       ]
+      },
+      {
+       "h": "Pick one",
+       "p": [
+        "The next four lessons each teach one setup. Read them all, then choose one and leave the other three alone for a while. The best choice is the one you can spot easily, that happens at a time you're free."
+       ]
+      }
+     ],
+     "steps": [
+      "Write the five parts on paper.",
+      "Make each one a clear yes or no.",
+      "Find 20 old examples on your charts.",
+      "Only then try it on a practice account."
+     ],
+     "mistake": "Adding a new rule after every losing trade. Good setups lose too.",
+     "words": [
+      [
+       "Setup",
+       "A trade with written rules for entry, stop and target."
+      ],
+      [
+       "Trigger",
+       "The exact thing that tells you to enter."
+      ],
+      [
+       "Invalidation",
+       "The price that proves your idea wrong. It's where the stop goes."
+      ]
+     ],
+     "points": [
+      "Market, place, trigger, stop, target.",
+      "If a friend can't check it, it isn't a rule.",
+      "One setup, done well, is enough."
+     ],
+     "quiz": [
+      {
+       "q": "Which of these is a clear rule?",
+       "a": [
+        "A 15-minute candle closes above the level",
+        "The chart looks strong",
+        "It feels ready to move"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What does the stop answer?",
+       "a": [
+        "Which price proves me wrong?",
+        "How much do I want to make?",
+        "What time is it?"
+       ],
+       "c": 0
+      },
+      {
+       "q": "How many setups should a beginner start with?",
+       "a": [
+        "One",
+        "Four",
+        "As many as possible"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "You have a market direction, a level, a trigger and a target. What's missing?",
+      "options": [
+       "An indicator",
+       "A stop",
+       "A second opinion"
+      ],
+      "answer": 1,
+      "hint": "Market, place, trigger, …, target.",
+      "explain": "Without a stop you don't know your risk, so you can't work out your size."
+     },
+     "try": [
+      "/plan",
+      "Write your setup into the trading plan builder"
+     ],
+     "drills": [
+      {
+       "type": "choice",
+       "task": "Which one is a trigger?",
+       "options": [
+        "The trend is up",
+        "A candle closes back above support",
+        "My target is the last high"
+       ],
+       "answer": 1,
+       "hint": "Which one tells you when?",
+       "explain": "The first is the market and the third is the target. Only the second tells you the exact moment to act."
+      }
+     ]
+    },
+    {
+     "id": "setup-trend-pullback",
+     "title": "Setup 1: the trend pullback",
+     "idea": "In an uptrend, wait for the price to dip back to a level, show you it's turning up again, and then buy. In a downtrend, do the opposite.",
+     "picture": "You missed the bus, but it stops again at the next corner. Walk there and wait, instead of running after it.",
+     "why": "It's the best first setup for most people. The trend is on your side, and the dip gives you a cheap place to be wrong.",
+     "sections": [
+      {
+       "h": "The recipe",
+       "p": [],
+       "table": {
+        "head": [
+         "Part",
+         "Rule for a buy"
+        ],
+        "rows": [
+         [
+          "Market",
+          "Higher highs and higher lows on the bigger chart"
+         ],
+         [
+          "Place",
+          "Old resistance, a moving average, or the 50% to 62% area of the last move up"
+         ],
+         [
+          "Trigger",
+          "A candle closes up off that area"
+         ],
+         [
+          "Stop",
+          "Just under the low of the dip"
+         ],
+         [
+          "Target",
+          "The last high first, then beyond it"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "What it looks like",
+       "p": [
+        "The price climbs, then falls back to a level that used to be resistance. Sellers run out, a green candle closes, and that's the entry."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          97
+         ],
+         [
+          6,
+          103
+         ],
+         [
+          9,
+          100.6
+         ],
+         [
+          15,
+          108
+         ],
+         [
+          20,
+          103.3
+         ],
+         [
+          21,
+          104.8
+         ],
+         [
+          30,
+          112
+         ]
+        ],
+        "n": 31,
+        "seed": 871,
+        "noise": 0.3,
+        "wick": 0.45,
+        "zones": [
+         {
+          "y1": 102.5,
+          "y2": 103.7,
+          "from": 5,
+          "to": 22,
+          "c": "hi",
+          "label": "Old high",
+          "lx": 13.4
+         }
+        ],
+        "lines": [
+         {
+          "y": 104.9,
+          "from": 21,
+          "label": "Entry",
+          "c": "k"
+         },
+         {
+          "y": 102,
+          "from": 19,
+          "label": "Stop",
+          "c": "r"
+         },
+         {
+          "y": 108.4,
+          "from": 15,
+          "label": "Last high",
+          "c": "g"
+         }
+        ]
+       },
+       "cap": "The stop is under the dip. If the price goes there, the higher low is broken and the idea is wrong."
+      },
+      {
+       "h": "When to skip it",
+       "p": [
+        "Skip it if the dip is a crash rather than a drift. Big red candles aren't a pullback, they're sellers taking over.",
+        "Skip it if the last high is too close to give you a decent reward. And skip it if the trend is already on its fourth or fifth leg, because trends get tired."
+       ],
+       "chart": {
+        "type": "panels",
+        "h": 250,
+        "panels": [
+         {
+          "keys": [
+           [
+            0,
+            100
+           ],
+           [
+            7,
+            107
+           ],
+           [
+            14,
+            103.8
+           ],
+           [
+            16,
+            105
+           ]
+          ],
+          "n": 17,
+          "seed": 872,
+          "noise": 0.25,
+          "wick": 0.45,
+          "title": "Healthy: a slow drift"
+         },
+         {
+          "keys": [
+           [
+            0,
+            100
+           ],
+           [
+            7,
+            107
+           ],
+           [
+            9,
+            104
+           ],
+           [
+            11,
+            100.4
+           ],
+           [
+            14,
+            98
+           ],
+           [
+            16,
+            98.6
+           ]
+          ],
+          "n": 17,
+          "seed": 873,
+          "noise": 0.25,
+          "wick": 0.45,
+          "title": "Skip: a crash"
+         }
+        ]
+       },
+       "cap": "The left one is resting. The right one has already broken the last low."
+      }
+     ],
+     "steps": [
+      "Check the bigger chart is trending.",
+      "Mark the area you want the price to come back to.",
+      "Wait. Most of this setup is waiting.",
+      "Enter when a candle closes in your direction.",
+      "Stop under the dip, first target at the last high."
+     ],
+     "mistake": "Buying the dip while it's still falling, because it looks cheap. Let it turn first.",
+     "words": [
+      [
+       "Pullback",
+       "A small move against the trend before it carries on."
+      ],
+      [
+       "Higher low",
+       "A dip that stops above the last dip."
+      ],
+      [
+       "Leg",
+       "One push of a trend between pullbacks."
+      ]
+     ],
+     "points": [
+      "Trend first, then the dip, then the trigger.",
+      "The stop goes under the low of the dip.",
+      "A crash isn't a pullback."
+     ],
+     "quiz": [
+      {
+       "q": "In an uptrend, where does the stop go?",
+       "a": [
+        "Just under the low of the dip",
+        "At the last high",
+        "Halfway to the target"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What are you waiting for once the price reaches your area?",
+       "a": [
+        "A candle closing back in the trend's direction",
+        "A bigger drop",
+        "The news"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Big red candles smash through the last low. That's…",
+       "a": [
+        "not a pullback, so skip it",
+        "a better price",
+        "a perfect entry"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "level",
+      "task": "You buy after this dip. Tap a sensible place for your stop.",
+      "answer": [
+       100.6,
+       102.9
+      ],
+      "hint": "Which price would prove the dip isn't holding?",
+      "explain": "Just under the low of the dip. If the price gets there, the higher low is gone.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         96
+        ],
+        [
+         5,
+         102.6
+        ],
+        [
+         8,
+         100
+        ],
+        [
+         14,
+         108
+        ],
+        [
+         19,
+         103.4
+        ],
+        [
+         20,
+         104.8
+        ],
+        [
+         21,
+         105.4
+        ]
+       ],
+       "n": 24,
+       "seed": 874,
+       "noise": 0.25,
+       "wick": 0.3,
+       "notes": [
+        {
+         "i": 21,
+         "at": "high",
+         "text": "Entry",
+         "c": "k"
+        }
+       ]
+      }
+     },
+     "try": [
+      "/replay",
+      "Find five pullbacks in the replay simulator"
+     ],
+     "drills": [
+      {
+       "type": "choice",
+       "task": "The trend is up. Is this a pullback to buy?",
+       "options": [
+        "Yes, it's cheaper now",
+        "No, it's broken the last low"
+       ],
+       "answer": 1,
+       "hint": "Look at the last dip before the drop.",
+       "explain": "It fell straight through the last low. The uptrend is in doubt, so there's no pullback to buy.",
+       "chart": {
+        "keys": [
+         [
+          0,
+          98
+         ],
+         [
+          5,
+          104
+         ],
+         [
+          8,
+          102
+         ],
+         [
+          13,
+          109
+         ],
+         [
+          16,
+          103
+         ],
+         [
+          19,
+          98.5
+         ]
+        ],
+        "n": 20,
+        "seed": 875,
+        "noise": 0.3,
+        "wick": 0.45
+       }
+      }
+     ]
+    },
+    {
+     "id": "setup-break-and-retest",
+     "title": "Setup 2: break and retest",
+     "idea": "The price breaks through a level, comes back to touch it from the other side, and then carries on. You get in on the touch, not on the break.",
+     "picture": "Someone kicks a door open, then checks it's really open before they walk through.",
+     "why": "Buying the first break is exciting, and it's also where the fakeouts are. Waiting for the retest cuts out a lot of them and gives you a closer stop.",
+     "sections": [
+      {
+       "h": "The recipe",
+       "p": [],
+       "table": {
+        "head": [
+         "Part",
+         "Rule for a buy"
+        ],
+        "rows": [
+         [
+          "Market",
+          "Going up, or sitting under a level it has tested before"
+         ],
+         [
+          "Place",
+          "A clear resistance that has just been broken with a close"
+         ],
+         [
+          "Trigger",
+          "The price comes back, touches it, and closes up off it"
+         ],
+         [
+          "Stop",
+          "Under the retest low, back inside the old range"
+         ],
+         [
+          "Target",
+          "The next level up, or the height of the old range added on top"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "What it looks like",
+       "p": [
+        "Resistance holds twice. On the third try the price closes above it. It drifts back, the old resistance holds as support, and it goes again."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          101
+         ],
+         [
+          4,
+          104.8
+         ],
+         [
+          8,
+          101.4
+         ],
+         [
+          12,
+          104.7
+         ],
+         [
+          15,
+          102.2
+         ],
+         [
+          18,
+          107
+         ],
+         [
+          22,
+          105.3
+         ],
+         [
+          23,
+          106.3
+         ],
+         [
+          31,
+          112
+         ]
+        ],
+        "n": 32,
+        "seed": 881,
+        "noise": 0.25,
+        "wick": 0.35,
+        "lines": [
+         {
+          "y": 105.1,
+          "from": 0,
+          "label": "Level",
+          "c": "k"
+         },
+         {
+          "y": 103.7,
+          "from": 25,
+          "label": "Stop",
+          "c": "r"
+         }
+        ],
+        "notes": [
+         {
+          "i": 18,
+          "at": "high",
+          "text": "Break",
+          "c": "g"
+         },
+         {
+          "i": 22,
+          "at": "low",
+          "text": "Retest",
+          "c": "k"
+         }
+        ]
+       },
+       "cap": "Old resistance becomes new support."
+      },
+      {
+       "h": "The trade-off",
+       "p": [
+        "Sometimes the price never comes back, and you miss it. That's the cost of this setup, and it's a fair one. Missing a trade costs nothing.",
+        "Compare the two entries on the same move."
+       ],
+       "table": {
+        "head": [
+         "",
+         "Buy the break",
+         "Buy the retest"
+        ],
+        "rows": [
+         [
+          "Entry",
+          "107",
+          "106"
+         ],
+         [
+          "Stop",
+          "103.7",
+          "103.7"
+         ],
+         [
+          "Risk",
+          "3.3",
+          "2.3"
+         ],
+         [
+          "Reward to 112",
+          "5",
+          "6"
+         ],
+         [
+          "Risk to reward",
+          "About 1:1.5",
+          "About 1:2.6"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "When the retest fails",
+       "p": [
+        "If a candle closes back on the wrong side of the level, the break has failed. Get out or don't get in. Don't wait for it to change its mind."
+       ]
+      }
+     ],
+     "steps": [
+      "Mark a level that's been touched at least twice.",
+      "Wait for a candle to close beyond it.",
+      "Set an alert at the level and leave the chart.",
+      "Enter when it holds. Leave it if it closes back inside."
+     ],
+     "mistake": "Chasing the break because you're scared of missing out, then getting stopped out by the normal retest.",
+     "words": [
+      [
+       "Break",
+       "A candle closing beyond a level."
+      ],
+      [
+       "Retest",
+       "The price coming back to touch a level it just broke."
+      ],
+      [
+       "Flip",
+       "When old resistance becomes support, or the other way round."
+      ]
+     ],
+     "points": [
+      "Wait for the close, then the return, then the hold.",
+      "You'll miss some. That's fine.",
+      "A close back inside means it failed."
+     ],
+     "quiz": [
+      {
+       "q": "Where do you enter in this setup?",
+       "a": [
+        "On the return to the broken level",
+        "On the first break",
+        "At the target"
+       ],
+       "c": 0
+      },
+      {
+       "q": "The price breaks out and never comes back. You…",
+       "a": [
+        "miss it, and that's fine",
+        "chase it",
+        "double your size next time"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Old resistance holds the price up after a break. It's now…",
+       "a": [
+        "support",
+        "still resistance",
+        "meaningless"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "candle",
+      "task": "Tap the candle that retested the broken level.",
+      "answer": [
+       15
+      ],
+      "hint": "After the break, which candle's wick comes back down to the line?",
+      "explain": "The price broke above, drifted back, touched the old resistance from above and held. That's the retest.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         100
+        ],
+        [
+         4,
+         103.6
+        ],
+        [
+         7,
+         101
+        ],
+        [
+         11,
+         106.6
+        ],
+        [
+         15,
+         105
+        ],
+        [
+         23,
+         111
+        ]
+       ],
+       "n": 24,
+       "seed": 882,
+       "noise": 0.15,
+       "wick": 0.25,
+       "set": {
+        "13": [
+         106.3,
+         106.6,
+         105.7,
+         105.9
+        ],
+        "14": [
+         105.9,
+         106.1,
+         105.3,
+         105.5
+        ],
+        "15": [
+         105.5,
+         105.7,
+         104.1,
+         105.3
+        ],
+        "16": [
+         105.3,
+         106.4,
+         105.2,
+         106.2
+        ]
+       },
+       "lines": [
+        {
+         "y": 104.2,
+         "from": 0,
+         "label": "Level",
+         "c": "k"
+        }
+       ]
+      }
+     },
+     "try": [
+      "/replay",
+      "Practise waiting for the retest in the replay simulator"
+     ],
+     "drills": [
+      {
+       "type": "choice",
+       "task": "The price came back to the level. What now?",
+       "options": [
+        "Buy, it's the retest",
+        "Stay out, it closed back below",
+        "Buy more"
+       ],
+       "answer": 1,
+       "hint": "Which side of the line is it closing on?",
+       "explain": "It closed back under the level and kept falling. The break failed.",
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          4,
+          103.6
+         ],
+         [
+          7,
+          101
+         ],
+         [
+          11,
+          106.2
+         ],
+         [
+          14,
+          104.2
+         ],
+         [
+          19,
+          99.5
+         ]
+        ],
+        "n": 20,
+        "seed": 883,
+        "noise": 0.2,
+        "wick": 0.3,
+        "lines": [
+         {
+          "y": 104.6,
+          "from": 0,
+          "label": "Level",
+          "c": "k"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "setup-range-trade",
+     "title": "Setup 3: the range trade",
+     "idea": "When the price keeps bouncing between two levels, buy near the bottom and sell near the top. In the middle, do nothing.",
+     "picture": "It's a tennis match. You stand at the ends of the court, not at the net in the middle.",
+     "why": "Markets spend a lot of time going sideways. This gives you something sensible to do then, and the edges tell you clearly when you're wrong.",
+     "sections": [
+      {
+       "h": "The recipe",
+       "p": [],
+       "table": {
+        "head": [
+         "Part",
+         "Rule for a buy at the bottom"
+        ],
+        "rows": [
+         [
+          "Market",
+          "Sideways, with at least two touches on each side"
+         ],
+         [
+          "Place",
+          "The bottom of the range"
+         ],
+         [
+          "Trigger",
+          "A wick below or into support, then a close back up inside"
+         ],
+         [
+          "Stop",
+          "Just outside the range"
+         ],
+         [
+          "Target",
+          "The middle first, then the other side"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "What it looks like",
+       "p": [
+        "Two touches at the top and two at the bottom make the range. The third touch of the bottom is the trade."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          105
+         ],
+         [
+          4,
+          109
+         ],
+         [
+          9,
+          101
+         ],
+         [
+          14,
+          108.8
+         ],
+         [
+          19,
+          101.2
+         ],
+         [
+          21,
+          102.8
+         ],
+         [
+          29,
+          108.6
+         ]
+        ],
+        "n": 30,
+        "seed": 891,
+        "noise": 0.3,
+        "wick": 0.45,
+        "lines": [
+         {
+          "y": 109.6,
+          "from": 0,
+          "label": "Top",
+          "c": "r"
+         },
+         {
+          "y": 100.4,
+          "from": 0,
+          "label": "Bottom",
+          "c": "g"
+         },
+         {
+          "y": 105,
+          "from": 20,
+          "label": "Middle",
+          "c": "k"
+         }
+        ],
+        "notes": [
+         {
+          "i": 21,
+          "at": "high",
+          "text": "Buy",
+          "c": "g",
+          "arrow": false
+         }
+        ]
+       },
+       "cap": "First target in the middle, second near the top. The stop goes just under the bottom line."
+      },
+      {
+       "h": "Why the middle is a trap",
+       "p": [
+        "In the middle, your stop and your target are about the same distance away. You're risking 1 to make 1, with no level behind you."
+       ],
+       "chart": {
+        "type": "bars",
+        "h": 250,
+        "title": "Reward for every £1 risked, in the same range",
+        "bars": [
+         [
+          "Near the bottom",
+          4,
+          "g",
+          "£4"
+         ],
+         [
+          "In the middle",
+          1,
+          "r",
+          "£1"
+         ]
+        ]
+       },
+       "cap": "A range from 100 to 110, selling at 109. Buying at 101 with a stop at 99 risks 2 to make 8. Buying at 105 with a stop at 101 risks 4 to make 4."
+      },
+      {
+       "h": "Every range ends",
+       "p": [
+        "The more times a level is hit, the weaker it tends to get. After three or four touches, expect a break sooner or later.",
+        "So always use a stop just outside, and never add to a losing range trade. When it breaks for real, setup 2 takes over."
+       ]
+      }
+     ],
+     "steps": [
+      "Find two touches on each side.",
+      "Leave the middle alone.",
+      "Wait for a close back inside at the edge.",
+      "Take some profit in the middle.",
+      "When it breaks, stop trading the range."
+     ],
+     "mistake": "Buying the bottom again and again after the range has broken.",
+     "words": [
+      [
+       "Range",
+       "The price moving sideways between two levels."
+      ],
+      [
+       "Edge of the range",
+       "The top or bottom, where the good trades are."
+      ],
+      [
+       "Range break",
+       "A close outside the range that holds."
+      ]
+     ],
+     "points": [
+      "Two touches on each side make a range.",
+      "Trade the edges and ignore the middle.",
+      "Your stop just outside protects you when it ends."
+     ],
+     "quiz": [
+      {
+       "q": "Where do you buy in a range?",
+       "a": [
+        "Near the bottom",
+        "In the middle",
+        "Near the top"
+       ],
+       "c": 0
+      },
+      {
+       "q": "How do you know it's a range?",
+       "a": [
+        "At least two touches on each side",
+        "One big candle",
+        "The news says so"
+       ],
+       "c": 0
+      },
+      {
+       "q": "A candle closes outside the range and holds. You…",
+       "a": [
+        "stop trading the range",
+        "buy more inside it",
+        "move your stop further away"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "level",
+      "task": "Tap the best place to look for a buy in this range.",
+      "answer": [
+       99.6,
+       102
+      ],
+      "hint": "Where has the price turned up before?",
+      "explain": "Near the bottom, where buyers have stepped in twice. Your stop can sit just below.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         104
+        ],
+        [
+         4,
+         108.6
+        ],
+        [
+         9,
+         100.8
+        ],
+        [
+         14,
+         108.8
+        ],
+        [
+         19,
+         101
+        ],
+        [
+         24,
+         105
+        ]
+       ],
+       "n": 26,
+       "seed": 892,
+       "noise": 0.25,
+       "wick": 0.35
+      }
+     },
+     "try": [
+      "/replay",
+      "Find a range in the replay simulator"
+     ],
+     "drills": [
+      {
+       "type": "choice",
+       "task": "You're in the middle of a clear range. What's the best trade?",
+       "options": [
+        "Buy",
+        "Sell",
+        "No trade"
+       ],
+       "answer": 2,
+       "hint": "How far away are your stop and your target?",
+       "explain": "In the middle there's no level behind you and the reward is small. Wait for an edge."
+      }
+     ]
+    },
+    {
+     "id": "setup-sweep-and-reverse",
+     "title": "Setup 4: sweep and reverse",
+     "idea": "The price pokes past an obvious high or low, triggers the stop losses there, then turns around. You trade the turn, not the poke.",
+     "picture": "Someone fakes a pass to the left, everybody moves, and then they run to the right.",
+     "why": "It's the liquidity lesson turned into a trade. Done well, the reward is big for a small risk. It's also the hardest of the four, so learn it last.",
+     "sections": [
+      {
+       "h": "The recipe",
+       "p": [],
+       "table": {
+        "head": [
+         "Part",
+         "Rule for a sell"
+        ],
+        "rows": [
+         [
+          "Market",
+          "At an obvious high, like yesterday's or two equal highs"
+         ],
+         [
+          "Place",
+          "Just above that high"
+         ],
+         [
+          "Trigger",
+          "A wick above, a close back below, then a break of structure down"
+         ],
+         [
+          "Stop",
+          "Above the wick"
+         ],
+         [
+          "Target",
+          "The other side: the next obvious low"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "What it looks like",
+       "p": [
+        "Two equal highs. The third push goes above them, the candle closes back below, and then the last small low breaks. That break is the entry."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          101
+         ],
+         [
+          5,
+          106
+         ],
+         [
+          9,
+          103
+         ],
+         [
+          13,
+          106
+         ],
+         [
+          16,
+          104
+         ],
+         [
+          19,
+          105.6
+         ],
+         [
+          22,
+          103.2
+         ],
+         [
+          24,
+          104.2
+         ],
+         [
+          32,
+          97.5
+         ]
+        ],
+        "n": 33,
+        "seed": 901,
+        "noise": 0.2,
+        "wick": 0.3,
+        "set": {
+         "5": [
+          105.4,
+          106.3,
+          105.1,
+          106
+         ],
+         "13": [
+          105.4,
+          106.35,
+          105.1,
+          106
+         ],
+         "19": [
+          105.4,
+          108.4,
+          105.1,
+          105.6
+         ]
+        },
+        "lines": [
+         {
+          "y": 106.4,
+          "from": 4,
+          "label": "Equal highs",
+          "c": "k"
+         },
+         {
+          "y": 108.7,
+          "from": 19,
+          "label": "Stop",
+          "c": "r"
+         },
+         {
+          "y": 98.4,
+          "from": 22,
+          "label": "Target",
+          "c": "g"
+         }
+        ],
+        "notes": [
+         {
+          "i": 19,
+          "at": "high",
+          "text": "Sweep",
+          "c": "r"
+         },
+         {
+          "i": 22,
+          "at": "low",
+          "text": "Break",
+          "c": "r"
+         }
+        ]
+       },
+       "cap": "Sweep, close back below, break of structure. All three, in that order."
+      },
+      {
+       "h": "Don't skip the third step",
+       "p": [
+        "A wick above a high looks exactly the same as the start of a real breakout. The only difference is what comes next.",
+        "If you sell the wick straight away, you're guessing. Waiting for the break of structure costs you a few points and saves you from most of the strong breakouts."
+       ],
+       "chart": {
+        "type": "panels",
+        "h": 250,
+        "panels": [
+         {
+          "keys": [
+           [
+            0,
+            100
+           ],
+           [
+            6,
+            105
+           ],
+           [
+            9,
+            104.8
+           ],
+           [
+            11,
+            102.2
+           ],
+           [
+            17,
+            98
+           ]
+          ],
+          "n": 18,
+          "seed": 902,
+          "noise": 0.2,
+          "wick": 0.3,
+          "set": {
+           "9": [
+            104.6,
+            107,
+            104.3,
+            104.8
+           ]
+          },
+          "lines": [
+           {
+            "y": 105.5,
+            "from": 0,
+            "c": "k"
+           }
+          ],
+          "title": "Sweep: turns, then breaks down"
+         },
+         {
+          "keys": [
+           [
+            0,
+            100
+           ],
+           [
+            6,
+            105
+           ],
+           [
+            9,
+            105.2
+           ],
+           [
+            11,
+            106.6
+           ],
+           [
+            17,
+            111
+           ]
+          ],
+          "n": 18,
+          "seed": 903,
+          "noise": 0.2,
+          "wick": 0.3,
+          "set": {
+           "9": [
+            104.6,
+            107,
+            104.3,
+            105.2
+           ]
+          },
+          "lines": [
+           {
+            "y": 105.5,
+            "from": 0,
+            "c": "k"
+           }
+          ],
+          "title": "Breakout: carries on"
+         }
+        ]
+       },
+       "cap": "The candle that pokes above looks the same in both. What follows doesn't."
+      },
+      {
+       "h": "Where it works best",
+       "p": [
+        "At levels lots of people can see: yesterday's high and low, equal highs, the overnight high. And when the market is busy, like the London and New York opens. A sweep of a tiny level at a quiet time means very little."
+       ]
+      }
+     ],
+     "steps": [
+      "Mark one or two obvious highs and lows.",
+      "Wait for a wick beyond, and a close back inside.",
+      "Wait for the break of structure.",
+      "Stop beyond the wick, target the other side."
+     ],
+     "mistake": "Selling every new high because it \"must be a sweep\". In a strong trend, most of them aren't.",
+     "words": [
+      [
+       "Sweep",
+       "A quick move past an obvious high or low that triggers stops, then turns."
+      ],
+      [
+       "Break of structure",
+       "The price closing beyond the last swing high or low."
+      ],
+      [
+       "Equal highs",
+       "Two or more highs at almost the same price."
+      ]
+     ],
+     "points": [
+      "Sweep, close back, break of structure. In that order.",
+      "The stop goes beyond the wick.",
+      "It's the hardest of the four, so learn it last."
+     ],
+     "quiz": [
+      {
+       "q": "What's the entry trigger?",
+       "a": [
+        "The break of structure after the sweep",
+        "The first wick above the high",
+        "Any red candle"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Where does the stop go on a sell?",
+       "a": [
+        "Above the wick",
+        "Below the entry",
+        "At the target"
+       ],
+       "c": 0
+      },
+      {
+       "q": "The price pokes above the high and keeps closing higher. That's…",
+       "a": [
+        "a real breakout, so no trade here",
+        "a sweep",
+        "a reason to sell more"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "candle",
+      "task": "Tap the candle that swept the equal highs.",
+      "answer": [
+       16
+      ],
+      "hint": "Which candle goes above the line but closes back under it?",
+      "explain": "It poked above both highs, triggered the stops, and closed back below. You'd still wait for the break of structure.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         100
+        ],
+        [
+         4,
+         105
+        ],
+        [
+         8,
+         102
+        ],
+        [
+         12,
+         105
+        ],
+        [
+         14,
+         103.4
+        ],
+        [
+         16,
+         104.4
+        ],
+        [
+         24,
+         98
+        ]
+       ],
+       "n": 25,
+       "seed": 904,
+       "noise": 0.2,
+       "wick": 0.25,
+       "set": {
+        "4": [
+         104.2,
+         105.3,
+         104,
+         105
+        ],
+        "12": [
+         104.2,
+         105.35,
+         104,
+         105
+        ],
+        "16": [
+         104,
+         107.4,
+         103.8,
+         104.4
+        ]
+       },
+       "lines": [
+        {
+         "y": 105.5,
+         "from": 3,
+         "label": "Highs",
+         "c": "k"
+        }
+       ]
+      }
+     },
+     "try": [
+      "/replay",
+      "Look for a sweep at yesterday's high in the replay"
+     ],
+     "drills": [
+      {
+       "type": "choice",
+       "task": "The price has just swept yesterday's high and closed back below. What's next?",
+       "options": [
+        "Sell now with a big size",
+        "Wait for the break of structure",
+        "Buy the breakout"
+       ],
+       "answer": 1,
+       "hint": "There's a third step.",
+       "explain": "The sweep is step one and the close is step two. You still need the last small low to break."
       }
      ]
     }
@@ -22247,6 +25860,823 @@
       "hint": "Look at the chart in this lesson. What did it look like after 10 trades?",
       "explain": "8 trades is far too few to judge. Keep following the same rules until you have a proper sample, then decide."
      }
+    }
+   ]
+  },
+  {
+   "id": "your-numbers",
+   "title": "Know your numbers",
+   "blurb": "Work out if your trading makes money, and when to go bigger.",
+   "lessons": [
+    {
+     "id": "thinking-in-r",
+     "title": "Thinking in R",
+     "idea": "R is the amount you risk on a trade. Measure every result in R instead of pounds, and you can compare any two trades fairly.",
+     "picture": "Runners compare minutes per mile, not how far they ran. R does the same for trades.",
+     "why": "Making £200 sounds good. If you risked £400 to get it, it wasn't. R shows you how well you traded, whatever the size of your account.",
+     "sections": [
+      {
+       "h": "How it works",
+       "p": [
+        "If you risk £50, then 1R is £50. Lose the trade and you're at −1R. Make £100 and that's +2R. Get out early for £25 and that's +0.5R."
+       ],
+       "chart": {
+        "type": "bars",
+        "h": 260,
+        "title": "The same three results, risking £50 or £500",
+        "bars": [
+         [
+          "Lose £50 or £500",
+          1,
+          "r",
+          "−1R"
+         ],
+         [
+          "Make £25 or £250",
+          0.5,
+          "ink",
+          "+0.5R"
+         ],
+         [
+          "Make £100 or £1,000",
+          2,
+          "g",
+          "+2R"
+         ]
+        ]
+       },
+       "cap": "Different money, same quality of trade."
+      },
+      {
+       "h": "Two traders",
+       "p": [],
+       "table": {
+        "head": [
+         "",
+         "Sam",
+         "Alex"
+        ],
+        "rows": [
+         [
+          "Made this week",
+          "£300",
+          "£60"
+         ],
+         [
+          "Risk per trade",
+          "£300",
+          "£20"
+         ],
+         [
+          "Result in R",
+          "+1R",
+          "+3R"
+         ]
+        ]
+       },
+       "after": "Sam made more money. Alex traded better, and Alex's account can survive a bad week. With the same account size as Sam, Alex would be well ahead."
+      },
+      {
+       "h": "What R shows you",
+       "p": [
+        "Look down a list of results in R and problems jump out."
+       ],
+       "example": [
+        "A −2R means you moved your stop or traded too big.",
+        "Lots of +0.3R means you're getting out of winners too early.",
+        "A clean list has losses close to −1R, and some winners of +2R or more."
+       ]
+      }
+     ],
+     "steps": [
+      "Before a trade, write down what 1R is in money.",
+      "Afterwards, divide the result by it.",
+      "Record the R, not only the money.",
+      "Look for any loss bigger than −1R and find out why."
+     ],
+     "mistake": "Watching the money go up and down during a trade. It makes you close winners early and hold losers.",
+     "words": [
+      [
+       "R",
+       "The amount you risk on one trade."
+      ],
+      [
+       "−1R",
+       "A normal, full loss."
+      ],
+      [
+       "R-multiple",
+       "Your result divided by your risk."
+      ]
+     ],
+     "points": [
+      "1R is what you risk.",
+      "A loss bigger than −1R is a mistake to look into.",
+      "R lets you compare any trade with any other."
+     ],
+     "quiz": [
+      {
+       "q": "You risk £40 and make £120. What's that in R?",
+       "a": [
+        "+3R",
+        "+1.2R",
+        "+120R"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Your journal shows a −2R loss. What does it usually mean?",
+       "a": [
+        "You broke your own rules",
+        "A normal loss",
+        "A lucky trade"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Why use R instead of pounds?",
+       "a": [
+        "It compares trades fairly, whatever the size",
+        "It makes losses look smaller",
+        "Brokers need it"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "You risk £25 and close the trade £10 up. What's your result?",
+      "options": [
+       "+0.4R",
+       "+2.5R",
+       "+10R"
+      ],
+      "answer": 0,
+      "hint": "Result ÷ risk.",
+      "explain": "£10 ÷ £25 = 0.4, so +0.4R."
+     },
+     "try": [
+      "/journal",
+      "Log your trades in the free journal"
+     ],
+     "drills": [
+      {
+       "type": "choice",
+       "task": "Which week was traded best?",
+       "options": [
+        "Made £500, risking £500 a trade",
+        "Made £90, risking £30 a trade",
+        "Made £100, risking £200 a trade"
+       ],
+       "answer": 1,
+       "hint": "Turn each one into R.",
+       "explain": "That's +1R, +3R and +0.5R. The smallest amount of money was the best trading."
+      }
+     ]
+    },
+    {
+     "id": "expectancy",
+     "title": "Does your strategy make money?",
+     "idea": "Expectancy is what you make on an average trade, once you count the wins and the losses. If it's above zero after costs, your strategy works.",
+     "picture": "A casino doesn't know who'll win the next spin. It knows what an average spin is worth, and it plays thousands of them.",
+     "why": "Win rate alone tells you nothing. A 40% win rate can make money and a 70% one can lose it. This one number settles it.",
+     "sections": [
+      {
+       "h": "The sum",
+       "p": [
+        "Take your win rate times your average win. Take away your loss rate times your average loss. Use R and it stays simple."
+       ],
+       "example": [
+        "You win 40% of the time and make 2R when you do: 0.4 × 2 = 0.8R.",
+        "You lose 60% of the time and lose 1R: 0.6 × 1 = 0.6R.",
+        "0.8 − 0.6 = +0.2R per trade.",
+        "Risk £50 a trade, and an average trade is worth £10."
+       ]
+      },
+      {
+       "h": "Win rate isn't the whole story",
+       "p": [
+        "Here are three strategies. The one that's right most often is the worst of the three."
+       ],
+       "table": {
+        "head": [
+         "Win rate",
+         "Average win",
+         "Average loss",
+         "Per trade"
+        ],
+        "rows": [
+         [
+          "40%",
+          "2R",
+          "1R",
+          "+0.2R"
+         ],
+         [
+          "50%",
+          "1.5R",
+          "1R",
+          "+0.25R"
+         ],
+         [
+          "70%",
+          "0.3R",
+          "1R",
+          "−0.09R"
+         ]
+        ]
+       },
+       "after": "The last one feels great, because you win 7 times out of 10. It still slowly loses money, because the losses are more than three times the size of the wins."
+      },
+      {
+       "h": "The break-even line",
+       "p": [
+        "For every reward there's a win rate where you break even. Stay above it and you make money, before costs."
+       ],
+       "chart": {
+        "type": "bars",
+        "h": 270,
+        "title": "Win rate you need to break even",
+        "bars": [
+         [
+          "1:1",
+          50,
+          "r"
+         ],
+         [
+          "1:1.5",
+          40,
+          "ink"
+         ],
+         [
+          "1:2",
+          33,
+          "ink"
+         ],
+         [
+          "1:3",
+          25,
+          "g"
+         ]
+        ],
+        "suffix": "%"
+       },
+       "cap": "The bigger your winners, the less often you need to be right."
+      },
+      {
+       "h": "Don't forget costs",
+       "p": [
+        "If costs are 0.1R a trade, a +0.2R strategy is really +0.1R. Half of it has gone. A +0.05R one is now losing."
+       ]
+      }
+     ],
+     "steps": [
+      "Get your last 30 or more trades in R.",
+      "Add them all up.",
+      "Divide by the number of trades. That's your expectancy.",
+      "Check it's still above zero after costs."
+     ],
+     "mistake": "Chasing a higher win rate by taking tiny profits. It feels better and makes less.",
+     "words": [
+      [
+       "Expectancy",
+       "The average result of one trade, wins and losses included."
+      ],
+      [
+       "Win rate",
+       "How often you win, as a percentage."
+      ],
+      [
+       "Break-even win rate",
+       "How often you need to win to come out at zero."
+      ]
+     ],
+     "points": [
+      "Win rate × average win, minus loss rate × average loss.",
+      "A high win rate can still lose money.",
+      "Take costs off before you trust the number."
+     ],
+     "quiz": [
+      {
+       "q": "You win 50% of the time, make 2R when you win and lose 1R when you lose. Per trade that's…",
+       "a": [
+        "+0.5R",
+        "0",
+        "+2R"
+       ],
+       "c": 0
+      },
+      {
+       "q": "At 1:2, how often do you need to win to break even?",
+       "a": [
+        "About 33%",
+        "50%",
+        "About 67%"
+       ],
+       "c": 0
+      },
+      {
+       "q": "A strategy wins 70% of the time. Does it make money?",
+       "a": [
+        "You can't tell without the size of the wins and losses",
+        "Yes, always",
+        "No, never"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "40% win rate, wins of 1R, losses of 1R. Does it make money?",
+      "options": [
+       "Yes, +0.4R a trade",
+       "No, −0.2R a trade",
+       "It breaks even"
+      ],
+      "answer": 1,
+      "hint": "0.4 × 1 minus 0.6 × 1.",
+      "explain": "0.4 − 0.6 = −0.2R. At 1:1 you need to win more than half the time."
+     },
+     "try": [
+      "/backtester",
+      "Test a strategy and see its results"
+     ],
+     "drills": [
+      {
+       "type": "choice",
+       "task": "Your last 5 trades: −1R, +2R, −1R, −1R, +3R. What's the average?",
+       "options": [
+        "+0.4R",
+        "+1R",
+        "−0.2R"
+       ],
+       "answer": 0,
+       "hint": "Add them all up, then divide by 5.",
+       "explain": "−1 + 2 − 1 − 1 + 3 = +2R. Divide by 5 and it's +0.4R. A good start, but five trades prove nothing yet."
+      }
+     ]
+    },
+    {
+     "id": "how-many-trades-is-enough",
+     "title": "How many trades is enough?",
+     "idea": "Ten trades can't tell you if a strategy works. Luck is too loud. You need about 100 before the results start to mean something.",
+     "picture": "Flip a coin 10 times and you might get 7 heads. That doesn't make it a special coin.",
+     "why": "Most beginners drop a good strategy after a few losses, or bet big on a bad one after a few wins. Both come from judging too early.",
+     "sections": [
+      {
+       "h": "Luck in small numbers",
+       "p": [
+        "Take a strategy that really wins half the time. Over 10 trades, anywhere from 3 to 7 wins is normal. That looks like a 30% strategy or a 70% one, and it's the same strategy.",
+        "Over 100 trades, it nearly always lands between 40 and 60 wins. Now you can see it."
+       ],
+       "chart": {
+        "type": "line",
+        "h": 270,
+        "title": "Win rate so far, for a strategy that wins half the time",
+        "series": [
+         [
+          1,
+          100
+         ],
+         [
+          3,
+          67
+         ],
+         [
+          5,
+          40
+         ],
+         [
+          8,
+          50
+         ],
+         [
+          10,
+          30
+         ],
+         [
+          14,
+          43
+         ],
+         [
+          18,
+          50
+         ],
+         [
+          25,
+          56
+         ],
+         [
+          35,
+          46
+         ],
+         [
+          50,
+          52
+         ],
+         [
+          70,
+          49
+         ],
+         [
+          100,
+          50
+         ]
+        ],
+        "lines": [
+         {
+          "y": 50,
+          "label": "50%",
+          "c": "g"
+         }
+        ],
+        "notes": [
+         {
+          "at": [
+           10,
+           30
+          ],
+          "text": "After 10: looks bad",
+          "c": "r",
+          "pos": "below",
+          "anchor": "start"
+         },
+         {
+          "at": [
+           100,
+           50
+          ],
+          "text": "After 100: the truth",
+          "c": "k",
+          "anchor": "end"
+         }
+        ]
+       },
+       "cap": "Wild at first, steady later. Illustration."
+      },
+      {
+       "h": "Losing streaks are part of it",
+       "p": [
+        "These are the chances of seeing a losing streak at some point in 100 trades. They aren't signs that something broke."
+       ],
+       "table": {
+        "head": [
+         "Losses in a row",
+         "If you win 50%",
+         "If you win 40%"
+        ],
+        "rows": [
+         [
+          "4",
+          "About 97%",
+          "Almost certain"
+         ],
+         [
+          "5",
+          "About 81%",
+          "About 98%"
+         ],
+         [
+          "6",
+          "About 55%",
+          "About 87%"
+         ],
+         [
+          "8",
+          "About 17%",
+          "About 49%"
+         ]
+        ]
+       },
+       "after": "So before you start, picture six losses in a row. If that would make you stop, your risk per trade is too big."
+      },
+      {
+       "h": "Change one thing at a time",
+       "p": [
+        "If you change your rules every ten trades, you never get 100 trades of anything. Keep the setup the same until you have the numbers. Then change one thing and count again."
+       ]
+      },
+      {
+       "h": "When to stop early",
+       "p": [
+        "There's one good reason not to wait: your losses are much bigger than planned. That's a risk problem, and it doesn't need 100 trades to show up."
+       ]
+      }
+     ],
+     "steps": [
+      "Pick one setup and write the rules down.",
+      "Collect 100 trades. Use replay to get there faster.",
+      "Work out the average in R.",
+      "Change one rule, then start a new count."
+     ],
+     "mistake": "Switching strategy after three losses in a row, just before it would have worked.",
+     "words": [
+      [
+       "Sample size",
+       "How many trades your numbers are based on."
+      ],
+      [
+       "Losing streak",
+       "Several losses in a row. Normal for every strategy."
+      ],
+      [
+       "Variance",
+       "How much results jump around because of luck."
+      ]
+     ],
+     "points": [
+      "Ten trades tell you almost nothing.",
+      "Long losing streaks are normal, even with a good strategy.",
+      "Change one thing at a time."
+     ],
+     "quiz": [
+      {
+       "q": "You win 7 of your first 10 trades. What do you know?",
+       "a": [
+        "Very little yet",
+        "You have a 70% strategy",
+        "It's time to trade bigger"
+       ],
+       "c": 0
+      },
+      {
+       "q": "How many trades before the numbers start to mean something?",
+       "a": [
+        "About 100",
+        "About 5",
+        "About 10"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Six losses in a row at some point in 100 trades is…",
+       "a": [
+        "normal",
+        "proof it's broken",
+        "impossible"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "Your setup has lost 4 in a row, and every loss was −1R. You've taken 25 trades. What do you do?",
+      "options": [
+       "Find a new strategy",
+       "Keep going with the same rules",
+       "Double your size to win it back"
+      ],
+      "answer": 1,
+      "hint": "Did you break a rule? Do you have enough trades?",
+      "explain": "Four in a row is common. The losses are the planned size, so nothing is broken. Keep collecting."
+     },
+     "try": [
+      "/replay",
+      "Build up your 100 trades faster in the replay simulator"
+     ]
+    },
+    {
+     "id": "moving-to-real-money",
+     "title": "Moving to real money",
+     "idea": "Go from practice to real money in small steps. Each step has a rule for moving up and a rule for moving back down.",
+     "picture": "You learn to swim in the shallow end. You don't go straight from the armbands to the sea.",
+     "why": "The chart is the same with real money, but you aren't. Losing £20 feels different from losing a number on a screen, and that changes how you trade.",
+     "sections": [
+      {
+       "h": "The ladder",
+       "p": [
+        "You can take as long as you like on each step. Nobody is timing you."
+       ],
+       "table": {
+        "head": [
+         "Step",
+         "What you do",
+         "Move up when"
+        ],
+        "rows": [
+         [
+          "1. Replay",
+          "Old charts, fast",
+          "100 trades, average above zero"
+         ],
+         [
+          "2. Practice account",
+          "Live prices, pretend money",
+          "30 trades, rules followed"
+         ],
+         [
+          "3. Tiny real size",
+          "The smallest your broker allows",
+          "30 trades, rules followed"
+         ],
+         [
+          "4. Normal size",
+          "About 1% risk",
+          "Stay here"
+         ],
+         [
+          "5. Bigger",
+          "Add a little at a time",
+          "Only after new highs"
+         ]
+        ]
+       },
+       "after": "Step 3 isn't there to make money. It's there to find out how you behave when it's real."
+      },
+      {
+       "h": "Go up slowly, come down quickly",
+       "p": [
+        "Move up only when the account has grown, and never to win back a loss. If you fall 10% from your highest point, cut your risk in half until you've recovered."
+       ],
+       "chart": {
+        "type": "line",
+        "h": 280,
+        "title": "An account that sizes up and down",
+        "series": [
+         [
+          0,
+          1000
+         ],
+         [
+          1,
+          1040
+         ],
+         [
+          2,
+          1100
+         ],
+         [
+          3,
+          1070
+         ],
+         [
+          4,
+          1160
+         ],
+         [
+          5,
+          1210
+         ],
+         [
+          6,
+          1140
+         ],
+         [
+          7,
+          1085
+         ],
+         [
+          8,
+          1110
+         ],
+         [
+          9,
+          1150
+         ],
+         [
+          10,
+          1215
+         ],
+         [
+          11,
+          1270
+         ]
+        ],
+        "notes": [
+         {
+          "at": [
+           5,
+           1210
+          ],
+          "text": "New high",
+          "c": "g"
+         },
+         {
+          "at": [
+           7,
+           1085
+          ],
+          "text": "Down 10%: halve the risk",
+          "c": "r",
+          "pos": "below"
+         },
+         {
+          "at": [
+           11,
+           1270
+          ],
+          "text": "Back to normal",
+          "c": "g",
+          "anchor": "end"
+         }
+        ]
+       },
+       "cap": "Halving your risk slows the fall and gives you time to think. Illustration."
+      },
+      {
+       "h": "How much money to start with",
+       "p": [
+        "Only money you could lose without it changing your month. Not rent, not savings you need, never borrowed.",
+        "A small account won't pay your bills, and that's fine. Its job is to teach you. Growing it by trading is slow. Trying to make it fast is how accounts die."
+       ],
+       "example": [
+        "£500 account, risking 1%: £5 a trade.",
+        "A good month of +5R is £25.",
+        "That's not much money. It's 5%, and it's proof you can do it."
+       ]
+      },
+      {
+       "h": "If it goes wrong",
+       "p": [
+        "Everyone goes back down the ladder sometimes. If you break your rules three times in a week, go back to practice for a week. That's part of the plan."
+       ]
+      }
+     ],
+     "steps": [
+      "Work out which step you're on today.",
+      "Write down the rule for moving up.",
+      "Write down the rule for moving down.",
+      "Set a monthly loss that means you stop and review."
+     ],
+     "mistake": "Jumping to full size after two good weeks on a practice account.",
+     "words": [
+      [
+       "Practice account",
+       "Live prices with pretend money. Also called demo or paper trading."
+      ],
+      [
+       "Drawdown",
+       "How far you've fallen from your highest point."
+      ],
+      [
+       "Scaling up",
+       "Slowly raising your size as the account grows."
+      ]
+     ],
+     "points": [
+      "Small steps, each with a rule up and a rule down.",
+      "Tiny real trades teach you things practice can't.",
+      "Never size up to win back a loss."
+     ],
+     "quiz": [
+      {
+       "q": "What's the point of trading a tiny real size?",
+       "a": [
+        "To learn how you behave with real money",
+        "To get rich slowly",
+        "To impress people"
+       ],
+       "c": 0
+      },
+      {
+       "q": "You're down 10% from your high. What do you do?",
+       "a": [
+        "Cut your risk in half",
+        "Double it to recover",
+        "Add money and carry on"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Which money should you trade with?",
+       "a": [
+        "Money you could lose without it changing your month",
+        "Next month's rent",
+        "A loan"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "You have a £2,000 account and risk 1%. You drop to £1,790. By the rule in this lesson, what's your risk on the next trade?",
+      "options": [
+       "About £18",
+       "About £9",
+       "£40"
+      ],
+      "answer": 1,
+      "hint": "How far have you fallen from £2,000?",
+      "explain": "You're down more than 10%, so halve it. 1% of £1,790 is about £18, and half of that is about £9."
+     },
+     "try": [
+      "/plan",
+      "Add your ladder to the trading plan builder"
+     ],
+     "drills": [
+      {
+       "type": "choice",
+       "task": "You've had 12 good trades on a practice account. What's the next step?",
+       "options": [
+        "Go straight to full size",
+        "Keep going to 30 trades",
+        "Borrow money for a bigger account"
+       ],
+       "answer": 1,
+       "hint": "Look at the ladder.",
+       "explain": "Twelve isn't enough to know. Finish the 30, following your rules, then try the smallest real size."
+      }
+     ]
     }
    ]
   },

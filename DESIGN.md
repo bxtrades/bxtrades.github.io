@@ -341,10 +341,11 @@ Boris asked for the whole site to feel more professional and premium, with more 
 - **One animation per number.** Rolling numbers are owned by site-extras.js (`SEL` list) or site-fx.js, never both. A new value must always cancel the old roll, even when the new value is 0 or "–".
 
 ## Course order (Dec 2026)
-- 12 levels, 64 lessons, written so someone who knows nothing can start at lesson 1 and go in order: start from zero, read a chart, first (practice) trade, protect your money, patterns, indicators, liquidity and structure, news, markets, psychology, putting it together, prop firm evals (optional). **Don't use an idea before the lesson that teaches it.** If a lesson has to mention something from later, say it in plain words instead.
+- 16 levels, 81 lessons, written so someone who knows nothing can start at lesson 1 and go in order: start from zero, read a chart, first (practice) trade, protect your money, stay safe, patterns, indicators, liquidity and structure, the trading day, news, markets, four setups, psychology, putting it together, know your numbers, prop firm evals (optional). **Don't use an idea before the lesson that teaches it.** If a lesson has to mention something from later, say it in plain words instead.
 - Level ids stay the same when levels move (test scores are saved under them). The certificate still opens for anyone who passed the original nine tests.
 - After changing the number of lessons or levels: course.py, pdf.py (needs BX_FONTS), course.py again, extras.py, quiz.py, search_index.py, then the hand-written counts in index.html and certified.html.
-- Figures quoted in lessons: about 80% of CFD customers lose money (FCA); Topstep's 2025 disclosure, 16.8% of Combines passed and 33.3% of funded traders paid out. Refresh the Topstep ones when it publishes 2026.
+- Every setup lesson uses the same five-line recipe table: Market, Place, Trigger, Stop, Target.
+- Figures quoted in lessons: UK fraud reports go to Report Fraud (it replaced Action Fraud in Dec 2025); about 80% of CFD customers lose money (FCA); Topstep's 2025 disclosure, 16.8% of Combines passed and 33.3% of funded traders paid out. Refresh the Topstep ones when it publishes 2026.
 
 ## Lesson layout (lesson.css)
 - Order: level and progress, title, the big idea as plain large text, quiet buttons (60-second version, video on phones, save), then the lesson, practice, quiz, **Next lesson**, and only then the optional bits (`.l-after`: helpful, share, ask, email).

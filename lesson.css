@@ -173,3 +173,5 @@ main.lesson :is(.qz-done,.qz-again):not([hidden]){margin:.6rem 0 0}
 main.lesson .l-tab th{font:600 .92rem var(--sans);letter-spacing:0;text-transform:none}
 main.lesson .pg-k{font:600 .95rem/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink)}
 main.lesson .chp svg{box-sizing:border-box;padding-top:.6rem;background:var(--card)}
+/* A chart title never sits against the top edge */
+main.lesson :is(.ch-d,.ch-m)>.chs:has(>.tt){box-sizing:border-box;padding-top:.6rem}

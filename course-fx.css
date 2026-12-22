@@ -181,3 +181,6 @@ body.fx-docked .to-top.show{transform:translateY(-64px)}
 .lesson .qz-o.is-wrong,.lesson .dr-os .qz-o.is-wrong{background:var(--red);border-color:var(--red);color:var(--paper)}
 :root[data-theme="dark"] .c-ring::after{opacity:.35}
 @media (max-width:900px){.fx-aura{left:0;right:0}}
+
+/* 16 levels: four across on wide screens, so no tile sits alone */
+@media(min-width:1080px){.course .lts{grid-template-columns:repeat(4,minmax(0,1fr))}}
