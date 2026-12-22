@@ -184,3 +184,17 @@ body.fx-docked .to-top.show{transform:translateY(-64px)}
 
 /* 16 levels: four across on wide screens, so no tile sits alone */
 @media(min-width:1080px){.course .lts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Level inks on the course page (--lv is set on each tile and panel by _build/course.py) */
+main.course :is(.lt,.lv){--lvi:var(--lv,#1f7a4d)}
+:root[data-theme="dark"] main.course :is(.lt,.lv){--lvi:color-mix(in srgb,var(--lv,#1f7a4d) 48%,#fff)}
+html body main.course .lts .lt{background:color-mix(in srgb,var(--lvi) 7%,var(--card));border-color:color-mix(in srgb,var(--lvi) 20%,transparent)}
+html body main.course .lts .lt .lt-n{color:var(--lvi);opacity:1}
+html body main.course .lts .lt:hover{border-color:color-mix(in srgb,var(--lvi) 55%,transparent)}
+html body main.course .lts .lt .lt-p i{background:var(--lvi)}
+html body main.course .lts .lt[aria-selected="true"]{background:color-mix(in srgb,var(--lvi) 15%,var(--card));border-color:var(--lvi)}
+html body main.course .lv .lv-head h2{color:var(--lvi)}
+html body main.course .lv .ls li:not(.ok):not(.next) .ls-n{color:var(--lvi);border-color:color-mix(in srgb,var(--lvi) 40%,transparent)}
+
+/* Chart player on the course page: a button, no drag line */
+html body .lv-demo .cp-bar{padding:.55rem .7rem 0}html body .lv-demo .cp-bar+figcaption{border-top:0!important;padding-top:.3rem!important}

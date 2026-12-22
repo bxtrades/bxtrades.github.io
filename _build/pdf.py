@@ -35,6 +35,23 @@ def chart_css():
 
 LOGO = "data:image/png;base64," + base64.b64encode(open(os.path.join(ROOT, "images/logo-bx.png"), "rb").read()).decode()
 esc = lambda s: html.escape(str(s), quote=True)  # noqa: E731
+# Same highlighted lines as the website (texts in _build/course_marks.txt)
+MARKS, _id = {}, None
+for _ln in open(os.path.join(ROOT, "_build/course_marks.txt"), encoding="utf-8"):
+    if _ln.startswith("@"):
+        _id = _ln[1:].strip()
+    elif _ln.startswith("= "):
+        MARKS.setdefault(_id, []).append(_ln[2:].rstrip("\n"))
+
+
+def rich(t, lid):
+    for m in MARKS.get(lid, []):
+        if m in t:
+            a, b = t.split(m, 1)
+            return esc(a) + "<mark>" + esc(m) + "</mark>" + esc(b)
+    return esc(t)
+
+
 TOTAL = sum(len(lv["lessons"]) for lv in C["levels"])
 
 
@@ -69,6 +86,7 @@ h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;font-weight:700;line-height:
 .box.warn{border-left:2mm solid #b5392b}
 .box.rem{border-left:2mm solid #f6d64a}
 .box ul{margin:0;padding-left:5mm}
+mark{background:#f9e58a;color:#1d1c1a;padding:0 .5mm}
 h2{font-size:14pt;margin:5mm 0 2mm}
 p{margin:0 0 2.5mm}
 figure{margin:2mm 0 4mm;border:1px solid rgba(29,28,26,.16);border-radius:3mm;overflow:hidden;break-inside:avoid;background:#fbf9f4}
@@ -131,7 +149,7 @@ def lesson_html(le, n, lnum, idx):
     if le.get("why"):
         h.append(f'<p><b>Why it matters.</b> {esc(le["why"])}</p>')
     for sec in le.get("sections", []):
-        h.append(f'<h2>{esc(sec["h"])}</h2>' + "".join(f"<p>{esc(p)}</p>" for p in sec.get("p", [])))
+        h.append(f'<h2>{esc(sec["h"])}</h2>' + "".join(f"<p>{rich(p, le['id'])}</p>" for p in sec.get("p", [])))
         if sec.get("chart"):
             cap = f'<figcaption>{esc(sec["cap"])}</figcaption>' if sec.get("cap") else ""
             h.append(f'<figure>{chart(sec["chart"], sec.get("cap") or sec["h"])}{cap}</figure>')
@@ -140,7 +158,7 @@ def lesson_html(le, n, lnum, idx):
             h.append("<table><thead><tr>" + "".join(f"<th>{esc(x)}</th>" for x in t["head"]) + "</tr></thead><tbody>" +
                      "".join("<tr>" + "".join(f"<td>{esc(x)}</td>" for x in r) + "</tr>" for r in t["rows"]) + "</tbody></table>")
         if sec.get("after"):
-            h.append(f'<p>{esc(sec["after"])}</p>')
+            h.append(f'<p>{rich(sec["after"], le["id"])}</p>')
         if sec.get("example"):
             h.append('<div class="box"><p class="h">Example</p>' + "".join(f"<p>{esc(x)}</p>" for x in sec["example"]) + "</div>")
     if le.get("steps"):

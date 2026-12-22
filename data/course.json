@@ -382,7 +382,7 @@
         "type": "bars",
         "h": 250,
         "suffix": "h",
-        "title": "Roughly how many hours each market is open per week",
+        "title": "Hours open per week, roughly",
         "bars": [
          [
           "Crypto",
@@ -486,6 +486,217 @@
       "answer": 2,
       "hint": "Which market never closes?",
       "explain": "Crypto trades 24 hours a day, 7 days a week. Stocks, forex and most futures are closed at the weekend."
+     }
+    },
+    {
+     "id": "trading-styles",
+     "title": "Scalping, day trading or swing trading?",
+     "idea": "Trading styles differ by how long you hold a trade: minutes, hours or days. The best one for you is the one that fits your day.",
+     "picture": "It's like cooking. Some people like a busy kitchen with six pans on the go. Others put something in the oven and come back later. Both end up with dinner.",
+     "why": "Plenty of people quit because they picked a style that never suited their life. If you're at work when your market opens, no strategy will fix that.",
+     "sections": [
+      {
+       "h": "The three main styles",
+       "p": [
+        "The charts and the skills are the same. What changes is how long you're in the trade."
+       ],
+       "table": {
+        "head": [
+         "Style",
+         "You hold for",
+         "You need"
+        ],
+        "rows": [
+         [
+          "Scalping",
+          "Seconds to a few minutes",
+          "Full focus and very low costs"
+         ],
+         [
+          "Day trading",
+          "Minutes to hours, closed the same day",
+          "A free block of time at the same hour"
+         ],
+         [
+          "Swing trading",
+          "Days to weeks",
+          "Patience, and 15 minutes in the evening"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "Same chart, three different trades",
+       "p": [
+        "Look at one climb. A scalper takes a tiny piece of it. A day trader takes one leg. A swing trader sits through the dips and takes most of the move.",
+        "None of them is more right than the others. But a swing trader's stop is further away, so their trade size has to be smaller."
+       ],
+       "chart": {
+        "type": "line",
+        "series": [
+         [
+          0,
+          100
+         ],
+         [
+          1,
+          101.5
+         ],
+         [
+          2,
+          101
+         ],
+         [
+          3,
+          104
+         ],
+         [
+          4,
+          103
+         ],
+         [
+          5,
+          106.5
+         ],
+         [
+          6,
+          105
+         ],
+         [
+          7,
+          109
+         ],
+         [
+          8,
+          107.5
+         ],
+         [
+          9,
+          112
+         ],
+         [
+          10,
+          111
+         ]
+        ],
+        "notes": [
+         {
+          "at": [
+           2,
+           101
+          ],
+          "text": "Swing trader in",
+          "c": "g",
+          "pos": "below"
+         },
+         {
+          "at": [
+           9,
+           112
+          ],
+          "text": "Swing trader out",
+          "c": "g"
+         },
+         {
+          "at": [
+           4,
+           103
+          ],
+          "text": "Day trade",
+          "c": "k",
+          "pos": "below"
+         },
+         {
+          "at": [
+           6,
+           105
+          ],
+          "text": "Scalp",
+          "c": "r",
+          "pos": "below"
+         }
+        ]
+       },
+       "cap": "One move, three ways to trade it. The longer you hold, the more dips you sit through."
+      },
+      {
+       "h": "Pick by your day, not your personality",
+       "p": [
+        "Write down the hours you're free, every weekday. If you have two quiet hours when your market is busy, day trading can work. If you only have evenings, swing trading is a much better fit.",
+        "Scalping looks exciting, but it's the hardest place to start. Costs take the biggest bite out of small, quick trades, and there's no time to think."
+       ]
+      }
+     ],
+     "steps": [
+      "Write down the hours you're free on a normal weekday.",
+      "Check which markets are busy in those hours.",
+      "Pick the one style that fits.",
+      "Stick with it for at least a month of practice."
+     ],
+     "mistake": "Turning a day trade into a swing trade because it's losing. That isn't a change of style. It's a refusal to take the loss.",
+     "words": [
+      [
+       "Scalping",
+       "Very short trades, from seconds to a few minutes."
+      ],
+      [
+       "Day trading",
+       "Opening and closing trades on the same day."
+      ],
+      [
+       "Swing trading",
+       "Holding trades for days or weeks."
+      ]
+     ],
+     "points": [
+      "Styles differ by how long you hold.",
+      "Your free hours should choose your style.",
+      "Longer trades need wider stops and smaller sizes."
+     ],
+     "try": [
+      "/quiz",
+      "Take the 1-minute style quiz"
+     ],
+     "quiz": [
+      {
+       "q": "What makes a trade a day trade?",
+       "a": [
+        "It's closed the same day",
+        "It's in a busy market",
+        "It makes money in a day"
+       ],
+       "c": 0
+      },
+      {
+       "q": "You work 9 to 5 and can't look at charts. What fits best?",
+       "a": [
+        "Swing trading",
+        "Scalping",
+        "Trading on your lunch break"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Why do costs hurt scalpers most?",
+       "a": [
+        "Their profits per trade are small",
+        "They pay higher spreads",
+        "They only trade at night"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "Your day trade is losing and the market is about to close. What do you do?",
+      "options": [
+       "Close it, as planned",
+       "Hold it overnight and hope",
+       "Double the size"
+      ],
+      "answer": 0,
+      "hint": "What did you decide before you got in?",
+      "explain": "It was planned as a day trade, so it ends today. Keeping it overnight means a new trade you never planned."
      }
     },
     {
@@ -5915,6 +6126,166 @@
      "play": [
       "stop"
      ]
+    },
+    {
+     "id": "recovering-from-losses",
+     "title": "Why big losses are so hard to undo",
+     "idea": "The more you lose, the more you have to make just to get back. Lose 10% and you need 11%. Lose 50% and you need 100%.",
+     "picture": "It's like falling down a well. Slip one step and you climb straight back. Fall to the bottom and you need a rope, a ladder and a lot of luck.",
+     "why": "This is the real reason traders risk so little per trade. It isn't about being careful for the sake of it. Small losses can be won back. Big ones usually can't.",
+     "sections": [
+      {
+       "h": "The maths isn't fair",
+       "p": [
+        "Say you have £1,000 and lose half. Now you have £500. To get back to £1,000, you have to double your money.",
+        "You lost 50%, but you need to make 100%. That's because you're now growing a smaller pot."
+       ],
+       "chart": {
+        "type": "bars",
+        "h": 290,
+        "title": "Gain you need to get back to even",
+        "bars": [
+         [
+          "Lose 10%",
+          11,
+          "g"
+         ],
+         [
+          "Lose 20%",
+          25,
+          "g"
+         ],
+         [
+          "Lose 30%",
+          43,
+          "ink"
+         ],
+         [
+          "Lose 50%",
+          100,
+          "r"
+         ],
+         [
+          "Lose 70%",
+          233,
+          "r"
+         ]
+        ],
+        "suffix": "%"
+       },
+       "cap": "Small losses are easy to undo. Past about 30%, it gets steep very quickly."
+      },
+      {
+       "h": "Ten losses in a row",
+       "p": [
+        "A bad run happens to everyone. What matters is how much each loss costs you. Here's the same run of ten losses at different sizes."
+       ],
+       "table": {
+        "head": [
+         "Risk per trade",
+         "Account after 10 losses",
+         "To get back you need"
+        ],
+        "rows": [
+         [
+          "1%",
+          "Down 10%",
+          "+11%"
+         ],
+         [
+          "2%",
+          "Down 18%",
+          "+22%"
+         ],
+         [
+          "5%",
+          "Down 40%",
+          "+67%"
+         ],
+         [
+          "10%",
+          "Down 65%",
+          "+187%"
+         ]
+        ]
+       },
+       "after": "Same trades, same bad luck. The person risking 1% has a bad month. The person risking 10% is starting again."
+      },
+      {
+       "h": "Have a brake",
+       "p": [
+        "Decide now what you'll do when you're down, because you won't think clearly at the time. A simple rule: down 5%, halve your size. Down 10%, stop and go back to practice for a week.",
+        "It feels slow. But you can't trade your way out if there's nothing left to trade with."
+       ]
+      }
+     ],
+     "steps": [
+      "Pick a risk per trade you could lose ten times in a row. For most people that's 1% or less.",
+      "Write down the point where you'll halve your size.",
+      "Write down the point where you'll stop.",
+      "Put both in your trading plan."
+     ],
+     "mistake": "Doubling your size to win it back faster. If that trade loses too, the hole gets much deeper.",
+     "words": [
+      [
+       "Drawdown",
+       "How far your account has fallen from its highest point."
+      ],
+      [
+       "Recovery",
+       "The gain you need to get back to that highest point."
+      ]
+     ],
+     "points": [
+      "Lose 50% and you need 100% to get back.",
+      "At 1% risk, ten losses in a row costs you about 10%.",
+      "Decide your brake before you need it."
+     ],
+     "try": [
+      "/risk",
+      "Check your risk with the risk calculator"
+     ],
+     "quiz": [
+      {
+       "q": "You lose 50% of your account. How much do you need to make to get back?",
+       "a": [
+        "100%",
+        "50%",
+        "75%"
+       ],
+       "c": 0
+      },
+      {
+       "q": "You risk 1% and lose ten in a row. About how far down are you?",
+       "a": [
+        "10%",
+        "1%",
+        "50%"
+       ],
+       "c": 0
+      },
+      {
+       "q": "You're down 10% on the month. What's the sensible move?",
+       "a": [
+        "Trade smaller, or stop",
+        "Trade bigger to recover",
+        "Switch to a new market"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "You had £2,000 and lost 20%, so you have £1,600. What gain gets you back to £2,000?",
+      "options": [
+       "20%",
+       "25%",
+       "40%"
+      ],
+      "answer": 1,
+      "hint": "You need £400, and you're growing £1,600.",
+      "explain": "£400 ÷ £1,600 is 25%. The loss was 20%, but the climb back is steeper."
+     }
     },
     {
      "id": "leverage",
@@ -11534,6 +11905,185 @@
      ]
     },
     {
+     "id": "atr-and-volatility",
+     "title": "ATR: how far price normally moves",
+     "idea": "ATR (average true range) tells you how far price usually moves in one candle. It says nothing about direction, only about size.",
+     "picture": "It's like checking the weather before you choose a coat. ATR doesn't tell you where to walk. It tells you how rough it is out there.",
+     "why": "A 10 point stop can be huge on a quiet day and useless on a wild one. ATR gives you a number for that, so you stop guessing.",
+     "sections": [
+      {
+       "h": "Quiet or wild?",
+       "p": [
+        "ATR looks at the last 14 candles, measures how far each one travelled, and takes the average. If ATR is 8, a normal candle covers about 8 points.",
+        "Both of these charts end up in a similar place. But one gets there calmly, and the other throws people out on the way."
+       ],
+       "chart": {
+        "type": "panels",
+        "panels": [
+         {
+          "title": "Low ATR",
+          "keys": [
+           [
+            0,
+            100
+           ],
+           [
+            8,
+            103
+           ],
+           [
+            14,
+            102
+           ],
+           [
+            21,
+            106
+           ]
+          ],
+          "n": 22,
+          "seed": 31,
+          "noise": 0.25,
+          "wick": 0.4,
+          "ylim": [
+           94,
+           112
+          ]
+         },
+         {
+          "title": "High ATR",
+          "keys": [
+           [
+            0,
+            100
+           ],
+           [
+            4,
+            106
+           ],
+           [
+            7,
+            98.5
+           ],
+           [
+            11,
+            107
+           ],
+           [
+            15,
+            99.5
+           ],
+           [
+            21,
+            106
+           ]
+          ],
+          "n": 22,
+          "seed": 32,
+          "noise": 1.2,
+          "wick": 2,
+          "ylim": [
+           94,
+           112
+          ]
+         }
+        ]
+       },
+       "cap": "Same start, same finish. The one on the right needs a much wider stop."
+      },
+      {
+       "h": "Use it to check your stop",
+       "p": [
+        "Put your stop where the idea is wrong, as always. Then compare it to ATR. If your stop is smaller than one normal candle, you'll probably be stopped out by noise.",
+        "Many traders like their stop to be at least 1.5 times ATR away. It's a starting point to test, not a law."
+       ],
+       "example": [
+        "ATR on your chart is 8 points.",
+        "1.5 × 8 = 12 points.",
+        "Your stop is 5 points away. That's less than one normal candle, so it's too tight.",
+        "Move to a better level, make the trade smaller, or skip it."
+       ]
+      },
+      {
+       "h": "What ATR can't do",
+       "p": [
+        "It won't tell you which way price is going. ATR rises in a crash just as much as in a rally.",
+        "It also looks backwards. On a calm morning before big news, ATR is low, right before the wildest minute of the day. So check the news calendar too."
+       ]
+      }
+     ],
+     "steps": [
+      "Add ATR to your chart and leave it on 14.",
+      "Read the number: that's a normal candle.",
+      "Compare it to your stop distance.",
+      "If the stop is wider, make the trade smaller."
+     ],
+     "mistake": "Using the same stop distance every day. The market changes size, so your stop has to as well.",
+     "words": [
+      [
+       "ATR",
+       "Average true range: how far price moves in a typical candle."
+      ],
+      [
+       "Volatility",
+       "How much and how fast price moves around."
+      ],
+      [
+       "Noise",
+       "Small, normal moves that don't mean anything."
+      ]
+     ],
+     "points": [
+      "ATR measures size, not direction.",
+      "A stop smaller than one normal candle is likely to be hit.",
+      "Wilder market, wider stop, smaller trade."
+     ],
+     "try": [
+      "/risk",
+      "Resize a trade for a wider stop"
+     ],
+     "quiz": [
+      {
+       "q": "ATR doubles. What does that tell you?",
+       "a": [
+        "Price is moving around more",
+        "Price is going up",
+        "It's time to buy"
+       ],
+       "c": 0
+      },
+      {
+       "q": "ATR is 10 points and your stop is 4 points away. What's the problem?",
+       "a": [
+        "A normal candle could hit it",
+        "It's too far away",
+        "Nothing"
+       ],
+       "c": 0
+      },
+      {
+       "q": "The market gets wilder and you widen your stop. What happens to your size?",
+       "a": [
+        "It gets smaller",
+        "It gets bigger",
+        "It stays the same"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "ATR is 20 points. You want your stop at 1.5 times ATR. How far away is it?",
+      "options": [
+       "15 points",
+       "20 points",
+       "30 points"
+      ],
+      "answer": 2,
+      "hint": "1.5 × 20.",
+      "explain": "1.5 × 20 = 30 points. Then set your trade size so a 30 point loss costs what you planned."
+     }
+    },
+    {
      "id": "volume-and-vwap",
      "title": "Volume and VWAP",
      "idea": "Volume is how much was traded in each candle. VWAP is the day's average price, weighted by that volume. Together they show how much conviction is behind a move.",
@@ -16371,6 +16921,259 @@
      "play": [
       "sessions"
      ]
+    },
+    {
+     "id": "confluence",
+     "title": "Confluence: when the reasons line up",
+     "idea": "Confluence is when two or three separate reasons point to the same price. One reason is a guess. Three in the same place is worth your attention.",
+     "picture": "If one friend says a restaurant is good, you might try it. If three friends who don't know each other all say it, you book a table.",
+     "why": "You now know a lot of tools, and on a busy chart one of them is always saying buy. Confluence is how you ignore most of them and wait for the spots that matter.",
+     "sections": [
+      {
+       "h": "What it looks like",
+       "p": [
+        "Price climbed from 100 to 120, breaking an old ceiling at 110 on the way. Now it's falling back.",
+        "Look at 110. It's the old ceiling, which might now be a floor. It's also exactly halfway back, so it's the edge of the discount zone. And the trend is still up. That's three reasons at one price."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          103
+         ],
+         [
+          3,
+          109.4
+         ],
+         [
+          6,
+          100.4
+         ],
+         [
+          10,
+          109.6
+         ],
+         [
+          12,
+          106
+         ],
+         [
+          19,
+          120
+         ],
+         [
+          25,
+          110.6
+         ],
+         [
+          29,
+          117
+         ]
+        ],
+        "n": 30,
+        "seed": 905,
+        "noise": 0.5,
+        "wick": 0.6,
+        "lines": [
+         {
+          "y": 110,
+          "label": "Old ceiling + 50%",
+          "c": "g"
+         }
+        ],
+        "notes": [
+         {
+          "i": 19,
+          "at": "high",
+          "text": "Swing high 120",
+          "c": "k"
+         },
+         {
+          "i": 25,
+          "at": "low",
+          "text": "3 reasons here",
+          "c": "g"
+         }
+        ]
+       },
+       "cap": "Old resistance, the halfway point and the trend all agree at 110."
+      },
+      {
+       "h": "Reasons must be different",
+       "p": [
+        "Three indicators that all measure momentum aren't three reasons. RSI, MACD and most other momentum tools say the same thing in different ways, so that's one reason wearing three hats.",
+        "Mix different kinds: one for direction, one for location, one for timing."
+       ],
+       "table": {
+        "head": [
+         "Kind of reason",
+         "Question it answers",
+         "Examples"
+        ],
+        "rows": [
+         [
+          "Direction",
+          "Which way?",
+          "Trend, moving average, daily chart"
+         ],
+         [
+          "Location",
+          "Where?",
+          "Support, fair value gap, yesterday's low"
+         ],
+         [
+          "Timing",
+          "When?",
+          "Session open, break of structure, a strong candle"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "Don't collect too many",
+       "p": [
+        "Three good reasons is plenty. If you wait for seven, you'll never trade. If you go looking for reasons after you've already decided to buy, you'll always find some.",
+        "And confluence doesn't mean certain. These trades still lose, so the stop goes in the same as always."
+       ]
+      }
+     ],
+     "steps": [
+      "Direction first: which way is the bigger trend?",
+      "Location: is price at a level that matters?",
+      "Timing: has something just happened to say now?",
+      "All three? Plan the trade. Only one or two? Wait."
+     ],
+     "mistake": "Deciding to buy first, then hunting for reasons. That's making excuses, not finding confluence.",
+     "words": [
+      [
+       "Confluence",
+       "Two or more separate reasons pointing to the same price."
+      ],
+      [
+       "Direction, location, timing",
+       "The three different kinds of reason worth stacking."
+      ]
+     ],
+     "points": [
+      "One reason is a guess. Three is worth a look.",
+      "Use different kinds of reason, not three versions of one.",
+      "More confluence means better odds, not a sure thing."
+     ],
+     "try": [
+      "/replay",
+      "Look for confluence in the replay simulator"
+     ],
+     "quiz": [
+      {
+       "q": "Which of these is real confluence?",
+       "a": [
+        "Uptrend, old support and a break of structure",
+        "RSI, MACD and momentum all rising",
+        "Two friends who both like the trade"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What are the three kinds of reason?",
+       "a": [
+        "Direction, location, timing",
+        "Fast, medium, slow",
+        "Buy, sell, hold"
+       ],
+       "c": 0
+      },
+      {
+       "q": "A trade has three strong reasons. Do you still need a stop?",
+       "a": [
+        "Yes, always",
+        "No, it's too strong to fail",
+        "Only in the first hour"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "level",
+      "answer": [
+       109,
+       111
+      ],
+      "chart": {
+       "keys": [
+        [
+         0,
+         102
+        ],
+        [
+         3,
+         109.5
+        ],
+        [
+         6,
+         100.3
+        ],
+        [
+         10,
+         109.5
+        ],
+        [
+         12,
+         105.5
+        ],
+        [
+         19,
+         120
+        ],
+        [
+         24,
+         113.5
+        ]
+       ],
+       "n": 25,
+       "seed": 911,
+       "noise": 0.5,
+       "wick": 0.6,
+       "pad": 3,
+       "lines": [
+        {
+         "y": 120,
+         "label": "High 120",
+         "c": "k"
+        },
+        {
+         "y": 100,
+         "label": "Low 100",
+         "c": "k"
+        }
+       ],
+       "reveal": {
+        "lines": [
+         {
+          "y": 110,
+          "label": "110",
+          "c": "g"
+         }
+        ]
+       }
+      },
+      "task": "Price is pulling back. Click where the old ceiling and the halfway point line up.",
+      "hint": "Where did price turn down twice before it broke out? It's halfway between 100 and 120.",
+      "explain": "110 stopped price twice before the breakout, and it's exactly halfway from 100 to 120. Two reasons, one price."
+     },
+     "drills": [
+      {
+       "type": "choice",
+       "task": "Price is at yesterday's low and the daily trend is up. Which reason is still missing?",
+       "options": [
+        "Timing: something that says now",
+        "Another indicator",
+        "A bigger position"
+       ],
+       "answer": 0,
+       "hint": "You have direction and location.",
+       "explain": "You know which way and where. Wait for a sign on the small chart, like a break of structure, before you get in."
+      }
+     ]
     }
    ]
   },
@@ -17734,7 +18537,7 @@
        ],
        "chart": {
         "type": "line",
-        "title": "Illustration: a currency as its central bank keeps raising rates",
+        "title": "A currency while its rates go up (example)",
         "series": [
          [
           0,
@@ -17911,7 +18714,7 @@
        ],
        "chart": {
         "type": "line",
-        "title": "Illustration: yearly inflation rising, then cooling",
+        "title": "Yearly inflation (example)",
         "series": [
          [
           0,
@@ -18973,7 +19776,7 @@
   {
    "id": "markets",
    "title": "Markets up close",
-   "blurb": "How forex, indices, gold and crypto each behave.",
+   "blurb": "How forex, stocks, indices, gold and crypto each behave.",
    "lessons": [
     {
      "id": "trading-forex",
@@ -19189,6 +19992,236 @@
        "hint": "Yen pairs are the exception."
       }
      ]
+    },
+    {
+     "id": "trading-stocks",
+     "title": "Trading single stocks",
+     "idea": "A stock is a small piece of one company. Its price moves with the whole market, but company news can send it off on its own.",
+     "picture": "Think of a football team. Most weeks a player does about as well as the team. Then one day they get injured or score four goals, and it's all about them.",
+     "why": "Stocks are the market most people already know. But they can jump while you're asleep, which catches out anyone who's only traded currencies or futures.",
+     "sections": [
+      {
+       "h": "Two things move a stock",
+       "p": [
+        "The first is the market. When the S&P 500 has a bad day, most stocks fall with it, good companies included.",
+        "The second is the company: its results, a new product, a lawsuit, a change of boss. That's the part you can't see on an index chart."
+       ]
+      },
+      {
+       "h": "Results day",
+       "p": [
+        "US companies report their results every three months. Most do it before the market opens or after it closes, so the price jumps while you can't trade.",
+        "Your stop loss can't protect you from that. If a stock closes at $100 and opens at $88, you get out near $88, wherever your stop was."
+       ],
+       "chart": {
+        "candles": [
+         [
+          96,
+          97.2,
+          95.5,
+          96.8
+         ],
+         [
+          96.8,
+          98,
+          96.3,
+          97.6
+         ],
+         [
+          97.6,
+          98.4,
+          97,
+          97.3
+         ],
+         [
+          97.3,
+          99,
+          97.1,
+          98.7
+         ],
+         [
+          98.7,
+          99.6,
+          98.2,
+          99.2
+         ],
+         [
+          99.2,
+          100.4,
+          98.9,
+          99.8
+         ],
+         [
+          99.8,
+          100.6,
+          99.3,
+          100
+         ],
+         [
+          88,
+          89.4,
+          86.2,
+          87
+         ],
+         [
+          87,
+          88.3,
+          85.8,
+          86.6
+         ],
+         [
+          86.6,
+          87.9,
+          86,
+          87.5
+         ],
+         [
+          87.5,
+          88.2,
+          86.7,
+          87.1
+         ],
+         [
+          87.1,
+          88.6,
+          86.8,
+          88.2
+         ]
+        ],
+        "lines": [
+         {
+          "y": 97,
+          "from": 5,
+          "to": 11,
+          "label": "Your stop",
+          "c": "r"
+         }
+        ],
+        "notes": [
+         {
+          "i": 6,
+          "at": "high",
+          "text": "Closes at 100",
+          "c": "k"
+         },
+         {
+          "i": 7,
+          "at": "low",
+          "text": "Opens at 88",
+          "c": "r"
+         }
+        ]
+       },
+       "cap": "The stop was at 97. The first price anyone could trade at was 88."
+      },
+      {
+       "h": "How stocks compare",
+       "p": [
+        "Here's what changes if you're coming from another market."
+       ],
+       "table": {
+        "head": [
+         "",
+         "Single stocks",
+         "Index futures"
+        ],
+        "rows": [
+         [
+          "Open",
+          "6.5 hours a day in the US",
+          "Almost all day"
+         ],
+         [
+          "Overnight jumps",
+          "Common",
+          "Smaller, but they happen"
+         ],
+         [
+          "News to watch",
+          "The company and the market",
+          "The economy"
+         ],
+         [
+          "How many to choose from",
+          "Thousands",
+          "A handful"
+         ]
+        ]
+       },
+       "after": "With thousands of stocks, choosing is half the work. Start with five to ten big, busy ones and get to know how they move."
+      }
+     ],
+     "steps": [
+      "Make a short list of five to ten big companies.",
+      "Look up when each one reports its results.",
+      "Check the index first: is the whole market up or down?",
+      "Don't hold through results unless you've planned for a jump."
+     ],
+     "mistake": "Buying a tiny, cheap stock because it's 'only' 50p. Few people trade them, so the spread is wide and it can be hard to get out.",
+     "words": [
+      [
+       "Earnings",
+       "A company's results. US companies report them every quarter."
+      ],
+      [
+       "Gap",
+       "A jump between one day's close and the next day's open."
+      ],
+      [
+       "Penny stock",
+       "A very low-priced share in a small company. Often risky and hard to sell."
+      ]
+     ],
+     "points": [
+      "Stocks move with the market and with their own news.",
+      "Results can make price jump past your stop.",
+      "A short list you know well beats a long one you don't."
+     ],
+     "try": [
+      "/stock-position-size-calculator",
+      "Size a stock trade"
+     ],
+     "quiz": [
+      {
+       "q": "A stock closes at $50 with your stop at $48. It opens at $42. Where do you get out?",
+       "a": [
+        "Around $42",
+        "At $48",
+        "At $50"
+       ],
+       "c": 0
+      },
+      {
+       "q": "How often do US companies report results?",
+       "a": [
+        "Every three months",
+        "Every week",
+        "Once a year"
+       ],
+       "c": 0
+      },
+      {
+       "q": "The whole market drops 3%. What do most stocks do?",
+       "a": [
+        "Fall too",
+        "Rise",
+        "Stop trading"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "You're in a stock for a quick trade. The company reports results tonight after the close, and you have no plan for that. What's sensible?",
+      "options": [
+       "Close it before the bell",
+       "Move the stop closer",
+       "Buy more"
+      ],
+      "answer": 0,
+      "hint": "Can a stop loss work while the market is closed?",
+      "explain": "A stop can't fill while the market is shut. With no plan for a jump, the simple answer is not to be in it."
+     }
     },
     {
      "id": "trading-indices-and-futures",
@@ -19948,6 +20981,297 @@
        "hint": "Remember liquidation."
       }
      ]
+    },
+    {
+     "id": "correlation",
+     "title": "Correlation: when three trades are really one",
+     "idea": "Some markets move together. If you buy three that do, you haven't got three trades. You've got one big one.",
+     "picture": "It's like carrying three umbrellas in case one breaks. If the wind is strong enough to break one, it'll probably break all three.",
+     "why": "People risk a careful 1% per trade, open three at once, and lose 3% in a minute. They followed their rule and still took three times the risk.",
+     "sections": [
+      {
+       "h": "Together, or opposite",
+       "p": [
+        "When two markets usually go the same way, they're positively correlated. When they usually go opposite ways, they're negatively correlated."
+       ],
+       "chart": {
+        "type": "panels",
+        "panels": [
+         {
+          "type": "line",
+          "title": "Usually together",
+          "series": [
+           [
+            0,
+            100
+           ],
+           [
+            1,
+            102
+           ],
+           [
+            2,
+            101
+           ],
+           [
+            3,
+            104
+           ],
+           [
+            4,
+            102.5
+           ],
+           [
+            5,
+            106
+           ],
+           [
+            6,
+            105
+           ],
+           [
+            7,
+            108
+           ]
+          ],
+          "label": "NQ",
+          "c": "g",
+          "more": [
+           {
+            "series": [
+             [
+              0,
+              97
+             ],
+             [
+              1,
+              98.4
+             ],
+             [
+              2,
+              97.8
+             ],
+             [
+              3,
+              100
+             ],
+             [
+              4,
+              99
+             ],
+             [
+              5,
+              101.6
+             ],
+             [
+              6,
+              101
+             ],
+             [
+              7,
+              103
+             ]
+            ],
+            "label": "ES",
+            "c": "k"
+           }
+          ]
+         },
+         {
+          "type": "line",
+          "title": "Usually opposite",
+          "series": [
+           [
+            0,
+            100
+           ],
+           [
+            1,
+            101.5
+           ],
+           [
+            2,
+            101
+           ],
+           [
+            3,
+            103.5
+           ],
+           [
+            4,
+            102.5
+           ],
+           [
+            5,
+            105
+           ],
+           [
+            6,
+            104.2
+           ],
+           [
+            7,
+            107
+           ]
+          ],
+          "label": "Dollar",
+          "c": "g",
+          "more": [
+           {
+            "series": [
+             [
+              0,
+              107
+             ],
+             [
+              1,
+              105.6
+             ],
+             [
+              2,
+              106
+             ],
+             [
+              3,
+              103.4
+             ],
+             [
+              4,
+              104.4
+             ],
+             [
+              5,
+              102
+             ],
+             [
+              6,
+              102.8
+             ],
+             [
+              7,
+              100
+             ]
+            ],
+            "label": "EUR/USD",
+            "c": "r"
+           }
+          ]
+         }
+        ]
+       },
+       "cap": "NQ and ES are both US stock indices. EUR/USD tends to fall when the dollar rises."
+      },
+      {
+       "h": "Which ones to know",
+       "p": [
+        "You don't need numbers for this. Just know the usual groups."
+       ],
+       "table": {
+        "head": [
+         "Group",
+         "Usually move"
+        ],
+        "rows": [
+         [
+          "NQ, ES and most big US stocks",
+          "Together"
+         ],
+         [
+          "EUR/USD and GBP/USD",
+          "Together"
+         ],
+         [
+          "Bitcoin and most other coins",
+          "Together"
+         ],
+         [
+          "EUR/USD and the US dollar index",
+          "Opposite"
+         ]
+        ]
+       },
+       "after": "These are habits, not laws. They get stronger in a panic, when almost everything falls together, and they can break for weeks at a time."
+      },
+      {
+       "h": "Count your real risk",
+       "p": [
+        "Before you open a second trade, ask one question: if the first one loses, will this one probably lose too? If yes, treat them as one trade and split the risk between them."
+       ],
+       "example": [
+        "You buy NQ, ES and a big tech stock, risking 1% on each.",
+        "US stocks drop. All three hit their stops.",
+        "You've lost 3%, not 1%.",
+        "Split 1% across the three and the same bad hour costs you 1%."
+       ]
+      }
+     ],
+     "steps": [
+      "List your open trades.",
+      "Mark the ones that usually move together.",
+      "Add up the risk on that group.",
+      "If it's more than you'd risk on one trade, cut it down."
+     ],
+     "mistake": "Thinking you're spread out because you have five trades on. If they all need the dollar to fall, you have one trade.",
+     "words": [
+      [
+       "Correlation",
+       "How closely two markets move together."
+      ],
+      [
+       "Exposure",
+       "How much you stand to lose if one thing goes wrong."
+      ]
+     ],
+     "points": [
+      "Trades that move together count as one trade.",
+      "Split your risk across the group.",
+      "In a panic, almost everything moves together."
+     ],
+     "try": [
+      "/risk",
+      "Work out the size for each trade"
+     ],
+     "quiz": [
+      {
+       "q": "You buy EUR/USD and GBP/USD, risking 1% each. If the dollar jumps, what's likely?",
+       "a": [
+        "Both lose, so about 2%",
+        "One wins and one loses",
+        "Nothing happens"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Two markets that usually go opposite ways are…",
+       "a": [
+        "negatively correlated",
+        "positively correlated",
+        "broken"
+       ],
+       "c": 0
+      },
+      {
+       "q": "When do most markets start falling together?",
+       "a": [
+        "In a panic",
+        "On quiet days",
+        "At weekends only"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "You're already long NQ. Which extra trade adds the most to the same risk?",
+      "options": [
+       "Long ES",
+       "Long gold",
+       "No trade"
+      ],
+      "answer": 0,
+      "hint": "Which one follows US stocks?",
+      "explain": "NQ and ES are both US stock indices and usually move together. If one hits its stop, the other often does too."
+     }
     }
    ]
   },
@@ -21729,7 +23053,7 @@
         "type": "bars",
         "h": 250,
         "suffix": "%",
-        "title": "Chance of at least one losing streak in 100 trades, winning 50%",
+        "title": "Chance of a streak in 100 trades (50% wins)",
         "bars": [
          [
           "5 in a row",
@@ -26232,7 +27556,7 @@
        "chart": {
         "type": "line",
         "h": 270,
-        "title": "Win rate so far, for a strategy that wins half the time",
+        "title": "Win rate so far (true rate: 50%)",
         "series": [
          [
           1,
@@ -27032,7 +28356,7 @@
        "chart": {
         "type": "line",
         "h": 290,
-        "title": "$2,000 trailing drawdown, updated at the end of each day",
+        "title": "$2,000 trailing drawdown, end of day",
         "series": [
          [
           0,
@@ -27251,7 +28575,7 @@
         "type": "bars",
         "h": 250,
         "suffix": "",
-        "title": "How many full bad days until a $2,000 max loss is gone?",
+        "title": "Full bad days until $2,000 is gone",
         "bars": [
          [
           "$1,000 a day",

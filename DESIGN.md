@@ -374,7 +374,7 @@ Boris asked for the whole site to feel more professional and premium, with more 
 - **Course page:** one yellow button at the top. The quiz invitation is a quiet row.
 
 ### Charts you can watch (`chart-play.js`)
-- Every lesson chart (not the practice drills) plays itself once when you reach it: candles print one at a time, and each label waits until price gets there, with a short pause so it can be read. Then there's a Play button and a slider.
+- Every lesson chart (not the practice drills) plays itself once when you reach it: candles print one at a time, and each label waits until price gets there, with a short pause so it can be read. Then there's a "Watch again" button. No slider: Boris didn't like seeing the drag line (22 Dec 2026).
 - The page always contains the finished chart, so it works without JavaScript and prints whole. With reduced motion nothing plays by itself, but Play still works.
 - It reads the drawing that `_build/charts.py` makes, so new charts get it for free. Levels appear after price has touched them once, because nobody knows a level in advance. Entry, stop and target lines are there from the start (`PLAN` in chart-play.js).
 - Each level on /learn/ shows one of its charts playing. Pick which in `DEMO` in `_build/course.py`.
@@ -382,3 +382,17 @@ Boris asked for the whole site to feel more professional and premium, with more 
 
 ### Times
 - Visitors are roughly 41% US and 34% UK (Dec 2026). Pages show the visitor's own time where they can. Anything written as fixed text (emails, Discord posts) gives both: "1:30pm UK / 8:30am New York".
+
+## Course notebook look (23 Dec 2026): overrides the older lesson notes above
+Boris found the lessons "all just black text" and asked for highlights, a more distinctive layout and a more premium feel.
+- **Highlighter:** one line per part is highlighted (`mark.mk-l`). The phrases are picked by hand in `_build/course_marks.txt` and must match the lesson text exactly. `course.py` stops with an error if one doesn't, so if you edit a sentence, edit its highlight too. Never highlight more than one line per part.
+- **Coloured words:** buyer words (buyers, uptrend, higher high, take profit, +3R) are green and seller words (sellers, downtrend, stop loss, -1R) are red, at most three per paragraph. Done by `colour()` in `course.py`. Same meaning as the candles.
+- **Level inks:** every level has its own ink (`INK` in `course.py`, `--lv` on the page): its cover, part numbers, labels, steps and its tile on /learn. A new level needs a colour there. No purple, and no bright red (it reads as a warning).
+- **Cover:** each lesson opens on a tinted card with the level's drawing and what's inside (minutes, charts, practice).
+- **Guess first:** every lesson has one quick two-answer question before the lesson (the `?` line in `course_marks.txt`). No score. Guessing first helps people remember. GoatCounter: `guess-<lesson>`.
+- **Your turn:** the first practice question now sits in the middle of the lesson, after part 2 unless `TURN_AFTER` says otherwise. The rest stay before the quick check.
+- **Boxes have different jobs, so they look different:** Picture it = level tint and serif italic; Watch out = soft red; Remember = soft green; Example = a list with the answer in bold.
+- **Key words** are tap-to-check cards. **Two-column tables** stay tables on phones, and percentages get a small bar.
+- Chart titles: 45 characters or fewer, or phones cut them off.
+- New lessons (87 in total): trading-styles, recovering-from-losses, confluence, atr-and-volatility, trading-stocks, correlation.
+- PDFs use the same highlights.

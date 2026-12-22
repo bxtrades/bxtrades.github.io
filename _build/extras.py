@@ -165,7 +165,7 @@ ABOUT = '''  <main class="page ab" id="about">
     <p class="lead">I'm Boris, or BX. I'm an engineering student learning to trade ES and NQ futures in public, and explaining one idea at a time in plain English.</p>
 
     <section class="ab-sec"><h2>What this site is</h2>
-      <p>Free tools, a free 81-lesson course and a daily chart game, for traders in any market. No sign-up, nothing to buy. Everything you type is saved in your own browser unless you choose to sign in.</p>
+      <p>Free tools, a free 87-lesson course and a daily chart game, for traders in any market. No sign-up, nothing to buy. Everything you type is saved in your own browser unless you choose to sign in.</p>
     </section>
 
     <section class="ab-sec"><h2>Where I'm at, honestly</h2>

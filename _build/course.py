@@ -20,9 +20,70 @@ C = json.load(open(os.path.join(ROOT, "data/course.json"), encoding="utf-8"))
 
 import math
 
-FX_V = 4  # bump when course-fx.css / course-fx.js change (and in sw.js)
+FX_V = 5  # bump when course-fx.css / course-fx.js change (and in sw.js)
 FX_CSS = f'<link rel="stylesheet" href="/course-fx.css?v={FX_V}">'
-FX_JS = f'<script src="/course-fx.js?v={FX_V}"></script><script src="/chart-play.js?v=1"></script>'
+FX_JS = f'<script src="/course-fx.js?v={FX_V}"></script><script src="/chart-play.js?v=2"></script>'
+
+
+# ---------- how lesson words look: highlights, coloured words, "Guess first" (texts in _build/course_marks.txt) ----------
+MARKS, GUESS = {}, {}
+_id = None
+for _ln in open(os.path.join(ROOT, "_build/course_marks.txt"), encoding="utf-8"):
+    _ln = _ln.rstrip("\n")
+    if _ln.startswith("@"):
+        _id = _ln[1:].strip()
+    elif _ln.startswith("= "):
+        MARKS.setdefault(_id, []).append(_ln[2:])
+    elif _ln.startswith("? "):
+        q_, a_, b_, c_, r_ = _ln[2:].split(" | ")
+        GUESS[_id] = {"q": q_, "a": [a_, b_], "c": int(c_) - 1, "r": r_}
+
+# Green means buyers, up and profit. Red means sellers, down and loss. Same colours as the candles, on every page.
+_UP = r"higher highs?|higher lows?|uptrends?|buyers|going long|green candles?|take profit|bullish|\+\d[\d.]*R"
+_DN = r"lower highs?|lower lows?|downtrends?|sellers|going short|red candles?|stop loss(?:es)?|bearish|[\u2212-]\d[\d.]*R"
+_CW = re.compile(rf"(?<![\w+\u2212-])(?:(?P<u>{_UP})|(?P<d>{_DN}))(?!\w)", re.I)
+
+
+def colour(t, seen=None):
+    """Colour each buyer/seller word the first time it turns up in a paragraph (three at most, so it stays calm)."""
+    seen = set() if seen is None else seen
+    def f(m):
+        w = m.group(0)
+        if w.lower() in seen or len(seen) >= 3:
+            return w
+        seen.add(w.lower())
+        return f'<b class="{"w-up" if m.group("u") else "w-dn"}">{w}</b>'
+    return _CW.sub(f, esc(t))
+
+
+USED = set()
+def rich(t, lid=None):
+    """Paragraph text with its highlight (if one of this lesson's phrases is in it) and coloured words."""
+    for m in MARKS.get(lid, []):
+        if m in t:
+            USED.add((lid, m))
+            a, b = t.split(m, 1)
+            seen = set()
+            return colour(a, seen) + f'<mark class="mk-l">{esc(m)}</mark>' + colour(b, seen)
+    return colour(t)
+
+
+# Each level has its own ink, like a set of notebooks: used on its cover, its numbers and its small labels.
+INK = {"start-here": "#1f7a4d", "foundations": "#2f5f86", "first-trade": "#a8591a", "risk": "#6b6414", "stay-safe": "#26696d",
+       "chart-patterns": "#7a5a12", "indicators": "#3a5590", "price-action": "#8a3b4c", "trading-day": "#a5620f", "news-and-economy": "#2c6785",
+       "markets": "#4f6b22", "setups": "#1f6f5c", "psychology": "#8b4a2b", "putting-it-together": "#34527a", "your-numbers": "#2f5f86", "prop-firms": "#5f4a35"}
+def ink(lid):
+    return INK.get(lid, "#1f7a4d")
+
+
+def bars_col(t):
+    """Two-column tables that end in a percentage get a small bar, so you can see the difference and not only read it."""
+    return len(t["head"]) == 2 and all(re.match(r"\d+(\.\d+)?%", r[1]) for r in t["rows"])
+
+
+# The first practice question sits in the middle of the lesson, right after the part it's about. Default: after part 2.
+TURN_AFTER = {k: 99 for k in ("how-the-market-moves", "volume-and-vwap", "how-drawdown-works", "trading-the-news", "spotting-trading-scams", "what-you-need-to-start",
+                              "trading-indices-and-futures", "what-a-trade-really-costs", "prop-firms-vs-live", "interest-rates", "revenge-trading", "atr-and-volatility", "correlation", "trading-styles")}
 
 
 def pdf_link(lv, n, lesson=False):
@@ -150,14 +211,14 @@ for li, lv in enumerate(C["levels"]):
     vids = sum(1 for x in lv_lessons if x.get("video"))
     LV_MIN[lv["id"]] = mins
     nq, npass = test_size(lv)
-    tiles.append(f'''<button type="button" class="lt" role="tab" id="lt-{lv["id"]}" aria-controls="lv-{lv["id"]}" aria-selected="false" data-level="{lv["id"]}">
+    tiles.append(f'''<button type="button" class="lt" role="tab" id="lt-{lv["id"]}" aria-controls="lv-{lv["id"]}" aria-selected="false" data-level="{lv["id"]}" style="--lv:{ink(lv["id"])}">
         <span class="lt-top"><span class="lt-n mono" aria-hidden="true">{li + 1:02d}</span><span class="lt-tag" data-lt-tag></span>{glyph(lv["id"])}</span>
         <span class="lt-k">Level {li + 1}</span><b>{esc(lv["title"])}</b><span class="lt-b">{esc(lv["blurb"])}</span>
         <span class="lt-p"><i style="width:0"></i></span><span class="lt-c mono"><span data-lv-done>0</span>/{n} done<span class="lt-min"> · ~{mins} min</span></span>
         <span class="lt-go"><span class="lt-go-a">See {n} lessons</span><span class="lt-go-b">Showing below</span><span class="lt-go-i" aria-hidden="true">↓</span></span></button>''')
     meta = [f"{n} lessons", f"~{mins} min"] + ([f"{vids} video{'s' if vids != 1 else ''}"] if vids else [])
     panels.append(f'''
-    <section class="lv" id="lv-{lv["id"]}" role="tabpanel" aria-labelledby="lt-{lv["id"]}" data-level="{lv["id"]}" tabindex="-1">
+    <section class="lv" id="lv-{lv["id"]}" role="tabpanel" aria-labelledby="lt-{lv["id"]}" data-level="{lv["id"]}" tabindex="-1" style="--lv:{ink(lv["id"])}">
       <div class="lv-top"><button type="button" class="lv-all" data-lv-all><span aria-hidden="true">↑</span> All levels</button><span class="lv-step mono">Level {li + 1} of {len(C["levels"])}</span><span class="lv-arrows">{lv_arrow(li - 1, "prev")}{lv_arrow(li + 1, "next")}</span></div>
       <header class="lv-head"><span class="lv-n" aria-hidden="true">{li + 1:02d}</span><p class="lv-k">Level {li + 1} of {len(C["levels"])}</p><h2>{esc(lv["title"])}</h2><p class="lv-b">{esc(lv["blurb"])}</p><ul class="lv-meta mono">{"".join(f"<li>{m}</li>" for m in meta)}</ul><p class="lv-p mono"><span data-lv-done>0</span> of {n} done</p><a class="btn primary lv-go" data-lv-go href="/learn/{lv_lessons[0]["id"]}">Start with lesson {lv_lessons[0]["n"]} →</a>{pdf_link(lv, li + 1)}</header>
       <div class="lv-body">
@@ -234,7 +295,7 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free trading course for complete beginners: {TOTAL} short lessons in order, from what trading is to your first practice trade, risk, strategy and prop firm evals.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    head_extra=FX_CSS, scripts='<script src="/learn.js?v=13"></script>' + FX_JS))
+    head_extra=FX_CSS, scripts='<script src="/learn.js?v=14"></script>' + FX_JS))
 
 # ---------- lesson pages ----------
 for i, le in enumerate(flat):
@@ -242,14 +303,15 @@ for i, le in enumerate(flat):
     prev = flat[i - 1] if i > 0 else None
     nxt = flat[i + 1] if i + 1 < TOTAL else None
     pic = f'<figure class="l-pic"><img src="/images/glossary/{le["pic"]}?v=2" alt="Diagram: {esc(le["title"].lower())}" loading="lazy" decoding="async"></figure>' if le.get("pic") and not le.get("sections") else ""
-    pts = "".join(f"<li>{esc(p)}</li>" for p in le["points"])
+    pts = "".join(f"<li>{colour(p)}</li>" for p in le["points"])
     secs = []
     toc = []
     for sec in le.get("sections", []):
         sid = re.sub(r"[^a-z0-9]+", "-", sec["h"].lower()).strip("-")
+        sid = "steps-on-the-chart" if sid == "step-by-step" else sid  # "step-by-step" is taken by the steps list below
         toc.append((sid, sec["h"]))
-        h = [f'<section class="l-sec" id="{sid}"><h2>{esc(sec["h"])}</h2>']
-        h += [f"<p>{esc(p)}</p>" for p in sec.get("p", [])]
+        h = [f'<section class="l-sec l-num" id="{sid}"><h2><span class="l-no" aria-hidden="true">{len(toc)}</span>{esc(sec["h"])}</h2>']
+        h += [f"<p>{rich(p, le['id'])}</p>" for p in sec.get("p", [])]
         if sec.get("chart"):
             cap = f'<figcaption>{esc(sec["cap"])}</figcaption>' if sec.get("cap") else ""
             alt_ = sec.get("cap") or sec["h"]
@@ -257,12 +319,14 @@ for i, le in enumerate(flat):
             h.append(f'<figure class="ch"><div class="ch-d">{chart_svg(sec["chart"], alt_, w=side_w(sec["chart"]))}</div><div class="ch-m" aria-hidden="true">{chart_svg(sec["chart"], alt_, w=420)}</div>{cap}</figure>')
         if sec.get("table"):
             t = sec["table"]
-            h.append('<div class="l-tabwrap"><table class="l-tab"><thead><tr>' + "".join(f"<th>{esc(x)}</th>" for x in t["head"]) + "</tr></thead><tbody>" +
-                     "".join("<tr>" + "".join(f'<td data-label="{esc(t["head"][ci]) if ci < len(t["head"]) else ""}">{esc(x)}</td>' for ci, x in enumerate(r)) + "</tr>" for r in t["rows"]) + "</tbody></table></div>")
+            two, bar = len(t["head"]) == 2, bars_col(t)
+            cell = lambda ci, x: esc(x) + (f'<i class="l-bar" style="--p:{re.match(r"[0-9.]+", x).group(0)}%" aria-hidden="true"></i>' if bar and ci == 1 else "")
+            h.append(f'<div class="l-tabwrap"><table class="l-tab{" two" if two else ""}{" has-bar" if bar else ""}"><thead><tr>' + "".join(f"<th>{esc(x)}</th>" for x in t["head"]) + "</tr></thead><tbody>" +
+                     "".join("<tr>" + "".join(f'<td data-label="{esc(t["head"][ci]) if ci < len(t["head"]) else ""}">{cell(ci, x)}</td>' for ci, x in enumerate(r)) + "</tr>" for r in t["rows"]) + "</tbody></table></div>")
         if sec.get("after"):
-            h.append(f'<p>{esc(sec["after"])}</p>')
+            h.append(f'<p>{rich(sec["after"], le["id"])}</p>')
         if sec.get("example"):
-            h.append('<div class="l-ex"><p class="l-h" style="margin-top:.2rem">Example</p>' + "".join(f"<p>{esc(x)}</p>" for x in sec["example"]) + "</div>")
+            h.append('<div class="l-ex"><p class="l-h" style="margin-top:.2rem">Example</p>' + "".join(f"<p>{colour(x)}</p>" for x in sec["example"]) + "</div>")
         h.append("</section>")
         secs.append("".join(h))
     # Playgrounds: hands-on toys (playground.js) for lessons where dragging and sliding teaches more than reading
@@ -271,8 +335,9 @@ for i, le in enumerate(flat):
               "bos": "Spot the break, candle by candle", "fvg": "Watch a gap form and fill", "sessions": "Drag through a trading day",
               "avg": "Change the length, watch the line", "rsi": "Change the RSI length", "fib": "Drag the swing, watch the levels"}
     play_html = "".join(f'<section class="l-sec pgd-sec" id="play-{k}"><h2>Play with it: {PLAY_T[k]}</h2><div class="pgd" data-pg="{k}"></div></section>' for k in le.get("play", []))
-    steps_html = ('<section class="l-sec" id="step-by-step"><h2>Step by step</h2><ol class="l-steps">' + "".join(f"<li>{esc(x)}</li>" for x in le["steps"]) + "</ol></section>") if le.get("steps") else ""
-    words_html = ('<details class="l-sec l-kw" open><summary><h2>Key words</h2></summary><div class="l-words">' + "".join(f"<div><b>{esc(w)}</b><span>{esc(d)}</span></div>" for w, d in le["words"]) + "</div></details>") if le.get("words") else ""
+    steps_html = ('<section class="l-sec" id="step-by-step"><h2>Step by step</h2><ol class="l-steps">' + "".join(f"<li>{colour(x)}</li>" for x in le["steps"]) + "</ol></section>") if le.get("steps") else ""
+    words_html = ('<section class="l-sec l-kw" id="key-words"><h2>Key words</h2><p class="l-kw-h">Say what each one means in your head, then tap to check.</p><div class="l-cards">' +
+                  "".join(f'<details class="fc"><summary>{esc(w)}</summary><p>{esc(d)}</p></details>' for w, d in le["words"]) + "</div></section>") if le.get("words") else ""
     if le.get("video"):
         vid_html = f'''<a class="l-vid" href="{le["video"]}" target="_blank" rel="noopener" data-goatcounter-click="course-video-{le["id"]}">
         <img src="{thumb(le)}" alt="" width="540" height="960" loading="lazy" decoding="async">
@@ -294,7 +359,7 @@ for i, le in enumerate(flat):
             body += '<div class="dr-os">' + "".join(f'<button type="button" class="qz-o" data-i="{k}">{esc(o)}</button>' for k, o in enumerate(dr["options"])) + "</div>"
         how = {"candle": "Tap or click a candle on the chart.", "level": "Tap or click a price level on the chart.", "choice": "Pick an answer."}[dr["type"]]
         count = f'<span class="dr-n">{di + 1} of {len(all_dr)}</span>' if len(all_dr) > 1 else ""
-        title = "Try it yourself" if di == 0 else "Practice"
+        title = "Your turn" if di == 0 else "Practice"
         parts.append(f'''<section class="dr{" dr-more" if di else ""}" data-type="{dr["type"]}" data-ans="{ans}" aria-labelledby="dr-h{di}">
       <h2 id="dr-h{di}">{title} {count}</h2>
       <p class="dr-task">{esc(dr["task"])}</p>
@@ -305,12 +370,19 @@ for i, le in enumerate(flat):
       <div class="dr-hint" hidden>{esc(dr["hint"])}</div>
       <button type="button" class="dr-show" hidden>Show me the answer</button>
     </section>''')
-    drill_html = "\n    ".join(parts)
+    # The first one goes in the middle of the lesson; the rest come at the end, before the quick check
+    turn_at = min(TURN_AFTER.get(le["id"], 2), len(secs)) if parts and secs else 0
+    if turn_at:
+        secs.insert(turn_at, parts[0])
+    drill_html = "\n    ".join(parts[1:] if turn_at else parts)
     # "In this lesson": a contents list in the side column on computers (like the docs on Stripe's site)
-    toc_items = [(i_, t_) for i_, t_ in toc] + ([("step-by-step", "Step by step")] if le.get("steps") else []) + [(f"play-{k}", "Play with it") for k in le.get("play", [])[:1]]
-    toc_items += ([("dr-h0", "Try it yourself")] if all_dr else []) + [("qz-h", "Quick check")]
+    toc_items = [(i_, t_) for i_, t_ in toc]
+    if turn_at:
+        toc_items.insert(turn_at, ("dr-h0", "Your turn"))
+    toc_items = toc_items + ([("step-by-step", "Step by step")] if le.get("steps") else []) + [(f"play-{k}", "Play with it") for k in le.get("play", [])[:1]]
+    toc_items += ([("dr-h1", "Practice")] if len(all_dr) > 1 else []) + [("qz-h", "Quick check")]
     toc_html = ('<nav class="l-toc" aria-label="In this lesson"><p>In this lesson</p><ol>' + "".join(f'<li><a href="#{i_}">{esc(t_)}</a></li>' for i_, t_ in toc_items) + "</ol></nav>")
-    why_html = f'<p class="l-why"><b>Why it matters.</b> {esc(le["why"])}</p>' if le.get("why") else ""
+    why_html = f'<p class="l-why"><b>Why it matters.</b> {colour(le["why"])}</p>' if le.get("why") else ""
     qs = []
     for qi, q in enumerate(le["quiz"]):
         # Mix up the answer order (the same way every build) so the right answer isn't always first
@@ -347,26 +419,38 @@ for i, le in enumerate(flat):
                   '<div class="qk-deck" hidden><div class="qk-bar"><i></i></div><div class="qk-track">' +
                   "".join(f'<article class="qk-card{" warn" if t == "Watch out" else ""}" aria-label="Card {ci + 1} of 4: {t}"><p class="qk-n">{ci + 1} / 4 · {t}</p>{b}</article>' for ci, (t, b) in enumerate(qcards)) +
                   '</div><div class="qk-nav"><button type="button" class="btn qk-prev" aria-label="Previous card">←</button><button type="button" class="btn primary qk-next">Next →</button></div></div></section>')
-    main = f'''  <main class="page lesson" data-id="{le["id"]}" data-total="{TOTAL}" data-ids="{" ".join(ids)}">
+    gs = GUESS.get(le["id"])
+    guess_html = (f'<section class="gs" data-c="{gs["c"]}" data-id="{le["id"]}" aria-labelledby="gs-q"><p class="gs-k">Guess first</p><p class="gs-q" id="gs-q">{esc(gs["q"])}</p>'
+                  '<div class="gs-os">' + "".join(f'<button type="button" data-i="{k}">{esc(a)}</button>' for k, a in enumerate(gs["a"])) + "</div>"
+                  f'<p class="gs-a" role="status" data-r="{esc(gs["r"])}">No score. Just see what you think.</p></section>') if gs else ""
+    n_ch = len([x for x in le.get("sections", []) if x.get("chart")])
+    plural = lambda n, w: f"{n} {w}{'' if n == 1 else 's'}"
+    chips = "".join(f"<li>{x}</li>" for x in [f"About {lesson_min(le)} min"] + ([plural(n_ch, "chart")] if n_ch else []) + ([plural(len(all_dr), "practice question")] if all_dr else []) + ([f"Something to play with"] if le.get("play") else []))
+    main = f'''  <main class="page lesson" style="--lv:{ink(lv["id"])}" data-id="{le["id"]}" data-total="{TOTAL}" data-ids="{" ".join(ids)}">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">{esc(le["title"])}</li></ol></nav>
     <div class="l-grid">
       <aside class="l-side">{vid_html}{toc_html}</aside>
       <div class="l-body">
-    <div class="l-hero">
-      <a class="l-lvl" href="/learn/#{lv["id"]}">{glyph(lv["id"])}<span><small>Level {le["lnum"]}</small>{esc(lv["title"])}</span></a>
-      <div class="l-track"><div class="cdots" aria-label="Lessons in this level">{steps}</div><span class="l-track-n mono">{pos} of {len(lv_flat)}</span></div>
-    </div>
-    <p class="kicker">Lesson {le["n"]} of {TOTAL}</p>
-    <h1 class="page-title">{esc(le["title"])}</h1>
-    <p class="l-idea l-lead">{esc(le["idea"])}</p>
+    <header class="cv">
+      <span class="cv-art" aria-hidden="true">{glyph(lv["id"])}</span>
+      <div class="l-hero">
+        <a class="l-lvl" href="/learn/#{lv["id"]}">{glyph(lv["id"])}<span><small>Level {le["lnum"]}</small>{esc(lv["title"])}</span></a>
+        <div class="l-track"><div class="cdots" aria-label="Lessons in this level">{steps}</div><span class="l-track-n mono">{pos} of {len(lv_flat)}</span></div>
+      </div>
+      <p class="cv-k">Lesson {le["n"]} of {TOTAL}</p>
+      <h1 class="page-title">{esc(le["title"])}</h1>
+      <p class="l-idea l-lead">{esc(le["idea"])}</p>
+      <ul class="cv-in" aria-label="What's in this lesson">{chips}</ul>
+    </header>
     {quick_html}
-        <div class="l-box"><p class="l-h">Picture it</p><p>{esc(le["picture"])}</p></div>
+        {guess_html}
         {why_html}
+        <div class="l-box pic"><p class="l-h">Picture it</p><p>{esc(le["picture"])}</p></div>
         {pic}
         {"".join(secs)}
         {steps_html}
         {play_html}
-        <div class="l-box warn"><p class="l-h">Watch out</p><p>{esc(le["mistake"])}</p></div>
+        <div class="l-box warn"><p class="l-h">Watch out</p><p>{colour(le["mistake"])}</p></div>
         {words_html}
         <div class="l-recap"><p class="l-h">Remember</p><ul>{pts}</ul></div>
         <div class="l-more"><a class="l-try" href="{le["try"][0]}">{esc(le["try"][1])} →</a>{pdf_link(lv, le["lnum"], lesson=True)}</div>
@@ -383,7 +467,7 @@ for i, le in enumerate(flat):
     <div class="hp" data-hp="{le["id"]}"><b>Was this lesson helpful?</b><div class="hp-btns"><button type="button" data-hp-v="yes" aria-pressed="false">👍 Yes</button><button type="button" data-hp-v="no" aria-pressed="false">👎 Not really</button></div><p class="hp-msg" role="status"></p></div>
     <section class="ask" aria-labelledby="ask-h">
       <h2 id="ask-h">Stuck on something?</h2>
-      <p>Ask in <b>❓ ask-and-discuss</b> on my free Discord. No question is too basic. Someone in the server, often me, will help.</p>
+      <p>Ask in <b>❓ questions</b> on my free Discord. No question is too basic. Someone in the server, often me, will help.</p>
       <div class="ask-go">
         <a class="btn primary" href="https://discord.com/channels/1565385965348847718/1565393456099229776" target="_blank" rel="noopener" data-ask="{esc(f'Lesson {le["n"]}: {le["title"]}')}" data-goatcounter-click="ask-{le["id"]}">Ask about this lesson ↗</a>
         <a class="ask-join" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener" data-goatcounter-click="ask-join-{le["id"]}">Not in the server yet? Join free first</a>
@@ -398,7 +482,10 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=2">', scripts='<script src="/learn.js?v=13"></script>' + FX_JS + '<script src="/nl.js?v=4" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
+        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=3">', scripts='<script src="/learn.js?v=14"></script>' + FX_JS + '<script src="/nl.js?v=4" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
+
+lost = [(k, m) for k, v in MARKS.items() for m in v if (k, m) not in USED]
+assert not lost, f"Highlights that don't match the lesson text any more: {lost}"
 
 # Remove pages for lessons that no longer exist
 for f in os.listdir(os.path.join(ROOT, "learn")):

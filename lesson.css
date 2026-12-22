@@ -175,3 +175,126 @@ main.lesson .pg-k{font:600 .95rem/1.4 var(--sans);letter-spacing:0;text-transfor
 main.lesson .chp svg{box-sizing:border-box;padding-top:.6rem;background:var(--card)}
 /* A chart title never sits against the top edge */
 main.lesson :is(.ch-d,.ch-m)>.chs:has(>.tt){box-sizing:border-box;padding-top:.6rem}
+
+/* ===== COURSE NOTEBOOK LOOK (23 Dec 2026) =====
+   Boris: "it's all just black text". Each level has its own ink (--lv, set in _build/course.py), one line per part is
+   highlighted, buyer words are green and seller words are red, and each kind of box looks different. See DESIGN.md. */
+main.lesson{--lvi:var(--lv,#1f7a4d);--lvt:color-mix(in srgb,var(--lvi) 9%,var(--card))}
+:root[data-theme="dark"] main.lesson{--lvi:color-mix(in srgb,var(--lv,#1f7a4d) 48%,#fff);--lvt:color-mix(in srgb,var(--lvi) 10%,var(--card))}
+main.lesson .mk-l{font:inherit;font-weight:500;letter-spacing:inherit;padding:.06em .1em;margin:0 -.1em;background:linear-gradient(transparent 12%,color-mix(in srgb,var(--hi) 72%,transparent) 12% 90%,transparent 90%) 0 0/100% 100% no-repeat;border-radius:3px}
+main.lesson .mk-l{color:var(--ink)}
+:root[data-theme="dark"] .mk-l{background-image:linear-gradient(transparent 12%,color-mix(in srgb,var(--hi) 34%,transparent) 12% 90%,transparent 90%)}
+html.fx .mk-l.wait{background-size:0% 100%}
+html.fx .mk-l{transition:background-size .9s .15s cubic-bezier(.3,.7,.2,1)}
+.w-up,.w-dn{font-weight:600}.w-up{color:var(--green)}.w-dn{color:var(--red)}
+main.lesson .mk-l .gl-term{color:inherit}
+
+/* Cover: the level's ink, its drawing, and what you're about to do */
+main.lesson .cv{position:relative;isolation:isolate;overflow:hidden;background:var(--lvt);border:1px solid color-mix(in srgb,var(--lvi) 22%,transparent);border-radius:22px;padding:1.5rem 1.9rem 1.7rem;margin:0 0 1.2rem}
+main.lesson .cv .l-hero{margin:0 0 2.1rem;padding-right:0}
+main.lesson .cv .l-lvl{background:var(--card);box-shadow:none;border-color:color-mix(in srgb,var(--lvi) 22%,transparent)}
+main.lesson .cv .l-lvl small{color:var(--lvi)}
+.cv-k{margin:0 0 .35rem;font:600 .95rem/1.4 var(--sans);color:var(--lvi)}
+main.lesson .cv .page-title{margin:0 0 .8rem;max-width:15em;text-wrap:balance}
+main.lesson .cv .l-lead{margin:0 0 1.3rem;max-width:25em;font-size:1.25rem}
+.cv-in{padding-right:12.5rem!important;list-style:none;display:flex;flex-wrap:wrap;gap:.35rem 1.35rem;margin:0;padding:0;font:500 .95rem/1.5 var(--sans);color:var(--body-ink)}
+.cv-in li{display:flex;align-items:center;gap:.5rem;margin:0}
+.cv-in li::before{content:"";width:.4rem;height:.4rem;border-radius:50%;background:var(--lvi)}
+.cv-art{position:absolute;right:1.1rem;bottom:1.1rem;z-index:-1;opacity:.3;pointer-events:none}
+.cv-art .lt-g{width:11.5rem;height:auto;display:block;background:none!important;border:0!important;padding:0!important}
+
+/* Guess first */
+.gs{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:1.25rem 1.45rem 1.35rem;margin:1.6rem 0 0}
+.gs-k{margin:0 0 .25rem;font:600 .95rem/1.4 var(--sans);color:var(--lvi)}
+main.lesson .gs-q{margin:0 0 .95rem;font:600 1.38rem/1.32 var(--serif);letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.gs-os{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.gs-os button{min-height:52px;padding:.65rem 1rem;border-radius:12px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink);font:600 1rem/1.3 var(--sans);cursor:pointer;transition:background-color .15s,border-color .15s,opacity .2s}
+.gs-os button:hover{background:var(--paper-2)}
+.gs-os button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.gs.did .gs-os button{cursor:default}.gs.did .gs-os button:not(.r):not(.w){opacity:.55}
+.gs-os button.r{background:color-mix(in srgb,var(--green) 16%,var(--card));border-color:var(--green)}
+.gs-os button.w{background:color-mix(in srgb,var(--red) 11%,var(--card));border-color:var(--red)}
+main.lesson .gs-a{margin:.8rem 0 0;font-size:.95rem;line-height:1.55;color:var(--muted)}
+main.lesson .gs.did .gs-a{font-size:1.05rem;color:var(--body-ink)}
+.gs-a b{color:var(--ink)}
+
+/* Numbered parts */
+main.lesson .l-num h2{display:flex;align-items:baseline;gap:.75rem}
+.l-no{flex:none;min-width:1.05em;font:600 2.3rem/1 var(--serif);color:var(--lvi)}
+main.lesson .l-why b:first-child{color:var(--lvi)}
+
+/* Boxes: one look per job */
+main.lesson .l-box.pic{background:var(--lvt);border-color:transparent;padding:1.3rem 1.6rem 1.45rem}
+main.lesson .l-box.pic .l-h{color:var(--lvi)}main.lesson .l-box.pic .l-h::before{background:var(--lvi)}
+main.lesson .l-box.pic p:not(.l-h){font:400 1.3rem/1.5 var(--serif);font-style:italic;color:var(--ink);text-wrap:pretty}
+main.lesson .l-box.warn{background:color-mix(in srgb,var(--red) 8%,var(--card));border-color:color-mix(in srgb,var(--red) 22%,transparent)}
+main.lesson .l-box.warn p:not(.l-h){font-size:1.1rem;color:var(--ink)}
+main.lesson .l-recap{background:color-mix(in srgb,var(--green) 9%,var(--card));border-color:color-mix(in srgb,var(--green) 24%,transparent)}
+main.lesson .l-recap li{font-size:1.1rem;color:var(--ink)}
+main.lesson .l-recap li+li{border-top-color:color-mix(in srgb,var(--green) 18%,transparent)}
+main.lesson .l-ex{padding-bottom:.5rem}
+main.lesson .l-ex p:not(.l-h){margin:0;padding:.62rem 0;border-top:1px dashed var(--line-2);font-size:1.05rem}
+main.lesson .l-ex p.l-h+p{border-top:0}
+main.lesson .l-ex p:last-child{font-weight:600;color:var(--ink)}
+
+/* Steps joined by a line, so they read as one path */
+main.lesson .l-steps li{position:relative;border-top:0;padding:.55rem 0 1.05rem 3.2rem}
+main.lesson .l-steps li::before{top:.35rem;width:2.1rem;height:2.1rem;border:0;background:var(--lvi);color:var(--paper);font-weight:600;z-index:1}
+main.lesson .l-steps li:not(:last-child)::after{content:"";position:absolute;left:calc(1.05rem - 1px);top:2.3rem;bottom:-.4rem;width:2px;background:color-mix(in srgb,var(--lvi) 26%,transparent)}
+
+/* Tables */
+main.lesson .l-tab th{background:var(--lvt);color:var(--ink)}
+.l-bar{display:block;height:7px;margin-top:.4rem;border-radius:4px;background:linear-gradient(90deg,var(--lvi) var(--p),color-mix(in srgb,var(--lvi) 14%,transparent) 0)}
+
+/* Key words: tap to check yourself */
+main.lesson .l-kw-h{margin:-.35rem 0 .9rem!important;font-size:1rem!important;color:var(--muted)!important}
+.l-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.7rem;align-items:start}
+.fc{border:1px solid var(--line-2);border-radius:14px;background:var(--card);overflow:hidden}
+.fc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:56px;box-sizing:border-box;padding:.7rem 1.05rem;font:600 1.12rem/1.3 var(--serif);color:var(--ink)}
+.fc summary::-webkit-details-marker{display:none}
+.fc summary::after{content:"Check";flex:none;font:600 .86rem var(--sans);color:var(--lvi)}
+.fc[open]{background:var(--lvt);border-color:transparent}.fc[open] summary::after{content:"Hide"}
+.fc summary:focus-visible{outline:3px solid var(--hi);outline-offset:-3px;border-radius:14px}
+main.lesson .fc p{margin:0;padding:0 1.05rem .95rem;font-size:1.02rem;line-height:1.55;color:var(--body-ink)}
+
+/* Your turn: practice in the middle of the lesson */
+main.lesson .l-sec+.dr{margin-top:2.8rem}
+main.lesson .dr:not(.dr-more) h2{color:var(--lvi)}
+main.lesson .qz-done:not([hidden]){font-weight:600}
+
+/* Playground sliders: thinner, in the level's ink */
+main.lesson .pgd input[type=range]{accent-color:var(--lvi)}
+
+@media(max-width:700px){
+  main.lesson .cv{padding:1.05rem 1.15rem 1.25rem;border-radius:18px;margin-bottom:.9rem}
+  main.lesson .cv .l-hero{margin-bottom:1.3rem}
+  main.lesson .cv .l-lead{font-size:1.12rem;margin-bottom:1rem}
+  .cv-art{right:.6rem;bottom:.6rem;opacity:.26}.cv-art .lt-g{width:6.8rem}
+  .cv-in{gap:.2rem 1rem;font-size:.9rem}
+  .gs{padding:1.05rem 1.1rem 1.15rem;margin-top:1.1rem}
+  main.lesson .gs-q{font-size:1.24rem}
+  main.lesson .l-box.pic{padding:1.05rem 1.15rem 1.2rem}main.lesson .l-box.pic p:not(.l-h){font-size:1.17rem}
+  .l-no{font-size:1.95rem}
+  .l-cards{grid-template-columns:1fr;gap:.5rem}
+  main.lesson .l-acts>.sv{font-size:0;gap:0;padding:.4rem .72rem}main.lesson .l-acts>.sv svg{margin:0}
+  /* Two-column tables stay a table on phones: one line per row instead of one card per row */
+  main.lesson .l-tab.two{border:1px solid var(--line);background:var(--card);border-radius:14px;overflow:hidden}
+  main.lesson .l-tab.two tbody{gap:0}
+  main.lesson .l-tab.two tr{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:.9rem;align-items:center;padding:.75rem 1rem;border:0;border-radius:0;background:none}
+  main.lesson .l-tab.two tr+tr{border-top:1px solid var(--line)}
+  main.lesson .l-tab.two td{display:block;padding:0;font-size:1rem}
+  main.lesson .l-tab.two td:first-child{border:0;margin:0;padding:0}
+  main.lesson .l-tab.two td::before{display:none}
+  main.lesson .l-tab.two thead{display:block}
+  main.lesson .l-tab.two thead tr{background:var(--lvt);padding:.6rem 1rem}
+  main.lesson .l-tab.two th{padding:0;border:0;background:none;font-size:.9rem}
+}
+@media(prefers-reduced-motion:reduce){html.fx .mk-l{transition:none}}
+@media print{.gs{display:none}.fc p{display:block}}
+main.lesson .l-why b.w-up{color:var(--green)}main.lesson .l-why b.w-dn{color:var(--red)}
+@media(max-width:700px){.cv-in{padding-right:6.4rem!important}}
+
+/* Chart player: just a button, no drag line (Boris, 22 Dec 2026). The caption follows it with no second divider. */
+main.lesson .cp-bar{padding:.55rem .7rem 0}
+main.lesson .cp .cp-bar+figcaption{border-top:0;padding-top:.3rem}
+main.lesson .cp .cp-bar:last-child{padding-bottom:.55rem}

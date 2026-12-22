@@ -1,0 +1,429 @@
+# The look of each lesson's words. Read by _build/course.py.
+#   @lesson-id
+#   = exact phrase from a paragraph   -> yellow highlighter (one per section at most: the line to remember)
+#   ? question | answer A | answer B | right one (1 or 2) | what we say after they guess
+# Green and red words (buyers, uptrend, stop loss...) are coloured automatically: see rich() in course.py.
+@what-is-trading
+= If the price goes up and you sell, you keep the difference.
+= long means you want it to go up, short means you want it to go down
+= it spends a lot of time on not losing too much
+? Can you make money when a price is falling? | Yes | No | 1 | You can. It's called going short, and it's the second thing in this lesson.
+@what-you-can-trade
+= What changes is when they're open and how much they tend to move.
+= Crypto never closes.
+= Start with one market and one way of trading it
+? Which market is open on Christmas Day? | US stocks | Bitcoin | 2 | Crypto never closes. Stocks have the shortest hours of all.
+@what-to-expect
+= around 80% of customers lose money on CFDs
+= Nobody can guarantee a profit from trading.
+? Out of 10 people trading CFDs, about how many lose money? | About 5 | About 8 | 2 | Around 8 in 10, according to the UK regulator. That's why this course starts with practice, not deposits.
+@what-you-need-to-start
+= Everything you need for the next few months fits on one laptop, or even a phone.
+= Check that a broker is regulated before you give it anything.
+= You don't need paid signals, a £500 course, lots of screens, or a big account.
+? How much do you need to spend to start practising? | Nothing | About £500 | 1 | Nothing. A free chart and a practice account is the whole kit.
+@candlesticks
+= The thick part is the body. It runs from the open to the close.
+= Long wicks show a fight.
+= not one candle at a time, but who's winning and when that changes
+? A candle has a tiny body and long wicks. Who won? | One side, easily | Nobody really | 2 | Nobody. Price went up and down, then finished about where it started.
+@how-the-market-moves
+= Price doesn't move because of a pattern on a chart.
+= That's all a price move is: orders being used up.
+= Before big news, markets often go quiet, because people are waiting.
+? What actually makes a price go up? | A pattern on the chart | Buyers more eager than sellers | 2 | It's always buyers against sellers. Patterns just show where that happened before.
+@trends-and-ranges
+= The dips are where traders who follow the trend look to buy.
+= Sellers are in control
+= It bounces between a ceiling and a floor
+= The bigger warning is when it then falls below the last higher low.
+? In an uptrend, does price ever go down? | Yes, all the time | No, that ends it | 1 | All the time. What matters is that each dip stops higher than the last one.
+@support-and-resistance
+= Draw it as a zone, not a thin line.
+= The old ceiling turns into a new floor.
+= Three or four clear levels beat twenty messy lines you can't read.
+? Price breaks up through a ceiling, then drifts back to it. What often happens? | It holds as a floor | It falls straight through | 1 | Old ceilings often become new floors. Traders call it a retest.
+@timeframes
+= The small drop on the right is just one dip inside the big climb on the left.
+= Most traders start on a higher timeframe to see the direction, then zoom in to time their entry.
+= look for direction on a timeframe 4 to 6 times bigger than the one you enter on
+? Can a market be going up and down at the same time? | Yes | No | 1 | Yes. It can be up over weeks and down over the last hour. It depends how far you zoom in.
+@setting-up-your-charts
+= Remove anything you don't understand yet.
+= Five drawing tools cover almost everything in this course.
+= Set price alerts on the levels you've drawn
+? Which chart helps a beginner more? | Clean, with 3 lines | Full of indicators | 1 | The clean one. If you can't see the price, you can't read it.
+@pips-lots-and-spreads
+= A move of 0.0001 is one pip.
+= each pip is worth about $10 on a standard lot
+= every trade starts slightly negative
+? You buy and sell again a second later. What do you end up with? | Exactly the same | Slightly less | 2 | Slightly less. The gap between the two prices is the cost of trading.
+@order-types
+= A limit order waits for a better price.
+= Set both the moment you enter, while you're calm.
+= your order can fill at a worse price than you asked for
+? You want to buy, but only if price dips first. Which order? | Limit order | Market order | 1 | A limit order waits for your price. A market order takes whatever's there now.
+@your-first-practice-trade
+= If price drops to 98, support has clearly failed, so that's your stop loss.
+= You'd be fine with either ending, because you chose both of them.
+= A losing trade that followed the plan is a good trade.
+? When should you decide where to get out? | Before you click buy | Once you see how it goes | 1 | Before. It's the only moment you're completely calm.
+@risk-to-reward
+= The distance from entry to stop is your risk. Traders call it 1R.
+= you can lose 7 trades out of 10 and still come out ahead
+= the right ratio is the one your setup actually reaches
+? You lose 7 trades out of 10. Can you still make money? | Yes | No | 1 | Yes, if each win is three times the size of each loss. That's what this lesson is about.
+@stop-loss-placement
+= where would this trade idea be wrong?
+= A wider stop just means a smaller trade.
+? What should decide where your stop goes? | How much I'm happy to lose | What the chart shows | 2 | The chart. You control the money with your trade size instead.
+@position-sizing
+= Size = money at risk ÷ (stop distance × value per point).
+= Different sizes, same loss if they're wrong.
+= Only the 'value per point' changes from market to market.
+? Your stop needs to be twice as far away. What happens to your trade size? | It halves | It doubles | 1 | It halves. The stop is wider, the trade is smaller, and the loss stays the same.
+@leverage
+= gains and losses are worked out on the big position, not on your deposit
+= on a £10,000 position, 1% is £100, which is everything you put in
+= the broker can close your trade for you
+= decide how much you're willing to lose first
+? At 1:100 leverage, how big a move against you wipes out your deposit? | 1% | 50% | 1 | Just 1%. Markets do that all the time.
+@managing-a-trade
+= Now the worst case is a scratch, not a loss.
+= Moving to breakeven too early gets you stopped out by normal wiggles
+= you never move your stop further away
+? You're in profit. Is it always smart to move your stop to breakeven straight away? | Yes | No | 2 | No. Too early, and a normal wiggle takes you out just before the move.
+@spotting-trading-scams
+= There was never any trade. The balance was only a number on a screen.
+= One is enough to walk away.
+? A trading site let you withdraw £50 with no trouble. Does that prove it's real? | Yes | No | 2 | No. Letting you take a little out is how they get you to put a lot in.
+@how-to-check-a-broker
+= A logo at the bottom of a website proves nothing
+= A clone is a scam using a real firm's name.
+= Read the name of the company in the account agreement
+= A prop firm sells you a test on a practice account.
+? A broker's website shows the FCA logo. Is that enough? | Yes | No | 2 | No. Anyone can paste in a logo. You check the regulator's own list.
+@what-a-trade-really-costs
+= That's how much of your risk is gone before you start.
+= Fewer, better trades cost less.
+= A stop that looks safe at 2pm can be hit by the spread alone at 10pm.
+? Same market, same spread. Which stop loses more of its risk to costs? | 5 pips | 50 pips | 1 | The tight one. The cost is the same, but it's a much bigger slice of a small stop.
+@signals-and-gurus
+= By the time you see it, the price has often moved.
+= A 90% win rate can still lose money.
+= the advice stays the same if you never click anything
+? Someone wins 90% of their trades. Are they making money? | Definitely | Not always | 2 | Not always. Win £10 nine times, lose £100 once, and you're down.
+@candlestick-patterns
+= Buyers took over in one go.
+= find the level first, then wait for a pattern there
+? Where does a hammer candle mean the most? | At support | Anywhere on the chart | 1 | At a level. In the middle of nowhere it's just a candle.
+@trend-lines-and-channels
+= You need two points to draw a line, and a third touch to confirm it.
+= It isn't a sell signal on its own.
+? Two traders draw the same trend line. Will the lines match exactly? | Yes | Often not | 2 | Often not, and that's fine. Treat it as an area.
+@breakouts-and-fakeouts
+= Those buyers are now trapped
+= A real breakout usually closes firmly beyond the level
+= Wait for the close, then the retest.
+? Price pokes above a ceiling. Is it a breakout yet? | Yes | Not until it closes there | 2 | Wait for the close. Lots of pokes snap straight back.
+@double-tops-and-head-and-shoulders
+= The pattern is only complete when a candle closes below the neckline.
+= The lower right shoulder shows buyers getting weaker.
+= treat the target as a guide, not a promise
+? Price has made two highs at the same level. Is that a double top? | Yes | Not yet | 2 | Not yet. It only counts once price closes below the low in between.
+@triangles-and-flags
+= When price breaks out of the top of the flag, the trend often continues.
+= Buyers are getting more eager.
+= wait for the breakout candle to close, not just a wick
+? Price shoots up, then drifts down a little. What's more likely? | Just a pause | The move is over | 1 | A small, tidy drift after a strong move is usually a pause. It's called a flag.
+@fibonacci
+= Deeper ones often reach 50% to 61.8%.
+= They're strongest when they line up with something else
+? Is there something magic about 61.8%? | Yes | No | 2 | No. It works partly because so many people are watching it.
+@moving-averages
+= No indicator can see the future.
+= price often pulls back to the average and bounces, like support that moves
+= They're better for confirming the trend than for timing an exact entry.
+? Does a moving average tell you what happens next? | Yes | No | 2 | No. It's an average of what already happened, so it's always a bit late.
+@rsi
+= Overbought doesn't mean 'sell now'.
+= if RSI is above 80, they wait for a pullback
+= Treat 70 and 30 as a warning to pay attention
+? RSI says 'overbought'. Should you sell? | Yes | Not on that alone | 2 | Not on that alone. In a strong trend it can stay overbought for a long time.
+@macd
+= MACD crossing above the signal line suggests momentum is turning up.
+= Shrinking histogram bars mean momentum is fading
+= It works best for confirming the direction of a clear trend.
+? Can price still be rising while its momentum is fading? | Yes | No | 1 | Yes, like a ball slowing down before it drops. MACD helps you see it.
+@bollinger-bands
+= wide bands mean a busy market and narrow bands mean a quiet one
+= Touching the outer band isn't automatically a reversal signal.
+? The bands squeeze tight. What often comes next? | A big move | More quiet, for good | 1 | Often a big move. The bands just don't tell you which way.
+@volume-and-vwap
+= A move on rising volume has more behind it than one on falling volume.
+= When price is above VWAP, buyers have been in control today.
+= Be careful when price breaks a level on tiny volume.
+? Price breaks a level, but hardly anyone is trading. Do you trust it? | Yes | Not really | 2 | Not really. Breaks on tiny volume are often fakeouts.
+@divergence
+= The buyers pushed price up, but with far less force.
+= The first two are warnings of a possible reversal.
+= Divergence can build for a long time before price actually turns
+? Price makes a new high but its strength is lower. What is it? | A warning | A sell signal | 1 | A warning. It can last for ages before anything happens.
+@liquidity
+= Those stops are orders waiting to be filled.
+= To sell a lot, they need a lot of buyers at the same moment.
+= Price often sweeps one side before making its real move towards the other.
+? Your stop gets hit, then price turns and goes your way. Bad luck? | Pure bad luck | There's often a reason | 2 | There's often a reason. Lots of stops sit in the same obvious place, and big orders need them.
+@break-of-structure
+= Each of those breaks is a break of structure, or BOS.
+= It means the easy uptrend is over
+= A candle that closes past the level is much stronger proof.
+? A wick pokes above the last high, then drops back. Has the trend carried on? | Yes | Not proven | 2 | Not proven. You want a candle to close past it.
+@supply-and-demand
+= The faster price left, the stronger the zone.
+= The first time price comes back to a zone, there are often orders still waiting there.
+? Which zone is stronger? | Never visited since | Visited five times | 1 | The fresh one. Each visit uses up some of the orders waiting there.
+@order-blocks
+= The last red candle before the push up is a bullish order block.
+= An order block without a break of structure is just a candle.
+= If price closes right through the order block, the idea is wrong.
+? Is every red candle before a green one an order block? | Yes | No | 2 | No. It has to be followed by a strong move that breaks structure.
+@fair-value-gaps
+= If they don't overlap, the space between them is a fair value gap (FVG).
+= Price often comes back into the gap before carrying on in the same direction.
+= They work best in the direction of the trend.
+? Price moves so fast it leaves a gap. What does it often do later? | Come back to it | Never return | 1 | It often comes back to fill the gap, then carries on.
+@premium-and-discount
+= the bottom half is the discount zone
+= in an uptrend, try not to buy at the top of the move
+? The market is going up. Where would you rather buy? | Top half of the move | Bottom half | 2 | The bottom half. Same trend, better price.
+@trading-sessions
+= Asia is quiet and builds a range.
+= roughly 13:30 to 16:30 UK time, the most traders are active at once
+? When do markets usually move the most? | London and New York both open | The middle of the night | 1 | When both are open at once. That's early afternoon in the UK and morning in New York.
+@previous-day-high-and-low
+= Yesterday's high and low are about as obvious as it gets.
+= Wait for the candle to close.
+= That gives you four lines at most.
+? You can only draw two lines before the day starts. Which two? | Yesterday's high and low | Two round numbers | 1 | Yesterday's high and low. Almost everyone is watching them.
+@the-opening-range
+= That box is your opening range.
+= stay out while the price is inside the box
+= If it closes back inside the box, the break has failed.
+? Price is still inside the first 15 minutes' range. What's the plan? | Wait | Pick a side | 1 | Wait. Inside the box, the market hasn't decided yet.
+@trend-days-and-range-days
+= On a trend day, the pullbacks are small and the price stays on one side of VWAP.
+= the clues build up over the first hour or so
+= Trade smaller, or not at all.
+? Which kind of day is more common? | Trend days | Back-and-forth days | 2 | Back-and-forth days. That's why chasing breakouts every day gets expensive.
+@price-gaps
+= Nobody traded at 101, 102, 103 or 104.
+= It isn't a reason to trade on its own.
+= A stop loss is an order to get out at the next price available.
+? Your stop is at £95. The market closes at £100 and opens at £85. Where do you get out? | £95 | About £85 | 2 | About £85. A stop can't fill at a price that never traded.
+@interest-rates
+= When a central bank raises rates, holding that currency earns more
+= The big moves come from surprises
+? A bank raises rates exactly as everyone expected. Big move? | Always | Often not | 2 | Often not. The market already knew. Surprises move price.
+@cpi-and-inflation
+= Traders watch core CPI most closely.
+= The number itself matters less than how far it is from the forecast.
+= Most beginners are better off flat before the number
+? What matters more on CPI day? | The number itself | How far it is from the forecast | 2 | The gap between the two. A high number everyone expected can do very little.
+@the-jobs-report
+= Sometimes a revision matters as much as the new number.
+= If the picture isn't clear, the chart won't be either.
+= jobs Fridays can have two big moves
+? Strong jobs number. Do stocks always go up? | Yes | No | 2 | No. Good news for workers can mean higher interest rates, and stocks don't always like that.
+@risk-on-risk-off
+= These are tendencies, not rules.
+= gold rises as money looks for safety
+= the mood is risk-off, so buying a risky market is swimming against the tide
+? Investors get scared. Where does the money often go? | Gold | Crypto | 1 | Gold, along with things like the yen and government bonds.
+@trading-the-news
+= Stops on both sides get hit.
+= US news moves almost every market, not just US ones.
+= Don't decide in the panic of the spike.
+? Big news in 5 minutes. Is that a good time to enter? | Yes, more movement | No | 2 | No. Price can jump both ways in seconds and take out your stop either way.
+@trading-forex
+= EUR/USD at 1.1000 means one euro costs 1.10 dollars.
+= The London session and the overlap with New York are the busiest.
+= money flows towards currencies that pay more
+? You buy EUR/USD. What are you betting on? | The euro getting stronger | The dollar getting stronger | 1 | The euro, compared with the dollar. The first currency is the one you're buying.
+@trading-indices-and-futures
+= Micros are a tenth of the size.
+= The first hour is often the most volatile of the day.
+= On NQ, a normal-looking 25 point stop is $500 a contract.
+? One NQ contract, 25 point stop. What are you risking? | $25 | $500 | 2 | $500. NQ is $20 a point, so small-looking moves add up fast.
+@trading-gold
+= Sometimes two of them pull in opposite directions at the same time.
+= Gold respects big round numbers
+= A $10 stop on one lot risks $1,000.
+? People are scared. What does gold often do? | Rise | Fall | 1 | Rise. It's where a lot of money goes to feel safe.
+@trading-crypto
+= Lower leverage, smaller size.
+= When Bitcoin drops hard, smaller coins usually drop harder.
+= Avoid anything promising guaranteed returns.
+? Bitcoin drops 5%. What do small coins usually do? | Hold up better | Drop more | 2 | Drop more. Check Bitcoin first, whatever coin you trade.
+@what-makes-a-setup
+= If you can't fill one in, you don't have a trade yet.
+= Write each part so a friend could check it.
+= choose one and leave the other three alone for a while
+? 'The price looks strong.' Is that a good reason to buy? | Yes | No | 2 | No. Nobody can check it. A setup has to be a yes or a no.
+@setup-trend-pullback
+= Sellers run out, a green candle closes, and that's the entry.
+= Big red candles aren't a pullback, they're sellers taking over.
+? The market is going up. When do you buy? | On a dip | While it's shooting up | 1 | On a dip that starts turning back up. You get a better price and a closer stop.
+@setup-break-and-retest
+= the old resistance holds as support, and it goes again
+= Missing a trade costs nothing.
+= If a candle closes back on the wrong side of the level, the break has failed.
+? Price breaks out. Do you jump in straight away? | Yes | Wait for it to come back | 2 | Wait. You'll miss some, but the ones you get have a much better price.
+@setup-range-trade
+= The third touch of the bottom is the trade.
+= You're risking 1 to make 1, with no level behind you.
+= The more times a level is hit, the weaker it tends to get.
+? Price is right in the middle of a range. Good place to trade? | Yes | No | 2 | No. It's the worst spot: nothing behind you, and not much to gain.
+@setup-sweep-and-reverse
+= That break is the entry.
+= If you sell the wick straight away, you're guessing.
+= A sweep of a tiny level at a quiet time means very little.
+? Price wicks above a high. Sell straight away? | Yes | Wait for proof | 2 | Wait. A real breakout looks exactly the same at that moment.
+@trading-plan
+= A good plan fits on one page.
+= If any answer is no, there's no trade.
+= Change one rule at a time
+? How long should a trading plan be? | One page | As detailed as possible | 1 | One page. If you can't remember it, you won't follow it.
+@losing-streaks
+= six losses in a row turns up in about 87% of 100-trade runs
+= Plenty of traders would have given up right there.
+= At 1%, a bad streak is annoying. At 10%, it can end your account.
+? You win 40% of your trades. In 100 trades, how likely is it that you lose 6 in a row at some point? | About 20% | About 87% | 2 | About 87%. It's normal, so you have to plan for it.
+@revenge-trading
+= The difference is what happened next.
+= It feels like being sure.
+= stop for the day after 2 losses or after losing 2% of your account
+? You just lost. When is the best time for the next trade? | Right now | After a break | 2 | After a break. The trade you take to 'win it back' is usually the expensive one.
+@fomo-and-overtrading
+= the normal pullback stopped them out
+= the extra trades are usually the weakest ones
+= Missing a move costs you nothing. A bad trade costs you money.
+? You missed a huge move. How much did it cost you? | Nothing | A lot | 1 | Nothing. It only costs you if you chase it.
+@trading-journal
+= Keep it quick, or you won't keep it up.
+= Cutting them would have improved their results without learning anything new.
+= Then change one thing.
+? What's the fastest way to improve? | Learn a new strategy | Drop your worst trades | 2 | Often it's dropping the trades that lose. A journal shows you which ones.
+@a-daily-routine
+= am I tired, angry or chasing yesterday's loss?
+= When you hit it, you're done for the day, no matter what.
+= A routine you'll actually follow beats a perfect one you skip.
+? How long does it take to prepare properly? | 10 to 15 minutes | Two hours | 1 | 10 to 15 minutes. A short routine you do beats a long one you skip.
+@inversion-fvg
+= When price dips back into the old gap, it now holds as support.
+= If buyers can close price above it, the sellers have been overpowered.
+= Treat them as one piece of the puzzle
+? Sellers leave a gap, then buyers close right above it. What might the gap become? | Support | Nothing | 1 | Support. It flips, like a broken ceiling turning into a floor.
+@smt-divergence
+= That disagreement is the SMT divergence
+= It's strongest at a key level, after a sweep
+? Two markets that move together suddenly disagree. Is that worth noticing? | Yes | No | 1 | Yes. It can mean one side couldn't finish the job.
+@amd-daily-cycle
+= It looks like the start of a move, but it's a fake-out.
+= don't chase the first breakout
+= If the day doesn't fit, there's no trade.
+? Asia was quiet. London breaks out early. Do you trust it? | Yes | Be careful | 2 | Be careful. The first break is often the fake one.
+@top-down-analysis
+= Daily chart: what's the trend, and where are the big levels?
+= Missing a trade costs nothing; forcing one costs money.
+= only look for trades in the direction of your daily bias
+? Which chart do you open first? | The daily | The 1-minute | 1 | The daily. Direction first, then zoom in for the entry.
+@a-full-trade
+= Each step is something you've already learned in this course.
+= A good trade is one that follows the plan, whether it wins or loses.
+? You followed your plan and lost. Was it a bad trade? | Yes | No | 2 | No. Good trades lose too. Bad ones are the ones with no plan.
+@how-to-backtest
+= Small samples lie.
+= If you wouldn't have taken it live, don't count it.
+= Aim for at least 50, and ideally 100 or more
+? A strategy is down after 10 trades. Throw it away? | Yes | Too early to say | 2 | Too early to say. The one in this lesson started badly and finished 17R up.
+@thinking-in-r
+= If you risk £50, then 1R is £50.
+= Alex traded better
+? Trader A made £500. Trader B made £100. Who traded better? | A | Can't tell yet | 2 | You can't tell until you know what each one risked.
+@expectancy
+= Take your win rate times your average win.
+= The one that's right most often is the worst of the three.
+= Stay above it and you make money, before costs.
+= Half of it has gone.
+? Which matters more? | How often you win | Wins and losses together | 2 | Both together. In this lesson, the strategy that wins most often loses money.
+@how-many-trades-is-enough
+= it's the same strategy
+= picture six losses in a row
+= Then change one thing and count again.
+= your losses are much bigger than planned
+? You won 7 of your first 10 trades. Is your strategy good? | Yes | Can't tell yet | 2 | Can't tell yet. A coin flip can do that.
+@moving-to-real-money
+= It's there to find out how you behave when it's real.
+= cut your risk in half until you've recovered
+= Only money you could lose without it changing your month.
+? What's the point of your first real money account? | To make money | To see how you behave | 2 | To see how you behave when it's real. The money comes much later, if it does.
+@prop-firms-vs-live
+= You keep a share of any profit you make on it, often 80 to 90%.
+= Most people who fail evaluations skip this step.
+? With a prop firm, what can you lose? | The fee | The whole $50,000 | 1 | Usually just the fee you paid for the test. You do lose the account, though.
+@how-drawdown-works
+= So your real account is $2,000.
+= It only ever moves up.
+= One account has $2,000 of room left and the other has $700.
+? A '50K' eval has a $2,000 max loss. How much are you really working with? | $50,000 | $2,000 | 2 | $2,000. Lose that and it's over, whatever the big number says.
+@daily-limits-and-consistency
+= Even if your firm has no daily limit, set your own.
+= You just need more total profit before it counts
+= put a cap on your good days too
+? One huge winning day hits your target. Have you passed? | Always | Not always | 2 | Not always. Many firms cap how much of your profit can come from one day.
+@sizing-for-an-eval
+= That's how many losses in a row you can survive.
+= A micro Nasdaq contract (MNQ) is worth $2 a point.
+= The contract limit on the account is the most you're allowed, not a suggestion.
+? Max loss $2,000, risking $500 a trade. How many losses until you're out? | 4 | 20 | 1 | Just 4. At $100 a trade you'd have 20.
+@your-eval-game-plan
+= If any answer is no, more practice is cheaper.
+= $3,000 takes weeks, not hours
+= halve your size and only take your best setup
+? You're $200 from passing. What do you do with your size? | Go bigger | Go smaller | 2 | Smaller. This is when people get excited, trade bigger and give it all back.
+@after-you-pass
+= Read the funded rules before you buy the eval
+= build some room between you and the fail line
+= Payouts are income, so there may be tax to pay.
+? You passed. When do you get paid? | Straight away | Later, with new rules | 2 | Later. There's usually a new set of rules before the first payout.
+@trading-styles
+= What changes is how long you're in the trade.
+= a swing trader's stop is further away, so their trade size has to be smaller
+= Costs take the biggest bite out of small, quick trades
+? What should decide which trading style you pick? | Your free hours | Which one looks most fun | 1 | Your free hours. The best style is no use if you're at work when it happens.
+@recovering-from-losses
+= You lost 50%, but you need to make 100%.
+= What matters is how much each loss costs you.
+= Down 10%, stop and go back to practice for a week.
+? You lose 50% of your account. What do you need to make to get it back? | 50% | 100% | 2 | 100%. You have to double what's left. That's why small losses matter so much.
+@confluence
+= That's three reasons at one price.
+= one for direction, one for location, one for timing
+= Three good reasons is plenty.
+? Three momentum indicators all say buy. Is that three reasons? | Yes | Really just one | 2 | Really just one. They all measure the same thing: momentum.
+@atr-and-volatility
+= If ATR is 8, a normal candle covers about 8 points.
+= If your stop is smaller than one normal candle, you'll probably be stopped out by noise.
+= It won't tell you which way price is going.
+? Should your stop be the same distance every day? | Yes | No | 2 | No. Some days a normal candle is twice the size. Your stop has to cope with that.
+@trading-stocks
+= When the S&P 500 has a bad day, most stocks fall with it
+= Your stop loss can't protect you from that.
+= Start with five to ten big, busy ones
+? Can a stock jump straight past your stop loss? | Yes | No | 1 | Yes, if news comes out while the market is closed. It happens a lot around results.
+@correlation
+= When two markets usually go the same way, they're positively correlated.
+= They get stronger in a panic, when almost everything falls together
+= if the first one loses, will this one probably lose too?
+? You risk 1% on NQ and 1% on ES at the same time. What's your real risk? | About 1% | Closer to 2% | 2 | Closer to 2%. They usually move together, so they tend to lose together.

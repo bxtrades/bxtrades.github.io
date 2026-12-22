@@ -110,9 +110,8 @@
     var dur = isBars ? 500 + N * 260 : Math.max(2200, Math.min(5200, N * 150)), q = 1, raf = 0, hold = 0, lastT = 0, seen = false, mine = false;
 
     var bar = document.createElement("div"); bar.className = "cp-bar";
-    bar.innerHTML = '<button type="button" class="cp-btn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path/></svg><span></span></button><div class="cp-tr"><input type="range" min="0" max="1000" step="1" value="1000" aria-label="Move through the chart"></div>';
-    var btn = bar.querySelector("button"), lab = bar.querySelector("span"), pth = bar.querySelector("path"), rng = bar.querySelector("input"), tr = bar.querySelector(".cp-tr");
-    stops.forEach(function (f) { var d = document.createElement("i"); d.style.left = (f * 100).toFixed(1) + "%"; tr.insertBefore(d, rng); });
+    bar.innerHTML = '<button type="button" class="cp-btn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path/></svg><span></span></button>';
+    var btn = bar.querySelector("button"), lab = bar.querySelector("span"), pth = bar.querySelector("path");
     var cap = fig.querySelector("figcaption"); fig.insertBefore(bar, cap);
     fig.classList.add("cp");
 
@@ -123,8 +122,6 @@
     }
     function set(v) {
       q = Math.max(0, Math.min(1, v)); SS.forEach(function (s) { draw(s, q); });
-      rng.value = Math.round(q * 1000); rng.style.setProperty("--q", (q * 100).toFixed(1) + "%");
-      rng.setAttribute("aria-valuetext", isBars ? Math.round(q * 100) + "%" : Math.round(q * 100) + "% of the chart");
     }
     function stop() { cancelAnimationFrame(raf); raf = 0; ui(); }
     function step(t) {
@@ -145,7 +142,6 @@
       if (raf) stop(); else play(q >= 1 ? 0 : undefined);
       if (window.goatcounter && goatcounter.count && !fig.dataset.gc) { fig.dataset.gc = 1; goatcounter.count({ path: "chart-play", title: "Lesson chart played", event: true }); }
     });
-    rng.addEventListener("input", function () { mine = true; if (raf) stop(); set(rng.value / 1000); if (q >= 1) seen = true; ui(); });
     fig.cpEnd = function () { if (raf) stop(); set(1); ui(); };
     set(1); ui();
 

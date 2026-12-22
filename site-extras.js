@@ -803,7 +803,7 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
     forex: { n: "Forex", l: "trading-forex", lt: "Trading forex", tip: "EUR/USD, GBP/USD and more" },
     gold: { n: "Gold", l: "trading-gold", lt: "Trading gold", tip: "XAU/USD" },
     crypto: { n: "Crypto", l: "trading-crypto", lt: "Trading crypto", tip: "Bitcoin and friends" },
-    stocks: { n: "Stocks", l: "what-you-can-trade", lt: "What you can trade", tip: "Shares in companies" }
+    stocks: { n: "Stocks", l: "trading-stocks", lt: "Trading single stocks", tip: "Shares in companies" }
   };
   function get() { try { var v = localStorage.getItem(K); return M[v] ? v : ""; } catch (e) { return ""; } }
   function set(v) {

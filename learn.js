@@ -128,13 +128,18 @@
   var qz = document.querySelector(".qz");
   if (!qz) return;
   var id = main.dataset.id, qsEls = qz.querySelectorAll(".qz-q"), doneMsg = qz.querySelector(".qz-done"), again = qz.querySelector(".qz-again");
+  // "Lesson done. 3 left in this level."
+  function leftMsg(d) {
+    var lv = [].slice.call(document.querySelectorAll(".cdots .st")), left = lv.filter(function (a) { return !d.done[a.dataset.id]; }).length;
+    return "\u2713 Lesson done. " + (left ? left + (left === 1 ? " lesson" : " lessons") + " left in this level." : "That's the whole level finished. The level test is next.");
+  }
   function check() {
     var answered = qz.querySelectorAll(".qz-q.answered").length, right = qz.querySelectorAll(".qz-q.right").length;
     if (answered < qsEls.length) return;
     if (window.BXMastery) BXMastery.quiz(id, right === qsEls.length);
     if (right === qsEls.length) {
       var d = load(); d.done[id] = Date.now(); save(d); paint();
-      doneMsg.hidden = false; again.hidden = true;
+      doneMsg.textContent = leftMsg(d); doneMsg.hidden = false; again.hidden = true;
       if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "course-done-" + id, title: "Course: lesson done", event: true });
     } else { again.hidden = false; }
   }
@@ -248,9 +253,6 @@
   });
 })();
 
-// Key words start folded on phones: they repeat what the lesson already explained
-(function () { var k = document.querySelector(".l-kw"); if (k && matchMedia("(max-width:700px)").matches) k.open = false; })();
-
 // 60-second version: swipe or tap through 4 cards
 (function () {
   var q = document.querySelector(".qk"); if (!q) return;
@@ -281,7 +283,7 @@
   prev.addEventListener("click", function () { show(cur - 1); });
   q.querySelector('[data-qk="full"]').addEventListener("click", function () {
     deck.hidden = true; q.classList.remove("on"); open.setAttribute("aria-expanded", "false");
-    var b = document.querySelector(".l-body .l-box"); b && b.scrollIntoView({ behavior: "smooth", block: "start" });
+    var b = document.querySelector(".l-body .l-num"); b && b.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 })();
 
@@ -313,4 +315,30 @@
     paint(v);
   });
   if (all[id]) paint(all[id]);
+})();
+
+// "Guess first": one quick question before the lesson. No score: guessing first helps the answer stick.
+(function () {
+  var g = document.querySelector(".gs"); if (!g) return;
+  var c = +g.dataset.c, a = g.querySelector(".gs-a"), bs = g.querySelectorAll(".gs-os button");
+  bs.forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (g.classList.contains("did")) return;
+      var ok = +b.dataset.i === c;
+      g.classList.add("did"); bs[c].classList.add("r"); if (!ok) b.classList.add("w");
+      bs.forEach(function (x) { x.setAttribute("aria-disabled", "true"); });
+      a.textContent = "";
+      var s = document.createElement("b"); s.textContent = ok ? "Good guess. " : "Not quite. ";
+      a.appendChild(s); a.appendChild(document.createTextNode(a.dataset.r));
+      try { window.goatcounter && goatcounter.count({ path: "guess-" + g.dataset.id, title: "Guess first answered", event: true }); } catch (e) {}
+    });
+  });
+})();
+
+// The highlighter draws itself across each key line as you reach it
+(function () {
+  var ms = document.querySelectorAll("main.lesson .mk-l");
+  if (!ms.length || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove("wait"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -12% 0px" });
+  ms.forEach(function (m) { if (m.getBoundingClientRect().top > innerHeight) { m.classList.add("wait"); io.observe(m); } });
 })();
