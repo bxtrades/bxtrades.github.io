@@ -140,6 +140,7 @@
     if (right === qsEls.length) {
       var d = load(); d.done[id] = Date.now(); save(d); paint();
       doneMsg.textContent = leftMsg(d); doneMsg.hidden = false; again.hidden = true;
+      if (window.BXStreak) BXStreak.celebrate(doneMsg);
       if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "course-done-" + id, title: "Course: lesson done", event: true });
     } else { again.hidden = false; }
   }

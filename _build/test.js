@@ -92,6 +92,7 @@
       '<button type="button" class="tst-again" id="tst-again">' + (passed ? "Try for a better score" : "Try again") + "</button>" +
       '<a class="tst-again" href="/learn/">All levels</a></div>';
     document.getElementById("tst-again").addEventListener("click", begin);
+    if (window.BXStreak) BXStreak.celebrate(box.querySelector(".tst-res"));
     if (passed) document.dispatchEvent(new CustomEvent("bxt:xp"));
   }
   start();

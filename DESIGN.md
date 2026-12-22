@@ -396,3 +396,12 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - Chart titles: 45 characters or fewer, or phones cut them off.
 - New lessons (87 in total): trading-styles, recovering-from-losses, confluence, atr-and-volatility, trading-stocks, correlation.
 - PDFs use the same highlights.
+
+## Daily streak (23 Dec 2026)
+- `window.BXStreak` in site-extras.js. A day counts when someone passes a lesson quiz, finishes a review or finishes a level test (`BXStreak.celebrate(element)` marks the day and shows the card under that element).
+- Storage: `bxt-streak-v1` = `{d: {"2026-12-22": 1}}`, the visitor's own local dates. Run, best and rest days are always worked out from that list, never stored, so account.js can join two devices by joining the lists. Lessons finished before the streak existed count.
+- Rest days: one to start, another every 5 days learned, 2 at most. A missed day uses one by itself.
+- Shown on /learn and /progress (`data-sk`), the homepage welcome back card, and as the Learn tab dot when today isn't done.
+- The reminder is a calendar file (.ics) with a daily event for 60 days. Nothing is sent to us.
+- Orange (`#e08a2c`) is used for the flame and streak dots only, besides medium-impact news.
+- GoatCounter: `streak-day-<n>` (30plus after 30), `streak-reminder`.

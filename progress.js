@@ -15,6 +15,7 @@
     Object.keys(daily).forEach(function (k) { add(k); });
     var done = (get("bxt-course-v1", {}) || {}).done || {};
     Object.keys(done).forEach(function (id) { if (done[id] > 1e12) add(key(new Date(done[id]))); });
+    if (window.BXStreak) Object.keys(BXStreak.days()).forEach(function (k) { if (!act[k]) add(k); });
     sum.journal.forEach(function (t) { add(t.date); });
     var mt = (get("bxt-mastery-v1", {}) || {})._t || {};
     Object.keys(mt).forEach(function (id) { add(key(new Date(mt[id]))); });
@@ -49,6 +50,7 @@
       '<div class="pg-card pg-lv"><p class="pg-k">Level ' + (sum.lv + 1) + "</p><h2>" + esc(L[sum.lv] ? L[sum.lv][1] : "") + "</h2>" +
       '<div class="pg-bar"><i style="width:' + pc + '%"></i></div><p class="pg-sub">' + (next ? sum.xp + " / " + next[0] + " XP to " + esc(next[1]) : sum.xp + " XP. Top level.") + "</p></div>" +
       (steps.length ? '<div class="pg-card"><h2>Up next</h2><ul class="pg-next">' + steps.slice(0, 3).map(function (s) { return '<li><a href="' + s[0] + '"><b>' + esc(s[1]) + " ›</b><span>" + esc(s[2]) + "</span></a></li>"; }).join("") + "</ul></div>" : "") +
+      '<section class="sk pg-wide" data-sk="progress" aria-label="Daily streak" hidden></section>' +
       saved() +
       activity(sum) +
       '<div class="pg-tiles">' +
@@ -67,6 +69,7 @@
       (window.BXMarket ? '<p class="pg-note">Your market: <b>' + (BXMarket.get() ? BXMarket.all[BXMarket.get()].n : "not set") + '</b> · ' + Object.keys(BXMarket.all).map(function (k) { return '<button type="button" class="pg-mk' + (BXMarket.get() === k ? " on" : "") + '" data-mk="' + k + '">' + BXMarket.all[k].n + "</button>"; }).join("") + "</p>" : "") +
       '<p class="pg-note">' + (document.querySelector(".ac-btn.ac-in") ? "You're signed in, so this follows you to every device." : 'Saved on this device. <a href="#" class="pg-signin">Sign in</a> to keep it on every device.') + "</p>";
     box.innerHTML = html;
+    if (window.BXStreak) BXStreak.card(box.querySelector("[data-sk]"));
     var si = box.querySelector(".pg-signin");
     if (si) si.addEventListener("click", function (e) { e.preventDefault(); if (window.BXAccount) BXAccount.open(); else { var b = document.querySelector(".ac-btn"); if (b) b.click(); } });
   }

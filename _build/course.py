@@ -255,6 +255,7 @@ hub_main = f'''  <main class="page course" data-total="{TOTAL}" data-ids="{" ".j
         <a class="btn primary" id="c-go" href="/learn/{ids[0]}">Start lesson 1 →</a>
       </div>
     </div>
+    <section class="sk" data-sk="course" aria-label="Daily streak" hidden></section>
     <div class="lts-head"><p class="lts-h mega-h">Your path, in order</p><p class="lts-hint">New? Start at Level 1. Tap a level to see its lessons.</p></div>
     {"".join(levels_html)}
     <a class="c-play" href="/playground" data-goatcounter-click="course-playground"><b>Try the playgrounds</b><span>Slide and drag to see what risk, stops and leverage really do. 2 minutes, no reading.</span></a>
@@ -295,7 +296,7 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free trading course for complete beginners: {TOTAL} short lessons in order, from what trading is to your first practice trade, risk, strategy and prop firm evals.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    head_extra=FX_CSS, scripts='<script src="/learn.js?v=14"></script>' + FX_JS))
+    head_extra=FX_CSS, scripts='<script src="/learn.js?v=15"></script>' + FX_JS))
 
 # ---------- lesson pages ----------
 for i, le in enumerate(flat):
@@ -482,7 +483,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=3">', scripts='<script src="/learn.js?v=14"></script>' + FX_JS + '<script src="/nl.js?v=4" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
+        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=3">', scripts='<script src="/learn.js?v=15"></script>' + FX_JS + '<script src="/nl.js?v=4" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
 
 lost = [(k, m) for k, v in MARKS.items() for m in v if (k, m) not in USED]
 assert not lost, f"Highlights that don't match the lesson text any more: {lost}"

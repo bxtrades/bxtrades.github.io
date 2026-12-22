@@ -179,7 +179,7 @@
 })();
 
 // Optional accounts (sign in to save progress across devices): see /account.js.
-(function () { var s = document.createElement("script"); s.src = "/account.js?v=12"; s.defer = true; document.head.appendChild(s); })();
+(function () { var s = document.createElement("script"); s.src = "/account.js?v=13"; s.defer = true; document.head.appendChild(s); })();
 
 // Result numbers roll to their new value when you change an input (risk calculator, eval simulator),
 // so you can feel the result change. Always ends on the exact text the tool wrote.
@@ -684,6 +684,116 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
   if (window.BXXP) sync();
 })();
 
+// ----- Daily streak: "5 minutes a day". A day counts when you finish a lesson quiz, a review or a level test. -----
+// Saved as a plain list of days (bxt-streak-v1), and everything else is worked out from it, so two devices can be joined safely.
+// Rest days: you start with one and earn another every 5 days learned (2 at most). A missed day uses one up by itself.
+(function () {
+  var K = "bxt-streak-v1", MARKS = [3, 7, 14, 30, 50, 75, 100, 150, 200, 365];
+  function get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function key(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }  // the visitor's own day
+  function noon(k) { var p = k.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2], 12); }
+  function shift(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12); }
+  function days() {
+    var s = get(K), o = {}, d = s && s.d || {};
+    Object.keys(d).forEach(function (k) { if (/^\d{4}-\d\d-\d\d$/.test(k)) o[k] = 1; });
+    var done = (get("bxt-course-v1") || {}).done || {};   // lessons finished before the streak existed count too
+    Object.keys(done).forEach(function (id) { if (done[id] > 1e12) o[key(new Date(done[id]))] = 1; });
+    return o;
+  }
+  function store(o) { try { localStorage.setItem(K, JSON.stringify({ d: o })); } catch (e) {} }
+  function work(o, now) {
+    var today = key(now), all = Object.keys(o).filter(function (k) { return k <= today; }).sort();
+    var r = { run: 0, best: 0, rest: 0, total: all.length, today: !!o[today], rested: {}, next: MARKS[0] };
+    if (all.length) {
+      for (var d = noon(all[0]); key(d) <= today; d = shift(d, 1)) {
+        var k = key(d);
+        if (o[k]) { if (!r.run) r.rest = 1; r.run++; if (r.run % 5 === 0) r.rest = Math.min(2, r.rest + 1); if (r.run > r.best) r.best = r.run; }
+        else if (k === today) break;                        // today isn't over yet
+        else if (r.run && r.rest) { r.rest--; r.rested[k] = 1; }
+        else { r.run = 0; r.rest = 0; }
+      }
+    }
+    r.next = MARKS.filter(function (m) { return m > r.run; })[0] || r.run + 100;
+    return r;
+  }
+  function state() { return work(days(), new Date()); }
+  function mark() {
+    var o = days(), t = key(new Date()), s = get(K), fresh = !(s && s.d && s.d[t]);
+    o[t] = 1; store(o);
+    var r = work(o, new Date()); r.fresh = fresh; r.hit = fresh && MARKS.indexOf(r.run) > -1;
+    if (fresh) {
+      try { window.goatcounter && goatcounter.count && goatcounter.count({ path: "streak-day-" + (r.run > 30 ? "30plus" : r.run), title: "Streak day", event: true }); } catch (e) {}
+      try { document.dispatchEvent(new CustomEvent("bx-streak")); } catch (e) {}
+    }
+    return r;
+  }
+  function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  function flame(on) {
+    return '<svg class="sk-f' + (on ? " on" : "") + '" viewBox="0 0 48 56" aria-hidden="true" focusable="false"><path class="a" d="M25 3c1 9-4 13-9 19S7 32 7 38c0 9 7.500 15 17 15s17-6 17-15c0-7-4-11-6-16-1 4-3 6-6 7 2-9 1-19-4-26Z"/><path class="b" d="M24.500 30c.5 4-2 6-4.500 9-1.300 1.600-2 3-2 5 0 3.700 2.800 6 6.500 6s6.500-2.500 6.500-6.200c0-4.800-3.500-7.300-6.500-13.800Z"/></svg>';
+  }
+  function week(r) {
+    var o = days(), now = new Date(), t = key(now), mon = shift(now, -((now.getDay() + 6) % 7)), h = "";
+    for (var i = 0; i < 7; i++) {
+      var d = shift(mon, i), k = key(d), c = o[k] ? "ok" : r.rested[k] ? "rest" : k === t ? "now" : k > t ? "next" : "";
+      var say = o[k] ? "done" : r.rested[k] ? "rest day" : k === t ? "today, not done yet" : k > t ? "still to come" : "missed";
+      h += '<li class="' + c + (k === t ? " td" : "") + '"><span aria-hidden="true">' + "MTWTFSS".charAt(i) + '</span><i aria-hidden="true"></i><span class="sr-only">' + d.toLocaleDateString("en-GB", { weekday: "long" }) + ": " + say + "</span></li>";
+    }
+    return '<ol class="sk-w" aria-label="This week">' + h + "</ol>";
+  }
+  function restLine(r) { return r.run ? (r.rest ? plural(r.rest, "rest day") + " saved, in case you miss one." : "No rest days left. Keep going to earn one.") : ""; }
+
+  // A daily reminder in their own phone calendar: no app, no email, nothing sent to us
+  function remind(hhmm) {
+    var p = hhmm.split(":"), a = new Date(), D = function (d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "T" + p[0] + p[1] + "00"; };
+    if (+p[0] * 60 + +p[1] <= a.getHours() * 60 + a.getMinutes()) a = shift(a, 1);
+    var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BXTrades//Daily lesson//EN", "BEGIN:VEVENT", "UID:bxtrades-streak-" + Date.now() + "@bxtrades.com",
+      "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d+/g, ""), "DTSTART:" + D(a), "DURATION:PT5M", "RRULE:FREQ=DAILY;COUNT=60", "SUMMARY:5 minutes of trading practice",
+      "DESCRIPTION:One lesson or one review keeps your streak going: https://bxtrades.com/learn/", "URL:https://bxtrades.com/learn/",
+      "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:5 minutes of trading practice", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    var l = document.createElement("a"), u = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    l.href = u; l.download = "bxtrades-daily-reminder.ics"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+    try { window.goatcounter && goatcounter.count && goatcounter.count({ path: "streak-reminder", title: "Streak reminder added", event: true }); } catch (e) {}
+  }
+
+  // The card on the course page and My progress
+  function card(el) {
+    var r = state(), course = (get("bxt-course-v1") || {}).done || {}, rv = get("bxt-review-v1") || {}, now = Date.now();
+    var due = Object.keys(rv).filter(function (k) { return k.charAt(0) !== "_" && rv[k].due <= now; }).length;
+    var h = r.run ? plural(r.run, "day") + " in a row" : "5 minutes a day";
+    var p = r.today ? "Done for today. Come back tomorrow for day " + (r.run + 1) + "."
+      : r.run ? "Finish one lesson or review today to make it " + (r.run + 1) + "."
+      : r.total ? "Your best is " + plural(r.best, "day") + ". Finish one lesson or review to start again." : "Finish one lesson today to light your first day.";
+    el.innerHTML = '<div class="sk-l' + (r.run && !r.today ? " warm" : "") + '">' + flame(r.today) + '<div><h2>' + h + "</h2><p>" + p + "</p>" + (r.run ? "<small>" + restLine(r) + (r.best > r.run ? " Best: " + plural(r.best, "day") + "." : "") + "</small>" : "") + "</div></div>" +
+      '<div class="sk-r">' + week(r) + '<div class="sk-act">' + (r.today ? "" : '<a class="btn sk-go" href="' + (due ? "/review" : "/learn/") + '">' + (due ? "Review " + due + " mistake" + (due === 1 ? "" : "s") : "Do today's lesson") + "</a>") +
+      '<button type="button" class="sk-rem" aria-expanded="false">Remind me daily</button></div></div>' +
+      '<form class="sk-form" hidden><label>Remind me at <input type="time" value="19:00" required></label><button type="submit" class="btn">Add to my calendar</button><p>Downloads a calendar file with a daily reminder for 60 days. Delete it from your calendar whenever you like.</p></form>';
+    el.hidden = false;
+    var go = el.querySelector(".sk-go"), rem = el.querySelector(".sk-rem"), form = el.querySelector(".sk-form");
+    if (go && !due && window.BXMe) BXMe.nextLesson(BXMe.summary()).then(function (nl) { if (nl) go.href = "/learn/" + nl[0]; else { go.href = "/review"; go.textContent = "Do a review"; } });
+    rem.addEventListener("click", function () { form.hidden = !form.hidden; rem.setAttribute("aria-expanded", String(!form.hidden)); if (!form.hidden) form.querySelector("input").focus(); });
+    form.addEventListener("submit", function (e) { e.preventDefault(); var v = form.querySelector("input").value; if (!/^\d\d:\d\d$/.test(v)) return; remind(v); form.querySelector("p").textContent = "Done. Open the file to add it to your calendar."; });
+  }
+
+  // The moment that matters: straight after a lesson, review or test
+  function celebrate(after) {
+    if (!after) return;
+    var r = mark(), old = document.querySelector(".sk-done"); if (old) old.remove();
+    var d = document.createElement("div"); d.className = "sk-done" + (r.fresh ? " new" : ""); d.setAttribute("role", "status");
+    d.innerHTML = flame(true) + "<div><b>" + (r.hit ? plural(r.run, "day") + " in a row. Brilliant." : r.run === 1 ? "Day 1. You've started a streak." : "Day " + r.run + " in a row") + "</b><p>" +
+      (r.fresh ? (r.run === 1 ? "Come back tomorrow and do one more to make it 2." : "Come back tomorrow for day " + (r.run + 1) + "." + (r.next > r.run + 1 ? " Next goal: " + r.next + " days." : "")) : "Today already counts. This one's a bonus.") + "</p>" + week(r) + "</div>";
+    after.parentNode.insertBefore(d, after.nextSibling);
+    if (r.hit && window.BXFx && BXFx.confetti) setTimeout(BXFx.confetti, 350);
+    return r;
+  }
+
+  var had = days(); if (Object.keys(had).length && !get(K)) store(had);
+  window.BXStreak = { state: state, mark: mark, card: card, celebrate: celebrate, days: days, _work: work };
+  function mount() { [].forEach.call(document.querySelectorAll("[data-sk]"), card); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else setTimeout(mount, 0);
+  document.addEventListener("bx-streak", mount);
+})();
+
 // ----- Your progress, in one place: the homepage "welcome back" card, the /progress page and the tab bar dots -----
 (function () {
   function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
@@ -730,6 +840,8 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
   window.BXMe = { summary: summary, nextLesson: nextLesson, lessons: lessons };
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
+  function plural(n) { return n + " day" + (n === 1 ? "" : "s"); }
+
   // Tab bar dots: mistakes due (Learn) and today's chart not played yet (Clash, only for people who play)
   function dots() {
     var bar = document.querySelector(".tabbar"); if (!bar) return;
@@ -740,11 +852,12 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
       var sr = a.querySelector(".sr-dot"); if (!sr) { sr = document.createElement("span"); sr.className = "sr-dot sr-only"; a.appendChild(sr); }
       sr.textContent = on ? " (" + label + ")" : "";
     }
-    dot("/learn/", sum.due > 0, sum.due + " to review");
+    var sk = window.BXStreak ? BXStreak.state() : null, risk = sk && sk.run > 0 && !sk.today;
+    dot("/learn/", sum.due > 0 || risk, sum.due ? sum.due + " to review" : "keep your streak going today");
     dot("/bullrun", sum.clashDays > 0 && !sum.playedToday, "today's Daily Charge not played");
   }
   dots();
-  document.addEventListener("bx-xpchange", dots);
+  document.addEventListener("bx-xpchange", dots); document.addEventListener("bx-streak", dots);
 
   // Homepage: "Welcome back" card for people with progress, so they're one tap from where they left off
   var hero = document.querySelector("main.ah .ah-hero");
@@ -756,7 +869,9 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
       hero.parentNode.insertBefore(box, hero);
       var paint = function (nl) {
         var tiles = [];
-        if (nl) tiles.push(["/learn/" + nl[0], nl[2] ? "Your path" : "Carry on", nl[1], "Lesson"]);
+        var sk = window.BXStreak ? BXStreak.state() : null;
+        if (nl && sk && sk.run) tiles.push(["/learn/" + nl[0], "Day " + (sk.today ? sk.run : sk.run + 1) + (sk.today ? " done ✓" : " is waiting"), nl[1], plural(sk.run) + " in a row"]);
+        else if (nl) tiles.push(["/learn/" + nl[0], nl[2] ? "Your path" : "Carry on", nl[1], "Lesson"]);
         if (sum.due) tiles.push(["/review", "Review", sum.due + " mistake" + (sum.due === 1 ? "" : "s") + " due", "5 min"]);
         tiles.push(["/bullrun", "Bull Run", sum.playedToday ? "Played today ✓" : "Today's Daily Charge", sum.streak ? sum.streak + " day streak" : "2 minutes"]);
         if (sum.league.on || sum.league.xp) tiles.push(["/league", "Weekly league", sum.league.xp + " XP this week", sum.league.on ? "See the table" : "Join free"]);

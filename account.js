@@ -30,12 +30,12 @@
     "bxt-sim-v1", "bxt-converter-v1", "bxt-bt-v1",
     "bxt-cal",
     "bxt-candle-clash", "daily-direction-v1", "cc-nick", "cc-player-key",
-    "bxt-theme", "bxt-trader-type", "bxt-tests-v1", "bxt-review-v1", "bxt-plan-v1", "bxt-cert-name", "bxt-mastery-v1", "bxt-saved-v1", "bxt-market"
+    "bxt-theme", "bxt-trader-type", "bxt-tests-v1", "bxt-review-v1", "bxt-plan-v1", "bxt-cert-name", "bxt-mastery-v1", "bxt-saved-v1", "bxt-market", "bxt-streak-v1"
   ];
   var LABELS = {
     "bxt-journal-v1": "Backtesting journal", "bxt-eval-tracker-v1": "Eval tracker",
     "bxt-risk-calc-v2": "Risk calculator", "bxt-sim-v1": "Eval pass simulator", "bxt-bt-v1": "Strategy backtester",
-    "daily-direction-v1": "Candle Clash", "bxt-cal": "News calendar filters", "bxt-plan-v1": "Trading plan", "bxt-review-v1": "Review pile", "bxt-tests-v1": "Level tests", "bxt-mastery-v1": "Lesson mastery", "bxt-saved-v1": "Saved for later", "bxt-market": "Your market"
+    "daily-direction-v1": "Candle Clash", "bxt-cal": "News calendar filters", "bxt-plan-v1": "Trading plan", "bxt-review-v1": "Review pile", "bxt-tests-v1": "Level tests", "bxt-mastery-v1": "Lesson mastery", "bxt-saved-v1": "Saved for later", "bxt-market": "Your market", "bxt-streak-v1": "Daily streak"
   };
 
   // Sign-in providers, in the order they show. `id` is Supabase's name for it.
@@ -145,6 +145,7 @@
     try {
       var L = JSON.parse(local), S = JSON.parse(server);
       if (k === "bxt-journal-v1" && Array.isArray(L) && Array.isArray(S)) return JSON.stringify(byId(L, S));
+      if (k === "bxt-streak-v1" && L && S && L.d && S.d) { var u = {}; [L.d, S.d].forEach(function (d) { Object.keys(d).forEach(function (x) { u[x] = 1; }); }); return JSON.stringify({ d: u }); }  // a day done on either device counts
       if (k === "bxt-eval-tracker-v1" && L && S && typeof L === "object" && typeof S === "object") {
         var out = JSON.parse(JSON.stringify(L.account ? L : S));
         out.trades = byId(L.trades || [], S.trades || []);

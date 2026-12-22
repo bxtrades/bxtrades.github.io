@@ -85,6 +85,7 @@
       (mastered ? mastered + " mastered and gone from your pile. " : "") + (left ? left + " left in your pile. They come back when they're due." : "Your pile is empty.") + "</p></div>" +
       '<div class="tst-acts"><a class="tst-go" href="/learn/">Back to the course</a><button type="button" class="tst-again" id="rv-home">Review page</button></div>';
     document.getElementById("rv-home").addEventListener("click", home);
+    if (window.BXStreak && queue.length) BXStreak.celebrate(box.querySelector(".tst-res"));
     document.dispatchEvent(new CustomEvent("bxt:xp"));
   }
   home();
