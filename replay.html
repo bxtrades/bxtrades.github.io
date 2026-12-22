@@ -141,13 +141,13 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
 #feed { font: .78rem var(--mono); max-height: 130px; overflow-y: auto; color: var(--body-ink); }
 #feed div { padding: .1rem 0; border-bottom: 1px dotted var(--rule); }
 </style>
-  <link rel="stylesheet" href="/site-extras.css?v=53">
+  <link rel="stylesheet" href="/site-extras.css?v=54">
   <link rel="stylesheet" href="/site-fx.css?v=5">
-  <script src="/site-extras.js?v=76" defer></script>
+  <script src="/site-extras.js?v=77" defer></script>
   <script src="/site-fx.js?v=5" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://bxtrades.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Replay simulator", "item": "https://bxtrades.com/replay"}]}</script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Replay simulator", "url": "https://bxtrades.com/replay", "description": "Free trade replay simulator. Step through real NQ futures candles, draw on the chart, place practice trades and track prop firm rules.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://bxtrades.com/#boris"}}</script>
-  <link rel="stylesheet" href="/tool-kit.css?v=1">
+  <link rel="stylesheet" href="/tool-kit.css?v=2">
 </head>
 <body>
 <div class="topbar">
@@ -170,10 +170,13 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
   <div class="top">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">Replay simulator</li></ol></nav>
     <h1>Trade replay simulator</h1>
-    <select id="market" aria-label="Market"></select>
+    <button class="b ph-only" id="setBtn" type="button" aria-expanded="false" aria-controls="setBox">Settings</button>
     <div class="seg" id="tfs" role="group" aria-label="Chart timeframe"></div>
+    <div class="setbox" id="setBox">
+    <select id="market" aria-label="Market"></select>
     <select id="rules" aria-label="Account rules"></select>
     <button class="b" id="newBtn" type="button">New chart</button>
+    </div>
     <a href="/tools">More free tools</a>
   </div>
 
@@ -208,6 +211,7 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
           </div>
         </div>
           <div class="rb" role="group" aria-label="Replay controls">
+            <button type="button" id="drawBtn" class="ph-only" aria-label="Drawing tools" aria-expanded="false"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg></button>
             <span class="tg-l">Replay</span>
             <button type="button" id="backBtn" aria-label="Rewind one step" title="Rewind (left arrow)"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
             <button type="button" id="playBtn" class="play" aria-label="Play" title="Play or pause (space)"><svg viewBox="0 0 24 24" id="playIcon"><path d="M7 4v16l13-8z"/></svg></button>
@@ -216,6 +220,12 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
             <label>Speed <select id="speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="5">5x</option><option value="10">10x</option></select></label>
             <select id="goto" aria-label="Go to"><option value="">Go to…</option><option value="event">Next fill or exit</option><option value="day">Next trading day</option><option value="end">End of chart</option></select>
             <span class="clock" id="clock"></span>
+          </div>
+          <div class="ptrade ph-only" id="ptrade" role="group" aria-label="Quick trade">
+            <p class="pt-pos" id="ptPos" hidden><span id="ptTxt"></span><button type="button" class="b small" id="ptClose">Close trade</button></p>
+            <div class="quick"><button type="button" class="sell" id="ptSell">Sell<b id="ptBid">–</b></button><button type="button" class="buy" id="ptBuy">Buy<b id="ptAsk">–</b></button></div>
+            <p class="pt-set"><span id="ptSet"></span> <a href="#ticket">Change</a></p>
+            <p class="pt-msg" id="ptMsg" role="status"></p>
           </div>
         <p class="hint" id="hint"></p>
       </div>
@@ -228,11 +238,12 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
           <button type="button" role="tab" data-tab="his" aria-selected="false">History</button>
         </div>
         <div class="scroll"><table class="t" id="tbl"></table></div>
+        <p class="tojr" id="toJr" hidden><button type="button" class="b" id="toJrBtn"></button> <span id="toJrMsg" role="status"></span></p>
       </div>
     </div>
 
     <div>
-      <div class="panel ticket c-trade">
+      <div class="panel ticket c-trade" id="ticket">
         <div class="ph"><h2>Place a trade</h2><p>Buy or sell at the current price, or set an order</p></div>
         <div class="quick">
           <button type="button" class="sell" id="sellBtn">Sell<b id="bid">–</b></button>
@@ -320,7 +331,8 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
     return parts.join(", ") || "commission, spread and overnight fees";
   }
   function kv(el, rows) { el.innerHTML = rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd class='" + (r[2] || "") + "'>" + r[1] + "</dd>"; }).join(""); }
-  function say(t) { $("msg").textContent = t || ""; }
+  function say(t) { $("msg").textContent = t || ""; $("ptMsg").textContent = t || ""; }
+  var PHONE = window.matchMedia("(max-width: 760px)");
   function tfName(sec) { return sec % 86400 === 0 ? sec / 86400 + "d" : sec % 3600 === 0 ? sec / 3600 + "h" : sec / 60 + "m"; }
   function market() { return markets.find(function (x) { return x.id === $("market").value; }); }
   /* Every timeframe replays the same candles, like TradingView: the replay always runs on the
@@ -336,7 +348,7 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
                long: "Long position: click where you would buy", short: "Short position: click where you would sell", erase: "Eraser: click a drawing to delete it" };
   function showTool(name) {
     toolBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.tool === name)); });
-    $("toolhelp").textContent = HELP[name] ? HELP[name] + "  ·  Esc to cancel" : "";
+    $("toolhelp").textContent = HELP[name] ? HELP[name] + (PHONE.matches ? "" : "  ·  Esc to cancel") : "";
   }
   var chart = window.BXChart.create($("cv"), { onTool: showTool, onSelect: function (on) {
     $("delBtn").disabled = !on;
@@ -382,7 +394,9 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
       b.className = "";
       b.title = "Same replay, different candle size";
     });
-    $("hint").textContent = "Switch timeframe any time: you keep your place in the replay and your drawings stay where you put them. " +
+    $("hint").textContent = PHONE.matches
+      ? "Drag the chart to move it. Pinch to zoom. Tap the pencil to draw. Switch timeframe any time: you keep your place."
+      : "Switch timeframe any time: you keep your place in the replay and your drawings stay where you put them. " +
       "Space = play, arrow keys = step. Drag the chart to move it, scroll to zoom, drag the price scale to stretch it. Drawing tools are down the left of the chart. Click a drawing to select it, then drag it or its round grab points to adjust it. A selected long or short position can be sent straight to the order panel.";
   }
   function setTf(t) {
@@ -521,7 +535,7 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
     $("sellBtn").firstChild.textContent = otype === "market" ? "Sell" : "Sell " + otype;
     $("buyBtn").firstChild.textContent = otype === "market" ? "Buy" : "Buy " + otype;
   }
-  ["size", "sl", "tp"].forEach(function (id) { $(id).oninput = function () { ticket(); moneyFmt(); }; });
+  ["size", "sl", "tp"].forEach(function (id) { $(id).oninput = function () { ticket(); moneyFmt(); if (S) phonePanel(); }; });
   function moneyFmt() {
     if (!S) return;
     chart.setFormat({ money: function (points) { var v = S.pointsToMoney(points, parseFloat($("size").value) || 0); return (v > 0 ? "+" : "") + cash(v, S.currency); } });
@@ -538,6 +552,47 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
     render();
   }
   $("buyBtn").onclick = function () { trade("buy"); }; $("sellBtn").onclick = function () { trade("sell"); };
+
+  /* ---------- phone controls: tools, settings and buy/sell sit next to the chart ---------- */
+  $("ptBuy").onclick = function () { trade("buy"); }; $("ptSell").onclick = function () { trade("sell"); };
+  $("ptClose").onclick = function () { var r = S && S.close(); if (r) say(r.ok ? "" : r.error); render(); };
+  function flip(btn, cls) { $(btn).onclick = function () { var on = document.body.classList.toggle(cls); this.setAttribute("aria-expanded", String(on)); if (S) render(); }; }
+  flip("drawBtn", "show-tools"); flip("setBtn", "show-set");
+  function phonePanel() {
+    var p = S.position(), cur = S.currency, sl = parseFloat($("sl").value) || 0, tp = parseFloat($("tp").value) || 0, size = parseFloat($("size").value) || 0, unit = S.instrument.pointName + "s";
+    $("ptBid").textContent = $("bid").textContent; $("ptAsk").textContent = $("ask").textContent;
+    $("ptBuy").firstChild.textContent = $("buyBtn").firstChild.textContent; $("ptSell").firstChild.textContent = $("sellBtn").firstChild.textContent;
+    $("ptBuy").disabled = $("buyBtn").disabled; $("ptSell").disabled = $("sellBtn").disabled;
+    $("ptSet").textContent = "Size " + size + " · " + (sl ? "stop " + sl + " " + unit : "no stop") + " · " + (tp ? "target " + tp : "no target");
+    $("ptPos").hidden = !p;
+    if (p) $("ptTxt").innerHTML = (p.dir > 0 ? "Long " : "Short ") + p.size + ' <b class="' + cls(p.unrealized) + '">' + cash(p.unrealized, cur) + "</b>";
+  }
+
+  /* ---------- finished trades go to the journal ---------- */
+  var JK = "bxt-journal-v1";
+  function unsaved() { return S.trades.filter(function (t) { return t.r != null && !t.inJournal; }); }
+  function journalBar() {
+    var n = unsaved().length, noR = S.trades.filter(function (t) { return t.r == null; }).length;
+    $("toJr").hidden = !S.trades.length;
+    $("toJrBtn").hidden = !n; $("toJrBtn").textContent = "Save " + n + " trade" + (n === 1 ? "" : "s") + " to my journal";
+    if (n) $("toJrMsg").textContent = noR ? noR + " without a stop loss can't be saved, because there's no risk to measure against." : "";
+    else if (!S.trades.some(function (t) { return t.inJournal; })) $("toJrMsg").textContent = "Add a stop loss to your trades and you can save them to your journal.";
+  }
+  $("toJrBtn").onclick = function () {
+    var list; try { list = JSON.parse(localStorage.getItem(JK) || "[]"); if (!Array.isArray(list)) list = []; } catch (e) { list = []; }
+    var add = unsaved(), stamp = Date.now().toString(36), sym = $("market").value;
+    add.forEach(function (t, k) {
+      var d = new Date(t.entryTime * 1000), two = function (n) { return ("0" + n).slice(-2); };
+      var why = { sl: "Stop hit", tp: "Target hit" }[t.reason] || "";
+      list.push({ id: stamp + k + Math.random().toString(36).slice(2, 6), date: d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()), time: two(d.getHours()) + ":" + two(d.getMinutes()),
+        inst: sym, dir: /^(buy|long)/i.test(t.side) ? "Long" : "Short", mode: "backtest", r: Math.round(t.r * 100) / 100, aligned: "", steps: [], stepNames: [], q: "", setup: "", link: "",
+        notes: "Replay: " + px(t.entryPrice) + " to " + px(t.exitPrice), grade: "", emo: "", exit: why, riskp: "", lesson: "", imgs: [] });
+    });
+    try { localStorage.setItem(JK, JSON.stringify(list)); } catch (e) { $("toJrMsg").textContent = "This browser wouldn't save them. Your storage may be full."; return; }
+    add.forEach(function (t) { t.inJournal = true; });
+    journalBar();
+    $("toJrMsg").innerHTML = add.length + " saved. <a href='/journal#trade-log'>Open my journal</a>";
+  };
 
   /* ---------- bottom tabs ---------- */
   function setTab(t) {
@@ -637,7 +692,7 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
     $("buyBtn").disabled = $("sellBtn").disabled = !!lock;
     $("stepBtn").disabled = $("playBtn").disabled = S.isDone(); $("backBtn").disabled = !S.canStepBack();
     if (lock && !$("msg").textContent) say("Trading is locked: " + lock);
-    ticket(); table(); draw(mode);
+    ticket(); table(); phonePanel(); journalBar(); draw(mode);
   }
   function draw(mode) {
     var p = S.position(), cur = S.currency, lines = [], tfSec = E.timeframeSeconds(tf);

@@ -78,7 +78,7 @@
     $("rk-lad").innerHTML = ""; $("rk-lad-h").hidden = true;
     var acc = +st.acc, pct = +st.pct, e = +eT, s = +sT, dist = Math.round(Math.abs(e - s) * 1e8) / 1e8;
     var big = $("rk-big"), unit = $("rk-unit"), lines = [], warn = "", note = "";
-    if (!(acc > 0) || !(pct > 0)) { big.textContent = "–"; unit.textContent = "Enter your account size and risk"; $("rk-lines").innerHTML = ""; $("rk-warn").hidden = true; $("rk-note").textContent = ""; return; }
+    if (!(acc > 0) || !(pct > 0)) { big.textContent = "–"; unit.textContent = "Enter your account size and risk"; $("rk-lines").innerHTML = ""; if (jr) jr.hidden = true; $("rk-warn").hidden = true; $("rk-note").textContent = ""; return; }
     var risk = acc * pct / 100, riskP = risk * rate; // money at risk, in account currency and in the price's currency
     lines.push(["Money at risk", money(risk, st.ccy)]);
     if (!(e > 0) || !(s > 0) || !dist) {
@@ -126,6 +126,7 @@
     if (need) note += " Worked out with 1 " + st.ccy + " = " + rate + " " + pc + ".";
     if (ex) note = "These are example prices. Type your own entry and stop to replace them. " + note;
     ladder(e, s, dist, eT, sT, lossE);
+    journalBtn(e, s, eT, sT, !ex && lossE > 0);
     $("rk-lines").innerHTML = lines.map(function (l) { return "<li><span>" + l[0] + "</span><b>" + l[1] + "</b></li>"; }).join("");
     $("rk-warn").hidden = !warn; $("rk-warn").textContent = warn; $("rk-note").textContent = note;
   }
@@ -143,6 +144,24 @@
     $("rk-lad").innerHTML = rows.map(function (r) { return '<li class="' + r[0] + '"><b>' + r[1] + "</b><span>" + p(r[2]) + "</span><i>" + r[3] + "</i></li>"; }).join("");
     $("rk-lad-h").hidden = false;
   }
+
+  // Send the sized trade to the journal, where it waits for its result
+  var jr = document.createElement("p"), cur = null; jr.className = "rk-jr"; jr.hidden = true;
+  jr.innerHTML = '<button type="button" class="btn">Save this trade to my journal</button><span role="status"></span>';
+  $("rk-lad").after(jr);
+  function journalBtn(e, s, eT, sT, ok) {
+    cur = ok ? { inst: st.m === "forex" ? st.pair : st.m === "gold" ? "XAU/USD" : st.m === "futures" ? st.fut : st.m === "stocks" ? "Stock" : "Crypto",
+      dir: e > s ? "Long" : "Short", entry: eT, stop: sT, size: ($("rk-big").textContent + (/lots/.test($("rk-big").textContent) ? "" : " " + $("rk-unit").textContent.replace(/ of .*/, ""))).trim() } : null;
+    jr.hidden = !cur; jr.firstChild.hidden = false; jr.lastChild.textContent = "";
+  }
+  jr.firstChild.addEventListener("click", function () {
+    if (!cur) return;
+    var K = "bxt-journal-planned-v1", d = new Date(), two = function (n) { return ("0" + n).slice(-2); }, w;
+    try { w = JSON.parse(localStorage.getItem(K) || "[]"); if (!Array.isArray(w)) w = []; } catch (x) { w = []; }
+    w.unshift({ id: Date.now().toString(36), inst: cur.inst, dir: cur.dir, entry: cur.entry, stop: cur.stop, size: cur.size, date: d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()) });
+    try { localStorage.setItem(K, JSON.stringify(w.slice(0, 20))); } catch (x) { jr.lastChild.textContent = "This browser wouldn't save it."; return; }
+    jr.firstChild.hidden = true; jr.lastChild.innerHTML = 'Saved. When the trade is over, <a href="/journal">add the result in your journal</a>.';
+  });
 
   function update() { save(); calc(); }
   root.querySelector(".rk-mk").addEventListener("click", function (e) {

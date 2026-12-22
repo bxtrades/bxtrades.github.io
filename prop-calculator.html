@@ -195,13 +195,13 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   <script>window.goatcounter={referrer:function(){var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}</script>
   <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <link rel="canonical" href="https://bxtrades.com/prop-calculator">
-  <link rel="stylesheet" href="/site-extras.css?v=53">
+  <link rel="stylesheet" href="/site-extras.css?v=54">
   <link rel="stylesheet" href="/site-fx.css?v=5">
-  <script src="/site-extras.js?v=76" defer></script>
+  <script src="/site-extras.js?v=77" defer></script>
   <script src="/site-fx.js?v=5" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://bxtrades.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Prop calculator", "item": "https://bxtrades.com/prop-calculator"}]}</script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Prop calculator", "url": "https://bxtrades.com/prop-calculator", "description": "Free prop firm risk calculator. Pick a firm and account size, enter your stop, and see how many contracts to trade and how many losses you can take before the account fails.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://bxtrades.com/#boris"}}</script>
-  <link rel="stylesheet" href="/tool-kit.css?v=1">
+  <link rel="stylesheet" href="/tool-kit.css?v=2">
 </head>
 <body>
 <div class="topbar">
@@ -238,7 +238,7 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   </header>
 
   <main class="grid">
-    <section class="panel" aria-label="Your account and trade">
+    <section class="panel pc-basic" aria-label="Your account and trade">
       <div class="group pc-top" id="pcTop" hidden><h2>Your saved accounts</h2></div>
 
       <div class="group">
@@ -250,9 +250,57 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
       <div class="group">
         <h2>Account size</h2>
         <div class="seg" id="sizes" role="group" aria-label="Account size"></div>
-        <p class="hint" id="sizeHint">Picking a size fills in the rules below. You can still change any number.</p>
+        <p class="hint" id="sizeHint">Picking a size fills in that firm's rules. You can change any of them in More options.</p>
       </div>
 
+      <div class="group">
+        <h2>Stop loss</h2>
+        <div class="row">
+          <div class="input"><input id="stop" inputmode="decimal" aria-label="Stop loss size"><span id="stopUnitLabel">pts</span></div>
+          <div class="seg" id="stopUnit" role="group" aria-label="Stop unit">
+            <button data-v="pts">Points</button>
+            <button data-v="ticks">Ticks</button>
+          </div>
+        </div>
+        <p class="hint">1 point = 4 ticks on NQ, MNQ, ES and MES.</p>
+      </div>
+
+    </section>
+
+    <section class="results" aria-live="polite">
+      <div class="panel">
+        <div class="seg" id="inst" role="group" aria-label="Instrument"></div>
+
+        <div class="headline"><span class="big" id="contracts">0</span><span class="unit" id="contractsUnit">contracts</span></div>
+        <p class="sub" id="riskLine"></p>
+
+        <div class="runway">
+          <h3>Full losses before the account fails: <span class="count" id="lives">0</span></h3>
+          <div class="candles" id="candles" aria-hidden="true"></div>
+          <p class="hint" id="livesHint">Each red candle is one losing trade at this size.</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b id="dailyLosses">–</b><span>losses before the daily limit</span></div>
+          <div class="stat"><b id="winsNeeded">–</b><span id="winsLabel">wins to reach the target</span></div>
+        </div>
+
+        <ul class="warns" id="warns"></ul>
+
+        <details class="pc-all" id="pcAll"><summary>All instruments at this stop</summary>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Instrument</th><th>$ per point</th><th>Risk per contract</th><th>Contracts</th><th>Total risk</th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+        </details>
+      </div>
+    </section>
+
+    <details class="panel pc-more" id="pcMore">
+      <summary><b>More options</b><span id="pcMoreSum"></span></summary>
+      <div class="pc-more-in">
       <div class="group">
         <h2>Account rules</h2>
         <div class="fields">
@@ -285,18 +333,6 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
       </div>
 
       <div class="group">
-        <h2>Stop loss</h2>
-        <div class="row">
-          <div class="input"><input id="stop" inputmode="decimal" aria-label="Stop loss size"><span id="stopUnitLabel">pts</span></div>
-          <div class="seg" id="stopUnit" role="group" aria-label="Stop unit">
-            <button data-v="pts">Points</button>
-            <button data-v="ticks">Ticks</button>
-          </div>
-        </div>
-        <p class="hint">1 point = 4 ticks on NQ, MNQ, ES and MES.</p>
-      </div>
-
-      <div class="group">
         <h2>Reward to risk</h2>
         <div class="row">
           <div class="input"><input id="rr" inputmode="decimal" aria-label="Reward to risk"><span>R</span></div>
@@ -314,37 +350,8 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
         <p class="hint">Save each of your accounts with its own rules, risk and stop. Tap a saved account to load it. Saved in this browser only.</p>
       </div>
 
-    </section>
-
-    <section class="results" aria-live="polite">
-      <div class="panel">
-        <div class="seg" id="inst" role="group" aria-label="Instrument"></div>
-
-        <div class="headline"><span class="big" id="contracts">0</span><span class="unit" id="contractsUnit">contracts</span></div>
-        <p class="sub" id="riskLine"></p>
-
-        <div class="runway">
-          <h3>Full losses before the account fails: <span class="count" id="lives">0</span></h3>
-          <div class="candles" id="candles" aria-hidden="true"></div>
-          <p class="hint" id="livesHint">Each red candle is one losing trade at this size.</p>
-        </div>
-
-        <div class="stats">
-          <div class="stat"><b id="dailyLosses">–</b><span>losses before the daily limit</span></div>
-          <div class="stat"><b id="winsNeeded">–</b><span id="winsLabel">wins to reach the target</span></div>
-        </div>
-
-        <ul class="warns" id="warns"></ul>
-
-        <div class="tablewrap">
-          <h3>All instruments at this stop</h3>
-          <table>
-            <thead><tr><th>Instrument</th><th>$ per point</th><th>Risk per contract</th><th>Contracts</th><th>Total risk</th></tr></thead>
-            <tbody id="tbody"></tbody>
-          </table>
-        </div>
       </div>
-    </section>
+    </details>
   </main>
 
   <section class="panel conv" id="converter" aria-label="Points to money converter">
@@ -442,6 +449,8 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   var h = (location.hash||"").slice(1);
   if(FIRMS[h] && h !== s.firm){ applyFirm(h, true); }
   function $(id){ return document.getElementById(id); }
+  // Computers have room for everything. Phones start with three questions and the answer.
+  if(matchMedia("(min-width:880px)").matches){ $("pcMore").open = true; $("pcAll").open = true; }
   function num(v){ var n = parseFloat(String(v).replace(/[^0-9.\-]/g,"")); return isFinite(n) ? n : 0; }
   function money(n){ return "$" + Math.round(n).toLocaleString("en-US"); }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
@@ -547,6 +556,7 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   function stopPts(){ return s.stopUnit === "ticks" ? s.stop / 4 : s.stop; }
 
   function update(){
+    $("pcMoreSum").textContent = "Risking " + (s.riskMode === "usd" ? "$" + s.risk : s.risk + "% of " + (s.riskMode === "dd" ? "drawdown" : "balance")) + " · aiming for " + s.rr + "R";
     var f = FIRMS[s.firm];
     var matched = Object.keys(f.sizes).filter(function(k){
       var p = preset(s.firm, k);

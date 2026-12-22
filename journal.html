@@ -264,13 +264,13 @@ tr.chosen td{background:var(--soft)}
   <script>window.goatcounter={referrer:function(){var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}</script>
   <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <link rel="canonical" href="https://bxtrades.com/journal">
-  <link rel="stylesheet" href="/site-extras.css?v=53">
+  <link rel="stylesheet" href="/site-extras.css?v=54">
   <link rel="stylesheet" href="/site-fx.css?v=5">
-  <script src="/site-extras.js?v=76" defer></script>
+  <script src="/site-extras.js?v=77" defer></script>
   <script src="/site-fx.js?v=5" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://bxtrades.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Backtest journal", "item": "https://bxtrades.com/journal"}]}</script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Backtest journal", "url": "https://bxtrades.com/journal", "description": "A free backtesting and paper trading journal. Log trades, tick your setup checklist and see your win rate, average R and equity curve.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://bxtrades.com/#boris"}}</script>
-  <link rel="stylesheet" href="/tool-kit.css?v=1">
+  <link rel="stylesheet" href="/tool-kit.css?v=2">
 </head>
 <body>
 <div class="topbar">
@@ -314,28 +314,9 @@ tr.chosen td{background:var(--soft)}
 
   <div class="layout">
     <section class="panel sec c1" id="add-trade" aria-labelledby="h-add">
-      <div class="sechead"><span class="num">1</span><div><h2 id="h-add">Add a trade</h2><p>Log a trade in a few taps. Only direction and result are needed.</p></div></div>
-      <details class="custom" id="custom">
-        <summary>Settings: your checklist, question and markets</summary>
-        <div class="fields">
-          <label class="f">Your setup checklist (one step per line)
-            <textarea id="cSteps" rows="6" placeholder="e.g. Higher timeframe bias is clear"></textarea>
-          </label>
-          <label class="f">Yes / no question to track
-            <input type="text" id="cQuestion" placeholder="e.g. Did you follow your plan?">
-          </label>
-          <label class="f">Instruments you trade (one per line)
-            <textarea id="cInst" rows="4" placeholder="e.g. NQ"></textarea>
-          </label>
-        </div>
-        <div class="formfoot">
-          <button class="btn primary small" id="cSave">Save</button>
-          <button class="btn ghost small" id="cReset">Reset to defaults</button>
-          <span class="msg" id="cMsg" role="status"></span>
-        </div>
-        <p class="hint">Changing your checklist won't change trades you've already saved. Each trade keeps the checklist it was logged with.</p>
-      </details>
+      <div class="sechead"><span class="num">1</span><div><h2 id="h-add">Add a trade</h2><p>Pick a direction, tap the result, save. That's it.</p></div></div>
       <p class="tip" id="tip" hidden><strong>Quick start:</strong> pick Long or Short, tap your result, press Save. Everything else is optional and you can fill it in later with Edit.</p>
+      <div class="jr-wait" id="jrWait" hidden></div>
       <div class="editing" id="editing" hidden><span>Editing a saved trade</span><button class="linkbtn" id="cancelEdit" type="button">Cancel</button></div>
       <div class="fields">
         <h3 class="grp">The trade</h3>
@@ -359,6 +340,7 @@ tr.chosen td{background:var(--soft)}
             <output id="cOut" aria-live="polite"></output>
           </details>
         </div>
+        <details class="f full jr-more" id="jrMore"><summary><b>Add more detail</b><span id="jrSum"></span></summary><div class="fields">
         <h3 class="grp">Details</h3>
         <label class="f">Date<input type="date" id="date"></label>
         <label class="f">Instrument
@@ -413,6 +395,7 @@ tr.chosen td{background:var(--soft)}
         <label class="f full">Chart screenshot link <span class="hint" style="display:inline;margin:0;font-weight:400">(optional)</span>
           <input type="text" id="link" inputmode="url" autocomplete="off" placeholder="Paste a TradingView snapshot link">
         </label>
+        </div></details>
       </div>
       <div class="formfoot">
         <button class="btn primary" id="add" type="button">Save trade</button>
@@ -420,6 +403,26 @@ tr.chosen td{background:var(--soft)}
       </div>
       <p class="nextstep" style="margin-top:6px"><a href="#stats" data-tab="stats">See your stats →</a></p>
       <p class="hint">−1R is a full stop-out, 0 is breakeven, +2R means you made twice what you risked. Press Enter in the result box to save quickly.</p>
+      <details class="custom" id="custom">
+        <summary>Settings: your checklist, question and markets</summary>
+        <div class="fields">
+          <label class="f">Your setup checklist (one step per line)
+            <textarea id="cSteps" rows="6" placeholder="e.g. Higher timeframe bias is clear"></textarea>
+          </label>
+          <label class="f">Yes / no question to track
+            <input type="text" id="cQuestion" placeholder="e.g. Did you follow your plan?">
+          </label>
+          <label class="f">Instruments you trade (one per line)
+            <textarea id="cInst" rows="4" placeholder="e.g. NQ"></textarea>
+          </label>
+        </div>
+        <div class="formfoot">
+          <button class="btn primary small" id="cSave">Save</button>
+          <button class="btn ghost small" id="cReset">Reset to defaults</button>
+          <span class="msg" id="cMsg" role="status"></span>
+        </div>
+        <p class="hint">Changing your checklist won't change trades you've already saved. Each trade keeps the checklist it was logged with.</p>
+      </details>
     </section>
 
     <section class="panel sec c2" id="stats" aria-labelledby="h-stats">
@@ -644,6 +647,7 @@ tr.chosen td{background:var(--soft)}
     }).join("");
   }
   function addFiles(files){
+    if($("jrMore")) $("jrMore").open = true;
     files = Array.prototype.filter.call(files || [], function(f){ return /^image\//.test(f.type); });
     if(!files.length) return;
     var room = MAXIMG - pending.length;
@@ -691,7 +695,7 @@ tr.chosen td{background:var(--soft)}
     grade=""; emo=""; riskp=""; setPressed($("grade"),"x"); setPressed($("emo"),"x"); setPressed($("riskp"),"x"); $("exit").value=""; $("time").value=""; $("lesson").value="";
     ["cEntry","cStop","cExit"].forEach(function(id){ $(id).value=""; }); $("cOut").textContent="";
     document.querySelectorAll("#checks input").forEach(function(c){ c.checked=false; });
-    clearPending(); showChips(); toggleUsd();
+    clearPending(); showChips(); toggleUsd(); if(typeof sumLine === "function" && $("jrSum")) sumLine();
   }
   $("cancelEdit").addEventListener("click",function(){ applyCfg(); resetForm(); $("msg").textContent=""; });
   function setPressed(el,v){ Array.prototype.forEach.call(el.querySelectorAll("button"),function(b){ b.setAttribute("aria-pressed", String(b.dataset.v===v)); }); }
@@ -701,6 +705,38 @@ tr.chosen td{background:var(--soft)}
   $("mode").addEventListener("change", toggleUsd); toggleUsd();
   $("dir").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; dir=b.dataset.v; setPressed($("dir"),dir); calcR(); });
   $("filter").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; filter=b.dataset.v; setPressed($("filter"),filter); render(); });
+
+  // One line that shows what the trade will be saved as, so the boxes can stay tucked away
+  function sumLine(){
+    var d = $("date").value, m = $("mode").options[$("mode").selectedIndex];
+    $("jrSum").textContent = [d === today() ? "Today" : d, $("inst").value, m ? m.textContent : "", $("setup").value.trim()].filter(Boolean).join(" · ");
+  }
+  $("jrMore").addEventListener("input", sumLine); $("jrMore").addEventListener("change", sumLine); sumLine();
+
+  // Trades sent from the risk calculator: sized, but not finished yet
+  var WKEY = "bxt-journal-planned-v1", fromWait = null;
+  function waiting(){ try{ var w = JSON.parse(localStorage.getItem(WKEY) || "[]"); return Array.isArray(w) ? w : []; }catch(e){ return []; } }
+  function setWaiting(w){ try{ localStorage.setItem(WKEY, JSON.stringify(w)); }catch(e){} showWaiting(); }
+  function showWaiting(){
+    var w = waiting(); $("jrWait").hidden = !w.length;
+    $("jrWait").innerHTML = w.length ? '<p class="jw-h">Waiting for a result</p>' + w.map(function(t){
+      return '<div class="jw'+(fromWait===t.id?' on':'')+'"><span><b>'+esc(t.inst)+' '+esc(t.dir)+'</b><small>In at '+esc(t.entry)+', stop '+esc(t.stop)+(t.size?' · '+esc(t.size):'')+'</small></span>'+
+        '<button type="button" class="btn small" data-fin="'+esc(t.id)+'">Add result</button><button type="button" class="linkbtn" data-drop="'+esc(t.id)+'" aria-label="Remove '+esc(t.inst)+' '+esc(t.dir)+'">Remove</button></div>';
+    }).join("") : "";
+  }
+  $("jrWait").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    if(b.dataset.drop){ if(fromWait === b.dataset.drop) fromWait = null; setWaiting(waiting().filter(function(t){ return t.id !== b.dataset.drop; })); return; }
+    var t = waiting().filter(function(x){ return x.id === b.dataset.fin; })[0]; if(!t) return;
+    if(editId){ applyCfg(); resetForm(); }
+    fromWait = t.id; dir = t.dir === "Short" ? "Short" : "Long"; setPressed($("dir"), dir);
+    if(Array.prototype.every.call($("inst").options,function(o){ return o.value!==t.inst; })){ var o=document.createElement("option"); o.textContent=t.inst; $("inst").appendChild(o); }
+    $("inst").value = t.inst; $("date").value = t.date || today(); if($("mode").value === "backtest") $("mode").value = "paper"; toggleUsd();
+    $("cEntry").value = t.entry; $("cStop").value = t.stop; $("cExit").value = ""; $("calc").open = true;
+    if(t.size && !$("notes").value) $("notes").value = "Size: " + t.size;
+    sumLine(); showWaiting(); flash("Type your exit price or tap the result, then save."); $("cExit").focus();
+  });
+  showWaiting();
 
   var saving = false;
   $("add").addEventListener("click",function(){
@@ -735,6 +771,7 @@ tr.chosen td{background:var(--soft)}
     fields.id = Date.now().toString(36)+Math.random().toString(36).slice(2,6); fields.q = cfg.question; fields.stepNames = STEPS.slice();
     trades.push(fields);
     save();
+    if(fromWait){ var done = fromWait; fromWait = null; setWaiting(waiting().filter(function(t){ return t.id !== done; })); }
     // Optional: copy it into the eval tracker as a dollar trade
     var usd = parseFloat($("usd").value), sentToTracker = false;
     if(isFinite(usd)){
@@ -774,7 +811,7 @@ tr.chosen td{background:var(--soft)}
       var slot = { id: id, url: "", old: true }; pending.push(slot);
       IMG.url(id).then(function(u){ if(u){ slot.url = u; showFormThumbs(); } else { pending = pending.filter(function(x){ return x !== slot; }); showFormThumbs(); } }, function(){});
     });
-    showFormThumbs();
+    showFormThumbs(); $("jrMore").open = true; sumLine();
     toggleUsd(); render();
     showTab("add-trade");
   }

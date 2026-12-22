@@ -41,7 +41,7 @@ if os.path.exists(os.path.join(os.path.dirname(__file__), "risk_main.html")):
         open(os.path.join(os.path.dirname(__file__), "risk_main.html"), encoding="utf-8").read().replace("</main>",
             '<p class="mkp-more">Guides for each market: <a href="/forex-position-size-calculator">Forex lot size</a> · <a href="/gold-lot-size-calculator">Gold lot size</a> · <a href="/futures-position-size-calculator">NQ and ES contracts</a> · <a href="/crypto-position-size-calculator">Crypto</a> · <a href="/stock-position-size-calculator">Stocks</a></p>\n  </main>', 1),
         current="/tools", og="og-calc.jpg", crumbs=[("Home", "/"), ("Tools", "/tools"), ("Risk calculator", "/risk")],
-        scripts='<script src="/risk.js?v=5"></script>'))
+        scripts='<script src="/risk.js?v=6"></script>'))
 print("Built today.html" + (" and risk.html" if os.path.exists(os.path.join(ROOT, "risk.html")) else ""))
 
 # ---------- Market calculator pages (for people searching "gold lot size calculator" etc.) ----------
@@ -132,5 +132,5 @@ if _RM:
         open(os.path.join(ROOT, mk["slug"] + ".html"), "w", encoding="utf-8").write(page(
             "/" + mk["slug"], mk["title"], mk["desc"], body, current="/tools", og="og-calc.jpg",
             crumbs=[("Home", "/"), ("Tools", "/tools"), ("Risk calculator", "/risk"), (mk["short"], "/" + mk["slug"])],
-            scripts='<script src="/risk.js?v=5"></script>'))
+            scripts='<script src="/risk.js?v=6"></script>'))
     print("Built", len(MKT), "market calculator pages")

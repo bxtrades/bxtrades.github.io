@@ -45,7 +45,7 @@
   var bar = document.querySelector(".topbar"), links = document.querySelector(".topbar nav.links");
   if (!bar || !links) return;
   var here = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
-  var mobile = window.matchMedia("(max-width: 900px)");
+  var mobile = window.matchMedia("(max-width: 1010px)");
   function hoverMode() { return !mobile.matches && window.matchMedia("(hover: hover)").matches; }
   function a(href, text, cls) {
     var ext = /^https?:/.test(href);

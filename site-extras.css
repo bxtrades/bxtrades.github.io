@@ -36,7 +36,7 @@
 .mega a:hover,.mega a[aria-current]{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--hi,#f6d64a);text-decoration-thickness:3px}
 .mega-foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1.2rem;padding:.9rem 0 1rem;border-top:1px solid var(--rule,#cfc7b6);font-size:.85rem;color:var(--muted,#6a645a)}
 .mega-foot a{font-weight:600}
-@media(max-width:900px){
+@media(max-width:1010px){
   .mega{position:static;padding:0;width:100%}
   .mega-in{margin:0 0 .6rem;box-shadow:none;border:0;border-left:3px solid var(--hi,#f6d64a);padding:.4rem 0 0 1rem;background:transparent}
   .mega-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
@@ -50,7 +50,7 @@
 .topbar .bar{max-width:none!important;padding-left:max(24px,3vw)!important;padding-right:max(24px,3vw)!important}
 .topbar .logo{display:inline-flex;align-items:center;gap:.55rem}
 .topbar .logo img{width:36px;height:36px;flex:none;border-radius:50%}
-@media(max-width:900px){.topbar .theme-btn{margin-left:auto}}
+@media(max-width:1010px){.topbar .theme-btn{margin-left:auto}}
 
 /* Faint chart-paper grid: only across the top of each page, fading out, so reading areas stay plain cream (like a notebook header) */
 :root{--grid:rgba(29,28,26,.032);--grid-major:rgba(29,28,26,.06)}
@@ -106,7 +106,7 @@ body::before{
 .mn-empty{padding:.8rem 0;color:var(--muted,#6a645a);font-size:.9rem}
 .mn-side ul{margin-bottom:1rem}
 .mn-tip{font-size:.82rem;color:var(--muted,#6a645a);line-height:1.45;border-left:3px solid var(--red,#b5392b);padding-left:.7rem;margin:0}
-@media(max-width:900px){.nav-caret{display:none}}
+@media(max-width:1010px){.nav-caret{display:none}}
 @media(prefers-reduced-motion:reduce){.mt-shot img{transition:none}}
 @media print{.nav-caret{display:none!important}}
 
@@ -534,3 +534,15 @@ html{scroll-behavior:smooth}
   .sig-card,.sig-pic img,.pill,.btn{transition:none!important}
 }
 @media print{.bx-rv{opacity:1!important;transform:none!important}}
+
+/* Tablets: the full menu needs about 1010px, so below that use the Menu button, same as phones */
+@media (min-width:761px) and (max-width:1010px){
+  .topbar .bar{flex-wrap:wrap}
+  .topbar .menu-btn{display:block}
+  .topbar .links{display:none;order:5;width:100%;flex-direction:column;margin:0}
+  .menu-open .topbar .links{display:flex;align-items:stretch;gap:0!important;padding:.4rem 0 1rem;max-height:calc(100vh - 140px);overflow-y:auto}
+  .menu-open .topbar .links a{display:block;margin:0;border:0;border-top:1px solid var(--soft-line,rgba(29,28,26,.12));border-radius:0;background:none;font:700 1.35rem/1.15 var(--serif,Georgia,serif);color:var(--ink);padding:.75rem 2px}
+  .menu-open .topbar .links a:first-child{border-top:0}
+  .menu-open .topbar .links a::after{display:none}
+  .menu-open .topbar .links .mega a{font:400 1rem var(--sans);border:0;padding:.35rem 0}
+}

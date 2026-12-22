@@ -2,7 +2,7 @@
 Keeps the head, top bar and footer the same as the rest of the site."""
 import html, json
 
-V = {"style": 41, "extras_css": 53, "extras_js": 76, "script": 36, "pages_css": 34, "site_fx": 5, "site_fx_js": 5}
+V = {"style": 41, "extras_css": 54, "extras_js": 77, "script": 36, "pages_css": 34, "site_fx": 5, "site_fx_js": 5}
 
 NAV = [("/", "Home", "nav-home"), ("/learn/", "Free course", ""), ("/cheatsheet", "Cheat sheet", ""),
        ("/bullrun", "Bull Run", ""), ("/calendar", "News", ""), ("/tools", "Tools", ""),
@@ -10,7 +10,7 @@ NAV = [("/", "Home", "nav-home"), ("/learn/", "Free course", ""), ("/cheatsheet"
 
 
 # Tools share one look: tool-kit.css loads last on these pages (static tool pages link it by hand)
-TOOLKIT = '<link rel="stylesheet" href="/tool-kit.css?v=1">'
+TOOLKIT = '<link rel="stylesheet" href="/tool-kit.css?v=2">'
 TOOL_PAGES = {"/risk", "/plan", "/backtester", "/prop-firms", "/today", "/playground", "/forex-position-size-calculator", "/gold-lot-size-calculator",
               "/futures-position-size-calculator", "/crypto-position-size-calculator", "/stock-position-size-calculator"}
 

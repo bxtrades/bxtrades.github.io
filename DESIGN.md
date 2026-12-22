@@ -355,3 +355,10 @@ Boris asked for the whole site to feel more professional and premium, with more 
 - Labels are sentence case in Plex Sans. No mono capitals.
 - Charts are drawn twice (wide, and 420 wide for phones), practice charts included. Both drawings take taps.
 - Key words is a `<details>`: open on computers, folded on phones.
+
+## Tools: phones first (Dec 2026)
+- About 7 in 10 visits are on phones. Ask the fewest questions, show the answer, then a folded "More options" (prop calculator) or "Add more detail" (journal) with a one-line summary of what's inside. Computers start with it open where there's room.
+- A chosen button is outlined in ink on a quiet fill. Not yellow. Yellow is the one main action, "you are here" in navigation, and the highlighter.
+- Rows of choices share the width evenly on phones, so no button wraps alone.
+- Replay on phones: chart, playback and buy/sell fit on one screen. Drawing tools open from the pencil; market, rules and New chart sit under Settings.
+- Tools hand over to the journal through this browser only: the risk calculator adds to `bxt-journal-planned-v1` (waiting for a result), the replay adds finished trades with a stop loss straight to `bxt-journal-v1`.

@@ -1,8 +1,7 @@
 /* BXTrades tool kit: one look for every tool. Loaded LAST on tool pages, after each page's own styles.
    Change a box, button, card or heading here and every tool changes together. See DESIGN.md, "Tool kit". */
 html{--tk-line:var(--soft-line,rgba(29,28,26,.14));--tk-line-2:var(--soft-line-strong,rgba(29,28,26,.28));--tk-r:10px;--tk-R:16px;
-  --tk-sh:0 1px 2px rgba(29,28,26,.04),0 12px 32px -20px rgba(29,28,26,.22);--tk-on:color-mix(in srgb,var(--hi) 32%,var(--card));
-  --tk-on-line:color-mix(in srgb,var(--hi) 62%,#7a6000)}
+  --tk-sh:0 1px 2px rgba(29,28,26,.04),0 12px 32px -20px rgba(29,28,26,.22);--tk-on:var(--paper-2);--tk-on-line:var(--ink)}
 html[data-theme="dark"]{--tk-sh:0 1px 2px rgba(0,0,0,.3),0 16px 36px -22px rgba(0,0,0,.8)}
 
 /* ---- Page frame: same width, same start point ---- */
@@ -36,7 +35,7 @@ html body :is(.input,.inp) input{font:500 1.02rem var(--mono);font-variant-numer
 html body :is(main,.wrap:not(:has(#cv))) :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea):not(.input *,.inp *):hover,
 html body :is(.input,.inp):hover{border-color:color-mix(in srgb,var(--ink) 45%,transparent)}
 html body :is(main,.wrap) :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea):not(.input *,.inp *):focus,
-html body :is(.input,.inp):focus-within{border-color:var(--tk-on-line);background-color:var(--card);box-shadow:0 0 0 3px color-mix(in srgb,var(--hi) 45%,transparent);outline:0!important}
+html body :is(.input,.inp):focus-within{border-color:var(--tk-on-line);background-color:var(--card);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 14%,transparent);outline:0!important}
 html body :is(.input,.inp) input:focus{outline:0!important}
 html body ::placeholder{color:color-mix(in srgb,var(--muted) 75%,transparent);opacity:1}
 /* one arrow for every drop-down */
@@ -130,6 +129,88 @@ html body .wrap:has(#cv) .rr{font-family:var(--sans)}
   html body .wrap:not(:has(#cv)){padding:1.5rem 24px 2.5rem}
   html body .wrap>header{margin-bottom:1.4rem}
 }
+
+/* ---- A chosen button is outlined in ink, not filled with yellow. Yellow is for the one main action ---- */
+html body :is(main,.wrap) :is(.rk-mk,.rk-chips,.seg,.filter,.chips,.emos,.side)>button[aria-pressed="true"],
+html body .wrap:has(#cv) .seg button[aria-pressed="true"]{background:var(--tk-on);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+html body .chips>button.l[aria-pressed="true"]{color:var(--red)}html body .chips>button.w[aria-pressed="true"]{color:var(--green)}
+html body .wrap:has(#cv) .rb button.play{border-color:transparent}
+
+/* ---- Save to journal ---- */
+.rk-jr{margin:1.3rem 0 0}.rk-jr .btn{width:100%;box-sizing:border-box;min-height:46px;border:1px solid var(--tk-line-2);border-radius:var(--tk-r);background:var(--card);color:var(--ink);font:600 .97rem var(--sans);cursor:pointer;box-shadow:none}
+.rk-jr .btn:hover{background:var(--paper-2)}.rk-jr .btn[hidden]{display:none}.rk-jr span{font-size:.95rem;line-height:1.5}.rk-jr a,.tojr a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.tojr{margin:.8rem 0 0;font-size:.88rem;color:var(--body-ink)}
+
+/* ---- Journal: short form first ---- */
+html body .jr-more>summary,html body .pc-more>summary,html body .pc-all>summary{display:flex;align-items:center;gap:.2rem .8rem;flex-wrap:wrap;list-style:none;cursor:pointer;position:relative;padding-right:2rem}
+html body :is(.jr-more,.pc-more,.pc-all)>summary::-webkit-details-marker{display:none}
+html body :is(.jr-more,.pc-more,.pc-all)>summary::after{content:"";position:absolute;right:.4rem;top:50%;width:.5rem;height:.5rem;border:solid var(--muted);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+html body :is(.jr-more,.pc-more,.pc-all)[open]>summary::after{transform:translateY(-20%) rotate(225deg)}
+html body :is(.jr-more,.pc-more)>summary b{font:600 1.02rem var(--sans);color:var(--ink)}
+html body :is(.jr-more,.pc-more)>summary span{font:400 .9rem var(--sans);color:var(--muted)}
+html body .jr-more{display:block;border:1px solid var(--tk-line);border-radius:12px}
+html body .jr-more>summary{padding:.85rem 2.2rem .85rem 1rem}
+html body .jr-more>.fields{padding:.2rem 1rem 1.1rem}
+html body .jr-wait{border:1px solid var(--tk-line);border-radius:12px;background:var(--paper);padding:.8rem 1rem .4rem;margin:0 0 1.2rem}
+.jw-h{font:600 .95rem var(--sans);margin:0 0 .2rem}
+.jw{display:flex;align-items:center;gap:.6rem;padding:.6rem 0;border-top:1px solid var(--tk-line)}
+.jw>span{flex:1;min-width:0}.jw b{display:block;font-size:.97rem}.jw small{color:var(--muted);font-size:.84rem}
+.jw .btn{white-space:nowrap;border:1px solid var(--tk-line-2);background:var(--card);color:var(--ink);box-shadow:none;min-height:40px}.jw.on .btn{border-color:var(--ink)}
+html body #add-trade details.custom{margin:1.4rem 0 0}
+
+/* ---- Prop calculator: three questions, the answer, then everything else ---- */
+html body main.grid:has(.pc-more){grid-template-areas:"basic" "res" "more"}
+html body .pc-basic{grid-area:basic}html body main.grid:has(.pc-more)>.results{grid-area:res}html body .pc-more{grid-area:more}
+html body .candles:empty,html body .candles:empty+.hint{display:none}
+html body .pc-more-in{padding-top:1.4rem}
+html body .pc-all{border-top:1px solid var(--tk-line);margin-top:1.2rem;padding-top:1rem}
+html body .pc-all>summary{font:600 1rem var(--sans)}html body .pc-all .tablewrap{border-top:0;margin-top:.4rem;padding-top:0}
+@media(min-width:880px){html body main.grid:has(.pc-more){grid-template-areas:"basic res" "more res";grid-template-rows:auto 1fr}}
+
+/* ---- Replay on phones: chart, playback and buy/sell on one screen ---- */
+html body .ph-only{display:none}
+html body .setbox{display:contents}
+.ptrade p{margin:0}
+@media(max-width:760px){
+  html body .wrap:has(#cv){padding:.5rem .6rem 2rem}
+  html body .wrap:has(#cv)>.top{gap:.45rem;margin-bottom:.5rem}
+  html body .wrap:has(#cv)>.top .crumbs{display:none}
+  html body .wrap:has(#cv)>.top h1{flex:1;font-size:1.25rem;min-width:0}
+  html body .wrap:has(#cv) .b.ph-only{display:inline-flex;align-items:center;min-height:38px;padding:.3rem .8rem}
+  html body .wrap:has(#cv)>.top .seg button{min-height:36px}
+  html body .setbox{display:none;flex:1 1 100%;flex-direction:column;gap:.5rem}
+  html body.show-set .setbox{display:flex}
+  html body .setbox select{width:100%;max-width:none}
+  html body .wrap:has(#cv) .app>div:first-child>.panel:first-child{padding:0 0 .7rem}
+  html body .wrap:has(#cv) .app>div:first-child>.panel:first-child>.ph{display:none}
+  html body .wrap:has(#cv) .chartwrap{border-width:0 0 1px;border-radius:0}
+  html body #cv{height:clamp(230px,calc(100svh - 405px),520px)}
+  html body .side{display:none;max-height:clamp(230px,calc(100svh - 405px),520px)}
+  html body.show-tools .side{display:flex}
+  html body .wrap:has(#cv) .rb{display:grid;grid-template-columns:46px 46px 1fr 46px auto auto;gap:.4rem;width:auto;margin:.55rem .6rem 0;padding:0;border:0;box-shadow:none;background:none}
+  html body .rb .ph-only{display:inline-flex!important}
+  html body.show-tools #drawBtn{background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--ink)}
+  html body .wrap:has(#cv) .rb button{width:100%;height:44px}
+  html body .rb .tg-l,html body #goto{display:none}
+  html body .rb label{font-size:0!important;gap:0}
+  html body .wrap:has(#cv) .rb select{min-height:44px;font-size:.88rem;padding:.2rem 1.5rem .2rem .55rem;background-position:right .5rem center;max-width:4.6rem}
+  html body .rb .clock{grid-column:1/-1;text-align:center;font:500 .82rem var(--sans);color:var(--muted);padding:0}
+  html body .ptrade.ph-only{display:block;margin:.5rem .6rem 0}
+  html body .ptrade .quick button{min-height:50px;flex-direction:row;justify-content:center;gap:.5rem;font-size:.95rem}
+  .pt-set{font-size:.85rem;color:var(--muted);text-align:center;padding:.45rem 0 0}.pt-set a{color:var(--ink);font-weight:600;padding:.3rem}
+  .pt-pos{display:flex;align-items:center;justify-content:space-between;padding:0 0 .5rem;font-weight:600}.pt-pos[hidden]{display:none}
+  .pt-msg{color:var(--red);font-size:.88rem;text-align:center}
+  html body .wrap:has(#cv) .hint{margin:.5rem .8rem 0}
+  /* choice buttons share the row evenly, so none ends up alone underneath */
+  html body :is(main,.wrap) .rk-mk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.35rem}
+  html body main .rk-mk>button{padding:.5rem 0!important;font-size:.84rem!important;min-width:0}
+  html body #riskMode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  html body main #riskMode>button{padding:.5rem .2rem!important;font-size:.84rem!important;line-height:1.2}
+  .jw{flex-wrap:wrap;gap:.3rem .8rem}.jw>span{flex:1 1 100%}
+  html body .chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  html body .chips>button{padding:0;min-width:0}
+}
+@media(max-width:340px){html body :is(main,.wrap) .rk-mk{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* ---- Eval tracker, backtester, today ---- */
 html body :is(.bt-page .bt-k,.bt-page .bt-l,.bt-page label>span){font-family:var(--sans)}
