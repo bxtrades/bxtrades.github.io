@@ -540,7 +540,7 @@ window.BX_PATHS = {
 
 // ----- Lesson, course and glossary extras live in /extras-learn.js, loaded only on those pages (saves every other page the download) -----
 if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-toc")) {
-  var xs = document.createElement("script"); xs.src = "/extras-learn.js?v=2"; xs.defer = true; document.body.appendChild(xs);
+  var xs = document.createElement("script"); xs.src = "/extras-learn.js?v=3"; xs.defer = true; document.body.appendChild(xs);
 }
 
 // ----- Mastery per lesson (the Khan Academy idea) -----
@@ -586,8 +586,9 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
     var main = document.querySelector("main.lesson[data-id]");
     if (main) {
       var id = main.dataset.id, v = typeof s[id] === "number" ? s[id] : -1, el = main.querySelector(".mst-line");
-      if (!el) { el = document.createElement("p"); el.className = "mst-line"; var h1 = main.querySelector("h1"); if (h1) h1.parentNode.insertBefore(el, h1.nextSibling); else return; }
-      el.innerHTML = bar(v) + "<span><b>" + (v < 0 ? "Not started" : NAMES[v]) + "</b> · " + (v < 0 ? "Take the quiz at the end to start." : HINT[v]) + "</span>";
+      if (!el) { el = document.createElement("p"); el.className = "mst-line"; var h1 = main.querySelector("h1"), hero = main.querySelector(".l-hero"); if (hero) hero.appendChild(el); else if (h1) h1.parentNode.insertBefore(el, h1.nextSibling); else return; }
+      el.classList.toggle("is-new", v < 0);
+      el.innerHTML = bar(v) + "<span><b>" + (v < 0 ? "Not started" : NAMES[v]) + "</b><span class=\"mst-hint\"> · " + (v < 0 ? "Take the quiz at the end to start." : HINT[v]) + "</span></span>";
     }
     // Course page: dots on every lesson row, a count per level, and course mastery overall
     var rows = document.querySelectorAll(".ls li[data-id]");
@@ -891,7 +892,7 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
   // Lessons: next to the mastery line under the title
   var main = document.querySelector("main.lesson[data-id]");
   if (main) {
-    var h1 = main.querySelector("h1"), spot = main.querySelector(".mst-line") || h1;
+    var h1 = main.querySelector("h1"), acts = main.querySelector(".l-acts"), spot = (acts && acts.lastElementChild) || main.querySelector(".mst-line") || h1;
     if (spot) spot.parentNode.insertBefore(btn({ u: location.pathname.replace(/\.html$/, ""), t: h1.textContent.trim(), k: "Lesson" }), spot.nextSibling);
   }
   // Glossary: a small bookmark on each term

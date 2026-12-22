@@ -189,12 +189,12 @@
   document.querySelectorAll(".dr").forEach(function (dr) {
     var type = dr.dataset.type, ans = dr.dataset.ans.split(",").map(Number), tries = 0, done = false;
     var f = dr.querySelector(".dr-f"), ex = dr.querySelector(".dr-ex"), show = dr.querySelector(".dr-show"), hint = dr.querySelector(".dr-hint").textContent;
-    var svg = dr.querySelector("svg"), meta = svg && svg.querySelector(".meta");
+    var svgs = [].slice.call(dr.querySelectorAll("svg"));  // a wide drawing and a phone one: only one shows, both work
     function solve(byUser) {
       done = true; dr.classList.add("solved"); ex.hidden = false; show.hidden = true;
       f.className = "dr-f " + (byUser ? "ok" : "");
       f.textContent = byUser ? "✓ Right" + (tries ? "" : " first time") + "!" : "Here's the answer:";
-      if (type === "candle" && svg) ans.forEach(function (i) { var g = svg.querySelector('g[data-i="' + i + '"]'); if (g) g.classList.add("ans"); });
+      if (type === "candle") svgs.forEach(function (svg) { ans.forEach(function (i) { var g = svg.querySelector('g[data-i="' + i + '"]'); if (g) g.classList.add("ans"); }); });
       if (type === "choice") dr.querySelectorAll(".dr-os .qz-o").forEach(function (b) { if (+b.dataset.i === ans[0]) b.classList.add("is-right"); b.setAttribute("aria-disabled", "true"); });
       if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "drill-" + (byUser ? "solved" : "shown") + "-" + (document.querySelector("main.lesson") || {}).dataset.id, title: "Course drill", event: true });
     }
@@ -214,7 +214,8 @@
       });
       return;
     }
-    if (!svg || !meta) return;
+    svgs.forEach(function (svg) {
+    var meta = svg.querySelector(".meta"); if (!meta) return;
     var M = { x0: +meta.dataset.x0, w: +meta.dataset.w, n: +meta.dataset.n, y0: +meta.dataset.y0, h: +meta.dataset.h, lo: +meta.dataset.lo, hi: +meta.dataset.hi };
     var NS = "http://www.w3.org/2000/svg", hot = null, pick = null;
     function pt(e) { var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
@@ -243,8 +244,12 @@
         if (pr >= ans[0] && pr <= ans[1]) solve(true); else wrong(pr > ans[1] ? "A bit too high." : "A bit too low.");
       }
     });
+    });
   });
 })();
+
+// Key words start folded on phones: they repeat what the lesson already explained
+(function () { var k = document.querySelector(".l-kw"); if (k && matchMedia("(max-width:700px)").matches) k.open = false; })();
 
 // 60-second version: swipe or tap through 4 cards
 (function () {
@@ -276,7 +281,7 @@
   prev.addEventListener("click", function () { show(cur - 1); });
   q.querySelector('[data-qk="full"]').addEventListener("click", function () {
     deck.hidden = true; q.classList.remove("on"); open.setAttribute("aria-expanded", "false");
-    var b = document.querySelector(".l-body"); b && b.scrollIntoView({ behavior: "smooth", block: "start" });
+    var b = document.querySelector(".l-body .l-box"); b && b.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 })();
 

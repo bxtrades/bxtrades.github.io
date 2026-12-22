@@ -98,7 +98,7 @@
     var title = ((main.querySelector("h1") || {}).textContent || "this lesson").trim();
     var p = document.createElement("p"); p.className = "l-share";
     p.innerHTML = '<button type="button">Share this lesson</button><span aria-live="polite"></span>';
-    nav.parentNode.insertBefore(p, nav);
+    var after = main.querySelector(".l-after .hp"); if (after) after.parentNode.insertBefore(p, after.nextSibling); else nav.parentNode.insertBefore(p, nav);
     var b = p.querySelector("button"), msg = p.querySelector("span");
     b.addEventListener("click", function () {
       var url = location.origin + location.pathname, text = title + ", explained simply with charts. Free lesson from BXTrades:";

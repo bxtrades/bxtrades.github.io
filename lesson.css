@@ -1,0 +1,175 @@
+/* BXTrades lesson pages. Loaded last on /learn/<lesson>. One reading column: text, charts, practice and quiz share the
+   same left and right edge. One kind of box. Yellow only for "Next lesson" and the progress bar. See DESIGN.md, "Lesson layout". */
+main.lesson{max-width:69rem;--line:var(--soft-line,rgba(29,28,26,.14));--line-2:var(--soft-line-strong,rgba(29,28,26,.28))}
+main.lesson .l-grid{grid-template-columns:13.5rem minmax(0,47rem);gap:4rem;justify-content:space-between}
+main.lesson .l-body{max-width:none;min-width:0}
+main.lesson .l-body>*{margin-left:0!important;max-width:none}
+
+/* Opening: where you are, title, the idea, two quiet buttons */
+main.lesson .l-hero{margin:0 0 1.6rem}
+main.lesson .kicker{margin:0 0 .5rem}
+main.lesson .page-title{font-size:clamp(2.3rem,4.6vw,3.35rem);margin:0 0 1rem}
+main.lesson .l-lead{font:400 1.32rem/1.55 var(--sans);letter-spacing:-.005em;color:var(--ink);margin:0 0 1.35rem;text-wrap:pretty}
+main.lesson .qk{margin:0 0 2.4rem;max-width:none}
+.l-acts{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
+main.lesson .l-acts>.qk-open,main.lesson .l-acts>.sv,.l-acts>.l-vchip{display:inline-flex;flex-direction:row;align-items:center;gap:.45rem;width:auto;min-height:42px;margin:0;padding:.45rem .95rem;border:1px solid var(--line-2);border-radius:999px;background:var(--card);color:var(--ink);box-shadow:none;font:600 .92rem/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:background-color .15s}
+main.lesson .l-acts>:is(.qk-open,.sv,.l-vchip):hover{background:var(--paper-2);transform:none}
+main.lesson .qk-open b{font:inherit}main.lesson .qk-open b::before{content:none}
+main.lesson .qk-open b::after{content:"";display:inline-block;width:.42em;height:.42em;margin-left:.55em;border:solid var(--muted);border-width:0 2px 2px 0;transform:translateY(-.18em) rotate(45deg);transition:transform .2s}
+main.lesson .qk.on .qk-open b::after{transform:translateY(.05em) rotate(225deg)}
+.l-vchip{display:none!important}
+main.lesson .mst-line{margin:0;font-size:.85rem}
+main.lesson .mst-line.is-new{display:none}
+
+/* Reading */
+main.lesson .l-sec{margin-top:3.1rem}
+main.lesson .l-sec h2{font-size:1.72rem;line-height:1.2;letter-spacing:-.015em;margin:0 0 .85rem;text-wrap:balance}
+main.lesson :is(.l-sec>p,.l-why,.l-steps li){font-size:1.075rem;line-height:1.72;color:var(--body-ink)}
+main.lesson .l-sec>p{margin:0 0 1.05rem;text-wrap:pretty}
+main.lesson .l-why{margin:1.6rem 0 0}
+main.lesson .l-why b{color:var(--ink)}
+
+/* One box, used for every aside. The label says which kind it is. */
+main.lesson :is(.l-box,.l-recap,.l-ex){background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:none;padding:1.25rem 1.45rem 1.35rem;margin:1.6rem 0;overflow:visible}
+main.lesson .l-box.warn{padding-left:1.45rem}
+main.lesson .l-box.warn::before{content:none}
+main.lesson :is(.l-box,.l-recap,.l-ex) .l-h{display:flex;align-items:center;gap:.5rem;margin:0 0 .45rem!important;font:600 .95rem/1.3 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink)}
+main.lesson .l-h::before{content:"";flex:none;width:.55rem;height:.55rem;border-radius:50%;background:var(--muted)}
+main.lesson .l-box.warn .l-h{color:var(--red)}main.lesson .l-box.warn .l-h::before{background:var(--red)}
+main.lesson .l-recap .l-h{color:var(--green)}main.lesson .l-recap .l-h::before{background:var(--green)}
+main.lesson :is(.l-box,.l-ex) p:not(.l-h){font-size:1.05rem;line-height:1.65;color:var(--body-ink);margin:0 0 .5rem}
+main.lesson :is(.l-box,.l-ex) p:last-child{margin-bottom:0}
+main.lesson .l-recap{margin-top:3rem}
+main.lesson .l-recap ul{list-style:none;margin:0;padding:0}
+main.lesson .l-recap li{position:relative;margin:0;padding:.5rem 0 .5rem 1.7rem;font-size:1.05rem;line-height:1.55;color:var(--body-ink)}
+main.lesson .l-recap li+li{border-top:1px solid var(--line)}
+main.lesson .l-recap li::before{content:"";position:absolute;left:.25rem;top:.85rem;width:.38rem;height:.7rem;border:solid var(--green);border-width:0 2px 2px 0;transform:rotate(42deg)}
+
+/* Charts: full column width, calm labels */
+main.lesson .ch,main.lesson .l-body .ch,main.lesson .dr .ch{max-width:none;margin:1.5rem 0 1.8rem;border:1px solid var(--line);border-radius:16px;box-shadow:none;background:var(--card)}
+main.lesson .ch figcaption{font-size:.92rem;line-height:1.5;color:var(--muted);background:none;border-top:1px solid var(--line);padding:.8rem 1.1rem}
+main.lesson .chs text{font-family:var(--sans)}
+main.lesson .chs text.nt,main.lesson .chs text.ll{letter-spacing:-.005em}
+
+/* Tables */
+main.lesson .l-tabwrap{margin:1.3rem 0 1.5rem}
+main.lesson .l-tab{margin:0;font-size:1rem}
+
+/* Steps: numbered, not shouting */
+main.lesson .l-steps{margin:.4rem 0 0}
+main.lesson .l-steps li{padding:.8rem 0 .8rem 3rem;border-top:1px solid var(--line)}
+main.lesson .l-steps li:first-child{border-top:0}
+main.lesson .l-steps li::before{top:.78rem;width:1.95rem;height:1.95rem;border-radius:50%;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font:600 .88rem var(--mono)}
+
+/* Key words: a plain list. Folds away on phones. */
+.l-kw>summary{list-style:none;cursor:default;pointer-events:none}
+.l-kw>summary::-webkit-details-marker{display:none}
+main.lesson .l-words{display:block;margin:0}
+main.lesson .l-words div{display:grid;grid-template-columns:11.5rem 1fr;gap:.3rem 1.4rem;align-items:baseline;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:.8rem 0}
+main.lesson .l-words b{font:600 1.02rem/1.4 var(--sans);color:var(--ink)}
+main.lesson .l-words span{font-size:1.02rem;line-height:1.6}
+
+/* Links after the lesson text */
+.l-more{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem;margin:1.8rem 0 0}
+main.lesson .l-more .l-try{margin:0;font-size:1.02rem}
+main.lesson .l-more .l-pdf{margin:0;padding:0;border:0;background:none;box-shadow:none;color:var(--muted);font-weight:500}
+
+/* Practice and quiz */
+main.lesson :is(.dr,.qz),main.lesson .dr.dr-more{border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:var(--shadow);padding:1.75rem 1.85rem 1.85rem;margin-top:1.5rem}
+main.lesson .l-more+.dr,main.lesson .l-more+.qz{margin-top:3.4rem}
+main.lesson :is(.dr,.qz) h2{font-size:1.5rem;letter-spacing:-.01em;margin:0 0 .6rem}
+main.lesson :is(.dr,.qz) h2::before{content:none}
+main.lesson .dr-n{font:500 .88rem var(--sans);margin-left:0}
+main.lesson .dr-task{font-size:1.1rem;line-height:1.5}
+main.lesson .dr .ch{background:var(--paper);margin:1rem 0}
+main.lesson .dr .ch .bg{fill:transparent}
+main.lesson .dr-ex{border:0;border-radius:12px;background:color-mix(in srgb,var(--green) 9%,var(--card));padding:.85rem 1.05rem}
+main.lesson .qz-t{font-size:1.06rem;line-height:1.45;margin-bottom:.75rem}
+main.lesson .qz-q{padding:1.35rem 0 1rem}
+main.lesson .qz-os,main.lesson .dr-os{display:flex;flex-direction:column;gap:.5rem}
+main.lesson .qz-o,main.lesson .dr-os .qz-o{border-radius:12px;padding:.75rem 1.05rem;min-height:48px;background:var(--paper);border:1px solid var(--line-2);width:100%;box-sizing:border-box}
+
+/* Next lesson comes straight after the quiz */
+main.lesson .l-nav{margin:1.6rem 0 0;padding:0;display:flex;flex-direction:column;align-items:stretch;gap:.9rem}
+main.lesson .l-next.btn.primary{order:-1;width:100%;box-sizing:border-box;padding:1.15rem 1.4rem;border-radius:16px}
+main.lesson .l-next-k{font:600 .88rem var(--sans);letter-spacing:0;text-transform:none}
+main.lesson .l-next b{font-size:1.32rem}
+main.lesson .l-prev{align-self:flex-start;font-weight:500}
+main.lesson .l-test{margin:1.6rem 0 0;border-radius:16px;background:var(--card);border-color:var(--line-2);box-shadow:none}
+main.lesson .l-test span{font:500 .9rem var(--sans);letter-spacing:0;text-transform:none}
+
+/* Everything optional sits quietly underneath */
+main.lesson .l-after{margin-top:3.2rem;padding-top:.4rem;border-top:1px solid var(--line)}
+main.lesson .l-after>*{margin:0;max-width:none}
+main.lesson .hp{border:0;background:none;padding:1.1rem 0}
+main.lesson .ask{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:1.5rem 0}
+main.lesson .ask .btn.primary{background:var(--card);border:1px solid var(--line-2);color:var(--ink);box-shadow:none;border-radius:12px}
+main.lesson .l-share{padding:0 0 1.1rem}
+main.lesson .l-after [data-nl]{padding-top:1.4rem;border-top:1px solid var(--line)}
+
+/* Side column */
+main.lesson .l-side{top:96px;gap:1.4rem}
+main.lesson .l-toc{border:0;background:none;padding:0;box-shadow:none}
+main.lesson .l-toc p{font:600 .9rem var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);margin-bottom:.6rem}
+main.lesson .l-vid{border-radius:16px;box-shadow:none}
+main.lesson .l-vid img{height:15rem;object-fit:cover;object-position:50% 22%}
+main.lesson .l-vid span{font-size:.95rem}
+main.lesson .l-vid small{font-family:var(--sans)}
+
+@media(max-width:900px){
+  main.lesson .l-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  main.lesson .l-side{display:none}
+  .l-vchip{display:inline-flex!important}
+}
+@media(max-width:700px){
+  main.lesson .l-hero{gap:.7rem 1rem;margin-bottom:1.1rem}
+  main.lesson .crumbs{margin-bottom:.8rem}
+  main.lesson .page-title{font-size:2.15rem;margin-bottom:.7rem}
+  main.lesson .l-lead{font-size:1.14rem;line-height:1.52;margin-bottom:1.1rem}
+  main.lesson .qk{margin-bottom:1.6rem}
+  main.lesson .l-acts{gap:.45rem}
+  main.lesson .l-acts>:is(.qk-open,.sv,.l-vchip){padding:.4rem .8rem;font-size:.87rem}
+  main.lesson .l-sec{margin-top:2.4rem}
+  main.lesson .l-sec h2{font-size:1.45rem}
+  main.lesson :is(.l-sec>p,.l-why,.l-steps li){font-size:1.03rem;line-height:1.65}
+  main.lesson :is(.l-box,.l-recap,.l-ex){padding:1rem 1.1rem 1.1rem;margin:1.2rem 0}
+  main.lesson .ch,main.lesson .l-body .ch{margin:1.1rem 0 1.3rem}
+  main.lesson :is(.dr,.qz),main.lesson .dr.dr-more{padding:1.2rem 1.1rem 1.3rem;border-radius:16px;margin-top:1.1rem}
+  main.lesson .l-more+.dr{margin-top:2.4rem}
+  main.lesson .l-words div{grid-template-columns:1fr;gap:.1rem}
+  .l-kw>summary{pointer-events:auto;cursor:pointer;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:.85rem 1.1rem}
+  main.lesson .l-kw>summary h2{font:600 1.03rem var(--sans);letter-spacing:0;margin:0}
+  .l-kw>summary::after{content:"";width:.5rem;height:.5rem;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-.2rem .2rem 0 0;transition:transform .2s}
+  .l-kw[open]>summary::after{transform:rotate(225deg);margin-top:.2rem}
+  main.lesson .l-kw .l-words{padding:.3rem .2rem 0}
+  main.lesson .l-kw .l-words div:first-child{border-top:0}
+  main.lesson .l-after{margin-top:2.4rem}
+}
+@media print{.l-acts,.l-after,.l-nav{display:none!important}}
+/* Feedback lines take no room until there is feedback */
+main.lesson :is(.dr-f,.qz-f):empty{min-height:0;margin:0}
+/* Explainers: same label style as the rest, and air under the picture */
+main.lesson .chs .ll{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+main.lesson .dr .chs .ll{stroke:var(--paper)}
+main.lesson .mst-hint{display:none}
+/* A picked answer keeps its colour while the pointer or finger is still on it */
+main.lesson :is(.qz-o.is-right,.dr-os .qz-o.is-right),main.lesson .qz-o.is-right:is(:hover,:focus,[aria-disabled]):not([disabled]){background:var(--green);border-color:var(--green);color:var(--paper);transform:none}
+main.lesson :is(.qz-o.is-wrong,.dr-os .qz-o.is-wrong),main.lesson .qz-o.is-wrong:is(:hover,:focus,[aria-disabled]):not([disabled]){background:var(--red);border-color:var(--red);color:var(--paper);transform:none}
+main.lesson .l-next.btn.primary .l-next-k{color:var(--on-hi);opacity:.8}
+main.lesson .qk-open b{display:inline-flex;align-items:center}
+main.lesson .qk-open b::after{flex:none;transform:translateY(-.12em) rotate(45deg)}
+main.lesson .qk.on .qk-open b::after{content:"";transform:translateY(.12em) rotate(225deg)}
+main.lesson .qk-n{font-family:var(--sans);letter-spacing:0;text-transform:none;font-size:.88rem}
+main.lesson .qk-track:focus:not(:focus-visible){outline:0}
+main.lesson .qz-done{border-radius:12px}
+main.lesson :is(.qz-done,.qz-again):not([hidden]){margin:.6rem 0 0}
+@media(max-width:700px){
+  main.lesson .l-tab td{display:grid;grid-template-columns:minmax(0,7.2rem) minmax(0,1fr);gap:.8rem;text-align:left;padding:.28rem 0;font-size:.98rem;line-height:1.45}
+  main.lesson .l-tab td::before{font:400 .88rem/1.5 var(--sans);letter-spacing:0;text-transform:none;padding:0}
+  main.lesson .l-tab td:first-child{display:block;font-size:1.03rem;padding:0 0 .45rem;margin-bottom:.35rem}
+  main.lesson .l-tab td:first-child::before{display:none}
+  main.lesson .l-tab tr{padding:.8rem 1.05rem .7rem}
+}
+main.lesson .l-tab th{font:600 .92rem var(--sans);letter-spacing:0;text-transform:none}
+main.lesson .pg-k{font:600 .95rem/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink)}
+main.lesson .chp svg{box-sizing:border-box;padding-top:.6rem;background:var(--card)}

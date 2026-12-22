@@ -119,7 +119,8 @@ main .text-link:hover,main .more:hover,.site-ft .ft-dir a:hover{background-size:
   html.sfx .sfx-rv,html.sfx .sfx-after,html.sfx .sfx-hero .sfx-w>*{opacity:1!important;transform:none!important;transition:none!important}
   .sfx-card,.btn,.tl a img,.topbar .logo img,.topbar .theme-btn{transition:none!important}
   .sfx-card:hover,.btn:hover{transform:none!important}
-  .btn.primary::before,.tabbar a[aria-current="page"] svg{display:none;animation:none}
+  .btn.primary::before{display:none;animation:none}
+  .tabbar a[aria-current="page"] svg{animation:none}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
 }
 @media print{html.sfx .sfx-rv,html.sfx .sfx-after{opacity:1!important;transform:none!important}body.subpage::after{display:none}}

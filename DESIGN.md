@@ -345,3 +345,12 @@ Boris asked for the whole site to feel more professional and premium, with more 
 - Level ids stay the same when levels move (test scores are saved under them). The certificate still opens for anyone who passed the original nine tests.
 - After changing the number of lessons or levels: course.py, pdf.py (needs BX_FONTS), course.py again, extras.py, quiz.py, search_index.py, then the hand-written counts in index.html and certified.html.
 - Figures quoted in lessons: about 80% of CFD customers lose money (FCA); Topstep's 2025 disclosure, 16.8% of Combines passed and 33.3% of funded traders paid out. Refresh the Topstep ones when it publishes 2026.
+
+## Lesson layout (lesson.css)
+- Order: level and progress, title, the big idea as plain large text, quiet buttons (60-second version, video on phones, save), then the lesson, practice, quiz, **Next lesson**, and only then the optional bits (`.l-after`: helpful, share, ask, email).
+- One reading column. Text, charts, boxes, practice and quiz all share the same left and right edge. Nothing in it sets its own max-width.
+- One box style. A small coloured dot and label says what kind it is (grey = picture it, red = watch out, green = remember). No side stripes, tints or gradients.
+- Yellow is for Next lesson, the progress bar and an explainer's Play button only.
+- Labels are sentence case in Plex Sans. No mono capitals.
+- Charts are drawn twice (wide, and 420 wide for phones), practice charts included. Both drawings take taps.
+- Key words is a `<details>`: open on computers, folded on phones.

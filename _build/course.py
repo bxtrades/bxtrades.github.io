@@ -10,6 +10,11 @@ sys.path.insert(0, os.path.dirname(__file__))
 from shell import page, esc  # noqa: E402
 from charts import svg as chart_svg  # noqa: E402
 
+
+def side_w(spec):
+    """Side-by-side charts share the column, so draw each one narrower: the labels then stay readable."""
+    return {2: 420, 3: 300}.get(len(spec["panels"])) if spec.get("type") == "panels" else None
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = json.load(open(os.path.join(ROOT, "data/course.json"), encoding="utf-8"))
 
@@ -207,7 +212,7 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free trading course for complete beginners: {TOTAL} short lessons in order, from what trading is to your first practice trade, risk, strategy and prop firm evals.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    head_extra=FX_CSS, scripts='<script src="/learn.js?v=12"></script>' + FX_JS))
+    head_extra=FX_CSS, scripts='<script src="/learn.js?v=13"></script>' + FX_JS))
 
 # ---------- lesson pages ----------
 for i, le in enumerate(flat):
@@ -227,7 +232,7 @@ for i, le in enumerate(flat):
             cap = f'<figcaption>{esc(sec["cap"])}</figcaption>' if sec.get("cap") else ""
             alt_ = sec.get("cap") or sec["h"]
             # Two drawings of the same chart: wide for computers, narrower for phones so the labels stay readable
-            h.append(f'<figure class="ch"><div class="ch-d">{chart_svg(sec["chart"], alt_)}</div><div class="ch-m" aria-hidden="true">{chart_svg(sec["chart"], alt_, w=420)}</div>{cap}</figure>')
+            h.append(f'<figure class="ch"><div class="ch-d">{chart_svg(sec["chart"], alt_, w=side_w(sec["chart"]))}</div><div class="ch-m" aria-hidden="true">{chart_svg(sec["chart"], alt_, w=420)}</div>{cap}</figure>')
         if sec.get("table"):
             t = sec["table"]
             h.append('<div class="l-tabwrap"><table class="l-tab"><thead><tr>' + "".join(f"<th>{esc(x)}</th>" for x in t["head"]) + "</tr></thead><tbody>" +
@@ -245,7 +250,7 @@ for i, le in enumerate(flat):
               "avg": "Change the length, watch the line", "rsi": "Change the RSI length", "fib": "Drag the swing, watch the levels"}
     play_html = "".join(f'<section class="l-sec pgd-sec" id="play-{k}"><h2>Play with it: {PLAY_T[k]}</h2><div class="pgd" data-pg="{k}"></div></section>' for k in le.get("play", []))
     steps_html = ('<section class="l-sec" id="step-by-step"><h2>Step by step</h2><ol class="l-steps">' + "".join(f"<li>{esc(x)}</li>" for x in le["steps"]) + "</ol></section>") if le.get("steps") else ""
-    words_html = ('<section class="l-sec"><h2>Key words</h2><div class="l-words">' + "".join(f"<div><b>{esc(w)}</b><span>{esc(d)}</span></div>" for w, d in le["words"]) + "</div></section>") if le.get("words") else ""
+    words_html = ('<details class="l-sec l-kw" open><summary><h2>Key words</h2></summary><div class="l-words">' + "".join(f"<div><b>{esc(w)}</b><span>{esc(d)}</span></div>" for w, d in le["words"]) + "</div></details>") if le.get("words") else ""
     if le.get("video"):
         vid_html = f'''<a class="l-vid" href="{le["video"]}" target="_blank" rel="noopener" data-goatcounter-click="course-video-{le["id"]}">
         <img src="{thumb(le)}" alt="" width="540" height="960" loading="lazy" decoding="async">
@@ -253,6 +258,8 @@ for i, le in enumerate(flat):
       </a>'''
     else:
         vid_html = ""
+    # On phones the video is a small button next to the others, not a big card above the lesson
+    vid_chip = f'<a class="l-vchip" href="{le["video"]}" target="_blank" rel="noopener" data-goatcounter-click="course-video-{le["id"]}">▶ Video</a>' if le.get("video") else ""
     # practice drills: the main one plus any extras
     all_dr = ([le["drill"]] if le.get("drill") else []) + le.get("drills", [])
     parts = []
@@ -260,7 +267,7 @@ for i, le in enumerate(flat):
         ans = ",".join(str(a) for a in dr["answer"]) if isinstance(dr["answer"], list) else str(dr["answer"])
         body = ""
         if dr.get("chart"):
-            body += f'<figure class="ch dr-ch">{chart_svg(dr["chart"], dr["task"])}</figure>'
+            body += f'<figure class="ch dr-ch"><div class="ch-d">{chart_svg(dr["chart"], dr["task"])}</div><div class="ch-m">{chart_svg(dr["chart"], dr["task"], w=420)}</div></figure>'
         if dr["type"] == "choice":
             body += '<div class="dr-os">' + "".join(f'<button type="button" class="qz-o" data-i="{k}">{esc(o)}</button>' for k, o in enumerate(dr["options"])) + "</div>"
         how = {"candle": "Tap or click a candle on the chart.", "level": "Tap or click a price level on the chart.", "choice": "Pick an answer."}[dr["type"]]
@@ -314,23 +321,23 @@ for i, le in enumerate(flat):
         ("Remember", '<ul class="qk-pts">' + "".join(f"<li>{esc(x)}</li>" for x in le["points"]) + "</ul>"),
         ("Watch out", f'<p>{esc(le["mistake"])}</p><div class="qk-end"><a class="btn primary" href="#qz-h" data-qk="quiz">Take the 3-question check</a><button type="button" class="btn" data-qk="full">Read the full lesson</button></div>'),
     ]
-    quick_html = ('<section class="qk" aria-label="60-second version"><button type="button" class="qk-open" aria-expanded="false"><b>In a hurry? 60-second version</b><span>4 quick cards, then the full lesson if you want more</span></button>'
+    quick_html = ('<section class="qk" aria-label="60-second version"><div class="l-acts"><button type="button" class="qk-open" aria-expanded="false"><b>60-second version</b></button>' + vid_chip + '</div>'
                   '<div class="qk-deck" hidden><div class="qk-bar"><i></i></div><div class="qk-track">' +
                   "".join(f'<article class="qk-card{" warn" if t == "Watch out" else ""}" aria-label="Card {ci + 1} of 4: {t}"><p class="qk-n">{ci + 1} / 4 · {t}</p>{b}</article>' for ci, (t, b) in enumerate(qcards)) +
                   '</div><div class="qk-nav"><button type="button" class="btn qk-prev" aria-label="Previous card">←</button><button type="button" class="btn primary qk-next">Next →</button></div></div></section>')
     main = f'''  <main class="page lesson" data-id="{le["id"]}" data-total="{TOTAL}" data-ids="{" ".join(ids)}">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">{esc(le["title"])}</li></ol></nav>
+    <div class="l-grid">
+      <aside class="l-side">{vid_html}{toc_html}</aside>
+      <div class="l-body">
     <div class="l-hero">
       <a class="l-lvl" href="/learn/#{lv["id"]}">{glyph(lv["id"])}<span><small>Level {le["lnum"]}</small>{esc(lv["title"])}</span></a>
       <div class="l-track"><div class="cdots" aria-label="Lessons in this level">{steps}</div><span class="l-track-n mono">{pos} of {len(lv_flat)}</span></div>
     </div>
     <p class="kicker">Lesson {le["n"]} of {TOTAL}</p>
     <h1 class="page-title">{esc(le["title"])}</h1>
+    <p class="l-idea l-lead">{esc(le["idea"])}</p>
     {quick_html}
-    <div class="l-grid">
-      <aside class="l-side">{vid_html}{toc_html}</aside>
-      <div class="l-body">
-        <div class="l-idea-w"><p class="l-idea-k">The big idea</p><p class="l-idea">{esc(le["idea"])}</p></div>
         <div class="l-box"><p class="l-h">Picture it</p><p>{esc(le["picture"])}</p></div>
         {why_html}
         {pic}
@@ -340,10 +347,7 @@ for i, le in enumerate(flat):
         <div class="l-box warn"><p class="l-h">Watch out</p><p>{esc(le["mistake"])}</p></div>
         {words_html}
         <div class="l-recap"><p class="l-h">Remember</p><ul>{pts}</ul></div>
-        <a class="l-try" href="{le["try"][0]}">{esc(le["try"][1])} →</a>
-        {pdf_link(lv, le["lnum"], lesson=True)}
-      </div>
-    </div>
+        <div class="l-more"><a class="l-try" href="{le["try"][0]}">{esc(le["try"][1])} →</a>{pdf_link(lv, le["lnum"], lesson=True)}</div>
     {drill_html}
     <section class="qz" aria-labelledby="qz-h">
       <h2 id="qz-h">Quick check</h2>
@@ -352,6 +356,8 @@ for i, le in enumerate(flat):
       <p class="qz-done" role="status" hidden>✓ Lesson done. Nice one.</p>
       <button type="button" class="qz-again" hidden>Try again</button>
     </section>
+    {nav}
+    <div class="l-after">
     <div class="hp" data-hp="{le["id"]}"><b>Was this lesson helpful?</b><div class="hp-btns"><button type="button" data-hp-v="yes" aria-pressed="false">👍 Yes</button><button type="button" data-hp-v="no" aria-pressed="false">👎 Not really</button></div><p class="hp-msg" role="status"></p></div>
     <section class="ask" aria-labelledby="ask-h">
       <h2 id="ask-h">Stuck on something?</h2>
@@ -363,12 +369,14 @@ for i, le in enumerate(flat):
       <p class="ask-tip small">Tip: we copy "<span>{esc(f'Lesson {le["n"]}: {le["title"]}')}</span>" for you, so you can paste it as your post title. Pick the <b>Beginner</b> tag.</p>
     </section>
     <div data-nl="lesson"></div>
-    {nav}
+    </div>
+      </div>
+    </div>
   </main>'''
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        head_extra=FX_CSS, scripts='<script src="/learn.js?v=12"></script>' + FX_JS + '<script src="/nl.js?v=2" defer></script>' + ('<script src="/playground.js?v=3" defer></script>' if le.get("play") else "")))
+        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=1">', scripts='<script src="/learn.js?v=13"></script>' + FX_JS + '<script src="/nl.js?v=2" defer></script>' + ('<script src="/playground.js?v=3" defer></script>' if le.get("play") else "")))
 
 # Remove pages for lessons that no longer exist
 for f in os.listdir(os.path.join(ROOT, "learn")):
