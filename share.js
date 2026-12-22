@@ -13,7 +13,7 @@
     ".bx-share .btn{cursor:pointer}" +
     ".bx-share .bx-msg{font-size:.85rem;color:var(--muted)}" +
     ".bx-share .bx-preview{flex-basis:100%;margin:0;padding:.75rem .9rem;border:1.5px dashed var(--line,var(--rule));" +
-    "white-space:pre-wrap;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.82rem;line-height:1.5;" +
+    "white-space:pre-wrap;font-family:'IBM Plex Sans',ui-monospace,monospace;font-size:.82rem;line-height:1.5;" +
     "color:var(--ink);background:transparent;max-width:34rem}" +
     ".bx-share textarea{flex-basis:100%;max-width:34rem;font:inherit;font-size:.85rem;padding:.6rem}";
   var st = document.createElement("style");

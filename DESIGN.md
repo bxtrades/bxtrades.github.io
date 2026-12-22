@@ -362,3 +362,23 @@ Boris asked for the whole site to feel more professional and premium, with more 
 - Rows of choices share the width evenly on phones, so no button wraps alone.
 - Replay on phones: chart, playback and buy/sell fit on one screen. Drawing tools open from the pencil; market, rules and New chart sit under Settings.
 - Tools hand over to the journal through this browser only: the risk calculator adds to `bxt-journal-planned-v1` (waiting for a result), the replay adds finished trades with a stop loss straight to `bxt-journal-v1`.
+
+## Finish (22 Dec 2026): read this first, it overrides older notes above
+- `finish.css` loads last on every page and holds the shared shapes. New pages must link it as the last stylesheet (`shell.py` does this for built pages). Change a shared look there, not in a page's own file. When it changes, raise its `?v=` everywhere (and `"finish"` in `shell.py`).
+- **Fonts:** Source Serif 4 for headings, IBM Plex Sans for everything else. IBM Plex Mono is gone. `--mono` now points at Plex Sans, and numbers line up with tabular figures.
+- **Buttons:** 12px corners everywhere, 600 weight, no border on yellow ones. Chips and filters stay round.
+- **Cards:** 16px corners, one light line, one soft shadow (`--lift`). No beige or yellow-tinted feature boxes.
+- **Labels:** small sentence case. No spaced capitals on inner pages.
+- **Headings:** inner page titles are all the same size and weight.
+- **Removed on purpose:** the coloured strip under the top bar, moving glows, glass, light sweeps and spinning borders on the course page. Don't bring them back.
+- **Course page:** one yellow button at the top. The quiz invitation is a quiet row.
+
+### Charts you can watch (`chart-play.js`)
+- Every lesson chart (not the practice drills) plays itself once when you reach it: candles print one at a time, and each label waits until price gets there, with a short pause so it can be read. Then there's a Play button and a slider.
+- The page always contains the finished chart, so it works without JavaScript and prints whole. With reduced motion nothing plays by itself, but Play still works.
+- It reads the drawing that `_build/charts.py` makes, so new charts get it for free. Levels appear after price has touched them once, because nobody knows a level in advance. Entry, stop and target lines are there from the start (`PLAN` in chart-play.js).
+- Each level on /learn/ shows one of its charts playing. Pick which in `DEMO` in `_build/course.py`.
+- GoatCounter event: `chart-play` (someone pressed Play).
+
+### Times
+- Visitors are roughly 41% US and 34% UK (Dec 2026). Pages show the visitor's own time where they can. Anything written as fixed text (emails, Discord posts) gives both: "1:30pm UK / 8:30am New York".

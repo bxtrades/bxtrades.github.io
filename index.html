@@ -20,8 +20,8 @@
   <link rel="icon" href="/images/bx-icon-48.png?v=2" sizes="48x48" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=41">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=42">
   <link rel="stylesheet" href="desk-hero.css?v=37">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
@@ -41,7 +41,7 @@
   </script>
   <script>window.goatcounter={referrer:function(){var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}</script>
   <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <link rel="stylesheet" href="/site-extras.css?v=54">
+  <link rel="stylesheet" href="/site-extras.css?v=55">
   <link rel="stylesheet" href="/site-fx.css?v=5">
   <script src="/live-strip.js?v=2" defer></script>
   <script src="/site-extras.js?v=77" defer></script>
@@ -164,6 +164,7 @@
 .ah #faq details.faq-more[open] > summary::after { content: " ↑"; }
 .ah #faq .faq-more details:not([open]) > summary::after { content: "+"; }
 </style>
+  <link rel="stylesheet" href="/finish.css?v=1">
 </head>
 <body id="top">
     <!-- ===== TOP BAR (same on every page) ===== -->
@@ -324,7 +325,7 @@
           <p>81 short lessons in order, from knowing nothing to your own plan. Charts and quizzes in every one.</p>
           <div class="go"><a class="pill" href="/learn/what-is-trading" data-goatcounter-click="nh-sig-course">Start lesson 1</a><a class="more" href="/learn/">See all levels</a></div>
         </div>
-        <a class="sig-pic" href="/learn/" tabindex="-1" aria-hidden="true"><img src="/images/tools/shots/learn.webp?v=5" alt="" width="960" height="600" loading="lazy" decoding="async"></a>
+        <a class="sig-pic" href="/learn/" tabindex="-1" aria-hidden="true"><img src="/images/tools/shots/learn.webp?v=6" alt="" width="960" height="600" loading="lazy" decoding="async"></a>
       </article>
       <article class="sig-card">
         <div class="sig-txt">
@@ -342,7 +343,7 @@
           <p>Candles, key levels and setups explained simply. Print it, save it, keep it next to your chart.</p>
           <div class="go"><a class="pill" href="/cheatsheet" data-goatcounter-click="nh-sig-cheatsheet">Open the cheat sheet</a></div>
         </div>
-        <a class="sig-pic" href="/cheatsheet" tabindex="-1" aria-hidden="true"><img src="/images/tools/shots/cheatsheet.webp?v=5" alt="" width="960" height="600" loading="lazy" decoding="async"></a>
+        <a class="sig-pic" href="/cheatsheet" tabindex="-1" aria-hidden="true"><img src="/images/tools/shots/cheatsheet.webp?v=6" alt="" width="960" height="600" loading="lazy" decoding="async"></a>
       </article>
     </div>
     <nav class="sig-more" aria-label="More free tools">
@@ -432,7 +433,7 @@
   // The 3D desk loads after the page has finished loading, so the text and buttons always come first on phones.
   addEventListener("load", function () {
     function add(src, done) { var s = document.createElement("script"); s.src = src; s.onload = done || null; s.onerror = done || null; document.body.appendChild(s); }
-    function go() { add("/vendor/three-r128.min.js", function () { add("desk-hero.js?v=30"); }); }
+    function go() { add("/vendor/three-r128.min.js", function () { add("desk-hero.js?v=31"); }); }
     // Phones, data saver and "reduce motion" keep the still picture: it looks the same, loads instantly and saves battery
     var c = navigator.connection || {};
     if (innerWidth <= 700 || c.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches) return;

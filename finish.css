@@ -1,0 +1,104 @@
+/* BXTrades finish: loaded last on every page. One look for the whole site, so pages stop drifting apart.
+   One text font (numbers line up with tabular figures), one button shape, one card shape, one heading scale,
+   and no decoration that isn't doing a job. See DESIGN.md, "Finish". */
+:root{--mono:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--r-btn:12px;--r-card:16px;
+  --lift:0 1px 2px rgba(29,28,26,.05),0 10px 28px -18px rgba(29,28,26,.28);--ease:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme="dark"]{--lift:0 1px 2px rgba(0,0,0,.3),0 10px 28px -16px rgba(0,0,0,.6)}
+html body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+/* Headings: same size and weight on every inner page */
+html body.subpage main:not(.course):not(.lesson) h1.page-title,html body main:not(.course):not(.lesson)>.section>header h1.page-title{font-size:clamp(2.1rem,4.3vw,3.2rem);font-weight:600;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+html body main :is(h2,h3){text-wrap:balance}
+html body main p{text-wrap:pretty}
+html body main.course .page-title{letter-spacing:-.022em}
+
+/* The coloured strip under the top bar changed colour on every tool. A plain hairline is calmer. */
+html body.has-tool .topbar{box-shadow:none}
+html.bx-scrolled body .topbar{box-shadow:0 8px 24px -20px rgba(29,28,26,.4)}
+
+/* Buttons: one shape. Yellow means "do this". */
+html body :is(.btn,.pill,.lpath-go,.tst-go,.qz-go,.savebtn,.pg-btn,.gl-next,.lv-test-go,.fx-dock-go,.nl button[type=submit]){border-radius:var(--r-btn)}
+html body :is(.btn.primary,.pill,.lpath-go,.tst-go,.qz-go,.savebtn,.pg-btn.pg-play,.gl-next){border:1px solid transparent;font-weight:600;letter-spacing:-.003em;box-shadow:0 1px 1px rgba(29,28,26,.1),inset 0 -1px 0 rgba(29,28,26,.08);transition:background-color .15s,transform .15s var(--ease),box-shadow .2s}
+@media(hover:hover){html body :is(.btn.primary,.pill,.lpath-go,.tst-go,.qz-go,.savebtn,.pg-btn.pg-play,.gl-next):hover{background:color-mix(in srgb,var(--hi) 88%,#8a6500);transform:none;box-shadow:0 1px 1px rgba(29,28,26,.1),0 6px 16px -10px rgba(120,90,0,.7)}}
+html body .btn:not(.primary){border:1px solid var(--soft-line-strong);box-shadow:none}
+
+/* Cards: one corner, one line, one soft shadow */
+html body main :is(.cal-next,.cal-grid,.cal-wrap,.cal-bulk,.game,.discord-box,.deal,.panel,.box,.rk-in,.rk-out,.td-card,.mk,.pf-find,.pf-tw,.sc-now,.sess,.clock-now,.timeline,.tv-news,.nl,.pl-sec,.setup,.add-trade,.chart-box,.table-wrap,.rules,.pg-card,.pg-t,.lg-join,.tp,.bt-stats,.contact-box,.vt-opt,.ab-sec,.pgd,.bt-blk,.bt-card,.lpath,.lt,.ls,.lv-test,.lv-nc,.c-play,.lv-cert,.lv-review,.cprog){border-radius:var(--r-card)}
+html body main :is(.game,.discord-box,.deal){background:var(--card);border:1px solid var(--soft-line);box-shadow:var(--lift)}
+html body main :is(.cal-next,.td-card,.sc-now,.sess,.clock-now,.pf-find,.pf-tw,.panel,.box,.rk-in,.rk-out,.cprog){box-shadow:var(--lift)}
+
+/* Small labels: sentence case, no wide spacing */
+html body :is(.c-stats dt,.cprog-k,.lpath-k,.lts-h.mega-h,.lt-tag,.lv-k,.lv-step,.lv-nc-k,.l-lvl small,.sc-pill,.sc-day-h,.sec-k,.bt-kpi span,.bt-k,.rk-out .k,.xp-k,.pg-k,.tp-k,.td-recent h3,.rc-dl dt,.wk-imp,.tst-k,.pl-row h3,.mega-h,.ml-lv span,.wb-t small,.srch-k,.eyebrow,.fx-dock-t small,.course .ls li.next .ls-t)::before,
+html body :is(.c-stats dt,.cprog-k,.lpath-k,.lts-h.mega-h,.lt-tag,.lv-k,.lv-step,.lv-nc-k,.l-lvl small,.sc-pill,.sc-day-h,.bt-kpi span,.bt-k,.rk-out .k,.xp-k,.pg-k,.tp-k,.td-recent h3,.rc-dl dt,.wk-imp,.tst-k,.pl-row h3,.mega-h,.ml-lv span,.wb-t small,.srch-k,.eyebrow,.pg-t small,.fx-dock-t small){text-transform:none;letter-spacing:0}
+html body :is(.c-stats dt,.cprog-k,.lpath-k,.rc-dl dt,.bt-kpi span,.sc-day-h,.xp-k){font-size:.86rem;font-weight:500}
+html body :is(.lts-h.mega-h){font-size:1.05rem;font-weight:600;color:var(--ink)}
+
+/* ---------- Course page ---------- */
+/* no moving glows, glass, spinning borders or light sweeps */
+html body .fx-aura,html body .course .cprog::before,html body .c-ring::after,html body .course .lt[aria-selected="true"]::before,html body .course .lt::after{display:none}
+html body :is(.course #c-go,.lesson .l-next.btn.primary,.fx-dock a)::after{display:none}
+html body .course .cprog{background:var(--card);border:1px solid var(--soft-line);-webkit-backdrop-filter:none;backdrop-filter:none}
+html body .c-ring-fg{filter:none}
+html body .course .lt.fx-tilt{transform:translateY(-2px)}
+html body .course .lt-p i::after{display:none}
+html body main.course .cprog #c-go{border-radius:var(--r-btn);border-color:transparent}
+@media(min-width:901px){html body .course .fx-tape{left:44%;right:21rem}}
+html body .course .c-hero{align-items:center;margin-bottom:2.2rem}
+html body .course .lt{box-shadow:none;transition:border-color .2s,box-shadow .25s,transform .25s var(--ease),background-color .2s}
+html body .course .lt:hover{box-shadow:var(--lift);border-color:var(--soft-line-strong);transform:translateY(-2px)}
+html body .course .lt[aria-selected="true"]{background:color-mix(in srgb,var(--hi) 16%,var(--card));border-color:color-mix(in srgb,var(--hi) 75%,var(--ink));box-shadow:none}
+html body .course .lt-n{font-size:1.5rem;font-weight:600}
+html body .course .ls{box-shadow:none}
+html body .course .lv{background:none;border:0;box-shadow:none;padding-left:0;padding-right:0}
+html body .course .lv-n{display:none}
+html body .course .lv-meta li{border:0;background:none;padding:0;font-size:.9rem}
+html body .course .lv-meta li+li::before{content:"·";margin:0 .35rem 0 0}
+html body .course .lv-pdf{border-radius:var(--r-btn);box-shadow:none}
+html body .course .lv-test{background:var(--card);border-color:var(--soft-line);box-shadow:none}
+html body .course .lv-test-go{background:none;border:1px solid var(--soft-line-strong);color:var(--ink)!important}
+html body .course .lv-cert{padding-left:1.4rem}
+html body .course .lv-cert::before{display:none}
+html body .course .ls li.next .ls-n{animation:none}
+/* the quiz invitation is a quiet row; "Start lesson 1" is the yellow button */
+html body .lpath:has(>.lpath-go):not(:has(.lpath-list)){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:1.5rem;padding:1.05rem 1.3rem;box-shadow:none;background:var(--card)}
+html body .lpath:has(>.lpath-go):not(:has(.lpath-list))>*{grid-column:1;margin:0}
+html body .lpath:has(>.lpath-go):not(:has(.lpath-list)) h2{font-size:1.2rem;margin:0 0 .15rem}
+html body .lpath:has(>.lpath-go):not(:has(.lpath-list))>.lpath-k{display:none}
+html body .lpath:has(>.lpath-go):not(:has(.lpath-list))>.lpath-go{grid-column:2;grid-row:1/span 3;background:none;border:1px solid var(--soft-line-strong);box-shadow:none;color:var(--ink)}
+@media(max-width:560px){html body .lpath:has(>.lpath-go):not(:has(.lpath-list)){grid-template-columns:1fr}html body .lpath:has(>.lpath-go):not(:has(.lpath-list))>.lpath-go{grid-column:1;grid-row:auto;justify-self:start;margin-top:.8rem}}
+.lv-body{display:flex;flex-direction:column}
+.lv-demo{margin:0 0 1.2rem!important;border-radius:var(--r-card)!important;overflow:hidden}
+.lv-demo figcaption{background:none!important;color:var(--muted)!important;font-size:.9rem!important;padding:.75rem 1.1rem!important}
+.lv-demo figcaption a{color:var(--ink)}
+@media(max-width:700px){.lv-demo{order:2;margin:1.2rem 0 0!important}.lv-body .ls{order:1}.lv-body>:is(.lv-test,.lv-review,.lv-nav){order:3}}
+
+/* The "come and ask in the Discord" banner was three different yellows. One quiet card now. */
+html body .dc-cta{background:var(--card)!important;border:1px solid var(--soft-line)!important;border-radius:var(--r-card);box-shadow:none;color:var(--ink)}
+html body .dc-cta-btn{background:var(--hi)!important;color:var(--on-hi,#1d1c1a)!important;border:1px solid transparent!important;border-radius:var(--r-btn)!important;box-shadow:none}
+
+/* ---------- Charts you can watch (chart-play.js) ---------- */
+.cp-off{opacity:0!important}
+.cp .chs :is(text,.zone,.band,.ln,.ar,.dot,.vl){transition:opacity .3s}
+.cp-bar{display:flex;align-items:center;gap:1rem;padding:.55rem 1.1rem .6rem .7rem;border-top:1px solid var(--soft-line)}
+.cp-btn{display:inline-flex;align-items:center;gap:.4rem;flex:none;min-height:40px;min-width:8.4rem;margin:0;padding:.35rem .8rem .35rem .6rem;border:0;border-radius:10px;background:none;color:var(--ink);font:600 .92rem/1 var(--sans);cursor:pointer;transition:background-color .15s}
+.ch .cp-btn svg{width:18px;height:18px;flex:none;padding:0;background:none}.cp-btn span{white-space:nowrap}
+.cp-btn:hover{background:var(--paper-2)}
+.cp-tr{position:relative;flex:1;min-width:0;height:28px;margin:0 7px}
+.cp-tr input{position:absolute;inset:0 -7px;width:calc(100% + 14px);height:28px;margin:0;padding:0;border:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;accent-color:var(--ink);box-shadow:none}
+.cp-tr input::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ink) var(--q,100%),var(--soft-line-strong) 0)}
+.cp-tr input::-moz-range-track{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ink) var(--q,100%),var(--soft-line-strong) 0)}
+.cp-tr input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5.5px;border-radius:50%;border:2px solid var(--card);background:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.cp-tr input::-moz-range-thumb{width:10px;height:10px;border-radius:50%;border:2px solid var(--card);background:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.cp-tr input:focus{outline:0}.cp-tr input:focus-visible{outline:3px solid var(--hi);outline-offset:2px;border-radius:8px}
+.cp-tr i{position:absolute;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--card);border:2px solid var(--muted);box-sizing:border-box}
+@media(max-width:600px){.cp-bar{gap:.6rem;padding:.45rem .9rem .45rem .4rem}.cp-btn{min-height:44px;min-width:7.9rem;font-size:.88rem}}
+@media print{.cp-bar{display:none}}
+
+/* ---------- Small things that looked unfinished ---------- */
+html body main .crumbs{font-size:.86rem}
+html body main .section.stack{padding-top:2.05rem}
+html body main .section.stack>header h1{font-size:clamp(2.1rem,4.3vw,3.2rem);letter-spacing:-.02em}
+html body .sc-sessions .sess::before{display:none}
+html body .td-ev .imp{border-width:1px;border-radius:8px}
+html body .ft-foot .page-updated{font-family:inherit}
+@media(prefers-reduced-motion:reduce){.cp .chs *{transition:none}}

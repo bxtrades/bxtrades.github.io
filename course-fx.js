@@ -208,7 +208,7 @@
   if (idea) { idea.classList.add("fx-wait"); setTimeout(function () { onView([idea], function (el) { el.classList.remove("fx-wait"); }); }, 350); }
 
   // charts: candles grow in turn, lines draw, levels fade in
-  var charts = $$(".l-body .ch, .dr .ch", main).filter(below);
+  var charts = $$(".dr .ch", main).filter(below);   // the other lesson charts play in chart-play.js
   charts.forEach(function (ch) {
     $$(".chs", ch).forEach(function (svg) {
       prepLines(svg, "polyline.series, polyline.ov, polyline.pth, line.tl");

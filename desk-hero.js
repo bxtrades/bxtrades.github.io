@@ -35,13 +35,13 @@ function drawChart(){
   const vis=bars.slice(0,shown),last=vis[vis.length-1];
   pxEl.textContent=last.c.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});pxEl.style.color=last.c>=last.o?up:dn;
   const top=30,bot=H-40,R=170,lo=Math.min(...bars.map(b=>b.l),S)-4,hi=Math.max(...bars.map(b=>b.h),TG)+4,y=v=>top+(hi-v)/(hi-lo)*(bot-top),bw=(W-R-20)/N;
-  g.font='26px "IBM Plex Mono",monospace';g.textAlign='left';
+  g.font='26px "IBM Plex Sans",monospace';g.textAlign='left';
   for(let i=0;i<5;i++){const v=lo+(hi-lo)*i/4,yy=Math.round(y(v));g.fillStyle=ru;g.fillRect(0,yy,W-R,1.5);g.fillStyle=mu;g.fillText(v.toFixed(2),W-R+16,yy+9)}
   g.fillStyle=mu;g.fillText('NQ · 1m · replay',20,H-12);
   if(shown>34){const x0=10+34*bw;g.globalAlpha=.16;g.fillStyle=up;g.fillRect(x0,y(TG),W-R-x0,y(E)-y(TG));g.fillStyle=dn;g.fillRect(x0,y(E),W-R-x0,y(S)-y(E));g.globalAlpha=1;g.lineWidth=3;
     [[E,ink,'Entry'],[S,dn,'Stop'],[TG,up,'Target']].forEach(([v,c,l])=>{g.strokeStyle=c;g.setLineDash([12,10]);g.beginPath();g.moveTo(x0,y(v));g.lineTo(W-R,y(v));g.stroke();g.setLineDash([]);g.fillStyle=c;g.textAlign='right';g.fillText(l,W-R-12,y(v)-12);g.textAlign='left'})}
   g.lineWidth=3;vis.forEach((b,i)=>{const u=b.c>=b.o,x=10+i*bw+bw/2;g.strokeStyle=g.fillStyle=u?up:dn;g.beginPath();g.moveTo(x,y(b.h));g.lineTo(x,y(b.l));g.stroke();g.fillRect(x-bw*.33,y(Math.max(b.o,b.c)),bw*.66,Math.max(3,Math.abs(y(b.o)-y(b.c))))});
-  if(vis.some((b,i)=>i>34&&b.h>=TG)){g.fillStyle='#f6d64a';g.fillRect(W-R-330,24,290,58);g.strokeStyle='#1d1c1a';g.lineWidth=3;g.strokeRect(W-R-330,24,290,58);g.fillStyle='#1d1c1a';g.font='600 28px "IBM Plex Mono",monospace';g.fillText('Target hit +2R',W-R-310,63)}
+  if(vis.some((b,i)=>i>34&&b.h>=TG)){g.fillStyle='#f6d64a';g.fillRect(W-R-330,24,290,58);g.strokeStyle='#1d1c1a';g.lineWidth=3;g.strokeRect(W-R-330,24,290,58);g.fillStyle='#1d1c1a';g.font='600 28px "IBM Plex Sans",monospace';g.fillText('Target hit +2R',W-R-310,63)}
 }
 
 // ---------- chat (right screen) ----------

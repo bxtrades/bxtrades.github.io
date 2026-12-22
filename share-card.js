@@ -6,7 +6,7 @@
   "use strict";
   var W = 1080, H = 1350;
   var C = { bg: "#f3efe6", card: "#fbf9f4", ink: "#1d1c1a", muted: "#6a645a", line: "#e2ddd2", gain: "#1f7a4d", loss: "#b8433b", chip: "#ece7dc", hi: "#f6d64a" };
-  var SANS = "'IBM Plex Sans', system-ui, sans-serif", MONO = "'IBM Plex Mono', ui-monospace, monospace";
+  var SANS = "'IBM Plex Sans', system-ui, sans-serif", MONO = "'IBM Plex Sans', ui-monospace, monospace";
 
   var css = ".bxc{position:fixed;inset:0;z-index:70;background:rgba(20,19,17,.6);display:flex;align-items:center;justify-content:center;padding:14px}" +
     ".bxc[hidden]{display:none}" +

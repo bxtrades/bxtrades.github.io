@@ -51,7 +51,7 @@
     // logo + brand
     if (logo.complete && logo.naturalWidth) { ctx.save(); ctx.beginPath(); ctx.arc(W / 2, 190, 48, 0, Math.PI * 2); ctx.clip(); ctx.drawImage(logo, W / 2 - 50, 140, 100, 100); ctx.restore(); }
     ctx.textAlign = "center"; ctx.fillStyle = "#6a645a";
-    ctx.font = "600 26px 'IBM Plex Mono', monospace"; ctx.fillText("CERTIFICATE OF COMPLETION", W / 2, 300);
+    ctx.font = "600 26px 'IBM Plex Sans', monospace"; ctx.fillText("CERTIFICATE OF COMPLETION", W / 2, 300);
     ctx.fillStyle = "#3b3832"; ctx.font = "400 34px 'IBM Plex Sans', sans-serif"; ctx.fillText("This certifies that", W / 2, 380);
     // name with highlighter
     ctx.font = "700 " + (nm.length > 22 ? 84 : 104) + "px 'Source Serif 4', Georgia, serif";
@@ -62,7 +62,7 @@
     ctx.fillText("completed Trading Made Simple, the free " + C.lessons + "-lesson trading course,", W / 2, 580);
     ctx.fillText("and passed all " + C.levels.length + " level tests with an average score of " + avg + "%.", W / 2, 628);
     // levels row
-    ctx.font = "500 22px 'IBM Plex Mono', monospace"; ctx.fillStyle = "#1f7a4d";
+    ctx.font = "500 22px 'IBM Plex Sans', monospace"; ctx.fillStyle = "#1f7a4d";
     var lv = C.levels.map(function (l) { return "✓ " + l.title; });
     // as many level names per line as fit
     var rows = [], line = "";
@@ -74,7 +74,7 @@
     ctx.beginPath(); ctx.moveTo(230, 900); ctx.lineTo(650, 900); ctx.moveTo(W - 650, 900); ctx.lineTo(W - 230, 900); ctx.stroke();
     ctx.fillStyle = "#1d1c1a"; ctx.font = "700 34px 'Source Serif 4', Georgia, serif";
     ctx.fillText(date, 440, 885); ctx.fillText("Boris, BXTrades", W - 440, 885);
-    ctx.fillStyle = "#6a645a"; ctx.font = "500 22px 'IBM Plex Mono', monospace";
+    ctx.fillStyle = "#6a645a"; ctx.font = "500 22px 'IBM Plex Sans', monospace";
     ctx.fillText("Date", 440, 935); ctx.fillText("bxtrades.com/learn", W - 440, 935);
     ctx.font = "400 20px 'IBM Plex Sans', sans-serif";
     ctx.fillText("A course completion certificate for education only. Not a professional or financial qualification.", W / 2, 1010);

@@ -2,7 +2,7 @@
 Keeps the head, top bar and footer the same as the rest of the site."""
 import html, json
 
-V = {"style": 41, "extras_css": 54, "extras_js": 77, "script": 36, "pages_css": 34, "site_fx": 5, "site_fx_js": 5}
+V = {"style": 42, "extras_css": 55, "extras_js": 77, "script": 36, "pages_css": 35, "site_fx": 5, "site_fx_js": 5, "finish": 1}
 
 NAV = [("/", "Home", "nav-home"), ("/learn/", "Free course", ""), ("/cheatsheet", "Cheat sheet", ""),
        ("/bullrun", "Bull Run", ""), ("/calendar", "News", ""), ("/tools", "Tools", ""),
@@ -54,7 +54,7 @@ def page(path, title, desc, main, current="", og="og-home.jpg", crumbs=None, hea
   <link rel="icon" href="/images/bx-icon-48.png?v=2" sizes="48x48" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css?v={V['style']}">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
@@ -74,6 +74,7 @@ def page(path, title, desc, main, current="", og="og-home.jpg", crumbs=None, hea
   {ld}
   {head_extra}
   {TOOLKIT if path in TOOL_PAGES else ""}
+  <link rel="stylesheet" href="/finish.css?v={V['finish']}">
 </head>
 <body id="top" class="{body_class}">
   <!-- ===== TOP BAR (same on every page) ===== -->

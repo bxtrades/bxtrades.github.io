@@ -56,13 +56,13 @@
       var g = '<rect width="' + W + '" height="' + H + '" fill="transparent"/>';
       [0.5, 1, 2].concat(maxV > 4 ? [4] : []).concat(maxV > 8 ? [8] : []).forEach(function (v) {
         g += '<line x1="' + P + '" x2="' + (W - 10) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + (v === 1 ? INK : "#cfc7b6") + '" stroke-width="' + (v === 1 ? 1.4 : 1) + '" stroke-dasharray="' + (v === 1 ? "" : "3 4") + '"/>' +
-          '<text x="' + (P - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="' + FS + '" fill="' + MUTED + '" font-family="IBM Plex Mono,monospace">' + (v === 1 ? "start" : (v < 1 ? "−50%" : "×" + v)) + "</text>";
+          '<text x="' + (P - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="' + FS + '" fill="' + MUTED + '" font-family="IBM Plex Sans,monospace">' + (v === 1 ? "start" : (v < 1 ? "−50%" : "×" + v)) + "</text>";
       });
       paths.forEach(function (p) {
         var d = p.pts.map(function (v, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); }).join("");
         g += '<path d="' + d + '" fill="none" stroke="' + (p.dead ? RED : (p.pts[100] >= 1 ? GREEN : MUTED)) + '" stroke-width="1.6" opacity="' + (p.dead ? .75 : .55) + '"/>';
       });
-      g += '<text x="' + (W - 8) + '" y="' + (H - 6) + '" text-anchor="end" font-size="' + FS + '" fill="' + MUTED + '" font-family="IBM Plex Mono,monospace">100 trades →</text>';
+      g += '<text x="' + (W - 8) + '" y="' + (H - 6) + '" text-anchor="end" font-size="' + FS + '" fill="' + MUTED + '" font-family="IBM Plex Sans,monospace">100 trades →</text>';
       svg.innerHTML = g;
       ends.sort(function (a, b) { return a - b; });
       var med = ends[10], up = ends.filter(function (v) { return v > 1; }).length;
@@ -114,8 +114,8 @@
         var yy = y(v);
         return '<g class="' + (drag ? "pg-h" : "") + '"' + (drag ? ' data-d="stop" tabindex="0" role="slider" aria-label="Stop price" aria-valuenow="' + v.toFixed(2) + '"' : "") + '>' +
           '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + yy + '" y2="' + yy + '" stroke="' + c + '" stroke-width="' + (drag ? 2.4 : 1.6) + '" stroke-dasharray="' + (drag ? "" : "5 4") + '"/>' +
-          (drag ? '<rect x="' + (x0 - 4) + '" y="' + (yy - 16) + '" width="' + (x1 - x0 + 8) + '" height="32" fill="transparent"/><circle cx="' + ((x0 + x1) / 2) + '" cy="' + yy + '" r="9" fill="' + c + '"/><text x="' + ((x0 + x1) / 2) + '" y="' + (yy + 4) + '" text-anchor="middle" font-size="11" fill="#fff" font-family="IBM Plex Mono,monospace">↕</text>' : "") +
-          '<text x="' + (x1 + 6) + '" y="' + (yy - 3) + '" font-size="' + FS + '" font-weight="600" fill="' + c + '" font-family="IBM Plex Mono,monospace">' + lab + '</text><text x="' + (x1 + 6) + '" y="' + (yy + FS + 1) + '" font-size="' + (FS - 1) + '" fill="' + c + '" font-family="IBM Plex Mono,monospace">' + v.toFixed(2) + "</text></g>";
+          (drag ? '<rect x="' + (x0 - 4) + '" y="' + (yy - 16) + '" width="' + (x1 - x0 + 8) + '" height="32" fill="transparent"/><circle cx="' + ((x0 + x1) / 2) + '" cy="' + yy + '" r="9" fill="' + c + '"/><text x="' + ((x0 + x1) / 2) + '" y="' + (yy + 4) + '" text-anchor="middle" font-size="11" fill="#fff" font-family="IBM Plex Sans,monospace">↕</text>' : "") +
+          '<text x="' + (x1 + 6) + '" y="' + (yy - 3) + '" font-size="' + FS + '" font-weight="600" fill="' + c + '" font-family="IBM Plex Sans,monospace">' + lab + '</text><text x="' + (x1 + 6) + '" y="' + (yy + FS + 1) + '" font-size="' + (FS - 1) + '" fill="' + c + '" font-family="IBM Plex Sans,monospace">' + v.toFixed(2) + "</text></g>";
       }
       g += ln(tgt, GREEN, "Target", false) + ln(st.entry, INK, "Entry", false) + ln(st.stop, RED, "Stop", true);
       if (Math.abs(st.entry - st.stop) < 0.15) g += '<text x="' + x0 + '" y="' + (y(st.entry) - 14) + '" font-size="' + FS + '" fill="' + RED + '" font-family="IBM Plex Sans,sans-serif">Too tight: one normal wick takes you out</text>';
@@ -183,7 +183,7 @@
   function mkSvg(W, H, cls) { var s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 " + W + " " + H); s.setAttribute("class", "pg-svg" + (cls ? " " + cls : "")); s.setAttribute("role", "img"); return s; }
   function btns(list) { return el("div", { class: "pg-btns" }, list.map(function (b) { var x = el("button", { type: "button", class: "pg-btn" + (b[2] ? " " + b[2] : "") }); x.textContent = b[0]; x.addEventListener("click", b[1]); return x; })); }
   function candleSvg(x, o, h, l, c, bw, y, k) { var up = c >= o, col = up ? k.green : k.red, top = y(Math.max(o, c)), bh = Math.max(1.5, Math.abs(y(o) - y(c))); return '<line x1="' + x + '" x2="' + x + '" y1="' + y(h) + '" y2="' + y(l) + '" stroke="' + col + '" stroke-width="' + Math.max(1.2, bw * .14) + '"/><rect x="' + (x - bw / 2) + '" y="' + top + '" width="' + bw + '" height="' + bh + '" rx="' + Math.min(2, bw / 6) + '" fill="' + col + '"/>'; }
-  function txt(x, y, s, o) { o = o || {}; return '<text x="' + x + '" y="' + y + '" font-size="' + (o.fs || 12) + '" ' + (o.anchor ? 'text-anchor="' + o.anchor + '" ' : "") + 'font-weight="' + (o.w || 500) + '" fill="' + o.fill + '" font-family="' + (o.mono ? "IBM Plex Mono,monospace" : "IBM Plex Sans,sans-serif") + '">' + s + "</text>"; }
+  function txt(x, y, s, o) { o = o || {}; return '<text x="' + x + '" y="' + y + '" font-size="' + (o.fs || 12) + '" ' + (o.anchor ? 'text-anchor="' + o.anchor + '" ' : "") + 'font-weight="' + (o.w || 500) + '" fill="' + o.fill + '" font-family="' + (o.mono ? "IBM Plex Sans,monospace" : "IBM Plex Sans,sans-serif") + '">' + s + "</text>"; }
 
   // ---------- 4. Build a candle: drag the open, high, low and close ----------
   function candle(box) {

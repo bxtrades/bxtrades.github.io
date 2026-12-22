@@ -20,9 +20,9 @@ C = json.load(open(os.path.join(ROOT, "data/course.json"), encoding="utf-8"))
 
 import math
 
-FX_V = 3  # bump when course-fx.css / course-fx.js change (and in sw.js)
+FX_V = 4  # bump when course-fx.css / course-fx.js change (and in sw.js)
 FX_CSS = f'<link rel="stylesheet" href="/course-fx.css?v={FX_V}">'
-FX_JS = f'<script src="/course-fx.js?v={FX_V}"></script>'
+FX_JS = f'<script src="/course-fx.js?v={FX_V}"></script><script src="/chart-play.js?v=1"></script>'
 
 
 def pdf_link(lv, n, lesson=False):
@@ -119,6 +119,23 @@ def lv_card(j, kind):
     k = "Previous level" if kind == "prev" else "Next level"
     return f'<a class="lv-nc lv-nc-{kind}" href="#{LVS[j]["id"]}" data-lv-jump="{LVS[j]["id"]}"><span class="lv-nc-k mono">{"← " if kind == "prev" else ""}{k} · {j + 1:02d}{" →" if kind == "next" else ""}</span><b>{esc(LVS[j]["title"])}</b><span class="lv-nc-b">{esc(LVS[j]["blurb"])}</span></a>'
 
+# One chart from each level, shown playing on the course page: level id -> (lesson id, section number)
+DEMO = {"start-here": ("what-is-trading", 0), "foundations": ("trends-and-ranges", 0), "first-trade": ("your-first-practice-trade", 0),
+        "risk": ("managing-a-trade", 0), "stay-safe": ("spotting-trading-scams", 1), "chart-patterns": ("double-tops-and-head-and-shoulders", 1),
+        "indicators": ("bollinger-bands", 0), "price-action": ("fair-value-gaps", 1), "trading-day": ("the-opening-range", 2),
+        "news-and-economy": ("cpi-and-inflation", 2), "markets": ("trading-gold", 1), "setups": ("setup-sweep-and-reverse", 1),
+        "psychology": ("losing-streaks", 1), "putting-it-together": ("a-full-trade", 0), "your-numbers": ("how-many-trades-is-enough", 0),
+        "prop-firms": ("how-drawdown-works", 1)}
+def level_demo(lv):
+    if lv["id"] not in DEMO:
+        return ""
+    lid, si = DEMO[lv["id"]]
+    le = next(x for x in flat if x["id"] == lid)
+    sec = le["sections"][si]
+    alt_ = sec.get("cap") or sec["h"]
+    return (f'<figure class="ch lv-demo"><div class="ch-d">{chart_svg(dict(sec["chart"], h=225), alt_)}</div><div class="ch-m" aria-hidden="true">{chart_svg(dict(sec["chart"], h=240), alt_, w=420)}</div>'
+            f'<figcaption>From lesson {le["n"]}: <a href="/learn/{lid}">{esc(le["title"])}</a></figcaption></figure>')
+
 # ---------- course page ----------
 # Level tiles act as tabs: pick a level, see its lessons. Without JavaScript every level shows.
 tiles, panels, LV_MIN = [], [], {}
@@ -144,6 +161,7 @@ for li, lv in enumerate(C["levels"]):
       <div class="lv-top"><button type="button" class="lv-all" data-lv-all><span aria-hidden="true">↑</span> All levels</button><span class="lv-step mono">Level {li + 1} of {len(C["levels"])}</span><span class="lv-arrows">{lv_arrow(li - 1, "prev")}{lv_arrow(li + 1, "next")}</span></div>
       <header class="lv-head"><span class="lv-n" aria-hidden="true">{li + 1:02d}</span><p class="lv-k">Level {li + 1} of {len(C["levels"])}</p><h2>{esc(lv["title"])}</h2><p class="lv-b">{esc(lv["blurb"])}</p><ul class="lv-meta mono">{"".join(f"<li>{m}</li>" for m in meta)}</ul><p class="lv-p mono"><span data-lv-done>0</span> of {n} done</p><a class="btn primary lv-go" data-lv-go href="/learn/{lv_lessons[0]["id"]}">Start with lesson {lv_lessons[0]["n"]} →</a>{pdf_link(lv, li + 1)}</header>
       <div class="lv-body">
+      {level_demo(lv)}
       <ol class="ls">{"".join(rows)}</ol>
       <a class="lv-test" href="/learn/test-{lv["id"]}" data-test="{lv["id"]}"><span class="lv-test-i">{TEST_ICON}</span><span class="lv-test-t"><b>Level {li + 1} test</b><span>{nq} questions · get {npass} right to pass</span><em data-test-res></em></span><span class="lv-test-go">Take the test <span aria-hidden="true">→</span></span></a>
       <nav class="lv-nav" aria-label="Other levels">{lv_card(li - 1, "prev")}{lv_card(li + 1, "next")}</nav>
@@ -380,7 +398,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=2">', scripts='<script src="/learn.js?v=13"></script>' + FX_JS + '<script src="/nl.js?v=3" defer></script>' + ('<script src="/playground.js?v=3" defer></script>' if le.get("play") else "")))
+        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=2">', scripts='<script src="/learn.js?v=13"></script>' + FX_JS + '<script src="/nl.js?v=4" defer></script>' + ('<script src="/playground.js?v=4" defer></script>' if le.get("play") else "")))
 
 # Remove pages for lessons that no longer exist
 for f in os.listdir(os.path.join(ROOT, "learn")):
