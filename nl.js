@@ -25,10 +25,10 @@
     var src = (box.getAttribute("data-nl") || "site").slice(0, 40), id = "nl-e" + i;
     box.className = (box.className + " nl").trim();
     box.setAttribute("aria-labelledby", id + "-h");
-    if (done) { box.innerHTML = '<h2 id="' + id + '-h">You\'re on the list ✓</h2><p>The week ahead lands in your inbox on Sundays once it starts.</p>'; return; }
+    if (done) { box.innerHTML = '<h2 id="' + id + '-h">You\'re on the list ✓</h2><p>The week ahead lands in your inbox on Sundays.</p>'; return; }
     box.innerHTML =
       '<h2 id="' + id + '-h">The week ahead, every Sunday</h2>' +
-      "<p>The big news days in your time, one lesson and last week's Bull Run results. Free, a 2-minute read. First one coming soon.</p>" +
+      "<p>The week's big news days in UK time, one lesson that fits, and one question. Free, a 2-minute read.</p>" +
       '<form novalidate><label class="sr-only" for="' + id + '">Your email</label>' +
       '<input type="email" id="' + id + '" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required>' +
       '<span class="nl-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>' +
@@ -55,7 +55,7 @@
           try { var fd = new FormData(); fd.append("email_address", v); fd.append("fields[source]", src);
             fetch("https://app.kit.com/forms/" + encodeURIComponent(KIT_FORM) + "/subscriptions", { method: "POST", mode: "no-cors", body: fd }); } catch (e) {}
           f.hidden = true; say("✓ You're in. Check your inbox for a welcome email from me (look in spam if it's not there).", true);
-        } else { f.hidden = true; say("✓ You're on the list. See you on Sunday once it starts.", true); }
+        } else { f.hidden = true; say("✓ You're on the list. See you on Sunday.", true); }
         try { window.goatcounter && goatcounter.count({ path: "nl-signup-" + src, title: "Email sign-up", event: true }); } catch (e) {}
       }).catch(function () {
         btn.disabled = false; btn.textContent = "Sign me up";
