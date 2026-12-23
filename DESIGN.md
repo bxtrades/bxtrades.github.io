@@ -455,3 +455,8 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 ## Find a lesson (23 Dec 2026)
 - Search box on /learn/ above the notebooks (`lesson-find.js`, styles at the end of notebook.css). Reads `data/lesson-search.json`, which `_build/course.py` writes from titles, ideas, headings and key words. Raise `data-v` on `#lf` when lessons change.
 - Trader shorthand (FVG, OB, BOS, SL...) lives in `ALIAS`; add new ones there. Typos are only tried when nothing matches exactly. `/learn/?find=order+blocks` links straight to results.
+
+## Find your level (23 Dec 2026)
+- /learn/find-your-level, linked under the course intro. Questions in `_build/level_check.json` (two per level, first answer is the right one, charts drawn by `level-check.js`); `_build/course.py` builds the page and checks each question belongs to its level.
+- One right answer passes a level, a wrong one gets a second question. Missing both ends it there; missing both of the first two means Level 1. Two levels that needed a second go also end it, at the first of them.
+- Saved as `bxt-find-level-v1` in this browser: the course page then points its start button and the right notebook at the result. It never ticks lessons off. GoatCounter: `level-check-start` and `level-check-<n>`, which show where people land.

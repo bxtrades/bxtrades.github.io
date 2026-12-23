@@ -274,6 +274,7 @@ hub_main = f'''  <main class="page course nbk" data-total="{TOTAL}" data-ids="{"
         <p class="kicker">Free course · by Boris</p>
         <h1 class="page-title">Trading Made <span class="hl">Simple</span></h1>
         <p class="lead">Never traded before? Start at lesson 1 and go in order. {TOTAL} short lessons, each one building on the last, with charts, a practice drill and a quick quiz.</p>
+        <p class="fl-link" id="fl-hub">Know some already? <a href="/learn/find-your-level">Find your level</a> in 3 minutes.</p>
         <dl class="c-stats">
           <div><dt>Lessons</dt><dd class="mono">{TOTAL}</dd></div>
           <div><dt>Levels</dt><dd class="mono">{len(C["levels"])}</dd></div>
@@ -337,7 +338,7 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free trading course for complete beginners: {TOTAL} short lessons in order, from what trading is to your first practice trade, risk, strategy and prop firm evals.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/notebook.css?v=3">', scripts='<script src="/learn.js?v=17"></script><script src="/lesson-find.js?v=1"></script>' + FX_JS))
+    head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/notebook.css?v=4">', scripts='<script src="/learn.js?v=17"></script><script src="/lesson-find.js?v=1"></script><script src="/level-check.js?v=1"></script>' + FX_JS))
 
 # ---------- lesson search (lesson-find.js): title, idea, headings and key words of every lesson. Raise data-v on #lf when it changes ----------
 FIND = []
@@ -346,6 +347,39 @@ for _i, _lv in enumerate(C["levels"]):
         FIND.append({"id": _l["id"], "n": len(FIND) + 1, "t": _l["title"], "v": _i + 1, "l": _lv["title"], "c": ink(_lv["id"]),
                      "d": _l["idea"], "h": [x["h"] for x in _l["sections"]], "w": [w[0] for w in _l["words"]]})
 json.dump(FIND, open(os.path.join(ROOT, "data/lesson-search.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+# ---------- find your level (questions in level_check.json, page logic in level-check.js) ----------
+CHK = json.load(open(os.path.join(ROOT, "_build/level_check.json"), encoding="utf-8"))
+_titles = {l["id"]: l["title"] for lv in C["levels"] for l in lv["lessons"]}
+_lvof = {l["id"]: lv["id"] for lv in C["levels"] for l in lv["lessons"]}
+for g in CHK:
+    for q in g["q"]:
+        assert _lvof[q["l"]] == g["lv"] and len(set(q["a"])) == 4, q["q"]
+CHK_DATA = json.dumps({"q": CHK, "t": {q["l"]: _titles[q["l"]] for g in CHK for q in g["q"]},
+    "lv": [{"id": lv["id"], "n": i + 1, "t": lv["title"], "c": ink(lv["id"]), "f": lv["lessons"][0]["id"], "b": GOAL[lv["id"]]} for i, lv in enumerate(C["levels"])]}, ensure_ascii=False).replace("</", "<\\/")
+def _tick(d):
+    return f'<svg class="px-pen" viewBox="0 0 30 30" aria-hidden="true"><path d="{d}" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+_T = _tick("M4 16Q8.600 19.800 11 24Q18 12.500 27 4")
+open(os.path.join(ROOT, "learn/find-your-level.html"), "w", encoding="utf-8").write(page(
+    "/learn/find-your-level", "Find your trading level: free 3-minute check | BXTrades",
+    "Already know some trading basics? Answer a few quick questions and find out which level of the free course to start at.",
+    f'''  <main class="page fl-page nbk">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">Find your level</li></ol></nav>
+    <div class="fl-intro" id="fl-intro">
+      <p class="kicker">Free course</p>
+      <h1 class="page-title">Find your <span class="hl">level</span></h1>
+      <p class="lead">Already know some trading? Skip what you know and start in the right place.</p>
+      <ul><li>{_T}<span>Questions start easy and get harder.</span></li><li>{_T}<span>It stops when it finds your level, so it takes 3 minutes at most.</span></li><li>{_T}<span>Not sure? Say so. Guessing only puts you in the wrong place.</span></li></ul>
+      <button type="button" class="btn primary" id="fl-start">Start →</button>
+      <p class="fl-link">Never traded before? <a href="/learn/{ids[0]}">Go straight to lesson 1</a>.</p>
+    </div>
+    <div class="fl" id="fl" hidden></div>
+    <noscript><p>This check needs JavaScript. You can <a href="/learn/">pick a level yourself</a> instead.</p></noscript>
+    <script type="application/json" id="fl-data">{CHK_DATA}</script>
+  </main>''',
+    current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), ("Find your level", "/learn/find-your-level")],
+    head_extra='<link rel="stylesheet" href="/notebook.css?v=4">\n  <link rel="stylesheet" href="/pro.css?v=2">',
+    scripts='<script src="/pro-ink.js?v=1"></script><script src="/level-check.js?v=1"></script>'))
 
 # ---------- lesson pages ----------
 for i, le in enumerate(flat):
@@ -539,7 +573,7 @@ assert not lost, f"Highlights that don't match the lesson text any more: {lost}"
 
 # Remove pages for lessons that no longer exist
 for f in os.listdir(os.path.join(ROOT, "learn")):
-    if f.endswith(".html") and f != "index.html" and not f.startswith("test-") and f[:-5] not in ids:
+    if f != "find-your-level.html" and f.endswith(".html") and f != "index.html" and not f.startswith("test-") and f[:-5] not in ids:
         os.remove(os.path.join(ROOT, "learn", f))
 # ---------- level tests: 10 random questions from the level's lesson quizzes, pass with 8 ----------
 TEST_JS = open(os.path.join(os.path.dirname(__file__), "test.js"), encoding="utf-8").read()

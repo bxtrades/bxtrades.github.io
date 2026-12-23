@@ -31,6 +31,8 @@ for f in sorted(glob.glob("*.html") + glob.glob("learn/*.html")):
         u, k, t = "/", "Page", "Home"
     elif stem == "learn/index":
         u, k = "/learn/", "Course"
+    elif stem == "learn/find-your-level":
+        u, k, t = "/" + stem, "Course", "Find your level"
     elif stem.startswith("learn/test-"):
         u, k = "/" + stem, "Test"
     elif stem.startswith("learn/"):
