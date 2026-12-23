@@ -418,3 +418,9 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - `hero-chart.js`: a very faint candle chart behind the homepage headline. It moves like a real chart (Boris found plain sideways drifting unrealistic): the newest candle ticks, closes, then the chart steps along. Made-up prices, decoration only. Fainter behind the words, 30 frames a second, stops off screen or in a hidden tab, still for people who turn motion off. Homepage only.
 - The same canvas carries on behind the monitor as volume bars (one per candle, standing on the bottom of `#bx-desk`), which grow the first time you scroll to them. Stats beside the monitor were tried and dropped: too crowded, and the lesson and member counts are already on the page.
 - Links to script.js come in two forms (`/script.js` and `script.js`). Change both when raising the version.
+
+## Notebooks (23 Dec 2026)
+- Boris loves the doodly, cartoon look, but **the course has to read as a course first**: he couldn't tell what each level was for in a mock-up of book spines. So every cover says, in words, the level number, the title, what you'll be able to do, lessons, minutes and progress. Never swap those for pictures.
+- /learn/: four shelves of four notebooks (`SHELVES` and `GOAL` in `_build/course.py`). A cover fills with colour from the bottom as lessons get done (`--p`, set in learn.js) and gets a star when they're all done. Picking one opens the notebook below: lessons as a tick list, the level test, then the sample chart. Coloured tabs jump between levels on wide screens. Phones swipe along each shelf.
+- /certificate: badges look like stickers on a notebook page. /links: website, Discord and email only, with his BX logo at the top (he said no to a bull mascot there).
+- Styles are in `notebook.css` (only on /learn/ and /certificate). Lesson pages stay plain.

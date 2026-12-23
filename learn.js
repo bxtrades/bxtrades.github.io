@@ -22,7 +22,7 @@
       var tile = document.getElementById("lt-" + lv.dataset.level);
       if (tile) {
         tile.querySelector("[data-lv-done]").textContent = c;
-        tile.querySelector(".lt-p i").style.width = (100 * c / t) + "%";
+        tile.style.setProperty("--p", c / t);
         tile.classList.toggle("done", c === t);
       }
     });
@@ -76,6 +76,7 @@
   var tiles = Array.prototype.slice.call(document.querySelectorAll(".lt"));
   if (tiles.length) {
     main.classList.add("js-tabs");
+    var tabs = null;
     var pick = function (id, focus) {
       tiles.forEach(function (t) { var on = t.dataset.level === id; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
       document.querySelectorAll(".lv").forEach(function (p) {
@@ -83,6 +84,10 @@
         p.hidden = !show;
         if (show && !was) { p.classList.remove("lv-in"); void p.offsetWidth; p.classList.add("lv-in"); }
       });
+      if (tabs) {
+        var pn = document.getElementById("lv-" + id); if (pn) pn.appendChild(tabs);
+        tabs.querySelectorAll("button").forEach(function (b) { if (b.dataset.tab === id) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+      }
       try { history.replaceState(null, "", "#" + id); } catch (e) {}
     };
     var calm = function () { return matchMedia("(prefers-reduced-motion: reduce)").matches; };
@@ -103,6 +108,13 @@
     // Previous / next level links inside a panel
     document.querySelectorAll("[data-lv-jump]").forEach(function (a) {
       a.addEventListener("click", function (e) { e.preventDefault(); pick(a.dataset.lvJump); reveal(a.dataset.lvJump); });
+    });
+    // Coloured tabs down the side of the open notebook (wide screens only): one per level
+    tabs = document.createElement("nav"); tabs.className = "lv-tabs"; tabs.setAttribute("aria-label", "Jump to a level");
+    tiles.forEach(function (t, i) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = i + 1; b.title = t.querySelector("b").textContent; b.dataset.tab = t.dataset.level;
+      b.setAttribute("aria-label", "Level " + (i + 1) + ": " + b.title); b.style.setProperty("--lv", t.style.getPropertyValue("--lv"));
+      b.addEventListener("click", function () { pick(t.dataset.level); reveal(t.dataset.level); }); tabs.appendChild(b);
     });
     // "All levels": back up to the level cards, on the one you were looking at
     document.querySelectorAll("[data-lv-all]").forEach(function (b) {

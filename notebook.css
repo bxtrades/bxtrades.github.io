@@ -1,0 +1,98 @@
+/* The course as a set of notebooks: shelves of levels, an open notebook, and the sticker page (/certificate).
+   Style only. The page still has to read as a course first: level number, what you'll be able to do, lessons and time
+   are on every cover in plain words. See DESIGN.md, "Notebooks". */
+.nb-defs{position:absolute}
+.nb-cover path,.shf-board path,.nb-star path{vector-effect:non-scaling-stroke;stroke:var(--ink);stroke-linejoin:round;stroke-linecap:round}
+.nb-cover use,.shf-board use,.nb-star use{stroke:var(--ink);stroke-width:2}
+
+/* ---- Heading ---- */
+.nbk .lts-head{display:block;margin:2.6rem 0 0}
+.nbk .lts-head h2.lts-h{display:block;font:600 clamp(1.7rem,4vw,2.3rem)/1.15 var(--serif)!important;letter-spacing:-.015em;text-transform:none;color:var(--ink);margin:0}
+.nbk .lts-head .lts-h::after{display:none}
+.nbk .lts-hint{font-size:1.05rem;line-height:1.55;color:var(--body-ink);margin:.4rem 0 0;max-width:40rem}
+
+/* ---- Shelves ---- */
+.shelves{display:grid;gap:2.8rem;margin:1.9rem 0 3rem}
+.shf{position:relative;min-width:0}
+.shf-h{margin:0 0 1.1rem;display:flex;align-items:baseline;flex-wrap:wrap;gap:.1rem .9rem}
+.nbk .shf-h h2{font:600 1.4rem/1.2 var(--serif);margin:0}
+.shf-h p{margin:0;color:var(--body-ink)}.shf-h p b{font-weight:600;color:var(--ink)}
+.shf-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem;padding:0 1.3rem}
+.shf-board{display:block;width:100%;height:18px;margin-top:-3px;position:relative;z-index:0;overflow:visible;fill:color-mix(in srgb,#c4844c 42%,var(--card))}
+
+/* ---- One notebook = one level ---- */
+html body main.course.nbk .shf-row .lt{--fill:color-mix(in srgb,var(--lvi) 34%,var(--card));position:relative;z-index:1;display:flex;flex-direction:column;gap:0;min-height:17.5rem;padding:1.05rem 1rem 1rem 2.15rem;background:none;border:0;border-radius:12px;box-shadow:none;isolation:isolate;overflow:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+html body main.course.nbk .shf-row .lt:hover{transform:translateY(-7px) rotate(-.6deg);box-shadow:none;border:0}
+html body main.course.nbk .shf-row .lt[aria-selected="true"]{transform:translateY(-7px);background:none}
+.nbk .lt:focus-visible{outline:3px solid var(--hi);outline-offset:4px}
+.nb-cover{position:absolute;inset:0;z-index:-1;border-radius:12px}
+.nb-cover::before{content:"";position:absolute;inset:4px -4px -3px 4px;border-radius:12px;background:color-mix(in srgb,var(--lvi) 30%,var(--paper))}
+.nb-cover::after{content:"";position:absolute;left:-7px;top:16px;bottom:14px;width:24px;background:var(--ink);--r:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='22'%3E%3Cpath d='M2 11.6Q9 9.4 21 10.6' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");-webkit-mask:var(--r) 0 0/24px 22px round;mask:var(--r) 0 0/24px 22px round}
+/* the colour rises up the cover as lessons get done */
+.nb-cover i{position:absolute;inset:0;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--lvi) 11%,var(--card))}
+.nb-cover i::before{content:"";position:absolute;inset:0;background:var(--fill);transform-origin:bottom;transform:scaleY(var(--p,0));transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.nb-cover svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none}
+.nbk .lt[aria-selected="true"] .nb-cover svg use{stroke-width:3}
+.nb-star{position:absolute;top:-13px;right:-10px;width:38px;height:38px;fill:var(--hi);overflow:visible;transform:rotate(10deg);display:none}
+.nb-star use{stroke-width:1.6}:root[data-theme="dark"] .nb-star{fill:#d9b62f}
+.nbk .lt.done .nb-star{display:block}
+.nbk .lt .lt-top{display:flex;align-items:center;gap:.5rem;margin:0 0 .3rem;min-height:1.6rem}
+html body main.course.nbk .lt .lt-k{position:static;width:auto;height:auto;clip:auto;overflow:visible;font:600 .95rem var(--sans)!important;letter-spacing:0;text-transform:none;color:color-mix(in srgb,var(--lvi) 82%,var(--ink))}
+html body main.course.nbk .lt b{font:600 1.32rem/1.18 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+html body main.course.nbk .lt.done b::after,html body main.course.nbk .lt.tested .lt-k::after{content:none}
+html body main.course.nbk .lt.done .lt-tag{display:none}
+html body main.course.nbk .lt .lt-b{display:block;font-size:.97rem;line-height:1.42;color:var(--body-ink);margin:.4rem 0 .7rem;opacity:1}
+.nbk .lt .lt-g{width:96px;height:auto;margin:auto auto .7rem 0;color:var(--ink);overflow:visible;stroke-width:1.5}
+html body main.course.nbk .lt .lt-c{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .6rem;margin:0;font:500 .88rem/1.4 var(--sans)!important;color:var(--body-ink);opacity:1}
+.nbk .lt .lt-c span{color:inherit}.nbk .lt .lt-done{font-weight:600;color:var(--ink)!important}
+html body main.course.nbk .lt.tested .lt-c::after{content:"Test passed ✓";color:color-mix(in srgb,var(--lvi) 75%,var(--ink))}
+
+/* ---- The open notebook: one level's lessons ---- */
+html body main.course.nbk.js-tabs .lv{position:relative;isolation:isolate;margin:0 0 3rem;padding:1.5rem 1.9rem 2rem;background:var(--card);border:2px solid var(--ink);border-radius:18px 24px 16px 26px/24px 16px 26px 18px;box-shadow:8px 9px 0 color-mix(in srgb,var(--lvi) 42%,var(--paper));max-width:none;scroll-margin-top:88px}
+html body main.course.nbk .lv .lv-goal{margin:0 0 1rem;line-height:1.5;color:var(--body-ink)}.lv-goal b{color:var(--ink);font-weight:600}
+html body main.course.nbk .lv .ls{background:none;border:0;border-radius:0;padding:0;overflow:visible}
+html body main.course.nbk .lv .ls li{border-bottom:1px solid color-mix(in srgb,#4f7aa8 30%,transparent)}
+html body main.course.nbk .lv .ls li::before{left:58px;top:0;bottom:0;width:1.5px;background:color-mix(in srgb,#cf5a4b 38%,transparent);animation:none}
+html body main.course.nbk .lv .ls li a{padding:.95rem .8rem .95rem .3rem;gap:1.9rem;border-radius:0}
+html body main.course.nbk .lv .ls li a::before{display:none}
+html body main.course.nbk .lv .ls .ls-n{width:34px;height:34px;border:2px solid var(--ink)!important;border-radius:7px 9px 6px 10px/9px 6px 10px 7px;background:var(--card);color:var(--ink)!important;font:600 .92rem var(--sans)}
+html body main.course.nbk .lv .ls li.next .ls-n{background:var(--hi);color:var(--on-hi)!important}
+html body main.course.nbk .lv .ls li.ok .ls-n{background:color-mix(in srgb,var(--lvi) 26%,var(--card));color:transparent!important}
+html body main.course.nbk .lv .ls li.ok .ls-n::after{content:"";inset:-9px -10px 2px 0;background:var(--ink);-webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat;--tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34'%3E%3Cpath d='M6 18Q11 22 14 29Q21 13 36 4' fill='none' stroke='%23000' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html body main.course.nbk .lv .ls-t{font:600 1.1rem/1.35 var(--serif)}html body main.course.nbk .lv .ls-t small{font:400 .92rem/1.45 var(--sans);color:var(--body-ink)}
+.nbk .lv-body>.ls{order:1}.nbk .lv-body>.lv-test{order:2}.nbk .lv-body>.lv-demo{order:3;margin:1.2rem 0 0!important}.nbk .lv-body>.lv-nav{order:4}
+@media(min-width:901px){
+  .nbk .lv-body{position:relative}
+  .nbk .lv-body::before{content:"";position:absolute;top:-.4rem;bottom:0;left:-2.05rem;width:12px;border:solid color-mix(in srgb,var(--ink) 75%,transparent);border-width:0 1.5px}
+  .nbk .lv-body::after{content:"";position:absolute;top:.4rem;bottom:.4rem;left:-2.6rem;width:34px;background:var(--ink);--r:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='38'%3E%3Cpath d='M4 21Q17 6 30 21' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='4' cy='22' r='3.2'/%3E%3Ccircle cx='30' cy='22' r='3.2'/%3E%3C/svg%3E");-webkit-mask:var(--r) 0 0/34px 38px round;mask:var(--r) 0 0/34px 38px round}
+}
+.lv-tabs{display:none}
+@media(min-width:1240px){
+  .nbk .lv-tabs{display:flex;flex-direction:column;gap:5px;position:absolute;left:100%;top:22px;z-index:-1;margin-left:1px}
+  .lv-tabs button{--lvi:var(--lv);all:unset;box-sizing:border-box;cursor:pointer;width:34px;height:30px;display:grid;place-items:center;font:600 .92rem var(--sans);color:var(--ink);background:color-mix(in srgb,var(--lvi) 26%,var(--card));border:2px solid var(--ink);border-left:0;border-radius:0 8px 10px 0/0 10px 8px 0;transition:width .2s}
+  :root[data-theme="dark"] .lv-tabs button{--lvi:color-mix(in srgb,var(--lv) 60%,#fff)}
+  .lv-tabs button:hover,.lv-tabs button[aria-current]{width:42px;background:color-mix(in srgb,var(--lvi) 58%,var(--card))}
+  .lv-tabs button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+}
+
+/* ---- Sizes ---- */
+@media(max-width:1000px){.shf-row{gap:1.1rem;padding:0 .8rem}html body main.course.nbk .lt b{font-size:1.18rem}}
+@media(max-width:900px){
+  /* phones and small tablets: swipe along each shelf */
+  .shf-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(64%,15rem);gap:1.3rem;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -16px;padding:16px 24px 6px;scroll-padding-left:24px}
+  .shf-row::-webkit-scrollbar{display:none}.shf-row .lt{scroll-snap-align:start}
+  .shf-h{margin-bottom:0;display:block}.shf-board{margin-top:-8px}
+  html body main.course.nbk .shf-row .lt{min-height:16.5rem}
+  html body main.course.nbk.js-tabs .lv{margin:0 -4px 2.5rem;padding:1.1rem 1rem 1.4rem;box-shadow:5px 6px 0 color-mix(in srgb,var(--lvi) 42%,var(--paper))}
+  html body main.course.nbk .lv .ls li a{gap:0 1.5rem;padding:.9rem .2rem .9rem .1rem}html body main.course.nbk .lv .ls li::before{left:46px}
+  html body main.course.nbk .lv .ls .ls-n{width:32px;height:32px}
+}
+
+/* ---- Sticker page (/certificate) ---- */
+.tst .bdg{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:18px 24px 16px 26px/24px 16px 26px 18px;box-shadow:8px 9px 0 color-mix(in srgb,#c39a2c 45%,var(--paper));padding:2.2rem 1.4rem 1.8rem 3.4rem;margin-top:2.2rem}
+.tst .bdg::before{content:"";position:absolute;left:16px;top:26px;bottom:26px;width:18px;background:radial-gradient(circle at 9px 9px,var(--paper) 6.2px,var(--ink) 6.8px 8.4px,transparent 9px) 0 0/18px 56px no-repeat;background-repeat:no-repeat round}
+.tst .bdg .bdg-c{width:100px;height:100px;border-radius:50% 47% 52% 48%/48% 52% 47% 50%;border:2px dashed color-mix(in srgb,var(--ink) 45%,transparent)}
+.tst .bdg .ok .bdg-c{border:2px solid var(--ink);background:var(--lv);box-shadow:0 0 0 7px #fffdf8,0 0 0 8px rgba(29,28,26,.2),0 8px 14px -4px rgba(29,28,26,.35);rotate:var(--rot,-4deg);margin-bottom:1.1rem}
+.tst .bdg li:nth-child(3n) .bdg-c{--rot:5deg}.tst .bdg li:nth-child(4n+1) .bdg-c{--rot:-7deg}.tst .bdg li:nth-child(5n+2) .bdg-c{--rot:3deg}
+@media(max-width:600px){.tst .bdg{padding:1.8rem .6rem 1.5rem 2.6rem;gap:1.5rem .4rem}.tst .bdg::before{left:11px}.tst .bdg .bdg-c{width:88px;height:88px}}
+@media(prefers-reduced-motion:reduce){html body main.course.nbk .shf-row .lt,.nb-cover i::before,.lv-tabs button{transition:none}html body main.course.nbk .shf-row .lt:hover{transform:none}}

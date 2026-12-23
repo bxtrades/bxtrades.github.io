@@ -135,6 +135,31 @@ def lesson_min(le):
 
 # Small drawings for each level (trading shapes, not icons). Keyed by level id; anything new gets the candles.
 _C = 'class="g-c"'
+# What each level gives you, in one line. Shown on its notebook on /learn/.
+GOAL = {
+    "start-here": "Know what trading is, what you can trade and what to expect.",
+    "foundations": "Read candles, spot a trend and mark key levels.",
+    "first-trade": "Place an order and finish one practice trade.",
+    "risk": "Set a stop loss and work out how much to risk.",
+    "stay-safe": "Spot scams, check a broker and see the real costs.",
+    "chart-patterns": "Recognise the common shapes and what they often mean.",
+    "indicators": "Use moving averages, RSI and VWAP without the clutter.",
+    "price-action": "See where other traders' stops sit, and why price goes there.",
+    "trading-day": "Mark your levels each morning and read what kind of day it is.",
+    "news-and-economy": "Know which news moves markets, and when to stay out.",
+    "markets": "See how forex, stocks, gold and crypto each behave.",
+    "setups": "Follow four setups with a clear entry, stop and target.",
+    "psychology": "Stop revenge trades and stick to your plan.",
+    "putting-it-together": "Plan a full trade from start to finish, and backtest it.",
+    "your-numbers": "Tell if your trading makes money, and when to go bigger.",
+    "prop-firms": "Understand drawdown and plan for an eval.",
+}
+# The shelves: which levels sit together, and why. Four notebooks each.
+SHELVES = [("The basics", "What trading is, how to read a chart, and one safe practice trade."),
+           ("Reading charts", "First how to avoid scams, then how to understand price."),
+           ("How markets move", "The trading day, the news, each market, and four full setups."),
+           ("Trading for real", "Your mindset, your plan and your numbers. Prop firms are optional.")]
+
 GLYPH = {
     "start-here": '<line class="g-dash" x1="2" y1="34" x2="62" y2="34"/><polyline class="g-ln" points="6,30 22,30 22,22 38,22 38,14 54,14"/><circle class="g-dot-up" cx="54" cy="8" r="2.6"/>',
     "first-trade": '<line class="g-dash" x1="2" y1="8" x2="62" y2="8"/><line class="g-dash" x1="2" y1="33" x2="62" y2="33"/><polyline class="g-ln" points="4,14 14,26 24,22 34,27 60,9"/><circle class="g-dot-up" cx="34" cy="27" r="2.6"/>',
@@ -212,15 +237,15 @@ for li, lv in enumerate(C["levels"]):
     LV_MIN[lv["id"]] = mins
     nq, npass = test_size(lv)
     tiles.append(f'''<button type="button" class="lt" role="tab" id="lt-{lv["id"]}" aria-controls="lv-{lv["id"]}" aria-selected="false" data-level="{lv["id"]}" style="--lv:{ink(lv["id"])}">
-        <span class="lt-top"><span class="lt-n mono" aria-hidden="true">{li + 1:02d}</span><span class="lt-tag" data-lt-tag></span>{glyph(lv["id"])}</span>
-        <span class="lt-k">Level {li + 1}</span><b>{esc(lv["title"])}</b><span class="lt-b">{esc(lv["blurb"])}</span>
-        <span class="lt-p"><i style="width:0"></i></span><span class="lt-c mono"><span data-lv-done>0</span>/{n} done<span class="lt-min"> · ~{mins} min</span></span>
-        <span class="lt-go"><span class="lt-go-a">See {n} lessons</span><span class="lt-go-b">Showing below</span><span class="lt-go-i" aria-hidden="true">↓</span></span></button>''')
+        <span class="nb-cover" aria-hidden="true"><i></i><svg viewBox="0 0 200 240" preserveAspectRatio="none"><use href="#nb-{"ab"[li % 2]}"/></svg></span><svg class="nb-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#nb-star"/></svg>
+        <span class="lt-top"><span class="lt-k">Level {li + 1}</span><span class="lt-tag" data-lt-tag></span></span>
+        <b>{esc(lv["title"])}</b><span class="lt-b">{esc(GOAL[lv["id"]])}</span>{glyph(lv["id"])}
+        <span class="lt-c"><span class="lt-min">{n} lessons, {mins} min</span><span class="lt-done"><span data-lv-done>0</span> of {n} done</span></span></button>''')
     meta = [f"{n} lessons", f"~{mins} min"] + ([f"{vids} video{'s' if vids != 1 else ''}"] if vids else [])
     panels.append(f'''
     <section class="lv" id="lv-{lv["id"]}" role="tabpanel" aria-labelledby="lt-{lv["id"]}" data-level="{lv["id"]}" tabindex="-1" style="--lv:{ink(lv["id"])}">
       <div class="lv-top"><button type="button" class="lv-all" data-lv-all><span aria-hidden="true">↑</span> All levels</button><span class="lv-step mono">Level {li + 1} of {len(C["levels"])}</span><span class="lv-arrows">{lv_arrow(li - 1, "prev")}{lv_arrow(li + 1, "next")}</span></div>
-      <header class="lv-head"><span class="lv-n" aria-hidden="true">{li + 1:02d}</span><p class="lv-k">Level {li + 1} of {len(C["levels"])}</p><h2>{esc(lv["title"])}</h2><p class="lv-b">{esc(lv["blurb"])}</p><ul class="lv-meta mono">{"".join(f"<li>{m}</li>" for m in meta)}</ul><p class="lv-p mono"><span data-lv-done>0</span> of {n} done</p><a class="btn primary lv-go" data-lv-go href="/learn/{lv_lessons[0]["id"]}">Start with lesson {lv_lessons[0]["n"]} →</a>{pdf_link(lv, li + 1)}</header>
+      <header class="lv-head"><span class="lv-n" aria-hidden="true">{li + 1:02d}</span><p class="lv-k">Level {li + 1} of {len(C["levels"])}</p><h2>{esc(lv["title"])}</h2><p class="lv-goal"><b>By the end you can:</b> {esc(GOAL[lv["id"]][0].lower() + GOAL[lv["id"]][1:])}</p><ul class="lv-meta mono">{"".join(f"<li>{m}</li>" for m in meta)}</ul><p class="lv-p mono"><span data-lv-done>0</span> of {n} done</p><a class="btn primary lv-go" data-lv-go href="/learn/{lv_lessons[0]["id"]}">Start with lesson {lv_lessons[0]["n"]} →</a>{pdf_link(lv, li + 1)}</header>
       <div class="lv-body">
       {level_demo(lv)}
       <ol class="ls">{"".join(rows)}</ol>
@@ -228,12 +253,20 @@ for li, lv in enumerate(C["levels"]):
       <nav class="lv-nav" aria-label="Other levels">{lv_card(li - 1, "prev")}{lv_card(li + 1, "next")}</nav>
       </div>
     </section>''')
-levels_html = ['<div class="lts" role="tablist" aria-label="Course levels">' + "".join(tiles) + '</div>'] + panels
+from art import wobble, rr  # noqa: E402  hand-drawn outlines, see DESIGN.md "Drawings"
+SYMBOLS = ('<svg width="0" height="0" class="nb-defs" aria-hidden="true"><symbol id="nb-a" viewBox="0 0 200 240" preserveAspectRatio="none"><path d="' + wobble(rr(2, 2, 196, 236, 10)) + '"/></symbol>'
+           '<symbol id="nb-b" viewBox="0 0 200 240" preserveAspectRatio="none"><path transform="matrix(-1 0 0 -1 200 240)" d="' + wobble(rr(2, 2, 196, 236, 10)) + '"/></symbol>'
+           '<symbol id="nb-board" viewBox="0 0 1200 20" preserveAspectRatio="none"><path d="' + wobble("M3 3H1197L1190 17H10Z") + '"/></symbol>'
+           '<symbol id="nb-star" viewBox="0 0 24 24"><path d="' + wobble("M12 1.5L15 8.6L22.6 9.3L16.9 14.3L18.6 21.8L12 17.8L5.4 21.8L7.1 14.3L1.4 9.3L9 8.6Z") + '"/></symbol></svg>')
+assert len(tiles) == 4 * len(SHELVES), "a shelf holds four notebooks: update SHELVES"
+levels_html = [SYMBOLS + '<div class="shelves">' + "".join(
+    f'''<section class="shf"><div class="shf-h"><h2>{t}</h2><p><b>Levels {k * 4 + 1} to {k * 4 + 4}.</b> {d}</p></div><div class="shf-row" role="tablist" aria-label="{t}">{"".join(tiles[k * 4:k * 4 + 4])}</div><svg class="shf-board" viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true"><use href="#nb-board"/></svg></section>'''
+    for k, (t, d) in enumerate(SHELVES)) + '</div>'] + panels
 ALL_MIN = sum(LV_MIN.values())
 HOURS = f"{ALL_MIN / 60:.1f}".rstrip("0").rstrip(".")
 RING_C = 326.7  # 2πr for r=52 in the progress ring
 
-hub_main = f'''  <main class="page course" data-total="{TOTAL}" data-ids="{" ".join(ids)}">
+hub_main = f'''  <main class="page course nbk" data-total="{TOTAL}" data-ids="{" ".join(ids)}">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Free course</li></ol></nav>
     <div class="c-hero">
       <div class="c-hero-t">
@@ -256,7 +289,7 @@ hub_main = f'''  <main class="page course" data-total="{TOTAL}" data-ids="{" ".j
       </div>
     </div>
     <section class="sk" data-sk="course" aria-label="Daily streak" hidden></section>
-    <div class="lts-head"><p class="lts-h mega-h">Your path, in order</p><p class="lts-hint">New? Start at Level 1. Tap a level to see its lessons.</p></div>
+    <div class="lts-head"><h2 class="lts-h">Your course, level by level</h2><p class="lts-hint">Each notebook is one level. Open it, tick off the lessons, then take its test. New here? Start at Level 1.</p></div>
     {"".join(levels_html)}
     <a class="c-play" href="/playground" data-goatcounter-click="course-playground"><b>Try the playgrounds</b><span>Slide and drag to see what risk, stops and leverage really do. 2 minutes, no reading.</span></a>
     <p class="small muted c-note">Your progress saves in this browser. Use <b>Sign in</b> at the top if you want it on every device.</p>
@@ -296,7 +329,7 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free trading course for complete beginners: {TOTAL} short lessons in order, from what trading is to your first practice trade, risk, strategy and prop firm evals.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    head_extra=FX_CSS, scripts='<script src="/learn.js?v=15"></script>' + FX_JS))
+    head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/notebook.css?v=1">', scripts='<script src="/learn.js?v=16"></script>' + FX_JS))
 
 # ---------- lesson pages ----------
 for i, le in enumerate(flat):
@@ -483,7 +516,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=3">', scripts='<script src="/learn.js?v=15"></script>' + FX_JS + '<script src="/nl.js?v=5" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
+        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=3">', scripts='<script src="/learn.js?v=16"></script>' + FX_JS + '<script src="/nl.js?v=5" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
 
 lost = [(k, m) for k, v in MARKS.items() for m in v if (k, m) not in USED]
 assert not lost, f"Highlights that don't match the lesson text any more: {lost}"

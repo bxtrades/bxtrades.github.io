@@ -33,6 +33,8 @@ ART = {
  "/prop-calculator": ("#c27a3a", rr(58, 18, 44, 18, 2), rr(48, 8, 64, 84, 7) + rr(58, 18, 44, 18, 2) + "M60 50H66M77 50H83M94 50H100M60 64H66M77 64H83M94 64H100M60 78H66M77 78H83M94 78H100"),
  "/simulator": ("#4f7aa8", rr(28, 24, 44, 44, 7) + rr(88, 42, 44, 44, 7), rr(28, 24, 44, 44, 7) + rr(88, 42, 44, 44, 7) + dots((39, 35), (50, 46), (61, 57), (99, 53), (121, 53), (99, 75), (121, 75))),
  "/glossary": ("#5a6fae", "M28 18H82V64H52L38 78V64H28Z", "M28 18H82V64H52L38 78V64H28ZM92 34H132V74H124V86L112 74H92ZM44 52L55 28L66 52M48 44H62M102 48H122M102 60H114"),
+ "discord": ("#6d78d6", "M36 16H92A6 6 0 0 1 98 22V62A6 6 0 0 1 92 68H58L42 82V68H36A6 6 0 0 1 30 62V22A6 6 0 0 1 36 16Z", "M36 16H92A6 6 0 0 1 98 22V62A6 6 0 0 1 92 68H58L42 82V68H36A6 6 0 0 1 30 62V22A6 6 0 0 1 36 16ZM106 40H128A6 6 0 0 1 134 46V78A6 6 0 0 1 128 84H126V94L114 84H86A6 6 0 0 1 80 78V74M46 36H82M46 49H70"),
+ "email": ("#9a8f7c", rr(30, 22, 100, 62, 5), rr(30, 22, 100, 62, 5) + "M32 26L80 60L128 26"),
  "/cheatsheet": ("#e3b02e", rr(44, 10, 72, 80, 3), rr(44, 10, 72, 80, 3) + "M54 22H82" + candle(58, 34, 68, 42, 58, 9) + candle(76, 30, 62, 36, 52, 9) + "M88 60L95 48L100 53L107 38M54 78H104"),
 }
 
@@ -76,5 +78,10 @@ if __name__ == "__main__":
     for k in ("/learn/", "/cheatsheet"):
         s, c = re.subn(r'(<a class="sig-pic[^"]*" href="' + re.escape(k) + r'"[^>]*>)(?:<img [^>]*>|<svg class="art".*?</svg>)', lambda m: m[1].replace('"sig-pic"', '"sig-pic is-art"') + svg(k).replace("#5a6fae", "#3f8f63"), s, flags=re.S); h += c
     assert h == 2, h
+    open(p, "w", encoding="utf-8").write(s)
+    p = os.path.join(ROOT, "links.html"); s = open(p, encoding="utf-8").read(); b = 0
+    for k in ("/learn/", "discord", "email"):
+        s, c = re.subn(r'(<!--art:' + re.escape(k) + r'-->).*?(<!--/art-->)', lambda m: m[1] + svg(k).replace("#5a6fae", "#3f8f63") + m[2], s, flags=re.S); b += c
+    assert b == 3, b
     open(p, "w", encoding="utf-8").write(s)
     print(f"{n} tools and {h} homepage cards drawn")

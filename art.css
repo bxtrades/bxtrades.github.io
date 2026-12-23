@@ -36,6 +36,9 @@ html body .tools-art .tl li>a{flex-direction:column;align-items:stretch;gap:0;pa
   .tools-art .tl:has(li:nth-child(3):last-child)>li:first-child>a>span:not(.tl-ic){flex:1;padding-right:0}
 }
 
+/* no yellow glow following the mouse on coloured cards: it muddies the colour */
+.tools-art .sfx-glow,.sig-card>.sfx-glow{display:none}
+
 /* Homepage: three cards, three colours */
 html body .sig-grid .sig-card{background:color-mix(in srgb,var(--c) 18%,var(--card));border-color:color-mix(in srgb,var(--c) 30%,transparent)}
 .sig-card:nth-child(1){--c:#3f8f63}.sig-card:nth-child(2){--c:#3f7fb0}html body .sig-grid .sig-card:nth-child(3){--c:#e3b02e;background:color-mix(in srgb,var(--c) 25%,var(--card))}
