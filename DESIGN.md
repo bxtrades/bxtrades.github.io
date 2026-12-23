@@ -424,3 +424,8 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - /learn/: four shelves of four notebooks (`SHELVES` and `GOAL` in `_build/course.py`). A cover fills with colour from the bottom as lessons get done (`--p`, set in learn.js) and gets a star when they're all done. Picking one opens the notebook below: lessons as a tick list, the level test, then the sample chart. Coloured tabs jump between levels on wide screens. Phones swipe along each shelf.
 - /certificate: badges look like stickers on a notebook page. /links: website, Discord and email only, with his BX logo at the top (he said no to a bull mascot there).
 - Styles are in `notebook.css` (only on /learn/ and /certificate). Lesson pages stay plain.
+
+## Doodles across the site (23 Dec 2026)
+- Asked for by Boris after the course notebooks. The rule that keeps it tidy: **an ink outline means "this opens something"** (tool tiles, homepage cards, "What's next?", bio page, notebooks). Information cards keep the soft style, and calculators, charts, tables, forms and lesson text stay clean.
+- Every page listed in `P` in site-extras.js gets one drawing beside its title. `_build/art.py` writes them to `images/art/`; raise `V` there when they change. The script checks for overlap: it shrinks the drawing, moves it outside a narrow page, or hides it. On phones it sits in the top corner and never pushes a tool down. Lessons, Bull Run and the replay have none.
+- Course covers show progress three ways: a tick box per lesson, the words ("2 of 8 done", "Not started"), and the colour rising up the cover. Each shelf shows its own total.

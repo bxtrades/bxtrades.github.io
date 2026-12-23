@@ -33,9 +33,9 @@
     .lk h1 span { font-weight: 400; color: var(--muted); }
     .lk .tagline { color: var(--body-ink); margin: .5rem 0 .3rem; }
     .lk .dc-count { justify-content: center; margin-bottom: 1.4rem; }
-    .lk-list { display: flex; flex-direction: column; gap: .85rem; text-align: left; }
+    .lk-list { display: flex; flex-direction: column; gap: 1.15rem; text-align: left; }
     .lk-card { display: flex; align-items: center; gap: .6rem; width: 100%; box-sizing: border-box; text-align: left; text-decoration: none; cursor: pointer; font: inherit; color: var(--ink);
-      background: color-mix(in srgb, var(--c) 18%, var(--card)); border: 1px solid color-mix(in srgb, var(--c) 34%, transparent); border-radius: 18px; transition: transform .18s; }
+      background: color-mix(in srgb, var(--c) 18%, var(--card)); transition: transform .18s; }
     .lk-card:active { transform: scale(.98); }
     .lk-card:focus-visible { outline: 3px solid var(--hi); outline-offset: 3px; }
     .lk-card.big { padding: 1.15rem 1rem 1.2rem 1.25rem; }
@@ -64,11 +64,11 @@
   <link rel="canonical" href="https://bxtrades.com/links">
   <link rel="stylesheet" href="/site-extras.css?v=56">
   <link rel="stylesheet" href="/site-fx.css?v=5">
-  <script src="/site-extras.js?v=81" defer></script>
+  <script src="/site-extras.js?v=82" defer></script>
   <script src="/site-fx.js?v=5" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Links", "item": "https://bxtrades.com/links"}]}</script>
-  <link rel="stylesheet" href="/finish.css?v=3">
-  <link rel="stylesheet" href="/art.css?v=3">
+  <link rel="stylesheet" href="/finish.css?v=4">
+  <link rel="stylesheet" href="/art.css?v=4">
 </head>
 <body>
   <button class="theme-btn lk-theme" type="button" aria-label="Switch dark mode" title="Dark / light mode" onclick="(function(){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('bxt-theme',d)}catch(e){}})()"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>

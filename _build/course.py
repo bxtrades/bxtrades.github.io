@@ -240,7 +240,8 @@ for li, lv in enumerate(C["levels"]):
         <span class="nb-cover" aria-hidden="true"><i></i><svg viewBox="0 0 200 240" preserveAspectRatio="none"><use href="#nb-{"ab"[li % 2]}"/></svg></span><svg class="nb-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#nb-star"/></svg>
         <span class="lt-top"><span class="lt-k">Level {li + 1}</span><span class="lt-tag" data-lt-tag></span></span>
         <b>{esc(lv["title"])}</b><span class="lt-b">{esc(GOAL[lv["id"]])}</span>{glyph(lv["id"])}
-        <span class="lt-c"><span class="lt-min">{n} lessons, {mins} min</span><span class="lt-done"><span data-lv-done>0</span> of {n} done</span></span></button>''')
+        <span class="lt-x" aria-hidden="true">{"<i></i>" * n}</span>
+        <span class="lt-c"><span class="lt-done" data-lv-state>Not started</span><span class="lt-min">{n} lessons, {mins} min</span></span></button>''')
     meta = [f"{n} lessons", f"~{mins} min"] + ([f"{vids} video{'s' if vids != 1 else ''}"] if vids else [])
     panels.append(f'''
     <section class="lv" id="lv-{lv["id"]}" role="tabpanel" aria-labelledby="lt-{lv["id"]}" data-level="{lv["id"]}" tabindex="-1" style="--lv:{ink(lv["id"])}">
@@ -260,7 +261,7 @@ SYMBOLS = ('<svg width="0" height="0" class="nb-defs" aria-hidden="true"><symbol
            '<symbol id="nb-star" viewBox="0 0 24 24"><path d="' + wobble("M12 1.5L15 8.6L22.6 9.3L16.9 14.3L18.6 21.8L12 17.8L5.4 21.8L7.1 14.3L1.4 9.3L9 8.6Z") + '"/></symbol></svg>')
 assert len(tiles) == 4 * len(SHELVES), "a shelf holds four notebooks: update SHELVES"
 levels_html = [SYMBOLS + '<div class="shelves">' + "".join(
-    f'''<section class="shf"><div class="shf-h"><h2>{t}</h2><p><b>Levels {k * 4 + 1} to {k * 4 + 4}.</b> {d}</p></div><div class="shf-row" role="tablist" aria-label="{t}">{"".join(tiles[k * 4:k * 4 + 4])}</div><svg class="shf-board" viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true"><use href="#nb-board"/></svg></section>'''
+    f'''<section class="shf"><div class="shf-h"><h2>{t}</h2><p><b>Levels {k * 4 + 1} to {k * 4 + 4}.</b> {d}</p><p class="shf-n" data-shf></p></div><div class="shf-row" role="tablist" aria-label="{t}">{"".join(tiles[k * 4:k * 4 + 4])}</div><svg class="shf-board" viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true"><use href="#nb-board"/></svg></section>'''
     for k, (t, d) in enumerate(SHELVES)) + '</div>'] + panels
 ALL_MIN = sum(LV_MIN.values())
 HOURS = f"{ALL_MIN / 60:.1f}".rstrip("0").rstrip(".")
@@ -329,7 +330,7 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free trading course for complete beginners: {TOTAL} short lessons in order, from what trading is to your first practice trade, risk, strategy and prop firm evals.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/notebook.css?v=1">', scripts='<script src="/learn.js?v=16"></script>' + FX_JS))
+    head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/notebook.css?v=2">', scripts='<script src="/learn.js?v=17"></script>' + FX_JS))
 
 # ---------- lesson pages ----------
 for i, le in enumerate(flat):
@@ -516,7 +517,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=3">', scripts='<script src="/learn.js?v=16"></script>' + FX_JS + '<script src="/nl.js?v=5" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
+        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=3">', scripts='<script src="/learn.js?v=17"></script>' + FX_JS + '<script src="/nl.js?v=5" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
 
 lost = [(k, m) for k, v in MARKS.items() for m in v if (k, m) not in USED]
 assert not lost, f"Highlights that don't match the lesson text any more: {lost}"

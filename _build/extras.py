@@ -33,7 +33,7 @@ open(os.path.join(ROOT, "certificate.html"), "w", encoding="utf-8").write(page(
     <div id="cert" aria-live="polite"></div>'''),
     current="/learn/", og="og-certificate.jpg", crumbs=[("Home", "/"), ("Free course", "/learn/"), ("Certificate", "/certificate")],
     scripts=f'<script>window.BX_CERT = {json.dumps(cert, ensure_ascii=False)};</script>\n<script src="/certificate.js?v={V["certificate"]}"></script>',
-    head_extra='<link rel="stylesheet" href="/notebook.css?v=1">'))
+    head_extra='<link rel="stylesheet" href="/notebook.css?v=2">'))
 
 # Trading plan builder
 open(os.path.join(ROOT, "plan.html"), "w", encoding="utf-8").write(page(

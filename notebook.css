@@ -21,7 +21,7 @@
 .shf-board{display:block;width:100%;height:18px;margin-top:-3px;position:relative;z-index:0;overflow:visible;fill:color-mix(in srgb,#c4844c 42%,var(--card))}
 
 /* ---- One notebook = one level ---- */
-html body main.course.nbk .shf-row .lt{--fill:color-mix(in srgb,var(--lvi) 34%,var(--card));position:relative;z-index:1;display:flex;flex-direction:column;gap:0;min-height:17.5rem;padding:1.05rem 1rem 1rem 2.15rem;background:none;border:0;border-radius:12px;box-shadow:none;isolation:isolate;overflow:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+html body main.course.nbk .shf-row .lt{--fill:color-mix(in srgb,var(--lvi) 34%,var(--card));position:relative;z-index:1;display:flex;flex-direction:column;gap:0;min-height:18.6rem;padding:1.05rem 1rem 1rem 2.15rem;background:none;border:0;border-radius:12px;box-shadow:none;isolation:isolate;overflow:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 html body main.course.nbk .shf-row .lt:hover{transform:translateY(-7px) rotate(-.6deg);box-shadow:none;border:0}
 html body main.course.nbk .shf-row .lt[aria-selected="true"]{transform:translateY(-7px);background:none}
 .nbk .lt:focus-visible{outline:3px solid var(--hi);outline-offset:4px}
@@ -43,8 +43,15 @@ html body main.course.nbk .lt.done b::after,html body main.course.nbk .lt.tested
 html body main.course.nbk .lt.done .lt-tag{display:none}
 html body main.course.nbk .lt .lt-b{display:block;font-size:.97rem;line-height:1.42;color:var(--body-ink);margin:.4rem 0 .7rem;opacity:1}
 .nbk .lt .lt-g{width:96px;height:auto;margin:auto auto .7rem 0;color:var(--ink);overflow:visible;stroke-width:1.5}
-html body main.course.nbk .lt .lt-c{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .6rem;margin:0;font:500 .88rem/1.4 var(--sans)!important;color:var(--body-ink);opacity:1}
-.nbk .lt .lt-c span{color:inherit}.nbk .lt .lt-done{font-weight:600;color:var(--ink)!important}
+html body main.course.nbk .lt .lt-c{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 .6rem;margin:0;font:500 .9rem/1.4 var(--sans)!important;color:var(--body-ink);opacity:1}
+/* progress in plain sight: a tick box for every lesson, then the words */
+.lt-x{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 .5rem}
+.lt-x i{width:17px;height:17px;box-sizing:border-box;border:1.8px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:4px 5px 4px 6px/5px 4px 6px 4px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.lt-x i.on{border-color:var(--ink);background:var(--lvi) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.6Q5.4 10 6.6 12.6Q9 6.6 13.2 3.4' fill='none' stroke='%23fbf9f4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+:root[data-theme="dark"] .lt-x i.on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.6Q5.4 10 6.6 12.6Q9 6.6 13.2 3.4' fill='none' stroke='%2317181a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.nbk .lt:not(.some,.done) .lt-done{font-weight:500;color:var(--body-ink)!important}
+html body main.course.nbk .shf-h .shf-n{margin-left:auto;font-weight:600;color:var(--ink);white-space:nowrap}
+.nbk .lt .lt-c span{color:inherit}.nbk .lt .lt-done{font-weight:600;font-size:1.02rem;color:var(--ink)!important}
 html body main.course.nbk .lt.tested .lt-c::after{content:"Test passed ✓";color:color-mix(in srgb,var(--lvi) 75%,var(--ink))}
 
 /* ---- The open notebook: one level's lessons ---- */
@@ -82,7 +89,7 @@ html body main.course.nbk .lv .ls-t{font:600 1.1rem/1.35 var(--serif)}html body 
   .shf-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(64%,15rem);gap:1.3rem;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -16px;padding:16px 24px 6px;scroll-padding-left:24px}
   .shf-row::-webkit-scrollbar{display:none}.shf-row .lt{scroll-snap-align:start}
   .shf-h{margin-bottom:0;display:block}.shf-board{margin-top:-8px}
-  html body main.course.nbk .shf-row .lt{min-height:16.5rem}
+  html body main.course.nbk .shf-row .lt{min-height:18rem}
   html body main.course.nbk.js-tabs .lv{margin:0 -4px 2.5rem;padding:1.1rem 1rem 1.4rem;box-shadow:5px 6px 0 color-mix(in srgb,var(--lvi) 42%,var(--paper))}
   html body main.course.nbk .lv .ls li a{gap:0 1.5rem;padding:.9rem .2rem .9rem .1rem}html body main.course.nbk .lv .ls li::before{left:46px}
   html body main.course.nbk .lv .ls .ls-n{width:32px;height:32px}

@@ -345,10 +345,46 @@
   sec.innerHTML = '<h2 id="nx-h">What’s next?</h2><div class="nx-row">' + picks.map(function (k) {
     var href = k === "learn" ? "/learn/" : "/" + k, shot = k === "learn" ? "learn" : k;
     return '<a class="nx-card" href="' + href + '" data-goatcounter-click="next-' + path.slice(1) + "-" + k + '">' +
-      '<img src="/images/tools/shots/' + shot + '.webp?v=6" alt="" width="960" height="600" loading="lazy" decoding="async">' +
+      '<span class="nx-art" data-art="' + shot + '" aria-hidden="true"></span>' +
       "<span><b>" + (T[k] || [k, ""])[0] + " ›</b><small>" + (T[k] || [k, ""])[1] + "</small></span></a>";
   }).join("") + "</div>";
   foot.parentNode.insertBefore(sec, foot);
+})();
+
+// ----- Drawings: one hand-drawn picture beside each page title, and on the "What's next?" cards -----
+// The files come from _build/art.py. A page not listed here has none (lessons and Bull Run on purpose).
+(function () {
+  var V = "1", cache = {};
+  function load(k) { return cache[k] || (cache[k] = fetch("/images/art/" + k + ".svg?v=" + V).then(function (r) { if (!r.ok) throw 0; return r.text(); })); }
+  document.querySelectorAll("[data-art]").forEach(function (el) { load(el.dataset.art).then(function (t) { el.innerHTML = t; var c = el.firstChild.style.getPropertyValue("--c"); if (el.closest(".nx-card")) el.closest(".nx-card").style.setProperty("--c", c); }).catch(function () {}); });
+  var P = { "/progress": "progress", "/community": "discord", "/league": "league", "/quiz": "quiz", "/about": "about", "/videos": "videos", "/playground": "playground", "/today": "today", "/cheatsheet": "cheatsheet",
+    "/glossary": "glossary", "/journal": "journal", "/plan": "plan", "/risk": "risk", "/prop-firms": "prop-firms", "/prop-calculator": "prop-calculator", "/simulator": "simulator", "/tracker": "tracker", "/sessions": "sessions",
+    "/calendar": "calendar", "/templates": "templates", "/vote": "vote", "/media": "media", "/backtester": "backtester", "/backtests": "backtests", "/week-ahead": "week-ahead" };
+  var path = location.pathname.replace(/\.html$/, "").replace(/\/$/, ""), k = document.querySelector("main.notfound") ? "lost" : P[path], h1 = document.querySelector("main h1, .wrap > header h1, h1");
+  if (!k || !h1) return;
+  load(k).then(function (t) {
+    var box = document.createElement("span"), host = h1.parentNode, prev = h1.previousElementSibling, first = prev && /kicker|eyebrow|qz-k/.test(prev.className) ? prev : h1;
+    box.className = "pg-art"; box.setAttribute("aria-hidden", "true"); box.innerHTML = t;
+    if (getComputedStyle(host).position === "static") host.style.position = "relative";
+    host.insertBefore(box, first);
+    // sits to the right of the title; steps outside a narrow page, and gives way if it would touch any words
+    function place() {
+      box.classList.remove("is-out", "is-off", "is-sm"); if (path === "/quiz") { box.classList.add("is-top"); return; } box.style.top = Math.max(0, first.offsetTop - (innerWidth < 760 ? 30 : 14)) + "px";
+      function hits() {
+        var b = box.getBoundingClientRect(), r = document.createRange();
+        return [first, h1, h1.nextElementSibling, h1.nextElementSibling && h1.nextElementSibling.nextElementSibling].some(function (e) {
+          if (!e || e === box) return false;
+          if (e !== first && e !== h1 && !/^(P|UL|DL)$/.test(e.tagName)) { var g = e.getBoundingClientRect(); return g.height > 0 && g.top < b.bottom - 6 && g.right > b.left; }
+          r.selectNodeContents(e);
+          return [].some.call(r.getClientRects(), function (q) { return q.width && q.right > b.left - 8 && q.left < b.right && q.bottom > b.top && q.top < b.bottom; });
+        });
+      }
+      if (innerWidth < 760) { if (hits()) box.classList.add("is-off"); return; }
+      if (hits()) box.classList.add("is-sm");
+      if (hits()) { box.classList.remove("is-sm"); box.classList.add("is-out"); if (box.getBoundingClientRect().right > document.documentElement.clientWidth - 12) box.classList.add("is-off"); }
+    }
+    place(); addEventListener("resize", place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  }).catch(function () {});
 })();
 
 // ----- XP and levels: worked out from progress the site already saves, so it's right from day one

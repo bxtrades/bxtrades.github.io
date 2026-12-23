@@ -21,10 +21,20 @@
       if (el) el.textContent = c;
       var tile = document.getElementById("lt-" + lv.dataset.level);
       if (tile) {
-        tile.querySelector("[data-lv-done]").textContent = c;
+        var st = tile.querySelector("[data-lv-state]"), go = tile.querySelector(".lt-go-a");
+        if (st) st.textContent = c === t ? "All " + t + " done" : c ? c + " of " + t + " done" : "Not started";
+        // one little box per lesson, ticked in the lesson's own place
+        lv.querySelectorAll(".ls li").forEach(function (li, i) { var bx = tile.querySelectorAll(".lt-x i")[i]; if (bx) bx.className = li.classList.contains("ok") ? "on" : ""; });
+        if (go) go.textContent = c === t ? "Look back" : c ? "Carry on" : "Open";
+        tile.classList.toggle("some", c > 0 && c < t);
         tile.style.setProperty("--p", c / t);
         tile.classList.toggle("done", c === t);
       }
+    });
+    // Course page: how far along each shelf is
+    document.querySelectorAll("[data-shf]").forEach(function (p) {
+      var bx = p.closest(".shf").querySelectorAll(".lt-x i"), on = p.closest(".shf").querySelectorAll(".lt-x i.on").length;
+      p.textContent = on === bx.length ? "Shelf complete" : on + " of " + bx.length + " lessons";
     });
     // Course page: each level's own Start / Carry on button
     document.querySelectorAll("[data-lv-go]").forEach(function (b) {

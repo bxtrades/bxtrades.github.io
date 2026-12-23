@@ -129,3 +129,22 @@ html body .ah-deal .code,html body .ah-deal .code .mono{color:var(--ink)}html bo
 .tv-news.tv-ask{height:auto;padding:1.5rem 1.6rem;display:flex;align-items:center;justify-content:space-between;gap:1rem 1.5rem;flex-wrap:wrap}.tv-ask p{margin:0;color:var(--body-ink)}.tv-ask p b{display:block;color:var(--ink)}
 @media(max-width:600px){.bdg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tst-res~.tst-acts,.sk-done+.tst-acts{margin-top:1.1rem}
+
+/* ---------- Doodles across the site (23 Dec 2026). See DESIGN.md, "Drawings" ----------
+   Ink outline = a card you can open. Calculators, charts, tables and reading text stay clean. */
+.art{display:block;width:100%;height:auto;fill:none;overflow:visible}
+.art-c{fill:var(--c);opacity:.8;transform:translate(3.5px,3.5px)}
+.art-l{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme="dark"] .art-c{opacity:.62}
+.pg-art{position:absolute;right:0;width:168px;pointer-events:none}
+.pg-art.is-top{position:static;display:block;margin:0 auto .6rem}.pg-art.is-sm{width:104px}
+.pg-art.is-out{right:auto;left:calc(100% + 28px);width:150px}.pg-art.is-off{display:none}
+@media(max-width:759px){.pg-art:not(.is-top){width:84px;right:0}}
+@media print{.pg-art{display:none}}
+html{--ink-r:16px 22px 15px 24px/22px 15px 24px 16px}
+html body :is(.nx-card,.sig-grid .sig-card,.tools-art .tl li>a,.lk-card,.c-play,.course .lv-review,.course .lv-cert,.tmpl){border:2px solid var(--ink);border-radius:var(--ink-r);box-shadow:5px 6px 0 color-mix(in srgb,var(--c,#c39a2c) 38%,var(--paper))}
+@media(hover:hover){html body :is(.nx-card,.sig-grid .sig-card,.tools-art .tl li>a,.lk-card,.c-play,.course .lv-review,.tmpl):hover{box-shadow:7px 9px 0 color-mix(in srgb,var(--c,#c39a2c) 48%,var(--paper));transform:translate(-1px,-3px)}}
+html body .nx-card{background:color-mix(in srgb,var(--c,#c39a2c) 15%,var(--card))}
+.nx-card .nx-art{display:block;padding:14px 18px 0!important;min-height:6rem}.nx-card .nx-art .art{max-width:210px;margin:0 auto}.nx-card>.sfx-glow{display:none}
+html body .nx-card b{font:600 1.15rem/1.25 var(--serif)}html body .nx-card small{color:var(--body-ink)}
+html body .nx-row{gap:20px}

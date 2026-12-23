@@ -1,14 +1,10 @@
 /* Hand-drawn pictures (tools page and homepage cards) and the faint chart behind the homepage headline.
    The drawings come from _build/art.py. Loaded after finish.css, only on those two pages. */
-.art{display:block;width:100%;height:auto;fill:none;overflow:visible}
-.art-c{fill:var(--c);opacity:.8;transform:translate(3.5px,3.5px)}
-.art-l{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-:root[data-theme="dark"] .art-c{opacity:.62}
 
 /* Tools page: colour tiles. Every row adds up to four, so a short group gets wide tiles */
-.tools-art .tl{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-html body .tools-art .tl li>a{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;border-radius:16px;background:color-mix(in srgb,var(--c) 15%,var(--card));border-color:color-mix(in srgb,var(--c) 28%,transparent)}
-:root[data-theme="dark"] body .tools-art .tl li>a{background:color-mix(in srgb,var(--c) 17%,var(--card));border-color:color-mix(in srgb,var(--c) 34%,transparent)}
+.tools-art .tl{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+html body .tools-art .tl li>a{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;background:color-mix(in srgb,var(--c) 15%,var(--card))}
+:root[data-theme="dark"] body .tools-art .tl li>a{background:color-mix(in srgb,var(--c) 17%,var(--card))}
 .tools-art .tl .art{box-sizing:border-box;padding:16px 20px 2px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .tools-art .tl li>a>span:not(.tl-ic){margin:0;padding:10px 18px 18px}
 .tools-art .tl b{font:600 1.15rem/1.25 var(--serif);color:var(--ink)}
@@ -25,7 +21,7 @@ html body .tools-art .tl li>a{flex-direction:column;align-items:stretch;gap:0;pa
   .tools-art .tl:not(:has(li:nth-child(3)))>li b,.tools-art .tl:has(li:nth-child(3):last-child)>li:first-child b{font-size:1.4rem}
 }
 @media(max-width:860px){
-  .tools-art .tl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tools-art .tl{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .tools-art .tl .art{padding:12px 14px 0}
   .tools-art .tl li>a>span:not(.tl-ic){padding:8px 13px 15px}
   .tools-art .tl b{font-size:1.06rem}.tools-art .tl b+span{font-size:.9rem}
@@ -40,7 +36,7 @@ html body .tools-art .tl li>a{flex-direction:column;align-items:stretch;gap:0;pa
 .tools-art .sfx-glow,.sig-card>.sfx-glow{display:none}
 
 /* Homepage: three cards, three colours */
-html body .sig-grid .sig-card{background:color-mix(in srgb,var(--c) 18%,var(--card));border-color:color-mix(in srgb,var(--c) 30%,transparent)}
+html body .sig-grid .sig-card{background:color-mix(in srgb,var(--c) 18%,var(--card))}
 .sig-card:nth-child(1){--c:#3f8f63}.sig-card:nth-child(2){--c:#3f7fb0}html body .sig-grid .sig-card:nth-child(3){--c:#e3b02e;background:color-mix(in srgb,var(--c) 25%,var(--card))}
 :root[data-theme="dark"] body .sig-grid .sig-card:nth-child(n){background:color-mix(in srgb,var(--c) 16%,var(--card))}
 html body .sig-card .sig-txt .k{color:var(--body-ink)}
