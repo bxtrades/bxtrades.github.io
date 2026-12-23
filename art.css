@@ -1,0 +1,56 @@
+/* Hand-drawn pictures (tools page and homepage cards) and the faint chart behind the homepage headline.
+   The drawings come from _build/art.py. Loaded after finish.css, only on those two pages. */
+.art{display:block;width:100%;height:auto;fill:none;overflow:visible}
+.art-c{fill:var(--c);opacity:.8;transform:translate(3.5px,3.5px)}
+.art-l{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme="dark"] .art-c{opacity:.62}
+
+/* Tools page: colour tiles. Every row adds up to four, so a short group gets wide tiles */
+.tools-art .tl{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+html body .tools-art .tl li>a{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;border-radius:16px;background:color-mix(in srgb,var(--c) 15%,var(--card));border-color:color-mix(in srgb,var(--c) 28%,transparent)}
+:root[data-theme="dark"] body .tools-art .tl li>a{background:color-mix(in srgb,var(--c) 17%,var(--card));border-color:color-mix(in srgb,var(--c) 34%,transparent)}
+.tools-art .tl .art{box-sizing:border-box;padding:16px 20px 2px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tools-art .tl li>a>span:not(.tl-ic){margin:0;padding:10px 18px 18px}
+.tools-art .tl b{font:600 1.15rem/1.25 var(--serif);color:var(--ink)}
+:root[data-theme="dark"] .tools-art .sv-host>.sv{background:color-mix(in srgb,var(--card) 80%,transparent);color:var(--body-ink)}
+.tools-art .tl b+span{margin-top:.25rem;font-size:.95rem;line-height:1.45}
+.tools-art .tl li>a.tool-mark b::before,.tools-art .tl li>a>.tl-ic{display:none!important}
+.tools-art .tl b .tag{font:600 .78rem/1.6 var(--sans);font-size:.78rem!important;color:var(--body-ink);margin:0 0 0 .45rem;vertical-align:.12em;display:inline-block;background:var(--card);border-radius:999px;padding:0 .5rem;white-space:nowrap}
+@media(hover:hover){.tools-art .tl li>a:hover .art{transform:rotate(-1.5deg) scale(1.03)}}
+@media(min-width:861px){
+  .tools-art .tl:not(:has(li:nth-child(3)))>li,.tools-art .tl:has(li:nth-child(3):last-child)>li:first-child{grid-column:span 2}
+  html body .tools-art .tl:not(:has(li:nth-child(3)))>li>a,html body .tools-art .tl:has(li:nth-child(3):last-child)>li:first-child>a{flex-direction:row-reverse;align-items:center;justify-content:space-between}
+  .tools-art .tl:not(:has(li:nth-child(3)))>li .art,.tools-art .tl:has(li:nth-child(3):last-child)>li:first-child .art{flex:none;width:min(46%,250px);padding:18px 22px 18px 0}
+  .tools-art .tl:not(:has(li:nth-child(3)))>li>a>span:not(.tl-ic),.tools-art .tl:has(li:nth-child(3):last-child)>li:first-child>a>span:not(.tl-ic){flex:1;padding:22px 6px 22px 24px}
+  .tools-art .tl:not(:has(li:nth-child(3)))>li b,.tools-art .tl:has(li:nth-child(3):last-child)>li:first-child b{font-size:1.4rem}
+}
+@media(max-width:860px){
+  .tools-art .tl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tools-art .tl .art{padding:12px 14px 0}
+  .tools-art .tl li>a>span:not(.tl-ic){padding:8px 13px 15px}
+  .tools-art .tl b{font-size:1.06rem}.tools-art .tl b+span{font-size:.9rem}
+  .tools-art .tl b .tag{display:table;margin:.3rem 0 .1rem}
+  .tools-art .tl:has(li:nth-child(3):last-child)>li:first-child{grid-column:1/-1}
+  html body .tools-art .tl:has(li:nth-child(3):last-child)>li:first-child>a{flex-direction:row-reverse;align-items:center}
+  .tools-art .tl:has(li:nth-child(3):last-child)>li:first-child .art{flex:none;width:46%}
+  .tools-art .tl:has(li:nth-child(3):last-child)>li:first-child>a>span:not(.tl-ic){flex:1;padding-right:0}
+}
+
+/* Homepage: three cards, three colours */
+html body .sig-grid .sig-card{background:color-mix(in srgb,var(--c) 18%,var(--card));border-color:color-mix(in srgb,var(--c) 30%,transparent)}
+.sig-card:nth-child(1){--c:#3f8f63}.sig-card:nth-child(2){--c:#3f7fb0}html body .sig-grid .sig-card:nth-child(3){--c:#e3b02e;background:color-mix(in srgb,var(--c) 25%,var(--card))}
+:root[data-theme="dark"] body .sig-grid .sig-card:nth-child(n){background:color-mix(in srgb,var(--c) 16%,var(--card))}
+html body .sig-card .sig-txt .k{color:var(--body-ink)}
+.sig-pic.is-art{display:grid;place-items:center;padding:clamp(1.2rem,3vw,2rem)}
+.sig-pic.is-art .art{width:min(100%,25rem);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.sig-card:not(.sig-main) .sig-pic.is-art{margin:auto 0}
+@media(hover:hover){.sig-card:hover .is-art .art{transform:rotate(-1.5deg) scale(1.03)}}
+@media(max-width:700px){.sig-pic.is-art .art{width:min(78%,17rem)}}
+
+/* The faint chart behind the headline (hero-chart.js) */
+.ah-hero{position:relative}
+.ah-hero>:not(.hero-chart){position:relative;z-index:1}
+.hero-chart{position:absolute;z-index:0;top:0;left:50%;width:100vw;height:min(600px,78vh);transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity 1.6s ease;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.hero-chart.is-on{opacity:1}
+@media(prefers-reduced-motion:reduce){.hero-chart,.art,.tools-art .tl .art{transition:none!important}}

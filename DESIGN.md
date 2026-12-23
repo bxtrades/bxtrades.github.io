@@ -410,3 +410,10 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - Passing a level test (80%+) earns a badge. `/certificate` is the shelf ("Badges and certificate"), and the test result has "Share your badge". `window.BXBadge()` in site-extras.js loads share-card.js only when asked; `BXCard.badge` draws the picture on the device.
 - Drawings and inks come from course.py (`_build/levels.json`), so a new level gets a badge by itself. Badges are worked out from `bxt-tests-v1`; nothing new is saved. GoatCounter: `badge-open-<n>`, plus share-card.js's own share and download events.
 - /sessions: TradingView's news box only loads after "Show the news" (it can set cookies).
+
+## Drawings and the homepage chart (23 Dec 2026)
+- Boris found parts of the site too plain but likes the simple look and colours. The tools page and the homepage's three cards now have soft colours and hand-drawn pictures. **Lessons and calculators stay calm**: don't add drawings or tinted cards there.
+- Drawings: ink lines over one block of colour printed slightly off. Draw them with straight paths in `ART` in `_build/art.py`; it adds the hand-drawn wobble (same every time) and puts them into tools.html and index.html. A new tool on the tools page needs an entry there. They use `--ink`, so dark mode works by itself. Styles: `art.css`, loaded after finish.css on those two pages only.
+- Tools page: four across, groups of two or three get wide tiles so no row has a gap. Phones: two across.
+- `hero-chart.js`: a very faint candle chart drifting behind the homepage headline. Made-up prices, decoration only. Fainter behind the words, 11 pixels a second, 30 frames a second, stops off screen or in a hidden tab, still for people who turn motion off. Homepage only.
+- Links to script.js come in two forms (`/script.js` and `script.js`). Change both when raising the version.
