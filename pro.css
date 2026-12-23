@@ -136,3 +136,5 @@ html body .px-hero.px-exit{margin-top:2rem}
   .px-hero .px-leaks>div+div h4{margin-top:1.6rem}
   .px-hero .px-ba div{padding:.7rem .7rem;min-width:0}.px-hero .px-ba b{font-size:1.2rem}.px-ba:not(.three) s{display:block;margin:0}
 }
+/* phones: the size card isn't sticky there, so its sticky offset must not push it over what follows */
+@media(max-width:860px){html body .rk-out{top:0}}
