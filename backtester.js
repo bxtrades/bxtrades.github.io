@@ -163,6 +163,7 @@
       res.ms = Math.round(performance.now() - t0); res.tf = tf;
       last = res;
       render(res);
+      if (window.BXBtPro) BXBtPro(res, BT.withDefaults(rules), c, TF_SEC[tf]);
     });
   }
   function status(t) { var el = $("#bt-status"); if (el) el.textContent = t; }

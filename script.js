@@ -226,12 +226,13 @@ function fillSetup() {
   $("acc-maxloss").value = T.account.maxLoss;
   $("acc-daily").value = T.account.daily || "";
   $("acc-rules").value = T.rules.join("\n");
+  if (window.BXEval) BXEval.fill(T.account);
 }
 $("acc-save").addEventListener("click", () => {
   const start = parseFloat($("acc-start").value), target = parseFloat($("acc-target").value), maxLoss = parseFloat($("acc-maxloss").value);
   if (!(start > 0) || !(target > 0) || !(maxLoss > 0)) { flash("acc-msg", "Enter numbers above 0 for all three.", false); return; }
   const daily = parseFloat($("acc-daily").value);
-  T.account = { start, target, maxLoss, daily: daily > 0 ? daily : 0 };
+  T.account = Object.assign({}, T.account, { start, target, maxLoss, daily: daily > 0 ? daily : 0 }, window.BXEval ? BXEval.read() : {});
   T.rules = $("acc-rules").value.split("\n").map(r => r.trim()).filter(Boolean);
   saveT(); renderTracker(); flash("acc-msg", "Saved.");
 });
@@ -239,7 +240,7 @@ $("acc-save").addEventListener("click", () => {
 if (firstVisit) $("setup").open = true;
 
 // Add a trade
-$("t-date").value = new Date().toISOString().slice(0, 10);
+$("t-date").value = new Date().toLocaleDateString("en-CA");
 $("t-add").addEventListener("click", () => {
   const result = parseFloat($("t-result").value);
   if (!isFinite(result)) { flash("t-msg", "Enter the result in dollars.", false); $("t-result").focus(); return; }
@@ -299,6 +300,8 @@ function renderTracker() {
   const A = T.account;
   const trades = [...T.trades].sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
 
+  const room = window.BXEval ? BXEval.paint(T) : null;
+
   // Rules
   $("rules").innerHTML = T.rules.length
     ? T.rules.map(r => `<li>${esc(r)}</li>`).join("")
@@ -328,12 +331,12 @@ function renderTracker() {
     alertEl.hidden = false; alertEl.classList.add("warn");
     alertEl.textContent = `Careful: ${money(todayPnl)} today, ${money(D + todayPnl)} left before your daily limit.`;
   }
-  if (A.start + pnl <= A.start - A.maxLoss) {
+  if (room ? room.failed >= 0 : A.start + pnl <= A.start - A.maxLoss) {
     alertEl.hidden = false; alertEl.className = "alert bad";
-    alertEl.textContent = `Max drawdown reached. On a real evaluation this account would have failed. Reset your settings to start a new attempt.`;
+    alertEl.textContent = `Max drawdown reached. On a real evaluation this account would have failed. Clear your trades to start a new attempt.`;
   }
 
-  $("target-label").textContent = `TARGET ${money(A.start + A.target)} · FAIL LEVEL ${money(A.start - A.maxLoss)}`;
+  $("target-label").textContent = `TARGET ${money(A.start + A.target)} · FAIL LEVEL ${money(room ? room.floor : A.start - A.maxLoss)}`;
 
   // Table (newest first)
   $("trades").innerHTML = trades.length ? [...trades].reverse().map(t => `
@@ -352,7 +355,7 @@ function renderTracker() {
   const W = 800, H = 260, pad = 20;
   const points = [A.start];
   trades.forEach(t => points.push(points[points.length - 1] + t.result));
-  const goal = A.start + A.target, floor = A.start - A.maxLoss;
+  const goal = A.start + A.target, floor = A.start - A.maxLoss, floors = room ? room.floors : points.map(() => floor);
   const hi = Math.max(goal, ...points), lo = Math.min(floor, ...points);
   const x = i => pad + (i / Math.max(1, points.length - 1)) * (W - pad * 2);
   const y = v => H - pad - ((v - lo) / (hi - lo || 1)) * (H - pad * 2);
@@ -365,7 +368,7 @@ function renderTracker() {
       <stop offset="0" stop-color="${INK}" stop-opacity=".08"/><stop offset="1" stop-color="${INK}" stop-opacity="0"/>
     </linearGradient></defs>
     <line x1="${pad}" x2="${W - pad}" y1="${y(goal)}" y2="${y(goal)}" stroke="${GREEN}" stroke-dasharray="6 6" opacity=".6"/>
-    <line x1="${pad}" x2="${W - pad}" y1="${y(floor)}" y2="${y(floor)}" stroke="${RED}" stroke-dasharray="6 6" opacity=".6"/>
+    <path d="${floors.length > 1 ? floors.map((v, i) => i ? `H${x(i)}V${y(v)}` : `M${x(0)},${y(v)}`).join("") : `M${pad},${y(floor)}H${W - pad}`}" fill="none" stroke="${RED}" stroke-dasharray="6 6" opacity=".7" vector-effect="non-scaling-stroke"/>
     <line x1="${pad}" x2="${W - pad}" y1="${y(A.start)}" y2="${y(A.start)}" stroke="${MUTED}" opacity=".35"/>
     ${points.length > 1 ? `<path d="${area}" fill="url(#fill)"/>
     <path d="${line}" fill="none" stroke="${INK}" stroke-width="2" vector-effect="non-scaling-stroke"/>` : ""}

@@ -78,7 +78,7 @@
     $("rk-lad").innerHTML = ""; $("rk-lad-h").hidden = true;
     var acc = +st.acc, pct = +st.pct, e = +eT, s = +sT, dist = Math.round(Math.abs(e - s) * 1e8) / 1e8;
     var big = $("rk-big"), unit = $("rk-unit"), lines = [], warn = "", note = "";
-    if (!(acc > 0) || !(pct > 0)) { big.textContent = "–"; unit.textContent = "Enter your account size and risk"; $("rk-lines").innerHTML = ""; if (jr) jr.hidden = true; $("rk-warn").hidden = true; $("rk-note").textContent = ""; return; }
+    if (!(acc > 0) || !(pct > 0)) { big.textContent = "–"; unit.textContent = "Enter your account size and risk"; $("rk-lines").innerHTML = ""; if (jr) jr.hidden = true; $("rk-warn").hidden = true; $("rk-note").textContent = ""; if (window.BXRiskPro) BXRiskPro(null); return; }
     var risk = acc * pct / 100, riskP = risk * rate; // money at risk, in account currency and in the price's currency
     lines.push(["Money at risk", money(risk, st.ccy)]);
     if (!(e > 0) || !(s > 0) || !dist) {
@@ -126,6 +126,7 @@
     if (need) note += " Worked out with 1 " + st.ccy + " = " + rate + " " + pc + ".";
     if (ex) note = "These are example prices. Type your own entry and stop to replace them. " + note;
     ladder(e, s, dist, eT, sT, lossE);
+    if (window.BXRiskPro) BXRiskPro({ loss: lossE, acc: acc, ccy: st.ccy, money: money });
     journalBtn(e, s, eT, sT, !ex && lossE > 0);
     $("rk-lines").innerHTML = lines.map(function (l) { return "<li><span>" + l[0] + "</span><b>" + l[1] + "</b></li>"; }).join("");
     $("rk-warn").hidden = !warn; $("rk-warn").textContent = warn; $("rk-note").textContent = note;
