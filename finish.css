@@ -102,3 +102,13 @@ html body .sc-sessions .sess::before{display:none}
 html body .td-ev .imp{border-width:1px;border-radius:8px}
 html body .ft-foot .page-updated{font-family:inherit}
 @media(prefers-reduced-motion:reduce){.cp .chs *{transition:none}}
+
+/* ---------- Easier to read (contrast check, 23 Dec 2026) ---------- */
+html body .td-ev .imp.m{color:#8f4f0a}:root[data-theme="dark"] body .td-ev .imp.m{color:#e9a050}
+:root:not([data-theme="dark"]) body .is-open .sc-pill{color:color-mix(in srgb,var(--green) 82%,#000)!important}
+:root[data-theme="dark"] body .quick .sell{background:#b5392b}:root[data-theme="dark"] body .quick .buy{background:#1f7a4d}
+html body .gl-tabs a[aria-current="page"] span{color:inherit}
+html body .ah-deal .code,html body .ah-deal .code .mono{color:var(--ink)}html body .ah-deal .code{background:var(--card)}
+:root[data-theme="dark"] body main.course .lt :is(.lt-k,.lt-c,.lt-c span){color:var(--body-ink)}
+:root[data-theme="dark"] main.lesson .w-dn{color:#ee8176}
+:root:not([data-theme="dark"]) main.lesson :is(.l-recap .l-h,.l-recap .w-up){color:color-mix(in srgb,var(--green) 85%,#000)}

@@ -483,7 +483,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=3">', scripts='<script src="/learn.js?v=15"></script>' + FX_JS + '<script src="/nl.js?v=4" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
+        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=3">', scripts='<script src="/learn.js?v=15"></script>' + FX_JS + '<script src="/nl.js?v=5" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
 
 lost = [(k, m) for k, v in MARKS.items() for m in v if (k, m) not in USED]
 assert not lost, f"Highlights that don't match the lesson text any more: {lost}"

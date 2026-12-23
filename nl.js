@@ -30,7 +30,7 @@
       '<h2 id="' + id + '-h">The week ahead, every Sunday</h2>' +
       "<p>The week's big news days in UK and New York time, one lesson that fits, and one question. Free, a 2-minute read.</p>" +
       '<form novalidate><label class="sr-only" for="' + id + '">Your email</label>' +
-      '<input type="email" id="' + id + '" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required>' +
+      '<input type="email" aria-label="Your email address" id="' + id + '" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required>' +
       '<span class="nl-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>' +
       '<button type="submit">Sign me up</button></form>' +
       '<p class="nl-msg" role="status"></p>' +
