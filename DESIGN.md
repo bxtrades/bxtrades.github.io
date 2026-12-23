@@ -433,3 +433,8 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 ## The homepage's first screen (23 Dec 2026)
 - It shares the ink of the cards below, lightly: a marker stroke behind "any market" (`images/art/marker.svg`), ink outlines on the buttons, Welcome back tiles and Bull Run card, one drawing (the Bull Run mountain), and faint pen-outlined candles in `hero-chart.js`.
 - Tried and dropped: four drawings floating at the sides, a handwritten "start here" with an arrow, drawings and colours on every tile. Boris asked if it was too much and looked AI-made, and it did. **Every drawing must stand for something you can open; none just to fill space.** The small capitals line above the headline went too, as it repeated the headline.
+
+## Cheat sheets (23 Dec 2026)
+- Three sheets, not more: the basics (its words live in cheatsheet.html), candlestick patterns and chart patterns (both in `_build/cheatsheets.py`). Risk and sessions sheets were dropped because the basics already covers them (Boris spotted it). Templates stay on /templates.
+- `BX_FONTS=… python3 _build/cheatsheets.py` makes the one-page landscape PDFs and previews in /cheatsheets, both pattern pages and the cards on /cheatsheet. It stops with an error if anything spills out of its box or onto a second page. Run it after changing the basics too. Raise `?v=` on cheatsheets.css when it changes.
+- Up and down versions of a pattern sit side by side. Every chart pattern says when it counts and when it's wrong, and both sheets say plainly that patterns fail often. Keep that.

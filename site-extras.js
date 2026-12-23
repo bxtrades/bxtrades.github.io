@@ -296,7 +296,7 @@
   };
   var TABS = [
     ["home", "Home", "/", function (p) { return p === "/"; }],
-    ["tools", "Tools", "/tools", function (p) { return /^\/(tools|risk|today|calendar|sessions|replay|backtester|journal|tracker|prop-calculator|prop-firms|simulator|backtests|cheatsheet)$/.test(p); }],
+    ["tools", "Tools", "/tools", function (p) { return /^\/(tools|risk|today|calendar|sessions|replay|backtester|journal|tracker|prop-calculator|prop-firms|simulator|backtests|cheatsheet|candlestick-patterns-cheat-sheet|chart-patterns-cheat-sheet)$/.test(p); }],
     ["learn", "Learn", "/learn/", function (p) { return p.indexOf("/learn") === 0 || p === "/glossary" || p === "/videos"; }],
     ["bullrun", "Bull Run", "/bullrun", function (p) { return p === "/bullrun"; }],
     ["discord", "Discord", "https://discord.gg/6UCdDEGptX", function (p) { return p === "/community"; }]
@@ -336,7 +336,7 @@
     "/clash": ["replay", "learn"], "/bullrun": ["learn", "replay"], "/today": ["calendar", "risk"], "/calendar": ["today", "sessions"],
     "/sessions": ["calendar", "today"], "/tracker": ["prop-calculator", "simulator"], "/prop-firms": ["prop-calculator", "simulator"],
     "/prop-calculator": ["simulator", "tracker"], "/simulator": ["tracker", "risk"],
-    "/glossary": ["learn", "bullrun"], "/cheatsheet": ["learn", "glossary"], "/backtests": ["journal", "replay"]
+    "/glossary": ["learn", "bullrun"], "/cheatsheet": ["learn", "glossary"], "/candlestick-patterns-cheat-sheet": ["replay", "bullrun"], "/chart-patterns-cheat-sheet": ["replay", "bullrun"], "/backtests": ["journal", "replay"]
   };
   var picks = NEXT[path], foot = document.querySelector("body > footer, footer");
   if (!picks || !foot) return;
@@ -359,7 +359,7 @@
   // fills every empty data-art spot with its drawing, and hands the drawing's colour to the card around it
   window.BXArt = function (root) { root.querySelectorAll("[data-art]").forEach(function (el) { load(el.dataset.art).then(function (t) { el.innerHTML = t; var c = el.firstChild.style.getPropertyValue("--c"); var card = el.closest(".nx-card, .wb-t"); if (card) card.style.setProperty("--c", c); }).catch(function () {}); }); };
   BXArt(document);
-  var P = { "/progress": "progress", "/community": "discord", "/league": "league", "/quiz": "quiz", "/about": "about", "/videos": "videos", "/playground": "playground", "/today": "today", "/cheatsheet": "cheatsheet",
+  var P = { "/progress": "progress", "/community": "discord", "/league": "league", "/quiz": "quiz", "/about": "about", "/videos": "videos", "/playground": "playground", "/today": "today", "/cheatsheet": "cheatsheet", "/candlestick-patterns-cheat-sheet": "cheatsheet", "/chart-patterns-cheat-sheet": "cheatsheet",
     "/glossary": "glossary", "/journal": "journal", "/plan": "plan", "/risk": "risk", "/prop-firms": "prop-firms", "/prop-calculator": "prop-calculator", "/simulator": "simulator", "/tracker": "tracker", "/sessions": "sessions",
     "/calendar": "calendar", "/templates": "templates", "/vote": "vote", "/media": "media", "/backtester": "backtester", "/backtests": "backtests", "/week-ahead": "week-ahead" };
   var path = location.pathname.replace(/\.html$/, "").replace(/\/$/, ""), k = document.querySelector("main.notfound") ? "lost" : P[path], h1 = document.querySelector("main h1, .wrap > header h1, h1");
@@ -1062,7 +1062,7 @@ window.BXBadge = function (b) {
   // Tools: on each tool's tile, and on the tool's own page next to its title
   var TOOLS = { "/journal": "Trade journal", "/risk": "Risk calculator", "/calendar": "News calendar", "/bullrun": "Bull Run", "/replay": "Replay simulator", "/backtester": "Strategy backtester",
     "/plan": "Trading plan builder", "/sessions": "Session clock", "/tracker": "Eval tracker", "/prop-calculator": "Prop firm calculator", "/prop-firms": "Prop firm comparison", "/simulator": "Pass simulator",
-    "/templates": "Free templates", "/cheatsheet": "Cheat sheet", "/today": "Today", "/review": "Review my mistakes", "/league": "Weekly league" };
+    "/templates": "Free templates", "/cheatsheet": "Cheat sheets", "/candlestick-patterns-cheat-sheet": "Candlestick patterns", "/chart-patterns-cheat-sheet": "Chart patterns", "/today": "Today", "/review": "Review my mistakes", "/league": "Weekly league" };
   document.querySelectorAll(".tl li > a[href]").forEach(function (a) {
     var u = a.getAttribute("href"); if (!TOOLS[u]) return;
     a.parentNode.classList.add("sv-host"); a.parentNode.appendChild(btn({ u: u, t: TOOLS[u], k: "Tool" }, true));

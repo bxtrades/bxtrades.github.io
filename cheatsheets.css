@@ -1,0 +1,25 @@
+/* Cheat sheets: the three cards on /cheatsheet and the two pattern pages (_build/cheatsheets.py) */
+.cs-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem;margin:1.8rem 0 3rem}
+html body .cs-card{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--ink);border-radius:var(--ink-r);box-shadow:5px 6px 0 color-mix(in srgb,#c39a2c 38%,var(--paper));overflow:hidden}
+.cs-pre{display:block;background:#fff;border-bottom:1px solid var(--rule)}.cs-pre img{display:block;width:100%;height:auto}
+.cs-card>div{display:flex;flex-direction:column;flex:1;padding:1rem 1.1rem 1.1rem}
+html body .cs-card h2{font:600 1.3rem/1.2 var(--serif);margin:0 0 .3rem}.cs-card p{margin:0 0 .9rem;color:var(--body-ink);font-size:.95rem}
+.cs-go{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:auto}
+.cs-sec{font:600 1.7rem/1.2 var(--serif);margin:0;scroll-margin-top:90px}
+.ps-h{font:600 1.2rem/1.3 var(--serif);margin:2rem 0 .5rem}
+.ps-chk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem 1.8rem;margin:0;padding:0;list-style:none;counter-reset:c}
+.ps-chk li{counter-increment:c;font-size:.95rem;line-height:1.5;color:var(--body-ink)}.ps-chk b{display:block;font-weight:600;color:var(--ink)}.ps-chk b::before{content:counter(c) ". "}
+.ps-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:1.6rem 0;border:1px solid var(--soft-line);border-radius:var(--r-card,16px);background:var(--card);overflow:hidden}
+.ps-grid section{padding:1rem 1.1rem 1.1rem;box-shadow:0 0 0 .5px var(--rule)}
+html body .ps-grid h2{font:600 1.12rem/1.25 var(--serif);margin:0;text-wrap:balance}
+.ps-grid p{margin:.35rem 0 0;font-size:.9rem;line-height:1.45;color:var(--body-ink)}.ps-grid b{font-weight:600;color:var(--ink)}
+.ps-grid .cs-fig{float:none;display:block;width:100%;max-width:none;margin:0 0 .7rem;border:0;border-radius:10px}
+.ps-grid .cs-fig .k0{fill:var(--ink)}.ps-grid .cs-fig .faint{opacity:.32}.ps-grid .cs-fig .tm{font:500 9.5px var(--sans)}
+.ps-tag{display:block;font:600 .85rem/1.4 var(--sans);margin-top:.15rem}.ps-tag.up{color:var(--green)}.ps-tag.dn{color:var(--red)}.ps-tag.no{color:var(--muted)}
+.ps-honest{max-width:62ch}
+@media(max-width:1020px){.ps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-cards{gap:1rem}}
+@media(max-width:760px){.cs-cards{grid-template-columns:1fr;margin:1.3rem 0 2.4rem}
+  html body .cs-card{flex-direction:row}.cs-pre{flex:none;width:36%;border:0;border-right:1px solid var(--rule);overflow:hidden}.cs-pre img{height:100%;object-fit:cover;object-position:0 0}
+  .cs-card>div{padding:.8rem .9rem .9rem}html body .cs-card h2{font-size:1.15rem}.cs-card p{font-size:.88rem;margin-bottom:.6rem}
+  .ps-chk{grid-template-columns:1fr}}
+@media(max-width:600px){.ps-grid{grid-template-columns:1fr}.ps-grid section{display:grid;grid-template-columns:42% minmax(0,1fr);gap:.9rem;align-items:start;padding:.9rem}.ps-grid .cs-fig{margin:0;padding:4px}html body .ps-grid .cs-fig .tm{font-size:14px}}
