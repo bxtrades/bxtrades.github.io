@@ -17,7 +17,7 @@
     if (!h || (w === W && h === H)) return; W = w; H = h; cv.width = Math.round(W * d); cv.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0);
     top = Math.min(600, innerHeight * .78, H);                                  // the candles live in here
     base = desk ? desk.getBoundingClientRect().bottom - cv.getBoundingClientRect().top - 18 : H; // the bars stand on this line
-    wide = W > 700; tall = Math.min(wide ? 330 : 170, (base - top) * .62); step = wide ? 30 : 22;
+    wide = W > 700; tall = Math.min(wide ? 250 : 130, (base - top) * .62); step = wide ? 30 : 22;
     while (bars.length < W / step + 3) bars.push(next(bars.length ? bars[bars.length - 1].c : 96));
     range(1);
   }
@@ -39,7 +39,7 @@
       g.fillRect(cx - .75, y(h), 1.5, y(l) - y(h)); g.beginPath(); if (g.roundRect) g.roundRect(cx - bw / 2, a, bw, Math.max(2, z - a), 2); else g.rect(cx - bw / 2, a, bw, Math.max(2, z - a)); g.fill();
       var v = b.v; if (i === n - 1 && !still) v *= off / step;
       var vh = Math.max(2, v * tall * grow), vw = step * .62;
-      g.globalAlpha = (wide ? .2 : .15) * (1 - .3 * mid); g.beginPath(); if (g.roundRect) g.roundRect(cx - vw / 2, base - vh, vw, vh, [4, 4, 0, 0]); else g.rect(cx - vw / 2, base - vh, vw, vh); g.fill();
+      g.globalAlpha = (wide ? .16 : .13) * (1 - .45 * mid); g.beginPath(); if (g.roundRect) g.roundRect(cx - vw / 2, base - vh, vw, vh, [4, 4, 0, 0]); else g.rect(cx - vw / 2, base - vh, vw, vh); g.fill();
     });
   }
   function tick(t) {
