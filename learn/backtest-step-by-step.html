@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backtest it, step by step explained simply | BXTrades</title>
+  <meta name="description" content="Go back to an old chart, hide the future, and trade your rules one candle at a time until you have 100 results.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BXTrades">
+  <meta property="og:title" content="Backtest it, step by step explained simply | BXTrades">
+  <meta property="og:description" content="Go back to an old chart, hide the future, and trade your rules one candle at a time until you have 100 results.">
+  <meta property="og:image" content="https://bxtrades.com/images/og-home.jpg">
+  <meta property="og:url" content="https://bxtrades.com/learn/backtest-step-by-step">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bxtrades.com/images/og-home.jpg">
+  <link rel="icon" href="/images/bx-icon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/images/bx-icon-48.png?v=2" sizes="48x48" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=42">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BXTrades">
+  <script>try{var t=localStorage.getItem("bxt-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <script>window.goatcounter={referrer:function(){var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}</script>
+  <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <link rel="canonical" href="https://bxtrades.com/learn/backtest-step-by-step">
+  <link rel="stylesheet" href="/site-extras.css?v=56">
+  <link rel="stylesheet" href="/site-fx.css?v=5">
+  <link rel="stylesheet" href="/pages.css?v=35">
+  <script src="/site-extras.js?v=86" defer></script>
+  <script src="/site-fx.js?v=5" defer></script>
+  <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Free course", "item": "https://bxtrades.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "Backtest it, step by step", "item": "https://bxtrades.com/learn/backtest-step-by-step"}]}</script>
+  <link rel="stylesheet" href="/course-fx.css?v=5">
+  <link rel="stylesheet" href="/lesson.css?v=3">
+  
+  <link rel="stylesheet" href="/finish.css?v=6">
+</head>
+<body id="top" class="subpage">
+  <!-- ===== TOP BAR (same on every page) ===== -->
+  <div class="topbar">
+    <header class="bar">
+      <a href="/" class="logo"><img src="/images/logo-bx.png" alt="" width="36" height="36">BXTrades <span>by Boris</span></a>
+      <nav class="links" aria-label="Main">
+        <a href="/" class="nav-home">Home</a>
+        <a href="/learn/" aria-current="page">Free course</a>
+        <a href="/cheatsheet">Cheat sheets</a>
+        <a href="/bullrun">Bull Run</a>
+        <a href="/calendar">News</a>
+        <a href="/tools">Tools</a>
+        <a href="https://discord.gg/6UCdDEGptX" class="nav-dc" target="_blank" rel="noopener">Discord</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Switch dark mode" title="Dark / light mode" onclick="(function(){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('bxt-theme',d)}catch(e){}document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=d==='dark'?'#161719':'#f3efe6'});window.dispatchEvent(new Event('themechange'))})()"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <button class="menu-btn" aria-label="Open menu" onclick="document.body.classList.toggle('menu-open')">Menu</button>
+    </header>
+  </div>
+
+  <main class="page lesson" style="--lv:#7d5320" data-id="backtest-step-by-step" data-total="93" data-ids="what-is-trading what-you-can-trade trading-styles what-to-expect what-you-need-to-start candlesticks how-the-market-moves trends-and-ranges support-and-resistance timeframes setting-up-your-charts pips-lots-and-spreads order-types your-first-practice-trade risk-to-reward stop-loss-placement position-sizing recovering-from-losses leverage managing-a-trade spotting-trading-scams how-to-check-a-broker what-a-trade-really-costs signals-and-gurus candlestick-patterns trend-lines-and-channels breakouts-and-fakeouts double-tops-and-head-and-shoulders triangles-and-flags fibonacci moving-averages rsi macd bollinger-bands atr-and-volatility volume-and-vwap divergence liquidity break-of-structure supply-and-demand order-blocks fair-value-gaps premium-and-discount trading-sessions confluence previous-day-high-and-low the-opening-range trend-days-and-range-days price-gaps interest-rates cpi-and-inflation the-jobs-report risk-on-risk-off trading-the-news trading-forex trading-stocks trading-indices-and-futures trading-gold trading-crypto correlation what-makes-a-setup setup-trend-pullback setup-break-and-retest setup-range-trade setup-sweep-and-reverse trading-plan losing-streaks revenge-trading fomo-and-overtrading trading-journal a-daily-routine inversion-fvg smt-divergence amd-daily-cycle top-down-analysis a-full-trade how-to-backtest thinking-in-r expectancy how-many-trades-is-enough pick-one-setup write-your-rules backtest-step-by-step log-your-trades read-your-results paper-trade-it moving-to-real-money prop-firms-vs-live how-drawdown-works daily-limits-and-consistency sizing-for-an-eval your-eval-game-plan after-you-pass">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">Backtest it, step by step</li></ol></nav>
+    <div class="l-grid">
+      <aside class="l-side"><nav class="l-toc" aria-label="In this lesson"><p>In this lesson</p><ol><li><a href="#where-to-do-it">Where to do it</a></li><li><a href="#one-trade-start-to-finish">One trade, start to finish</a></li><li><a href="#dr-h0">Your turn</a></li><li><a href="#then-do-the-next-one">Then do the next one</a></li><li><a href="#cover-different-kinds-of-market">Cover different kinds of market</a></li><li><a href="#step-by-step">Step by step</a></li><li><a href="#dr-h1">Practice</a></li><li><a href="#qz-h">Quick check</a></li></ol></nav></aside>
+      <div class="l-body">
+    <header class="cv">
+      <span class="cv-art" aria-hidden="true"><svg class="lt-g" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><rect class="g-box" x="4" y="3" width="26" height="34" rx="3"/><polyline class="g-ln g-up-ln" points="9,11 12,14 17,8"/><polyline class="g-ln g-up-ln" points="9,20 12,23 17,17"/><polyline class="g-ln g-up-ln" points="9,29 12,32 17,26"/><line x1="20" y1="12" x2="26" y2="12"/><line x1="20" y1="21" x2="26" y2="21"/><line x1="20" y1="30" x2="26" y2="30"/><polyline class="g-ln" points="37,32 43,24 48,28 61,8"/></svg></span>
+      <div class="l-hero">
+        <a class="l-lvl" href="/learn/#build-a-strategy"><svg class="lt-g" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><rect class="g-box" x="4" y="3" width="26" height="34" rx="3"/><polyline class="g-ln g-up-ln" points="9,11 12,14 17,8"/><polyline class="g-ln g-up-ln" points="9,20 12,23 17,17"/><polyline class="g-ln g-up-ln" points="9,29 12,32 17,26"/><line x1="20" y1="12" x2="26" y2="12"/><line x1="20" y1="21" x2="26" y2="21"/><line x1="20" y1="30" x2="26" y2="30"/><polyline class="g-ln" points="37,32 43,24 48,28 61,8"/></svg><span><small>Level 16</small>Build and test your own strategy</span></a>
+        <div class="l-track"><div class="cdots" aria-label="Lessons in this level"><a href="/learn/pick-one-setup" data-id="pick-one-setup" class="st" title="Pick one setup"><span class="sr-only">Lesson 81: Pick one setup</span></a><a href="/learn/write-your-rules" data-id="write-your-rules" class="st" title="Turn it into yes or no rules"><span class="sr-only">Lesson 82: Turn it into yes or no rules</span></a><a href="/learn/backtest-step-by-step" data-id="backtest-step-by-step" class="st here" title="Backtest it, step by step" aria-current="page"><span class="sr-only">Lesson 83: Backtest it, step by step</span></a><a href="/learn/log-your-trades" data-id="log-your-trades" class="st" title="Log every trade"><span class="sr-only">Lesson 84: Log every trade</span></a><a href="/learn/read-your-results" data-id="read-your-results" class="st" title="Read your results: edge or luck?"><span class="sr-only">Lesson 85: Read your results: edge or luck?</span></a><a href="/learn/paper-trade-it" data-id="paper-trade-it" class="st" title="Try it on paper first"><span class="sr-only">Lesson 86: Try it on paper first</span></a><a href="/learn/moving-to-real-money" data-id="moving-to-real-money" class="st" title="Moving to real money"><span class="sr-only">Lesson 87: Moving to real money</span></a></div><span class="l-track-n mono">3 of 7</span></div>
+      </div>
+      <p class="cv-k">Lesson 83 of 93</p>
+      <h1 class="page-title">Backtest it, step by step</h1>
+      <p class="l-idea l-lead">Go back to an old chart, hide the future, and trade your rules one candle at a time until you have 100 results.</p>
+      <ul class="cv-in" aria-label="What's in this lesson"><li>About 5 min</li><li>1 chart</li><li>2 practice questions</li></ul>
+    </header>
+    <section class="qk" aria-label="60-second version"><div class="l-acts"><button type="button" class="qk-open" aria-expanded="false"><b>60-second version</b></button></div><div class="qk-deck" hidden><div class="qk-bar"><i></i></div><div class="qk-track"><article class="qk-card" aria-label="Card 1 of 4: The idea"><p class="qk-n">1 / 4 · The idea</p><p class="qk-big">Go back to an old chart, hide the future, and trade your rules one candle at a time until you have 100 results.</p><figure class="qk-ch"><svg class="chs" viewBox="0 0 420 300" role="img" aria-label="Entry 106.2, stop 104.5, so 1R is 1.7. The 2R target is 109.6." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="300"/><g class="meta" data-x0="14.00" data-w="319.80" data-n="31" data-y0="22.00" data-h="252.00" data-lo="97.4632" data-hi="113.9546"></g>
+<line class="ln k" x1="14.0" y1="158.8" x2="333.8" y2="158.8" stroke-dasharray="7 5"/>
+<line class="ln r" x1="220.3" y1="166.5" x2="333.8" y2="166.5" stroke-dasharray="7 5"/>
+<text class="ll r" x="339.8" y="170.5">Stop</text>
+<line class="ln g" x1="220.3" y1="88.5" x2="333.8" y2="88.5" stroke-dasharray="7 5"/>
+<text class="ll g" x="339.8" y="92.5">Target 2R</text>
+<g class="up" data-i="0"><line x1="19.2" y1="231.7" x2="19.2" y2="250.0"/><rect x="16.0" y="235.2" width="6.4" height="12.8"/></g>
+<g class="up" data-i="1"><line x1="29.5" y1="218.4" x2="29.5" y2="237.4"/><rect x="26.3" y="222.1" width="6.4" height="13.2"/></g>
+<g class="up" data-i="2"><line x1="39.8" y1="205.3" x2="39.8" y2="223.2"/><rect x="36.6" y="206.9" width="6.4" height="15.2"/></g>
+<g class="up" data-i="3"><line x1="50.1" y1="195.1" x2="50.1" y2="208.7"/><rect x="46.9" y="196.5" width="6.4" height="10.4"/></g>
+<g class="up" data-i="4"><line x1="60.4" y1="179.6" x2="60.4" y2="197.2"/><rect x="57.2" y="182.8" width="6.4" height="13.7"/></g>
+<g class="up" data-i="5"><line x1="70.7" y1="169.0" x2="70.7" y2="186.8"/><rect x="67.5" y="171.1" width="6.4" height="11.7"/></g>
+<g class="dn" data-i="6"><line x1="81.1" y1="167.6" x2="81.1" y2="183.5"/><rect x="77.9" y="171.1" width="6.4" height="11.7"/></g>
+<g class="dn" data-i="7"><line x1="91.4" y1="180.6" x2="91.4" y2="199.2"/><rect x="88.2" y="182.8" width="6.4" height="12.8"/></g>
+<g class="dn" data-i="8"><line x1="101.7" y1="191.8" x2="101.7" y2="208.7"/><rect x="98.5" y="195.6" width="6.4" height="8.9"/></g>
+<g class="dn" data-i="9"><line x1="112.0" y1="201.9" x2="112.0" y2="219.7"/><rect x="108.8" y="204.5" width="6.4" height="12.4"/></g>
+<g class="up" data-i="10"><line x1="122.3" y1="194.7" x2="122.3" y2="219.3"/><rect x="119.1" y="197.6" width="6.4" height="19.3"/></g>
+<g class="up" data-i="11"><line x1="132.6" y1="179.3" x2="132.6" y2="199.0"/><rect x="129.4" y="183.4" width="6.4" height="14.2"/></g>
+<g class="up" data-i="12"><line x1="143.0" y1="163.1" x2="143.0" y2="185.8"/><rect x="139.8" y="163.6" width="6.4" height="19.7"/></g>
+<g class="up" data-i="13"><line x1="153.3" y1="142.2" x2="153.3" y2="166.4"/><rect x="150.1" y="144.7" width="6.4" height="18.9"/></g>
+<g class="up" data-i="14"><line x1="163.6" y1="126.4" x2="163.6" y2="145.3"/><rect x="160.4" y="129.8" width="6.4" height="14.9"/></g>
+<g class="dn" data-i="15"><line x1="173.9" y1="127.3" x2="173.9" y2="136.9"/><rect x="170.7" y="129.8" width="6.4" height="5.2"/></g>
+<g class="dn" data-i="16"><line x1="184.2" y1="132.5" x2="184.2" y2="141.1"/><rect x="181.0" y="135.0" width="6.4" height="5.0"/></g>
+<g class="dn" data-i="17"><line x1="194.5" y1="138.9" x2="194.5" y2="144.9"/><rect x="191.3" y="140.1" width="6.4" height="3.8"/></g>
+<g class="dn" data-i="18"><line x1="204.8" y1="143.6" x2="204.8" y2="153.5"/><rect x="201.7" y="145.1" width="6.4" height="6.1"/></g>
+<g class="dn" data-i="19"><line x1="215.2" y1="148.1" x2="215.2" y2="164.9"/><rect x="212.0" y="151.2" width="6.4" height="3.8"/></g>
+<g class="up" data-i="20"><line x1="225.5" y1="137.4" x2="225.5" y2="156.5"/><rect x="222.3" y="140.5" width="6.4" height="14.5"/></g>
+<g class="up" data-i="21"><line x1="235.8" y1="134.6" x2="235.8" y2="146.0"/><rect x="232.6" y="137.4" width="6.4" height="6.2"/></g>
+<g class="up" data-i="22"><line x1="246.1" y1="126.6" x2="246.1" y2="140.4"/><rect x="242.9" y="130.4" width="6.4" height="7.1"/></g>
+<g class="up" data-i="23"><line x1="256.4" y1="115.0" x2="256.4" y2="131.4"/><rect x="253.2" y="117.5" width="6.4" height="12.8"/></g>
+<g class="up" data-i="24"><line x1="266.7" y1="103.2" x2="266.7" y2="120.5"/><rect x="263.5" y="107.1" width="6.4" height="10.4"/></g>
+<g class="up" data-i="25"><line x1="277.1" y1="99.6" x2="277.1" y2="107.8"/><rect x="273.9" y="101.0" width="6.4" height="6.1"/></g>
+<g class="up" data-i="26"><line x1="287.4" y1="88.6" x2="287.4" y2="104.9"/><rect x="284.2" y="89.5" width="6.4" height="11.5"/></g>
+<g class="up" data-i="27"><line x1="297.7" y1="78.7" x2="297.7" y2="93.0"/><rect x="294.5" y="82.1" width="6.4" height="7.4"/></g>
+<g class="up" data-i="28"><line x1="308.0" y1="67.5" x2="308.0" y2="85.7"/><rect x="304.8" y="69.9" width="6.4" height="12.1"/></g>
+<g class="up" data-i="29"><line x1="318.3" y1="58.9" x2="318.3" y2="73.5"/><rect x="315.1" y="60.1" width="6.4" height="9.9"/></g>
+<g class="up" data-i="30"><line x1="328.6" y1="50.0" x2="328.6" y2="61.5"/><rect x="325.4" y="51.9" width="6.4" height="8.2"/></g>
+<line class="ar k" x1="225.5" y1="116.4" x2="225.5" y2="132.4"/>
+<text class="nt k" x="225.5" y="111.4" text-anchor="middle">Get in</text></svg></figure></article><article class="qk-card" aria-label="Card 2 of 4: Picture it"><p class="qk-n">2 / 4 · Picture it</p><p>It&#x27;s like doing past papers before an exam. You cover the answers, do the question, then check. Looking first teaches you nothing.</p></article><article class="qk-card" aria-label="Card 3 of 4: Remember"><p class="qk-n">3 / 4 · Remember</p><ul class="qk-pts"><li>Hide the future and go one candle at a time.</li><li>Take every setup that fits, not only the pretty ones.</li><li>Test in rising, falling and sideways months.</li></ul></article><article class="qk-card warn" aria-label="Card 4 of 4: Watch out"><p class="qk-n">4 / 4 · Watch out</p><p>Scrolling back, spotting a big move, and deciding your setup was there. You already knew the answer.</p><div class="qk-end"><a class="btn primary" href="#qz-h" data-qk="quiz">Take the 3-question check</a><button type="button" class="btn" data-qk="full">Read the full lesson</button></div></article></div><div class="qk-nav"><button type="button" class="btn qk-prev" aria-label="Previous card">←</button><button type="button" class="btn primary qk-next">Next →</button></div></div></section>
+        <section class="gs" data-c="1" data-id="backtest-step-by-step" aria-labelledby="gs-q"><p class="gs-k">Guess first</p><p class="gs-q" id="gs-q">You&#x27;re backtesting and spot a huge move further along the chart. Does your setup there count?</p><div class="gs-os"><button type="button" data-i="0">Yes</button><button type="button" data-i="1">No</button></div><p class="gs-a" role="status" data-r="No. You&#x27;ve already seen how it ends, so it isn&#x27;t a test any more.">No score. Just see what you think.</p></section>
+        <p class="l-why"><b>Why it matters.</b> 100 live trades can take the best part of a year. On old charts you can do them over a few weekends, and they don&#x27;t cost you anything.</p>
+        <div class="l-box pic"><p class="l-h">Picture it</p><p>It&#x27;s like doing past papers before an exam. You cover the answers, do the question, then check. Looking first teaches you nothing.</p></div>
+        
+        <section class="l-sec l-num" id="where-to-do-it"><h2><span class="l-no" aria-hidden="true">1</span>Where to do it</h2><p>You need a chart that can hide the future and move forward one candle at a time. <mark class="mk-l">That&#x27;s called a replay.</mark></p><div class="l-tabwrap"><table class="l-tab"><thead><tr><th>Tool</th><th>Good for</th><th>Watch out for</th></tr></thead><tbody><tr><td data-label="Tool">Replay simulator (this site)</td><td data-label="Good for">Minute charts, free, saves to your journal</td><td data-label="Watch out for">Nasdaq futures (NQ) only</td></tr><tr><td data-label="Tool">TradingView Bar Replay</td><td data-label="Good for">Almost any market</td><td data-label="Watch out for">The free plan only replays daily charts and higher. Check their plans page, as this can change</td></tr><tr><td data-label="Tool">Strategy backtester (this site)</td><td data-label="Good for">Testing common rules in seconds</td><td data-label="Watch out for">NQ only, and only the rules it has blocks for</td></tr></tbody></table></div><p>Backtesting by hand is slower than letting a computer do it, but you also practise spotting the setup. Do at least some of it by hand.</p></section><section class="l-sec l-num" id="one-trade-start-to-finish"><h2><span class="l-no" aria-hidden="true">2</span>One trade, start to finish</h2><p>Pick a date a few months back and don&#x27;t look at what happens next. Move forward candle by candle. When every rule is a yes, <mark class="mk-l">write down your entry, stop and target before you press next</mark>.</p><figure class="ch"><div class="ch-d"><svg class="chs" viewBox="0 0 640 300" role="img" aria-label="Entry 106.2, stop 104.5, so 1R is 1.7. The 2R target is 109.6." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="640" height="300"/><g class="meta" data-x0="14.00" data-w="539.80" data-n="31" data-y0="22.00" data-h="252.00" data-lo="97.4632" data-hi="113.9546"></g>
+<line class="ln k" x1="14.0" y1="158.8" x2="553.8" y2="158.8" stroke-dasharray="7 5"/>
+<line class="ln r" x1="362.3" y1="166.5" x2="553.8" y2="166.5" stroke-dasharray="7 5"/>
+<text class="ll r" x="559.8" y="170.5">Stop</text>
+<line class="ln g" x1="362.3" y1="88.5" x2="553.8" y2="88.5" stroke-dasharray="7 5"/>
+<text class="ll g" x="559.8" y="92.5">Target 2R</text>
+<g class="up" data-i="0"><line x1="22.7" y1="231.7" x2="22.7" y2="250.0"/><rect x="17.3" y="235.2" width="10.8" height="12.8"/></g>
+<g class="up" data-i="1"><line x1="40.1" y1="218.4" x2="40.1" y2="237.4"/><rect x="34.7" y="222.1" width="10.8" height="13.2"/></g>
+<g class="up" data-i="2"><line x1="57.5" y1="205.3" x2="57.5" y2="223.2"/><rect x="52.1" y="206.9" width="10.8" height="15.2"/></g>
+<g class="up" data-i="3"><line x1="74.9" y1="195.1" x2="74.9" y2="208.7"/><rect x="69.5" y="196.5" width="10.8" height="10.4"/></g>
+<g class="up" data-i="4"><line x1="92.4" y1="179.6" x2="92.4" y2="197.2"/><rect x="87.0" y="182.8" width="10.8" height="13.7"/></g>
+<g class="up" data-i="5"><line x1="109.8" y1="169.0" x2="109.8" y2="186.8"/><rect x="104.4" y="171.1" width="10.8" height="11.7"/></g>
+<g class="dn" data-i="6"><line x1="127.2" y1="167.6" x2="127.2" y2="183.5"/><rect x="121.8" y="171.1" width="10.8" height="11.7"/></g>
+<g class="dn" data-i="7"><line x1="144.6" y1="180.6" x2="144.6" y2="199.2"/><rect x="139.2" y="182.8" width="10.8" height="12.8"/></g>
+<g class="dn" data-i="8"><line x1="162.0" y1="191.8" x2="162.0" y2="208.7"/><rect x="156.6" y="195.6" width="10.8" height="8.9"/></g>
+<g class="dn" data-i="9"><line x1="179.4" y1="201.9" x2="179.4" y2="219.7"/><rect x="174.0" y="204.5" width="10.8" height="12.4"/></g>
+<g class="up" data-i="10"><line x1="196.8" y1="194.7" x2="196.8" y2="219.3"/><rect x="191.4" y="197.6" width="10.8" height="19.3"/></g>
+<g class="up" data-i="11"><line x1="214.2" y1="179.3" x2="214.2" y2="199.0"/><rect x="208.9" y="183.4" width="10.8" height="14.2"/></g>
+<g class="up" data-i="12"><line x1="231.7" y1="163.1" x2="231.7" y2="185.8"/><rect x="226.3" y="163.6" width="10.8" height="19.7"/></g>
+<g class="up" data-i="13"><line x1="249.1" y1="142.2" x2="249.1" y2="166.4"/><rect x="243.7" y="144.7" width="10.8" height="18.9"/></g>
+<g class="up" data-i="14"><line x1="266.5" y1="126.4" x2="266.5" y2="145.3"/><rect x="261.1" y="129.8" width="10.8" height="14.9"/></g>
+<g class="dn" data-i="15"><line x1="283.9" y1="127.3" x2="283.9" y2="136.9"/><rect x="278.5" y="129.8" width="10.8" height="5.2"/></g>
+<g class="dn" data-i="16"><line x1="301.3" y1="132.5" x2="301.3" y2="141.1"/><rect x="295.9" y="135.0" width="10.8" height="5.0"/></g>
+<g class="dn" data-i="17"><line x1="318.7" y1="138.9" x2="318.7" y2="144.9"/><rect x="313.3" y="140.1" width="10.8" height="3.8"/></g>
+<g class="dn" data-i="18"><line x1="336.1" y1="143.6" x2="336.1" y2="153.5"/><rect x="330.7" y="145.1" width="10.8" height="6.1"/></g>
+<g class="dn" data-i="19"><line x1="353.6" y1="148.1" x2="353.6" y2="164.9"/><rect x="348.2" y="151.2" width="10.8" height="3.8"/></g>
+<g class="up" data-i="20"><line x1="371.0" y1="137.4" x2="371.0" y2="156.5"/><rect x="365.6" y="140.5" width="10.8" height="14.5"/></g>
+<g class="up" data-i="21"><line x1="388.4" y1="134.6" x2="388.4" y2="146.0"/><rect x="383.0" y="137.4" width="10.8" height="6.2"/></g>
+<g class="up" data-i="22"><line x1="405.8" y1="126.6" x2="405.8" y2="140.4"/><rect x="400.4" y="130.4" width="10.8" height="7.1"/></g>
+<g class="up" data-i="23"><line x1="423.2" y1="115.0" x2="423.2" y2="131.4"/><rect x="417.8" y="117.5" width="10.8" height="12.8"/></g>
+<g class="up" data-i="24"><line x1="440.6" y1="103.2" x2="440.6" y2="120.5"/><rect x="435.2" y="107.1" width="10.8" height="10.4"/></g>
+<g class="up" data-i="25"><line x1="458.0" y1="99.6" x2="458.0" y2="107.8"/><rect x="452.6" y="101.0" width="10.8" height="6.1"/></g>
+<g class="up" data-i="26"><line x1="475.4" y1="88.6" x2="475.4" y2="104.9"/><rect x="470.0" y="89.5" width="10.8" height="11.5"/></g>
+<g class="up" data-i="27"><line x1="492.9" y1="78.7" x2="492.9" y2="93.0"/><rect x="487.5" y="82.1" width="10.8" height="7.4"/></g>
+<g class="up" data-i="28"><line x1="510.3" y1="67.5" x2="510.3" y2="85.7"/><rect x="504.9" y="69.9" width="10.8" height="12.1"/></g>
+<g class="up" data-i="29"><line x1="527.7" y1="58.9" x2="527.7" y2="73.5"/><rect x="522.3" y="60.1" width="10.8" height="9.9"/></g>
+<g class="up" data-i="30"><line x1="545.1" y1="50.0" x2="545.1" y2="61.5"/><rect x="539.7" y="51.9" width="10.8" height="8.2"/></g>
+<line class="ar k" x1="371.0" y1="116.4" x2="371.0" y2="132.4"/>
+<text class="nt k" x="371.0" y="111.4" text-anchor="middle">Get in</text></svg></div><div class="ch-m" aria-hidden="true"><svg class="chs" viewBox="0 0 420 300" role="img" aria-label="Entry 106.2, stop 104.5, so 1R is 1.7. The 2R target is 109.6." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="300"/><g class="meta" data-x0="14.00" data-w="319.80" data-n="31" data-y0="22.00" data-h="252.00" data-lo="97.4632" data-hi="113.9546"></g>
+<line class="ln k" x1="14.0" y1="158.8" x2="333.8" y2="158.8" stroke-dasharray="7 5"/>
+<line class="ln r" x1="220.3" y1="166.5" x2="333.8" y2="166.5" stroke-dasharray="7 5"/>
+<text class="ll r" x="339.8" y="170.5">Stop</text>
+<line class="ln g" x1="220.3" y1="88.5" x2="333.8" y2="88.5" stroke-dasharray="7 5"/>
+<text class="ll g" x="339.8" y="92.5">Target 2R</text>
+<g class="up" data-i="0"><line x1="19.2" y1="231.7" x2="19.2" y2="250.0"/><rect x="16.0" y="235.2" width="6.4" height="12.8"/></g>
+<g class="up" data-i="1"><line x1="29.5" y1="218.4" x2="29.5" y2="237.4"/><rect x="26.3" y="222.1" width="6.4" height="13.2"/></g>
+<g class="up" data-i="2"><line x1="39.8" y1="205.3" x2="39.8" y2="223.2"/><rect x="36.6" y="206.9" width="6.4" height="15.2"/></g>
+<g class="up" data-i="3"><line x1="50.1" y1="195.1" x2="50.1" y2="208.7"/><rect x="46.9" y="196.5" width="6.4" height="10.4"/></g>
+<g class="up" data-i="4"><line x1="60.4" y1="179.6" x2="60.4" y2="197.2"/><rect x="57.2" y="182.8" width="6.4" height="13.7"/></g>
+<g class="up" data-i="5"><line x1="70.7" y1="169.0" x2="70.7" y2="186.8"/><rect x="67.5" y="171.1" width="6.4" height="11.7"/></g>
+<g class="dn" data-i="6"><line x1="81.1" y1="167.6" x2="81.1" y2="183.5"/><rect x="77.9" y="171.1" width="6.4" height="11.7"/></g>
+<g class="dn" data-i="7"><line x1="91.4" y1="180.6" x2="91.4" y2="199.2"/><rect x="88.2" y="182.8" width="6.4" height="12.8"/></g>
+<g class="dn" data-i="8"><line x1="101.7" y1="191.8" x2="101.7" y2="208.7"/><rect x="98.5" y="195.6" width="6.4" height="8.9"/></g>
+<g class="dn" data-i="9"><line x1="112.0" y1="201.9" x2="112.0" y2="219.7"/><rect x="108.8" y="204.5" width="6.4" height="12.4"/></g>
+<g class="up" data-i="10"><line x1="122.3" y1="194.7" x2="122.3" y2="219.3"/><rect x="119.1" y="197.6" width="6.4" height="19.3"/></g>
+<g class="up" data-i="11"><line x1="132.6" y1="179.3" x2="132.6" y2="199.0"/><rect x="129.4" y="183.4" width="6.4" height="14.2"/></g>
+<g class="up" data-i="12"><line x1="143.0" y1="163.1" x2="143.0" y2="185.8"/><rect x="139.8" y="163.6" width="6.4" height="19.7"/></g>
+<g class="up" data-i="13"><line x1="153.3" y1="142.2" x2="153.3" y2="166.4"/><rect x="150.1" y="144.7" width="6.4" height="18.9"/></g>
+<g class="up" data-i="14"><line x1="163.6" y1="126.4" x2="163.6" y2="145.3"/><rect x="160.4" y="129.8" width="6.4" height="14.9"/></g>
+<g class="dn" data-i="15"><line x1="173.9" y1="127.3" x2="173.9" y2="136.9"/><rect x="170.7" y="129.8" width="6.4" height="5.2"/></g>
+<g class="dn" data-i="16"><line x1="184.2" y1="132.5" x2="184.2" y2="141.1"/><rect x="181.0" y="135.0" width="6.4" height="5.0"/></g>
+<g class="dn" data-i="17"><line x1="194.5" y1="138.9" x2="194.5" y2="144.9"/><rect x="191.3" y="140.1" width="6.4" height="3.8"/></g>
+<g class="dn" data-i="18"><line x1="204.8" y1="143.6" x2="204.8" y2="153.5"/><rect x="201.7" y="145.1" width="6.4" height="6.1"/></g>
+<g class="dn" data-i="19"><line x1="215.2" y1="148.1" x2="215.2" y2="164.9"/><rect x="212.0" y="151.2" width="6.4" height="3.8"/></g>
+<g class="up" data-i="20"><line x1="225.5" y1="137.4" x2="225.5" y2="156.5"/><rect x="222.3" y="140.5" width="6.4" height="14.5"/></g>
+<g class="up" data-i="21"><line x1="235.8" y1="134.6" x2="235.8" y2="146.0"/><rect x="232.6" y="137.4" width="6.4" height="6.2"/></g>
+<g class="up" data-i="22"><line x1="246.1" y1="126.6" x2="246.1" y2="140.4"/><rect x="242.9" y="130.4" width="6.4" height="7.1"/></g>
+<g class="up" data-i="23"><line x1="256.4" y1="115.0" x2="256.4" y2="131.4"/><rect x="253.2" y="117.5" width="6.4" height="12.8"/></g>
+<g class="up" data-i="24"><line x1="266.7" y1="103.2" x2="266.7" y2="120.5"/><rect x="263.5" y="107.1" width="6.4" height="10.4"/></g>
+<g class="up" data-i="25"><line x1="277.1" y1="99.6" x2="277.1" y2="107.8"/><rect x="273.9" y="101.0" width="6.4" height="6.1"/></g>
+<g class="up" data-i="26"><line x1="287.4" y1="88.6" x2="287.4" y2="104.9"/><rect x="284.2" y="89.5" width="6.4" height="11.5"/></g>
+<g class="up" data-i="27"><line x1="297.7" y1="78.7" x2="297.7" y2="93.0"/><rect x="294.5" y="82.1" width="6.4" height="7.4"/></g>
+<g class="up" data-i="28"><line x1="308.0" y1="67.5" x2="308.0" y2="85.7"/><rect x="304.8" y="69.9" width="6.4" height="12.1"/></g>
+<g class="up" data-i="29"><line x1="318.3" y1="58.9" x2="318.3" y2="73.5"/><rect x="315.1" y="60.1" width="6.4" height="9.9"/></g>
+<g class="up" data-i="30"><line x1="328.6" y1="50.0" x2="328.6" y2="61.5"/><rect x="325.4" y="51.9" width="6.4" height="8.2"/></g>
+<line class="ar k" x1="225.5" y1="116.4" x2="225.5" y2="132.4"/>
+<text class="nt k" x="225.5" y="111.4" text-anchor="middle">Get in</text></svg></div><figcaption>Entry 106.2, stop 104.5, so 1R is 1.7. The 2R target is 109.6.</figcaption></figure></section><section class="dr" data-type="candle" data-ans="20" aria-labelledby="dr-h0">
+      <h2 id="dr-h0">Your turn <span class="dr-n">1 of 2</span></h2>
+      <p class="dr-task">Maya&#x27;s rules: a close above the line, a touch of the line, then a green candle that closes above it. Tap the candle where she gets in.</p>
+      <p class="dr-how muted">Tap or click a candle on the chart.</p>
+      <figure class="ch dr-ch"><div class="ch-d"><svg class="chs" viewBox="0 0 640 300" role="img" aria-label="Maya&#x27;s rules: a close above the line, a touch of the line, then a green candle that closes above it. Tap the candle where she gets in." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="640" height="300"/><g class="meta" data-x0="14.00" data-w="485.20" data-n="31" data-y0="22.00" data-h="252.00" data-lo="97.4632" data-hi="113.9546"></g>
+<line class="ln k" x1="14.0" y1="158.8" x2="499.2" y2="158.8" stroke-dasharray="7 5"/>
+<text class="ll k" x="505.2" y="162.8">Yesterday&#x27;s high</text>
+<g class="up" data-i="0"><line x1="21.8" y1="231.7" x2="21.8" y2="250.0"/><rect x="17.0" y="235.2" width="9.7" height="12.8"/></g>
+<g class="up" data-i="1"><line x1="37.5" y1="218.4" x2="37.5" y2="237.4"/><rect x="32.6" y="222.1" width="9.7" height="13.2"/></g>
+<g class="up" data-i="2"><line x1="53.1" y1="205.3" x2="53.1" y2="223.2"/><rect x="48.3" y="206.9" width="9.7" height="15.2"/></g>
+<g class="up" data-i="3"><line x1="68.8" y1="195.1" x2="68.8" y2="208.7"/><rect x="63.9" y="196.5" width="9.7" height="10.4"/></g>
+<g class="up" data-i="4"><line x1="84.4" y1="179.6" x2="84.4" y2="197.2"/><rect x="79.6" y="182.8" width="9.7" height="13.7"/></g>
+<g class="up" data-i="5"><line x1="100.1" y1="169.0" x2="100.1" y2="186.8"/><rect x="95.2" y="171.1" width="9.7" height="11.7"/></g>
+<g class="dn" data-i="6"><line x1="115.7" y1="167.6" x2="115.7" y2="183.5"/><rect x="110.9" y="171.1" width="9.7" height="11.7"/></g>
+<g class="dn" data-i="7"><line x1="131.4" y1="180.6" x2="131.4" y2="199.2"/><rect x="126.5" y="182.8" width="9.7" height="12.8"/></g>
+<g class="dn" data-i="8"><line x1="147.0" y1="191.8" x2="147.0" y2="208.7"/><rect x="142.2" y="195.6" width="9.7" height="8.9"/></g>
+<g class="dn" data-i="9"><line x1="162.7" y1="201.9" x2="162.7" y2="219.7"/><rect x="157.8" y="204.5" width="9.7" height="12.4"/></g>
+<g class="up" data-i="10"><line x1="178.3" y1="194.7" x2="178.3" y2="219.3"/><rect x="173.5" y="197.6" width="9.7" height="19.3"/></g>
+<g class="up" data-i="11"><line x1="194.0" y1="179.3" x2="194.0" y2="199.0"/><rect x="189.1" y="183.4" width="9.7" height="14.2"/></g>
+<g class="up" data-i="12"><line x1="209.6" y1="163.1" x2="209.6" y2="185.8"/><rect x="204.8" y="163.6" width="9.7" height="19.7"/></g>
+<g class="up" data-i="13"><line x1="225.3" y1="142.2" x2="225.3" y2="166.4"/><rect x="220.4" y="144.7" width="9.7" height="18.9"/></g>
+<g class="up" data-i="14"><line x1="240.9" y1="126.4" x2="240.9" y2="145.3"/><rect x="236.1" y="129.8" width="9.7" height="14.9"/></g>
+<g class="dn" data-i="15"><line x1="256.6" y1="127.3" x2="256.6" y2="136.9"/><rect x="251.7" y="129.8" width="9.7" height="5.2"/></g>
+<g class="dn" data-i="16"><line x1="272.3" y1="132.5" x2="272.3" y2="141.1"/><rect x="267.4" y="135.0" width="9.7" height="5.0"/></g>
+<g class="dn" data-i="17"><line x1="287.9" y1="138.9" x2="287.9" y2="144.9"/><rect x="283.1" y="140.1" width="9.7" height="3.8"/></g>
+<g class="dn" data-i="18"><line x1="303.6" y1="143.6" x2="303.6" y2="153.5"/><rect x="298.7" y="145.1" width="9.7" height="6.1"/></g>
+<g class="dn" data-i="19"><line x1="319.2" y1="148.1" x2="319.2" y2="164.9"/><rect x="314.4" y="151.2" width="9.7" height="3.8"/></g>
+<g class="up" data-i="20"><line x1="334.9" y1="137.4" x2="334.9" y2="156.5"/><rect x="330.0" y="140.5" width="9.7" height="14.5"/></g>
+<g class="up" data-i="21"><line x1="350.5" y1="134.6" x2="350.5" y2="146.0"/><rect x="345.7" y="137.4" width="9.7" height="6.2"/></g>
+<g class="up" data-i="22"><line x1="366.2" y1="126.6" x2="366.2" y2="140.4"/><rect x="361.3" y="130.4" width="9.7" height="7.1"/></g>
+<g class="up" data-i="23"><line x1="381.8" y1="115.0" x2="381.8" y2="131.4"/><rect x="377.0" y="117.5" width="9.7" height="12.8"/></g>
+<g class="up" data-i="24"><line x1="397.5" y1="103.2" x2="397.5" y2="120.5"/><rect x="392.6" y="107.1" width="9.7" height="10.4"/></g>
+<g class="up" data-i="25"><line x1="413.1" y1="99.6" x2="413.1" y2="107.8"/><rect x="408.3" y="101.0" width="9.7" height="6.1"/></g>
+<g class="up" data-i="26"><line x1="428.8" y1="88.6" x2="428.8" y2="104.9"/><rect x="423.9" y="89.5" width="9.7" height="11.5"/></g>
+<g class="up" data-i="27"><line x1="444.4" y1="78.7" x2="444.4" y2="93.0"/><rect x="439.6" y="82.1" width="9.7" height="7.4"/></g>
+<g class="up" data-i="28"><line x1="460.1" y1="67.5" x2="460.1" y2="85.7"/><rect x="455.2" y="69.9" width="9.7" height="12.1"/></g>
+<g class="up" data-i="29"><line x1="475.7" y1="58.9" x2="475.7" y2="73.5"/><rect x="470.9" y="60.1" width="9.7" height="9.9"/></g>
+<g class="up" data-i="30"><line x1="491.4" y1="50.0" x2="491.4" y2="61.5"/><rect x="486.5" y="51.9" width="9.7" height="8.2"/></g></svg></div><div class="ch-m"><svg class="chs" viewBox="0 0 420 300" role="img" aria-label="Maya&#x27;s rules: a close above the line, a touch of the line, then a green candle that closes above it. Tap the candle where she gets in." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="300"/><g class="meta" data-x0="14.00" data-w="265.20" data-n="31" data-y0="22.00" data-h="252.00" data-lo="97.4632" data-hi="113.9546"></g>
+<line class="ln k" x1="14.0" y1="158.8" x2="279.2" y2="158.8" stroke-dasharray="7 5"/>
+<text class="ll k" x="285.2" y="162.8">Yesterday&#x27;s high</text>
+<g class="up" data-i="0"><line x1="18.3" y1="231.7" x2="18.3" y2="250.0"/><rect x="15.6" y="235.2" width="5.3" height="12.8"/></g>
+<g class="up" data-i="1"><line x1="26.8" y1="218.4" x2="26.8" y2="237.4"/><rect x="24.2" y="222.1" width="5.3" height="13.2"/></g>
+<g class="up" data-i="2"><line x1="35.4" y1="205.3" x2="35.4" y2="223.2"/><rect x="32.7" y="206.9" width="5.3" height="15.2"/></g>
+<g class="up" data-i="3"><line x1="43.9" y1="195.1" x2="43.9" y2="208.7"/><rect x="41.3" y="196.5" width="5.3" height="10.4"/></g>
+<g class="up" data-i="4"><line x1="52.5" y1="179.6" x2="52.5" y2="197.2"/><rect x="49.8" y="182.8" width="5.3" height="13.7"/></g>
+<g class="up" data-i="5"><line x1="61.1" y1="169.0" x2="61.1" y2="186.8"/><rect x="58.4" y="171.1" width="5.3" height="11.7"/></g>
+<g class="dn" data-i="6"><line x1="69.6" y1="167.6" x2="69.6" y2="183.5"/><rect x="67.0" y="171.1" width="5.3" height="11.7"/></g>
+<g class="dn" data-i="7"><line x1="78.2" y1="180.6" x2="78.2" y2="199.2"/><rect x="75.5" y="182.8" width="5.3" height="12.8"/></g>
+<g class="dn" data-i="8"><line x1="86.7" y1="191.8" x2="86.7" y2="208.7"/><rect x="84.1" y="195.6" width="5.3" height="8.9"/></g>
+<g class="dn" data-i="9"><line x1="95.3" y1="201.9" x2="95.3" y2="219.7"/><rect x="92.6" y="204.5" width="5.3" height="12.4"/></g>
+<g class="up" data-i="10"><line x1="103.8" y1="194.7" x2="103.8" y2="219.3"/><rect x="101.2" y="197.6" width="5.3" height="19.3"/></g>
+<g class="up" data-i="11"><line x1="112.4" y1="179.3" x2="112.4" y2="199.0"/><rect x="109.7" y="183.4" width="5.3" height="14.2"/></g>
+<g class="up" data-i="12"><line x1="120.9" y1="163.1" x2="120.9" y2="185.8"/><rect x="118.3" y="163.6" width="5.3" height="19.7"/></g>
+<g class="up" data-i="13"><line x1="129.5" y1="142.2" x2="129.5" y2="166.4"/><rect x="126.8" y="144.7" width="5.3" height="18.9"/></g>
+<g class="up" data-i="14"><line x1="138.0" y1="126.4" x2="138.0" y2="145.3"/><rect x="135.4" y="129.8" width="5.3" height="14.9"/></g>
+<g class="dn" data-i="15"><line x1="146.6" y1="127.3" x2="146.6" y2="136.9"/><rect x="143.9" y="129.8" width="5.3" height="5.2"/></g>
+<g class="dn" data-i="16"><line x1="155.2" y1="132.5" x2="155.2" y2="141.1"/><rect x="152.5" y="135.0" width="5.3" height="5.0"/></g>
+<g class="dn" data-i="17"><line x1="163.7" y1="138.9" x2="163.7" y2="144.9"/><rect x="161.1" y="140.1" width="5.3" height="3.8"/></g>
+<g class="dn" data-i="18"><line x1="172.3" y1="143.6" x2="172.3" y2="153.5"/><rect x="169.6" y="145.1" width="5.3" height="6.1"/></g>
+<g class="dn" data-i="19"><line x1="180.8" y1="148.1" x2="180.8" y2="164.9"/><rect x="178.2" y="151.2" width="5.3" height="3.8"/></g>
+<g class="up" data-i="20"><line x1="189.4" y1="137.4" x2="189.4" y2="156.5"/><rect x="186.7" y="140.5" width="5.3" height="14.5"/></g>
+<g class="up" data-i="21"><line x1="197.9" y1="134.6" x2="197.9" y2="146.0"/><rect x="195.3" y="137.4" width="5.3" height="6.2"/></g>
+<g class="up" data-i="22"><line x1="206.5" y1="126.6" x2="206.5" y2="140.4"/><rect x="203.8" y="130.4" width="5.3" height="7.1"/></g>
+<g class="up" data-i="23"><line x1="215.0" y1="115.0" x2="215.0" y2="131.4"/><rect x="212.4" y="117.5" width="5.3" height="12.8"/></g>
+<g class="up" data-i="24"><line x1="223.6" y1="103.2" x2="223.6" y2="120.5"/><rect x="220.9" y="107.1" width="5.3" height="10.4"/></g>
+<g class="up" data-i="25"><line x1="232.1" y1="99.6" x2="232.1" y2="107.8"/><rect x="229.5" y="101.0" width="5.3" height="6.1"/></g>
+<g class="up" data-i="26"><line x1="240.7" y1="88.6" x2="240.7" y2="104.9"/><rect x="238.1" y="89.5" width="5.3" height="11.5"/></g>
+<g class="up" data-i="27"><line x1="249.3" y1="78.7" x2="249.3" y2="93.0"/><rect x="246.6" y="82.1" width="5.3" height="7.4"/></g>
+<g class="up" data-i="28"><line x1="257.8" y1="67.5" x2="257.8" y2="85.7"/><rect x="255.2" y="69.9" width="5.3" height="12.1"/></g>
+<g class="up" data-i="29"><line x1="266.4" y1="58.9" x2="266.4" y2="73.5"/><rect x="263.7" y="60.1" width="5.3" height="9.9"/></g>
+<g class="up" data-i="30"><line x1="274.9" y1="50.0" x2="274.9" y2="61.5"/><rect x="272.3" y="51.9" width="5.3" height="8.2"/></g></svg></div></figure>
+      <p class="dr-f" role="status"></p>
+      <div class="dr-ex" hidden><p>Price closed above, came back to touch the line, then this green candle closed above it. Every rule is a yes.</p></div>
+      <div class="dr-hint" hidden>Find the candle that dips back to the line first. Her entry is the green one after it.</div>
+      <button type="button" class="dr-show" hidden>Show me the answer</button>
+    </section><section class="l-sec l-num" id="then-do-the-next-one"><h2><span class="l-no" aria-hidden="true">3</span>Then do the next one</h2><p>Carry on from where that trade ended. Don&#x27;t jump to the days you remember as good ones. Take every setup that fits your rules, including the ugly ones, and <mark class="mk-l">skip nothing</mark>.</p><p>If you see that a rule isn&#x27;t clear, write it down and keep going with your best reading of it. Fix it at the end, then start a new count.</p></section><section class="l-sec l-num" id="cover-different-kinds-of-market"><h2><span class="l-no" aria-hidden="true">4</span>Cover different kinds of market</h2><p>Fifty trades from one strong <b class="w-up">uptrend</b> only tell you how you do in an uptrend. <mark class="mk-l">Use at least three separate months</mark>: one rising, one falling, one sideways.</p></section>
+        <section class="l-sec" id="step-by-step"><h2>Step by step</h2><ol class="l-steps"><li>Open a replay and pick a date a few months back.</li><li>Move one candle at a time until every rule is a yes.</li><li>Write down entry, stop and target, then play it forward.</li><li>Log the result in R and carry on from there.</li><li>Stop at 100 trades, or at 50 for a first look.</li></ol></section>
+        
+        <div class="l-box warn"><p class="l-h">Watch out</p><p>Scrolling back, spotting a big move, and deciding your setup was there. You already knew the answer.</p></div>
+        <section class="l-sec l-kw" id="key-words"><h2>Key words</h2><p class="l-kw-h">Say what each one means in your head, then tap to check.</p><div class="l-cards"><details class="fc"><summary>Replay</summary><p>A chart that hides the future and moves forward when you tell it to.</p></details><details class="fc"><summary>Hindsight bias</summary><p>Thinking something was obvious because you already know how it ended.</p></details></div></section>
+        <div class="l-recap"><p class="l-h">Remember</p><ul><li>Hide the future and go one candle at a time.</li><li>Take every setup that fits, not only the pretty ones.</li><li>Test in rising, falling and sideways months.</li></ul></div>
+        <div class="l-more"><a class="l-try" href="/replay">Start your first replay trades →</a><a class="lv-pdf l-pdf" href="/pdf/bxtrades-level-16-build-a-strategy.pdf" download data-goatcounter-click="pdf-level-16"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download Level 16 as a PDF<small>287 KB · read offline or print</small></a></div>
+    <section class="dr dr-more" data-type="choice" data-ans="0" aria-labelledby="dr-h1">
+      <h2 id="dr-h1">Practice <span class="dr-n">2 of 2</span></h2>
+      <p class="dr-task">Your replay trade is losing and you notice your stop was &quot;a bit tight&quot;. What do you log?</p>
+      <p class="dr-how muted">Pick an answer.</p>
+      <div class="dr-os"><button type="button" class="qz-o" data-i="0">The loss, as planned</button><button type="button" class="qz-o" data-i="1">A win with the wider stop</button><button type="button" class="qz-o" data-i="2">Nothing, it wasn&#x27;t a fair test</button></div>
+      <p class="dr-f" role="status"></p>
+      <div class="dr-ex" hidden><p>You&#x27;d have lost live, so it&#x27;s a loss. If you think wider stops are better, test that as a new set of rules.</p></div>
+      <div class="dr-hint" hidden>What would have happened live?</div>
+      <button type="button" class="dr-show" hidden>Show me the answer</button>
+    </section>
+    <section class="qz" aria-labelledby="qz-h">
+      <h2 id="qz-h">Quick check</h2>
+      <p class="muted">Get all three right and the lesson is ticked off.</p>
+      <ol class="qz-list"><li class="qz-q" data-c="1"><p class="qz-t">1. When do you write down your stop and target in a backtest?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">At the end of the month</button><button type="button" class="qz-o" data-i="1">Before you move to the next candle</button><button type="button" class="qz-o" data-i="2">After you see the result</button></div><p class="qz-f" role="status"></p></li><li class="qz-q" data-c="0"><p class="qz-t">2. You find an ugly setup that fits every rule. What do you do?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">Take it</button><button type="button" class="qz-o" data-i="1">Skip it</button><button type="button" class="qz-o" data-i="2">Take it only if it wins</button></div><p class="qz-f" role="status"></p></li><li class="qz-q" data-c="2"><p class="qz-t">3. Why use three different months?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">Because replays only last a month</button><button type="button" class="qz-o" data-i="1">To make the results look better</button><button type="button" class="qz-o" data-i="2">To see how your rules do in different markets</button></div><p class="qz-f" role="status"></p></li></ol>
+      <p class="qz-done" role="status" hidden>✓ Lesson done. Nice one.</p>
+      <button type="button" class="qz-again" hidden>Try again</button>
+    </section>
+    <nav class="l-nav" aria-label="Lessons"><a class="l-prev" href="/learn/write-your-rules">← <span>Turn it into yes or no rules</span></a><a class="l-next btn primary" href="/learn/log-your-trades"><span class="l-next-k">Up next · Lesson 84</span><b>Log every trade</b><svg class="lt-g" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><rect class="g-box" x="4" y="3" width="26" height="34" rx="3"/><polyline class="g-ln g-up-ln" points="9,11 12,14 17,8"/><polyline class="g-ln g-up-ln" points="9,20 12,23 17,17"/><polyline class="g-ln g-up-ln" points="9,29 12,32 17,26"/><line x1="20" y1="12" x2="26" y2="12"/><line x1="20" y1="21" x2="26" y2="21"/><line x1="20" y1="30" x2="26" y2="30"/><polyline class="g-ln" points="37,32 43,24 48,28 61,8"/></svg><span class="l-next-go" aria-hidden="true">→</span></a></nav>
+    <div class="l-after">
+    <div class="hp" data-hp="backtest-step-by-step"><b>Was this lesson helpful?</b><div class="hp-btns"><button type="button" data-hp-v="yes" aria-pressed="false">👍 Yes</button><button type="button" data-hp-v="no" aria-pressed="false">👎 Not really</button></div><p class="hp-msg" role="status"></p></div>
+    <section class="ask" aria-labelledby="ask-h">
+      <h2 id="ask-h">Stuck on something?</h2>
+      <p>Ask in <b>❓ questions</b> on my free Discord. No question is too basic. Someone in the server, often me, will help.</p>
+      <div class="ask-go">
+        <a class="btn primary" href="https://discord.com/channels/1565385965348847718/1565393456099229776" target="_blank" rel="noopener" data-ask="Lesson 83: Backtest it, step by step" data-goatcounter-click="ask-backtest-step-by-step">Ask about this lesson ↗</a>
+        <a class="ask-join" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener" data-goatcounter-click="ask-join-backtest-step-by-step">Not in the server yet? Join free first</a>
+      </div>
+      <p class="ask-tip small">Tip: we copy "<span>Lesson 83: Backtest it, step by step</span>" for you, so you can paste it as your post title. Pick the <b>Beginner</b> tag.</p>
+    </section>
+    <div data-nl="lesson"></div>
+    </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-ft">
+    <nav class="ft-dir" aria-label="Site map">
+      <div><h2>Plan a trade</h2><ul>
+        <li><a href="/plan">Trading plan builder</a></li><li><a href="/risk">Risk calculator</a></li><li><a href="/today">Today</a></li><li><a href="/calendar">News calendar</a></li><li><a href="/sessions">Session clock</a></li></ul></div>
+      <div><h2>Practise and review</h2><ul>
+        <li><a href="/replay">Replay simulator</a></li><li><a href="/backtester">Strategy backtester</a></li><li><a href="/bullrun">Bull Run</a></li><li><a href="/playground">Playgrounds</a></li><li><a href="/journal">Trade journal</a></li><li><a href="/templates">Free templates</a></li><li><a href="/backtests">Backtests</a></li></ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="/learn/">Free course</a></li><li><a href="/progress">My progress</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/cheatsheet">Cheat sheets</a></li><li><a href="/videos">Videos</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
+      <div><h2>Prop firms and more</h2><ul>
+        <li><a href="/prop-firms">Prop firm comparison</a></li><li><a href="/tracker">Eval tracker</a></li><li><a href="/prop-calculator">Prop calculator</a></li><li><a href="/simulator">Pass simulator</a></li><li><a href="/#deal">TradersScale 40% off</a></li>
+        <li><a href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">Discord</a></li><li><a href="https://www.tiktok.com/@bxtrades_" target="_blank" rel="noopener">TikTok</a></li><li><a href="/about">About BX</a></li><li><a href="/vote">Vote on what's next</a></li><li><a href="/media">Media kit</a></li></ul></div>
+    </nav>
+    <div class="ft-foot">
+      <p><strong>Not a broker.</strong> BXTrades is my personal education site. I'm not a broker or investment firm, I never manage anyone's money, and I'll never DM you asking you to invest.</p>
+      <p><strong>Disclaimer:</strong> Everything here is for education and entertainment, not financial advice. I'm not a financial adviser. Results shown are from a paper (simulated) account or backtests. Trading carries a high risk of loss and isn't suitable for everyone. Past performance doesn't guarantee future results.</p>
+      <p>Brand deals or questions: <a href="mailto:bxtrades1@gmail.com">bxtrades1@gmail.com</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+      <p class="mono">© <span id="year">2026</span> BXTrades · <span id="updated"></span></p>
+    </div>
+  </footer>
+
+  <script src="/script.js?v=37"></script>
+  <script src="/learn.js?v=17"></script><script src="/course-fx.js?v=5"></script><script src="/chart-play.js?v=2"></script><script src="/nl.js?v=5" defer></script>
+</body>
+</html>

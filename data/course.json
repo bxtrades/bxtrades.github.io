@@ -27190,7 +27190,7 @@
   {
    "id": "your-numbers",
    "title": "Know your numbers",
-   "blurb": "Work out if your trading makes money, and when to go bigger.",
+   "blurb": "Work out if your trading really makes money.",
    "lessons": [
     {
      "id": "thinking-in-r",
@@ -27757,6 +27757,2374 @@
      "try": [
       "/replay",
       "Build up your 100 trades faster in the replay simulator"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "build-a-strategy",
+   "title": "Build and test your own strategy",
+   "blurb": "Pick one setup, write the rules, test it, then try it on paper.",
+   "lessons": [
+    {
+     "id": "pick-one-setup",
+     "title": "Pick one setup",
+     "idea": "Choose one setup and leave the rest alone until you've tested it. You can't tell what works if you keep swapping.",
+     "picture": "It's like learning one song on the guitar. Play the same one every day and you get good. Start a new one every day and you can't play any.",
+     "why": "Most people don't fail because their setup is bad. They swap after five losses, so they never find out whether it was.",
+     "sections": [
+      {
+       "h": "Why only one",
+       "p": [
+        "Say you trade sweeps on Monday, order blocks on Tuesday and breakouts on Wednesday, and you lose money. Which one was the problem? You can't know. You've got a few trades of each, and that's too few to tell you anything.",
+        "With one setup, every trade adds to the same pile. After a while the pile can answer the question."
+       ]
+      },
+      {
+       "h": "Three questions to choose it",
+       "p": [
+        "Any setup from Level 12 is fine to start with. What matters is that it fits your day and your eyes."
+       ],
+       "table": {
+        "head": [
+         "Ask yourself",
+         "A good answer"
+        ],
+        "rows": [
+         [
+          "Can I spot it quickly?",
+          "Yes, I can find 10 old examples in 15 minutes"
+         ],
+         [
+          "Does it happen when I'm free?",
+          "Yes, in the two hours after school or work"
+         ],
+         [
+          "Does it happen often enough?",
+          "Yes, a few times a week"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "How often matters more than you'd think",
+       "p": [
+        "You need about 100 trades before the results mean much. A setup that shows up once a week takes nearly two years to test live. Three a week takes about eight months."
+       ],
+       "chart": {
+        "type": "bars",
+        "h": 270,
+        "title": "Weeks to collect 100 trades",
+        "bars": [
+         [
+          "1 a week",
+          100,
+          "r"
+         ],
+         [
+          "3 a week",
+          33,
+          "ink"
+         ],
+         [
+          "5 a week",
+          20,
+          "g"
+         ]
+        ]
+       },
+       "cap": "Old charts are much faster: in a replay you can get through a week of candles in minutes.",
+       "after": "That's why the next lessons use old charts first."
+      },
+      {
+       "h": "What about sweeps, order blocks and structure together?",
+       "p": [
+        "They can all be part of one setup, as long as each has one job. For example: a sweep is what you wait for, a break of structure is what gets you in, and the order block is where the stop goes. If two of them do the same job, drop one."
+       ]
+      }
+     ],
+     "steps": [
+      "List the setups you already half know.",
+      "Cross out any that don't happen when you're free.",
+      "Find 10 old examples of each one that's left.",
+      "Keep the one you spotted fastest. Put the others away until you've tested it."
+     ],
+     "mistake": "Adding a new idea after every loss. You end up with six rules and no idea which one helps.",
+     "words": [
+      [
+       "Setup",
+       "A trade you can describe before it happens."
+      ],
+      [
+       "Sample",
+       "The pile of trades you use to judge a setup."
+      ]
+     ],
+     "points": [
+      "One setup at a time.",
+      "It has to fit your free hours and be easy to spot.",
+      "If you mix ideas, give each one a single job."
+     ],
+     "quiz": [
+      {
+       "q": "Why test one setup at a time?",
+       "a": [
+        "So you know what caused the result",
+        "Because more setups cost more",
+        "Because brokers only allow one"
+       ],
+       "c": 0
+      },
+      {
+       "q": "A setup appears once a week. How long to collect 100 trades live?",
+       "a": [
+        "Nearly two years",
+        "About a month",
+        "About ten weeks"
+       ],
+       "c": 0
+      },
+      {
+       "q": "You use a sweep and an order block together. What should each one have?",
+       "a": [
+        "Its own job",
+        "The same job",
+        "Its own account"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "You're at college until 4pm UK time. Which setup fits you best?",
+      "options": [
+       "One that happens at the London open, 8am",
+       "One that happens in the last hours of New York, 6pm to 9pm",
+       "One that needs you to watch all day"
+      ],
+      "answer": 1,
+      "hint": "When are you actually free?",
+      "explain": "A setup only works if you're there for it. New York is open until 9pm UK time, so the evening fits."
+     },
+     "drills": [
+      {
+       "type": "choice",
+       "task": "You've lost four in a row with your setup. You've taken 12 trades in total. What now?",
+       "options": [
+        "Swap to a new setup",
+        "Keep going, 12 trades is too few",
+        "Double your size to win it back"
+       ],
+       "answer": 1,
+       "hint": "How many trades do you need before the results mean something?",
+       "explain": "Four losses in a row is normal, even for a setup that works. At 12 trades you don't know anything yet."
+      }
+     ],
+     "try": [
+      "/plan",
+      "Write your one setup into the trading plan builder"
+     ]
+    },
+    {
+     "id": "write-your-rules",
+     "title": "Turn it into yes or no rules",
+     "idea": "A rule is only a rule if two people looking at the same chart would give the same answer: yes or no.",
+     "picture": "Think of a recipe. \"Cook until done\" is a guess. \"Bake at 180 for 25 minutes\" gives everyone the same cake.",
+     "why": "If your rules are vague, you'll see the setup when you feel like trading and miss it when you don't. Then your test tells you about your mood, not your strategy.",
+     "sections": [
+      {
+       "h": "From vague to clear",
+       "p": [
+        "Take each thing you look for and ask: could a friend check this without asking me anything? If not, add a number, a time or a candle close."
+       ],
+       "table": {
+        "head": [
+         "Vague",
+         "Clear"
+        ],
+        "rows": [
+         [
+          "Price breaks out strongly",
+          "A 5-minute candle closes above yesterday's high"
+         ],
+         [
+          "It comes back a bit",
+          "Price touches that level again within 12 candles"
+         ],
+         [
+          "It looks like it's holding",
+          "A green 5-minute candle closes above the level"
+         ],
+         [
+          "A sensible stop",
+          "One tick under the lowest point of the retest"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "A full set of rules",
+       "p": [
+        "Meet Maya. She's made up, and so are her results, but we'll follow her strategy for the rest of this level. She trades a break and retest of yesterday's high. Here's all of it."
+       ],
+       "table": {
+        "head": [
+         "Part",
+         "Maya's rule"
+        ],
+        "rows": [
+         [
+          "When",
+          "14:30 to 20:00 UK time"
+         ],
+         [
+          "Wait for",
+          "A 5-minute candle closes above yesterday's high"
+         ],
+         [
+          "Then",
+          "Price touches that level again within 12 candles"
+         ],
+         [
+          "Get in",
+          "A green candle closes above the level"
+         ],
+         [
+          "Stop",
+          "One tick under the low of the retest"
+         ],
+         [
+          "Target",
+          "2R"
+         ],
+         [
+          "Limit",
+          "One trade a day, 1% risk"
+         ]
+        ]
+       },
+       "after": "Seven lines. If any line is a no, there's no trade."
+      },
+      {
+       "h": "The rules on a chart",
+       "p": [
+        "Every part has its place, and nothing needs a feeling. You could hand this chart to a friend and they'd mark the same candles."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          5,
+          104.2
+         ],
+         [
+          9,
+          101.2
+         ],
+         [
+          14,
+          106.9
+         ],
+         [
+          19,
+          105.4
+         ],
+         [
+          21,
+          106.4
+         ],
+         [
+          30,
+          112
+         ]
+        ],
+        "n": 31,
+        "seed": 931,
+        "noise": 0.18,
+        "wick": 0.28,
+        "lines": [
+         {
+          "y": 105,
+          "from": 0,
+          "label": "Yesterday's high",
+          "c": "k"
+         }
+        ],
+        "set": {
+         "18": [
+          105.9,
+          106.0,
+          105.35,
+          105.5
+         ],
+         "19": [
+          105.5,
+          105.7,
+          104.6,
+          105.25
+         ],
+         "20": [
+          105.25,
+          106.4,
+          105.15,
+          106.2
+         ]
+        },
+        "notes": [
+         {
+          "i": 13,
+          "at": "high",
+          "text": "Close above",
+          "c": "g"
+         },
+         {
+          "i": 19,
+          "at": "low",
+          "text": "Retest",
+          "c": "k"
+         },
+         {
+          "i": 20,
+          "at": "high",
+          "text": "Get in",
+          "c": "g"
+         }
+        ]
+       },
+       "cap": "The break, the return and the green candle, in that order."
+      },
+      {
+       "h": "Fewer rules are better",
+       "p": [
+        "Every extra rule removes trades. Add enough of them and you can make any old chart look perfect, because the rules only fit that chart. Start with five to seven, and add one only when you have a good reason."
+       ]
+      }
+     ],
+     "steps": [
+      "Write your setup as five to seven lines.",
+      "Circle every word a friend could argue with: strong, big, near, clean.",
+      "Swap each one for a number, a time or a candle close.",
+      "Show a friend an old chart. If they find a different trade, fix the rule."
+     ],
+     "mistake": "Leaving a rule open because you'll know it when you see it. You'll see it most often when you're bored.",
+     "words": [
+      [
+       "Rule",
+       "A line that can only be answered yes or no."
+      ],
+      [
+       "Overfitting",
+       "Adding rules until they fit old charts perfectly, and new ones badly."
+      ]
+     ],
+     "points": [
+      "Two people should get the same answer.",
+      "Use numbers, times and candle closes.",
+      "Five to seven rules is plenty."
+     ],
+     "quiz": [
+      {
+       "q": "Which of these is a clear rule?",
+       "a": [
+        "A 15-minute candle closes below the level",
+        "The move looks weak",
+        "Price is near support"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Why not add 15 rules?",
+       "a": [
+        "They'd fit old charts and fail on new ones",
+        "It takes too long to type",
+        "Brokers limit how many you can have"
+       ],
+       "c": 0
+      },
+      {
+       "q": "One of your seven rules is a no. What do you do?",
+       "a": [
+        "Skip the trade",
+        "Take it with half size",
+        "Take it if the other six look great"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "candle",
+      "task": "Rule: \"a candle closes above yesterday's high\". Tap the first candle that says yes.",
+      "answer": [
+       13
+      ],
+      "hint": "A wick above the line isn't enough. Look at where the body ends.",
+      "explain": "This is the first candle whose close is above the line. Anyone checking would pick the same one.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         100
+        ],
+        [
+         5,
+         104.2
+        ],
+        [
+         9,
+         101.2
+        ],
+        [
+         14,
+         106.9
+        ],
+        [
+         19,
+         105.4
+        ],
+        [
+         21,
+         106.4
+        ],
+        [
+         30,
+         112
+        ]
+       ],
+       "n": 31,
+       "seed": 931,
+       "noise": 0.18,
+       "wick": 0.28,
+       "lines": [
+        {
+         "y": 105,
+         "from": 0,
+         "label": "Yesterday's high",
+         "c": "k"
+        }
+       ],
+       "set": {
+        "18": [
+         105.9,
+         106.0,
+         105.35,
+         105.5
+        ],
+        "19": [
+         105.5,
+         105.7,
+         104.6,
+         105.25
+        ],
+        "20": [
+         105.25,
+         106.4,
+         105.15,
+         106.2
+        ]
+       }
+      }
+     },
+     "drills": [
+      {
+       "type": "choice",
+       "task": "Which one can a friend check without asking you anything?",
+       "options": [
+        "Buy when momentum is strong",
+        "Buy when RSI(14) closes back above 30",
+        "Buy when price reaches a good area"
+       ],
+       "answer": 1,
+       "hint": "Look for a number.",
+       "explain": "\"RSI(14) closes back above 30\" is either true or it isn't. \"Strong\" and \"good\" depend on who's looking."
+      }
+     ],
+     "try": [
+      "/backtester",
+      "Build your rules from blocks and test them on real NQ data"
+     ]
+    },
+    {
+     "id": "backtest-step-by-step",
+     "title": "Backtest it, step by step",
+     "idea": "Go back to an old chart, hide the future, and trade your rules one candle at a time until you have 100 results.",
+     "picture": "It's like doing past papers before an exam. You cover the answers, do the question, then check. Looking first teaches you nothing.",
+     "why": "100 live trades can take the best part of a year. On old charts you can do them over a few weekends, and they don't cost you anything.",
+     "sections": [
+      {
+       "h": "Where to do it",
+       "p": [
+        "You need a chart that can hide the future and move forward one candle at a time. That's called a replay."
+       ],
+       "table": {
+        "head": [
+         "Tool",
+         "Good for",
+         "Watch out for"
+        ],
+        "rows": [
+         [
+          "Replay simulator (this site)",
+          "Minute charts, free, saves to your journal",
+          "Nasdaq futures (NQ) only"
+         ],
+         [
+          "TradingView Bar Replay",
+          "Almost any market",
+          "The free plan only replays daily charts and higher. Check their plans page, as this can change"
+         ],
+         [
+          "Strategy backtester (this site)",
+          "Testing common rules in seconds",
+          "NQ only, and only the rules it has blocks for"
+         ]
+        ]
+       },
+       "after": "Backtesting by hand is slower than letting a computer do it, but you also practise spotting the setup. Do at least some of it by hand."
+      },
+      {
+       "h": "One trade, start to finish",
+       "p": [
+        "Pick a date a few months back and don't look at what happens next. Move forward candle by candle. When every rule is a yes, write down your entry, stop and target before you press next."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          100
+         ],
+         [
+          5,
+          104.2
+         ],
+         [
+          9,
+          101.2
+         ],
+         [
+          14,
+          106.9
+         ],
+         [
+          19,
+          105.4
+         ],
+         [
+          21,
+          106.4
+         ],
+         [
+          30,
+          112
+         ]
+        ],
+        "n": 31,
+        "seed": 931,
+        "noise": 0.18,
+        "wick": 0.28,
+        "lines": [
+         {
+          "y": 105,
+          "from": 0,
+          "label": "",
+          "c": "k"
+         },
+         {
+          "y": 104.5,
+          "from": 20,
+          "label": "Stop",
+          "c": "r"
+         },
+         {
+          "y": 109.6,
+          "from": 20,
+          "label": "Target 2R",
+          "c": "g"
+         }
+        ],
+        "set": {
+         "18": [
+          105.9,
+          106.0,
+          105.35,
+          105.5
+         ],
+         "19": [
+          105.5,
+          105.7,
+          104.6,
+          105.25
+         ],
+         "20": [
+          105.25,
+          106.4,
+          105.15,
+          106.2
+         ]
+        },
+        "notes": [
+         {
+          "i": 20,
+          "at": "high",
+          "text": "Get in",
+          "c": "k"
+         }
+        ]
+       },
+       "cap": "Entry 106.2, stop 104.5, so 1R is 1.7. The 2R target is 109.6."
+      },
+      {
+       "h": "Then do the next one",
+       "p": [
+        "Carry on from where that trade ended. Don't jump to the days you remember as good ones. Take every setup that fits your rules, including the ugly ones, and skip nothing.",
+        "If you see that a rule isn't clear, write it down and keep going with your best reading of it. Fix it at the end, then start a new count."
+       ]
+      },
+      {
+       "h": "Cover different kinds of market",
+       "p": [
+        "Fifty trades from one strong uptrend only tell you how you do in an uptrend. Use at least three separate months: one rising, one falling, one sideways."
+       ]
+      }
+     ],
+     "steps": [
+      "Open a replay and pick a date a few months back.",
+      "Move one candle at a time until every rule is a yes.",
+      "Write down entry, stop and target, then play it forward.",
+      "Log the result in R and carry on from there.",
+      "Stop at 100 trades, or at 50 for a first look."
+     ],
+     "mistake": "Scrolling back, spotting a big move, and deciding your setup was there. You already knew the answer.",
+     "words": [
+      [
+       "Replay",
+       "A chart that hides the future and moves forward when you tell it to."
+      ],
+      [
+       "Hindsight bias",
+       "Thinking something was obvious because you already know how it ended."
+      ]
+     ],
+     "points": [
+      "Hide the future and go one candle at a time.",
+      "Take every setup that fits, not only the pretty ones.",
+      "Test in rising, falling and sideways months."
+     ],
+     "quiz": [
+      {
+       "q": "When do you write down your stop and target in a backtest?",
+       "a": [
+        "Before you move to the next candle",
+        "After you see the result",
+        "At the end of the month"
+       ],
+       "c": 0
+      },
+      {
+       "q": "You find an ugly setup that fits every rule. What do you do?",
+       "a": [
+        "Take it",
+        "Skip it",
+        "Take it only if it wins"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Why use three different months?",
+       "a": [
+        "To see how your rules do in different markets",
+        "Because replays only last a month",
+        "To make the results look better"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "candle",
+      "task": "Maya's rules: a close above the line, a touch of the line, then a green candle that closes above it. Tap the candle where she gets in.",
+      "answer": [
+       20
+      ],
+      "hint": "Find the candle that dips back to the line first. Her entry is the green one after it.",
+      "explain": "Price closed above, came back to touch the line, then this green candle closed above it. Every rule is a yes.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         100
+        ],
+        [
+         5,
+         104.2
+        ],
+        [
+         9,
+         101.2
+        ],
+        [
+         14,
+         106.9
+        ],
+        [
+         19,
+         105.4
+        ],
+        [
+         21,
+         106.4
+        ],
+        [
+         30,
+         112
+        ]
+       ],
+       "n": 31,
+       "seed": 931,
+       "noise": 0.18,
+       "wick": 0.28,
+       "lines": [
+        {
+         "y": 105,
+         "from": 0,
+         "label": "Yesterday's high",
+         "c": "k"
+        }
+       ],
+       "set": {
+        "18": [
+         105.9,
+         106.0,
+         105.35,
+         105.5
+        ],
+        "19": [
+         105.5,
+         105.7,
+         104.6,
+         105.25
+        ],
+        "20": [
+         105.25,
+         106.4,
+         105.15,
+         106.2
+        ]
+       }
+      }
+     },
+     "drills": [
+      {
+       "type": "choice",
+       "task": "Your replay trade is losing and you notice your stop was \"a bit tight\". What do you log?",
+       "options": [
+        "The loss, as planned",
+        "A win with the wider stop",
+        "Nothing, it wasn't a fair test"
+       ],
+       "answer": 0,
+       "hint": "What would have happened live?",
+       "explain": "You'd have lost live, so it's a loss. If you think wider stops are better, test that as a new set of rules."
+      }
+     ],
+     "try": [
+      "/replay",
+      "Start your first replay trades"
+     ]
+    },
+    {
+     "id": "log-your-trades",
+     "title": "Log every trade",
+     "idea": "Write down the same few things for every trade, straight away. Without a log, you only remember the ones that felt big.",
+     "picture": "It's like tracking your spending. Everyone remembers the new trainers. It's the 30 small coffees that show up on the statement.",
+     "why": "The next lesson turns your log into an answer. It can only do that if every trade is in there, including the boring ones.",
+     "sections": [
+      {
+       "h": "What to write down",
+       "p": [
+        "Seven things are enough. It should take under a minute, or you'll stop doing it."
+       ],
+       "table": {
+        "head": [
+         "Write down",
+         "Maya's trade 11"
+        ],
+        "rows": [
+         [
+          "Date and time",
+          "Tue 6 Oct, 14:55"
+         ],
+         [
+          "Long or short",
+          "Long"
+         ],
+         [
+          "Setup",
+          "Break and retest"
+         ],
+         [
+          "Result in R",
+          "−1R"
+         ],
+         [
+          "All rules followed?",
+          "Yes"
+         ],
+         [
+          "How you felt",
+          "Calm"
+         ],
+         [
+          "One short note",
+          "Clean setup, news came out after"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "Why R and not pounds",
+       "p": [
+        "If you risk £20 on one trade and £50 on the next, the pounds mix up how good the setup is with how big you went. R takes size out of it, so every trade counts the same."
+       ],
+       "example": [
+        "Trade 1: risk £20, make £40. That's +2R.",
+        "Trade 2: risk £50, lose £50. That's −1R.",
+        "In pounds you're down £10. In R you're up 1R."
+       ]
+      },
+      {
+       "h": "Good trade, bad trade",
+       "p": [
+        "A good trade is one where you followed your rules. A bad trade is one where you didn't. Whether it won is a separate question, so log both."
+       ],
+       "table": {
+        "head": [
+         "",
+         "Won",
+         "Lost"
+        ],
+        "rows": [
+         [
+          "Followed the rules",
+          "Good trade",
+          "Good trade, normal cost"
+         ],
+         [
+          "Broke the rules",
+          "Bad trade, got lucky",
+          "Bad trade, worst kind"
+         ]
+        ]
+       },
+       "after": "The dangerous box is a rule break that wins, because it teaches you to do it again."
+      },
+      {
+       "h": "Let the tools do the typing",
+       "p": [
+        "In the replay simulator, any trade with a stop loss can be saved to your journal with one button. From 10 trades on, the journal starts showing which habits and times help you and which cost you."
+       ]
+      }
+     ],
+     "steps": [
+      "Open the journal before you start, not after.",
+      "Log each trade as soon as it closes.",
+      "Tick whether you followed every rule.",
+      "Add one short note. One line is enough."
+     ],
+     "mistake": "Logging at the end of the week from memory. The small losses go missing and your results look better than they were.",
+     "words": [
+      [
+       "Log",
+       "A written record of every trade."
+      ],
+      [
+       "Rule break",
+       "A trade you took even though one of your rules said no."
+      ]
+     ],
+     "points": [
+      "Same few things, every trade, straight away.",
+      "Use R so every trade counts the same.",
+      "Log whether you followed the rules, not only whether you won."
+     ],
+     "quiz": [
+      {
+       "q": "You broke a rule and won. How do you log it?",
+       "a": [
+        "As a win and a rule break",
+        "As a good trade",
+        "You don't log it"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Why log in R?",
+       "a": [
+        "It takes your position size out of the result",
+        "It makes losses look smaller",
+        "Brokers ask for it"
+       ],
+       "c": 0
+      },
+      {
+       "q": "When should you log a trade?",
+       "a": [
+        "As soon as it closes",
+        "At the weekend",
+        "Only when it wins"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "You risked £30 and made £45. What do you log?",
+      "options": [
+       "+1.5R",
+       "+45R",
+       "+0.67R"
+      ],
+      "answer": 0,
+      "hint": "Divide what you made by what you risked.",
+      "explain": "£45 ÷ £30 = 1.5, so it's +1.5R."
+     },
+     "drills": [
+      {
+       "type": "choice",
+       "task": "Which of these trades should worry you most?",
+       "options": [
+        "Followed the rules, lost 1R",
+        "Broke a rule, won 3R",
+        "Followed the rules, won 2R"
+       ],
+       "answer": 1,
+       "hint": "Which one could teach you a bad habit?",
+       "explain": "It feels great, which is the problem. Next time you'll break the rule again, and it won't always pay."
+      }
+     ],
+     "try": [
+      "/journal",
+      "Log your first test trades in the journal"
+     ]
+    },
+    {
+     "id": "read-your-results",
+     "title": "Read your results: edge or luck?",
+     "idea": "A profit isn't proof. Four quick checks tell you whether your results mean something or whether you got lucky.",
+     "picture": "Flip a coin 10 times and get 7 heads. Is it a trick coin? Probably not. Get 700 heads in 1,000 flips and you'd want a closer look at that coin.",
+     "why": "This is where most people fool themselves. They see green, go live with big size, and find out later that it was a lucky month.",
+     "sections": [
+      {
+       "h": "Start with the average",
+       "p": [
+        "Maya finished her 100 trades. She won 38, at +2R each, and lost 62, at −1R each. That's 76R of wins and 62R of losses, so she's up 14R. Divide by 100 and she makes +0.14R on an average trade.",
+        "Look at the first 10 trades, though: she was at −1R. It looked useless, and she could easily have given up there."
+       ],
+       "chart": {
+        "type": "line",
+        "h": 260,
+        "title": "Maya's 100 test trades, in R (made-up example)",
+        "series": [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          -1
+         ],
+         [
+          2,
+          -2
+         ],
+         [
+          3,
+          0
+         ],
+         [
+          4,
+          -1
+         ],
+         [
+          5,
+          1
+         ],
+         [
+          6,
+          0
+         ],
+         [
+          7,
+          2
+         ],
+         [
+          8,
+          1
+         ],
+         [
+          9,
+          0
+         ],
+         [
+          10,
+          -1
+         ],
+         [
+          11,
+          -2
+         ],
+         [
+          12,
+          -3
+         ],
+         [
+          13,
+          -1
+         ],
+         [
+          14,
+          1
+         ],
+         [
+          15,
+          3
+         ],
+         [
+          16,
+          2
+         ],
+         [
+          17,
+          4
+         ],
+         [
+          18,
+          6
+         ],
+         [
+          19,
+          5
+         ],
+         [
+          20,
+          7
+         ],
+         [
+          21,
+          9
+         ],
+         [
+          22,
+          11
+         ],
+         [
+          23,
+          10
+         ],
+         [
+          24,
+          9
+         ],
+         [
+          25,
+          11
+         ],
+         [
+          26,
+          10
+         ],
+         [
+          27,
+          12
+         ],
+         [
+          28,
+          11
+         ],
+         [
+          29,
+          10
+         ],
+         [
+          30,
+          9
+         ],
+         [
+          31,
+          11
+         ],
+         [
+          32,
+          10
+         ],
+         [
+          33,
+          9
+         ],
+         [
+          34,
+          11
+         ],
+         [
+          35,
+          13
+         ],
+         [
+          36,
+          12
+         ],
+         [
+          37,
+          11
+         ],
+         [
+          38,
+          10
+         ],
+         [
+          39,
+          9
+         ],
+         [
+          40,
+          8
+         ],
+         [
+          41,
+          7
+         ],
+         [
+          42,
+          6
+         ],
+         [
+          43,
+          8
+         ],
+         [
+          44,
+          10
+         ],
+         [
+          45,
+          9
+         ],
+         [
+          46,
+          11
+         ],
+         [
+          47,
+          13
+         ],
+         [
+          48,
+          12
+         ],
+         [
+          49,
+          11
+         ],
+         [
+          50,
+          13
+         ],
+         [
+          51,
+          12
+         ],
+         [
+          52,
+          11
+         ],
+         [
+          53,
+          10
+         ],
+         [
+          54,
+          9
+         ],
+         [
+          55,
+          11
+         ],
+         [
+          56,
+          13
+         ],
+         [
+          57,
+          15
+         ],
+         [
+          58,
+          17
+         ],
+         [
+          59,
+          16
+         ],
+         [
+          60,
+          18
+         ],
+         [
+          61,
+          17
+         ],
+         [
+          62,
+          16
+         ],
+         [
+          63,
+          15
+         ],
+         [
+          64,
+          17
+         ],
+         [
+          65,
+          16
+         ],
+         [
+          66,
+          18
+         ],
+         [
+          67,
+          17
+         ],
+         [
+          68,
+          16
+         ],
+         [
+          69,
+          15
+         ],
+         [
+          70,
+          14
+         ],
+         [
+          71,
+          13
+         ],
+         [
+          72,
+          12
+         ],
+         [
+          73,
+          14
+         ],
+         [
+          74,
+          13
+         ],
+         [
+          75,
+          15
+         ],
+         [
+          76,
+          17
+         ],
+         [
+          77,
+          16
+         ],
+         [
+          78,
+          15
+         ],
+         [
+          79,
+          14
+         ],
+         [
+          80,
+          13
+         ],
+         [
+          81,
+          12
+         ],
+         [
+          82,
+          11
+         ],
+         [
+          83,
+          10
+         ],
+         [
+          84,
+          9
+         ],
+         [
+          85,
+          11
+         ],
+         [
+          86,
+          10
+         ],
+         [
+          87,
+          12
+         ],
+         [
+          88,
+          11
+         ],
+         [
+          89,
+          13
+         ],
+         [
+          90,
+          12
+         ],
+         [
+          91,
+          11
+         ],
+         [
+          92,
+          10
+         ],
+         [
+          93,
+          9
+         ],
+         [
+          94,
+          8
+         ],
+         [
+          95,
+          10
+         ],
+         [
+          96,
+          9
+         ],
+         [
+          97,
+          11
+         ],
+         [
+          98,
+          10
+         ],
+         [
+          99,
+          12
+         ],
+         [
+          100,
+          14
+         ]
+        ],
+        "notes": [
+         {
+          "at": [
+           10,
+           -1
+          ],
+          "text": "−1R",
+          "c": "r",
+          "pos": "below",
+          "anchor": "end"
+         },
+         {
+          "at": [
+           100,
+           14
+          ],
+          "text": "After 100: +14R",
+          "c": "g",
+          "anchor": "end"
+         }
+        ]
+       },
+       "cap": "On the way she had 8 losses in a row and a drop of 10R. That's part of the strategy too."
+      },
+      {
+       "h": "Four checks",
+       "p": [
+        "A plus sign isn't enough. Ask these four questions, in this order."
+       ],
+       "table": {
+        "head": [
+         "Check",
+         "Maya",
+         "Pass?"
+        ],
+        "rows": [
+         [
+          "At least 100 trades?",
+          "100",
+          "Yes"
+         ],
+         [
+          "Did both halves make money?",
+          "First 50: +13R. Last 50: +1R",
+          "Yes, just"
+         ],
+         [
+          "Still positive after costs?",
+          "+0.14R minus 0.05R of costs is +0.09R",
+          "Yes"
+         ],
+         [
+          "Is luck unlikely?",
+          "True average is probably between −0.15R and +0.43R",
+          "Not yet, zero is in there"
+         ]
+        ]
+       },
+       "after": "Three out of four. It's promising, but it isn't proof. The journal and the backtester on this site work out that last check for you."
+      },
+      {
+       "h": "Look for one leak",
+       "p": [
+        "Maya splits her trades by time. Before 16:30 she took 60 trades and made 24R. After 16:30 she took 40 and lost 10R. Same setup, same rules, different time of day."
+       ],
+       "chart": {
+        "type": "line",
+        "h": 260,
+        "title": "All trades, and only the ones before 16:30, in R",
+        "series": [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          -1
+         ],
+         [
+          2,
+          -2
+         ],
+         [
+          3,
+          0
+         ],
+         [
+          4,
+          -1
+         ],
+         [
+          5,
+          1
+         ],
+         [
+          6,
+          0
+         ],
+         [
+          7,
+          2
+         ],
+         [
+          8,
+          1
+         ],
+         [
+          9,
+          0
+         ],
+         [
+          10,
+          -1
+         ],
+         [
+          11,
+          -2
+         ],
+         [
+          12,
+          -3
+         ],
+         [
+          13,
+          -1
+         ],
+         [
+          14,
+          1
+         ],
+         [
+          15,
+          3
+         ],
+         [
+          16,
+          2
+         ],
+         [
+          17,
+          4
+         ],
+         [
+          18,
+          6
+         ],
+         [
+          19,
+          5
+         ],
+         [
+          20,
+          7
+         ],
+         [
+          21,
+          9
+         ],
+         [
+          22,
+          11
+         ],
+         [
+          23,
+          10
+         ],
+         [
+          24,
+          9
+         ],
+         [
+          25,
+          11
+         ],
+         [
+          26,
+          10
+         ],
+         [
+          27,
+          12
+         ],
+         [
+          28,
+          11
+         ],
+         [
+          29,
+          10
+         ],
+         [
+          30,
+          9
+         ],
+         [
+          31,
+          11
+         ],
+         [
+          32,
+          10
+         ],
+         [
+          33,
+          9
+         ],
+         [
+          34,
+          11
+         ],
+         [
+          35,
+          13
+         ],
+         [
+          36,
+          12
+         ],
+         [
+          37,
+          11
+         ],
+         [
+          38,
+          10
+         ],
+         [
+          39,
+          9
+         ],
+         [
+          40,
+          8
+         ],
+         [
+          41,
+          7
+         ],
+         [
+          42,
+          6
+         ],
+         [
+          43,
+          8
+         ],
+         [
+          44,
+          10
+         ],
+         [
+          45,
+          9
+         ],
+         [
+          46,
+          11
+         ],
+         [
+          47,
+          13
+         ],
+         [
+          48,
+          12
+         ],
+         [
+          49,
+          11
+         ],
+         [
+          50,
+          13
+         ],
+         [
+          51,
+          12
+         ],
+         [
+          52,
+          11
+         ],
+         [
+          53,
+          10
+         ],
+         [
+          54,
+          9
+         ],
+         [
+          55,
+          11
+         ],
+         [
+          56,
+          13
+         ],
+         [
+          57,
+          15
+         ],
+         [
+          58,
+          17
+         ],
+         [
+          59,
+          16
+         ],
+         [
+          60,
+          18
+         ],
+         [
+          61,
+          17
+         ],
+         [
+          62,
+          16
+         ],
+         [
+          63,
+          15
+         ],
+         [
+          64,
+          17
+         ],
+         [
+          65,
+          16
+         ],
+         [
+          66,
+          18
+         ],
+         [
+          67,
+          17
+         ],
+         [
+          68,
+          16
+         ],
+         [
+          69,
+          15
+         ],
+         [
+          70,
+          14
+         ],
+         [
+          71,
+          13
+         ],
+         [
+          72,
+          12
+         ],
+         [
+          73,
+          14
+         ],
+         [
+          74,
+          13
+         ],
+         [
+          75,
+          15
+         ],
+         [
+          76,
+          17
+         ],
+         [
+          77,
+          16
+         ],
+         [
+          78,
+          15
+         ],
+         [
+          79,
+          14
+         ],
+         [
+          80,
+          13
+         ],
+         [
+          81,
+          12
+         ],
+         [
+          82,
+          11
+         ],
+         [
+          83,
+          10
+         ],
+         [
+          84,
+          9
+         ],
+         [
+          85,
+          11
+         ],
+         [
+          86,
+          10
+         ],
+         [
+          87,
+          12
+         ],
+         [
+          88,
+          11
+         ],
+         [
+          89,
+          13
+         ],
+         [
+          90,
+          12
+         ],
+         [
+          91,
+          11
+         ],
+         [
+          92,
+          10
+         ],
+         [
+          93,
+          9
+         ],
+         [
+          94,
+          8
+         ],
+         [
+          95,
+          10
+         ],
+         [
+          96,
+          9
+         ],
+         [
+          97,
+          11
+         ],
+         [
+          98,
+          10
+         ],
+         [
+          99,
+          12
+         ],
+         [
+          100,
+          14
+         ]
+        ],
+        "c": "ink",
+        "label": "All",
+        "more": [
+         {
+          "series": [
+           [
+            0,
+            0
+           ],
+           [
+            2,
+            -1
+           ],
+           [
+            3,
+            1
+           ],
+           [
+            4,
+            0
+           ],
+           [
+            5,
+            2
+           ],
+           [
+            6,
+            1
+           ],
+           [
+            8,
+            0
+           ],
+           [
+            11,
+            -1
+           ],
+           [
+            12,
+            -2
+           ],
+           [
+            13,
+            0
+           ],
+           [
+            14,
+            2
+           ],
+           [
+            17,
+            4
+           ],
+           [
+            21,
+            6
+           ],
+           [
+            23,
+            5
+           ],
+           [
+            25,
+            7
+           ],
+           [
+            27,
+            9
+           ],
+           [
+            28,
+            8
+           ],
+           [
+            29,
+            7
+           ],
+           [
+            31,
+            9
+           ],
+           [
+            34,
+            11
+           ],
+           [
+            35,
+            13
+           ],
+           [
+            37,
+            12
+           ],
+           [
+            38,
+            11
+           ],
+           [
+            40,
+            10
+           ],
+           [
+            41,
+            9
+           ],
+           [
+            42,
+            8
+           ],
+           [
+            44,
+            10
+           ],
+           [
+            46,
+            12
+           ],
+           [
+            47,
+            14
+           ],
+           [
+            48,
+            13
+           ],
+           [
+            49,
+            12
+           ],
+           [
+            50,
+            14
+           ],
+           [
+            51,
+            13
+           ],
+           [
+            53,
+            12
+           ],
+           [
+            54,
+            11
+           ],
+           [
+            55,
+            13
+           ],
+           [
+            56,
+            15
+           ],
+           [
+            57,
+            17
+           ],
+           [
+            59,
+            16
+           ],
+           [
+            60,
+            18
+           ],
+           [
+            61,
+            17
+           ],
+           [
+            62,
+            16
+           ],
+           [
+            64,
+            18
+           ],
+           [
+            65,
+            17
+           ],
+           [
+            66,
+            19
+           ],
+           [
+            68,
+            18
+           ],
+           [
+            70,
+            17
+           ],
+           [
+            73,
+            19
+           ],
+           [
+            74,
+            18
+           ],
+           [
+            75,
+            20
+           ],
+           [
+            76,
+            22
+           ],
+           [
+            80,
+            21
+           ],
+           [
+            83,
+            20
+           ],
+           [
+            84,
+            19
+           ],
+           [
+            85,
+            21
+           ],
+           [
+            88,
+            20
+           ],
+           [
+            91,
+            19
+           ],
+           [
+            97,
+            21
+           ],
+           [
+            98,
+            20
+           ],
+           [
+            99,
+            22
+           ],
+           [
+            100,
+            24
+           ]
+          ],
+          "c": "g",
+          "label": "Before 16:30"
+         }
+        ]
+       },
+       "cap": "Leaving out the late trades looks much better. Be careful with that."
+      },
+      {
+       "h": "Test the fix on new trades",
+       "p": [
+        "If you search a pile of old trades for long enough, you'll always find something to remove. So a fix is only an idea until it works on trades it has never seen.",
+        "Maya changes one rule, no entries after 16:30, and starts a new count on different months. She doesn't change anything else."
+       ]
+      }
+     ],
+     "steps": [
+      "Add up your R and divide by the number of trades.",
+      "Take off costs.",
+      "Run the four checks.",
+      "Find your single biggest leak and change one rule.",
+      "Test the new rule on trades you haven't used yet."
+     ],
+     "mistake": "Changing three rules at once until the old results look perfect. You've tuned it to the past, and the future will be different.",
+     "words": [
+      [
+       "Edge",
+       "A small advantage that shows up over many trades."
+      ],
+      [
+       "Drawdown",
+       "How far your results fall from their highest point."
+      ],
+      [
+       "Out-of-sample",
+       "Trades you didn't use when you were making the rules."
+      ]
+     ],
+     "points": [
+      "A profit isn't proof.",
+      "Check the count, both halves, costs and luck.",
+      "Change one rule, then test it on new trades."
+     ],
+     "quiz": [
+      {
+       "q": "You win 38 trades at +2R and lose 62 at −1R. What's the total?",
+       "a": [
+        "+14R",
+        "−24R",
+        "+76R"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Your first 50 trades made 20R and your last 50 lost 8R. What does that tell you?",
+       "a": [
+        "It may have stopped working, or the start was lucky",
+        "It's a proven strategy",
+        "You should double your size"
+       ],
+       "c": 0
+      },
+      {
+       "q": "You remove your worst day of the week and the results look great. What next?",
+       "a": [
+        "Test the new rule on trades you haven't used",
+        "Go live with it straight away",
+        "Remove another day too"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "20 trades, up 9R. Is it time for real money?",
+      "options": [
+       "Yes, that's a great result",
+       "No, 20 trades is too few to trust",
+       "Yes, but only with double size"
+      ],
+      "answer": 1,
+      "hint": "Which of the four checks fails first?",
+      "explain": "It's a nice start, but it fails the first check. A few lucky wins can make 9R over 20 trades."
+     },
+     "drills": [
+      {
+       "type": "choice",
+       "task": "Your average is +0.04R a trade. Your costs are 0.06R a trade. What do you really make?",
+       "options": [
+        "+0.10R",
+        "−0.02R",
+        "+0.04R"
+       ],
+       "answer": 1,
+       "hint": "Take the costs off the average.",
+       "explain": "0.04 − 0.06 = −0.02R. It looked like a winner, and costs turned it into a slow loser."
+      }
+     ],
+     "try": [
+      "/backtester",
+      "See the four checks run on a strategy"
+     ]
+    },
+    {
+     "id": "paper-trade-it",
+     "title": "Try it on paper first",
+     "idea": "Before real money, trade your rules live with pretend money. It checks one thing a backtest can't: whether you can follow them.",
+     "picture": "You've passed the theory test and used the simulator. Now you drive on a real road, with an instructor and a second brake.",
+     "why": "In a replay, a slow trade is over in seconds. Live, you wait two hours, get bored, move your stop and close early. Better to find that out for free.",
+     "sections": [
+      {
+       "h": "What changes when it's live",
+       "p": [
+        "The rules are the same. You're the part that changes."
+       ],
+       "table": {
+        "head": [
+         "In a replay",
+         "Live on paper"
+        ],
+        "rows": [
+         [
+          "You skip the quiet hours",
+          "You sit through them"
+         ],
+         [
+          "The next candle comes when you click",
+          "It comes when it comes"
+         ],
+         [
+          "You see 10 setups in an evening",
+          "You might see one, or none"
+         ],
+         [
+          "Nobody's watching",
+          "Everyone in the chat is in a trade except you"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "Set the finish line now",
+       "p": [
+        "Decide what counts as a pass before you start, so you can't move it later. Here's Maya's."
+       ],
+       "table": {
+        "head": [
+         "To pass",
+         "Maya's target"
+        ],
+        "rows": [
+         [
+          "Trades",
+          "30 on paper"
+         ],
+         [
+          "Rules followed",
+          "At least 27 of 30"
+         ],
+         [
+          "Average result",
+          "Close to her test, and above zero"
+         ],
+         [
+          "Biggest drop",
+          "Not much worse than the 10R in her test"
+         ]
+        ]
+       },
+       "after": "Thirty trades won't tell you much about the strategy. They show whether you can trade it."
+      },
+      {
+       "h": "Trade it like it's real",
+       "p": [
+        "Use the account size you'd really have. Paper trading £100,000 when you'll start with £500 teaches you nothing about your own trades. Risk the same 1%, take the same one trade a day, and log it the same way."
+       ],
+       "example": [
+        "Real plan: £500 account, 1% risk = £5 a trade.",
+        "Paper account: set it to £500 too.",
+        "A 2R win is £10. If that feels too small to bother with, it's good to know now."
+       ]
+      },
+      {
+       "h": "When it doesn't match",
+       "p": [
+        "If you broke the rules a lot, the habit needs work before the strategy does. Go back to Level 13, then do another 30.",
+        "If you followed the rules and it still did much worse than the test, stop. The market may have changed, or the test was lucky. Go back to old charts and test it on months you haven't used.",
+        "If it matches, move on to the next lesson, and start with the smallest size you can."
+       ]
+      }
+     ],
+     "steps": [
+      "Set your paper account to your real size.",
+      "Write down your pass marks before the first trade.",
+      "Take 30 trades with the same rules and the same log.",
+      "Compare them with your backtest, then pick your next step."
+     ],
+     "mistake": "Skipping this because paper trading is boring. Boring is what real trading feels like most days.",
+     "words": [
+      [
+       "Paper trading",
+       "Trading live prices with pretend money."
+      ],
+      [
+       "Forward test",
+       "Testing your rules on live prices after the backtest."
+      ]
+     ],
+     "points": [
+      "Paper trading tests you, not only the strategy.",
+      "Set the pass marks before you start.",
+      "Use your real account size and risk."
+     ],
+     "quiz": [
+      {
+       "q": "What does paper trading show you that a backtest can't?",
+       "a": [
+        "Whether you can follow your rules live",
+        "Next month's prices",
+        "What your broker charges"
+       ],
+       "c": 0
+      },
+      {
+       "q": "When do you decide what counts as a pass?",
+       "a": [
+        "Before the first trade",
+        "After 30 trades",
+        "When you're in profit"
+       ],
+       "c": 0
+      },
+      {
+       "q": "You followed every rule, but it did far worse than your backtest. What now?",
+       "a": [
+        "Stop, and test it on months you haven't used",
+        "Go live and hope it recovers",
+        "Double your risk"
+       ],
+       "c": 0
+      }
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "You'll start with £500 of real money. How big should your paper account be?",
+      "options": [
+       "£100,000, it's more exciting",
+       "£500",
+       "It doesn't matter"
+      ],
+      "answer": 1,
+      "hint": "Which one feels most like the real thing?",
+      "explain": "Use £500. You'll practise the same sizes and the same small numbers you'll really see."
+     },
+     "drills": [
+      {
+       "type": "choice",
+       "task": "30 paper trades: up 5R, but you broke your rules 11 times. Did you pass?",
+       "options": [
+        "Yes, it made money",
+        "No, too many rule breaks"
+       ],
+       "answer": 1,
+       "hint": "What was this test for?",
+       "explain": "It was testing whether you can follow the rules, and 11 breaks in 30 says not yet. Do another 30."
+      }
+     ],
+     "try": [
+      "/plan",
+      "Add your pass marks to your trading plan"
      ]
     },
     {

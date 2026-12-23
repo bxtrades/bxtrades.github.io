@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Try it on paper first explained simply, with charts | BXTrades</title>
+  <meta name="description" content="Before real money, trade your rules live with pretend money. It checks one thing a backtest can&#x27;t: whether you can follow them.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BXTrades">
+  <meta property="og:title" content="Try it on paper first explained simply, with charts | BXTrades">
+  <meta property="og:description" content="Before real money, trade your rules live with pretend money. It checks one thing a backtest can&#x27;t: whether you can follow them.">
+  <meta property="og:image" content="https://bxtrades.com/images/og-home.jpg">
+  <meta property="og:url" content="https://bxtrades.com/learn/paper-trade-it">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bxtrades.com/images/og-home.jpg">
+  <link rel="icon" href="/images/bx-icon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/images/bx-icon-48.png?v=2" sizes="48x48" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=42">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BXTrades">
+  <script>try{var t=localStorage.getItem("bxt-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <script>window.goatcounter={referrer:function(){var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}</script>
+  <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <link rel="canonical" href="https://bxtrades.com/learn/paper-trade-it">
+  <link rel="stylesheet" href="/site-extras.css?v=56">
+  <link rel="stylesheet" href="/site-fx.css?v=5">
+  <link rel="stylesheet" href="/pages.css?v=35">
+  <script src="/site-extras.js?v=86" defer></script>
+  <script src="/site-fx.js?v=5" defer></script>
+  <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Free course", "item": "https://bxtrades.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "Try it on paper first", "item": "https://bxtrades.com/learn/paper-trade-it"}]}</script>
+  <link rel="stylesheet" href="/course-fx.css?v=5">
+  <link rel="stylesheet" href="/lesson.css?v=3">
+  
+  <link rel="stylesheet" href="/finish.css?v=6">
+</head>
+<body id="top" class="subpage">
+  <!-- ===== TOP BAR (same on every page) ===== -->
+  <div class="topbar">
+    <header class="bar">
+      <a href="/" class="logo"><img src="/images/logo-bx.png" alt="" width="36" height="36">BXTrades <span>by Boris</span></a>
+      <nav class="links" aria-label="Main">
+        <a href="/" class="nav-home">Home</a>
+        <a href="/learn/" aria-current="page">Free course</a>
+        <a href="/cheatsheet">Cheat sheets</a>
+        <a href="/bullrun">Bull Run</a>
+        <a href="/calendar">News</a>
+        <a href="/tools">Tools</a>
+        <a href="https://discord.gg/6UCdDEGptX" class="nav-dc" target="_blank" rel="noopener">Discord</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Switch dark mode" title="Dark / light mode" onclick="(function(){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('bxt-theme',d)}catch(e){}document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=d==='dark'?'#161719':'#f3efe6'});window.dispatchEvent(new Event('themechange'))})()"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <button class="menu-btn" aria-label="Open menu" onclick="document.body.classList.toggle('menu-open')">Menu</button>
+    </header>
+  </div>
+
+  <main class="page lesson" style="--lv:#7d5320" data-id="paper-trade-it" data-total="93" data-ids="what-is-trading what-you-can-trade trading-styles what-to-expect what-you-need-to-start candlesticks how-the-market-moves trends-and-ranges support-and-resistance timeframes setting-up-your-charts pips-lots-and-spreads order-types your-first-practice-trade risk-to-reward stop-loss-placement position-sizing recovering-from-losses leverage managing-a-trade spotting-trading-scams how-to-check-a-broker what-a-trade-really-costs signals-and-gurus candlestick-patterns trend-lines-and-channels breakouts-and-fakeouts double-tops-and-head-and-shoulders triangles-and-flags fibonacci moving-averages rsi macd bollinger-bands atr-and-volatility volume-and-vwap divergence liquidity break-of-structure supply-and-demand order-blocks fair-value-gaps premium-and-discount trading-sessions confluence previous-day-high-and-low the-opening-range trend-days-and-range-days price-gaps interest-rates cpi-and-inflation the-jobs-report risk-on-risk-off trading-the-news trading-forex trading-stocks trading-indices-and-futures trading-gold trading-crypto correlation what-makes-a-setup setup-trend-pullback setup-break-and-retest setup-range-trade setup-sweep-and-reverse trading-plan losing-streaks revenge-trading fomo-and-overtrading trading-journal a-daily-routine inversion-fvg smt-divergence amd-daily-cycle top-down-analysis a-full-trade how-to-backtest thinking-in-r expectancy how-many-trades-is-enough pick-one-setup write-your-rules backtest-step-by-step log-your-trades read-your-results paper-trade-it moving-to-real-money prop-firms-vs-live how-drawdown-works daily-limits-and-consistency sizing-for-an-eval your-eval-game-plan after-you-pass">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">Try it on paper first</li></ol></nav>
+    <div class="l-grid">
+      <aside class="l-side"><nav class="l-toc" aria-label="In this lesson"><p>In this lesson</p><ol><li><a href="#what-changes-when-it-s-live">What changes when it&#x27;s live</a></li><li><a href="#set-the-finish-line-now">Set the finish line now</a></li><li><a href="#dr-h0">Your turn</a></li><li><a href="#trade-it-like-it-s-real">Trade it like it&#x27;s real</a></li><li><a href="#when-it-doesn-t-match">When it doesn&#x27;t match</a></li><li><a href="#step-by-step">Step by step</a></li><li><a href="#dr-h1">Practice</a></li><li><a href="#qz-h">Quick check</a></li></ol></nav></aside>
+      <div class="l-body">
+    <header class="cv">
+      <span class="cv-art" aria-hidden="true"><svg class="lt-g" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><rect class="g-box" x="4" y="3" width="26" height="34" rx="3"/><polyline class="g-ln g-up-ln" points="9,11 12,14 17,8"/><polyline class="g-ln g-up-ln" points="9,20 12,23 17,17"/><polyline class="g-ln g-up-ln" points="9,29 12,32 17,26"/><line x1="20" y1="12" x2="26" y2="12"/><line x1="20" y1="21" x2="26" y2="21"/><line x1="20" y1="30" x2="26" y2="30"/><polyline class="g-ln" points="37,32 43,24 48,28 61,8"/></svg></span>
+      <div class="l-hero">
+        <a class="l-lvl" href="/learn/#build-a-strategy"><svg class="lt-g" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><rect class="g-box" x="4" y="3" width="26" height="34" rx="3"/><polyline class="g-ln g-up-ln" points="9,11 12,14 17,8"/><polyline class="g-ln g-up-ln" points="9,20 12,23 17,17"/><polyline class="g-ln g-up-ln" points="9,29 12,32 17,26"/><line x1="20" y1="12" x2="26" y2="12"/><line x1="20" y1="21" x2="26" y2="21"/><line x1="20" y1="30" x2="26" y2="30"/><polyline class="g-ln" points="37,32 43,24 48,28 61,8"/></svg><span><small>Level 16</small>Build and test your own strategy</span></a>
+        <div class="l-track"><div class="cdots" aria-label="Lessons in this level"><a href="/learn/pick-one-setup" data-id="pick-one-setup" class="st" title="Pick one setup"><span class="sr-only">Lesson 81: Pick one setup</span></a><a href="/learn/write-your-rules" data-id="write-your-rules" class="st" title="Turn it into yes or no rules"><span class="sr-only">Lesson 82: Turn it into yes or no rules</span></a><a href="/learn/backtest-step-by-step" data-id="backtest-step-by-step" class="st" title="Backtest it, step by step"><span class="sr-only">Lesson 83: Backtest it, step by step</span></a><a href="/learn/log-your-trades" data-id="log-your-trades" class="st" title="Log every trade"><span class="sr-only">Lesson 84: Log every trade</span></a><a href="/learn/read-your-results" data-id="read-your-results" class="st" title="Read your results: edge or luck?"><span class="sr-only">Lesson 85: Read your results: edge or luck?</span></a><a href="/learn/paper-trade-it" data-id="paper-trade-it" class="st here" title="Try it on paper first" aria-current="page"><span class="sr-only">Lesson 86: Try it on paper first</span></a><a href="/learn/moving-to-real-money" data-id="moving-to-real-money" class="st" title="Moving to real money"><span class="sr-only">Lesson 87: Moving to real money</span></a></div><span class="l-track-n mono">6 of 7</span></div>
+      </div>
+      <p class="cv-k">Lesson 86 of 93</p>
+      <h1 class="page-title">Try it on paper first</h1>
+      <p class="l-idea l-lead">Before real money, trade your rules live with pretend money. It checks one thing a backtest can&#x27;t: whether you can follow them.</p>
+      <ul class="cv-in" aria-label="What's in this lesson"><li>About 5 min</li><li>2 practice questions</li></ul>
+    </header>
+    <section class="qk" aria-label="60-second version"><div class="l-acts"><button type="button" class="qk-open" aria-expanded="false"><b>60-second version</b></button></div><div class="qk-deck" hidden><div class="qk-bar"><i></i></div><div class="qk-track"><article class="qk-card" aria-label="Card 1 of 4: The idea"><p class="qk-n">1 / 4 · The idea</p><p class="qk-big">Before real money, trade your rules live with pretend money. It checks one thing a backtest can&#x27;t: whether you can follow them.</p></article><article class="qk-card" aria-label="Card 2 of 4: Picture it"><p class="qk-n">2 / 4 · Picture it</p><p>You&#x27;ve passed the theory test and used the simulator. Now you drive on a real road, with an instructor and a second brake.</p></article><article class="qk-card" aria-label="Card 3 of 4: Remember"><p class="qk-n">3 / 4 · Remember</p><ul class="qk-pts"><li>Paper trading tests you, not only the strategy.</li><li>Set the pass marks before you start.</li><li>Use your real account size and risk.</li></ul></article><article class="qk-card warn" aria-label="Card 4 of 4: Watch out"><p class="qk-n">4 / 4 · Watch out</p><p>Skipping this because paper trading is boring. Boring is what real trading feels like most days.</p><div class="qk-end"><a class="btn primary" href="#qz-h" data-qk="quiz">Take the 3-question check</a><button type="button" class="btn" data-qk="full">Read the full lesson</button></div></article></div><div class="qk-nav"><button type="button" class="btn qk-prev" aria-label="Previous card">←</button><button type="button" class="btn primary qk-next">Next →</button></div></div></section>
+        <section class="gs" data-c="1" data-id="paper-trade-it" aria-labelledby="gs-q"><p class="gs-k">Guess first</p><p class="gs-q" id="gs-q">Your backtest looks good. What&#x27;s next?</p><div class="gs-os"><button type="button" data-i="0">Real money</button><button type="button" data-i="1">Pretend money, live</button></div><p class="gs-a" role="status" data-r="Pretend money first. A backtest can&#x27;t tell you whether you&#x27;ll follow your rules when it&#x27;s live.">No score. Just see what you think.</p></section>
+        <p class="l-why"><b>Why it matters.</b> In a replay, a slow trade is over in seconds. Live, you wait two hours, get bored, move your stop and close early. Better to find that out for free.</p>
+        <div class="l-box pic"><p class="l-h">Picture it</p><p>You&#x27;ve passed the theory test and used the simulator. Now you drive on a real road, with an instructor and a second brake.</p></div>
+        
+        <section class="l-sec l-num" id="what-changes-when-it-s-live"><h2><span class="l-no" aria-hidden="true">1</span>What changes when it&#x27;s live</h2><p>The rules are the same. <mark class="mk-l">You&#x27;re the part that changes.</mark></p><div class="l-tabwrap"><table class="l-tab two"><thead><tr><th>In a replay</th><th>Live on paper</th></tr></thead><tbody><tr><td data-label="In a replay">You skip the quiet hours</td><td data-label="Live on paper">You sit through them</td></tr><tr><td data-label="In a replay">The next candle comes when you click</td><td data-label="Live on paper">It comes when it comes</td></tr><tr><td data-label="In a replay">You see 10 setups in an evening</td><td data-label="Live on paper">You might see one, or none</td></tr><tr><td data-label="In a replay">Nobody&#x27;s watching</td><td data-label="Live on paper">Everyone in the chat is in a trade except you</td></tr></tbody></table></div></section><section class="l-sec l-num" id="set-the-finish-line-now"><h2><span class="l-no" aria-hidden="true">2</span>Set the finish line now</h2><p><mark class="mk-l">Decide what counts as a pass before you start, so you can&#x27;t move it later.</mark> Here&#x27;s Maya&#x27;s.</p><div class="l-tabwrap"><table class="l-tab two"><thead><tr><th>To pass</th><th>Maya&#x27;s target</th></tr></thead><tbody><tr><td data-label="To pass">Trades</td><td data-label="Maya&#x27;s target">30 on paper</td></tr><tr><td data-label="To pass">Rules followed</td><td data-label="Maya&#x27;s target">At least 27 of 30</td></tr><tr><td data-label="To pass">Average result</td><td data-label="Maya&#x27;s target">Close to her test, and above zero</td></tr><tr><td data-label="To pass">Biggest drop</td><td data-label="Maya&#x27;s target">Not much worse than the 10R in her test</td></tr></tbody></table></div><p>Thirty trades won&#x27;t tell you much about the strategy. They show whether you can trade it.</p></section><section class="dr" data-type="choice" data-ans="1" aria-labelledby="dr-h0">
+      <h2 id="dr-h0">Your turn <span class="dr-n">1 of 2</span></h2>
+      <p class="dr-task">You&#x27;ll start with £500 of real money. How big should your paper account be?</p>
+      <p class="dr-how muted">Pick an answer.</p>
+      <div class="dr-os"><button type="button" class="qz-o" data-i="0">£100,000, it&#x27;s more exciting</button><button type="button" class="qz-o" data-i="1">£500</button><button type="button" class="qz-o" data-i="2">It doesn&#x27;t matter</button></div>
+      <p class="dr-f" role="status"></p>
+      <div class="dr-ex" hidden><p>Use £500. You&#x27;ll practise the same sizes and the same small numbers you&#x27;ll really see.</p></div>
+      <div class="dr-hint" hidden>Which one feels most like the real thing?</div>
+      <button type="button" class="dr-show" hidden>Show me the answer</button>
+    </section><section class="l-sec l-num" id="trade-it-like-it-s-real"><h2><span class="l-no" aria-hidden="true">3</span>Trade it like it&#x27;s real</h2><p><mark class="mk-l">Use the account size you&#x27;d really have.</mark> Paper trading £100,000 when you&#x27;ll start with £500 teaches you nothing about your own trades. Risk the same 1%, take the same one trade a day, and log it the same way.</p><div class="l-ex"><p class="l-h" style="margin-top:.2rem">Example</p><p>Real plan: £500 account, 1% risk = £5 a trade.</p><p>Paper account: set it to £500 too.</p><p>A 2R win is £10. If that feels too small to bother with, it&#x27;s good to know now.</p></div></section><section class="l-sec l-num" id="when-it-doesn-t-match"><h2><span class="l-no" aria-hidden="true">4</span>When it doesn&#x27;t match</h2><p>If you broke the rules a lot, <mark class="mk-l">the habit needs work before the strategy does</mark>. Go back to Level 13, then do another 30.</p><p>If you followed the rules and it still did much worse than the test, stop. The market may have changed, or the test was lucky. Go back to old charts and test it on months you haven&#x27;t used.</p><p>If it matches, move on to the next lesson, and start with the smallest size you can.</p></section>
+        <section class="l-sec" id="step-by-step"><h2>Step by step</h2><ol class="l-steps"><li>Set your paper account to your real size.</li><li>Write down your pass marks before the first trade.</li><li>Take 30 trades with the same rules and the same log.</li><li>Compare them with your backtest, then pick your next step.</li></ol></section>
+        
+        <div class="l-box warn"><p class="l-h">Watch out</p><p>Skipping this because paper trading is boring. Boring is what real trading feels like most days.</p></div>
+        <section class="l-sec l-kw" id="key-words"><h2>Key words</h2><p class="l-kw-h">Say what each one means in your head, then tap to check.</p><div class="l-cards"><details class="fc"><summary>Paper trading</summary><p>Trading live prices with pretend money.</p></details><details class="fc"><summary>Forward test</summary><p>Testing your rules on live prices after the backtest.</p></details></div></section>
+        <div class="l-recap"><p class="l-h">Remember</p><ul><li>Paper trading tests you, not only the strategy.</li><li>Set the pass marks before you start.</li><li>Use your real account size and risk.</li></ul></div>
+        <div class="l-more"><a class="l-try" href="/plan">Add your pass marks to your trading plan →</a><a class="lv-pdf l-pdf" href="/pdf/bxtrades-level-16-build-a-strategy.pdf" download data-goatcounter-click="pdf-level-16"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download Level 16 as a PDF<small>287 KB · read offline or print</small></a></div>
+    <section class="dr dr-more" data-type="choice" data-ans="1" aria-labelledby="dr-h1">
+      <h2 id="dr-h1">Practice <span class="dr-n">2 of 2</span></h2>
+      <p class="dr-task">30 paper trades: up 5R, but you broke your rules 11 times. Did you pass?</p>
+      <p class="dr-how muted">Pick an answer.</p>
+      <div class="dr-os"><button type="button" class="qz-o" data-i="0">Yes, it made money</button><button type="button" class="qz-o" data-i="1">No, too many rule breaks</button></div>
+      <p class="dr-f" role="status"></p>
+      <div class="dr-ex" hidden><p>It was testing whether you can follow the rules, and 11 breaks in 30 says not yet. Do another 30.</p></div>
+      <div class="dr-hint" hidden>What was this test for?</div>
+      <button type="button" class="dr-show" hidden>Show me the answer</button>
+    </section>
+    <section class="qz" aria-labelledby="qz-h">
+      <h2 id="qz-h">Quick check</h2>
+      <p class="muted">Get all three right and the lesson is ticked off.</p>
+      <ol class="qz-list"><li class="qz-q" data-c="1"><p class="qz-t">1. What does paper trading show you that a backtest can&#x27;t?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">What your broker charges</button><button type="button" class="qz-o" data-i="1">Whether you can follow your rules live</button><button type="button" class="qz-o" data-i="2">Next month&#x27;s prices</button></div><p class="qz-f" role="status"></p></li><li class="qz-q" data-c="0"><p class="qz-t">2. When do you decide what counts as a pass?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">Before the first trade</button><button type="button" class="qz-o" data-i="1">After 30 trades</button><button type="button" class="qz-o" data-i="2">When you&#x27;re in profit</button></div><p class="qz-f" role="status"></p></li><li class="qz-q" data-c="2"><p class="qz-t">3. You followed every rule, but it did far worse than your backtest. What now?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">Go live and hope it recovers</button><button type="button" class="qz-o" data-i="1">Double your risk</button><button type="button" class="qz-o" data-i="2">Stop, and test it on months you haven&#x27;t used</button></div><p class="qz-f" role="status"></p></li></ol>
+      <p class="qz-done" role="status" hidden>✓ Lesson done. Nice one.</p>
+      <button type="button" class="qz-again" hidden>Try again</button>
+    </section>
+    <nav class="l-nav" aria-label="Lessons"><a class="l-prev" href="/learn/read-your-results">← <span>Read your results: edge or luck?</span></a><a class="l-next btn primary" href="/learn/moving-to-real-money"><span class="l-next-k">Up next · Lesson 87</span><b>Moving to real money</b><svg class="lt-g" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><rect class="g-box" x="4" y="3" width="26" height="34" rx="3"/><polyline class="g-ln g-up-ln" points="9,11 12,14 17,8"/><polyline class="g-ln g-up-ln" points="9,20 12,23 17,17"/><polyline class="g-ln g-up-ln" points="9,29 12,32 17,26"/><line x1="20" y1="12" x2="26" y2="12"/><line x1="20" y1="21" x2="26" y2="21"/><line x1="20" y1="30" x2="26" y2="30"/><polyline class="g-ln" points="37,32 43,24 48,28 61,8"/></svg><span class="l-next-go" aria-hidden="true">→</span></a></nav>
+    <div class="l-after">
+    <div class="hp" data-hp="paper-trade-it"><b>Was this lesson helpful?</b><div class="hp-btns"><button type="button" data-hp-v="yes" aria-pressed="false">👍 Yes</button><button type="button" data-hp-v="no" aria-pressed="false">👎 Not really</button></div><p class="hp-msg" role="status"></p></div>
+    <section class="ask" aria-labelledby="ask-h">
+      <h2 id="ask-h">Stuck on something?</h2>
+      <p>Ask in <b>❓ questions</b> on my free Discord. No question is too basic. Someone in the server, often me, will help.</p>
+      <div class="ask-go">
+        <a class="btn primary" href="https://discord.com/channels/1565385965348847718/1565393456099229776" target="_blank" rel="noopener" data-ask="Lesson 86: Try it on paper first" data-goatcounter-click="ask-paper-trade-it">Ask about this lesson ↗</a>
+        <a class="ask-join" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener" data-goatcounter-click="ask-join-paper-trade-it">Not in the server yet? Join free first</a>
+      </div>
+      <p class="ask-tip small">Tip: we copy "<span>Lesson 86: Try it on paper first</span>" for you, so you can paste it as your post title. Pick the <b>Beginner</b> tag.</p>
+    </section>
+    <div data-nl="lesson"></div>
+    </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-ft">
+    <nav class="ft-dir" aria-label="Site map">
+      <div><h2>Plan a trade</h2><ul>
+        <li><a href="/plan">Trading plan builder</a></li><li><a href="/risk">Risk calculator</a></li><li><a href="/today">Today</a></li><li><a href="/calendar">News calendar</a></li><li><a href="/sessions">Session clock</a></li></ul></div>
+      <div><h2>Practise and review</h2><ul>
+        <li><a href="/replay">Replay simulator</a></li><li><a href="/backtester">Strategy backtester</a></li><li><a href="/bullrun">Bull Run</a></li><li><a href="/playground">Playgrounds</a></li><li><a href="/journal">Trade journal</a></li><li><a href="/templates">Free templates</a></li><li><a href="/backtests">Backtests</a></li></ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="/learn/">Free course</a></li><li><a href="/progress">My progress</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/cheatsheet">Cheat sheets</a></li><li><a href="/videos">Videos</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
+      <div><h2>Prop firms and more</h2><ul>
+        <li><a href="/prop-firms">Prop firm comparison</a></li><li><a href="/tracker">Eval tracker</a></li><li><a href="/prop-calculator">Prop calculator</a></li><li><a href="/simulator">Pass simulator</a></li><li><a href="/#deal">TradersScale 40% off</a></li>
+        <li><a href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">Discord</a></li><li><a href="https://www.tiktok.com/@bxtrades_" target="_blank" rel="noopener">TikTok</a></li><li><a href="/about">About BX</a></li><li><a href="/vote">Vote on what's next</a></li><li><a href="/media">Media kit</a></li></ul></div>
+    </nav>
+    <div class="ft-foot">
+      <p><strong>Not a broker.</strong> BXTrades is my personal education site. I'm not a broker or investment firm, I never manage anyone's money, and I'll never DM you asking you to invest.</p>
+      <p><strong>Disclaimer:</strong> Everything here is for education and entertainment, not financial advice. I'm not a financial adviser. Results shown are from a paper (simulated) account or backtests. Trading carries a high risk of loss and isn't suitable for everyone. Past performance doesn't guarantee future results.</p>
+      <p>Brand deals or questions: <a href="mailto:bxtrades1@gmail.com">bxtrades1@gmail.com</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+      <p class="mono">© <span id="year">2026</span> BXTrades · <span id="updated"></span></p>
+    </div>
+  </footer>
+
+  <script src="/script.js?v=37"></script>
+  <script src="/learn.js?v=17"></script><script src="/course-fx.js?v=5"></script><script src="/chart-play.js?v=2"></script><script src="/nl.js?v=5" defer></script>
+</body>
+</html>

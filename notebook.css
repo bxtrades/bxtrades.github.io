@@ -167,3 +167,6 @@ html body .fl-res li{margin:0;padding:.5rem 0;font-size:1.03rem;display:flex;gap
 html body .fl-res .fl-foot{color:var(--muted);margin:1.3rem 0 0;font-size:.95rem}
 @media(max-width:640px){.fl-as{grid-template-columns:1fr;gap:.65rem}.fl-as button{min-height:58px;padding:.65rem .85rem}.fl-res .fl-stairs{width:100%}}
 @media(prefers-reduced-motion:reduce){.fl-as button,.fl-bar i{transition:none}}
+
+/* The last shelf holds five notebooks */
+@media(min-width:901px){.shf-row.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;padding:0 .8rem}html body main.course.nbk .shf-row.five .lt{padding-left:1.95rem;padding-right:.7rem}html body main.course.nbk .shf-row.five .lt b{font-size:1.14rem}}

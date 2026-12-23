@@ -71,7 +71,7 @@ def rich(t, lid=None):
 # Each level has its own ink, like a set of notebooks: used on its cover, its numbers and its small labels.
 INK = {"start-here": "#1f7a4d", "foundations": "#2f5f86", "first-trade": "#a8591a", "risk": "#6b6414", "stay-safe": "#26696d",
        "chart-patterns": "#7a5a12", "indicators": "#3a5590", "price-action": "#8a3b4c", "trading-day": "#a5620f", "news-and-economy": "#2c6785",
-       "markets": "#4f6b22", "setups": "#1f6f5c", "psychology": "#8b4a2b", "putting-it-together": "#34527a", "your-numbers": "#2f5f86", "prop-firms": "#5f4a35"}
+       "markets": "#4f6b22", "setups": "#1f6f5c", "psychology": "#8b4a2b", "putting-it-together": "#34527a", "your-numbers": "#2f5f86", "build-a-strategy": "#7d5320", "prop-firms": "#5f4a35"}
 def ink(lid):
     return INK.get(lid, "#1f7a4d")
 
@@ -151,14 +151,15 @@ GOAL = {
     "setups": "Follow four setups with a clear entry, stop and target.",
     "psychology": "Stop revenge trades and stick to your plan.",
     "putting-it-together": "Plan a full trade from start to finish, and backtest it.",
-    "your-numbers": "Tell if your trading makes money, and when to go bigger.",
+    "your-numbers": "Tell if your trading really makes money.",
+    "build-a-strategy": "Write clear rules, test them and know if they work.",
     "prop-firms": "Understand drawdown and plan for an eval.",
 }
-# The shelves: which levels sit together, and why. Four notebooks each.
+# The shelves: which levels sit together, and why. Four notebooks each, and the last one takes whatever is left.
 SHELVES = [("The basics", "What trading is, how to read a chart, and one safe practice trade."),
            ("Reading charts", "First how to avoid scams, then how to understand price."),
            ("How markets move", "The trading day, the news, each market, and four full setups."),
-           ("Trading for real", "Your mindset, your plan and your numbers. Prop firms are optional.")]
+           ("Trading for real", "Your mindset, your numbers and your own tested strategy. Prop firms are optional.")]
 
 GLYPH = {
     "start-here": '<line class="g-dash" x1="2" y1="34" x2="62" y2="34"/><polyline class="g-ln" points="6,30 22,30 22,22 38,22 38,14 54,14"/><circle class="g-dot-up" cx="54" cy="8" r="2.6"/>',
@@ -176,6 +177,7 @@ GLYPH = {
     "trading-day": '<rect class="g-box" x="3" y="12" width="18" height="17" rx="2"/><line class="g-dash" x1="21" y1="12" x2="62" y2="12"/><line class="g-dash" x1="21" y1="29" x2="62" y2="29"/><polyline class="g-ln" points="5,20 10,14 15,27 21,19 30,24 38,10 44,14 60,4"/>',
     "setups": '<polyline class="g-ln" points="3,34 18,16 28,25 34,22 60,5"/><circle class="g-dot-up" cx="28" cy="25" r="2.6"/><line class="g-dash" x1="22" y1="32" x2="62" y2="32"/>',
     "your-numbers": '<line x1="3" y1="24" x2="61" y2="24"/><rect class="g-up" x="7" y="8" width="8" height="16" rx="1.5"/><rect class="g-dn" x="20" y="24" width="8" height="9" rx="1.5"/><rect class="g-dn" x="33" y="24" width="8" height="9" rx="1.5"/><rect class="g-up" x="46" y="4" width="8" height="20" rx="1.5"/>',
+    "build-a-strategy": '<rect class="g-box" x="4" y="3" width="26" height="34" rx="3"/><polyline class="g-ln g-up-ln" points="9,11 12,14 17,8"/><polyline class="g-ln g-up-ln" points="9,20 12,23 17,17"/><polyline class="g-ln g-up-ln" points="9,29 12,32 17,26"/><line x1="20" y1="12" x2="26" y2="12"/><line x1="20" y1="21" x2="26" y2="21"/><line x1="20" y1="30" x2="26" y2="30"/><polyline class="g-ln" points="37,32 43,24 48,28 61,8"/>',
     "putting-it-together": '<polyline class="g-ln" points="3,34 12,27 18,30 27,21 33,24 44,13 52,15 60,6"/><circle class="g-dot-up" cx="18" cy="30" r="2.6"/><line x1="60" y1="6" x2="60" y2="0"/><path class="g-flag" d="M60 0 L 52 2.5 L 60 5 Z"/>',
 }
 
@@ -210,7 +212,7 @@ DEMO = {"start-here": ("what-is-trading", 0), "foundations": ("trends-and-ranges
         "risk": ("managing-a-trade", 0), "stay-safe": ("spotting-trading-scams", 1), "chart-patterns": ("double-tops-and-head-and-shoulders", 1),
         "indicators": ("bollinger-bands", 0), "price-action": ("fair-value-gaps", 1), "trading-day": ("the-opening-range", 2),
         "news-and-economy": ("cpi-and-inflation", 2), "markets": ("trading-gold", 1), "setups": ("setup-sweep-and-reverse", 1),
-        "psychology": ("losing-streaks", 1), "putting-it-together": ("a-full-trade", 0), "your-numbers": ("how-many-trades-is-enough", 0),
+        "psychology": ("losing-streaks", 1), "putting-it-together": ("a-full-trade", 0), "your-numbers": ("how-many-trades-is-enough", 0), "build-a-strategy": ("write-your-rules", 2),
         "prop-firms": ("how-drawdown-works", 1)}
 def level_demo(lv):
     if lv["id"] not in DEMO:
@@ -259,9 +261,10 @@ SYMBOLS = ('<svg width="0" height="0" class="nb-defs" aria-hidden="true"><symbol
            '<symbol id="nb-b" viewBox="0 0 200 240" preserveAspectRatio="none"><path transform="matrix(-1 0 0 -1 200 240)" d="' + wobble(rr(2, 2, 196, 236, 10)) + '"/></symbol>'
            '<symbol id="nb-board" viewBox="0 0 1200 20" preserveAspectRatio="none"><path d="' + wobble("M3 3H1197L1190 17H10Z") + '"/></symbol>'
            '<symbol id="nb-star" viewBox="0 0 24 24"><path d="' + wobble("M12 1.5L15 8.6L22.6 9.3L16.9 14.3L18.6 21.8L12 17.8L5.4 21.8L7.1 14.3L1.4 9.3L9 8.6Z") + '"/></symbol></svg>')
-assert len(tiles) == 4 * len(SHELVES), "a shelf holds four notebooks: update SHELVES"
+_cut = [(k * 4, k * 4 + 4 if k < len(SHELVES) - 1 else len(tiles)) for k in range(len(SHELVES))]
+assert 1 <= _cut[-1][1] - _cut[-1][0] <= 5, "the last shelf holds up to five notebooks: update SHELVES"
 levels_html = [SYMBOLS + '<div class="shelves">' + "".join(
-    f'''<section class="shf"><div class="shf-h"><h2>{t}</h2><p><b>Levels {k * 4 + 1} to {k * 4 + 4}.</b> {d}</p><p class="shf-n" data-shf></p></div><div class="shf-row" role="tablist" aria-label="{t}">{"".join(tiles[k * 4:k * 4 + 4])}</div><svg class="shf-board" viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true"><use href="#nb-board"/></svg></section>'''
+    f'''<section class="shf"><div class="shf-h"><h2>{t}</h2><p><b>Levels {_cut[k][0] + 1} to {_cut[k][1]}.</b> {d}</p><p class="shf-n" data-shf></p></div><div class="shf-row{" five" if _cut[k][1] - _cut[k][0] == 5 else ""}" role="tablist" aria-label="{t}">{"".join(tiles[_cut[k][0]:_cut[k][1]])}</div><svg class="shf-board" viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true"><use href="#nb-board"/></svg></section>'''
     for k, (t, d) in enumerate(SHELVES)) + '</div>'] + panels
 ALL_MIN = sum(LV_MIN.values())
 HOURS = f"{ALL_MIN / 60:.1f}".rstrip("0").rstrip(".")
@@ -291,7 +294,7 @@ hub_main = f'''  <main class="page course nbk" data-total="{TOTAL}" data-ids="{"
       </div>
     </div>
     <section class="sk" data-sk="course" aria-label="Daily streak" hidden></section>
-    <div class="lf" id="lf" data-v="1" role="search">
+    <div class="lf" id="lf" data-v="2" role="search">
       <label for="lf-q">Looking for a lesson?</label>
       <div class="lf-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 3.4Q17.6 3.6 17.5 10.4Q17.2 17.3 10.3 17.2Q3.4 16.9 3.6 10Q4 3.5 10.6 3.4M15.7 15.6L21 21.2"/></svg><input id="lf-q" type="search" placeholder="e.g. order blocks" autocomplete="off" spellcheck="false" maxlength="60" role="combobox" aria-expanded="false" aria-controls="lf-r" aria-autocomplete="list"><button type="button" class="lf-x" aria-label="Clear search" hidden>×</button></div>
       <p class="lf-t">Try <button type="button">stop loss</button><button type="button">FVG</button><button type="button">backtest</button><button type="button">prop firm</button></p>
@@ -338,7 +341,7 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free trading course for complete beginners: {TOTAL} short lessons in order, from what trading is to your first practice trade, risk, strategy and prop firm evals.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/notebook.css?v=4">', scripts='<script src="/learn.js?v=17"></script><script src="/lesson-find.js?v=1"></script><script src="/level-check.js?v=1"></script>' + FX_JS))
+    head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/notebook.css?v=5">', scripts='<script src="/learn.js?v=17"></script><script src="/lesson-find.js?v=1"></script><script src="/level-check.js?v=2"></script>' + FX_JS))
 
 # ---------- lesson search (lesson-find.js): title, idea, headings and key words of every lesson. Raise data-v on #lf when it changes ----------
 FIND = []
@@ -378,8 +381,8 @@ open(os.path.join(ROOT, "learn/find-your-level.html"), "w", encoding="utf-8").wr
     <script type="application/json" id="fl-data">{CHK_DATA}</script>
   </main>''',
     current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), ("Find your level", "/learn/find-your-level")],
-    head_extra='<link rel="stylesheet" href="/notebook.css?v=4">\n  <link rel="stylesheet" href="/pro.css?v=2">',
-    scripts='<script src="/pro-ink.js?v=1"></script><script src="/level-check.js?v=1"></script>'))
+    head_extra='<link rel="stylesheet" href="/notebook.css?v=5">\n  <link rel="stylesheet" href="/pro.css?v=2">',
+    scripts='<script src="/pro-ink.js?v=1"></script><script src="/level-check.js?v=2"></script>'))
 
 # ---------- lesson pages ----------
 for i, le in enumerate(flat):

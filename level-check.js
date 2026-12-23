@@ -10,6 +10,7 @@
   var hub = document.getElementById("fl-hub");
   if (hub) {
     var s = saved(), tile = s && document.getElementById("lt-" + s.id); if (!tile) return;
+    s.n = +tile.querySelector(".lt-k").textContent.replace(/\D/g, "") || s.n; // levels can be renumbered later
     var name = tile.querySelector("b").textContent, first = document.querySelector("#lv-" + s.id + " .ls li[data-id]"), any = document.querySelector(".ls li.ok"), go = document.getElementById("c-go"), tag = tile.querySelector("[data-lt-tag]");
     hub.innerHTML = 'Your level check said <a href="#' + s.id + '">Level ' + s.n + ": " + name + '</a>. <a class="fl-again" href="/learn/find-your-level">Take it again</a>';
     hub.querySelector("a").addEventListener("click", function (e) { e.preventDefault(); tile.click(); });
@@ -43,9 +44,9 @@
     if (d.dot != null) o += '<path class="fl-arrow" d="' + I([[X(d.dot) + 8, Y(24)], [X(d.dot) + 1, Y(47)]]) + I([[X(d.dot) - 9, Y(38)], [X(d.dot) + 1, Y(47)], [X(d.dot) + 13, Y(39)]]) + '"/>';
     return '<svg class="fl-chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + { up: "Candles climbing, with each high and low above the last", fake: "Price pokes above a line, closes back below it and falls", fvg: "One big candle shoots up, with a shaded space between the wicks either side of it", retest: "Price breaks above a line, rises, then falls back to the line" }[k] + '">' + o + "</svg>";
   }
-  // A staircase of 16 steps, filled up to your level
+  // A staircase with a step per level, filled up to your level
   function stairs(n) {
-    var T = LV.length, sw = 21, sh = 9, x0 = 12, y0 = 178, o = "", pts = [[x0, y0]], fill = [[x0, y0]];
+    var T = LV.length, sw = 336 / LV.length, sh = 9, x0 = 12, y0 = 178, o = "", pts = [[x0, y0]], fill = [[x0, y0]];
     for (var i = 0; i < T; i++) { var x = x0 + i * sw, y = y0 - (i + 1) * sh; pts.push([x, y], [x + sw, y]); if (i < n) fill.push([x, y], [x + sw, y]); }
     fill.push([x0 + n * sw, y0]); pts.push([x0 + T * sw, y0]);
     var fx = x0 + (n - .5) * sw, fy = y0 - n * sh;
@@ -77,14 +78,14 @@
     var r = nx.getBoundingClientRect(); if (r.bottom > innerHeight - 80) window.scrollBy({ top: r.bottom - innerHeight + 110, behavior: "smooth" });
   }
   function result(id) {
-    var all = id === "all", lv = all ? LV[LV.length - 1] : level(id), miss = [], seen = {}, ok = [];
+    var all = id === "all", lv = all ? level("build-a-strategy") : level(id), miss = [], seen = {}, ok = [];
     log.forEach(function (x) { if (!x.ok && !seen[x.l]) { seen[x.l] = 1; miss.push(x.l); } });
     Q.forEach(function (g) { if ((all || level(g.lv).n < lv.n) && shaky.indexOf(g.lv) < 0 && log.some(function (x) { return x.lv === g.lv && x.ok; })) ok.push(level(g.lv).t); });
     try { localStorage.setItem(KEY, JSON.stringify({ id: lv.id, n: lv.n, at: Date.now() })); } catch (e) {}
     count("level-check-" + lv.n);
     var skip = LV.filter(function (l) { return l.n < lv.n && l.n !== 5 && !Q.some(function (g) { return g.lv === l.id; }) && l.n > 1; });
     root.className = "px px-hero fl-res"; root.style.setProperty("--c", lv.c);
-    root.innerHTML = '<div class="px-lead">' + stairs(lv.n) + '<div><h2 tabindex="-1">' + (all ? "You know your stuff" : lv.n === 1 ? "Start at the beginning" : "Your level") + '</h2><p class="px-big"><span>Level ' + lv.n + '</span></p><p class="fl-name">' + esc(lv.t) + '</p><p class="px-sub">' + esc(all ? "You got through every topic. Level 16 covers prop firm evals. If that's not for you, take the level tests to earn your certificate." : lv.b) + "</p></div></div>" +
+    root.innerHTML = '<div class="px-lead">' + stairs(lv.n) + '<div><h2 tabindex="-1">' + (all ? "You know your stuff" : lv.n === 1 ? "Start at the beginning" : "Your level") + '</h2><p class="px-big"><span>Level ' + lv.n + '</span></p><p class="fl-name">' + esc(lv.t) + '</p><p class="px-sub">' + esc(all ? "You got through every topic. Now build your own strategy and find out if it works." : lv.b) + "</p></div></div>" +
       '<p class="fl-go"><a class="btn primary" href="/learn/' + lv.f + '">Start Level ' + lv.n + ' →</a><a class="btn" href="/learn/#' + lv.id + '">See its lessons</a></p>' +
       '<div class="px-top"><div>' + (ok.length ? "<h4>You already know</h4><ul class=\"fl-ok\">" + ok.map(function (t) { return "<li>" + BXInk.tick(true) + "<span>" + esc(t) + "</span></li>"; }).join("") + "</ul>" : "<h4>Good to know</h4><p>Everyone starts here. These lessons take about 5 minutes each, so you'll move up quickly.</p>") + "</div>" +
       "<div>" + (miss.length ? "<h4>" + (lv.n === 1 ? "Coming up in Level 2" : "Lessons to read first") + "</h4><ul class=\"fl-miss\">" + miss.slice(0, 5).map(function (l) { return '<li><a href="/learn/' + l + '">' + esc(D.t[l]) + " →</a></li>"; }).join("") + "</ul>" : "<h4>What next</h4><ul class=\"fl-miss\"><li><a href=\"/certificate\">Take the level tests →</a></li><li><a href=\"/backtester\">Test a strategy →</a></li></ul>") + "</div></div>" +

@@ -90,6 +90,12 @@
   "glyph": "<svg class=\"lt-g\" viewBox=\"0 0 64 40\" width=\"64\" height=\"40\" aria-hidden=\"true\" focusable=\"false\"><line x1=\"3\" y1=\"24\" x2=\"61\" y2=\"24\"/><rect class=\"g-up\" x=\"7\" y=\"8\" width=\"8\" height=\"16\" rx=\"1.5\"/><rect class=\"g-dn\" x=\"20\" y=\"24\" width=\"8\" height=\"9\" rx=\"1.5\"/><rect class=\"g-dn\" x=\"33\" y=\"24\" width=\"8\" height=\"9\" rx=\"1.5\"/><rect class=\"g-up\" x=\"46\" y=\"4\" width=\"8\" height=\"20\" rx=\"1.5\"/></svg>"
  },
  {
+  "id": "build-a-strategy",
+  "title": "Build and test your own strategy",
+  "ink": "#7d5320",
+  "glyph": "<svg class=\"lt-g\" viewBox=\"0 0 64 40\" width=\"64\" height=\"40\" aria-hidden=\"true\" focusable=\"false\"><rect class=\"g-box\" x=\"4\" y=\"3\" width=\"26\" height=\"34\" rx=\"3\"/><polyline class=\"g-ln g-up-ln\" points=\"9,11 12,14 17,8\"/><polyline class=\"g-ln g-up-ln\" points=\"9,20 12,23 17,17\"/><polyline class=\"g-ln g-up-ln\" points=\"9,29 12,32 17,26\"/><line x1=\"20\" y1=\"12\" x2=\"26\" y2=\"12\"/><line x1=\"20\" y1=\"21\" x2=\"26\" y2=\"21\"/><line x1=\"20\" y1=\"30\" x2=\"26\" y2=\"30\"/><polyline class=\"g-ln\" points=\"37,32 43,24 48,28 61,8\"/></svg>"
+ },
+ {
   "id": "prop-firms",
   "title": "Passing a prop firm eval",
   "ink": "#5f4a35",

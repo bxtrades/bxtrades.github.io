@@ -427,3 +427,37 @@
 = They get stronger in a panic, when almost everything falls together
 = if the first one loses, will this one probably lose too?
 ? You risk 1% on NQ and 1% on ES at the same time. What's your real risk? | About 1% | Closer to 2% | 2 | Closer to 2%. They usually move together, so they tend to lose together.
+@pick-one-setup
+= After a while the pile can answer the question.
+= What matters is that it fits your day and your eyes.
+= You need about 100 trades before the results mean much.
+= as long as each has one job
+? Your setup loses five times in a row. Time for a new one? | Yes | Not yet | 2 | Not yet. Five losses in a row happens to setups that work too. You need far more trades to judge it.
+@write-your-rules
+= could a friend check this without asking me anything?
+= nothing needs a feeling
+= Every extra rule removes trades.
+? Is "buy when the breakout looks strong" a rule? | Yes | No | 2 | No. Two people could look at the same breakout and disagree. By the end of this lesson you'll be able to fix it.
+@backtest-step-by-step
+= That's called a replay.
+= write down your entry, stop and target before you press next
+= skip nothing
+= Use at least three separate months
+? You're backtesting and spot a huge move further along the chart. Does your setup there count? | Yes | No | 2 | No. You've already seen how it ends, so it isn't a test any more.
+@log-your-trades
+= It should take under a minute, or you'll stop doing it.
+= R takes size out of it, so every trade counts the same.
+= A good trade is one where you followed your rules.
+? You broke your rules and made money. Good trade? | Yes | No | 2 | No. You got lucky. It's the kind of win that costs you later, because you'll want to do it again.
+@read-your-results
+= Divide by 100 and she makes +0.14R on an average trade.
+= A plus sign isn't enough.
+= Same setup, same rules, different time of day.
+= a fix is only an idea until it works on trades it has never seen
+? 100 trades, up 14R. Proven? | Yes | Not quite | 2 | Not quite. It's promising, but luck could still explain it. You'll see how to check.
+@paper-trade-it
+= You're the part that changes.
+= Decide what counts as a pass before you start, so you can't move it later.
+= Use the account size you'd really have.
+= the habit needs work before the strategy does
+? Your backtest looks good. What's next? | Real money | Pretend money, live | 2 | Pretend money first. A backtest can't tell you whether you'll follow your rules when it's live.
