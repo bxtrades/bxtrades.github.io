@@ -71,7 +71,7 @@
     root.querySelector(".fl-ns").hidden = true;
     var end = null;
     if (ok) { if (second) { shaky.push(g.lv); if (shaky.length > 1) end = shaky[0]; } at++; second = false; if (!end && at === Q.length) end = shaky[0] || "all"; }
-    else if (second) end = at === 0 ? LV[0].id : shaky[0] || g.lv; // missed both basics: start at Level 1 else second = true;
+    else if (second) end = at === 0 ? LV[0].id : shaky[0] || g.lv; else second = true;
     root.querySelector(".fl-fb").innerHTML = "<p><b>" + (ok ? "Right." : i < 0 ? "No problem." : "Not quite.") + "</b> " + esc(q.w) + '</p><button type="button" class="btn primary" id="fl-next">' + (end ? "See my level →" : "Next →") + "</button>";
     var nx = document.getElementById("fl-next"); nx.addEventListener("click", function () { if (end) result(end); else ask(); }); nx.focus({ preventScroll: true });
     var r = nx.getBoundingClientRect(); if (r.bottom > innerHeight - 80) window.scrollBy({ top: r.bottom - innerHeight + 110, behavior: "smooth" });
