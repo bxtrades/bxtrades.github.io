@@ -290,6 +290,13 @@ hub_main = f'''  <main class="page course nbk" data-total="{TOTAL}" data-ids="{"
       </div>
     </div>
     <section class="sk" data-sk="course" aria-label="Daily streak" hidden></section>
+    <div class="lf" id="lf" data-v="1" role="search">
+      <label for="lf-q">Looking for a lesson?</label>
+      <div class="lf-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 3.4Q17.6 3.6 17.5 10.4Q17.2 17.3 10.3 17.2Q3.4 16.9 3.6 10Q4 3.5 10.6 3.4M15.7 15.6L21 21.2"/></svg><input id="lf-q" type="search" placeholder="e.g. order blocks" autocomplete="off" spellcheck="false" maxlength="60" role="combobox" aria-expanded="false" aria-controls="lf-r" aria-autocomplete="list"><button type="button" class="lf-x" aria-label="Clear search" hidden>×</button></div>
+      <p class="lf-t">Try <button type="button">stop loss</button><button type="button">FVG</button><button type="button">backtest</button><button type="button">prop firm</button></p>
+      <p class="lf-n" role="status"></p>
+      <ul class="lf-r" id="lf-r" role="listbox" aria-label="Matching lessons" hidden></ul>
+    </div>
     <div class="lts-head"><h2 class="lts-h">Your course, level by level</h2><p class="lts-hint">Each notebook is one level. Open it, tick off the lessons, then take its test. New here? Start at Level 1.</p></div>
     {"".join(levels_html)}
     <a class="c-play" href="/playground" data-goatcounter-click="course-playground"><b>Try the playgrounds</b><span>Slide and drag to see what risk, stops and leverage really do. 2 minutes, no reading.</span></a>
@@ -330,7 +337,15 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free trading course for complete beginners: {TOTAL} short lessons in order, from what trading is to your first practice trade, risk, strategy and prop firm evals.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/notebook.css?v=2">', scripts='<script src="/learn.js?v=17"></script>' + FX_JS))
+    head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/notebook.css?v=3">', scripts='<script src="/learn.js?v=17"></script><script src="/lesson-find.js?v=1"></script>' + FX_JS))
+
+# ---------- lesson search (lesson-find.js): title, idea, headings and key words of every lesson. Raise data-v on #lf when it changes ----------
+FIND = []
+for _i, _lv in enumerate(C["levels"]):
+    for _l in _lv["lessons"]:
+        FIND.append({"id": _l["id"], "n": len(FIND) + 1, "t": _l["title"], "v": _i + 1, "l": _lv["title"], "c": ink(_lv["id"]),
+                     "d": _l["idea"], "h": [x["h"] for x in _l["sections"]], "w": [w[0] for w in _l["words"]]})
+json.dump(FIND, open(os.path.join(ROOT, "data/lesson-search.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 # ---------- lesson pages ----------
 for i, le in enumerate(flat):

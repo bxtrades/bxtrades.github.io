@@ -451,3 +451,7 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - **Backtester** (`backtester-pro.js`): four trust checks (100+ trades, both halves, 70% of nearby settings, 95% of 2,000 random redraws) and a CSV download. A losing strategy can never pass the nearby settings check.
 - **Risk calculator** (`risk-pro.js`, also on the five market pages): exit plan in parts, costs, losing streaks. Saved in this browser as `bxt-risk-tp-v1`.
 - **Look** (same day): Boris wanted these premium and in the site's style. Each tool gets **one** main card like a Tools tile (ink outline, soft tint, colour printed off-register, highlighter on the one answer) plus one drawing from `pro-ink.js` that shows the visitor's own numbers: a dial for drawdown left, a leaking bucket, a rubber stamp score, and the exit plan as a price path. Never a drawing that shows nothing. Inputs and everything below stay in the calm soft style, so the ink outline here means "this is your answer".
+
+## Find a lesson (23 Dec 2026)
+- Search box on /learn/ above the notebooks (`lesson-find.js`, styles at the end of notebook.css). Reads `data/lesson-search.json`, which `_build/course.py` writes from titles, ideas, headings and key words. Raise `data-v` on `#lf` when lessons change.
+- Trader shorthand (FVG, OB, BOS, SL...) lives in `ALIAS`; add new ones there. Typos are only tried when nothing matches exactly. `/learn/?find=order+blocks` links straight to results.
