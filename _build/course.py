@@ -498,7 +498,7 @@ for li, lv in enumerate(C["levels"]):
     lv_lessons = [x for x in flat if x["level"] is lv]
     qs = [{"q": q["q"], "a": q["a"], "c": q["c"], "l": x["id"], "t": x["title"]} for x in lv_lessons for q in x.get("quiz", [])]
     nxt_lv = C["levels"][li + 1] if li + 1 < len(C["levels"]) else None
-    data = json.dumps({"id": lv["id"], "n": li + 1, "title": lv["title"], "qs": qs, "levels": [x["id"] for x in C["levels"]], "glyph": glyph(lv["id"]), "icon": TEST_ICON, "ls": [x["title"] for x in lv_lessons],
+    data = json.dumps({"id": lv["id"], "n": li + 1, "title": lv["title"], "qs": qs, "levels": [x["id"] for x in C["levels"]], "glyph": glyph(lv["id"]), "ink": ink(lv["id"]), "icon": TEST_ICON, "ls": [x["title"] for x in lv_lessons],
                        "next": ({"id": nxt_lv["id"], "n": li + 2, "title": nxt_lv["title"], "first": [x for x in flat if x["level"] is nxt_lv][0]["id"]} if nxt_lv else None)}, ensure_ascii=False)
     tmain = f'''  <main class="page tst" id="main">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">Level {li + 1} test</li></ol></nav>
@@ -510,4 +510,7 @@ for li, lv in enumerate(C["levels"]):
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (f"Level {li + 1} test", f'/learn/test-{lv["id"]}')],
         head_extra=FX_CSS, scripts=f'<script>window.BX_TEST = {data};</script>\n<script>{TEST_JS}</script>' + FX_JS))
 
+# Level drawings and inks for the badge shelf on /certificate (read by _build/extras.py)
+json.dump([{"id": lv["id"], "title": lv["title"], "ink": ink(lv["id"]), "glyph": glyph(lv["id"])} for lv in C["levels"]],
+          open(os.path.join(ROOT, "_build/levels.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"Built the course: {TOTAL} lessons in {len(C['levels'])} levels, plus {len(C['levels'])} level tests")

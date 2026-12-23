@@ -794,6 +794,12 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
   document.addEventListener("bx-streak", mount);
 })();
 
+// ----- Level badges: load the picture maker only when someone asks for a badge -----
+window.BXBadge = function (b) {
+  if (window.BXCard && BXCard.badge) return BXCard.badge(b);
+  var s = document.createElement("script"); s.src = "/share-card.js?v=4"; s.onload = function () { BXCard.badge(b); }; document.body.appendChild(s);
+};
+
 // ----- Your progress, in one place: the homepage "welcome back" card, the /progress page and the tab bar dots -----
 (function () {
   function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }

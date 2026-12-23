@@ -112,3 +112,20 @@ html body .ah-deal .code,html body .ah-deal .code .mono{color:var(--ink)}html bo
 :root[data-theme="dark"] body main.course .lt :is(.lt-k,.lt-c,.lt-c span){color:var(--body-ink)}
 :root[data-theme="dark"] main.lesson .w-dn{color:#ee8176}
 :root:not([data-theme="dark"]) main.lesson :is(.l-recap .l-h,.l-recap .w-up){color:color-mix(in srgb,var(--green) 85%,#000)}
+
+/* ---------- Badge shelf (/certificate) and the news box that asks first (/sessions) ---------- */
+.bdg{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem .8rem}
+.bdg li{margin:0}.bdg li>*{display:flex;flex-direction:column;align-items:center;width:100%;padding:.4rem .2rem;border:0;background:none;color:var(--ink);font:inherit;text-align:center;text-decoration:none;cursor:pointer;border-radius:14px}
+.bdg-c{display:grid;place-items:center;width:104px;height:104px;margin:0 0 .7rem;border-radius:50%;border:2px dashed var(--soft-line-strong);transition:transform .25s var(--ease)}
+.bdg-c .lt-g{width:62px;height:39px;margin:0;opacity:.45;background:none}
+.bdg .ok .bdg-c{border:0;background:var(--lv);box-shadow:inset 0 0 0 5px var(--lv),inset 0 0 0 7px rgba(251,249,244,.5),var(--lift)}
+.bdg .ok .bdg-c .lt-g{opacity:1;color:#fbf9f4}
+.tst .bdg .ok .lt-g :is(.g-ln,.g-ma,.g-up-ln,.g-dn-ln,.g-up,.g-dn){stroke:#fbf9f4}.tst .bdg .ok .lt-g :is(.g-up,.g-dot-up,.g-dot-dn,.g-flag){fill:#fbf9f4}.tst .bdg .ok .lt-g .g-dn{fill:none}.tst .bdg .ok .lt-g :is(.g-box,.g-tp,.g-sl){fill:rgba(251,249,244,.28)}
+@media(hover:hover){.bdg li>*:hover .bdg-c{transform:translateY(-3px)}}
+.bdg small{font:500 .86rem/1.3 var(--sans);color:var(--muted)}.bdg b{font:600 1rem/1.25 var(--serif);margin:.1rem 0 .2rem;text-wrap:balance}.bdg em{font:600 .86rem/1.3 var(--sans);font-style:normal;text-decoration:underline;text-underline-offset:3px}
+.bdg-h{font:600 1.6rem/1.2 var(--serif);margin:2.8rem 0 0;text-align:center}.cert-note{text-align:center;font-size:.95rem;color:var(--muted);margin:1.8rem auto 0;max-width:30em}
+#cert{text-align:center}#cert .tst-lead{margin-left:auto;margin-right:auto}
+.tst-badge{background:var(--card)}
+.tv-news.tv-ask{height:auto;padding:1.5rem 1.6rem;display:flex;align-items:center;justify-content:space-between;gap:1rem 1.5rem;flex-wrap:wrap}.tv-ask p{margin:0;color:var(--body-ink)}.tv-ask p b{display:block;color:var(--ink)}
+@media(max-width:600px){.bdg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tst-res~.tst-acts,.sk-done+.tst-acts{margin-top:1.1rem}

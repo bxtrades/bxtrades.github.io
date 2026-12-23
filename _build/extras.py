@@ -8,7 +8,7 @@ esc = lambda s: _html.escape(str(s), quote=True)  # noqa: E731
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = json.load(open(os.path.join(ROOT, "data/course.json"), encoding="utf-8"))
-V = {"review": 3, "certificate": 4, "plan": 2, "league": 1, "progress": 4, "templates": 1, "playground": 5}
+V = {"review": 3, "certificate": 5, "plan": 2, "league": 1, "progress": 4, "templates": 1, "playground": 5}
 
 def wrap(inner, cls="tst"):
     return f'''  <main class="page {cls}" id="main">
@@ -25,10 +25,10 @@ open(os.path.join(ROOT, "review.html"), "w", encoding="utf-8").write(page(
     scripts=f'<script src="/review.js?v={V["review"]}"></script>'))
 
 # Certificate
-cert = {"lessons": sum(len(lv["lessons"]) for lv in C["levels"]), "levels": [{"id": lv["id"], "title": lv["title"]} for lv in C["levels"]]}
+cert = {"lessons": sum(len(lv["lessons"]) for lv in C["levels"]), "levels": [{"n": i + 1, **lv} for i, lv in enumerate(json.load(open(os.path.join(ROOT, "_build/levels.json"), encoding="utf-8")))]}
 open(os.path.join(ROOT, "certificate.html"), "w", encoding="utf-8").write(page(
-    "/certificate", "Your course certificate | Trading Made Simple | BXTrades",
-    f"Pass all {len(C['levels'])} level tests of the free Trading Made Simple course and download a certificate with your name on it.",
+    "/certificate", "Your badges and certificate | Trading Made Simple | BXTrades",
+    f"Pass all {len(C['levels'])} level tests of the free Trading Made Simple course: earn a badge for each one, then a certificate with your name on it.",
     wrap('''    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">Certificate</li></ol></nav>
     <div id="cert" aria-live="polite"></div>'''),
     current="/learn/", og="og-certificate.jpg", crumbs=[("Home", "/"), ("Free course", "/learn/"), ("Certificate", "/certificate")],

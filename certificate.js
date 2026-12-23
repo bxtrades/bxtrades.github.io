@@ -12,15 +12,24 @@
     C.levels = C.levels.filter(function (l) { return FIRST9.indexOf(l.id) > -1; });
   var passed = C.levels.filter(function (l) { return tests[l.id] >= 80; });
 
+  // One coin per level: in the level's ink once its test is passed, an outline until then
+  function shelf() {
+    return '<ol class="bdg">' + C.levels.map(function (l, i) {
+      var b = tests[l.id], ok = b >= 80, coin = '<span class="bdg-c" aria-hidden="true">' + (l.glyph || "") + "</span><small>Level " + (l.n || i + 1) + "</small><b>" + esc(l.title) + "</b>";
+      return '<li class="' + (ok ? "ok" : "") + '" style="--lv:' + (l.ink || "#1f7a4d") + '">' + (ok ? '<button type="button" data-bdg="' + i + '">' + coin + "<em>" + b + "% · Share</em></button>" :
+        '<a href="/learn/test-' + l.id + '">' + coin + "<em>" + (b != null ? "Best " + b + "%. Try again" : "Take the test") + "</em></a>") + "</li>";
+    }).join("") + "</ol>";
+  }
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-bdg]"); if (!b || !window.BXBadge) return;
+    var i = +b.dataset.bdg, l = C.levels[i]; BXBadge({ n: l.n || i + 1, title: l.title, pct: tests[l.id], ink: l.ink, glyph: l.glyph });
+  });
+
   if (passed.length < C.levels.length) {
-    box.innerHTML = '<p class="tst-k">Free course · certificate</p><h1>Your course certificate</h1>' +
-      '<p class="tst-lead">Pass all ' + C.levels.length + " level tests to unlock a certificate you can download and share. You've passed <b>" + passed.length + " of " + C.levels.length + "</b>.</p>" +
+    box.innerHTML = '<p class="tst-k">Free course · certificate</p><h1>Badges and certificate</h1>' +
+      '<p class="tst-lead">Every level test you pass earns a badge. Collect all ' + C.levels.length + " and you unlock your course certificate. You have <b>" + passed.length + " of " + C.levels.length + "</b>.</p>" +
       '<div class="cert-bar"><i style="width:' + (100 * passed.length / C.levels.length) + '%"></i></div>' +
-      '<ol class="cert-lvls">' + C.levels.map(function (l, i) {
-        var b = tests[l.id], ok = b >= 80;
-        return '<li class="' + (ok ? "ok" : "") + '"><span>Level ' + (i + 1) + "</span><b>" + esc(l.title) + "</b>" +
-          (ok ? "<em>✓ " + b + "%</em>" : '<a href="/learn/test-' + l.id + '">' + (b != null ? "Best " + b + "% · try again ›" : "Take the test ›") + "</a>") + "</li>";
-      }).join("") + "</ol>";
+      shelf() + '<p class="cert-note">Get 80% or more on a level test to earn its badge. Tap a badge you have earned to share it.</p>';
     return;
   }
 
@@ -32,7 +41,7 @@
     '<label class="cert-name">Your name<input id="cert-n" type="text" maxlength="40" autocomplete="name" placeholder="Your name" value="' + esc(name) + '"></label>' +
     '<canvas id="cert-cv" width="1600" height="1130" aria-label="Your course certificate"></canvas>' +
     '<div class="tst-acts"><button type="button" class="tst-go" id="cert-dl">Download picture</button><button type="button" class="tst-again" id="cert-sh">Share</button></div>' +
-    '<p class="tst-small" id="cert-msg" aria-live="polite"></p>';
+    '<p class="tst-small" id="cert-msg" aria-live="polite"></p><h2 class="bdg-h">Your badges</h2>' + shelf();
   var cv = document.getElementById("cert-cv"), ctx = cv.getContext("2d"), input = document.getElementById("cert-n");
   var logo = new Image(); logo.src = "/images/logo-bx.png";
   var date = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });

@@ -237,7 +237,41 @@
     navigator.share({ files: [f], text: cur.text }).then(function () { track("card-" + cur.name + "-share"); }, function () {});
   }
 
+  // Level badge: a coin in the level's own ink with its drawing. b: { n, title, pct, ink, glyph (svg markup) }
+  function glyphImg(svg, line, soft) {
+    var css = "svg{fill:none;stroke:" + line + ";stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.g-ln,.g-ma,.g-up-ln,.g-dn-ln{stroke-width:2}.g-dash{stroke-dasharray:3 3;stroke-width:1.2}.g-up,.g-dn,.g-dot-up,.g-dot-dn,.g-flag{fill:" + line + "}.g-dn{fill:none}.g-box,.g-tp,.g-sl{fill:" + soft + ";stroke:none}";
+    var s = svg.replace(/<svg[^>]*>/, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 40" width="640" height="400"><style>' + css + "</style>");
+    return new Promise(function (r) { var im = new Image(); im.onload = function () { r(im); }; im.onerror = function () { r(null); }; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s); });
+  }
+  function drawBadge(b, art) {
+    var cv = document.createElement("canvas"); cv.width = W; cv.height = H; var g = cv.getContext("2d"), cx = W / 2, cy = 545, R = 285, SERIF = "'Source Serif 4', Georgia, serif";
+    g.fillStyle = C.bg; g.fillRect(0, 0, W, H);
+    g.save(); g.globalAlpha = .1; g.fillStyle = b.ink; rr(g, 48, 48, W - 96, H - 96, 40); g.fill(); g.restore();
+    if (logo.naturalWidth) { g.save(); g.beginPath(); g.arc(128, 136, 36, 0, Math.PI * 2); g.clip(); g.drawImage(logo, 92, 100, 72, 72); g.restore(); }
+    g.textBaseline = "middle"; g.textAlign = "left"; g.fillStyle = C.ink; g.font = "600 36px " + SERIF; g.fillText("BXTrades", 184, 124);
+    g.fillStyle = C.muted; g.font = "500 24px " + SANS; g.fillText("Trading Made Simple, the free course", 184, 160);
+    // coin: scalloped edge, thin ring, the level's drawing
+    g.fillStyle = b.ink; g.beginPath();
+    for (var i = 0; i <= 720; i++) { var a = i / 720 * Math.PI * 2, rad = R + 9 * Math.cos(a * 36), px = cx + rad * Math.cos(a), py = cy + rad * Math.sin(a); if (i) g.lineTo(px, py); else g.moveTo(px, py); }
+    g.closePath(); g.fill();
+    g.strokeStyle = "rgba(251,249,244,.55)"; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, R - 34, 0, Math.PI * 2); g.stroke();
+    g.textAlign = "center"; g.fillStyle = C.card; g.font = "600 40px " + SANS; g.fillText("Level " + b.n, cx, cy - 165);
+    if (art) g.drawImage(art, cx - 176, cy - 118, 352, 220);
+    g.fillStyle = C.hi; rr(g, cx - 92, cy + 128, 184, 66, 33); g.fill(); g.fillStyle = C.ink; g.font = "600 36px " + SANS; g.fillText(b.pct + "%", cx, cy + 163);
+    // words
+    g.fillStyle = C.ink; g.font = "600 72px " + SERIF; var y = wrap(g, b.title, cx, 960, W - 200, 80, 2);
+    g.fillStyle = C.muted; g.font = "400 34px " + SANS; g.fillText("Level test passed" + (b.pct === 100 ? " with a perfect score" : ""), cx, y + 6);
+    g.fillStyle = C.ink; g.font = "600 32px " + SANS; g.fillText("Learn free at bxtrades.com/learn", cx, H - 112);
+    return cv;
+  }
+
   window.BXCard = {
+    badge: function (b) {
+      Promise.all([ready(), glyphImg(b.glyph, C.card, "rgba(251,249,244,.28)")]).then(function (r) {
+        open(drawBadge(b, r[1]), "BXTrades level " + b.n + " badge", "I just passed Level " + b.n + " (" + b.title + ") of a free trading course: https://bxtrades.com/learn/", "Made on your device. Nothing is uploaded.");
+        track("badge-open-" + b.n);
+      });
+    },
     trade: function (t, IMG) {
       ready().then(function () {
         var id = (t.imgs || [])[0];

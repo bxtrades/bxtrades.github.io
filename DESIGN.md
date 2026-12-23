@@ -405,3 +405,8 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - The reminder is a calendar file (.ics) with a daily event for 60 days. Nothing is sent to us.
 - Orange (`#e08a2c`) is used for the flame and streak dots only, besides medium-impact news.
 - GoatCounter: `streak-day-<n>` (30plus after 30), `streak-reminder`.
+
+## Level badges (23 Dec 2026)
+- Passing a level test (80%+) earns a badge. `/certificate` is the shelf ("Badges and certificate"), and the test result has "Share your badge". `window.BXBadge()` in site-extras.js loads share-card.js only when asked; `BXCard.badge` draws the picture on the device.
+- Drawings and inks come from course.py (`_build/levels.json`), so a new level gets a badge by itself. Badges are worked out from `bxt-tests-v1`; nothing new is saved. GoatCounter: `badge-open-<n>`, plus share-card.js's own share and download events.
+- /sessions: TradingView's news box only loads after "Show the news" (it can set cookies).

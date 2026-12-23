@@ -89,8 +89,10 @@
       (passed && (function () { var all = store(); return (T.levels || []).every(function (id) { return all[id] >= 80; }); })() ? '<a class="l-test" href="/certificate"><span>Every level passed</span><b>🎓 Get your certificate ›</b><small>Download it with your name on, and share it</small></a>' : "") +
       '<div class="tst-acts">' +
       (passed && T.next ? '<a class="tst-go" href="/learn/' + T.next.first + '">Start Level ' + T.next.n + " ›</a>" : "") +
+      (passed ? '<button type="button" class="tst-again tst-badge" id="tst-badge">Share your badge</button>' : "") +
       '<button type="button" class="tst-again" id="tst-again">' + (passed ? "Try for a better score" : "Try again") + "</button>" +
       '<a class="tst-again" href="/learn/">All levels</a></div>';
+    var bg = document.getElementById("tst-badge"); if (bg) bg.addEventListener("click", function () { BXBadge({ n: T.n, title: T.title, pct: Math.max(pct, was || 0), ink: T.ink, glyph: T.glyph }); });
     document.getElementById("tst-again").addEventListener("click", begin);
     if (window.BXStreak) BXStreak.celebrate(box.querySelector(".tst-res"));
     if (passed) document.dispatchEvent(new CustomEvent("bxt:xp"));

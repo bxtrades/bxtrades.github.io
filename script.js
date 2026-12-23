@@ -544,7 +544,14 @@ function drawWidgets() {
     save_image: false, calendar: false, withdateranges: false, support_host: "https://www.tradingview.com"
   });
   const news = document.getElementById("tv-news");
-  if (news) tvWidget(news, "embed-widget-events.js", {
+  // TradingView's news box can set its own cookies, so it only loads when someone asks for it
+  if (news && !news.dataset.on) {
+    if (!news.querySelector("button")) {
+      news.classList.add("tv-ask");
+      news.innerHTML = '<p><b>US news list from TradingView</b>It loads from their website and may set their cookies.</p><button type="button" class="btn">Show the news</button>';
+      news.querySelector("button").addEventListener("click", function () { news.dataset.on = "1"; news.classList.remove("tv-ask"); news.textContent = ""; drawWidgets(); });
+    }
+  } else if (news) tvWidget(news, "embed-widget-events.js", {
     colorTheme: dark ? "dark" : "light", isTransparent: true, width: "100%", height: "100%",
     locale: "en", importanceFilter: "0,1", countryFilter: "us"
   });
