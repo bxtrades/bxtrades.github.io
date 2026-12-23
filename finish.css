@@ -148,3 +148,8 @@ html body .nx-card{background:color-mix(in srgb,var(--c,#c39a2c) 15%,var(--card)
 .nx-card .nx-art{display:block;padding:14px 18px 0!important;min-height:6rem}.nx-card .nx-art .art{max-width:210px;margin:0 auto}.nx-card>.sfx-glow{display:none}
 html body .nx-card b{font:600 1.15rem/1.25 var(--serif)}html body .nx-card small{color:var(--body-ink)}
 html body .nx-row{gap:20px}
+
+/* Top bar: fits on small laptops and tablets on their side (it ran off the edge at 1020-1050px and 1130-1190px) */
+@media(min-width:1121px) and (max-width:1250px){html body .topbar .logo span{display:none}}
+@media(min-width:901px) and (max-width:1080px){html body .topbar .links{gap:.7rem!important}html body .topbar .links a,html body .topbar .links .nav-explore{font-size:.86rem}}
+@media(min-width:601px) and (max-width:900px){html body main.course{overflow-x:clip}}

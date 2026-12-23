@@ -356,7 +356,9 @@
 (function () {
   var V = "1", cache = {};
   function load(k) { return cache[k] || (cache[k] = fetch("/images/art/" + k + ".svg?v=" + V).then(function (r) { if (!r.ok) throw 0; return r.text(); })); }
-  document.querySelectorAll("[data-art]").forEach(function (el) { load(el.dataset.art).then(function (t) { el.innerHTML = t; var c = el.firstChild.style.getPropertyValue("--c"); if (el.closest(".nx-card")) el.closest(".nx-card").style.setProperty("--c", c); }).catch(function () {}); });
+  // fills every empty data-art spot with its drawing, and hands the drawing's colour to the card around it
+  window.BXArt = function (root) { root.querySelectorAll("[data-art]").forEach(function (el) { load(el.dataset.art).then(function (t) { el.innerHTML = t; var c = el.firstChild.style.getPropertyValue("--c"); var card = el.closest(".nx-card, .wb-t"); if (card) card.style.setProperty("--c", c); }).catch(function () {}); }); };
+  BXArt(document);
   var P = { "/progress": "progress", "/community": "discord", "/league": "league", "/quiz": "quiz", "/about": "about", "/videos": "videos", "/playground": "playground", "/today": "today", "/cheatsheet": "cheatsheet",
     "/glossary": "glossary", "/journal": "journal", "/plan": "plan", "/risk": "risk", "/prop-firms": "prop-firms", "/prop-calculator": "prop-calculator", "/simulator": "simulator", "/tracker": "tracker", "/sessions": "sessions",
     "/calendar": "calendar", "/templates": "templates", "/vote": "vote", "/media": "media", "/backtester": "backtester", "/backtests": "backtests", "/week-ahead": "week-ahead" };

@@ -91,6 +91,8 @@ if __name__ == "__main__":
     for k in ("/learn/", "/cheatsheet"):
         s, c = re.subn(r'(<a class="sig-pic[^"]*" href="' + re.escape(k) + r'"[^>]*>)(?:<img [^>]*>|<svg class="art".*?</svg>)', lambda m: m[1].replace('"sig-pic"', '"sig-pic is-art"') + svg(k).replace("#5a6fae", "#3f8f63"), s, flags=re.S); h += c
     assert h == 2, h
+    for k in ("/bullrun",):   # the Bull Run card under the headline
+        s, c = re.subn(r'(<!--art:' + re.escape(k) + r'-->).*?(<!--/art-->)', lambda m: m[1] + svg(k) + m[2], s, flags=re.S); assert c == 1, k
     open(p, "w", encoding="utf-8").write(s)
     p = os.path.join(ROOT, "links.html"); s = open(p, encoding="utf-8").read(); b = 0
     for k in ("/learn/", "discord", "email"):

@@ -9,7 +9,7 @@
   cv.className = "hero-chart"; cv.setAttribute("aria-hidden", "true"); hero.insertBefore(cv, hero.firstChild);
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches, desk = document.getElementById("bx-desk");
   var TICKS = 22, STEP_MS = 520;                       // price changes in one candle; time to move along one place
-  var W, H, step, wide, edge, top, base, tall, up, dn, lo = 0, hi = 1, grow = 0, low = false, seen = true, raf = 0, last = 0;
+  var W, H, step, wide, edge, top, base, tall, up, dn, pen, lo = 0, hi = 1, grow = 0, low = false, seen = true, raf = 0, last = 0;
   var bars = [], px = 100, live, shown, wait = 0, moved = STEP_MS;
   var seed = 1 + Math.floor(Math.random() * 2147483000); // a different market every visit
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
@@ -46,16 +46,25 @@
     var a = live.l, b = live.h, n = Math.ceil(edge / step) + 1; bars.slice(-n).forEach(function (x) { a = Math.min(a, x.l); b = Math.max(b, x.h); });
     lo += (a - lo) * k; hi += (b - hi) * k;
   }
-  function ink() { var s = getComputedStyle(document.documentElement); up = s.getPropertyValue("--green").trim() || "#1f7a4d"; dn = s.getPropertyValue("--red").trim() || "#b8332a"; }
+  function ink() { var s = getComputedStyle(document.documentElement); up = s.getPropertyValue("--green").trim() || "#1f7a4d"; dn = s.getPropertyValue("--red").trim() || "#b8332a"; pen = s.getPropertyValue("--ink").trim() || "#1d1c1a"; }
   function y(p) { return top * .88 - (p - lo) / (hi - lo || 1) * top * .74; }
   function rect(x, a, w, h, r) { g.beginPath(); if (g.roundRect) g.roundRect(x, a, w, h, r); else g.rect(x, a, w, h); g.fill(); }
 
+  function sketch(b, x, a, w, h) {
+    var j = b.j || (b.j = [bell(), bell(), bell(), bell(), bell(), bell()]), r = x + w, z = a + h, m = x + w / 2, t = y(Math.max(b.h, b === live ? shown : b.c)), u = y(Math.min(b.l, b === live ? shown : b.c));
+    g.strokeStyle = pen; g.lineWidth = 1.5; g.lineJoin = g.lineCap = "round"; g.beginPath();
+    g.moveTo(x + j[0], a + j[1] * .6); g.quadraticCurveTo(m, a + j[2], r + j[3] * .7, a); g.quadraticCurveTo(r + j[4], (a + z) / 2, r, z + j[5] * .6);
+    g.quadraticCurveTo(m, z + j[1], x, z); g.quadraticCurveTo(x + j[2], (a + z) / 2, x + j[0], a + j[1] * .6);
+    if (a - t > 1.5) { g.moveTo(m + j[3] * .7, t); g.lineTo(m, a); } if (u - z > 1.5) { g.moveTo(m, z); g.lineTo(m + j[4] * .7, u); }
+  }
   function one(b, cx, c, now) {
     if (cx < -step || cx > W + step) return;
     // fainter in the middle, where the words are; the newest candle is a touch stronger
     var mid = Math.max(0, 1 - Math.abs(cx - W / 2) / (wide ? W * .36 : W * .7)), bw = step * .56, a = y(Math.max(b.o, c)), z = y(Math.min(b.o, c));
     g.fillStyle = c >= b.o ? up : dn; g.globalAlpha = (wide ? .2 : .13) * (1 - .68 * mid) * (now ? 1.7 : 1);
-    g.fillRect(cx - .75, y(Math.max(b.h, c)), 1.5, Math.max(1, y(Math.min(b.l, c)) - y(Math.max(b.h, c)))); rect(cx - bw / 2, a, bw, Math.max(2, z - a), 2);
+    var al = g.globalAlpha; rect(cx - bw / 2 + 2, a + 2, bw, Math.max(2, z - a), 2);
+    // the ink: a wobbly outline over the colour, like the drawings on the cards
+    g.globalAlpha = Math.min(1, al * 1.25); sketch(b, cx - bw / 2, a, bw, Math.max(3, z - a)); g.stroke();
     var vh = Math.max(2, b.v * tall * grow);
     g.globalAlpha = (wide ? .16 : .13) * (1 - .45 * mid) * (now ? 1.4 : 1); rect(cx - bw / 2 - 1, base - vh, bw + 2, vh, [4, 4, 0, 0]);
   }

@@ -53,3 +53,26 @@ html body .sig-card .sig-txt .k{color:var(--body-ink)}
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .hero-chart.is-on{opacity:1}
 @media(prefers-reduced-motion:reduce){.hero-chart,.art,.tools-art .tl .art{transition:none!important}}
+
+/* Homepage, first screen: the same ink as the cards below */
+.ah-game{--c:#3f7fb0;display:flex;align-items:center;gap:.9rem;max-width:32rem;margin:1.4rem auto 0;padding:.7rem 1rem;text-decoration:none;color:var(--ink);text-align:left}
+html body .ah-game{background:color-mix(in srgb,var(--c) 16%,var(--card));transition:transform .2s,box-shadow .2s}
+.ah-game .g-e{flex:none;width:5rem}
+.ah-game .g-t{flex:1;display:flex;flex-direction:column;line-height:1.3}.ah-game .g-t b{font:600 1.2rem/1.25 var(--serif)}
+.ah-game .g-t small{color:var(--body-ink);font-size:.86rem}
+.ah-game .g-go{font-weight:600;background:var(--hi);color:#1d1c1a;padding:.4rem .85rem;font-size:.92rem;white-space:nowrap}
+html body .ah-game,html body .wb-t{border:2px solid var(--ink);border-radius:var(--ink-r);box-shadow:4px 5px 0 color-mix(in srgb,var(--c,#c39a2c) 38%,var(--paper))}
+html body .ah :is(.pill,.g-go){border:2px solid #1d1c1a;border-radius:12px 15px 11px 16px/15px 11px 16px 12px}
+html body .ah .pill{box-shadow:3px 4px 0 color-mix(in srgb,var(--hi) 45%,var(--paper))}
+html body .wb-t{background:var(--card);box-shadow:none;border-width:1.5px}
+html body .wb-t:first-child{background:color-mix(in srgb,var(--hi) 28%,var(--card))}
+html body .wb-t :is(small,span){color:var(--body-ink)}
+@media(hover:hover){html body :is(.ah-game,.wb-t):hover{transform:translate(-1px,-2px);box-shadow:6px 8px 0 color-mix(in srgb,var(--c,#c39a2c) 45%,var(--paper))}}
+/* a marker stroke behind "any market" */
+html body .ah-hero .hl{position:relative;display:inline-block;white-space:nowrap;background:none!important;animation:none}
+.ah-hero .hl::before{content:"";position:absolute;z-index:-1;left:-.12em;right:-.14em;top:.44em;bottom:.02em;background:var(--hi);animation:mkr .7s .5s cubic-bezier(.6,0,.2,1) both;
+  -webkit-mask:url("/images/art/marker.svg?v=1") 0 0/100% 100% no-repeat;mask:url("/images/art/marker.svg?v=1") 0 0/100% 100% no-repeat}
+@keyframes mkr{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media(max-width:700px){.ah-game .g-e{width:3.6rem}.ah-game{gap:.7rem;padding:.65rem .75rem}.ah-game .g-t small{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){.ah-hero .hl::before{animation:none}}
+:root[data-theme="dark"] .ah-hero .hl::before{background:color-mix(in srgb,var(--hi) 42%,var(--paper))}
