@@ -73,3 +73,66 @@
 @media(max-width:760px){.px{padding:1rem 1rem 1.1rem}.px-top,.px-leaks{grid-template-columns:1fr}.px-ba{grid-template-columns:1fr 1fr}.px-hist{gap:.2rem}.px-strip span{flex:1 1 28%}.px-ba.three{grid-template-columns:1fr}}
 #stats+*{margin-bottom:1.5rem}
 @media(prefers-reduced-motion:reduce){.px-meter i{transition:none}}
+
+/* --- Main cards in the site's ink style (23 Dec 2026): same outline, tint and off-register colour as the Tools tiles --- */
+html body .px-hero{--c:#3f8f63;border:2px solid var(--ink);border-radius:16px 22px 18px 24px/22px 16px 24px 18px;background:color-mix(in srgb,var(--c) 14%,var(--card));box-shadow:6px 6px 0 color-mix(in srgb,var(--c) 38%,var(--paper));padding:clamp(1.2rem,3vw,2rem);margin:0 6px 2.2rem 0}
+html body .px-hero.px-exit{margin-top:2rem}
+.px-hero h2,.px-hero h3{font:600 1.15rem/1.3 var(--sans);color:var(--body-ink);margin:0}
+.px-hero h4{font:600 1.15rem/1.3 var(--serif);margin:1.8rem 0 .5rem}
+.px-hero .px-top h4,.px-hero .px-leaks h4{margin-top:0}
+.px-lead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1rem,4vw,2.6rem);align-items:center;margin-bottom:1.6rem}
+.px-hero .px-big{font:600 clamp(2.5rem,6.5vw,4rem)/1.08 var(--serif);letter-spacing:-.025em;margin:.2rem 0 .7rem;font-variant-numeric:lining-nums tabular-nums}
+.px-big>span{background:linear-gradient(transparent 62%,var(--hi) 62%,var(--hi) 92%,transparent 92%);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.px-hero .px-big.bad{color:var(--ink)}.px-big.bad>span{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--red) 45%,transparent) 62%,color-mix(in srgb,var(--red) 45%,transparent) 92%,transparent 92%)}
+.px-hero .px-sub{color:var(--body-ink);font-size:1rem;max-width:34rem;margin:0 0 .3rem}
+.px-hero .px-note{border-left:0;background:var(--card);border-radius:10px 14px 11px 13px;padding:.75rem 1rem;margin-top:1.2rem!important;font-size:.98rem}
+.px-hero .px-rows li,.px-hero .px-leak,.px .px-checks li{border-top:0;border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 20%,transparent)}
+.px-hero .px-rows li:last-child,.px .px-checks li:last-child{border-bottom:0}
+.px-hero .px-rows li{padding:.7rem 0;font-size:1rem}.px-hero .px-rows b{font-size:1.1rem}
+.px-eval .px-rows{display:grid;grid-template-columns:1fr 1fr;gap:0 2.6rem}
+.px-eval .px-rows li:nth-last-child(2):nth-child(odd){border-bottom:0}
+.px-art{display:block;width:260px;max-width:100%;height:auto;overflow:visible}
+.px-art .ink,.px-art .dot{fill:none;stroke:var(--ink);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.px-art path[fill].ink{fill:#5b8fc0}.px-art .dot{fill:var(--card)}
+.px-art .dash{stroke-dasharray:7 7;stroke-width:2.2}
+.px-art text{font:600 15px var(--sans);fill:var(--body-ink)}
+.px-jr .px-art{width:180px}.px-trust .px-art{width:168px}.px-exit .px-art{width:390px}
+.px-art .st{fill:none;stroke:var(--s);stroke-width:5}.px-art .st.thin{stroke-width:2}
+.px-art .stn{font:700 46px var(--serif);fill:var(--s)}.px-art .stw{font:700 15px var(--sans);letter-spacing:.14em;fill:var(--s)}
+.px-pen{width:28px;height:28px;overflow:visible}
+.px .px-checks li{grid-template-columns:32px minmax(0,1fr);gap:1rem;padding:1rem 0}
+.px-checks b{font-size:1.05rem}.px-checks p{font-size:.98rem}
+.px-hero .px-strip span{border:1.6px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:9px 12px 8px 11px;padding:.5rem .3rem;font-size:.84rem}
+.px-hero .px-strip .me{border:2.4px solid var(--ink)}
+.px-strip span b{display:inline;font-size:1.02rem}
+/* inked bars: outline first, colour printed slightly off */
+.px-bar{grid-column:1/-1;position:relative;display:block;height:15px;width:var(--w);border:1.8px solid var(--ink);border-radius:4px 6px 5px 3px;margin:.1rem 0 .3rem}
+.px-bar::before{content:"";position:absolute;z-index:-1;inset:3px -4px -4px 3px;border-radius:4px;background:color-mix(in srgb,var(--red) 72%,var(--card))}
+.up .px-bar::before{background:color-mix(in srgb,var(--green) 72%,var(--card))}
+.px-leak{position:relative;z-index:0;padding:.75rem 0 .85rem}.px-leak>span{font-size:1rem}.px-leak>b{font-size:1.1rem;font-variant-numeric:tabular-nums}
+.px-hero .px-ba div{background:var(--card);border-radius:10px 14px 11px 13px;padding:.85rem 1rem}
+.px-hero .px-ba b{font:600 1.45rem/1.3 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.px-hero .px-ba.three span:last-child{margin-top:.1rem}
+.px-hist{height:170px;gap:.9rem}
+.px-hist i{position:relative;z-index:0;background:none!important;border:1.8px solid var(--ink);border-radius:5px 7px 2px 2px;min-height:3px}
+.px-hist i::before{content:"";position:absolute;z-index:-1;inset:4px -5px -1px 4px;border-radius:4px;background:color-mix(in srgb,var(--green) 72%,var(--card))}
+.px-hist .l i::before{background:color-mix(in srgb,var(--red) 72%,var(--card))}.px-hist .z i::before{background:var(--rule)}
+.px-hist b{font:600 1.05rem var(--serif)}
+.px:not(.px-hero) h3,.px:not(.px-hero) h2{font-size:1.45rem;margin-bottom:.5rem}
+.px-btn{border-radius:10px 13px 9px 12px}
+.px-costl{display:block;margin-top:1.1rem;font-weight:600}.px-costl .px-sub{font-weight:400;font-size:.9rem}.px-costl input{margin-top:.35rem}
+.px-hero .px-tp input,.px-hero .px-in{background:var(--card)}
+@media(max-width:760px){
+  .px-lead{grid-template-columns:1fr;gap:.8rem;justify-items:start;margin-bottom:1rem}
+  .px-eval .px-rows{grid-template-columns:1fr}.px-eval .px-rows li:nth-last-child(2):nth-child(odd){border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 20%,transparent)}
+  .px-eval .px-art{width:220px}.px-jr .px-art{width:130px}.px-trust .px-art{width:128px}.px-exit .px-art{width:100%}
+  .px-hist{gap:.45rem}.px-hist div{font-size:.72rem}
+}
+/* dark mode: a dimmer highlighter, so the cream numbers stay readable on it */
+:root[data-theme="dark"] .px-big:not(.bad)>span{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--hi) 42%,transparent) 62%,color-mix(in srgb,var(--hi) 42%,transparent) 92%,transparent 92%)}
+@media(max-width:760px){
+  .px-leak{grid-template-columns:minmax(0,1fr) auto}.px-leak>span{grid-area:1/1}.px-leak>b{grid-area:1/2;text-align:right}
+  .px-leak .px-bar{grid-area:2/1;align-self:center;margin:0}.px-leak .px-btn{grid-area:2/2}
+  .px-hero .px-leaks>div+div h4{margin-top:1.6rem}
+  .px-hero .px-ba div{padding:.7rem .7rem;min-width:0}.px-hero .px-ba b{font-size:1.2rem}.px-ba:not(.three) s{display:block;margin:0}
+}

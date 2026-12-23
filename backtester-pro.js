@@ -2,7 +2,7 @@
 (function () {
   var BT = window.BXBacktest, job = 0, lastRes = null, box = document.createElement("div"), eq = document.getElementById("bt-eq");
   if (!BT || !eq) return;
-  box.className = "bt-card px px-trust"; eq.closest(".bt-card").after(box);
+  box.className = "px px-hero px-trust"; box.style.setProperty("--c", "#7a8f3a"); eq.closest(".bt-card").after(box);
   function f(v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2) + "R"; }
   function avg(l) { return l.length ? l.reduce(function (s, t) { return s + t.r; }, 0) / l.length : 0; }
   // Same random numbers every time, so the answer doesn't jump about when nothing changed
@@ -28,7 +28,7 @@
     }
     return o;
   }
-  function check(ok, t, d, extra) { return '<li><span class="px-ic' + (ok ? "" : " no") + '" aria-label="' + (ok ? "Pass" : "Fail") + '">' + (ok ? "✓" : "✕") + "</span><div><b>" + t + "</b><p>" + d + "</p>" + (extra || "") + "</div></li>"; }
+  function check(ok, t, d, extra) { return '<li>' + BXInk.tick(ok) + "<div><b>" + t + "</b><p>" + d + "</p>" + (extra || "") + "</div></li>"; }
   window.BXBtPro = function (res, rules, candles, tfSec) {
     var me = ++job, tr = res.trades, n = tr.length; lastRes = res; box.hidden = !n; if (!n) return;
     if (n < 10) { box.innerHTML = "<h2>Can you trust it?</h2><p class=\"px-sub\">There are only " + n + " trades, which is too few to check. Loosen a rule or use the 1h timeframe for more history.</p>"; return; }
@@ -44,7 +44,8 @@
       var h = n >> 1, a = avg(tr.slice(0, h)), b = avg(tr.slice(h)), L = luck(tr), up = nb.filter(function (x) { return x.s.n && x.s.avgR > 0; }).length, share = nb.length ? up / nb.length : 0;
       var base = res.stats.avgR > 0, ok = [n >= 100, a > 0 && b > 0, base && share >= .7, L.up >= .95], got = ok.filter(Boolean).length, gs = {}; nb.forEach(function (x) { (gs[x.g] = gs[x.g] || []).push(x); });
       var strips = Object.keys(gs).map(function (g) { return '<div class="px-strip" role="group" aria-label="' + g + '">' + gs[g].map(function (x) { return '<span class="' + (x.s.avgR > 0 ? "up" : x.s.n ? "dn" : "") + (x.me ? " me" : "") + '">' + g + " " + x.l + "<br><b>" + (x.s.n ? f(x.s.avgR) : "–") + "</b></span>"; }).join("") + "</div>"; }).join("");
-      box.innerHTML = "<h2>Can you trust it? <small>passes " + got + " of 4 checks</small></h2><p class=\"px-sub\">" + (got === 4 ? "This holds up well. Next, practise it live on the replay or on paper before risking money." : got >= 2 ? "Some of this holds up and some doesn't. Read the crosses first." : "Most of this could be luck. Don't trade it as it is.") + '</p><ul class="px-checks">' +
+      var col = got === 4 ? "var(--green)" : got >= 2 ? "#c27a1f" : "var(--red)";
+      box.innerHTML = '<div class="px-lead">' + BXInk.stamp(got + "/4", "CHECKS", col, got + " of 4 checks passed") + "<div><h2>Can you trust it?</h2><p class=\"px-big\"><span>" + (got === 4 ? "It holds up" : got >= 2 ? "Maybe" : "Not yet") + "</span></p><p class=\"px-sub\">" + (got === 4 ? "Next, practise it on the replay or on paper before risking money." : got >= 2 ? "Some of this holds up and some doesn't. Read the crosses first." : "Most of this could be luck. Don't trade it as it is.") + '</p></div></div><ul class="px-checks">' +
         check(ok[0], "Enough trades", n + " trades. " + (ok[0] ? "That's a decent sample." : "Under 100, a few lucky trades can change the whole result.")) +
         check(ok[1], "Works in both halves", "First half " + f(a) + " a trade, second half " + f(b) + ". " + (ok[1] ? "It made money in both." : a > 0 !== b > 0 ? "It only worked in one of them." : "Neither half made money.")) +
         check(ok[2], "Survives small changes", up + " of " + nb.length + " nearby settings make money. " + (ok[2] ? "The idea matters more than the exact number." : base ? "A good strategy shouldn't depend on one exact number." : share >= .5 ? "Yours loses, and picking a neighbour just because it won is how people fool themselves." : "Tweaking the numbers doesn't rescue it."), strips) +

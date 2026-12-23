@@ -39,6 +39,10 @@
   function line(eq, W, H, lo, hi, col, w) {
     return '<polyline points="' + eq.map(function (v, i) { return (W * i / Math.max(1, eq.length - 1)).toFixed(1) + "," + (6 + (H - 12) * (hi - v) / (hi - lo || 1)).toFixed(1); }).join(" ") + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
   }
+  function area(eq, W, H, lo, hi) {
+    var y = function (v) { return (6 + (H - 12) * (hi - v) / (hi - lo || 1)).toFixed(1); }, x = function (i) { return (W * i / Math.max(1, eq.length - 1)).toFixed(1); };
+    return '<polygon points="0,' + y(0) + " " + eq.map(function (v, i) { return x(i) + "," + y(v); }).join(" ") + " " + W + "," + y(0) + '" fill="var(--c)" opacity=".45" transform="translate(4 4)"/>';
+  }
   function draw() {
     var host = args.host, list = args.list, f = function (x) { return args.fmtR(Math.round(x * 100) / 100); }, esc = args.esc, html = "", c = calc(list);
     if (list.length < 10) {
@@ -49,10 +53,12 @@
     Object.keys(out).forEach(function (k) { if (!have[k]) delete out[k]; });
     var neg = gs.filter(function (g) { return g.c.tot < -0.005; }).sort(function (a, b) { return a.c.tot - b.c.tot; }).slice(0, 4);
     var pos = gs.filter(function (g) { return g.c.tot > 0.005; }).sort(function (a, b) { return b.c.tot - a.c.tot; }).slice(0, 4);
+    var mxT = Math.max.apply(null, neg.concat(pos).map(function (g) { return Math.abs(g.c.tot); }).concat([.01]));
     function item(g) {
-      return '<div class="px-leak"><span>' + esc(g.label) + "<small>" + g.c.n + " trades, " + Math.round(g.c.wr * 100) + '% won</small></span><b class="' + (g.c.tot > 0 ? "px-up" : "px-dn") + '">' + f(g.c.tot) + '</b><button type="button" class="px-btn" data-out="' + esc(g.k) + '" aria-pressed="' + !!out[g.k] + '" aria-label="Leave out ' + esc(g.label) + '">' + (out[g.k] ? "Left out" : "Leave out") + "</button></div>";
+      return '<div class="px-leak ' + (g.c.tot > 0 ? "up" : "dn") + '" style="--w:' + Math.max(3, Math.abs(g.c.tot) / mxT * 100).toFixed(0) + '%"><span>' + esc(g.label) + "<small>" + g.c.n + " trades, " + Math.round(g.c.wr * 100) + '% won</small></span><b class="' + (g.c.tot > 0 ? "px-up" : "px-dn") + '">' + f(g.c.tot) + '</b><button type="button" class="px-btn" data-out="' + esc(g.k) + '" aria-pressed="' + !!out[g.k] + '" aria-label="Leave out ' + esc(g.label) + '">' + (out[g.k] ? "Left out" : "Leave out") + '</button><i class="px-bar" aria-hidden="true"></i></div>';
     }
-    html += '<div class="px"><h3>What\'s costing you, and what\'s working</h3><p class="px-sub">Groups of ' + MIN + " or more trades. Press “Leave out” to see your results without them.</p>" +
+    var top = neg[0], gain = sum(rs(list).filter(function (x) { return x > 0; }));
+    html += '<div class="px px-hero px-jr" style="--c:#5b8fc0"><div class="px-lead">' + BXInk.bucket(top ? Math.min(1, -top.c.tot / Math.max(gain, .01)) : .08, "A leaking bucket") + "<div><h3>" + (top ? "Your biggest leak" : "No big leaks") + '</h3><p class="px-big">' + (top ? "<span>" + esc(top.label.replace(/^(Setup|Feeling): /, "")) + "</span>" : "<span>So far, so good</span>") + '</p><p class="px-sub">' + (top ? top.c.n + " trades, " + Math.round(top.c.wr * 100) + "% won, " + f(top.c.tot) + " in total. " : "") + "Press “Leave out” on anything below to see your results without it.</p></div></div>" +
       '<div class="px-leaks"><div><h4>Costing you</h4>' + (neg.length ? neg.map(item).join("") : '<p class="px-sub">Nothing with ' + MIN + '+ trades is losing overall.</p>') + "</div><div><h4>Working</h4>" + (pos.length ? pos.map(item).join("") : '<p class="px-sub">Nothing with ' + MIN + "+ trades is winning yet.</p>") + "</div></div>";
     var on = Object.keys(out);
     if (on.length) {
@@ -63,8 +69,8 @@
         var all = c.eq.concat(k.eq), hi = Math.max.apply(null, all), lo = Math.min.apply(null, all);
         // each curve is spread over the full width, so the shapes can be compared
         html += '<div class="px-ba">' + [["Total", f(c.tot), f(k.tot)], ["Trades", c.n, k.n], ["Win rate", Math.round(c.wr * 100) + "%", Math.round(k.wr * 100) + "%"], ["Biggest drawdown", f(-c.dd), f(-k.dd)]].map(function (x) { return "<div><span>" + x[0] + "</span><s>" + x[1] + "</s><b>" + x[2] + "</b></div>"; }).join("") + "</div>" +
-          '<svg class="px-svg" viewBox="0 0 600 170" preserveAspectRatio="none" role="img" aria-label="Your running total with and without these trades">' + line([0, 0], 600, 170, lo, hi, "var(--rule)", 1) + line(c.eq, 600, 170, lo, hi, "var(--muted)", 1.6) + line(k.eq, 600, 170, lo, hi, "var(--green)", 2.6) + "</svg>" +
-          '<div class="px-key"><span style="--k:var(--muted)">All trades</span><span style="--k:var(--green)">Without them</span></div>' +
+          '<svg class="px-svg" viewBox="0 0 600 170" preserveAspectRatio="none" role="img" aria-label="Your running total with and without these trades">' + line([0, 0], 600, 170, lo, hi, "var(--rule)", 1) + area(k.eq, 600, 170, lo, hi) + line(c.eq, 600, 170, lo, hi, "var(--muted)", 1.6) + line(k.eq, 600, 170, lo, hi, "var(--ink)", 2.8) + "</svg>" +
+          '<div class="px-key"><span style="--k:var(--muted)">All trades</span><span style="--k:var(--ink)">Without them</span></div>' +
           '<p class="px-note">Removing your worst group always looks better afterwards. Treat it as one rule to test on your next 20 trades, not as proof.</p>';
       }
       html += '<p style="margin:.9rem 0 0"><button type="button" class="px-btn" data-out-clear>Put everything back</button></p>';

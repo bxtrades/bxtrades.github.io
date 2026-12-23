@@ -3,11 +3,12 @@
   var root = document.getElementById("rk"), grid = root && root.querySelector(".rk-grid"); if (!grid) return;
   var KEY = "bxt-risk-tp-v1", S = { tp: [[1, 50], [2, 50], ["", ""]], cost: "", be: true }, last = null;
   try { var o = JSON.parse(localStorage.getItem(KEY)); if (o && o.tp) S = o; } catch (e) {}
-  var sec = document.createElement("section"); sec.className = "px"; sec.style.marginTop = "1.5rem"; sec.hidden = true;
-  sec.innerHTML = '<div class="px-top"><div><h2>Your exit plan</h2><p class="px-sub">Taking some profit early feels safer, but it shrinks your winners. See what your plan really pays.</p><div class="px-tp"><span></span><span class="h">Take profit at (R)</span><span class="h">Close this much (%)</span>' +
+  var sec = document.createElement("section"); sec.className = "px px-hero px-exit"; sec.style.setProperty("--c", "#3f8f63"); sec.hidden = true;
+  sec.innerHTML = '<div class="px-lead"><div id="px-draw"></div><div><h2>What your exit plan pays</h2><p class="px-big"><span id="px-full"></span></p><p class="px-sub" id="px-msg"></p></div></div>' +
+    '<div class="px-top"><div><h4>Your plan</h4><div class="px-tp"><span></span><span class="h">Take profit at (R)</span><span class="h">Close this much (%)</span>' +
     [0, 1, 2].map(function (i) { return "<b>" + (i + 1) + '</b><input type="number" inputmode="decimal" min="0" step="0.5" data-i="' + i + '" data-j="0" aria-label="Target ' + (i + 1) + ' in R"><input type="number" inputmode="numeric" min="0" max="100" step="5" data-i="' + i + '" data-j="1" aria-label="Percent closed at target ' + (i + 1) + '">'; }).join("") +
-    '</div><p class="px-sub" id="px-left" style="margin:.6rem 0"></p><label class="px-check"><input type="checkbox" id="px-be"> Move my stop to entry after the first target</label><label style="display:block;margin-top:.9rem;font-weight:600">Costs for the whole trade <span class="px-sub" style="font-weight:400">(spread and commission)</span><input class="px-in" id="px-cost" type="number" inputmode="decimal" min="0" step="any" placeholder="0" style="margin-top:.35rem"></label></div>' +
-    '<div><p class="px-sub" style="margin:0">If every target hits</p><p class="px-big" id="px-full"></p><ul class="px-rows" id="px-out"></ul></div></div><p class="px-note" id="px-msg"></p><h4>If you hit a losing streak at this risk</h4><div class="px-ba three" id="px-streak"></div>';
+    '</div><p class="px-sub" id="px-left" style="margin:.6rem 0"></p><label class="px-check"><input type="checkbox" id="px-be"> Move my stop to entry after the first target</label><label class="px-costl">Costs for the whole trade <span class="px-sub">(spread and commission)</span><input class="px-in" id="px-cost" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label></div>' +
+    '<div><h4>How it could go</h4><ul class="px-rows" id="px-out"></ul></div></div><h4>If you hit a losing streak at this risk</h4><div class="px-ba three" id="px-streak"></div>';
   grid.after(sec);
   var $ = function (id) { return document.getElementById(id); }, ins = sec.querySelectorAll("[data-i]");
   function fill() { ins.forEach(function (x) { x.value = S.tp[x.dataset.i][x.dataset.j]; }); $("px-be").checked = S.be; $("px-cost").value = S.cost; }
@@ -19,17 +20,18 @@
     var left = 100 - used; t[t.length - 1][1] += left;
     t.forEach(function (x) { full += x[0] * x[1] / 100; });
     var one = t[0][0] * t[0][1] / 100, rest = 1 - t[0][1] / 100;
-    return { full: full, first: rest > 0 ? one - (be ? 0 : rest) : null, last: t[t.length - 1][0], left: left, parts: t.length };
+    return { list: t, full: full, first: rest > 0 ? one - (be ? 0 : rest) : null, last: t[t.length - 1][0], left: left, parts: t.length };
   }
   function row(k, v, s, c) { return "<li><span>" + k + (s ? "<small>" + s + "</small>" : "") + '</span><b class="' + (c || "") + '">' + v + "</b></li>"; }
   function paint() {
     sec.hidden = !last; if (!last) return;
     var L = last, m = function (v) { return (v < 0 ? "−" : "") + L.money(Math.abs(v), L.ccy); }, cost = Math.max(0, +S.cost || 0), p = plan(S.tp, S.be);
-    if (!p) { $("px-full").textContent = "–"; $("px-out").innerHTML = ""; $("px-msg").textContent = "Add at least one target and how much to close there."; $("px-left").textContent = ""; }
+    if (!p) { $("px-full").textContent = "–"; $("px-draw").innerHTML = ""; $("px-out").innerHTML = ""; $("px-msg").textContent = "Add at least one target and how much to close there."; $("px-left").textContent = ""; }
     else {
       var win = p.full * L.loss - cost, lose = L.loss + cost, need = win > 0 ? lose / (win + lose) : null, plain = p.last * L.loss - cost;
       $("px-left").textContent = p.left > 0 ? "The other " + p.left + "% is held to your last target." : "";
-      $("px-full").textContent = (win > 0 ? "+" : "") + m(win); $("px-full").className = "px-big" + (win > 0 ? "" : " bad");
+      $("px-full").textContent = (win > 0 ? "+" : "") + m(win); $("px-full").parentNode.className = "px-big" + (win > 0 ? "" : " bad");
+      $("px-draw").innerHTML = BXInk.exit(p.list, S.be, "Your exit plan drawn as a price path from entry through each target");
       $("px-out").innerHTML = row("Same thing in R", (Math.round(win / L.loss * 100) / 100) + "R", cost ? "After costs" : "") +
         (p.first != null ? row("If only the first target hits", m(p.first * L.loss - cost), S.be ? "The rest closes at your entry" : "The rest hits your stop", p.first * L.loss - cost >= 0 ? "px-up" : "px-dn") : "") +
         row("If the stop hits first", m(-lose), "", "px-dn") + (need ? row("Win rate to break even", Math.ceil(need * 100) + "%", "Counting only full wins and full losses") : "");

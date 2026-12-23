@@ -76,7 +76,7 @@
   };
 
   // ----- the panel -----
-  var panel = document.createElement("section"); panel.className = "px"; panel.setAttribute("aria-live", "polite");
+  var panel = document.createElement("section"); panel.className = "px px-hero px-eval"; panel.style.setProperty("--c", "#3f8f63"); panel.setAttribute("aria-live", "polite");
   document.querySelector(".page .lead").after(panel);
   var dayBox = document.createElement("section"); dayBox.className = "px"; dayBox.hidden = true;
   document.querySelector(".chart-box").after(dayBox);
@@ -117,9 +117,10 @@
       else if (won) note = "You've reached the target. Check your firm's minimum days and best day rules before you stop.";
       else if (A.dd === "intraday") note = "Your firm also counts open profit, which this can't see. If a trade was well up before you closed it, your real fail level is higher than shown.";
     }
-    panel.innerHTML = '<div class="px-top"><div><h2>' + head + '</h2><p class="px-big ' + cls + '">' + big + "</p><p class=\"px-sub\">" + sub + "</p>" +
-      (c.failed < 0 ? '<div class="px-meter"><i class="' + mc + '" style="width:' + Math.round(frac * 100) + '%"></i></div><p class="px-sub">' + (c.room > A.maxLoss ? "Full drawdown available, plus " + money(c.room - A.maxLoss) + " of profit on top</p>" : money(Math.max(0, c.room)) + " of your " + money(A.maxLoss) + " drawdown left</p>") : "") +
-      "</div><ul class=\"px-rows\">" + rows + "</ul></div>" + (note ? '<p class="px-note">' + note + "</p>" : "");
+    var used = mc === "low" ? "var(--red)" : mc === "mid" ? "#e08a2c" : "#3f8f63";
+    panel.innerHTML = '<div class="px-lead">' + BXInk.dial(c.failed >= 0 ? 0 : frac, used, Math.round(frac * 100) + "% of your drawdown is left") + '<div><h2>' + head + '</h2><p class="px-big ' + cls + '"><span>' + big + "</span></p><p class=\"px-sub\">" + sub + "</p>" +
+      (c.failed < 0 ? '<p class="px-sub">' + (c.room > A.maxLoss ? "Full drawdown available, plus " + money(c.room - A.maxLoss) + " of profit on top</p>" : money(Math.max(0, c.room)) + " of your " + money(A.maxLoss) + " drawdown left</p>") : "") +
+      "</div></div>" + (rows ? '<ul class="px-rows">' + rows + "</ul>" : "") + (note ? '<p class="px-note">' + note + "</p>" : "");
     dayBox.hidden = !c.days.length;
     dayBox.innerHTML = '<h2>Day by day</h2><div class="px-tw"><table><thead><tr><th>Day</th><th class="r">Trades</th><th class="r">Result</th><th class="r">Balance</th><th class="r">Fail level that day</th></tr></thead><tbody>' +
       c.days.slice().reverse().slice(0, 30).map(function (d) { return "<tr><td>" + new Date(d.date + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) + '</td><td class="r">' + d.n + '</td><td class="r ' + (d.pnl >= 0 ? "px-up" : "px-dn") + '">' + (d.pnl > 0 ? "+" : "") + money(d.pnl) + '</td><td class="r">' + money(d.close) + '</td><td class="r">' + money(d.floor) + "</td></tr>"; }).join("") + "</tbody></table></div>";
