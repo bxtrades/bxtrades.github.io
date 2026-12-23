@@ -2,12 +2,12 @@
 // Pages: try the network first (so updates show straight away), fall back to the saved copy.
 // Files like CSS, JS and images: show the saved copy instantly, refresh it in the background.
 // Change VERSION whenever you want every visitor to drop their old saved copies.
-const VERSION = "bxt-v147";
+const VERSION = "bxt-v148";
 const CORE = [
   "/", "/tracker", "/prop-calculator", "/journal",
-  "/sessions", "/calendar", "/calendar.css?v=32", "/calendar.js?v=29", "/data/us-calendar.json", "/glossary", "/cheatsheet", "/candlestick-patterns-cheat-sheet", "/chart-patterns-cheat-sheet", "/cheatsheets.css?v=1", "/links", "/privacy", "/terms", "/404.html",
+  "/sessions", "/calendar", "/calendar.css?v=32", "/calendar.js?v=29", "/data/us-calendar.json", "/glossary", "/cheatsheet", "/candlestick-patterns-cheat-sheet", "/chart-patterns-cheat-sheet", "/smart-money-cheat-sheet", "/order-types-cheat-sheet", "/cheatsheets.css?v=2", "/links", "/privacy", "/terms", "/404.html",
   "/videos", "/backtests", "/today", "/learn/", "/risk", "/pages.css?v=35", "/learn.js?v=17", "/course-fx.css?v=5", "/finish.css?v=5", "/art.css?v=5", "/notebook.css?v=2", "/hero-chart.js?v=4", "/chart-play.js?v=2", "/nl.js?v=5", "/lesson.css?v=3", "/course-fx.js?v=5", "/today.js?v=4", "/risk.js?v=6", "/data/course.json", "/tools", "/community", "/replay",
-  "/style.css?v=42", "/site-extras.css?v=56", "/site-extras.js?v=84", "/site-fx.css?v=5", "/site-fx.js?v=5", "/extras-learn.js?v=3", "/desk-hero.css?v=37", "/images/desk-still-m.webp?v=2", "/tools.css?v=5", "/tool-kit.css?v=2", "/script.js?v=37", "/share.js", "/manifest.webmanifest",
+  "/style.css?v=42", "/site-extras.css?v=56", "/site-extras.js?v=85", "/site-fx.css?v=5", "/site-fx.js?v=5", "/extras-learn.js?v=3", "/desk-hero.css?v=37", "/images/desk-still-m.webp?v=2", "/tools.css?v=5", "/tool-kit.css?v=2", "/script.js?v=37", "/share.js", "/manifest.webmanifest",
   "/images/icon-192.png", "/images/apple-touch-icon.png"
 ];
 

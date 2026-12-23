@@ -1,5 +1,5 @@
 /* Cheat sheets: the three cards on /cheatsheet and the two pattern pages (_build/cheatsheets.py) */
-.cs-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem;margin:1.8rem 0 3rem}
+.cs-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.3rem 1.1rem;margin:1.8rem 0 3rem}
 html body .cs-card{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--ink);border-radius:var(--ink-r);box-shadow:5px 6px 0 color-mix(in srgb,#c39a2c 38%,var(--paper));overflow:hidden}
 .cs-pre{display:block;background:#fff;border-bottom:1px solid var(--rule)}.cs-pre img{display:block;width:100%;height:auto}
 .cs-card>div{display:flex;flex-direction:column;flex:1;padding:1rem 1.1rem 1.1rem}
@@ -17,9 +17,12 @@ html body .ps-grid h2{font:600 1.12rem/1.25 var(--serif);margin:0;text-wrap:bala
 .ps-grid .cs-fig .k0{fill:var(--ink)}.ps-grid .cs-fig .faint{opacity:.32}.ps-grid .cs-fig .tm{font:500 9.5px var(--sans)}
 .ps-tag{display:block;font:600 .85rem/1.4 var(--sans);margin-top:.15rem}.ps-tag.up{color:var(--green)}.ps-tag.dn{color:var(--red)}.ps-tag.no{color:var(--muted)}
 .ps-honest{max-width:62ch}
-@media(max-width:1020px){.ps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-cards{gap:1rem}}
+.ps-grid .cs-fig .sa{stroke:none}
+@media(min-width:761px){html body .cs-card:first-child{grid-column:1/-1;flex-direction:row}.cs-card:first-child .cs-pre{flex:none;width:min(40%,24rem);border:0;border-right:1px solid var(--rule)}
+  .cs-card:first-child>div{justify-content:center;padding:1.4rem 1.8rem}.cs-card:first-child .cs-go{margin-top:.3rem}html body .cs-card:first-child h2{font-size:1.7rem}.cs-card:first-child p{font-size:1.05rem;max-width:40ch}}
+@media(max-width:1020px){.ps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-cards{gap:1.1rem;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.cs-cards{grid-template-columns:1fr;margin:1.3rem 0 2.4rem}
   html body .cs-card{flex-direction:row}.cs-pre{flex:none;width:36%;border:0;border-right:1px solid var(--rule);overflow:hidden}.cs-pre img{height:100%;object-fit:cover;object-position:0 0}
   .cs-card>div{padding:.8rem .9rem .9rem}html body .cs-card h2{font-size:1.15rem}.cs-card p{font-size:.88rem;margin-bottom:.6rem}
   .ps-chk{grid-template-columns:1fr}}
-@media(max-width:600px){.ps-grid{grid-template-columns:1fr}.ps-grid section{display:grid;grid-template-columns:42% minmax(0,1fr);gap:.9rem;align-items:start;padding:.9rem}.ps-grid .cs-fig{margin:0;padding:4px}html body .ps-grid .cs-fig .tm{font-size:14px}}
+@media(max-width:600px){.ps-grid{grid-template-columns:1fr}.ps-grid section{display:grid;grid-template-columns:42% minmax(0,1fr);gap:.9rem;align-items:start;padding:.9rem}.ps-grid .cs-fig{margin:0;padding:4px}html body .ps-grid .cs-fig .tm{font-size:12px}}
