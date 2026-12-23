@@ -50,7 +50,17 @@ html body .sig-card .sig-txt .k{color:var(--body-ink)}
 /* The faint chart behind the headline (hero-chart.js) */
 .ah-hero{position:relative}
 .ah-hero>:not(.hero-chart){position:relative;z-index:1}
-.hero-chart{position:absolute;z-index:0;top:0;left:50%;width:100vw;height:min(600px,78vh);transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity 1.6s ease;
+.hero-chart{position:absolute;z-index:0;top:0;left:50%;width:100vw;height:100%;transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity 1.6s ease;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .hero-chart.is-on{opacity:1}
+/* Real numbers either side of the monitor. Only where there's room */
+.hero-stats{display:none}
+@media(min-width:1100px){
+  .ah-hero .hero-visual{position:relative}
+  .hero-stats{display:block;margin:0;pointer-events:none}
+  .hero-stats div{position:absolute;z-index:2;width:170px;top:9%;left:0;display:flex;flex-direction:column}
+  .hero-stats div:nth-child(2n){top:34%}.hero-stats div:nth-child(n+3){left:auto;right:0;text-align:right}
+  .hero-stats dt{order:2;font:400 1rem/1.4 var(--sans);color:var(--body-ink);margin:.15rem 0 0}
+  .hero-stats dd{margin:0;font:600 clamp(2.2rem,3.4vw,2.9rem)/1.05 var(--serif);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:lining-nums}
+}
 @media(prefers-reduced-motion:reduce){.hero-chart,.art,.tools-art .tl .art{transition:none!important}}
