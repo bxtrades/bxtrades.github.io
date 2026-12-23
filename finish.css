@@ -153,3 +153,38 @@ html body .nx-row{gap:20px}
 @media(min-width:1121px) and (max-width:1250px){html body .topbar .logo span{display:none}}
 @media(min-width:901px) and (max-width:1080px){html body .topbar .links{gap:.7rem!important}html body .topbar .links a,html body .topbar .links .nav-explore{font-size:.86rem}}
 @media(min-width:601px) and (max-width:900px){html body main.course{overflow-x:clip}}
+
+/* Menus under the top bar (computers): the same ink as the cards. Built in site-extras.js */
+html body .mega-in{border:2px solid var(--ink);border-radius:var(--ink-r);box-shadow:6px 7px 0 color-mix(in srgb,var(--ink) 16%,var(--paper));padding:1.3rem 1.4rem 0}
+html body .mega-foot{margin-top:1.1rem;color:var(--body-ink);font-size:.9rem}html body .mega-foot a{font-size:.95rem}
+.mm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+html body .mega .mm{display:flex;align-items:center;gap:.8rem;min-width:0;padding:.6rem .8rem;color:var(--ink);background:color-mix(in srgb,var(--c) 15%,var(--card));border:1.5px solid var(--ink);border-radius:var(--ink-r);text-decoration:none!important;transition:transform .15s,box-shadow .15s}
+.mm i{flex:none;display:block;width:5rem;aspect-ratio:1.6}.mm span{min-width:0}
+.mm b{display:block;font:600 1.08rem/1.25 var(--serif)}.mm small{display:block;margin-top:.1rem;font:400 .86rem/1.35 var(--sans);color:var(--body-ink)}
+.mm-tall{grid-template-columns:repeat(5,minmax(0,1fr))}html body .mega .mm-tall .mm{flex-direction:column;align-items:stretch;gap:.5rem;padding:.9rem .9rem 1rem}.mm-tall .mm i{width:min(100%,8.4rem);margin:0 auto}
+.mm-one{grid-template-columns:1fr;gap:.6rem;margin-bottom:1rem}.mm-one .mm i{width:3.8rem}
+html body .mega :is(.mm,.ml-next):is(:hover,:focus-visible){transform:translate(-1px,-2px);box-shadow:4px 5px 0 color-mix(in srgb,var(--c,#c39a2c) 45%,var(--paper));border-color:var(--ink)}
+html body .mega .mm[aria-current]{box-shadow:inset 0 -4px 0 var(--hi)}
+html body .mega-sheets .mega-in{max-width:1060px}html body .mega-tools .mega-in{max-width:980px}html body .mega-learn .mega-in{max-width:1100px}
+.mn-grid{grid-template-columns:minmax(0,1fr) 16rem}
+html body .ml-grid{grid-template-columns:13.5rem minmax(0,1fr)}html body .ml-go{border-right:0;padding-right:0}
+html body .ml-bar{height:10px;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--card)}
+html body .mega .ml-next{background:var(--hi);color:#1d1c1a!important;border:1.5px solid #1d1c1a;border-radius:var(--ink-r);transition:transform .15s,box-shadow .15s}html body .mega .ml-next small{color:#3b3832}
+.mega .ml-links{margin-top:.7rem}.mega .ml-links li{margin:0}.mega .ml-links a{display:block;padding:.4rem 0;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule)}
+html body .mega .ml-x u{width:10px;height:10px;border:1.3px solid color-mix(in srgb,var(--ink) 60%,transparent);border-radius:3px;background:var(--card)}html body .mega .ml-x u.on{background:var(--l);border-color:var(--ink)}
+@media(prefers-reduced-motion:reduce){html body .mega :is(.mm,.ml-next){transition:none}}
+body.mega-open .ac-hint-pop{visibility:hidden}
+@media(max-height:740px){html body .mega-in{max-height:calc(100vh - 84px);overflow-y:auto}}
+
+/* Free course menu: four stages, four levels each; the ring round a level's number fills as you go */
+html body .ml-lvls{gap:.8rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ml-st{padding:.7rem .7rem .6rem;background:color-mix(in srgb,var(--c) 13%,var(--card));border:1.5px solid var(--ink);border-radius:var(--ink-r)}
+.ml-st header{display:flex;align-items:center;gap:.7rem;margin:0 .3rem .35rem}.ml-st header>span{flex:none;width:4.4rem;aspect-ratio:1.6}
+.ml-st h3{margin:0;font:600 1.15rem/1.2 var(--serif);color:var(--ink)}.ml-st header p{margin:.1rem 0 0;font:400 .86rem/1.3 var(--sans);color:var(--body-ink)}
+html body .mega .ml-lv{display:grid;grid-template-columns:1.75rem minmax(0,1fr) auto;align-items:center;gap:.65rem;padding:.34rem .4rem;border:0;border-radius:10px;color:var(--ink);text-decoration:none!important}
+html body .mega .ml-lv:is(:hover,:focus-visible){background:color-mix(in srgb,var(--c) 24%,var(--card))}
+html body .mega .ml-lv i{display:grid;place-items:center;width:1.75rem;height:1.75rem;margin:0;border-radius:50%;background:conic-gradient(var(--c) var(--p),color-mix(in srgb,var(--c) 26%,var(--card)) 0)}
+html body .mega .ml-lv u{display:grid;place-items:center;width:1.36rem;height:1.36rem;border-radius:50%;background:var(--card);font:600 .8rem/1 var(--sans);color:var(--ink);text-decoration:none}
+html body .mega .ml-lv.is-done i,html body .mega .ml-lv.is-done u{background:var(--ink);color:var(--card)}
+html body .mega .ml-lv b{font:500 .95rem/1.3 var(--sans)}html body .mega .ml-lv em{font:400 .82rem/1.3 var(--sans);color:var(--body-ink);white-space:nowrap}
+html body .mega .ml-lv.is-next{background:color-mix(in srgb,var(--hi) 45%,var(--card))}html body .mega .ml-lv.is-next :is(b,em){color:var(--ink);font-weight:600}

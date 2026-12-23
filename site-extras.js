@@ -39,7 +39,7 @@
   }
 })();
 
-// Top bar dropdowns (computers only): Free course, Tools (with screenshots) and News (the next big releases, live).
+// Top bar dropdowns (computers only): Free course, Cheat sheets, Tools and News (the next big releases, live).
 // They're normal links that also open a panel on hover.
 (function () {
   var bar = document.querySelector(".topbar"), links = document.querySelector(".topbar nav.links");
@@ -94,26 +94,39 @@
 
   // (The Explore menu was removed in the Dec 2026 spring clean: the top bar now has six links, and everything else lives on /tools and in the footer.)
 
-  // ----- Tools: three featured tools with screenshots, then the rest -----
+  // a card in a menu: link, drawing (images/art), its colour, name, one short line
+  function tile(t) { return '<a class="mm" href="' + t[0] + '" style="--c:' + t[2] + '"' + (t[0].split("#")[0] === here ? ' aria-current="page"' : "") + '><i data-art="' + t[1] + '" aria-hidden="true"></i><span><b>' + t[3] + "</b><small>" + t[4] + "</small></span></a>"; }
+  function art(panel) { if (panel.dataset.art || !window.BXArt) return; panel.dataset.art = 1; BXArt(panel); }
+
+  // ----- Tools: the nine people use most -----
   var toolsLink = links.querySelector('a[href="/tools"]');
   if (toolsLink) {
-    var shot = function (n) { return '<img src="/images/tools/shots/' + n + '.webp?v=3" alt="" width="960" height="600" loading="lazy" decoding="async">'; };
-    var FEAT = [["/risk", "risk", "Risk calculator", "How big to trade, any market"], ["/today", "today", "Today", "What's happening today"], ["/calendar", "calendar", "News calendar", "Big news, in your time"]];
-    var REST = [["/journal", "Trade journal", "See what works"], ["/replay", "Replay simulator", "Practise on old charts"], ["/sessions", "Session clock", "What's open now"], ["/bullrun", "Bull Run", "The trading quiz game"], ["/tracker", "Eval tracker", "Prop firm evals"], ["/prop-firms", "Prop firm comparison", "Six firms side by side"]];
+    var TL = [["/risk", "risk", "#d0843a", "Risk calculator", "How big to trade"], ["/today", "today", "#e3b02e", "Today", "What's happening now"], ["/calendar", "calendar", "#4f7aa8", "News calendar", "Big news, in your time"],
+      ["/journal", "journal", "#3f8f63", "Trade journal", "See what works"], ["/replay", "replay", "#4a8f6c", "Replay simulator", "Practise on old charts"], ["/sessions", "sessions", "#c9693f", "Session clock", "Which markets are open"],
+      ["/plan", "plan", "#3a8a8a", "Trading plan", "Write your rules down"], ["/tracker", "tracker", "#3f8f63", "Eval tracker", "How close you are to passing"], ["/prop-firms", "prop-firms", "#a8506b", "Prop firms", "Six firms side by side"]];
     caretFor(toolsLink);
-    var toolsMenu = makeMenu(toolsLink, "mega-tools",
-      '<div class="mt-feat">' + FEAT.map(function (f) {
-        return '<a class="mt-card" href="' + f[0] + '"' + (f[0] === here ? ' aria-current="page"' : "") + '><span class="mt-shot">' + shot(f[1]) + "</span><b>" + f[2] + "</b><span>" + f[3] + "</span></a>";
-      }).join("") + '</div><ul class="mt-list">' + REST.map(function (r) {
-        return "<li>" + a(r[0], "<b>" + r[1] + "</b><span>" + r[2] + "</span>") + "</li>";
-      }).join("") + '</ul><div class="mega-foot"><span>All free, no sign-up. Sign in only if you want your progress on every device.</span><a href="/tools">See every tool →</a></div>',
-      { desktopOnly: true, cls: "mega-tools" });
+    makeMenu(toolsLink, "mega-tools", '<div class="mm-grid">' + TL.map(tile).join("") + '</div>' +
+      '<div class="mega-foot"><span>All free, no sign-up.</span><a href="/tools">See every tool →</a></div>',
+      { desktopOnly: true, cls: "mega-tools", onOpen: art });
+  }
+
+  // ----- Cheat sheets: one card each -----
+  var sheetLink = links.querySelector('a[href="/cheatsheet"]');
+  if (sheetLink) {
+    var SH = [["/cheatsheet#basics", "cheatsheet", "#e3b02e", "The basics", "New to this? Start here"], ["/candlestick-patterns-cheat-sheet", "sheet-candles", "#c9693f", "Candlestick patterns", "12 candles worth knowing"], ["/chart-patterns-cheat-sheet", "sheet-charts", "#5a6fae", "Chart patterns", "And when each one is wrong"],
+      ["/smart-money-cheat-sheet", "sheet-smc", "#4a8f6c", "Smart money", "Sweeps, gaps and order blocks"], ["/order-types-cheat-sheet", "sheet-orders", "#a8506b", "Order types", "Limit, stop, market and more"]];
+    caretFor(sheetLink);
+    makeMenu(sheetLink, "mega-sheets", '<div class="mm-grid mm-tall">' + SH.map(tile).join("") + '</div>' +
+      '<div class="mega-foot"><span>One page each. Read them here or save the PDF.</span><a href="/cheatsheet">All five, with PDFs →</a></div>',
+      { desktopOnly: true, cls: "mega-sheets", onOpen: art });
   }
 
   // ----- Learn: your next lesson, plus every level with your progress -----
   var learnLink = links.querySelector('a[href="/learn/"]');
   if (learnLink) {
     var course = null;
+    // the four stages, as on the course page (SHELVES in _build/course.py): name, drawing, colour; four levels each
+    var STAGE = [["The basics", "learn", "#3f8f63"], ["Reading charts", "backtester", "#5a6fae"], ["How markets move", "sessions", "#c9693f"], ["Trading for real", "plan", "#3a8a8a"]];
     function drawLearn(panel) {
       if (!course) return;
       var done = {}; try { done = (JSON.parse(localStorage.getItem("bxt-course-v1")) || {}).done || {}; } catch (e) {}
@@ -121,16 +134,21 @@
       course.levels.forEach(function (lv) { lv.lessons.forEach(function (l) { all.push(l); }); });
       var finished = all.filter(function (l) { return done[l.id]; }).length, next = all.filter(function (l) { return !done[l.id]; })[0];
       var go = panel.querySelector(".ml-go");
-      go.innerHTML = '<p class="mega-h">Free course</p><div class="ml-bar"><i style="width:' + (100 * finished / all.length) + '%"></i></div><p class="mono">' + finished + " of " + all.length + " lessons done</p>" +
-        (next ? '<a class="ml-next" href="/learn/' + next.id + '"><small>' + (finished ? "Carry on" : "Start here") + "</small>" + next.title + " →</a>" : '<a class="ml-next" href="/learn/">Course complete ✓</a>');
-      panel.querySelector(".ml-lvls").innerHTML = course.levels.map(function (lv, i) {
-        var c = lv.lessons.filter(function (l) { return done[l.id]; }).length;
-        return '<a class="ml-lv" href="/learn/#' + lv.id + '"><span>Level ' + (i + 1) + "</span><b>" + lv.title + "</b><em>" + c + "/" + lv.lessons.length + ' done</em><i><u style="width:' + (100 * c / lv.lessons.length) + '%"></u></i></a>';
+      go.innerHTML = '<div class="ml-bar"><i style="width:' + (100 * finished / all.length) + '%"></i></div><p class="mono">' + finished + " of " + all.length + " lessons done</p>" +
+        (next ? '<a class="ml-next" href="/learn/' + next.id + '"><small>' + (finished ? "Carry on" : "Start here") + "</small>" + next.title + " →</a>" : '<a class="ml-next" href="/learn/">Course complete ✓</a>') +
+        '<ul class="ml-links"><li>' + a("/progress", "My progress") + "</li><li>" + a("/glossary", "Glossary") + "</li><li>" + a("/playground", "Playgrounds") + "</li></ul>";
+      panel.querySelector(".ml-lvls").innerHTML = STAGE.map(function (st, k) {
+        var tot = 0, got = 0, rows = course.levels.slice(k * 4, k * 4 + 4).map(function (lv, i) {
+          var of = lv.lessons.length, c = lv.lessons.filter(function (l) { return done[l.id]; }).length; tot += of; got += c;
+          return '<a class="ml-lv' + (c === of ? " is-done" : "") + (next && lv.lessons.indexOf(next) > -1 ? " is-next" : "") + '" href="/learn/#' + lv.id + '"><i style="--p:' + Math.round(100 * c / of) + '%"><u>' + (c === of ? "✓" : k * 4 + i + 1) + "</u></i><b>" + lv.title + "</b><em>" + (c ? c + " of " + of : of + " lessons") + "</em></a>";
+        }).join("");
+        return '<section class="ml-st" style="--c:' + st[2] + '"><header><span data-art="' + st[1] + '" aria-hidden="true"></span><div><h3>' + st[0] + "</h3><p>" + got + " of " + tot + " lessons</p></div></header>" + rows + "</section>";
       }).join("");
+      if (window.BXArt) BXArt(panel);
     }
     caretFor(learnLink);
     makeMenu(learnLink, "mega-learn",
-      '<div class="ml-grid"><div class="ml-go"><p class="mega-h">Free course</p><p class="mono">Loading…</p></div><div><p class="mega-h">Levels</p><div class="ml-lvls"></div></div></div>' +
+      '<div class="ml-grid"><div class="ml-go"><p class="mono">Loading…</p></div><div><div class="ml-lvls"></div></div></div>' +
       '<div class="mega-foot"><span>Lessons with charts, practice and quizzes. Free, no sign-up.</span><a href="/learn/">Open the course →</a></div>',
       { desktopOnly: true, cls: "mega-learn", onOpen: function (panel) {
         if (!course) fetch("/data/course.json").then(function (r) { return r.json(); }).then(function (j) { course = j; drawLearn(panel); }).catch(function () {});
@@ -166,9 +184,10 @@
     caretFor(calLink);
     var calMenu = makeMenu(calLink, "mega-news",
       '<div class="mn-grid"><div><p class="mega-h">Next big releases · your time (' + TZ.replace(/_/g, " ") + ')</p><ul class="mn-list"><li class="mn-empty">Loading…</li></ul></div>' +
-      '<div class="mn-side"><p class="mega-h">Calendar</p><ul><li>' + a("/calendar", "This month") + "</li><li>" + a("/week-ahead", "This week") + "</li><li>" + a("/sessions", "Session clock") + '</li></ul><p class="mn-tip">Spreads widen and price can spike around red news. Check if your prop firm restricts news trading.</p></div></div>' +
+      '<div class="mn-side"><div class="mm-grid mm-one">' + [["/calendar", "calendar", "#4f7aa8", "This month", "Every release"], ["/week-ahead", "week-ahead", "#c39a2c", "This week", "Day by day"], ["/sessions", "sessions", "#c9693f", "Session clock", "Which markets are open"]].map(tile).join("") + '</div><p class="mn-tip">Spreads widen and price can spike around red news. Check if your prop firm restricts news trading.</p></div></div>' +
       '<div class="mega-foot"><span>Dates from the BLS, BEA, Census Bureau and the Fed.</span><a href="/calendar">Open the full calendar →</a></div>',
       { desktopOnly: true, cls: "mega-news", onOpen: function (panel) {
+        art(panel);
         if (!evs) fetch("/data/us-calendar.json").then(function (r) { return r.json(); }).then(function (j) {
           evs = j.events.filter(function (e) { return NAMES[e.k]; }).map(function (e) { return { name: NAMES[e.k] + (e.p ? " <i>" + e.p + "</i>" : ""), high: !!HIGH[e.k], ms: nyToMs(e.d, e.t) }; }).sort(function (x, y) { return x.ms - y.ms; });
           draw(panel);
@@ -359,7 +378,7 @@
   // fills every empty data-art spot with its drawing, and hands the drawing's colour to the card around it
   window.BXArt = function (root) { root.querySelectorAll("[data-art]").forEach(function (el) { load(el.dataset.art).then(function (t) { el.innerHTML = t; var c = el.firstChild.style.getPropertyValue("--c"); var card = el.closest(".nx-card, .wb-t"); if (card) card.style.setProperty("--c", c); }).catch(function () {}); }); };
   BXArt(document);
-  var P = { "/progress": "progress", "/community": "discord", "/league": "league", "/quiz": "quiz", "/about": "about", "/videos": "videos", "/playground": "playground", "/today": "today", "/cheatsheet": "cheatsheet", "/candlestick-patterns-cheat-sheet": "cheatsheet", "/chart-patterns-cheat-sheet": "cheatsheet", "/smart-money-cheat-sheet": "cheatsheet", "/order-types-cheat-sheet": "cheatsheet",
+  var P = { "/progress": "progress", "/community": "discord", "/league": "league", "/quiz": "quiz", "/about": "about", "/videos": "videos", "/playground": "playground", "/today": "today", "/cheatsheet": "cheatsheet", "/candlestick-patterns-cheat-sheet": "sheet-candles", "/chart-patterns-cheat-sheet": "sheet-charts", "/smart-money-cheat-sheet": "sheet-smc", "/order-types-cheat-sheet": "sheet-orders",
     "/glossary": "glossary", "/journal": "journal", "/plan": "plan", "/risk": "risk", "/prop-firms": "prop-firms", "/prop-calculator": "prop-calculator", "/simulator": "simulator", "/tracker": "tracker", "/sessions": "sessions",
     "/calendar": "calendar", "/templates": "templates", "/vote": "vote", "/media": "media", "/backtester": "backtester", "/backtests": "backtests", "/week-ahead": "week-ahead" };
   var path = location.pathname.replace(/\.html$/, "").replace(/\/$/, ""), k = document.querySelector("main.notfound") ? "lost" : P[path], h1 = document.querySelector("main h1, .wrap > header h1, h1");
