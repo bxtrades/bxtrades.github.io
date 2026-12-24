@@ -1,5 +1,5 @@
-// A very faint live chart behind the top of the homepage: candles behind the headline, and their volume bars
-// further down, behind the monitor. Decoration only: the prices and volumes are made up.
+// A very faint live chart behind the top of the homepage: candles either side of the headline.
+// (Hidden on phones by index.html. Volume bars only show if a #bx-desk picture is on the page.) Decoration only: the prices and volumes are made up.
 // It moves like a real chart: the newest candle ticks up and down, leaves wicks, closes, then the chart steps
 // along one place and the next candle opens. The price has quiet spells, trends, pullbacks and bursts.
 // It stops when it's off screen, when the tab is hidden, and stays still for people who turn motion off.
@@ -65,6 +65,7 @@
     var al = g.globalAlpha; rect(cx - bw / 2 + 2, a + 2, bw, Math.max(2, z - a), 2);
     // the ink: a wobbly outline over the colour, like the drawings on the cards
     g.globalAlpha = Math.min(1, al * 1.25); sketch(b, cx - bw / 2, a, bw, Math.max(3, z - a)); g.stroke();
+    if (!desk) return; // volume bars only when there is something for them to stand behind
     var vh = Math.max(2, b.v * tall * grow);
     g.globalAlpha = (wide ? .16 : .13) * (1 - .45 * mid) * (now ? 1.4 : 1); rect(cx - bw / 2 - 1, base - vh, bw + 2, vh, [4, 4, 0, 0]);
   }
@@ -90,7 +91,7 @@
     }
     raf = requestAnimationFrame(frame);
   }
-  function go() { if (!raf && !still && seen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function go() { if (live && !raf && !still && seen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
   function reset() { size(); if (live) draw(); }
   if (still || !("IntersectionObserver" in window) || !desk) grow = 1;
   ink(); reset(); cv.classList.add("is-on"); go();

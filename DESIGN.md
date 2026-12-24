@@ -485,3 +485,8 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - Style Boris approved: clean cards on cream, real trade charts, big text, soft piano, logo end card. No doodle people. Scripts are in `_build/video` (page.html draws it, film.py films it, voice3.py records the free Pocket TTS "bria" voice, mix.py adds music). Check every take by turning it back into text: these voices sometimes skip words.
 - GoatCounter: clip-play-<lesson> and clip-end-<lesson>.
 - Level 1 has all 7. To make another: add the script to `_build/video/scripts.py`, record with rec.py (checks every line), draw it in `scenes/<lesson>.js` using the pieces in lib.html, look at `make.py <lesson> still`, then `make.py <lesson> film`.
+
+## Calmer homepage top (24 Dec 2026): overrides older notes about the hero and the 3D desk
+- Order: headline, one short line, the free course (big card, the only yellow button), cheat sheets and Bull Run (two small cards), Discord count, last-session recap strip (`#ah-recap`, from data/recap.json).
+- The 3D monitor was removed: it repeated the menu, pushed "Start here" down and showed a made-up price. `desk-hero.js`, `desk-hero.css` and the still pictures are kept in the repo but nothing loads them.
+- The faint candles fade out behind the words on computers and are off on phones.

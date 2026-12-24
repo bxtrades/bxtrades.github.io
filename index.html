@@ -22,7 +22,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=42">
-  <link rel="stylesheet" href="desk-hero.css?v=37">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
   <meta name="theme-color" content="#f3efe6">
@@ -44,7 +43,7 @@
   <link rel="stylesheet" href="/site-extras.css?v=56">
   <link rel="stylesheet" href="/site-fx.css?v=5">
   <script src="/live-strip.js?v=2" defer></script>
-  <script src="/hero-chart.js?v=4" defer></script>
+  <script src="/hero-chart.js?v=5" defer></script>
   <script src="/site-extras.js?v=88" defer></script>
   <script src="/site-fx.js?v=5" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are the tools really free? Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, they're free and you don't need an account. Everything you type is saved in your browser on your device. If you want it on your phone and laptop too, sign in (Discord, Google, email and more) and it saves to your own private account. See the privacy page for details."}}, {"@type": "Question", "name": "Which tool should I use first?", "acceptedAnswer": {"@type": "Answer", "text": "Start with the risk calculator to size every trade from your stop, and the backtest journal to see which setups actually work. Check the news calendar before each session. On a prop firm evaluation? Add the eval tracker to follow its rules."}}, {"@type": "Question", "name": "Do I need money to start?", "acceptedAnswer": {"@type": "Answer", "text": "No. You can practise for free on a paper account. I use TradingView's paper trading. Only think about paying for an evaluation once you're consistent on paper."}}, {"@type": "Question", "name": "Which prop firm should I pick?", "acceptedAnswer": {"@type": "Answer", "text": "The one whose rules you can actually live with. Compare the profit target, the max drawdown (and whether it trails), any daily loss limit, and the price. My risk calculator has common firms built in. My code BXTRADES gets the max discount on TradersScale and FundedNext, but it's an affiliate code, so don't pick a firm just because of a discount."}}, {"@type": "Question", "name": "What are ES and NQ?", "acceptedAnswer": {"@type": "Answer", "text": "Futures contracts on the US stock market. ES follows the S&P 500 and NQ follows the Nasdaq-100. One point on NQ is worth $20 per contract and on ES $50. The micro versions, MNQ and MES, are a tenth of the size, which is why beginners often start with them."}}, {"@type": "Question", "name": "What do FVG, SMT and the other terms mean?", "acceptedAnswer": {"@type": "Answer", "text": "FVG, SMT, AMD, liquidity sweep and the rest are all explained in plain English in the glossary, with links to my videos where I've made one."}}, {"@type": "Question", "name": "How do I play Bull Run?", "acceptedAnswer": {"@type": "Answer", "text": "Open bxtrades.com/bullrun. Daily Charge is 7 questions, the same for everyone each day: right answers climb your bull up the mountain, wrong ones let the bears in. Blitz is 60 seconds to answer as many as you can. You can also race friends live in Bulls vs Bears (1v1) or Stampede (group). No account needed."}}, {"@type": "Question", "name": "Are you a broker? Can I invest with you?", "acceptedAnswer": {"@type": "Answer", "text": "No. BXTrades is an education site: free tools and plain-English videos. I'm not a broker or investment firm, I never manage anyone's money, and I'll never DM you asking you to invest. If anyone messages you claiming to be me and offering to trade for you, it's a scam. Please report it and let me know in the Discord."}}, {"@type": "Question", "name": "Is any of this financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything here is education and entertainment. I'm a student, not a financial adviser. Futures are risky and most people who try to trade them lose money."}}]}</script>
@@ -68,7 +67,6 @@
 .ah .shot { display: block; max-width: var(--ah-w); margin: clamp(2rem, 5vw, 3.2rem) auto 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--soft-line); background: var(--card); }
 .ah .shot img { display: block; width: 100%; height: auto; }
 .ah-hero { padding-bottom: 1.5rem !important; }
-.ah-hero .hero-visual { max-width: 1250px; margin: clamp(1.5rem, 4vw, 2.6rem) auto 0; text-align: left; }
 .ah-new { margin: 1.1rem auto 0; font-size: .98rem; color: var(--body-ink); }
 .ah-new a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 2px solid color-mix(in srgb, var(--hi) 80%, transparent); }
 .ah-proof { font: 500 .9rem var(--mono); color: var(--muted); margin-top: 1.2rem; }
@@ -167,6 +165,21 @@
 </style>
   <link rel="stylesheet" href="/finish.css?v=6">
   <link rel="stylesheet" href="/art.css?v=5">
+  <style>/* Hero: one main card, two smaller ones, and a clear space behind the words */
+.ah-hero>.ah-game{margin-top:2rem;padding:1rem 1.2rem}
+.ah-hero>.ah-game .g-t b{font-size:1.4rem}
+.ah-duo{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:32rem;margin:1.1rem auto 0}
+.ah-duo .ah-game{margin:0;max-width:none;padding:.65rem .9rem;gap:.75rem}
+.ah-duo .g-e{width:3.4rem}
+.ah-duo .g-t b{font-size:1.08rem}
+.ah-hero .ah-proof{margin-top:1.4rem}
+.ah-recap{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.15rem .7rem;max-width:32rem;margin:1.8rem auto 0;padding:.8rem 0;border-top:1px solid var(--soft-line-strong);border-bottom:1px solid var(--soft-line-strong);font-size:.95rem;color:var(--ink);text-decoration:none}
+.ah-recap .r-k{color:var(--body-ink)}
+.ah-recap em{font-style:normal;font-weight:600}.ah-recap .up{color:var(--green)}.ah-recap .dn{color:var(--red)}
+.ah-recap .r-go{font-weight:600}.ah-recap:hover .r-go{text-decoration:underline;text-decoration-color:var(--hi);text-decoration-thickness:3px;text-underline-offset:4px}
+@media(min-width:701px){.ah-hero .hero-chart{-webkit-mask-image:linear-gradient(90deg,#000 14%,transparent 27%,transparent 73%,#000 86%);mask-image:linear-gradient(90deg,#000 14%,transparent 27%,transparent 73%,#000 86%)}}
+@media(max-width:700px){.ah-hero .hero-chart{display:none}.ah-hero>.ah-game{padding:.85rem .8rem}.ah-hero>.ah-game .g-t b{font-size:1.2rem}.ah-duo{gap:.7rem}.ah-duo .ah-game{flex-direction:column;text-align:center;gap:.3rem;padding:.7rem .5rem}}
+</style>
 </head>
 <body id="top">
     <!-- ===== TOP BAR (same on every page) ===== -->
@@ -189,119 +202,17 @@
 
   <main class="ah" id="main">
 
-  <!-- 1. HERO: one message, two actions, one big visual -->
+  <!-- 1. HERO: one message, one main card, two smaller cards, the recap strip -->
   <section class="ah-hero">
     <h1>Trade <span class="hl">any market</span> with a plan.</h1>
-    <p class="lead">A full free course, cheat sheets and a daily trading game. No sign-up.</p>
-    <div class="go">
-      <a class="pill" href="/cheatsheet" data-goatcounter-click="nh-hero-cheatsheet">Get the free cheat sheets</a>
-      <a class="more" href="/bullrun" data-goatcounter-click="nh-hero-bullrun">Play Bull Run</a>
+    <p class="lead">Learn to trade for free. No sign-up.</p>
+    <a class="ah-game" style="--c:#3f8f63" href="/learn/" data-goatcounter-click="nh-hero-course"><span class="g-e" aria-hidden="true"><!--art:/learn/--><svg class="art" style="--c:#3f8f63" viewBox="0 0 160 100" aria-hidden="true"><path class="art-c" d="M25.6 23.9Q29.8 22.1 31.9 21.5Q34.0 20.9 36.1 20.5Q38.1 20.2 40.0 20.0Q42.0 19.8 43.7 19.7Q45.5 19.6 47.4 19.6Q49.2 19.6 51.2 19.7Q53.2 19.9 55.1 20.4Q57.1 20.9 58.9 21.6Q60.7 22.2 62.4 22.7Q64.2 23.2 66.2 23.7Q68.2 24.2 70.4 25.0Q72.5 25.8 74.4 26.7Q76.2 27.7 79.8 29.3Q80.4 38.4 80.4 43.2Q80.3 48.1 80.4 52.5Q80.4 56.9 79.9 61.5Q79.4 66.0 79.4 70.4Q79.3 74.8 80.0 84.9Q76.2 82.6 74.1 81.6Q72.1 80.6 70.3 79.9Q68.4 79.3 66.8 78.6Q65.1 77.9 63.3 77.2Q61.4 76.5 59.4 76.1Q57.3 75.7 55.3 75.7Q53.3 75.6 51.5 75.7Q49.6 75.7 47.7 75.7Q45.8 75.7 43.8 75.7Q41.7 75.8 39.6 76.0Q37.5 76.2 35.5 76.5Q33.5 76.9 31.6 77.3Q29.7 77.8 26.0 78.6Q26.3 69.0 26.1 64.3Q25.8 59.7 26.0 54.9Q26.2 50.1 26.3 46.0Q26.4 41.9 26.6 37.6Q26.8 33.3 25.6 23.9Z"/><path class="art-l" d="M25.6 23.9Q29.8 22.1 31.9 21.5Q34.0 20.9 36.1 20.5Q38.1 20.2 40.0 20.0Q42.0 19.8 43.7 19.7Q45.5 19.6 47.4 19.6Q49.2 19.6 51.2 19.7Q53.2 19.9 55.1 20.4Q57.1 20.9 58.9 21.6Q60.7 22.2 62.4 22.7Q64.2 23.2 66.2 23.7Q68.2 24.2 70.4 25.0Q72.5 25.8 74.4 26.7Q76.2 27.7 79.8 29.3Q83.8 27.1 85.8 26.2Q87.8 25.3 89.8 24.6Q91.8 23.9 93.8 23.4Q95.7 22.9 97.6 22.6Q99.5 22.2 101.2 22.0Q103.0 21.7 104.7 21.5Q106.4 21.3 108.2 21.0Q110.1 20.8 112.1 20.7Q114.1 20.6 116.2 20.8Q118.3 21.0 120.3 21.3Q122.3 21.6 124.2 21.8Q126.1 22.0 128.2 22.3Q130.3 22.5 134.7 23.7Q134.6 33.2 134.3 37.3Q134.1 41.3 133.8 46.1Q133.5 50.9 133.6 55.5Q133.6 60.1 133.9 65.0Q134.2 69.9 133.4 78.2Q129.5 77.5 127.6 76.9Q125.8 76.4 123.9 75.8Q121.9 75.3 119.9 75.0Q117.9 74.6 115.9 74.6Q114.0 74.6 112.2 74.6Q110.4 74.7 108.6 74.8Q106.8 74.9 104.8 75.1Q102.8 75.2 100.8 75.6Q98.7 76.0 96.6 76.7Q94.6 77.3 92.6 78.2Q90.7 79.0 88.8 79.9Q87.0 80.9 85.2 81.9Q83.4 82.9 80.0 84.9Q76.2 82.6 74.1 81.6Q72.1 80.6 70.3 79.9Q68.4 79.3 66.8 78.6Q65.1 77.9 63.3 77.2Q61.4 76.5 59.4 76.1Q57.3 75.7 55.3 75.7Q53.3 75.6 51.5 75.7Q49.6 75.7 47.7 75.7Q45.8 75.7 43.8 75.7Q41.7 75.8 39.6 76.0Q37.5 76.2 35.5 76.5Q33.5 76.9 31.6 77.3Q29.7 77.8 26.0 78.6Q26.3 69.0 26.1 64.3Q25.8 59.7 26.0 54.9Q26.2 50.1 26.3 46.0Q26.4 41.9 26.6 37.6Q26.8 33.3 25.6 23.9ZM79.8 29.3Q80.4 38.4 80.4 43.2Q80.3 48.1 80.4 52.5Q80.4 56.9 79.9 61.5Q79.4 66.0 79.4 70.4Q79.3 74.8 80.0 84.9M38.8 40.1Q42.1 39.6 43.7 39.4Q45.3 39.3 46.9 39.2Q48.6 39.1 50.3 39.0Q52.1 39.0 54.2 39.2Q56.2 39.3 58.2 39.8Q60.3 40.2 62.2 40.8Q64.1 41.3 68.1 42.1M37.3 53.6Q41.0 52.9 42.9 52.8Q44.8 52.7 46.7 52.8Q48.6 52.9 50.4 53.0Q52.2 53.1 54.1 53.1Q56.0 53.2 58.2 53.3Q60.3 53.5 62.5 54.0Q64.7 54.5 68.6 55.9M91.7 62.3Q96.9 56.6 101.6 50.3Q106.9 53.9 111.4 57.3Q116.5 48.2 122.4 39.6"/></svg><!--/art--></span><span class="g-t"><b>Start the free course</b><small>117 short lessons, made for beginners</small></span><span class="g-go">Start ›</span></a>
+    <div class="ah-duo">
+      <a class="ah-game" style="--c:#c39a2c" href="/cheatsheet" data-goatcounter-click="nh-hero-cheatsheet"><span class="g-e" aria-hidden="true"><!--art:/cheatsheet--><svg class="art" style="--c:#e3b02e" viewBox="0 0 160 100" aria-hidden="true"><path class="art-c" d="M47.9 9.7Q56.7 10.4 61.3 10.4Q66.0 10.5 70.6 10.7Q75.2 10.9 80.2 10.4Q85.1 10.0 89.8 9.9Q94.6 9.9 99.0 9.7Q103.4 9.4 112.4 10.2Q114.3 11.2 115.1 13.2Q116.2 22.9 116.1 27.5Q115.9 32.1 115.9 36.1Q115.9 40.2 116.0 45.0Q116.1 49.8 116.4 54.4Q116.7 59.0 116.7 63.8Q116.6 68.5 116.1 72.8Q115.6 77.0 115.8 87.1Q115.0 89.4 113.1 90.2Q104.0 89.7 99.4 90.0Q94.9 90.4 89.9 90.4Q85.0 90.4 80.1 90.7Q75.2 91.0 70.6 90.5Q66.0 90.0 61.4 90.0Q56.7 89.9 47.4 89.4Q45.0 88.6 44.0 86.8Q44.5 78.5 44.0 73.6Q43.5 68.7 43.4 64.1Q43.3 59.5 43.5 54.8Q43.7 50.0 43.9 45.7Q44.2 41.4 44.2 36.3Q44.1 31.1 43.9 26.4Q43.7 21.6 44.7 12.5Q45.6 10.5 47.9 9.7Z"/><path class="art-l" d="M47.9 9.7Q56.7 10.4 61.3 10.4Q66.0 10.5 70.6 10.7Q75.2 10.9 80.2 10.4Q85.1 10.0 89.8 9.9Q94.6 9.9 99.0 9.7Q103.4 9.4 112.4 10.2Q114.3 11.2 115.1 13.2Q116.2 22.9 116.1 27.5Q115.9 32.1 115.9 36.1Q115.9 40.2 116.0 45.0Q116.1 49.8 116.4 54.4Q116.7 59.0 116.7 63.8Q116.6 68.5 116.1 72.8Q115.6 77.0 115.8 87.1Q115.0 89.4 113.1 90.2Q104.0 89.7 99.4 90.0Q94.9 90.4 89.9 90.4Q85.0 90.4 80.1 90.7Q75.2 91.0 70.6 90.5Q66.0 90.0 61.4 90.0Q56.7 89.9 47.4 89.4Q45.0 88.6 44.0 86.8Q44.5 78.5 44.0 73.6Q43.5 68.7 43.4 64.1Q43.3 59.5 43.5 54.8Q43.7 50.0 43.9 45.7Q44.2 41.4 44.2 36.3Q44.1 31.1 43.9 26.4Q43.7 21.6 44.7 12.5Q45.6 10.5 47.9 9.7ZM53.7 21.5Q62.7 22.4 67.6 22.2Q72.6 22.0 82.5 22.2M57.3 34.1Q57.9 38.4 58.3 42.8M58.0 57.5Q58.1 62.6 57.9 67.7M55.2 42.6Q58.3 42.8 61.2 42.8Q62.3 43.2 62.7 44.2Q62.9 50.1 63.0 56.2Q62.5 57.2 61.4 57.6Q58.0 57.5 54.6 57.6Q53.4 57.3 52.9 56.5Q53.5 50.8 53.7 44.2Q54.1 43.1 55.2 42.6ZM75.8 29.7Q75.7 32.4 75.9 35.2M76.5 52.1Q76.3 56.6 76.2 61.5M72.7 35.6Q75.9 35.2 79.1 35.1Q80.2 35.5 80.8 36.7Q80.9 44.0 80.8 50.5Q80.4 51.5 79.4 52.0Q76.5 52.1 73.7 52.2Q72.8 51.8 72.5 50.7Q72.2 43.8 71.3 37.3Q71.7 36.2 72.7 35.6ZM87.7 60.6Q91.5 55.0 94.8 48.6Q97.1 51.2 99.8 53.5Q102.7 45.7 106.3 38.3M54.5 77.9Q63.1 77.9 66.7 78.1Q70.4 78.2 74.5 78.1Q78.6 78.1 82.7 78.2Q86.8 78.4 91.1 77.9Q95.3 77.5 104.2 77.4"/></svg><!--/art--></span><span class="g-t"><b>Cheat sheets</b><small>Save or print</small></span></a>
+      <a class="ah-game" style="--c:#3f7fb0" href="/bullrun" data-goatcounter-click="nh-hero-bullrun"><span class="g-e" aria-hidden="true"><!--art:/bullrun--><svg class="art" style="--c:#3f7fb0" viewBox="0 0 160 100" aria-hidden="true"><path class="art-c" d="M13.8 87.6Q19.6 80.3 22.4 76.7Q25.2 73.1 27.6 69.1Q30.0 65.2 32.3 61.2Q34.7 57.2 37.4 53.7Q40.2 50.1 43.0 46.7Q45.9 43.3 48.4 39.5Q50.9 35.6 53.4 31.7Q55.9 27.7 61.7 20.4Q66.4 27.2 69.1 31.0Q71.7 34.8 74.7 38.5Q77.7 42.2 82.3 50.0Q88.5 41.6 95.3 33.7Q101.1 40.9 104.1 44.1Q107.2 47.3 110.4 50.8Q113.5 54.4 116.7 57.7Q119.9 61.0 122.4 64.4Q124.8 67.9 127.5 71.5Q130.3 75.2 133.1 78.1Q136.0 81.1 141.7 87.5Q132.6 87.9 127.7 88.0Q122.8 88.1 118.6 88.1Q114.5 88.1 110.1 87.8Q105.6 87.5 101.3 87.9Q97.0 88.2 92.2 88.3Q87.5 88.3 82.7 88.7Q78.0 89.0 73.5 88.7Q69.1 88.3 64.5 88.2Q60.0 88.1 55.7 87.8Q51.3 87.6 46.3 87.8Q41.2 87.9 36.6 88.0Q32.0 88.2 27.1 88.0Q22.2 87.7 13.8 87.6Z"/><path class="art-l" d="M13.8 87.6Q19.6 80.3 22.4 76.7Q25.2 73.1 27.6 69.1Q30.0 65.2 32.3 61.2Q34.7 57.2 37.4 53.7Q40.2 50.1 43.0 46.7Q45.9 43.3 48.4 39.5Q50.9 35.6 53.4 31.7Q55.9 27.7 61.7 20.4Q66.4 27.2 69.1 31.0Q71.7 34.8 74.7 38.5Q77.7 42.2 82.3 50.0Q88.5 41.6 95.3 33.7Q101.1 40.9 104.1 44.1Q107.2 47.3 110.4 50.8Q113.5 54.4 116.7 57.7Q119.9 61.0 122.4 64.4Q124.8 67.9 127.5 71.5Q130.3 75.2 133.1 78.1Q136.0 81.1 141.7 87.5Q132.6 87.9 127.7 88.0Q122.8 88.1 118.6 88.1Q114.5 88.1 110.1 87.8Q105.6 87.5 101.3 87.9Q97.0 88.2 92.2 88.3Q87.5 88.3 82.7 88.7Q78.0 89.0 73.5 88.7Q69.1 88.3 64.5 88.2Q60.0 88.1 55.7 87.8Q51.3 87.6 46.3 87.8Q41.2 87.9 36.6 88.0Q32.0 88.2 27.1 88.0Q22.2 87.7 13.8 87.6ZM49.7 37.6Q53.3 40.5 57.3 43.8Q60.2 40.7 63.0 37.4Q67.0 39.8 71.3 41.7M61.7 20.4Q62.1 12.3 62.0 4.4Q70.5 7.0 78.8 9.6Q70.7 12.5 62.1 14.3"/></svg><!--/art--></span><span class="g-t"><b>Bull Run</b><small>Daily quiz game</small></span></a>
     </div>
-    <a class="ah-game" style="--c:#3f8f63" href="/learn/" data-goatcounter-click="nh-hero-course"><span class="g-e" aria-hidden="true"><!--art:/learn/--><svg class="art" style="--c:#3f8f63" viewBox="0 0 160 100" aria-hidden="true"><path class="art-c" d="M25.6 23.9Q29.8 22.1 31.9 21.5Q34.0 20.9 36.1 20.5Q38.1 20.2 40.0 20.0Q42.0 19.8 43.7 19.7Q45.5 19.6 47.4 19.6Q49.2 19.6 51.2 19.7Q53.2 19.9 55.1 20.4Q57.1 20.9 58.9 21.6Q60.7 22.2 62.4 22.7Q64.2 23.2 66.2 23.7Q68.2 24.2 70.4 25.0Q72.5 25.8 74.4 26.7Q76.2 27.7 79.8 29.3Q80.4 38.4 80.4 43.2Q80.3 48.1 80.4 52.5Q80.4 56.9 79.9 61.5Q79.4 66.0 79.4 70.4Q79.3 74.8 80.0 84.9Q76.2 82.6 74.1 81.6Q72.1 80.6 70.3 79.9Q68.4 79.3 66.8 78.6Q65.1 77.9 63.3 77.2Q61.4 76.5 59.4 76.1Q57.3 75.7 55.3 75.7Q53.3 75.6 51.5 75.7Q49.6 75.7 47.7 75.7Q45.8 75.7 43.8 75.7Q41.7 75.8 39.6 76.0Q37.5 76.2 35.5 76.5Q33.5 76.9 31.6 77.3Q29.7 77.8 26.0 78.6Q26.3 69.0 26.1 64.3Q25.8 59.7 26.0 54.9Q26.2 50.1 26.3 46.0Q26.4 41.9 26.6 37.6Q26.8 33.3 25.6 23.9Z"/><path class="art-l" d="M25.6 23.9Q29.8 22.1 31.9 21.5Q34.0 20.9 36.1 20.5Q38.1 20.2 40.0 20.0Q42.0 19.8 43.7 19.7Q45.5 19.6 47.4 19.6Q49.2 19.6 51.2 19.7Q53.2 19.9 55.1 20.4Q57.1 20.9 58.9 21.6Q60.7 22.2 62.4 22.7Q64.2 23.2 66.2 23.7Q68.2 24.2 70.4 25.0Q72.5 25.8 74.4 26.7Q76.2 27.7 79.8 29.3Q83.8 27.1 85.8 26.2Q87.8 25.3 89.8 24.6Q91.8 23.9 93.8 23.4Q95.7 22.9 97.6 22.6Q99.5 22.2 101.2 22.0Q103.0 21.7 104.7 21.5Q106.4 21.3 108.2 21.0Q110.1 20.8 112.1 20.7Q114.1 20.6 116.2 20.8Q118.3 21.0 120.3 21.3Q122.3 21.6 124.2 21.8Q126.1 22.0 128.2 22.3Q130.3 22.5 134.7 23.7Q134.6 33.2 134.3 37.3Q134.1 41.3 133.8 46.1Q133.5 50.9 133.6 55.5Q133.6 60.1 133.9 65.0Q134.2 69.9 133.4 78.2Q129.5 77.5 127.6 76.9Q125.8 76.4 123.9 75.8Q121.9 75.3 119.9 75.0Q117.9 74.6 115.9 74.6Q114.0 74.6 112.2 74.6Q110.4 74.7 108.6 74.8Q106.8 74.9 104.8 75.1Q102.8 75.2 100.8 75.6Q98.7 76.0 96.6 76.7Q94.6 77.3 92.6 78.2Q90.7 79.0 88.8 79.9Q87.0 80.9 85.2 81.9Q83.4 82.9 80.0 84.9Q76.2 82.6 74.1 81.6Q72.1 80.6 70.3 79.9Q68.4 79.3 66.8 78.6Q65.1 77.9 63.3 77.2Q61.4 76.5 59.4 76.1Q57.3 75.7 55.3 75.7Q53.3 75.6 51.5 75.7Q49.6 75.7 47.7 75.7Q45.8 75.7 43.8 75.7Q41.7 75.8 39.6 76.0Q37.5 76.2 35.5 76.5Q33.5 76.9 31.6 77.3Q29.7 77.8 26.0 78.6Q26.3 69.0 26.1 64.3Q25.8 59.7 26.0 54.9Q26.2 50.1 26.3 46.0Q26.4 41.9 26.6 37.6Q26.8 33.3 25.6 23.9ZM79.8 29.3Q80.4 38.4 80.4 43.2Q80.3 48.1 80.4 52.5Q80.4 56.9 79.9 61.5Q79.4 66.0 79.4 70.4Q79.3 74.8 80.0 84.9M38.8 40.1Q42.1 39.6 43.7 39.4Q45.3 39.3 46.9 39.2Q48.6 39.1 50.3 39.0Q52.1 39.0 54.2 39.2Q56.2 39.3 58.2 39.8Q60.3 40.2 62.2 40.8Q64.1 41.3 68.1 42.1M37.3 53.6Q41.0 52.9 42.9 52.8Q44.8 52.7 46.7 52.8Q48.6 52.9 50.4 53.0Q52.2 53.1 54.1 53.1Q56.0 53.2 58.2 53.3Q60.3 53.5 62.5 54.0Q64.7 54.5 68.6 55.9M91.7 62.3Q96.9 56.6 101.6 50.3Q106.9 53.9 111.4 57.3Q116.5 48.2 122.4 39.6"/></svg><!--/art--></span><span class="g-t"><b>Start the free course</b><small>117 short lessons, from zero to your own plan</small></span><span class="g-go">Start ›</span></a>
-    <p class="ah-proof"><span><b data-dc="members">1,000+</b> traders in the Discord</span><span data-dc-online-wrap hidden><i class="live-dot" aria-hidden="true"></i><b data-dc="online"></b> online now</span><span id="ah-next"><b>117</b> free lessons</span></p>
-    <div class="hero-visual">
-  <div class="stage" id="bx-desk" aria-label="A monitor showing BXTrades: today's market brief, tools, a chart replay, the Discord and Bull Run">
-  <picture class="desk-still"><source media="(max-width:700px)" srcset="/images/desk-still-m.webp?v=2"><img src="/images/desk-still-d.webp" alt="" width="1875" height="995" fetchpriority="high" decoding="async"></picture>
-  <div class="loading" id="bxd-loading" hidden>Setting up the desk…</div>
-
-  <!-- LEFT SCREEN -->
-  <div class="scr" id="bxd-sL"><div class="scr-in">
-    <div class="bar" role="tablist">
-      <span class="logo">BX</span>
-      <button class="tab" role="tab" aria-selected="true" data-pane="bxd-pToday">Today</button>
-      <button class="tab" role="tab" aria-selected="false" data-pane="bxd-pRecap">Recap</button>
-      <button class="tab" role="tab" aria-selected="false" data-pane="bxd-pChart">Chart</button>
-      <button class="tab" role="tab" aria-selected="false" data-pane="bxd-pTools">Tools</button>
-      <button class="tab" role="tab" aria-selected="false" data-pane="bxd-pJournal">Journal</button>
-      <span class="px" id="bxd-px">21,440.00</span>
-    </div>
-    <div class="pane on" id="bxd-pToday"><a class="td-s" href="/today">
-      <span class="td-k" id="bxd-tdate">Today</span>
-      <span class="td-type" id="bxd-ttype"><i></i><b>Loading today…</b></span>
-      <span class="td-next"><span class="td-l">Next big news</span><b id="bxd-tname">–</b><em id="bxd-twhen"></em><span class="td-cd" id="bxd-tcd">–</span></span>
-      <span class="td-sess" id="bxd-tsess"></span>
-      <span class="td-go">Open today's brief →</span>
-    </a></div>
-    <div class="pane" id="bxd-pRecap"><a class="rc-s" href="/today#recap">
-      <span class="td-k" id="bxd-rday">Last session · Nasdaq</span>
-      <span class="rc-top"><b id="bxd-rclose">NQ</b><em id="bxd-rchg"></em></span>
-      <span class="rc-meta" id="bxd-rmeta">Loading the last recap…</span>
-      <span class="rc-why" id="bxd-rwhy"></span>
-      <span class="td-go">Read the full recap →</span>
-    </a></div>
-    <div class="pane" id="bxd-pChart"><canvas id="bxd-cv" width="1280" height="552"></canvas></div>
-    <div class="pane" id="bxd-pTools"><div class="tools">
-      <a class="tool" href="/replay"><i>→</i><b>Trade replay</b><span>Replay NQ candle by candle</span></a>
-      <a class="tool" href="/risk"><i>→</i><b>Risk calculator</b><span>How big to trade, any market</span></a>
-      <a class="tool" href="/calendar"><i>→</i><b>News calendar</b><span>CPI, NFP and FOMC times</span></a>
-      <a class="tool" href="/journal"><i>→</i><b>Journal</b><span>Log trades, see your stats</span></a>
-    </div></div>
-    <div class="pane" id="bxd-pJournal"><div class="jr">
-      Wed 3 Dec · NQ long on the retest<br>Stop under the wick, target 2R ✓<br><mark>Rules kept.</mark> No revenge trades.<br>Tomorrow: CPI at 13:30, sit on hands.
-      <br><a href="/journal">Open the full journal →</a>
-    </div></div>
-    <nav class="dock" aria-label="BX tools">
-      <span class="lbl">TOOLS</span>
-      <a href="/replay">▶ Replay</a>
-      <a href="/risk">⊞ Risk calc</a>
-      <a href="/calendar">◷ News</a>
-      <a href="/journal">✎ Journal</a>
-    </nav>
-  </div></div>
-
-  <!-- RIGHT SCREEN -->
-  <div class="scr" id="bxd-sR"><div class="scr-in">
-    <div class="dc">
-      <div class="side">
-        <div class="srv">BX Trading Floor <small>● <span data-dc="online">100+</span> online</small></div>
-        <div class="cat">INFO</div>
-        <a class="chn" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener"># rules</a>
-        <a class="chn" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener"># announcements</a>
-        <a class="chn" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener"># daily-market-recap</a>
-        <div class="cat">TEXT CHANNELS</div>
-        <a class="chn on" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener"># trading</a>
-        <a class="chn" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener"># questions</a>
-        <a class="chn" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener"># wins-and-losses</a>
-        <a class="chn" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener"># meme-coins</a>
-        <div class="cat">VOICE</div>
-        <a class="chn" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">🔊 Live Floor</a>
-      </div>
-      <div class="main">
-        <div class="top" role="tablist">
-          <button class="tab" role="tab" aria-selected="true" data-pane="bxd-pFeed"># trading</button>
-          <button class="tab" role="tab" aria-selected="false" data-pane="bxd-pClash">Bull Run</button>
-          <a class="join" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">Join the floor</a>
-        </div>
-        <div class="pane on" id="bxd-pFeed" style="position:relative;inset:auto;display:grid;grid-template-rows:auto 1fr auto">
-          <a class="banner" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener"><i class="dot"></i><div><b>Join BX Trading Floor</b><span><span data-dc="members">1,000+</span> traders · <span data-dc="online">100+</span> online now</span></div><span class="go">Join free →</span></a>
-          <a class="msgs" id="bxd-msgs" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener" aria-label="Open BX Trading Floor on Discord"></a>
-          <a class="input" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">Join to message #trading</a>
-        </div>
-        <div class="pane" id="bxd-pClash" style="position:relative;inset:auto"><div class="cc">
-          <h3>🐂 Bull Run</h3>
-          <p>Answer trading questions to climb the mountain. A daily challenge, a 60-second Blitz and live races.</p>
-          <div class="vote"><a class="up" href="/bullrun">🐂 Daily Charge</a><a class="dn" href="/bullrun">⚡ Blitz</a></div>
-          <a class="play" href="/bullrun">Play Bull Run →</a>
-        </div></div>
-        <nav class="dock" aria-label="Community links">
-          <a class="pri" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">Join the Discord</a>
-          <a href="/bullrun">🐂 Bull Run</a>
-          <a href="https://www.tiktok.com/@bxtrades_" target="_blank" rel="noopener">♪ TikTok</a>
-        </nav>
-      </div>
-    </div>
-  </div></div>
-</div>
-      <div class="hero-tabs" id="bxd-tabs" role="group" aria-label="What's on the screen">
-        <button type="button" data-go="today" aria-selected="true">Today</button>
-        <button type="button" data-go="recap" aria-selected="false">Recap</button>
-        <button type="button" data-go="tools" aria-selected="false">Tools</button>
-        <button type="button" data-go="chart" aria-selected="false">Chart</button>
-        <button type="button" data-go="discord" aria-selected="false">Discord</button>
-        <button type="button" data-go="clash" aria-selected="false">Bull Run</button>
-        <button type="button" class="pause" aria-label="Pause or play the tour"><span aria-hidden="true">❚❚</span></button>
-      </div>
-    </div>
+    <p class="ah-proof"><span><b data-dc="members">1,000+</b> traders in the Discord</span><span data-dc-online-wrap hidden><i class="live-dot" aria-hidden="true"></i><b data-dc="online"></b> online now</span></p>
+    <a class="ah-recap" id="ah-recap" href="/today#recap" data-goatcounter-click="nh-hero-recap"><span class="r-k">Last session</span> <b>Nasdaq recap</b> <span class="r-go">Read the recap ›</span></a>
   </section>
 
   <!-- 2. START HERE: the three things people actually use most (course first since Dec 2026, then Bull Run and the cheat sheet) -->
@@ -421,42 +332,19 @@
   <script src="/clash-config.js"></script>
   <script src="script.js?v=37"></script>
   <script>
-  // The 3D desk loads after the page has finished loading, so the text and buttons always come first on phones.
-  addEventListener("load", function () {
-    function add(src, done) { var s = document.createElement("script"); s.src = src; s.onload = done || null; s.onerror = done || null; document.body.appendChild(s); }
-    function go() { add("/vendor/three-r128.min.js", function () { add("desk-hero.js?v=31"); }); }
-    // Phones, data saver and "reduce motion" keep the still picture: it looks the same, loads instantly and saves battery
-    var c = navigator.connection || {};
-    if (innerWidth <= 700 || c.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    "requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 1200 }) : setTimeout(go, 200);
-  });
+  // Recap strip under the cards: the last NQ session (same data as /today and the Discord recap)
+  (function () {
+    var a = document.getElementById("ah-recap"); if (!a || !window.fetch) return;
+    fetch("/data/recap.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.close) return;
+      var up = j.chg_pts >= 0, e = document.createElement("em");
+      a.querySelector(".r-k").textContent = "Last session · " + j.day;
+      a.querySelector("b").textContent = "NQ " + Number(j.close).toLocaleString("en-GB");
+      e.className = up ? "up" : "dn"; e.textContent = (up ? "+" : "") + j.chg_pct + "%";
+      a.querySelector("b").after(" ", e);
+    }).catch(function () {});
+  })();
   </script>
 
-<script>
-// Proof line: the next big US news release, in the visitor's own time zone (same data as /calendar)
-(function () {
-  var el = document.getElementById("ah-next"); if (!el || !window.fetch) return;
-  var BIG = { cpi: "CPI", nfp: "Jobs report", fomc: "Fed decision", pce: "PCE", retail: "Retail sales" };
-  function nyToMs(d, t) { // a New York wall-clock time -> real time
-    var a = d.split("-").map(Number), b = t.split(":").map(Number), want = Date.UTC(a[0], a[1] - 1, a[2], b[0], b[1]), g = want;
-    for (var i = 0; i < 3; i++) {
-      var o = {}; new Intl.DateTimeFormat("en-GB", { timeZone: "America/New_York", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
-        .formatToParts(new Date(g)).forEach(function (x) { o[x.type] = x.value; });
-      g += want - Date.UTC(+o.year, +o.month - 1, +o.day, +o.hour, +o.minute);
-    }
-    return g;
-  }
-  fetch("/data/us-calendar.json").then(function (r) { return r.json(); }).then(function (j) {
-    var now = Date.now(), next = j.events.filter(function (e) { return BIG[e.k]; })
-      .map(function (e) { return { n: BIG[e.k], ms: nyToMs(e.d, e.t) }; })
-      .filter(function (e) { return e.ms > now; }).sort(function (a, b) { return a.ms - b.ms; })[0];
-    if (!next) return;
-    var d = new Date(next.ms), today = new Date(), tmr = new Date(now + 864e5), same = function (x, y) { return x.toDateString() === y.toDateString(); };
-    var day = same(d, today) ? "today" : same(d, tmr) ? "tomorrow" : new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" }).format(d);
-    var time = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(d);
-    el.innerHTML = 'Next big news: <a href="/calendar"><b>' + next.n + "</b> " + day + ", " + time + "</a>";
-  }).catch(function () {});
-})();
-</script>
 </body>
 </html>
