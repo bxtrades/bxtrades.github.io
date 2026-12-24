@@ -461,3 +461,67 @@
 = Use the account size you'd really have.
 = the habit needs work before the strategy does
 ? Your backtest looks good. What's next? | Real money | Pretend money, live | 2 | Pretend money first. A backtest can't tell you whether you'll follow your rules when it's live.
+@dollar-index
+= The euro is more than half of it, so DXY is close to EUR/USD turned upside down.
+= things priced in dollars often get cheaper
+= Just look at it before you trade anything priced in dollars.
+? EUR/USD is falling. Does that mean the euro is weak? | Yes | Maybe | 2 | Maybe. The dollar could just be strong. The dollar index helps you tell which.
+@bond-yields
+= bond price down, yield up. Bond price up, yield down.
+= That's why tech, and so NQ, often feels it first.
+= A slow climb over months is easy to live with. A big jump in one morning isn't.
+? A bond pays £5 a year. You buy it cheaper. Is your return better or worse? | Better | Worse | 1 | Better. You get the same £5 but paid less for it.
+@the-vix
+= So it measures expected movement, not direction.
+= divide the VIX by 16
+= trade smaller or give your stops more room
+? The fear gauge is very high. Does that mean stocks are about to bounce? | Yes | Not necessarily | 2 | Not necessarily. Scared markets can stay scared for weeks.
+@market-breadth
+= one giant having a great day can cancel out lots of smaller ones having a bad day
+= every company counts the same
+= Thin breadth is a warning light, not a sell signal.
+? An index goes up today. Did most of the stocks in it go up? | Yes | Not always | 2 | Not always. A few giant companies can carry the whole thing.
+@volume-profile
+= A long bar means lots of trading there.
+= the price most people were happy with that day
+= It works best where all the trading goes through one exchange, like futures.
+? Price spent hours at one level yesterday. Could it matter today? | Yes | No | 1 | Yes. Lots of people agreed on that price, so it often comes back to it.
+@value-area
+= keep adding the next busiest price until you've covered about 70% of the volume
+= Either people are happy to trade at the new price, or they aren't and it falls back in.
+? Phones like yours sell for about £200. Someone asks £260. Is it likely to sell? | Yes | Not really | 2 | Not really. It's outside the fair range, and markets work the same way.
+@busy-and-empty-prices
+= It often moves through quickly again.
+= the next bulge makes a sensible target
+= Only use the ones you can spot in two seconds.
+? Price reaches an area where hardly anyone traded last time. Will it go slow or fast? | Slow | Fast | 2 | Usually fast. There aren't many orders there to slow it down.
+@the-order-book
+= The gap between the best bid and the best ask is the spread.
+= Waiting orders don't push price. Market orders do
+= They can be cancelled in a split second, and big ones often are.
+? You can see a huge buy order just below the price. Is it safe to buy? | Yes | No | 2 | No. That order can be cancelled before price ever gets there.
+@delta-and-absorption
+= Take the market buys and subtract the market sells.
+= Someone with a big limit order is buying everything they sell.
+= Order flow is for checking a trade you already like, not for finding one.
+? Sellers are pushing hard but price won't fall. Who might be there? | A big buyer | Nobody | 1 | A big buyer, quietly taking everything they sell.
+@breaker-blocks
+= That can turn it into resistance.
+= A breaker is the same idea with a smaller, more exact zone
+= No return to the zone means no trade.
+? An order block fails. Is it useless now? | Yes | No | 2 | No. It can start working from the other side.
+@internal-and-external-liquidity
+= Now look inside the range for fair value gaps. That's internal.
+= So ask what price did last.
+= You enter at a gap (internal) and aim for the old high (external).
+? Price has just grabbed the stops above a high. Where might it go next? | A gap inside the range | Straight up | 1 | Often back to a gap inside the range. It isn't guaranteed, but it's a common pattern.
+@good-and-bad-losses
+= The first got out at the stop they'd set before they entered.
+= did I follow my rules?
+= After a good loss, log it and wait for the next setup.
+? You broke your own rules and made money. Was it a good trade? | Yes | No | 2 | No. It got lucky, and next time it might not.
+@when-not-to-trade
+= If you can't tell which way the chart is going in five seconds, leave it.
+= If one of these is true, you sit out.
+= Boredom is what makes people click.
+? You didn't take a single trade today. Was the day wasted? | Yes | No | 2 | No. If nothing fitted your rules, sitting out was the right trade.

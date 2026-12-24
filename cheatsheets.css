@@ -3,7 +3,7 @@
 html body .cs-card{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--ink);border-radius:var(--ink-r);box-shadow:5px 6px 0 color-mix(in srgb,#c39a2c 38%,var(--paper));overflow:hidden}
 .cs-pre{display:block;background:#fff;border-bottom:1px solid var(--rule)}.cs-pre img{display:block;width:100%;height:auto}
 .cs-card>div{display:flex;flex-direction:column;flex:1;padding:1rem 1.1rem 1.1rem}
-html body .cs-card h2{font:600 1.3rem/1.2 var(--serif);margin:0 0 .3rem}.cs-card p{margin:0 0 .9rem;color:var(--body-ink);font-size:.95rem}
+html body .cs-card h3{font:600 1.3rem/1.2 var(--serif);margin:0 0 .3rem}.cs-card p{margin:0 0 .9rem;color:var(--body-ink);font-size:.95rem}
 .cs-go{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:auto}
 .cs-sec{font:600 1.7rem/1.2 var(--serif);margin:0;scroll-margin-top:90px}
 .ps-h{font:600 1.2rem/1.3 var(--serif);margin:2rem 0 .5rem}
@@ -18,11 +18,17 @@ html body .ps-grid h2{font:600 1.12rem/1.25 var(--serif);margin:0;text-wrap:bala
 .ps-tag{display:block;font:600 .85rem/1.4 var(--sans);margin-top:.15rem}.ps-tag.up{color:var(--green)}.ps-tag.dn{color:var(--red)}.ps-tag.no{color:var(--muted)}
 .ps-honest{max-width:62ch}
 .ps-grid .cs-fig .sa{stroke:none}
-@media(min-width:761px){html body .cs-card:first-child{grid-column:1/-1;flex-direction:row}.cs-card:first-child .cs-pre{flex:none;width:min(40%,24rem);border:0;border-right:1px solid var(--rule)}
-  .cs-card:first-child>div{justify-content:center;padding:1.4rem 1.8rem}.cs-card:first-child .cs-go{margin-top:.3rem}html body .cs-card:first-child h2{font-size:1.7rem}.cs-card:first-child p{font-size:1.05rem;max-width:40ch}}
+/* Grouped by course stage */
+.cs-grp{margin:2.2rem 0 0}.cs-grp+.cs-sec{margin-top:3.4rem}.cs-gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .9rem}
+html body .cs-gh h2{font:600 1.6rem/1.2 var(--serif);margin:0}.cs-gh p{margin:0;color:var(--body-ink)}
+.cs-grp .cs-cards{margin:1rem 0 0}
+.ps-grid .cs-fig .ma{stroke:#c39a2c}.ps-grid .cs-fig .gb{fill:var(--green);opacity:.6}.ps-grid .cs-fig .rb{fill:var(--red);opacity:.6}.ps-grid .cs-fig .hb{fill:#d9b02a}.ps-grid .cs-fig .sg{fill:var(--muted);opacity:.45}
+.ps-grid .cs-fig .nd{fill:none;stroke:var(--muted);opacity:.6}.ps-grid .cs-fig .tb{font:500 12.5px var(--sans);fill:var(--body-ink)}.ps-grid .cs-fig .big{font:700 34px var(--serif);fill:var(--ink)}
 @media(max-width:1020px){.ps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-cards{gap:1.1rem;grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.cs-cards{grid-template-columns:1fr;margin:1.3rem 0 2.4rem}
+@media(max-width:760px){.cs-cards,.cs-grp .cs-cards{grid-template-columns:1fr;margin:.8rem 0 0}
   html body .cs-card{flex-direction:row}.cs-pre{flex:none;width:36%;border:0;border-right:1px solid var(--rule);overflow:hidden}.cs-pre img{height:100%;object-fit:cover;object-position:0 0}
-  .cs-card>div{padding:.8rem .9rem .9rem}html body .cs-card h2{font-size:1.15rem}.cs-card p{font-size:.88rem;margin-bottom:.6rem}
+  .cs-card>div{padding:.8rem .9rem .9rem}html body .cs-card h3{font-size:1.15rem}.cs-card p{font-size:.88rem;margin-bottom:.6rem}
   .ps-chk{grid-template-columns:1fr}}
 @media(max-width:600px){.ps-grid{grid-template-columns:1fr}.ps-grid section{display:grid;grid-template-columns:42% minmax(0,1fr);gap:.9rem;align-items:start;padding:.9rem}.ps-grid .cs-fig{margin:0;padding:4px}html body .ps-grid .cs-fig .tm{font-size:12px}}
+/* The setups sheet reads one setup at a time on phones (its columns become blocks of three) */
+@media(max-width:600px){.ps-setups section:nth-child(4n+1){order:1}.ps-setups section:nth-child(4n+2){order:2}.ps-setups section:nth-child(4n+3){order:3}.ps-setups section:nth-child(4n){order:4}}

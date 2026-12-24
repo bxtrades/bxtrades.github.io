@@ -148,6 +148,110 @@ ORDERS = [
  ("Slippage", KN, dash("14,52 206,52") + cd((40, 22, 36, 16, 42, "r"), (70, 30, 46, 24, 49, "r"), (120, 84, 104, 80, 110, "r")) + tx(172, 46, "you asked") + tx(170, 88, "you got"),
   "Filling at a worse price than you asked for.", "big news, the open and quiet hours.", "a stop loss can slip too.", "Happens in"),
 ]
+# ---------- Indicators (lessons in Level 7) ----------
+sub = lambda y=74: f'<line class="sep" x1="8" y1="{y}" x2="212" y2="{y}" stroke="#cfc7b6"/>'  # noqa: E731
+M = lambda pts: f'<polyline class="k ma" points="{pts}"/>'  # noqa: E731
+bar = lambda x, y, h, c, w=9: f'<rect class="{c}" x="{x}" y="{y}" width="{w}" height="{h}"/>'  # noqa: E731
+TREND, MOM, SIZE, VOL = ("no", "Trend"), ("no", "Momentum"), ("no", "Movement"), ("no", "Volume")
+INDICATORS = [
+ ("Moving average", TREND, L("8,104 28,78 42,90 66,56 82,70 106,40 122,54 148,26 164,38 206,10") + M("8,112 40,96 80,74 120,56 160,40 206,26"),
+  "The average price of the last few candles.", "price above a rising line is an uptrend.", "flat line? It tells you nothing."),
+ ("SMA or EMA", TREND, L("8,34 50,30 90,36 116,30 140,84 206,92") + M("8,36 90,34 118,30 150,33 180,39 206,46") + '<polyline class="k gk" points="8,35 90,35 118,31 150,50 180,62 206,70"/>' + tx(196, 34, "SMA") + tx(196, 60, "EMA") + tx(176, 106, "price"),
+  "Two ways to average. EMA favours new candles.", "the EMA turns first.", "faster means more false turns."),
+ ("Average crossover", TREND, M("8,58 60,72 104,70 150,52 206,34") + '<polyline class="k gk" points="8,40 50,80 96,82 118,64 150,38 206,12"/>' + dot(114, 67, "k0") + tx(148, 84, "fast crosses above slow"),
+  "A fast average crosses a slow one.", "up through it hints at an uptrend.", "it's late, and useless in a range."),
+ ("VWAP", VOL, L("8,96 28,66 46,76 70,46 98,64 122,34 146,50 176,22 206,14") + M("8,92 46,80 98,68 146,54 206,38") + tx(190, 58, "VWAP"),
+  "Today's average price, weighted by volume.", "above it, buyers are in control.", "on range days price crosses it all day."),
+ ("RSI", MOM, zone(8, 14, 204, 18, "zr") + zone(8, 88, 204, 18, "zg") + dash("8,32 212,32") + dash("8,88 212,88") + L("8,70 36,50 60,22 82,44 112,60 140,98 166,72 206,48") + tx(198, 27, "70") + tx(198, 100, "30"),
+  "How strong recent moves are, from 0 to 100.", "over 70 is stretched up, under 30 is stretched down.", "it can stay over 70 for a whole trend."),
+ ("Divergence", MOM, sub(64) + L("8,56 40,24 66,42 110,12 132,30") + dash("40,24 110,12") + L("8,108 40,76 66,102 110,90 132,110") + dash("40,76 110,90") + tx(172, 20, "higher high") + tx(172, 92, "lower high"),
+  "Price makes a higher high but RSI doesn't.", "the move is losing strength.", "wait for structure to break first."),
+ ("MACD", MOM, '<line class="ax" x1="8" y1="62" x2="212" y2="62"/>' + "".join(bar(12 + i * 17, 62 - h if h > 0 else 62, abs(h), "gb" if h > 0 else "rb") for i, h in enumerate((-10, -18, -22, -14, -5, 8, 18, 25, 21, 12, 5, -4))) + L("8,84 60,98 102,72 144,30 206,26") + M("8,76 60,86 102,78 144,48 206,28"),
+  "Compares a fast average with a slow one.", "the lines crossing means momentum is shifting.", "lots of false crosses in a range."),
+ ("One is enough", MOM, L("8,30 44,14 80,32 116,14 152,32 206,14") + L("8,66 44,50 80,68 116,50 152,68 206,50") + L("8,102 44,86 80,104 116,86 152,104 206,86") + tx(24, 48, "RSI") + tx(28, 84, "MACD"),
+  "RSI and MACD measure nearly the same thing.", "pick one momentum tool.", "three that agree aren't three reasons."),
+ ("Bollinger Bands", SIZE, '<path class="zg" d="M8 40 L70 50 L110 50 L150 22 L206 6 L206 100 L150 90 L110 70 L70 70 L8 80Z"/>' + L("8,60 26,46 44,74 62,56 80,66 100,54 120,48 146,26 170,24 206,12") + tx(88, 90, "squeeze"),
+  "An average with a stretchy band each side.", "narrow bands often come before a big move.", "a squeeze doesn't tell you which way."),
+ ("ATR", SIZE, cd((28, 52, 62, 46, 68, "g"), (52, 50, 58, 44, 64, "r"), (76, 48, 60, 42, 66, "g"), (124, 34, 78, 22, 90, "r"), (150, 30, 76, 18, 88, "g"), (176, 26, 70, 14, 84, "r")) + tx(52, 100, "small ATR") + tx(150, 110, "big ATR"),
+  "How far price normally moves in one candle.", "helps you pick a stop with enough room.", "it says nothing about direction."),
+ ("Volume", VOL, dash("8,42 212,42") + L("8,60 30,46 52,62 78,46 100,58 122,44 142,18 206,10") + "".join(bar(10 + i * 18, 114 - h, h, "gb" if i > 5 else "sg", 11) for i, h in enumerate((12, 9, 14, 10, 8, 11, 34, 28, 16, 13, 10))),
+  "How much traded in each candle.", "a break on big volume is easier to trust.", "forex volume is only a rough guide."),
+ ("Keep it clean", ("up", "Start here"), L("8,100 40,62 62,78 100,40 124,56 160,24 182,36 206,12") + M("8,108 62,84 124,60 206,30") + "".join(bar(10 + i * 18, 116 - h, h, "sg", 11) for i, h in enumerate((6, 9, 5, 8, 12, 6, 7, 11, 6, 5, 9))),
+  "One trend tool, one momentum tool, plus volume.", "price comes first. These check your idea.", "they all use old prices, so they lag."),
+]
+
+# ---------- The four setups (Level 10): one column each. Row 1 the place, row 2 the trigger, row 3 stop and target ----------
+PB = L("8,104 58,30 92,70")
+S1, S2, S3 = ("no", "1. The place"), ("no", "2. Get in"), ("no", "3. Get out")
+ent = lambda y, stop, tgt, a=100: zone(a, tgt, 106, y - tgt if y > tgt else 0, "zg") + zone(a, y, 106, stop - y, "zr")  # noqa: E731
+SETUPS = [
+ ("Trend pullback", S1, zone(70, 60, 140, 20) + L("8,110 34,70 50,86 96,24 128,72"),
+  "An uptrend dips back to a sensible place.", "higher highs and higher lows.", "old resistance, a moving average, or 50% to 62% of the last move.", "Market", "Place"),
+ ("Break and retest", S1, dash("8,56 212,56") + L("8,98 34,58 58,88 86,58 104,76 138,18 166,54") + tx(188, 72, "old ceiling"),
+  "A level breaks, then price comes back to it.", "rising, or sitting under a level it has tested before.", "resistance that just broke with a close.", "Market", "Place"),
+ ("Range trade", S1, dash("8,24 212,24") + dash("8,94 212,94") + L("8,60 30,26 62,92 98,26 134,92 160,60") + tx(188, 18, "top") + tx(186, 110, "bottom"),
+  "Price bounces between two levels.", "sideways, with two touches on each side.", "the bottom of the range.", "Market", "Place"),
+ ("Sweep and reverse", S1, dash("40,44 212,44") + L("8,104 42,46 70,82 100,46 124,74 150,18") + tx(182, 58, "equal highs") + tx(176, 16, "stops here"),
+  "Price takes the stops, then turns round.", "at a high or low everyone can see.", "just past yesterday's high, or equal highs.", "Market", "Place"),
+ ("Pullback: get in", S2, zone(10, 62, 200, 26) + cd((40, 20, 40, 14, 46, "r"), (70, 36, 58, 30, 64, "r"), (100, 54, 74, 48, 82, "r"), (130, 62, 76, 56, 86, "r"), (160, 34, 70, 28, 78, "g")) + dot(182, 34, "k0") + tx(182, 24, "in"),
+  "Wait for the dip to stop.", "a candle closes up off the area.", "buying while it's still falling.", "Trigger", "Avoid"),
+ ("Retest: get in", S2, dash("8,74 212,74") + cd((36, 24, 48, 18, 52, "g"), (66, 28, 46, 20, 52, "r"), (96, 44, 62, 38, 68, "r"), (126, 60, 70, 54, 80, "r"), (156, 34, 68, 28, 78, "g")) + dot(178, 34, "k0") + tx(178, 24, "in"),
+  "Let it come back to you.", "it touches the level and closes up off it.", "chasing the first big candle.", "Trigger", "Avoid"),
+ ("Range: get in", S2, dash("8,82 212,82") + cd((46, 18, 40, 12, 46, "r"), (80, 38, 60, 32, 66, "r"), (114, 58, 76, 52, 102, "r"), (148, 46, 74, 40, 80, "g")) + dot(170, 46, "k0") + tx(170, 36, "in"),
+  "Buy the bottom, never the middle.", "a wick into support, then a close back up inside.", "trading it after a close outside.", "Trigger", "Avoid"),
+ ("Sweep: get in", S2, dash("8,50 130,50") + dash("76,84 212,84") + L("8,92 34,52 58,74 84,52 104,84 126,16 146,58") + L("146,58 176,102", "rk") + dot(164, 84, "k0") + tx(190, 76, "in") + tx(140, 14, "1"),
+  "Trade the turn, not the poke.", "it closes back below, then breaks the last low.", "selling the wick straight away.", "Trigger", "Avoid"),
+ ("Pullback: get out", S3, ent(64, 88, 24, 92) + L("8,104 56,24 90,76 104,64") + L("104,64 134,40 150,50 184,14", "gk") + tx(180, 82, "stop") + tx(182, 58, "you bought"),
+  "Know both before you click.", "just under the low of the dip.", "the last high first, then beyond.", "Stop", "Target"),
+ ("Retest: get out", S3, ent(56, 80, 14, 100) + dash("8,62 212,62") + L("8,100 32,64 54,86 80,22 102,60") + L("102,56 134,34 150,42 190,14", "gk") + tx(186, 75, "stop") + tx(186, 50, "you bought"),
+  "Back inside means you're wrong.", "under the retest low.", "the next level, or the range height added on top.", "Stop", "Target"),
+ ("Range: get out", S3, dash("8,22 212,22") + dash("8,90 212,90") + ent(82, 104, 22, 96) + dash("96,54 212,54") + L("8,54 30,24 62,88 80,50 98,88") + L("98,82 126,54 140,64 176,24", "gk") + tx(188, 50, "middle"),
+  "Quick trades, modest targets.", "just outside the range.", "the middle first, then the other side.", "Stop", "Target"),
+ ("Sweep: get out", S3, zone(104, 14, 102, 36, "zr") + zone(104, 50, 102, 54, "zg") + L("8,88 34,34 56,64 82,14 104,50") + L("104,50 136,76 150,66 188,104", "rk") + tx(188, 28, "stop") + tx(186, 64, "you sold"),
+  "Small risk, but the hardest of the four.", "above the wick.", "the next obvious low.", "Stop", "Target"),
+]
+
+# ---------- News (Level 11). Times are New York; UK is normally five hours ahead ----------
+def clock(t, uk, k, every):
+    c = {3: "rb", 2: "hb", 1: "sg"}[k]
+    dots = "".join(f'<circle class="{c if i < k else "nd"}" cx="{164 + i * 20}" cy="88" r="7"/>' for i in range(3))
+    return f'<text class="big" x="6" y="44">{t}</text><text class="tb" x="8" y="62">New York</text><text class="tb" x="8" y="86">usually {uk} UK</text><text class="tb" x="8" y="108">{every}</text>{dots}<text class="tb" x="184" y="108" text-anchor="middle">{["", "can move", "often moves", "big mover"][k]}</text>'
+HI3, MID, LOW = ("dn", "Big mover"), ("no", "Often moves things"), ("no", "Worth knowing")
+NEWS = [
+ ("Fed decision (FOMC)", HI3, clock("2:00pm", "7:00pm", 3, "8 times a year"), "The US central bank sets interest rates.", "stocks often fall and the dollar rises.", "the talk at 2:30pm can move it again."),
+ ("CPI", HI3, clock("8:30am", "1:30pm", 3, "monthly"), "How fast US prices are rising.", "stocks often fall and the dollar rises.", "small misses can still cause big moves."),
+ ("Jobs report (NFP)", HI3, clock("8:30am", "1:30pm", 3, "usually 1st Friday"), "How many jobs the US added last month.", "the dollar often rises. Stocks vary.", "old numbers get changed too."),
+ ("PCE", HI3, clock("8:30am", "1:30pm", 3, "monthly"), "The inflation number the Fed watches most.", "similar to CPI, but often calmer.", "people can partly guess it from CPI."),
+ ("PPI", MID, clock("8:30am", "1:30pm", 2, "monthly"), "Prices that businesses get for what they sell.", "hints that shop prices may rise later.", "matters more if it lands before CPI."),
+ ("Retail sales", MID, clock("8:30am", "1:30pm", 2, "monthly"), "How much people are spending.", "a strong economy, so the dollar often rises.", "one odd month doesn't make a trend."),
+ ("GDP", MID, clock("8:30am", "1:30pm", 2, "every 3 months"), "How much the whole economy grew.", "the dollar often rises.", "the first estimate moves things most."),
+ ("ISM surveys (PMI)", MID, clock("10:00am", "3:00pm", 2, "start of the month"), "Asks companies how business is going.", "over 50 is growing, under 50 is shrinking.", "it comes out after stocks have opened.", "Read it"),
+ ("Job openings (JOLTS)", LOW, clock("10:00am", "3:00pm", 1, "monthly"), "How many jobs companies are trying to fill.", "the job market still looks strong.", "it's over a month old when it comes out."),
+ ("Jobless claims", LOW, clock("8:30am", "1:30pm", 1, "every Thursday"), "New people asking for unemployment pay.", "bad news, more people are losing jobs.", "one week jumps around a lot."),
+ ("Oil stocks (EIA)", LOW, clock("10:30am", "3:30pm", 1, "every Wednesday"), "How much oil the US has in storage.", "more oil than expected often pushes oil down.", "holiday weeks move it to a later day."),
+ ("Company results", ("no", "For stocks"), clock("4:00pm", "9:00pm", 2, "every 3 months"), "Big companies say how much they made.", "what they expect next often matters more.", "price can jump straight past your stop.", "Watch"),
+]
+
+# ---------- Volume profile and order flow (Level 14) ----------
+def vp(ws, x=206, y0=10, h=8, poc=None, va=None):
+    return "".join(f'<rect class="{"hb" if i == poc else "gb" if va and va[0] <= i <= va[1] else "sg"}" x="{x - w}" y="{y0 + i * (h + 1)}" width="{w}" height="{h}"/>' for i, w in enumerate(ws))
+BELL = (8, 16, 28, 44, 60, 72, 56, 40, 26, 14, 7)
+LEVEL, SHAPE, FLOW = ("no", "The levels"), ("no", "The shape"), ("no", "Order flow")
+bk = lambda y, w, side, c: f'<rect class="{c}" x="{114 if side else 106 - w}" y="{y}" width="{w}" height="12"/>'  # noqa: E731
+VOLUME = [
+ ("Volume profile", SHAPE, L("8,70 22,40 38,66 54,46 70,72 86,52 102,66 118,44") + vp(BELL), "How much was traded at each price.", "shows which prices were busy, not when.", "best on futures. Forex volume is partial."),
+ ("Point of control (POC)", LEVEL, dash("8,59 212,59") + L("8,64 24,50 42,68 60,18 82,30 104,60 122,54") + vp(BELL, poc=5) + tx(34, 88, "busiest price"), "The price where the most was traded.", "quiet days often come back to it.", "strong trend days leave it behind."),
+ ("Value area (VA)", LEVEL, dash("8,36 212,36") + dash("8,82 212,82") + vp(BELL, poc=5, va=(3, 7)) + tx(30, 31, "VAH") + tx(30, 96, "VAL") + tx(66, 63, "about 70%"), "Where about 70% of the volume traded.", "inside is fair. Outside must prove itself.", "platforms can draw it differently."),
+ ("Mark it for tomorrow", LEVEL, dash("8,32 212,32") + M("8,58 212,58") + dash("8,86 212,86") + dash("88,8 88,112") + tx(46, 110, "yesterday") + tx(150, 110, "today") + vp((10, 24, 40, 58, 36, 20, 10), x=78, y0=26, h=9, poc=3) + L("96,62 118,36 138,54 160,80 184,60 206,40"), "Yesterday's VAH, POC and VAL are today's map.", "three lines you don't have to guess.", "mark them before the open, not after.", "Gives you"),
+ ("Opens inside value", LEVEL, zone(8, 30, 204, 56, "zg") + L("14,60 38,34 64,82 92,38 122,80 152,42 180,72 206,52"), "Today starts in yesterday's fair range.", "a back-and-forth day is more likely.", "it can still break out later."),
+ ("Outside, accepted", LEVEL, zone(8, 62, 204, 48, "zg") + L("8,50 34,34 58,50 88,30 112,42 146,18 168,28 206,8", "gk"), "Price leaves value and stays out.", "people are happy with the new price.", "wait for it to hold. One candle isn't enough."),
+ ("Outside, rejected", LEVEL, zone(8, 40, 204, 56, "zg") + L("8,34 30,14 54,24 76,56") + L("76,56 104,48 140,78 168,70 200,94", "rk") + tx(180, 34, "back inside"), "Price leaves value, then falls back in.", "the other side of value is a common target.", "wait for a close back inside."),
+ ("Busy and empty prices", SHAPE, zone(8, 46, 204, 26) + L("8,24 26,38 44,20 62,40 78,84 96,98 114,84") + vp((36, 52, 60, 44, 10, 6, 9, 46, 62, 50, 30)) + tx(120, 63, "empty"), "Bulges are busy prices. Gaps are empty ones.", "slow at bulges, fast through gaps.", "only use the obvious ones."),
+ ("The order book", FLOW, bk(12, 78, 1, "rb") + bk(28, 30, 1, "rb") + bk(44, 42, 1, "rb") + bk(66, 34, 0, "gb") + bk(82, 52, 0, "gb") + bk(98, 40, 0, "gb") + '<line class="ax" x1="8" y1="61" x2="212" y2="61" stroke-dasharray="3 4"/>' + tx(52, 38, "sellers above") + tx(164, 92, "buyers below"), "Limit orders waiting at each price.", "market orders eat through them and move price.", "big orders can vanish in a second."),
+ ("Delta", FLOW, '<line class="ax" x1="8" y1="62" x2="212" y2="62"/>' + "".join(bar(14 + i * 20, 62 - h if h > 0 else 62, abs(h), "gb" if h > 0 else "rb", 13) for i, h in enumerate((14, 26, -10, 34, 20, -30, -16, 12, 40, 28))), "Market buys minus market sells.", "shows who's in a hurry.", "needs good data, which can cost money."),
+ ("Absorption", FLOW, sub(66) + dash("8,50 212,50") + L("8,10 34,30 58,48 84,42 110,49 136,43 160,48") + L("160,48 190,18", "gk") + L("8,74 58,86 110,98 160,112", "rk") + tx(186, 62, "price holds") + tx(182, 92, "delta falls"), "Sellers push hard but price won't drop.", "a big buyer may be taking it all.", "wait for the turn. The buyer can run out."),
+ ("How to use it", ("up", "In this order"), dash("8,84 212,84") + L("8,20 40,50 58,40 96,82 116,74 134,83") + L("134,83 160,48 176,58 206,20", "gk") + tx(110, 102, "1") + tx(134, 102, "2") + tx(166, 42, "3"), "1. Have a level. 2. Check the volume there. 3. Wait for the turn.", "it checks a trade you already like.", "never trade it on its own.", "Remember"),
+]
 fig = lambda name, d, body: f'<svg class="cs-fig" viewBox="0 0 220 120" role="img" aria-label="{esc(name)}: {esc(re.sub("<[^>]+>", "", body))}">{d}</svg>'  # noqa: E731
 
 
@@ -155,7 +259,7 @@ def cells(rows, lab=("Counts when", "Wrong if")):
     o = []
     for r in rows:
         name, (k, tag), d, look = r[:4]
-        rest = f"<p>{r[4]}</p>" if len(r) == 5 else f"<p><b>{r[6] if len(r) > 6 else lab[0]}:</b> {r[4]}</p><p><b>{lab[1]}:</b> {r[5]}</p>"
+        rest = f"<p>{r[4]}</p>" if len(r) == 5 else f"<p><b>{r[6] if len(r) > 6 else lab[0]}:</b> {r[4]}</p><p><b>{r[7] if len(r) > 7 else lab[1]}:</b> {r[5]}</p>"
         o.append(f'<section>{fig(name, d, look)}<div><h2>{name}</h2><span class="ps-tag {k}">{tag}</span><p class="look">{look}</p>{rest}</div></section>')
     return "".join(o)
 
@@ -183,10 +287,39 @@ SHEETS = {
     rows=ORDERS, card="Limit, stop, market and more, so you never press the wrong one.", lessons=[("/learn/order-types", "Order types")],
     honest="A stop loss keeps a loss smaller, but the price isn't guaranteed. Practise on a demo account first.",
     seo="Free order types cheat sheet: buy limit, sell limit, buy stop, sell stop, stop limit, trailing stop, bracket and more, each drawn on a chart. Free one-page PDF."),
+ "indicators": dict(file="bxtrades-indicators", path="/indicators-cheat-sheet", title="Indicators", h1="Trading indicators cheat sheet",
+    lead="What each one measures, what it's good for, and when it lets you down.", lab=("Good to know", "Careful"),
+    checks=[("What does price say?", "Read the chart first. Indicators only check your idea."), ("Trending or ranging?", "Trend tools fail in a range. Stretched tools fail in a trend."), ("Is it a new reason?", "Two tools that measure the same thing are one reason.")],
+    rows=INDICATORS, card="RSI, MACD, VWAP and more, and when each one lets you down.", lessons=[("/learn/moving-averages", "Moving averages"), ("/learn/rsi", "RSI"), ("/learn/volume-and-vwap", "Volume and VWAP")],
+    honest="Every indicator is worked out from old prices, so none of them can see the future. Always use a stop.",
+    seo="Free trading indicators cheat sheet: moving averages, RSI, MACD, Bollinger Bands, ATR, VWAP, volume and divergence, drawn in plain English. Free one-page PDF."),
+ "setups": dict(file="bxtrades-four-setups", path="/trading-setups-cheat-sheet", title="Four setups", h1="Four trading setups cheat sheet",
+    lead="The place, the way in and the way out for each one. Shown as buys, apart from the sweep, which is a sell.", lab=("Trigger", "Avoid"),
+    checks=[("Which one is it?", "Name the setup out loud. If you can't, there's no trade."), ("Has it triggered?", "Wait for the candle to close. Nearly doesn't count."), ("Is it worth it?", "Look for a target at least twice as far away as your stop.")],
+    rows=SETUPS, card="Where to get in, where your stop goes and where to aim.", lessons=[("/learn/setup-trend-pullback", "Trend pullback"), ("/learn/setup-break-and-retest", "Break and retest"), ("/learn/setup-range-trade", "Range trade"), ("/learn/setup-sweep-and-reverse", "Sweep and reverse")],
+    honest="All four lose sometimes. Pick one, practise it, and always use a stop.",
+    seo="Free trading setups cheat sheet: trend pullback, break and retest, range trade, and sweep and reverse. Entry, stop and target for each one. Free one-page PDF."),
+ "news": dict(file="bxtrades-news", path="/news-cheat-sheet", title="Big news", h1="News that moves markets: cheat sheet",
+    lead="Know what's coming out, when, and how much it can move your chart.", lab=("Higher than expected", "Careful"),
+    checks=[("Is anything due soon?", "Check the calendar before every session."), ("What do people expect?", "The surprise moves price, not the number."), ("Do I need to be in?", "Most beginners do better waiting until it settles.")],
+    rows=NEWS, card="CPI, NFP, the Fed and more: what they are and when they land.", lessons=[("/learn/cpi-and-inflation", "CPI and inflation"), ("/learn/the-jobs-report", "The jobs report"), ("/learn/trading-the-news", "Trading around the news")],
+    honest="These are usual reactions, not rules. For a few weeks in March and around late October, UK times are an hour earlier.",
+    seo="Free economic news cheat sheet for traders: CPI, NFP, FOMC, PCE, PPI, GDP and more, with New York and UK times and what usually happens. Free one-page PDF."),
+ "volume": dict(file="bxtrades-volume-profile", path="/volume-profile-cheat-sheet", title="Volume profile", h1="Volume profile and order flow cheat sheet",
+    lead="Which prices were busy, which were empty, and who's pushing right now.", lab=("Means", "Careful"),
+    checks=[("Where did it open?", "Inside or outside yesterday's value area?"), ("Accepted or rejected?", "Does price stay at the new level or fall back?"), ("What's ahead?", "Aim across the empty prices, towards the busy ones.")],
+    rows=VOLUME, card="POC, value area, the order book and delta, all drawn.", lessons=[("/learn/volume-profile", "Volume profile"), ("/learn/value-area", "The value area"), ("/learn/the-order-book", "The order book")],
+    honest="It shows what has already traded, not what happens next. Use it to check a trade, and always use a stop.",
+    seo="Free volume profile cheat sheet: point of control, value area high and low, high and low volume nodes, order book, delta and absorption, drawn simply. Free PDF."),
 }
 HONEST = "Patterns fail often, even perfect-looking ones. They're clues, not signals, so always use a stop."
 
 LAB = ("Counts when", "Wrong if")
+# How the sheets are grouped on /cheatsheet: the same stages as the course
+GROUPS = [("beginner", "Beginner", "Start with these three.", ["basics", "candles", "orders"]),
+          ("intermediate", "Intermediate", "Once you can read a chart.", ["charts", "indicators", "smc", "setups"]),
+          ("advanced", "Advanced", "For when you want the bigger picture.", ["news", "volume"])]
+assert sorted(x for g in GROUPS for x in g[3]) == sorted(["basics", *SHEETS])
 # ---------- PDFs: one landscape A4 page each ----------
 LOGO = "data:image/png;base64," + base64.b64encode(open(os.path.join(ROOT, "images/logo-bx.png"), "rb").read()).decode()
 CSS = font_css() + """
@@ -204,6 +337,8 @@ p,ul{margin:0 0 .7mm}ul{padding-left:3.6mm}strong,b{font-weight:600}.ps-tag{disp
 .cs-fig .k{fill:none;stroke:#1d1c1a;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}.cs-fig .gk{stroke:#1f7a4d}.cs-fig .rk{stroke:#b5392b}.cs-fig .faint{opacity:.3}
 .cs-fig .d{fill:none;stroke:#6a645a;stroke-width:1.2;stroke-dasharray:4 3}.cs-fig .t{font:600 9px 'IBM Plex Sans'}.cs-fig .tm{font:500 9px 'IBM Plex Sans';fill:#6a645a}.cs-fig .gt{fill:#1f7a4d}.cs-fig .rt{fill:#b5392b}
 .cs-fig .hl{fill:#f6d64a;opacity:.55}.cs-fig .zg{fill:#1f7a4d;opacity:.18}.cs-fig .zr{fill:#b5392b;opacity:.18}.cs-fig .sa{fill:#ece7dc;stroke:#cfc7b6}.cs-fig .sl{fill:#3d6fb6;opacity:.35}.cs-fig .sn{fill:#b5392b;opacity:.3}.cs-fig .ax{stroke:#6a645a}.cs-fig .sep{stroke:#cfc7b6}
+.cs-fig .ma{stroke:#c39a2c}.cs-fig .gb{fill:#1f7a4d;opacity:.6}.cs-fig .rb{fill:#b5392b;opacity:.6}.cs-fig .hb{fill:#d9b02a}.cs-fig .sg{fill:#b9b1a2}.cs-fig .nd{fill:none;stroke:#b9b1a2;stroke-width:1.4}.cs-fig .tb{font:500 12.5px 'IBM Plex Sans';fill:#3b3832}.cs-fig .big{font:700 34px 'Source Serif 4',serif;fill:#1d1c1a}
+.indicators,.setups,.volume,.news{--f:19.4mm}.indicators .g4,.setups .g4,.news .g4,.volume .g4{font-size:7.9pt;line-height:1.32}
 .charts{--f:22.8mm}.smc{--f:20mm}.orders{--f:19mm}.smc .g4{font-size:7.9pt;line-height:1.32}.k0{fill:#1d1c1a}
 table{width:100%;border-collapse:collapse;margin:1mm 0}th,td{text-align:left;padding:1mm 0;border-bottom:1px dashed #cfc7b6}th{font-weight:600}
 .basics{font-size:7.8pt;line-height:1.34}.basics .cs-fig{height:27mm}.basics section:nth-child(8) .cs-fig{height:18.5mm}.basics h2{font-size:10.4pt}
@@ -229,7 +364,7 @@ def basics():
 async def pdfs():
     jobs = [("bxtrades-the-basics", basics())] + [(s["file"], pdf_html(s["title"], s["lead"], cells(s["rows"], s.get("lab", LAB)), s["checks"], cls=k, honest=s.get("honest", HONEST))) for k, s in SHEETS.items()]
     async with async_playwright() as p:
-        b = await p.chromium.launch(); pg = await b.new_page()
+        b = await p.chromium.launch(executable_path=os.environ.get("BX_CHROME")); pg = await b.new_page()
         for name, h in jobs:
             await pg.set_content(h, wait_until="load"); await pg.evaluate("document.fonts.ready")
             over = await pg.evaluate("[...document.querySelectorAll('.g4 section')].filter(e=>e.scrollHeight>e.clientHeight+1).map(e=>e.querySelector('h2').textContent+' '+(e.scrollHeight-e.clientHeight))")
@@ -249,13 +384,15 @@ def dl(f, cls="btn primary", t="Download PDF"): return f'<a class="{cls}" href="
 
 def card(n, f, href, t, d, read):
     return (f'<article class="cs-card"><a class="cs-pre" href="{href}" tabindex="-1" aria-hidden="true"><img src="/cheatsheets/{f}.webp" alt="" width="912" height="645"></a>'
-            f'<div><h2>{t}</h2><p>{d}</p><div class="cs-go">{dl(f)}<a class="text-link" href="{href}">{read}</a></div></div></article>')
+            f'<div><h3>{t}</h3><p>{d}</p><div class="cs-go">{dl(f)}<a class="text-link" href="{href}">{read}</a></div></div></article>')
 
 
 def web():
     p = os.path.join(ROOT, "cheatsheet.html"); s = open(p, encoding="utf-8").read()
-    cards = card(1, "bxtrades-the-basics", "#basics", "The basics", "New to this? Start here. Candles, trends, support and resistance, sessions, contract values and risk, all on one page.", "Read it here") + "".join(card(i + 2, x["file"], x["path"], x["title"], x["card"], "Read it here") for i, x in enumerate(SHEETS.values()))
-    s, n = re.subn(r'(<!--sheets-->).*?(<!--/sheets-->)', lambda m: m[1] + '<div class="cs-cards">' + cards + "</div>" + m[2], s, flags=re.S); assert n == 1
+    one = {"basics": ("bxtrades-the-basics", "#basics", "The basics", "New to this? Start here. Candles, trends, risk and more on one page.")}
+    one.update({k: (x["file"], x["path"], x["title"], x["card"]) for k, x in SHEETS.items()})
+    cards = "".join(f'<section class="cs-grp" aria-labelledby="g-{g}"><div class="cs-gh"><h2 id="g-{g}">{t}</h2><p>{d}</p></div><div class="cs-cards">' + "".join(card(0, *one[k], "Read it here") for k in ks) + "</div></section>" for g, t, d, ks in GROUPS)
+    s, n = re.subn(r'(<!--sheets-->).*?(<!--/sheets-->)', lambda m: m[1] + cards + m[2], s, flags=re.S); assert n == 1
     open(p, "w", encoding="utf-8").write(s)
     for k, x in SHEETS.items():
         ck = "".join(f"<li><b>{q}</b> {a}</li>" for q, a in x["checks"])
@@ -264,14 +401,14 @@ def web():
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/cheatsheet">Cheat sheets</a></li><li aria-current="page">{x["title"]}</li></ol></nav>
     <h1 class="page-title">{x["h1"]}</h1>
     <p class="lead">{x["lead"]}</p>
-    <div class="cheat-actions">{dl(x["file"], t="Download PDF")}<a class="text-link" href="/cheatsheet">All five sheets →</a></div>
+    <div class="cheat-actions">{dl(x["file"], t="Download PDF")}<a class="text-link" href="/cheatsheet">All the cheat sheets →</a></div>
     <h2 class="ps-h">Three checks first</h2>
     <ol class="ps-chk">{ck}</ol>
-    <div class="ps-grid">{cells(x["rows"], x.get("lab", LAB))}</div>
+    <div class="ps-grid ps-{k}">{cells(x["rows"], x.get("lab", LAB))}</div>
     <p class="ps-honest"><strong>{x.get("honest", HONEST)}</strong> To learn them properly, with practice charts, take the free lesson{"s" if len(x["lessons"]) > 1 else ""}: {ls}.</p>
     <p class="small muted">Education only, not financial advice. Trading is risky and most people who try it lose money.</p>
   </main>'''
-        h = page(x["path"], x["h1"] + ", free PDF | BXTrades", x["seo"], main, current="/cheatsheet", crumbs=[("Home", "/"), ("Cheat sheets", "/cheatsheet"), (x["title"], x["path"])], head_extra='<link rel="stylesheet" href="/cheatsheets.css?v=2">')
+        h = page(x["path"], x["h1"] + ", free PDF | BXTrades", x["seo"], main, current="/cheatsheet", crumbs=[("Home", "/"), ("Cheat sheets", "/cheatsheet"), (x["title"], x["path"])], head_extra='<link rel="stylesheet" href="/cheatsheets.css?v=3">')
         open(os.path.join(ROOT, x["path"].strip("/") + ".html"), "w", encoding="utf-8").write(h)
     print("cards and pages written")
 

@@ -7,6 +7,8 @@ A chart spec is a dict. Types:
             "lines":[...], "zones":[...], "notes":[...], "bands":[...], "path":[...], "title":"..."}
   line:    {"type":"line", "series":[[x, y], ...], "lines":[...], "notes":[...]}
   bars:    {"type":"bars", "bars":[["label", value, "g|r|ink|hi"], ...], "unit":"£"}
+  candles can also take "profile": {"from":0, "to":40, "va":true, "lines":["poc","vah","val"]} with "pad" for the empty space it's drawn in
+  book:    {"type":"book", "asks":[[price, size], ...], "bids":[...]}
   panels:  {"type":"panels", "panels":[spec, spec, ...]}  (side by side)
 Price references: a number, or {"i":5,"at":"high|low|open|close"}.
 """
@@ -198,8 +200,34 @@ def overlay(sp, cs, f, n, parts):
     return o
 
 
+def vol_profile(spec, cs, bins=22):
+    """How much traded at each price: every candle's volume shared across the prices it covered.
+    Returns (rows [(low, high, volume)], POC price, value area low, value area high). Value area = 70%, grown out from the POC."""
+    p = spec["profile"]
+    use = [(i, c) for i, c in enumerate(cs) if c and p.get("from", 0) <= i <= p.get("to", len(cs))]
+    vols = volumes(spec, cs)
+    lo, hi = min(c[2] for _, c in use), max(c[1] for _, c in use)
+    st = (hi - lo) / bins
+    v = [0.0] * bins
+    for i, c in use:
+        a, b = int((c[2] - lo) / st), min(bins - 1, int((c[1] - lo) / st))
+        for k in range(a, b + 1):
+            v[k] += vols[i] / (b - a + 1)
+    v = [(v[max(0, k - 1)] + 2 * v[k] + v[min(bins - 1, k + 1)]) / 4 for k in range(bins)]  # smooth, so it reads as a shape
+    k = max(range(bins), key=lambda j: v[j]); a = b = k; got = v[k]
+    while got < 0.7 * sum(v):
+        up, dn = v[b + 1] if b + 1 < bins else -1, v[a - 1] if a else -1
+        if up >= dn: b += 1; got += up
+        else: a -= 1; got += dn
+    return [(lo + j * st, lo + (j + 1) * st, v[j]) for j in range(bins)], lo + (k + 0.5) * st, lo + a * st, lo + (b + 1) * st
+
+
 def draw_candles(spec, x0, y0, w, h, label_room=True):
     cs = gen_candles(spec)
+    prof = vol_profile(spec, cs) if spec.get("profile") else None
+    if prof and spec["profile"].get("lines"):
+        L_ = {"poc": ("POC", prof[1], "h"), "vah": ("VAH", prof[3], "k"), "val": ("VAL", prof[2], "k")}
+        spec = dict(spec, lines=spec.get("lines", []) + [{"label": L_[k][0], "y": L_[k][1], "c": L_[k][2], "from": spec["profile"].get("lfrom", 0)} for k in spec["profile"]["lines"]])
     n = len(cs)
     rv = spec.get("reveal", {})
     prices = [p for c in cs if c for p in c[1:3]]
@@ -244,6 +272,13 @@ def draw_candles(spec, x0, y0, w, h, label_room=True):
         o.append(f'<rect class="band {COLS.get(b.get("c","m"),"m")}" x="{xa:.1f}" y="{f.y0:.1f}" width="{xb - xa:.1f}" height="{f.h:.1f}"/>')
         by = f.y0 + 14 if spec.get("band_top") else f.y0 + f.h + 17
         o.append(f'<text class="bl" x="{(xa + xb) / 2:.1f}" y="{by:.1f}" text-anchor="middle">{esc(b["label"])}</text>')
+    if prof:  # bars grow in from the right edge, in the empty space left by "pad"
+        rows, poc, va, vb = prof
+        mx = max(x[2] for x in rows); room = f.w * spec["profile"].get("w", 0.24); half = (rows[0][1] - rows[0][0]) / 2
+        for a, b, v in rows:
+            m = (a + b) / 2
+            cl = "vp-poc" if abs(m - poc) < half else "vp-va" if va <= m <= vb and spec["profile"].get("va") else "vp"
+            o.append(f'<rect class="{cl}" x="{f.x0 + f.w - v / mx * room:.1f}" y="{f.y(b) + 0.6:.1f}" width="{v / mx * room:.1f}" height="{f.y(a) - f.y(b) - 1.2:.1f}"/>')
     o += overlay(spec, cs, f, n, ("zones", "lines"))
     cw = max(2.5, f.w / n * spec.get("cwf", 0.62))
     for i, cnd in enumerate(cs):
@@ -400,10 +435,28 @@ def draw_bars(spec, x0, y0, w, h):
     return o
 
 
+def draw_book(spec, x0, y0, w, h):
+    """An order book: {"type":"book", "asks":[[price, size],...], "bids":[...]} (asks lowest first, bids highest first)."""
+    asks, bids = spec["asks"][::-1], spec["bids"]
+    mx = max(q for _, q in asks + bids); n = len(asks) + len(bids)
+    top = y0 + 34; gap = 22; rh = (h - 34 - gap - 12) / n; mid = x0 + w / 2; bw = w / 2 - 52
+    o = [f'<text class="tt" x="{mid - 46}" y="{y0 + 20}" text-anchor="end">Buyers waiting (bids)</text>', f'<text class="tt" x="{mid + 46}" y="{y0 + 20}">Sellers waiting (asks)</text>']
+    for k, (p, q) in enumerate(asks + bids):
+        ask = k < len(asks); y = top + k * rh + (0 if ask else gap); L_ = q / mx * bw * 0.82; x = mid + 42 if ask else mid - 42 - L_
+        o.append(f'<rect class="hist {"r" if ask else "g"}" x="{x:.1f}" y="{y + 2:.1f}" width="{L_:.1f}" height="{rh - 4:.1f}"/>')
+        o.append(f'<text class="k" x="{mid:.1f}" y="{y + rh / 2 + 4:.1f}" text-anchor="middle">{esc(p)}</text>')
+        o.append(f'<text class="bl" x="{x + L_ + 7 if ask else x - 7:.1f}" y="{y + rh / 2 + 4:.1f}" text-anchor="{"start" if ask else "end"}">{q}</text>')
+    y = top + len(asks) * rh + gap / 2
+    o.append(f'<line class="ln m" x1="{x0 + 14}" y1="{y:.1f}" x2="{mid - 62:.1f}" y2="{y:.1f}" stroke-dasharray="3 5"/><line class="ln m" x1="{mid + 62:.1f}" y1="{y:.1f}" x2="{x0 + w - 14}" y2="{y:.1f}" stroke-dasharray="3 5"/><text class="bl" x="{mid:.1f}" y="{y + 4:.1f}" text-anchor="middle">price now</text>')
+    return o
+
+
 def draw(spec, x0, y0, w, h):
     t = spec.get("type", "candles")
     if t == "line":
         return draw_line(spec, x0, y0, w, h)
+    if t == "book":
+        return draw_book(spec, x0, y0, w, h)
     if t == "bars":
         return draw_bars(spec, x0, y0, w, h)
     if t == "panels":

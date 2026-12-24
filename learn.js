@@ -34,7 +34,10 @@
     // Course page: how far along each shelf is
     document.querySelectorAll("[data-shf]").forEach(function (p) {
       var bx = p.closest(".shf").querySelectorAll(".lt-x i"), on = p.closest(".shf").querySelectorAll(".lt-x i.on").length;
-      p.textContent = on === bx.length ? "Shelf complete" : on + " of " + bx.length + " lessons";
+      p.textContent = on === bx.length ? "Stage complete" : on + " of " + bx.length + " lessons";
+      // the matching stage card at the top fills up too
+      var sc = document.querySelector('.stg-c[data-stage="' + p.closest(".shf").dataset.stage + '"]');
+      if (sc) { sc.style.setProperty("--p", on / bx.length); sc.classList.toggle("done", on === bx.length); if (on) sc.querySelector("[data-stg]").textContent = on === bx.length ? "Done ✓" : on + " of " + bx.length + " done"; }
     });
     // Course page: each level's own Start / Carry on button
     document.querySelectorAll("[data-lv-go]").forEach(function (b) {

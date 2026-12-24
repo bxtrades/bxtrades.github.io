@@ -264,6 +264,9 @@
 .lesson .l-body .ch,.lesson .dr .ch{max-width:780px}
 .chs .ov{fill:none;stroke-width:2}
 .chs .ov.k{stroke:var(--ink)} .chs .ov.g{stroke:var(--green)} .chs .ov.r{stroke:var(--red)} .chs .ov.h{stroke:#c9a21a} .chs .ov.m{stroke:var(--muted)}
+.chs .vp,.chs .vp-va,.chs .vp-poc{stroke:none;fill:var(--muted);opacity:.32}
+.chs .vp-va{fill:var(--green);opacity:.42}
+.chs .vp-poc{fill:#c9a21a;opacity:.95}
 .chs .bbfill{fill:var(--muted);opacity:.1;stroke:none}
 .chs .subbg{fill:var(--paper);stroke:var(--rule)}
 .chs .hist.g{fill:var(--green);opacity:.55;stroke:none} .chs .hist.r{fill:var(--red);opacity:.55;stroke:none}

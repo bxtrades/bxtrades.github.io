@@ -8,7 +8,7 @@ esc = lambda s: _html.escape(str(s), quote=True)  # noqa: E731
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = json.load(open(os.path.join(ROOT, "data/course.json"), encoding="utf-8"))
-V = {"review": 3, "certificate": 5, "plan": 2, "league": 1, "progress": 4, "templates": 1, "playground": 5}
+V = {"review": 3, "certificate": 6, "plan": 2, "league": 1, "progress": 4, "templates": 1, "playground": 5}
 
 def wrap(inner, cls="tst"):
     return f'''  <main class="page {cls}" id="main">
@@ -33,7 +33,7 @@ open(os.path.join(ROOT, "certificate.html"), "w", encoding="utf-8").write(page(
     <div id="cert" aria-live="polite"></div>'''),
     current="/learn/", og="og-certificate.jpg", crumbs=[("Home", "/"), ("Free course", "/learn/"), ("Certificate", "/certificate")],
     scripts=f'<script>window.BX_CERT = {json.dumps(cert, ensure_ascii=False)};</script>\n<script src="/certificate.js?v={V["certificate"]}"></script>',
-    head_extra='<link rel="stylesheet" href="/notebook.css?v=2">'))
+    head_extra='<link rel="stylesheet" href="/notebook.css?v=6">'))
 
 # Trading plan builder
 open(os.path.join(ROOT, "plan.html"), "w", encoding="utf-8").write(page(

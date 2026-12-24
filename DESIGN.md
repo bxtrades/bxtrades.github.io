@@ -421,7 +421,7 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 
 ## Notebooks (23 Dec 2026)
 - Boris loves the doodly, cartoon look, but **the course has to read as a course first**: he couldn't tell what each level was for in a mock-up of book spines. So every cover says, in words, the level number, the title, what you'll be able to do, lessons, minutes and progress. Never swap those for pictures.
-- /learn/: four shelves of four notebooks (`SHELVES` and `GOAL` in `_build/course.py`). A cover fills with colour from the bottom as lessons get done (`--p`, set in learn.js) and gets a star when they're all done. Picking one opens the notebook below: lessons as a tick list, the level test, then the sample chart. Coloured tabs jump between levels on wide screens. Phones swipe along each shelf.
+- /learn/: four shelves of five notebooks (`stages` in `data/course.json`, `GOAL` in `_build/course.py`). A cover fills with colour from the bottom as lessons get done (`--p`, set in learn.js) and gets a star when they're all done. Picking one opens the notebook below: lessons as a tick list, the level test, then the sample chart. Coloured tabs jump between levels on wide screens. Phones swipe along each shelf.
 - /certificate: badges look like stickers on a notebook page. /links: website, Discord and email only, with his BX logo at the top (he said no to a bull mascot there).
 - Styles are in `notebook.css` (only on /learn/ and /certificate). Lesson pages stay plain.
 
@@ -435,13 +435,13 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - Tried and dropped: four drawings floating at the sides, a handwritten "start here" with an arrow, drawings and colours on every tile. Boris asked if it was too much and looked AI-made, and it did. **Every drawing must stand for something you can open; none just to fill space.** The small capitals line above the headline went too, as it repeated the headline.
 
 ## Cheat sheets (23 Dec 2026)
-- Five sheets: the basics (its words live in cheatsheet.html), candlestick patterns, chart patterns, smart money and order types (all in `_build/cheatsheets.py`). Stop at five until the download counts (GoatCounter: `sheet-…`) show what people want. Order types were checked against the SEC and CME; smart money has no official source, so it follows lessons 38 to 43 and the inversion, SMT and AMD lessons. Risk and sessions sheets were dropped because the basics already covers them (Boris spotted it). Templates stay on /templates.
+- Five sheets: the basics (its words live in cheatsheet.html), candlestick patterns, chart patterns, smart money and order types (all in `_build/cheatsheets.py`). Four more were added on 24 Dec 2026 because Boris asked: indicators, four setups, news and volume profile. /cheatsheet groups all nine by course stage (`GROUPS`). Order types were checked against the SEC and CME; smart money has no official source, so it follows lessons 38 to 43 and the inversion, SMT and AMD lessons. Risk and sessions sheets were dropped because the basics already covers them (Boris spotted it). Templates stay on /templates.
 - `BX_FONTS=… python3 _build/cheatsheets.py` makes the one-page landscape PDFs and previews in /cheatsheets, both pattern pages and the cards on /cheatsheet. It stops with an error if anything spills out of its box or onto a second page. Run it after changing the basics too. Raise `?v=` on cheatsheets.css when it changes.
 - Up and down versions of a pattern sit side by side. Every chart pattern says when it counts and when it's wrong, and both sheets say plainly that patterns fail often. Keep that.
 
 ## Menus under the top bar (23 Dec 2026)
-- Four menus on computers, all with the ink outline: Free course (four stage cards with four levels each; a ring round the number fills as you go, a tick when done, yellow for the level you're on), Cheat sheets (five cards), News (the live list stays clean, with three cards beside it) and Tools (the nine most used). Phones keep the plain menu.
-- Cards come from `tile()` in site-extras.js: link, drawing key, colour, name, one short line. Drawings load the first time a menu opens. The stages are in `STAGE` there and match `SHELVES` in `_build/course.py`. Mini notebooks were tried in this menu and Boris wanted something else: notebooks stay on the course page. A new cheat sheet needs a line in `SH`.
+- Four menus on computers, all with the ink outline: Free course (four stage cards with five levels each; a ring round the number fills as you go, a tick when done, yellow for the level you're on), Cheat sheets (nine cards), News (the live list stays clean, with three cards beside it) and Tools (the nine most used). Phones keep the plain menu.
+- Cards come from `tile()` in site-extras.js: link, drawing key, colour, name, one short line. Drawings load the first time a menu opens. The stages are in `STAGE` there and match `stages` in `data/course.json`. Mini notebooks were tried in this menu and Boris wanted something else: notebooks stay on the course page. A new cheat sheet needs a line in `SH`.
 - No menus for Bull Run or Discord: each is one thing, so the link goes straight there.
 
 ## Deeper tools (23 Dec 2026)
@@ -460,3 +460,11 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - /learn/find-your-level, linked under the course intro. Questions in `_build/level_check.json` (two per level, first answer is the right one, charts drawn by `level-check.js`); `_build/course.py` builds the page and checks each question belongs to its level.
 - One right answer passes a level, a wrong one gets a second question. Missing both ends it there; missing both of the first two means Level 1. Two levels that needed a second go also end it, at the first of them.
 - Saved as `bxt-find-level-v1` in this browser: the course page then points its start button and the right notebook at the result. It never ticks lessons off. GoatCounter: `level-check-start` and `level-check-<n>`, which show where people land.
+
+## Stages (24 Dec 2026): overrides older notes about course order
+- 106 lessons, 20 levels, four stages of five levels: **Beginner** (1-5), **Intermediate** (6-10), **Advanced** (11-15), **Trading for real** (16-20). Boris asked for groups like BabyPips. They live in `stages` in `data/course.json`; `course.py` stops if stages and levels don't match.
+- The four cards at the top of /learn/ jump to their shelf and fill with colour as lessons get done (learn.js). The word next to a level is always its stage: "Beginner · Level 3".
+- New levels: The bigger picture, Volume profile and order flow, Advanced smart money. Anyone who had passed everything else keeps their certificate (certificate.js).
+- `charts.py` can draw a volume profile (`"profile"`, worked out from the candles) and an order book (`"type": "book"`).
+- Lessons mention "Level N" in two places (pick-one-setup and paper-trade-it). Check them if levels move.
+- Level numbers are in the PDF file names, so old ones must be deleted when levels move.

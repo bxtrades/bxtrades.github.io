@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volume profile explained simply, with charts | BXTrades</title>
+  <meta name="description" content="Normal volume shows when people traded. Volume profile turns it on its side and shows at which price they traded.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BXTrades">
+  <meta property="og:title" content="Volume profile explained simply, with charts | BXTrades">
+  <meta property="og:description" content="Normal volume shows when people traded. Volume profile turns it on its side and shows at which price they traded.">
+  <meta property="og:image" content="https://bxtrades.com/images/og-home.jpg">
+  <meta property="og:url" content="https://bxtrades.com/learn/volume-profile">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bxtrades.com/images/og-home.jpg">
+  <link rel="icon" href="/images/bx-icon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/images/bx-icon-48.png?v=2" sizes="48x48" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=42">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BXTrades">
+  <script>try{var t=localStorage.getItem("bxt-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <script>window.goatcounter={referrer:function(){var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}</script>
+  <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <link rel="canonical" href="https://bxtrades.com/learn/volume-profile">
+  <link rel="stylesheet" href="/site-extras.css?v=56">
+  <link rel="stylesheet" href="/site-fx.css?v=5">
+  <link rel="stylesheet" href="/pages.css?v=36">
+  <script src="/site-extras.js?v=87" defer></script>
+  <script src="/site-fx.js?v=5" defer></script>
+  <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Free course", "item": "https://bxtrades.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "Volume profile", "item": "https://bxtrades.com/learn/volume-profile"}]}</script>
+  <link rel="stylesheet" href="/course-fx.css?v=5">
+  <link rel="stylesheet" href="/lesson.css?v=3">
+  
+  <link rel="stylesheet" href="/finish.css?v=6">
+</head>
+<body id="top" class="subpage">
+  <!-- ===== TOP BAR (same on every page) ===== -->
+  <div class="topbar">
+    <header class="bar">
+      <a href="/" class="logo"><img src="/images/logo-bx.png" alt="" width="36" height="36">BXTrades <span>by Boris</span></a>
+      <nav class="links" aria-label="Main">
+        <a href="/" class="nav-home">Home</a>
+        <a href="/learn/" aria-current="page">Free course</a>
+        <a href="/cheatsheet">Cheat sheets</a>
+        <a href="/bullrun">Bull Run</a>
+        <a href="/calendar">News</a>
+        <a href="/tools">Tools</a>
+        <a href="https://discord.gg/6UCdDEGptX" class="nav-dc" target="_blank" rel="noopener">Discord</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Switch dark mode" title="Dark / light mode" onclick="(function(){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('bxt-theme',d)}catch(e){}document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=d==='dark'?'#161719':'#f3efe6'});window.dispatchEvent(new Event('themechange'))})()"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <button class="menu-btn" aria-label="Open menu" onclick="document.body.classList.toggle('menu-open')">Menu</button>
+    </header>
+  </div>
+
+  <main class="page lesson" style="--lv:#86601a" data-id="volume-profile" data-total="106" data-ids="what-is-trading what-you-can-trade trading-styles what-to-expect what-you-need-to-start candlesticks how-the-market-moves trends-and-ranges support-and-resistance timeframes setting-up-your-charts pips-lots-and-spreads order-types your-first-practice-trade risk-to-reward stop-loss-placement position-sizing recovering-from-losses leverage managing-a-trade spotting-trading-scams how-to-check-a-broker what-a-trade-really-costs signals-and-gurus candlestick-patterns trend-lines-and-channels breakouts-and-fakeouts double-tops-and-head-and-shoulders triangles-and-flags fibonacci moving-averages rsi macd bollinger-bands atr-and-volatility volume-and-vwap divergence liquidity break-of-structure supply-and-demand order-blocks fair-value-gaps premium-and-discount trading-sessions previous-day-high-and-low the-opening-range trend-days-and-range-days price-gaps what-makes-a-setup setup-trend-pullback setup-break-and-retest setup-range-trade setup-sweep-and-reverse interest-rates cpi-and-inflation the-jobs-report risk-on-risk-off trading-the-news trading-forex trading-stocks trading-indices-and-futures trading-gold trading-crypto correlation dollar-index bond-yields the-vix market-breadth volume-profile value-area busy-and-empty-prices the-order-book delta-and-absorption inversion-fvg breaker-blocks smt-divergence internal-and-external-liquidity amd-daily-cycle top-down-analysis confluence a-full-trade good-and-bad-losses when-not-to-trade trading-plan losing-streaks revenge-trading fomo-and-overtrading trading-journal a-daily-routine thinking-in-r expectancy how-many-trades-is-enough how-to-backtest pick-one-setup write-your-rules backtest-step-by-step log-your-trades read-your-results paper-trade-it moving-to-real-money prop-firms-vs-live how-drawdown-works daily-limits-and-consistency sizing-for-an-eval your-eval-game-plan after-you-pass">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">Volume profile</li></ol></nav>
+    <div class="l-grid">
+      <aside class="l-side"><nav class="l-toc" aria-label="In this lesson"><p>In this lesson</p><ol><li><a href="#turning-volume-on-its-side">Turning volume on its side</a></li><li><a href="#the-point-of-control">The point of control</a></li><li><a href="#dr-h0">Your turn</a></li><li><a href="#where-to-get-it">Where to get it</a></li><li><a href="#step-by-step">Step by step</a></li><li><a href="#qz-h">Quick check</a></li></ol></nav></aside>
+      <div class="l-body">
+    <header class="cv">
+      <span class="cv-art" aria-hidden="true"><svg class="lt-g" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><rect class="g-up" x="30" y="4" width="10" height="5" rx="1"/><rect class="g-up" x="22" y="11" width="24" height="5" rx="1"/><rect class="g-up" x="10" y="18" width="50" height="5" rx="1"/><rect class="g-up" x="18" y="25" width="32" height="5" rx="1"/><rect class="g-up" x="27" y="32" width="16" height="5" rx="1"/></svg></span>
+      <div class="l-hero">
+        <a class="l-lvl" href="/learn/#volume-profile"><svg class="lt-g" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><rect class="g-up" x="30" y="4" width="10" height="5" rx="1"/><rect class="g-up" x="22" y="11" width="24" height="5" rx="1"/><rect class="g-up" x="10" y="18" width="50" height="5" rx="1"/><rect class="g-up" x="18" y="25" width="32" height="5" rx="1"/><rect class="g-up" x="27" y="32" width="16" height="5" rx="1"/></svg><span><small>Advanced · Level 14</small>Volume profile and order flow</span></a>
+        <div class="l-track"><div class="cdots" aria-label="Lessons in this level"><a href="/learn/volume-profile" data-id="volume-profile" class="st here" title="Volume profile" aria-current="page"><span class="sr-only">Lesson 69: Volume profile</span></a><a href="/learn/value-area" data-id="value-area" class="st" title="The value area"><span class="sr-only">Lesson 70: The value area</span></a><a href="/learn/busy-and-empty-prices" data-id="busy-and-empty-prices" class="st" title="Busy prices and empty prices"><span class="sr-only">Lesson 71: Busy prices and empty prices</span></a><a href="/learn/the-order-book" data-id="the-order-book" class="st" title="The order book"><span class="sr-only">Lesson 72: The order book</span></a><a href="/learn/delta-and-absorption" data-id="delta-and-absorption" class="st" title="Delta and absorption"><span class="sr-only">Lesson 73: Delta and absorption</span></a></div><span class="l-track-n mono">1 of 5</span></div>
+      </div>
+      <p class="cv-k">Lesson 69 of 106</p>
+      <h1 class="page-title">Volume profile</h1>
+      <p class="l-idea l-lead">Normal volume shows when people traded. Volume profile turns it on its side and shows at which price they traded.</p>
+      <ul class="cv-in" aria-label="What's in this lesson"><li>About 4 min</li><li>2 charts</li><li>1 practice question</li></ul>
+    </header>
+    <section class="qk" aria-label="60-second version"><div class="l-acts"><button type="button" class="qk-open" aria-expanded="false"><b>60-second version</b></button></div><div class="qk-deck" hidden><div class="qk-bar"><i></i></div><div class="qk-track"><article class="qk-card" aria-label="Card 1 of 4: The idea"><p class="qk-n">1 / 4 · The idea</p><p class="qk-big">Normal volume shows when people traded. Volume profile turns it on its side and shows at which price they traded.</p><figure class="qk-ch"><svg class="chs" viewBox="0 0 420 300" role="img" aria-label="The yellow bar is the busiest price of the day. That&#x27;s called the point of control, or POC." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="300"/><g class="meta" data-x0="14.00" data-w="366.60" data-n="58" data-y0="22.00" data-h="252.00" data-lo="99.1633" data-hi="108.1295"></g>
+<rect class="vp" x="376.4" y="241.5" width="4.2" height="7.9"/>
+<rect class="vp" x="374.5" y="232.4" width="6.1" height="7.9"/>
+<rect class="vp" x="371.5" y="223.3" width="9.1" height="7.9"/>
+<rect class="vp" x="369.0" y="214.2" width="11.6" height="7.9"/>
+<rect class="vp" x="369.1" y="205.1" width="11.5" height="7.9"/>
+<rect class="vp" x="370.9" y="196.1" width="9.7" height="7.9"/>
+<rect class="vp" x="372.6" y="187.0" width="8.0" height="7.9"/>
+<rect class="vp" x="373.3" y="177.9" width="7.3" height="7.9"/>
+<rect class="vp" x="369.2" y="168.8" width="11.4" height="7.9"/>
+<rect class="vp" x="359.0" y="159.7" width="21.6" height="7.9"/>
+<rect class="vp" x="345.0" y="150.6" width="35.6" height="7.9"/>
+<rect class="vp" x="329.7" y="141.5" width="50.9" height="7.9"/>
+<rect class="vp" x="316.3" y="132.4" width="64.3" height="7.9"/>
+<rect class="vp" x="305.2" y="123.3" width="75.4" height="7.9"/>
+<rect class="vp" x="296.3" y="114.2" width="84.3" height="7.9"/>
+<rect class="vp-poc" x="292.6" y="105.1" width="88.0" height="7.9"/>
+<rect class="vp" x="300.5" y="96.1" width="80.1" height="7.9"/>
+<rect class="vp" x="319.0" y="87.0" width="61.6" height="7.9"/>
+<rect class="vp" x="338.5" y="77.9" width="42.1" height="7.9"/>
+<rect class="vp" x="354.1" y="68.8" width="26.5" height="7.9"/>
+<rect class="vp" x="365.5" y="59.7" width="15.1" height="7.9"/>
+<rect class="vp" x="371.9" y="50.6" width="8.7" height="7.9"/>
+<line class="ln h" x1="14.0" y1="109.1" x2="380.6" y2="109.1" stroke-dasharray="7 5"/>
+<text class="ll h" x="386.6" y="113.1">POC</text>
+<g class="up" data-i="0"><line x1="17.2" y1="204.7" x2="17.2" y2="250.0"/><rect x="15.2" y="222.4" width="3.9" height="16.9"/></g>
+<g class="up" data-i="1"><line x1="23.5" y1="195.3" x2="23.5" y2="233.4"/><rect x="21.5" y="216.6" width="3.9" height="5.8"/></g>
+<g class="up" data-i="2"><line x1="29.8" y1="188.2" x2="29.8" y2="224.0"/><rect x="27.8" y="200.3" width="3.9" height="16.3"/></g>
+<g class="up" data-i="3"><line x1="36.1" y1="148.1" x2="36.1" y2="220.1"/><rect x="34.2" y="159.1" width="3.9" height="41.1"/></g>
+<g class="up" data-i="4"><line x1="42.4" y1="142.7" x2="42.4" y2="181.2"/><rect x="40.5" y="154.9" width="3.9" height="4.2"/></g>
+<g class="up" data-i="5"><line x1="48.8" y1="130.6" x2="48.8" y2="164.3"/><rect x="46.8" y="149.9" width="3.9" height="5.0"/></g>
+<g class="up" data-i="6"><line x1="55.1" y1="97.9" x2="55.1" y2="170.7"/><rect x="53.1" y="112.3" width="3.9" height="37.6"/></g>
+<g class="up" data-i="7"><line x1="61.4" y1="95.1" x2="61.4" y2="134.4"/><rect x="59.4" y="105.0" width="3.9" height="7.3"/></g>
+<g class="up" data-i="8"><line x1="67.7" y1="83.4" x2="67.7" y2="108.2"/><rect x="65.8" y="90.2" width="3.9" height="14.8"/></g>
+<g class="up" data-i="9"><line x1="74.0" y1="70.8" x2="74.0" y2="110.2"/><rect x="72.1" y="81.9" width="3.9" height="8.3"/></g>
+<g class="dn" data-i="10"><line x1="80.4" y1="72.9" x2="80.4" y2="121.0"/><rect x="78.4" y="81.9" width="3.9" height="24.2"/></g>
+<g class="dn" data-i="11"><line x1="86.7" y1="93.6" x2="86.7" y2="123.8"/><rect x="84.7" y="106.1" width="3.9" height="7.4"/></g>
+<g class="up" data-i="12"><line x1="93.0" y1="98.2" x2="93.0" y2="132.0"/><rect x="91.0" y="110.2" width="3.9" height="3.3"/></g>
+<g class="dn" data-i="13"><line x1="99.3" y1="95.9" x2="99.3" y2="146.7"/><rect x="97.4" y="110.2" width="3.9" height="20.0"/></g>
+<g class="dn" data-i="14"><line x1="105.7" y1="123.0" x2="105.7" y2="158.9"/><rect x="103.7" y="130.2" width="3.9" height="19.1"/></g>
+<g class="up" data-i="15"><line x1="112.0" y1="143.3" x2="112.0" y2="164.8"/><rect x="110.0" y="146.6" width="3.9" height="2.7"/></g>
+<g class="up" data-i="16"><line x1="118.3" y1="116.3" x2="118.3" y2="155.6"/><rect x="116.3" y="130.9" width="3.9" height="15.7"/></g>
+<g class="up" data-i="17"><line x1="124.6" y1="116.1" x2="124.6" y2="135.6"/><rect x="122.7" y="123.1" width="3.9" height="7.8"/></g>
+<g class="up" data-i="18"><line x1="130.9" y1="113.7" x2="130.9" y2="135.5"/><rect x="129.0" y="120.7" width="3.9" height="2.3"/></g>
+<g class="up" data-i="19"><line x1="137.3" y1="83.7" x2="137.3" y2="142.2"/><rect x="135.3" y="98.7" width="3.9" height="22.0"/></g>
+<g class="dn" data-i="20"><line x1="143.6" y1="79.0" x2="143.6" y2="108.4"/><rect x="141.6" y="98.7" width="3.9" height="1.5"/></g>
+<g class="dn" data-i="21"><line x1="149.9" y1="88.2" x2="149.9" y2="123.9"/><rect x="147.9" y="98.8" width="3.9" height="7.5"/></g>
+<g class="dn" data-i="22"><line x1="156.2" y1="87.6" x2="156.2" y2="123.3"/><rect x="154.3" y="106.3" width="3.9" height="4.4"/></g>
+<g class="dn" data-i="23"><line x1="162.5" y1="100.3" x2="162.5" y2="145.4"/><rect x="160.6" y="110.7" width="3.9" height="22.0"/></g>
+<g class="dn" data-i="24"><line x1="168.9" y1="125.7" x2="168.9" y2="161.3"/><rect x="166.9" y="132.7" width="3.9" height="11.0"/></g>
+<g class="up" data-i="25"><line x1="175.2" y1="128.3" x2="175.2" y2="163.3"/><rect x="173.2" y="137.1" width="3.9" height="6.6"/></g>
+<g class="up" data-i="26"><line x1="181.5" y1="125.6" x2="181.5" y2="156.0"/><rect x="179.5" y="132.2" width="3.9" height="4.8"/></g>
+<g class="up" data-i="27"><line x1="187.8" y1="105.2" x2="187.8" y2="146.6"/><rect x="185.9" y="119.8" width="3.9" height="12.4"/></g>
+<g class="up" data-i="28"><line x1="194.1" y1="91.9" x2="194.1" y2="127.6"/><rect x="192.2" y="105.7" width="3.9" height="14.1"/></g>
+<g class="up" data-i="29"><line x1="200.5" y1="82.5" x2="200.5" y2="116.4"/><rect x="198.5" y="104.3" width="3.9" height="1.5"/></g>
+<g class="dn" data-i="30"><line x1="206.8" y1="97.6" x2="206.8" y2="120.0"/><rect x="204.8" y="104.3" width="3.9" height="11.3"/></g>
+<g class="dn" data-i="31"><line x1="213.1" y1="102.3" x2="213.1" y2="120.4"/><rect x="211.1" y="115.7" width="3.9" height="1.6"/></g>
+<g class="up" data-i="32"><line x1="219.4" y1="99.1" x2="219.4" y2="138.3"/><rect x="217.5" y="114.4" width="3.9" height="2.9"/></g>
+<g class="dn" data-i="33"><line x1="225.7" y1="106.4" x2="225.7" y2="146.1"/><rect x="223.8" y="114.4" width="3.9" height="14.8"/></g>
+<g class="dn" data-i="34"><line x1="232.1" y1="109.1" x2="232.1" y2="160.0"/><rect x="230.1" y="129.2" width="3.9" height="8.8"/></g>
+<g class="up" data-i="35"><line x1="238.4" y1="111.6" x2="238.4" y2="148.0"/><rect x="236.4" y="118.8" width="3.9" height="19.2"/></g>
+<g class="up" data-i="36"><line x1="244.7" y1="78.7" x2="244.7" y2="123.0"/><rect x="242.7" y="97.2" width="3.9" height="21.7"/></g>
+<g class="dn" data-i="37"><line x1="251.0" y1="93.6" x2="251.0" y2="119.9"/><rect x="249.1" y="97.2" width="3.9" height="8.4"/></g>
+<g class="up" data-i="38"><line x1="257.3" y1="71.3" x2="257.3" y2="111.8"/><rect x="255.4" y="87.5" width="3.9" height="18.0"/></g>
+<g class="up" data-i="39"><line x1="263.7" y1="51.7" x2="263.7" y2="104.6"/><rect x="261.7" y="65.0" width="3.9" height="22.5"/></g>
+<g class="dn" data-i="40"><line x1="270.0" y1="50.0" x2="270.0" y2="72.6"/><rect x="268.0" y="65.0" width="3.9" height="2.7"/></g>
+<g class="dn" data-i="41"><line x1="276.3" y1="59.5" x2="276.3" y2="98.0"/><rect x="274.3" y="67.7" width="3.9" height="9.1"/></g>
+<g class="dn" data-i="42"><line x1="282.6" y1="66.8" x2="282.6" y2="118.0"/><rect x="280.7" y="76.8" width="3.9" height="28.3"/></g>
+<g class="up" data-i="43"><line x1="288.9" y1="84.0" x2="288.9" y2="112.8"/><rect x="287.0" y="104.4" width="3.9" height="1.5"/></g>
+<g class="dn" data-i="44"><line x1="295.3" y1="86.9" x2="295.3" y2="140.5"/><rect x="293.3" y="104.4" width="3.9" height="16.8"/></g></svg></figure></article><article class="qk-card" aria-label="Card 2 of 4: Picture it"><p class="qk-n">2 / 4 · Picture it</p><p>Think of footprints in the snow. Deep, messy footprints show where people stood around for ages. A few light ones show where they just walked through.</p><figure class="qk-ch"><svg class="chs" viewBox="0 0 420 300" role="img" aria-label="Price left the busy area, ran out of steam and came back to it. The profile here is built from the first part of the day." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="300"/><g class="meta" data-x0="14.00" data-w="366.60" data-n="58" data-y0="22.00" data-h="252.00" data-lo="101.9528" data-hi="110.8624"></g>
+<rect class="vp" x="374.2" y="245.6" width="6.4" height="3.8"/>
+<rect class="vp" x="374.2" y="240.6" width="6.4" height="3.8"/>
+<rect class="vp" x="369.2" y="235.6" width="11.4" height="3.8"/>
+<rect class="vp" x="356.8" y="230.6" width="23.8" height="3.8"/>
+<rect class="vp" x="344.5" y="225.6" width="36.1" height="3.8"/>
+<rect class="vp" x="333.9" y="220.6" width="46.7" height="3.8"/>
+<rect class="vp" x="323.2" y="215.6" width="57.4" height="3.8"/>
+<rect class="vp" x="313.6" y="210.6" width="67.0" height="3.8"/>
+<rect class="vp" x="301.7" y="205.6" width="78.9" height="3.8"/>
+<rect class="vp-poc" x="292.6" y="200.6" width="88.0" height="3.8"/>
+<rect class="vp" x="294.3" y="195.6" width="86.3" height="3.8"/>
+<rect class="vp" x="304.0" y="190.6" width="76.6" height="3.8"/>
+<rect class="vp" x="317.5" y="185.6" width="63.1" height="3.8"/>
+<rect class="vp" x="330.8" y="180.6" width="49.8" height="3.8"/>
+<rect class="vp" x="341.9" y="175.6" width="38.7" height="3.8"/>
+<rect class="vp" x="353.4" y="170.6" width="27.2" height="3.8"/>
+<rect class="vp" x="363.8" y="165.6" width="16.8" height="3.8"/>
+<rect class="vp" x="371.4" y="160.6" width="9.2" height="3.8"/>
+<rect class="vp" x="375.8" y="155.6" width="4.8" height="3.8"/>
+<rect class="vp" x="376.8" y="150.6" width="3.8" height="3.8"/>
+<rect class="vp" x="376.8" y="145.6" width="3.8" height="3.8"/>
+<rect class="vp" x="376.8" y="140.6" width="3.8" height="3.8"/>
+<line class="ln h" x1="14.0" y1="202.5" x2="380.6" y2="202.5" stroke-dasharray="7 5"/>
+<text class="ll h" x="386.6" y="206.5">POC</text>
+<g class="up" data-i="0"><line x1="17.2" y1="213.5" x2="17.2" y2="246.2"/><rect x="15.2" y="216.1" width="3.9" height="7.9"/></g>
+<g class="dn" data-i="1"><line x1="23.5" y1="194.3" x2="23.5" y2="226.5"/><rect x="21.5" y="216.1" width="3.9" height="5.1"/></g>
+<g class="up" data-i="2"><line x1="29.8" y1="185.1" x2="29.8" y2="234.0"/><rect x="27.8" y="189.1" width="3.9" height="32.1"/></g>
+<g class="dn" data-i="3"><line x1="36.1" y1="167.2" x2="36.1" y2="207.3"/><rect x="34.2" y="189.1" width="3.9" height="10.4"/></g>
+<g class="up" data-i="4"><line x1="42.4" y1="175.3" x2="42.4" y2="205.2"/><rect x="40.5" y="195.6" width="3.9" height="4.0"/></g>
+<g class="up" data-i="5"><line x1="48.8" y1="172.2" x2="48.8" y2="218.1"/><rect x="46.8" y="176.5" width="3.9" height="19.1"/></g>
+<g class="dn" data-i="6"><line x1="55.1" y1="164.7" x2="55.1" y2="202.5"/><rect x="53.1" y="176.5" width="3.9" height="13.8"/></g>
+<g class="up" data-i="7"><line x1="61.4" y1="179.9" x2="61.4" y2="206.4"/><rect x="59.4" y="189.6" width="3.9" height="1.5"/></g>
+<g class="dn" data-i="8"><line x1="67.7" y1="178.7" x2="67.7" y2="217.3"/><rect x="65.8" y="189.6" width="3.9" height="17.9"/></g>
+<g class="dn" data-i="9"><line x1="74.0" y1="198.4" x2="74.0" y2="219.2"/><rect x="72.1" y="207.4" width="3.9" height="1.9"/></g>
+<g class="dn" data-i="10"><line x1="80.4" y1="199.7" x2="80.4" y2="231.7"/><rect x="78.4" y="209.4" width="3.9" height="18.0"/></g>
+<g class="up" data-i="11"><line x1="86.7" y1="201.7" x2="86.7" y2="250.0"/><rect x="84.7" y="216.3" width="3.9" height="11.1"/></g>
+<g class="up" data-i="12"><line x1="93.0" y1="187.6" x2="93.0" y2="219.6"/><rect x="91.0" y="205.1" width="3.9" height="11.2"/></g>
+<g class="dn" data-i="13"><line x1="99.3" y1="190.6" x2="99.3" y2="222.2"/><rect x="97.4" y="205.1" width="3.9" height="3.8"/></g>
+<g class="up" data-i="14"><line x1="105.7" y1="190.9" x2="105.7" y2="229.6"/><rect x="103.7" y="193.9" width="3.9" height="15.0"/></g>
+<g class="up" data-i="15"><line x1="112.0" y1="181.2" x2="112.0" y2="204.8"/><rect x="110.0" y="187.8" width="3.9" height="6.1"/></g>
+<g class="dn" data-i="16"><line x1="118.3" y1="169.4" x2="118.3" y2="206.5"/><rect x="116.3" y="187.8" width="3.9" height="13.0"/></g>
+<g class="up" data-i="17"><line x1="124.6" y1="185.1" x2="124.6" y2="207.8"/><rect x="122.7" y="194.9" width="3.9" height="5.8"/></g>
+<g class="up" data-i="18"><line x1="130.9" y1="178.1" x2="130.9" y2="209.4"/><rect x="129.0" y="191.4" width="3.9" height="3.5"/></g>
+<g class="dn" data-i="19"><line x1="137.3" y1="175.9" x2="137.3" y2="230.9"/><rect x="135.3" y="191.4" width="3.9" height="17.4"/></g>
+<g class="dn" data-i="20"><line x1="143.6" y1="188.5" x2="143.6" y2="230.5"/><rect x="141.6" y="208.8" width="3.9" height="7.3"/></g>
+<g class="dn" data-i="21"><line x1="149.9" y1="212.8" x2="149.9" y2="223.7"/><rect x="147.9" y="216.1" width="3.9" height="1.5"/></g>
+<g class="up" data-i="22"><line x1="156.2" y1="198.4" x2="156.2" y2="231.4"/><rect x="154.3" y="206.4" width="3.9" height="10.8"/></g>
+<g class="up" data-i="23"><line x1="162.5" y1="186.7" x2="162.5" y2="227.2"/><rect x="160.6" y="204.8" width="3.9" height="1.5"/></g>
+<g class="up" data-i="24"><line x1="168.9" y1="171.7" x2="168.9" y2="210.5"/><rect x="166.9" y="183.2" width="3.9" height="21.6"/></g>
+<g class="dn" data-i="25"><line x1="175.2" y1="168.7" x2="175.2" y2="207.2"/><rect x="173.2" y="183.2" width="3.9" height="4.6"/></g>
+<g class="up" data-i="26"><line x1="181.5" y1="140.0" x2="181.5" y2="203.8"/><rect x="179.5" y="157.1" width="3.9" height="30.7"/></g>
+<g class="up" data-i="27"><line x1="187.8" y1="135.7" x2="187.8" y2="173.1"/><rect x="185.9" y="145.4" width="3.9" height="11.7"/></g>
+<g class="up" data-i="28"><line x1="194.1" y1="119.1" x2="194.1" y2="157.6"/><rect x="192.2" y="127.9" width="3.9" height="17.5"/></g>
+<g class="up" data-i="29"><line x1="200.5" y1="104.8" x2="200.5" y2="147.9"/><rect x="198.5" y="111.2" width="3.9" height="16.7"/></g>
+<g class="up" data-i="30"><line x1="206.8" y1="74.0" x2="206.8" y2="121.2"/><rect x="204.8" y="86.0" width="3.9" height="25.2"/></g>
+<g class="up" data-i="31"><line x1="213.1" y1="56.7" x2="213.1" y2="96.4"/><rect x="211.1" y="69.0" width="3.9" height="17.0"/></g>
+<g class="dn" data-i="32"><line x1="219.4" y1="50.0" x2="219.4" y2="111.2"/><rect x="217.5" y="69.0" width="3.9" height="21.3"/></g>
+<g class="dn" data-i="33"><line x1="225.7" y1="68.0" x2="225.7" y2="116.6"/><rect x="223.8" y="90.4" width="3.9" height="10.3"/></g>
+<g class="dn" data-i="34"><line x1="232.1" y1="89.7" x2="232.1" y2="133.9"/><rect x="230.1" y="100.6" width="3.9" height="12.3"/></g>
+<g class="dn" data-i="35"><line x1="238.4" y1="100.9" x2="238.4" y2="137.7"/><rect x="236.4" y="113.0" width="3.9" height="9.4"/></g>
+<g class="dn" data-i="36"><line x1="244.7" y1="102.4" x2="244.7" y2="143.4"/><rect x="242.7" y="122.4" width="3.9" height="8.8"/></g>
+<g class="dn" data-i="37"><line x1="251.0" y1="114.4" x2="251.0" y2="171.5"/><rect x="249.1" y="131.2" width="3.9" height="19.6"/></g>
+<g class="dn" data-i="38"><line x1="257.3" y1="130.0" x2="257.3" y2="173.9"/><rect x="255.4" y="150.9" width="3.9" height="1.5"/></g>
+<g class="dn" data-i="39"><line x1="263.7" y1="137.5" x2="263.7" y2="173.6"/><rect x="261.7" y="151.9" width="3.9" height="5.5"/></g>
+<g class="dn" data-i="40"><line x1="270.0" y1="140.7" x2="270.0" y2="168.1"/><rect x="268.0" y="157.5" width="3.9" height="3.5"/></g>
+<g class="dn" data-i="41"><line x1="276.3" y1="152.8" x2="276.3" y2="187.1"/><rect x="274.3" y="160.9" width="3.9" height="13.1"/></g>
+<g class="dn" data-i="42"><line x1="282.6" y1="171.0" x2="282.6" y2="183.6"/><rect x="280.7" y="174.0" width="3.9" height="5.5"/></g>
+<g class="up" data-i="43"><line x1="288.9" y1="162.2" x2="288.9" y2="193.2"/><rect x="287.0" y="177.9" width="3.9" height="1.7"/></g>
+<g class="dn" data-i="44"><line x1="295.3" y1="173.9" x2="295.3" y2="208.9"/><rect x="293.3" y="177.9" width="3.9" height="15.6"/></g></svg></figure></article><article class="qk-card" aria-label="Card 3 of 4: Remember"><p class="qk-n">3 / 4 · Remember</p><ul class="qk-pts"><li>Normal volume shows when. Volume profile shows where.</li><li>The point of control is the busiest price.</li><li>Quiet days often return to it. Trend days often don&#x27;t.</li></ul></article><article class="qk-card warn" aria-label="Card 4 of 4: Watch out"><p class="qk-n">4 / 4 · Watch out</p><p>Treating the point of control as a buy or sell signal. It&#x27;s a busy price, not a direction.</p><div class="qk-end"><a class="btn primary" href="#qz-h" data-qk="quiz">Take the 3-question check</a><button type="button" class="btn" data-qk="full">Read the full lesson</button></div></article></div><div class="qk-nav"><button type="button" class="btn qk-prev" aria-label="Previous card">←</button><button type="button" class="btn primary qk-next">Next →</button></div></div></section>
+        <section class="gs" data-c="0" data-id="volume-profile" aria-labelledby="gs-q"><p class="gs-k">Guess first</p><p class="gs-q" id="gs-q">Price spent hours at one level yesterday. Could it matter today?</p><div class="gs-os"><button type="button" data-i="0">Yes</button><button type="button" data-i="1">No</button></div><p class="gs-a" role="status" data-r="Yes. Lots of people agreed on that price, so it often comes back to it.">No score. Just see what you think.</p></section>
+        <p class="l-why"><b>Why it matters.</b> Prices where lots of trading happened are prices both sides agreed on. The market often comes back to them.</p>
+        <div class="l-box pic"><p class="l-h">Picture it</p><p>Think of footprints in the snow. Deep, messy footprints show where people stood around for ages. A few light ones show where they just walked through.</p></div>
+        
+        <section class="l-sec l-num" id="turning-volume-on-its-side"><h2><span class="l-no" aria-hidden="true">1</span>Turning volume on its side</h2><p>The bars under a normal chart tell you 2:30pm was busy. They don&#x27;t tell you which price was busy.</p><p>Volume profile adds up everything that traded at each price and draws it as bars from the side. <mark class="mk-l">A long bar means lots of trading there.</mark> A short one means price didn&#x27;t stay long.</p><figure class="ch"><div class="ch-d"><svg class="chs" viewBox="0 0 640 300" role="img" aria-label="The yellow bar is the busiest price of the day. That&#x27;s called the point of control, or POC." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="640" height="300"/><g class="meta" data-x0="14.00" data-w="586.60" data-n="58" data-y0="22.00" data-h="252.00" data-lo="99.1633" data-hi="108.1295"></g>
+<rect class="vp" x="593.8" y="241.5" width="6.8" height="7.9"/>
+<rect class="vp" x="590.8" y="232.4" width="9.8" height="7.9"/>
+<rect class="vp" x="586.1" y="223.3" width="14.5" height="7.9"/>
+<rect class="vp" x="582.0" y="214.2" width="18.6" height="7.9"/>
+<rect class="vp" x="582.1" y="205.1" width="18.5" height="7.9"/>
+<rect class="vp" x="585.1" y="196.1" width="15.5" height="7.9"/>
+<rect class="vp" x="587.7" y="187.0" width="12.9" height="7.9"/>
+<rect class="vp" x="589.0" y="177.9" width="11.6" height="7.9"/>
+<rect class="vp" x="582.4" y="168.8" width="18.2" height="7.9"/>
+<rect class="vp" x="566.0" y="159.7" width="34.6" height="7.9"/>
+<rect class="vp" x="543.7" y="150.6" width="56.9" height="7.9"/>
+<rect class="vp" x="519.2" y="141.5" width="81.4" height="7.9"/>
+<rect class="vp" x="497.7" y="132.4" width="102.9" height="7.9"/>
+<rect class="vp" x="480.0" y="123.3" width="120.6" height="7.9"/>
+<rect class="vp" x="465.8" y="114.2" width="134.8" height="7.9"/>
+<rect class="vp-poc" x="459.8" y="105.1" width="140.8" height="7.9"/>
+<rect class="vp" x="472.5" y="96.1" width="128.1" height="7.9"/>
+<rect class="vp" x="502.0" y="87.0" width="98.6" height="7.9"/>
+<rect class="vp" x="533.2" y="77.9" width="67.4" height="7.9"/>
+<rect class="vp" x="558.1" y="68.8" width="42.5" height="7.9"/>
+<rect class="vp" x="576.4" y="59.7" width="24.2" height="7.9"/>
+<rect class="vp" x="586.7" y="50.6" width="13.9" height="7.9"/>
+<line class="ln h" x1="14.0" y1="109.1" x2="600.6" y2="109.1" stroke-dasharray="7 5"/>
+<text class="ll h" x="606.6" y="113.1">POC</text>
+<g class="up" data-i="0"><line x1="19.1" y1="204.7" x2="19.1" y2="250.0"/><rect x="15.9" y="222.4" width="6.3" height="16.9"/></g>
+<g class="up" data-i="1"><line x1="29.2" y1="195.3" x2="29.2" y2="233.4"/><rect x="26.0" y="216.6" width="6.3" height="5.8"/></g>
+<g class="up" data-i="2"><line x1="39.3" y1="188.2" x2="39.3" y2="224.0"/><rect x="36.1" y="200.3" width="6.3" height="16.3"/></g>
+<g class="up" data-i="3"><line x1="49.4" y1="148.1" x2="49.4" y2="220.1"/><rect x="46.3" y="159.1" width="6.3" height="41.1"/></g>
+<g class="up" data-i="4"><line x1="59.5" y1="142.7" x2="59.5" y2="181.2"/><rect x="56.4" y="154.9" width="6.3" height="4.2"/></g>
+<g class="up" data-i="5"><line x1="69.6" y1="130.6" x2="69.6" y2="164.3"/><rect x="66.5" y="149.9" width="6.3" height="5.0"/></g>
+<g class="up" data-i="6"><line x1="79.7" y1="97.9" x2="79.7" y2="170.7"/><rect x="76.6" y="112.3" width="6.3" height="37.6"/></g>
+<g class="up" data-i="7"><line x1="89.9" y1="95.1" x2="89.9" y2="134.4"/><rect x="86.7" y="105.0" width="6.3" height="7.3"/></g>
+<g class="up" data-i="8"><line x1="100.0" y1="83.4" x2="100.0" y2="108.2"/><rect x="96.8" y="90.2" width="6.3" height="14.8"/></g>
+<g class="up" data-i="9"><line x1="110.1" y1="70.8" x2="110.1" y2="110.2"/><rect x="106.9" y="81.9" width="6.3" height="8.3"/></g>
+<g class="dn" data-i="10"><line x1="120.2" y1="72.9" x2="120.2" y2="121.0"/><rect x="117.1" y="81.9" width="6.3" height="24.2"/></g>
+<g class="dn" data-i="11"><line x1="130.3" y1="93.6" x2="130.3" y2="123.8"/><rect x="127.2" y="106.1" width="6.3" height="7.4"/></g>
+<g class="up" data-i="12"><line x1="140.4" y1="98.2" x2="140.4" y2="132.0"/><rect x="137.3" y="110.2" width="6.3" height="3.3"/></g>
+<g class="dn" data-i="13"><line x1="150.5" y1="95.9" x2="150.5" y2="146.7"/><rect x="147.4" y="110.2" width="6.3" height="20.0"/></g>
+<g class="dn" data-i="14"><line x1="160.7" y1="123.0" x2="160.7" y2="158.9"/><rect x="157.5" y="130.2" width="6.3" height="19.1"/></g>
+<g class="up" data-i="15"><line x1="170.8" y1="143.3" x2="170.8" y2="164.8"/><rect x="167.6" y="146.6" width="6.3" height="2.7"/></g>
+<g class="up" data-i="16"><line x1="180.9" y1="116.3" x2="180.9" y2="155.6"/><rect x="177.7" y="130.9" width="6.3" height="15.7"/></g>
+<g class="up" data-i="17"><line x1="191.0" y1="116.1" x2="191.0" y2="135.6"/><rect x="187.9" y="123.1" width="6.3" height="7.8"/></g>
+<g class="up" data-i="18"><line x1="201.1" y1="113.7" x2="201.1" y2="135.5"/><rect x="198.0" y="120.7" width="6.3" height="2.3"/></g>
+<g class="up" data-i="19"><line x1="211.2" y1="83.7" x2="211.2" y2="142.2"/><rect x="208.1" y="98.7" width="6.3" height="22.0"/></g>
+<g class="dn" data-i="20"><line x1="221.3" y1="79.0" x2="221.3" y2="108.4"/><rect x="218.2" y="98.7" width="6.3" height="1.5"/></g>
+<g class="dn" data-i="21"><line x1="231.4" y1="88.2" x2="231.4" y2="123.9"/><rect x="228.3" y="98.8" width="6.3" height="7.5"/></g>
+<g class="dn" data-i="22"><line x1="241.6" y1="87.6" x2="241.6" y2="123.3"/><rect x="238.4" y="106.3" width="6.3" height="4.4"/></g>
+<g class="dn" data-i="23"><line x1="251.7" y1="100.3" x2="251.7" y2="145.4"/><rect x="248.5" y="110.7" width="6.3" height="22.0"/></g>
+<g class="dn" data-i="24"><line x1="261.8" y1="125.7" x2="261.8" y2="161.3"/><rect x="258.7" y="132.7" width="6.3" height="11.0"/></g>
+<g class="up" data-i="25"><line x1="271.9" y1="128.3" x2="271.9" y2="163.3"/><rect x="268.8" y="137.1" width="6.3" height="6.6"/></g>
+<g class="up" data-i="26"><line x1="282.0" y1="125.6" x2="282.0" y2="156.0"/><rect x="278.9" y="132.2" width="6.3" height="4.8"/></g>
+<g class="up" data-i="27"><line x1="292.1" y1="105.2" x2="292.1" y2="146.6"/><rect x="289.0" y="119.8" width="6.3" height="12.4"/></g>
+<g class="up" data-i="28"><line x1="302.2" y1="91.9" x2="302.2" y2="127.6"/><rect x="299.1" y="105.7" width="6.3" height="14.1"/></g>
+<g class="up" data-i="29"><line x1="312.4" y1="82.5" x2="312.4" y2="116.4"/><rect x="309.2" y="104.3" width="6.3" height="1.5"/></g>
+<g class="dn" data-i="30"><line x1="322.5" y1="97.6" x2="322.5" y2="120.0"/><rect x="319.3" y="104.3" width="6.3" height="11.3"/></g>
+<g class="dn" data-i="31"><line x1="332.6" y1="102.3" x2="332.6" y2="120.4"/><rect x="329.4" y="115.7" width="6.3" height="1.6"/></g>
+<g class="up" data-i="32"><line x1="342.7" y1="99.1" x2="342.7" y2="138.3"/><rect x="339.6" y="114.4" width="6.3" height="2.9"/></g>
+<g class="dn" data-i="33"><line x1="352.8" y1="106.4" x2="352.8" y2="146.1"/><rect x="349.7" y="114.4" width="6.3" height="14.8"/></g>
+<g class="dn" data-i="34"><line x1="362.9" y1="109.1" x2="362.9" y2="160.0"/><rect x="359.8" y="129.2" width="6.3" height="8.8"/></g>
+<g class="up" data-i="35"><line x1="373.0" y1="111.6" x2="373.0" y2="148.0"/><rect x="369.9" y="118.8" width="6.3" height="19.2"/></g>
+<g class="up" data-i="36"><line x1="383.2" y1="78.7" x2="383.2" y2="123.0"/><rect x="380.0" y="97.2" width="6.3" height="21.7"/></g>
+<g class="dn" data-i="37"><line x1="393.3" y1="93.6" x2="393.3" y2="119.9"/><rect x="390.1" y="97.2" width="6.3" height="8.4"/></g>
+<g class="up" data-i="38"><line x1="403.4" y1="71.3" x2="403.4" y2="111.8"/><rect x="400.2" y="87.5" width="6.3" height="18.0"/></g>
+<g class="up" data-i="39"><line x1="413.5" y1="51.7" x2="413.5" y2="104.6"/><rect x="410.4" y="65.0" width="6.3" height="22.5"/></g>
+<g class="dn" data-i="40"><line x1="423.6" y1="50.0" x2="423.6" y2="72.6"/><rect x="420.5" y="65.0" width="6.3" height="2.7"/></g>
+<g class="dn" data-i="41"><line x1="433.7" y1="59.5" x2="433.7" y2="98.0"/><rect x="430.6" y="67.7" width="6.3" height="9.1"/></g>
+<g class="dn" data-i="42"><line x1="443.8" y1="66.8" x2="443.8" y2="118.0"/><rect x="440.7" y="76.8" width="6.3" height="28.3"/></g>
+<g class="up" data-i="43"><line x1="454.0" y1="84.0" x2="454.0" y2="112.8"/><rect x="450.8" y="104.4" width="6.3" height="1.5"/></g>
+<g class="dn" data-i="44"><line x1="464.1" y1="86.9" x2="464.1" y2="140.5"/><rect x="460.9" y="104.4" width="6.3" height="16.8"/></g></svg></div><div class="ch-m" aria-hidden="true"><svg class="chs" viewBox="0 0 420 300" role="img" aria-label="The yellow bar is the busiest price of the day. That&#x27;s called the point of control, or POC." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="300"/><g class="meta" data-x0="14.00" data-w="366.60" data-n="58" data-y0="22.00" data-h="252.00" data-lo="99.1633" data-hi="108.1295"></g>
+<rect class="vp" x="376.4" y="241.5" width="4.2" height="7.9"/>
+<rect class="vp" x="374.5" y="232.4" width="6.1" height="7.9"/>
+<rect class="vp" x="371.5" y="223.3" width="9.1" height="7.9"/>
+<rect class="vp" x="369.0" y="214.2" width="11.6" height="7.9"/>
+<rect class="vp" x="369.1" y="205.1" width="11.5" height="7.9"/>
+<rect class="vp" x="370.9" y="196.1" width="9.7" height="7.9"/>
+<rect class="vp" x="372.6" y="187.0" width="8.0" height="7.9"/>
+<rect class="vp" x="373.3" y="177.9" width="7.3" height="7.9"/>
+<rect class="vp" x="369.2" y="168.8" width="11.4" height="7.9"/>
+<rect class="vp" x="359.0" y="159.7" width="21.6" height="7.9"/>
+<rect class="vp" x="345.0" y="150.6" width="35.6" height="7.9"/>
+<rect class="vp" x="329.7" y="141.5" width="50.9" height="7.9"/>
+<rect class="vp" x="316.3" y="132.4" width="64.3" height="7.9"/>
+<rect class="vp" x="305.2" y="123.3" width="75.4" height="7.9"/>
+<rect class="vp" x="296.3" y="114.2" width="84.3" height="7.9"/>
+<rect class="vp-poc" x="292.6" y="105.1" width="88.0" height="7.9"/>
+<rect class="vp" x="300.5" y="96.1" width="80.1" height="7.9"/>
+<rect class="vp" x="319.0" y="87.0" width="61.6" height="7.9"/>
+<rect class="vp" x="338.5" y="77.9" width="42.1" height="7.9"/>
+<rect class="vp" x="354.1" y="68.8" width="26.5" height="7.9"/>
+<rect class="vp" x="365.5" y="59.7" width="15.1" height="7.9"/>
+<rect class="vp" x="371.9" y="50.6" width="8.7" height="7.9"/>
+<line class="ln h" x1="14.0" y1="109.1" x2="380.6" y2="109.1" stroke-dasharray="7 5"/>
+<text class="ll h" x="386.6" y="113.1">POC</text>
+<g class="up" data-i="0"><line x1="17.2" y1="204.7" x2="17.2" y2="250.0"/><rect x="15.2" y="222.4" width="3.9" height="16.9"/></g>
+<g class="up" data-i="1"><line x1="23.5" y1="195.3" x2="23.5" y2="233.4"/><rect x="21.5" y="216.6" width="3.9" height="5.8"/></g>
+<g class="up" data-i="2"><line x1="29.8" y1="188.2" x2="29.8" y2="224.0"/><rect x="27.8" y="200.3" width="3.9" height="16.3"/></g>
+<g class="up" data-i="3"><line x1="36.1" y1="148.1" x2="36.1" y2="220.1"/><rect x="34.2" y="159.1" width="3.9" height="41.1"/></g>
+<g class="up" data-i="4"><line x1="42.4" y1="142.7" x2="42.4" y2="181.2"/><rect x="40.5" y="154.9" width="3.9" height="4.2"/></g>
+<g class="up" data-i="5"><line x1="48.8" y1="130.6" x2="48.8" y2="164.3"/><rect x="46.8" y="149.9" width="3.9" height="5.0"/></g>
+<g class="up" data-i="6"><line x1="55.1" y1="97.9" x2="55.1" y2="170.7"/><rect x="53.1" y="112.3" width="3.9" height="37.6"/></g>
+<g class="up" data-i="7"><line x1="61.4" y1="95.1" x2="61.4" y2="134.4"/><rect x="59.4" y="105.0" width="3.9" height="7.3"/></g>
+<g class="up" data-i="8"><line x1="67.7" y1="83.4" x2="67.7" y2="108.2"/><rect x="65.8" y="90.2" width="3.9" height="14.8"/></g>
+<g class="up" data-i="9"><line x1="74.0" y1="70.8" x2="74.0" y2="110.2"/><rect x="72.1" y="81.9" width="3.9" height="8.3"/></g>
+<g class="dn" data-i="10"><line x1="80.4" y1="72.9" x2="80.4" y2="121.0"/><rect x="78.4" y="81.9" width="3.9" height="24.2"/></g>
+<g class="dn" data-i="11"><line x1="86.7" y1="93.6" x2="86.7" y2="123.8"/><rect x="84.7" y="106.1" width="3.9" height="7.4"/></g>
+<g class="up" data-i="12"><line x1="93.0" y1="98.2" x2="93.0" y2="132.0"/><rect x="91.0" y="110.2" width="3.9" height="3.3"/></g>
+<g class="dn" data-i="13"><line x1="99.3" y1="95.9" x2="99.3" y2="146.7"/><rect x="97.4" y="110.2" width="3.9" height="20.0"/></g>
+<g class="dn" data-i="14"><line x1="105.7" y1="123.0" x2="105.7" y2="158.9"/><rect x="103.7" y="130.2" width="3.9" height="19.1"/></g>
+<g class="up" data-i="15"><line x1="112.0" y1="143.3" x2="112.0" y2="164.8"/><rect x="110.0" y="146.6" width="3.9" height="2.7"/></g>
+<g class="up" data-i="16"><line x1="118.3" y1="116.3" x2="118.3" y2="155.6"/><rect x="116.3" y="130.9" width="3.9" height="15.7"/></g>
+<g class="up" data-i="17"><line x1="124.6" y1="116.1" x2="124.6" y2="135.6"/><rect x="122.7" y="123.1" width="3.9" height="7.8"/></g>
+<g class="up" data-i="18"><line x1="130.9" y1="113.7" x2="130.9" y2="135.5"/><rect x="129.0" y="120.7" width="3.9" height="2.3"/></g>
+<g class="up" data-i="19"><line x1="137.3" y1="83.7" x2="137.3" y2="142.2"/><rect x="135.3" y="98.7" width="3.9" height="22.0"/></g>
+<g class="dn" data-i="20"><line x1="143.6" y1="79.0" x2="143.6" y2="108.4"/><rect x="141.6" y="98.7" width="3.9" height="1.5"/></g>
+<g class="dn" data-i="21"><line x1="149.9" y1="88.2" x2="149.9" y2="123.9"/><rect x="147.9" y="98.8" width="3.9" height="7.5"/></g>
+<g class="dn" data-i="22"><line x1="156.2" y1="87.6" x2="156.2" y2="123.3"/><rect x="154.3" y="106.3" width="3.9" height="4.4"/></g>
+<g class="dn" data-i="23"><line x1="162.5" y1="100.3" x2="162.5" y2="145.4"/><rect x="160.6" y="110.7" width="3.9" height="22.0"/></g>
+<g class="dn" data-i="24"><line x1="168.9" y1="125.7" x2="168.9" y2="161.3"/><rect x="166.9" y="132.7" width="3.9" height="11.0"/></g>
+<g class="up" data-i="25"><line x1="175.2" y1="128.3" x2="175.2" y2="163.3"/><rect x="173.2" y="137.1" width="3.9" height="6.6"/></g>
+<g class="up" data-i="26"><line x1="181.5" y1="125.6" x2="181.5" y2="156.0"/><rect x="179.5" y="132.2" width="3.9" height="4.8"/></g>
+<g class="up" data-i="27"><line x1="187.8" y1="105.2" x2="187.8" y2="146.6"/><rect x="185.9" y="119.8" width="3.9" height="12.4"/></g>
+<g class="up" data-i="28"><line x1="194.1" y1="91.9" x2="194.1" y2="127.6"/><rect x="192.2" y="105.7" width="3.9" height="14.1"/></g>
+<g class="up" data-i="29"><line x1="200.5" y1="82.5" x2="200.5" y2="116.4"/><rect x="198.5" y="104.3" width="3.9" height="1.5"/></g>
+<g class="dn" data-i="30"><line x1="206.8" y1="97.6" x2="206.8" y2="120.0"/><rect x="204.8" y="104.3" width="3.9" height="11.3"/></g>
+<g class="dn" data-i="31"><line x1="213.1" y1="102.3" x2="213.1" y2="120.4"/><rect x="211.1" y="115.7" width="3.9" height="1.6"/></g>
+<g class="up" data-i="32"><line x1="219.4" y1="99.1" x2="219.4" y2="138.3"/><rect x="217.5" y="114.4" width="3.9" height="2.9"/></g>
+<g class="dn" data-i="33"><line x1="225.7" y1="106.4" x2="225.7" y2="146.1"/><rect x="223.8" y="114.4" width="3.9" height="14.8"/></g>
+<g class="dn" data-i="34"><line x1="232.1" y1="109.1" x2="232.1" y2="160.0"/><rect x="230.1" y="129.2" width="3.9" height="8.8"/></g>
+<g class="up" data-i="35"><line x1="238.4" y1="111.6" x2="238.4" y2="148.0"/><rect x="236.4" y="118.8" width="3.9" height="19.2"/></g>
+<g class="up" data-i="36"><line x1="244.7" y1="78.7" x2="244.7" y2="123.0"/><rect x="242.7" y="97.2" width="3.9" height="21.7"/></g>
+<g class="dn" data-i="37"><line x1="251.0" y1="93.6" x2="251.0" y2="119.9"/><rect x="249.1" y="97.2" width="3.9" height="8.4"/></g>
+<g class="up" data-i="38"><line x1="257.3" y1="71.3" x2="257.3" y2="111.8"/><rect x="255.4" y="87.5" width="3.9" height="18.0"/></g>
+<g class="up" data-i="39"><line x1="263.7" y1="51.7" x2="263.7" y2="104.6"/><rect x="261.7" y="65.0" width="3.9" height="22.5"/></g>
+<g class="dn" data-i="40"><line x1="270.0" y1="50.0" x2="270.0" y2="72.6"/><rect x="268.0" y="65.0" width="3.9" height="2.7"/></g>
+<g class="dn" data-i="41"><line x1="276.3" y1="59.5" x2="276.3" y2="98.0"/><rect x="274.3" y="67.7" width="3.9" height="9.1"/></g>
+<g class="dn" data-i="42"><line x1="282.6" y1="66.8" x2="282.6" y2="118.0"/><rect x="280.7" y="76.8" width="3.9" height="28.3"/></g>
+<g class="up" data-i="43"><line x1="288.9" y1="84.0" x2="288.9" y2="112.8"/><rect x="287.0" y="104.4" width="3.9" height="1.5"/></g>
+<g class="dn" data-i="44"><line x1="295.3" y1="86.9" x2="295.3" y2="140.5"/><rect x="293.3" y="104.4" width="3.9" height="16.8"/></g></svg></div><figcaption>The yellow bar is the busiest price of the day. That&#x27;s called the point of control, or POC.</figcaption></figure></section><section class="l-sec l-num" id="the-point-of-control"><h2><span class="l-no" aria-hidden="true">2</span>The point of control</h2><p>The point of control is the single price where the most was traded. You can think of it as <mark class="mk-l">the price most people were happy with that day</mark>.</p><p>Because so many people agreed on it, price often gets pulled back towards it on quiet days. On strong trend days it can leave it behind and never look back.</p><figure class="ch"><div class="ch-d"><svg class="chs" viewBox="0 0 640 300" role="img" aria-label="Price left the busy area, ran out of steam and came back to it. The profile here is built from the first part of the day." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="640" height="300"/><g class="meta" data-x0="14.00" data-w="586.60" data-n="58" data-y0="22.00" data-h="252.00" data-lo="101.9528" data-hi="110.8624"></g>
+<rect class="vp" x="590.3" y="245.6" width="10.3" height="3.8"/>
+<rect class="vp" x="590.3" y="240.6" width="10.3" height="3.8"/>
+<rect class="vp" x="582.4" y="235.6" width="18.2" height="3.8"/>
+<rect class="vp" x="562.5" y="230.6" width="38.1" height="3.8"/>
+<rect class="vp" x="542.9" y="225.6" width="57.7" height="3.8"/>
+<rect class="vp" x="525.9" y="220.6" width="74.7" height="3.8"/>
+<rect class="vp" x="508.8" y="215.6" width="91.8" height="3.8"/>
+<rect class="vp" x="493.3" y="210.6" width="107.3" height="3.8"/>
+<rect class="vp" x="474.4" y="205.6" width="126.2" height="3.8"/>
+<rect class="vp-poc" x="459.8" y="200.6" width="140.8" height="3.8"/>
+<rect class="vp" x="462.5" y="195.6" width="138.1" height="3.8"/>
+<rect class="vp" x="478.0" y="190.6" width="122.6" height="3.8"/>
+<rect class="vp" x="499.6" y="185.6" width="101.0" height="3.8"/>
+<rect class="vp" x="520.9" y="180.6" width="79.7" height="3.8"/>
+<rect class="vp" x="538.7" y="175.6" width="61.9" height="3.8"/>
+<rect class="vp" x="557.1" y="170.6" width="43.5" height="3.8"/>
+<rect class="vp" x="573.7" y="165.6" width="26.9" height="3.8"/>
+<rect class="vp" x="585.9" y="160.6" width="14.7" height="3.8"/>
+<rect class="vp" x="593.0" y="155.6" width="7.6" height="3.8"/>
+<rect class="vp" x="594.5" y="150.6" width="6.1" height="3.8"/>
+<rect class="vp" x="594.5" y="145.6" width="6.1" height="3.8"/>
+<rect class="vp" x="594.5" y="140.6" width="6.1" height="3.8"/>
+<line class="ln h" x1="14.0" y1="202.5" x2="600.6" y2="202.5" stroke-dasharray="7 5"/>
+<text class="ll h" x="606.6" y="206.5">POC</text>
+<g class="up" data-i="0"><line x1="19.1" y1="213.5" x2="19.1" y2="246.2"/><rect x="15.9" y="216.1" width="6.3" height="7.9"/></g>
+<g class="dn" data-i="1"><line x1="29.2" y1="194.3" x2="29.2" y2="226.5"/><rect x="26.0" y="216.1" width="6.3" height="5.1"/></g>
+<g class="up" data-i="2"><line x1="39.3" y1="185.1" x2="39.3" y2="234.0"/><rect x="36.1" y="189.1" width="6.3" height="32.1"/></g>
+<g class="dn" data-i="3"><line x1="49.4" y1="167.2" x2="49.4" y2="207.3"/><rect x="46.3" y="189.1" width="6.3" height="10.4"/></g>
+<g class="up" data-i="4"><line x1="59.5" y1="175.3" x2="59.5" y2="205.2"/><rect x="56.4" y="195.6" width="6.3" height="4.0"/></g>
+<g class="up" data-i="5"><line x1="69.6" y1="172.2" x2="69.6" y2="218.1"/><rect x="66.5" y="176.5" width="6.3" height="19.1"/></g>
+<g class="dn" data-i="6"><line x1="79.7" y1="164.7" x2="79.7" y2="202.5"/><rect x="76.6" y="176.5" width="6.3" height="13.8"/></g>
+<g class="up" data-i="7"><line x1="89.9" y1="179.9" x2="89.9" y2="206.4"/><rect x="86.7" y="189.6" width="6.3" height="1.5"/></g>
+<g class="dn" data-i="8"><line x1="100.0" y1="178.7" x2="100.0" y2="217.3"/><rect x="96.8" y="189.6" width="6.3" height="17.9"/></g>
+<g class="dn" data-i="9"><line x1="110.1" y1="198.4" x2="110.1" y2="219.2"/><rect x="106.9" y="207.4" width="6.3" height="1.9"/></g>
+<g class="dn" data-i="10"><line x1="120.2" y1="199.7" x2="120.2" y2="231.7"/><rect x="117.1" y="209.4" width="6.3" height="18.0"/></g>
+<g class="up" data-i="11"><line x1="130.3" y1="201.7" x2="130.3" y2="250.0"/><rect x="127.2" y="216.3" width="6.3" height="11.1"/></g>
+<g class="up" data-i="12"><line x1="140.4" y1="187.6" x2="140.4" y2="219.6"/><rect x="137.3" y="205.1" width="6.3" height="11.2"/></g>
+<g class="dn" data-i="13"><line x1="150.5" y1="190.6" x2="150.5" y2="222.2"/><rect x="147.4" y="205.1" width="6.3" height="3.8"/></g>
+<g class="up" data-i="14"><line x1="160.7" y1="190.9" x2="160.7" y2="229.6"/><rect x="157.5" y="193.9" width="6.3" height="15.0"/></g>
+<g class="up" data-i="15"><line x1="170.8" y1="181.2" x2="170.8" y2="204.8"/><rect x="167.6" y="187.8" width="6.3" height="6.1"/></g>
+<g class="dn" data-i="16"><line x1="180.9" y1="169.4" x2="180.9" y2="206.5"/><rect x="177.7" y="187.8" width="6.3" height="13.0"/></g>
+<g class="up" data-i="17"><line x1="191.0" y1="185.1" x2="191.0" y2="207.8"/><rect x="187.9" y="194.9" width="6.3" height="5.8"/></g>
+<g class="up" data-i="18"><line x1="201.1" y1="178.1" x2="201.1" y2="209.4"/><rect x="198.0" y="191.4" width="6.3" height="3.5"/></g>
+<g class="dn" data-i="19"><line x1="211.2" y1="175.9" x2="211.2" y2="230.9"/><rect x="208.1" y="191.4" width="6.3" height="17.4"/></g>
+<g class="dn" data-i="20"><line x1="221.3" y1="188.5" x2="221.3" y2="230.5"/><rect x="218.2" y="208.8" width="6.3" height="7.3"/></g>
+<g class="dn" data-i="21"><line x1="231.4" y1="212.8" x2="231.4" y2="223.7"/><rect x="228.3" y="216.1" width="6.3" height="1.5"/></g>
+<g class="up" data-i="22"><line x1="241.6" y1="198.4" x2="241.6" y2="231.4"/><rect x="238.4" y="206.4" width="6.3" height="10.8"/></g>
+<g class="up" data-i="23"><line x1="251.7" y1="186.7" x2="251.7" y2="227.2"/><rect x="248.5" y="204.8" width="6.3" height="1.5"/></g>
+<g class="up" data-i="24"><line x1="261.8" y1="171.7" x2="261.8" y2="210.5"/><rect x="258.7" y="183.2" width="6.3" height="21.6"/></g>
+<g class="dn" data-i="25"><line x1="271.9" y1="168.7" x2="271.9" y2="207.2"/><rect x="268.8" y="183.2" width="6.3" height="4.6"/></g>
+<g class="up" data-i="26"><line x1="282.0" y1="140.0" x2="282.0" y2="203.8"/><rect x="278.9" y="157.1" width="6.3" height="30.7"/></g>
+<g class="up" data-i="27"><line x1="292.1" y1="135.7" x2="292.1" y2="173.1"/><rect x="289.0" y="145.4" width="6.3" height="11.7"/></g>
+<g class="up" data-i="28"><line x1="302.2" y1="119.1" x2="302.2" y2="157.6"/><rect x="299.1" y="127.9" width="6.3" height="17.5"/></g>
+<g class="up" data-i="29"><line x1="312.4" y1="104.8" x2="312.4" y2="147.9"/><rect x="309.2" y="111.2" width="6.3" height="16.7"/></g>
+<g class="up" data-i="30"><line x1="322.5" y1="74.0" x2="322.5" y2="121.2"/><rect x="319.3" y="86.0" width="6.3" height="25.2"/></g>
+<g class="up" data-i="31"><line x1="332.6" y1="56.7" x2="332.6" y2="96.4"/><rect x="329.4" y="69.0" width="6.3" height="17.0"/></g>
+<g class="dn" data-i="32"><line x1="342.7" y1="50.0" x2="342.7" y2="111.2"/><rect x="339.6" y="69.0" width="6.3" height="21.3"/></g>
+<g class="dn" data-i="33"><line x1="352.8" y1="68.0" x2="352.8" y2="116.6"/><rect x="349.7" y="90.4" width="6.3" height="10.3"/></g>
+<g class="dn" data-i="34"><line x1="362.9" y1="89.7" x2="362.9" y2="133.9"/><rect x="359.8" y="100.6" width="6.3" height="12.3"/></g>
+<g class="dn" data-i="35"><line x1="373.0" y1="100.9" x2="373.0" y2="137.7"/><rect x="369.9" y="113.0" width="6.3" height="9.4"/></g>
+<g class="dn" data-i="36"><line x1="383.2" y1="102.4" x2="383.2" y2="143.4"/><rect x="380.0" y="122.4" width="6.3" height="8.8"/></g>
+<g class="dn" data-i="37"><line x1="393.3" y1="114.4" x2="393.3" y2="171.5"/><rect x="390.1" y="131.2" width="6.3" height="19.6"/></g>
+<g class="dn" data-i="38"><line x1="403.4" y1="130.0" x2="403.4" y2="173.9"/><rect x="400.2" y="150.9" width="6.3" height="1.5"/></g>
+<g class="dn" data-i="39"><line x1="413.5" y1="137.5" x2="413.5" y2="173.6"/><rect x="410.4" y="151.9" width="6.3" height="5.5"/></g>
+<g class="dn" data-i="40"><line x1="423.6" y1="140.7" x2="423.6" y2="168.1"/><rect x="420.5" y="157.5" width="6.3" height="3.5"/></g>
+<g class="dn" data-i="41"><line x1="433.7" y1="152.8" x2="433.7" y2="187.1"/><rect x="430.6" y="160.9" width="6.3" height="13.1"/></g>
+<g class="dn" data-i="42"><line x1="443.8" y1="171.0" x2="443.8" y2="183.6"/><rect x="440.7" y="174.0" width="6.3" height="5.5"/></g>
+<g class="up" data-i="43"><line x1="454.0" y1="162.2" x2="454.0" y2="193.2"/><rect x="450.8" y="177.9" width="6.3" height="1.7"/></g>
+<g class="dn" data-i="44"><line x1="464.1" y1="173.9" x2="464.1" y2="208.9"/><rect x="460.9" y="177.9" width="6.3" height="15.6"/></g></svg></div><div class="ch-m" aria-hidden="true"><svg class="chs" viewBox="0 0 420 300" role="img" aria-label="Price left the busy area, ran out of steam and came back to it. The profile here is built from the first part of the day." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="300"/><g class="meta" data-x0="14.00" data-w="366.60" data-n="58" data-y0="22.00" data-h="252.00" data-lo="101.9528" data-hi="110.8624"></g>
+<rect class="vp" x="374.2" y="245.6" width="6.4" height="3.8"/>
+<rect class="vp" x="374.2" y="240.6" width="6.4" height="3.8"/>
+<rect class="vp" x="369.2" y="235.6" width="11.4" height="3.8"/>
+<rect class="vp" x="356.8" y="230.6" width="23.8" height="3.8"/>
+<rect class="vp" x="344.5" y="225.6" width="36.1" height="3.8"/>
+<rect class="vp" x="333.9" y="220.6" width="46.7" height="3.8"/>
+<rect class="vp" x="323.2" y="215.6" width="57.4" height="3.8"/>
+<rect class="vp" x="313.6" y="210.6" width="67.0" height="3.8"/>
+<rect class="vp" x="301.7" y="205.6" width="78.9" height="3.8"/>
+<rect class="vp-poc" x="292.6" y="200.6" width="88.0" height="3.8"/>
+<rect class="vp" x="294.3" y="195.6" width="86.3" height="3.8"/>
+<rect class="vp" x="304.0" y="190.6" width="76.6" height="3.8"/>
+<rect class="vp" x="317.5" y="185.6" width="63.1" height="3.8"/>
+<rect class="vp" x="330.8" y="180.6" width="49.8" height="3.8"/>
+<rect class="vp" x="341.9" y="175.6" width="38.7" height="3.8"/>
+<rect class="vp" x="353.4" y="170.6" width="27.2" height="3.8"/>
+<rect class="vp" x="363.8" y="165.6" width="16.8" height="3.8"/>
+<rect class="vp" x="371.4" y="160.6" width="9.2" height="3.8"/>
+<rect class="vp" x="375.8" y="155.6" width="4.8" height="3.8"/>
+<rect class="vp" x="376.8" y="150.6" width="3.8" height="3.8"/>
+<rect class="vp" x="376.8" y="145.6" width="3.8" height="3.8"/>
+<rect class="vp" x="376.8" y="140.6" width="3.8" height="3.8"/>
+<line class="ln h" x1="14.0" y1="202.5" x2="380.6" y2="202.5" stroke-dasharray="7 5"/>
+<text class="ll h" x="386.6" y="206.5">POC</text>
+<g class="up" data-i="0"><line x1="17.2" y1="213.5" x2="17.2" y2="246.2"/><rect x="15.2" y="216.1" width="3.9" height="7.9"/></g>
+<g class="dn" data-i="1"><line x1="23.5" y1="194.3" x2="23.5" y2="226.5"/><rect x="21.5" y="216.1" width="3.9" height="5.1"/></g>
+<g class="up" data-i="2"><line x1="29.8" y1="185.1" x2="29.8" y2="234.0"/><rect x="27.8" y="189.1" width="3.9" height="32.1"/></g>
+<g class="dn" data-i="3"><line x1="36.1" y1="167.2" x2="36.1" y2="207.3"/><rect x="34.2" y="189.1" width="3.9" height="10.4"/></g>
+<g class="up" data-i="4"><line x1="42.4" y1="175.3" x2="42.4" y2="205.2"/><rect x="40.5" y="195.6" width="3.9" height="4.0"/></g>
+<g class="up" data-i="5"><line x1="48.8" y1="172.2" x2="48.8" y2="218.1"/><rect x="46.8" y="176.5" width="3.9" height="19.1"/></g>
+<g class="dn" data-i="6"><line x1="55.1" y1="164.7" x2="55.1" y2="202.5"/><rect x="53.1" y="176.5" width="3.9" height="13.8"/></g>
+<g class="up" data-i="7"><line x1="61.4" y1="179.9" x2="61.4" y2="206.4"/><rect x="59.4" y="189.6" width="3.9" height="1.5"/></g>
+<g class="dn" data-i="8"><line x1="67.7" y1="178.7" x2="67.7" y2="217.3"/><rect x="65.8" y="189.6" width="3.9" height="17.9"/></g>
+<g class="dn" data-i="9"><line x1="74.0" y1="198.4" x2="74.0" y2="219.2"/><rect x="72.1" y="207.4" width="3.9" height="1.9"/></g>
+<g class="dn" data-i="10"><line x1="80.4" y1="199.7" x2="80.4" y2="231.7"/><rect x="78.4" y="209.4" width="3.9" height="18.0"/></g>
+<g class="up" data-i="11"><line x1="86.7" y1="201.7" x2="86.7" y2="250.0"/><rect x="84.7" y="216.3" width="3.9" height="11.1"/></g>
+<g class="up" data-i="12"><line x1="93.0" y1="187.6" x2="93.0" y2="219.6"/><rect x="91.0" y="205.1" width="3.9" height="11.2"/></g>
+<g class="dn" data-i="13"><line x1="99.3" y1="190.6" x2="99.3" y2="222.2"/><rect x="97.4" y="205.1" width="3.9" height="3.8"/></g>
+<g class="up" data-i="14"><line x1="105.7" y1="190.9" x2="105.7" y2="229.6"/><rect x="103.7" y="193.9" width="3.9" height="15.0"/></g>
+<g class="up" data-i="15"><line x1="112.0" y1="181.2" x2="112.0" y2="204.8"/><rect x="110.0" y="187.8" width="3.9" height="6.1"/></g>
+<g class="dn" data-i="16"><line x1="118.3" y1="169.4" x2="118.3" y2="206.5"/><rect x="116.3" y="187.8" width="3.9" height="13.0"/></g>
+<g class="up" data-i="17"><line x1="124.6" y1="185.1" x2="124.6" y2="207.8"/><rect x="122.7" y="194.9" width="3.9" height="5.8"/></g>
+<g class="up" data-i="18"><line x1="130.9" y1="178.1" x2="130.9" y2="209.4"/><rect x="129.0" y="191.4" width="3.9" height="3.5"/></g>
+<g class="dn" data-i="19"><line x1="137.3" y1="175.9" x2="137.3" y2="230.9"/><rect x="135.3" y="191.4" width="3.9" height="17.4"/></g>
+<g class="dn" data-i="20"><line x1="143.6" y1="188.5" x2="143.6" y2="230.5"/><rect x="141.6" y="208.8" width="3.9" height="7.3"/></g>
+<g class="dn" data-i="21"><line x1="149.9" y1="212.8" x2="149.9" y2="223.7"/><rect x="147.9" y="216.1" width="3.9" height="1.5"/></g>
+<g class="up" data-i="22"><line x1="156.2" y1="198.4" x2="156.2" y2="231.4"/><rect x="154.3" y="206.4" width="3.9" height="10.8"/></g>
+<g class="up" data-i="23"><line x1="162.5" y1="186.7" x2="162.5" y2="227.2"/><rect x="160.6" y="204.8" width="3.9" height="1.5"/></g>
+<g class="up" data-i="24"><line x1="168.9" y1="171.7" x2="168.9" y2="210.5"/><rect x="166.9" y="183.2" width="3.9" height="21.6"/></g>
+<g class="dn" data-i="25"><line x1="175.2" y1="168.7" x2="175.2" y2="207.2"/><rect x="173.2" y="183.2" width="3.9" height="4.6"/></g>
+<g class="up" data-i="26"><line x1="181.5" y1="140.0" x2="181.5" y2="203.8"/><rect x="179.5" y="157.1" width="3.9" height="30.7"/></g>
+<g class="up" data-i="27"><line x1="187.8" y1="135.7" x2="187.8" y2="173.1"/><rect x="185.9" y="145.4" width="3.9" height="11.7"/></g>
+<g class="up" data-i="28"><line x1="194.1" y1="119.1" x2="194.1" y2="157.6"/><rect x="192.2" y="127.9" width="3.9" height="17.5"/></g>
+<g class="up" data-i="29"><line x1="200.5" y1="104.8" x2="200.5" y2="147.9"/><rect x="198.5" y="111.2" width="3.9" height="16.7"/></g>
+<g class="up" data-i="30"><line x1="206.8" y1="74.0" x2="206.8" y2="121.2"/><rect x="204.8" y="86.0" width="3.9" height="25.2"/></g>
+<g class="up" data-i="31"><line x1="213.1" y1="56.7" x2="213.1" y2="96.4"/><rect x="211.1" y="69.0" width="3.9" height="17.0"/></g>
+<g class="dn" data-i="32"><line x1="219.4" y1="50.0" x2="219.4" y2="111.2"/><rect x="217.5" y="69.0" width="3.9" height="21.3"/></g>
+<g class="dn" data-i="33"><line x1="225.7" y1="68.0" x2="225.7" y2="116.6"/><rect x="223.8" y="90.4" width="3.9" height="10.3"/></g>
+<g class="dn" data-i="34"><line x1="232.1" y1="89.7" x2="232.1" y2="133.9"/><rect x="230.1" y="100.6" width="3.9" height="12.3"/></g>
+<g class="dn" data-i="35"><line x1="238.4" y1="100.9" x2="238.4" y2="137.7"/><rect x="236.4" y="113.0" width="3.9" height="9.4"/></g>
+<g class="dn" data-i="36"><line x1="244.7" y1="102.4" x2="244.7" y2="143.4"/><rect x="242.7" y="122.4" width="3.9" height="8.8"/></g>
+<g class="dn" data-i="37"><line x1="251.0" y1="114.4" x2="251.0" y2="171.5"/><rect x="249.1" y="131.2" width="3.9" height="19.6"/></g>
+<g class="dn" data-i="38"><line x1="257.3" y1="130.0" x2="257.3" y2="173.9"/><rect x="255.4" y="150.9" width="3.9" height="1.5"/></g>
+<g class="dn" data-i="39"><line x1="263.7" y1="137.5" x2="263.7" y2="173.6"/><rect x="261.7" y="151.9" width="3.9" height="5.5"/></g>
+<g class="dn" data-i="40"><line x1="270.0" y1="140.7" x2="270.0" y2="168.1"/><rect x="268.0" y="157.5" width="3.9" height="3.5"/></g>
+<g class="dn" data-i="41"><line x1="276.3" y1="152.8" x2="276.3" y2="187.1"/><rect x="274.3" y="160.9" width="3.9" height="13.1"/></g>
+<g class="dn" data-i="42"><line x1="282.6" y1="171.0" x2="282.6" y2="183.6"/><rect x="280.7" y="174.0" width="3.9" height="5.5"/></g>
+<g class="up" data-i="43"><line x1="288.9" y1="162.2" x2="288.9" y2="193.2"/><rect x="287.0" y="177.9" width="3.9" height="1.7"/></g>
+<g class="dn" data-i="44"><line x1="295.3" y1="173.9" x2="295.3" y2="208.9"/><rect x="293.3" y="177.9" width="3.9" height="15.6"/></g></svg></div><figcaption>Price left the busy area, ran out of steam and came back to it. The profile here is built from the first part of the day.</figcaption></figure></section><section class="dr" data-type="level" data-ans="101.25,102.35" aria-labelledby="dr-h0">
+      <h2 id="dr-h0">Your turn </h2>
+      <p class="dr-task">Tap the point of control.</p>
+      <p class="dr-how muted">Tap or click a price level on the chart.</p>
+      <figure class="ch dr-ch"><div class="ch-d"><svg class="chs" viewBox="0 0 640 300" role="img" aria-label="Tap the point of control." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="640" height="300"/><g class="meta" data-x0="14.00" data-w="614.00" data-n="58" data-y0="22.00" data-h="252.00" data-lo="97.9550" data-hi="109.6186"></g>
+<rect class="vp" x="620.2" y="241.5" width="7.8" height="7.9"/>
+<rect class="vp" x="617.1" y="232.4" width="10.9" height="7.9"/>
+<rect class="vp" x="608.7" y="223.3" width="19.3" height="7.9"/>
+<rect class="vp" x="582.4" y="214.2" width="45.6" height="7.9"/>
+<rect class="vp" x="537.2" y="205.1" width="90.8" height="7.9"/>
+<rect class="vp" x="496.9" y="196.1" width="131.1" height="7.9"/>
+<rect class="vp-poc" x="480.6" y="187.0" width="147.4" height="7.9"/>
+<rect class="vp" x="487.7" y="177.9" width="140.3" height="7.9"/>
+<rect class="vp" x="517.9" y="168.8" width="110.1" height="7.9"/>
+<rect class="vp" x="562.6" y="159.7" width="65.4" height="7.9"/>
+<rect class="vp" x="597.9" y="150.6" width="30.1" height="7.9"/>
+<rect class="vp" x="611.5" y="141.5" width="16.5" height="7.9"/>
+<rect class="vp" x="612.1" y="132.4" width="15.9" height="7.9"/>
+<rect class="vp" x="609.4" y="123.3" width="18.6" height="7.9"/>
+<rect class="vp" x="602.0" y="114.2" width="26.0" height="7.9"/>
+<rect class="vp" x="590.0" y="105.1" width="38.0" height="7.9"/>
+<rect class="vp" x="583.9" y="96.1" width="44.1" height="7.9"/>
+<rect class="vp" x="581.3" y="87.0" width="46.7" height="7.9"/>
+<rect class="vp" x="578.9" y="77.9" width="49.1" height="7.9"/>
+<rect class="vp" x="584.5" y="68.8" width="43.5" height="7.9"/>
+<rect class="vp" x="598.3" y="59.7" width="29.7" height="7.9"/>
+<rect class="vp" x="611.1" y="50.6" width="16.9" height="7.9"/>
+<g class="up" data-i="0"><line x1="19.3" y1="219.7" x2="19.3" y2="250.0"/><rect x="16.0" y="229.8" width="6.6" height="10.4"/></g>
+<g class="up" data-i="1"><line x1="29.9" y1="202.5" x2="29.9" y2="237.7"/><rect x="26.6" y="208.8" width="6.6" height="21.0"/></g>
+<g class="up" data-i="2"><line x1="40.5" y1="186.7" x2="40.5" y2="219.1"/><rect x="37.2" y="202.4" width="6.6" height="6.4"/></g>
+<g class="dn" data-i="3"><line x1="51.1" y1="194.9" x2="51.1" y2="216.6"/><rect x="47.8" y="202.4" width="6.6" height="4.5"/></g>
+<g class="up" data-i="4"><line x1="61.6" y1="181.0" x2="61.6" y2="221.0"/><rect x="58.4" y="194.6" width="6.6" height="12.3"/></g>
+<g class="up" data-i="5"><line x1="72.2" y1="174.3" x2="72.2" y2="201.7"/><rect x="68.9" y="178.0" width="6.6" height="16.6"/></g>
+<g class="dn" data-i="6"><line x1="82.8" y1="168.8" x2="82.8" y2="191.7"/><rect x="79.5" y="178.0" width="6.6" height="2.3"/></g>
+<g class="dn" data-i="7"><line x1="93.4" y1="163.4" x2="93.4" y2="185.3"/><rect x="90.1" y="180.3" width="6.6" height="2.0"/></g>
+<g class="dn" data-i="8"><line x1="104.0" y1="165.6" x2="104.0" y2="209.6"/><rect x="100.7" y="182.2" width="6.6" height="14.7"/></g>
+<g class="up" data-i="9"><line x1="114.6" y1="178.4" x2="114.6" y2="207.3"/><rect x="111.3" y="186.6" width="6.6" height="10.3"/></g>
+<g class="dn" data-i="10"><line x1="125.2" y1="182.7" x2="125.2" y2="208.1"/><rect x="121.9" y="186.6" width="6.6" height="13.0"/></g>
+<g class="up" data-i="11"><line x1="135.7" y1="189.0" x2="135.7" y2="211.3"/><rect x="132.5" y="198.2" width="6.6" height="1.5"/></g>
+<g class="up" data-i="12"><line x1="146.3" y1="184.1" x2="146.3" y2="208.8"/><rect x="143.0" y="196.4" width="6.6" height="1.8"/></g>
+<g class="up" data-i="13"><line x1="156.9" y1="187.2" x2="156.9" y2="204.1"/><rect x="153.6" y="192.8" width="6.6" height="3.5"/></g>
+<g class="up" data-i="14"><line x1="167.5" y1="180.3" x2="167.5" y2="205.9"/><rect x="164.2" y="191.6" width="6.6" height="1.5"/></g>
+<g class="up" data-i="15"><line x1="178.1" y1="160.5" x2="178.1" y2="197.4"/><rect x="174.8" y="175.5" width="6.6" height="16.1"/></g>
+<g class="up" data-i="16"><line x1="188.7" y1="169.3" x2="188.7" y2="189.9"/><rect x="185.4" y="173.6" width="6.6" height="1.9"/></g>
+<g class="up" data-i="17"><line x1="199.3" y1="160.5" x2="199.3" y2="178.0"/><rect x="196.0" y="166.2" width="6.6" height="7.5"/></g>
+<g class="dn" data-i="18"><line x1="209.8" y1="159.4" x2="209.8" y2="206.6"/><rect x="206.6" y="166.2" width="6.6" height="24.2"/></g>
+<g class="up" data-i="19"><line x1="220.4" y1="165.9" x2="220.4" y2="198.1"/><rect x="217.1" y="179.2" width="6.6" height="11.1"/></g>
+<g class="dn" data-i="20"><line x1="231.0" y1="168.4" x2="231.0" y2="205.4"/><rect x="227.7" y="179.2" width="6.6" height="14.1"/></g>
+<g class="dn" data-i="21"><line x1="241.6" y1="176.2" x2="241.6" y2="215.7"/><rect x="238.3" y="193.3" width="6.6" height="6.3"/></g>
+<g class="up" data-i="22"><line x1="252.2" y1="184.7" x2="252.2" y2="201.9"/><rect x="248.9" y="195.2" width="6.6" height="4.4"/></g>
+<g class="dn" data-i="23"><line x1="262.8" y1="181.6" x2="262.8" y2="215.7"/><rect x="259.5" y="195.2" width="6.6" height="8.1"/></g>
+<g class="up" data-i="24"><line x1="273.4" y1="185.3" x2="273.4" y2="209.3"/><rect x="270.1" y="191.9" width="6.6" height="11.4"/></g>
+<g class="up" data-i="25"><line x1="283.9" y1="173.8" x2="283.9" y2="205.0"/><rect x="280.7" y="185.3" width="6.6" height="6.6"/></g>
+<g class="up" data-i="26"><line x1="294.5" y1="162.5" x2="294.5" y2="200.0"/><rect x="291.3" y="178.6" width="6.6" height="6.6"/></g>
+<g class="dn" data-i="27"><line x1="305.1" y1="173.6" x2="305.1" y2="202.7"/><rect x="301.8" y="178.6" width="6.6" height="8.5"/></g>
+<g class="up" data-i="28"><line x1="315.7" y1="169.7" x2="315.7" y2="200.2"/><rect x="312.4" y="178.0" width="6.6" height="9.2"/></g>
+<g class="up" data-i="29"><line x1="326.3" y1="159.4" x2="326.3" y2="182.7"/><rect x="323.0" y="173.7" width="6.6" height="4.2"/></g>
+<g class="up" data-i="30"><line x1="336.9" y1="141.6" x2="336.9" y2="182.2"/><rect x="333.6" y="157.2" width="6.6" height="16.5"/></g>
+<g class="up" data-i="31"><line x1="347.5" y1="123.3" x2="347.5" y2="173.7"/><rect x="344.2" y="134.4" width="6.6" height="22.8"/></g>
+<g class="up" data-i="32"><line x1="358.1" y1="109.9" x2="358.1" y2="151.1"/><rect x="354.8" y="122.4" width="6.6" height="12.0"/></g>
+<g class="up" data-i="33"><line x1="368.6" y1="109.2" x2="368.6" y2="124.7"/><rect x="365.4" y="111.2" width="6.6" height="11.2"/></g>
+<g class="up" data-i="34"><line x1="379.2" y1="97.3" x2="379.2" y2="124.4"/><rect x="375.9" y="100.2" width="6.6" height="11.1"/></g>
+<g class="up" data-i="35"><line x1="389.8" y1="86.9" x2="389.8" y2="107.0"/><rect x="386.5" y="99.4" width="6.6" height="1.5"/></g>
+<g class="up" data-i="36"><line x1="400.4" y1="93.2" x2="400.4" y2="108.0"/><rect x="397.1" y="99.2" width="6.6" height="1.5"/></g>
+<g class="up" data-i="37"><line x1="411.0" y1="65.4" x2="411.0" y2="108.4"/><rect x="407.7" y="78.2" width="6.6" height="21.0"/></g>
+<g class="dn" data-i="38"><line x1="421.6" y1="68.6" x2="421.6" y2="84.8"/><rect x="418.3" y="78.2" width="6.6" height="3.3"/></g>
+<g class="up" data-i="39"><line x1="432.2" y1="63.8" x2="432.2" y2="95.9"/><rect x="428.9" y="69.9" width="6.6" height="11.6"/></g>
+<g class="up" data-i="40"><line x1="442.7" y1="50.0" x2="442.7" y2="85.7"/><rect x="439.5" y="66.2" width="6.6" height="3.7"/></g>
+<g class="dn" data-i="41"><line x1="453.3" y1="51.8" x2="453.3" y2="87.0"/><rect x="450.0" y="66.2" width="6.6" height="17.5"/></g>
+<g class="dn" data-i="42"><line x1="463.9" y1="66.4" x2="463.9" y2="91.3"/><rect x="460.6" y="83.7" width="6.6" height="1.5"/></g>
+<g class="dn" data-i="43"><line x1="474.5" y1="70.9" x2="474.5" y2="111.7"/><rect x="471.2" y="84.8" width="6.6" height="17.1"/></g>
+<g class="up" data-i="44"><line x1="485.1" y1="82.3" x2="485.1" y2="109.6"/><rect x="481.8" y="95.9" width="6.6" height="6.0"/></g></svg></div><div class="ch-m"><svg class="chs" viewBox="0 0 420 300" role="img" aria-label="Tap the point of control." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="300"/><g class="meta" data-x0="14.00" data-w="394.00" data-n="58" data-y0="22.00" data-h="252.00" data-lo="97.9550" data-hi="109.6186"></g>
+<rect class="vp" x="403.0" y="241.5" width="5.0" height="7.9"/>
+<rect class="vp" x="401.0" y="232.4" width="7.0" height="7.9"/>
+<rect class="vp" x="395.6" y="223.3" width="12.4" height="7.9"/>
+<rect class="vp" x="378.8" y="214.2" width="29.2" height="7.9"/>
+<rect class="vp" x="349.8" y="205.1" width="58.2" height="7.9"/>
+<rect class="vp" x="323.9" y="196.1" width="84.1" height="7.9"/>
+<rect class="vp-poc" x="313.4" y="187.0" width="94.6" height="7.9"/>
+<rect class="vp" x="318.0" y="177.9" width="90.0" height="7.9"/>
+<rect class="vp" x="337.3" y="168.8" width="70.7" height="7.9"/>
+<rect class="vp" x="366.1" y="159.7" width="41.9" height="7.9"/>
+<rect class="vp" x="388.7" y="150.6" width="19.3" height="7.9"/>
+<rect class="vp" x="397.4" y="141.5" width="10.6" height="7.9"/>
+<rect class="vp" x="397.8" y="132.4" width="10.2" height="7.9"/>
+<rect class="vp" x="396.1" y="123.3" width="11.9" height="7.9"/>
+<rect class="vp" x="391.3" y="114.2" width="16.7" height="7.9"/>
+<rect class="vp" x="383.6" y="105.1" width="24.4" height="7.9"/>
+<rect class="vp" x="379.7" y="96.1" width="28.3" height="7.9"/>
+<rect class="vp" x="378.1" y="87.0" width="29.9" height="7.9"/>
+<rect class="vp" x="376.5" y="77.9" width="31.5" height="7.9"/>
+<rect class="vp" x="380.1" y="68.8" width="27.9" height="7.9"/>
+<rect class="vp" x="389.0" y="59.7" width="19.0" height="7.9"/>
+<rect class="vp" x="397.1" y="50.6" width="10.9" height="7.9"/>
+<g class="up" data-i="0"><line x1="17.4" y1="219.7" x2="17.4" y2="250.0"/><rect x="15.3" y="229.8" width="4.2" height="10.4"/></g>
+<g class="up" data-i="1"><line x1="24.2" y1="202.5" x2="24.2" y2="237.7"/><rect x="22.1" y="208.8" width="4.2" height="21.0"/></g>
+<g class="up" data-i="2"><line x1="31.0" y1="186.7" x2="31.0" y2="219.1"/><rect x="28.9" y="202.4" width="4.2" height="6.4"/></g>
+<g class="dn" data-i="3"><line x1="37.8" y1="194.9" x2="37.8" y2="216.6"/><rect x="35.7" y="202.4" width="4.2" height="4.5"/></g>
+<g class="up" data-i="4"><line x1="44.6" y1="181.0" x2="44.6" y2="221.0"/><rect x="42.5" y="194.6" width="4.2" height="12.3"/></g>
+<g class="up" data-i="5"><line x1="51.4" y1="174.3" x2="51.4" y2="201.7"/><rect x="49.3" y="178.0" width="4.2" height="16.6"/></g>
+<g class="dn" data-i="6"><line x1="58.2" y1="168.8" x2="58.2" y2="191.7"/><rect x="56.0" y="178.0" width="4.2" height="2.3"/></g>
+<g class="dn" data-i="7"><line x1="64.9" y1="163.4" x2="64.9" y2="185.3"/><rect x="62.8" y="180.3" width="4.2" height="2.0"/></g>
+<g class="dn" data-i="8"><line x1="71.7" y1="165.6" x2="71.7" y2="209.6"/><rect x="69.6" y="182.2" width="4.2" height="14.7"/></g>
+<g class="up" data-i="9"><line x1="78.5" y1="178.4" x2="78.5" y2="207.3"/><rect x="76.4" y="186.6" width="4.2" height="10.3"/></g>
+<g class="dn" data-i="10"><line x1="85.3" y1="182.7" x2="85.3" y2="208.1"/><rect x="83.2" y="186.6" width="4.2" height="13.0"/></g>
+<g class="up" data-i="11"><line x1="92.1" y1="189.0" x2="92.1" y2="211.3"/><rect x="90.0" y="198.2" width="4.2" height="1.5"/></g>
+<g class="up" data-i="12"><line x1="98.9" y1="184.1" x2="98.9" y2="208.8"/><rect x="96.8" y="196.4" width="4.2" height="1.8"/></g>
+<g class="up" data-i="13"><line x1="105.7" y1="187.2" x2="105.7" y2="204.1"/><rect x="103.6" y="192.8" width="4.2" height="3.5"/></g>
+<g class="up" data-i="14"><line x1="112.5" y1="180.3" x2="112.5" y2="205.9"/><rect x="110.4" y="191.6" width="4.2" height="1.5"/></g>
+<g class="up" data-i="15"><line x1="119.3" y1="160.5" x2="119.3" y2="197.4"/><rect x="117.2" y="175.5" width="4.2" height="16.1"/></g>
+<g class="up" data-i="16"><line x1="126.1" y1="169.3" x2="126.1" y2="189.9"/><rect x="124.0" y="173.6" width="4.2" height="1.9"/></g>
+<g class="up" data-i="17"><line x1="132.9" y1="160.5" x2="132.9" y2="178.0"/><rect x="130.8" y="166.2" width="4.2" height="7.5"/></g>
+<g class="dn" data-i="18"><line x1="139.7" y1="159.4" x2="139.7" y2="206.6"/><rect x="137.6" y="166.2" width="4.2" height="24.2"/></g>
+<g class="up" data-i="19"><line x1="146.5" y1="165.9" x2="146.5" y2="198.1"/><rect x="144.4" y="179.2" width="4.2" height="11.1"/></g>
+<g class="dn" data-i="20"><line x1="153.3" y1="168.4" x2="153.3" y2="205.4"/><rect x="151.2" y="179.2" width="4.2" height="14.1"/></g>
+<g class="dn" data-i="21"><line x1="160.1" y1="176.2" x2="160.1" y2="215.7"/><rect x="157.9" y="193.3" width="4.2" height="6.3"/></g>
+<g class="up" data-i="22"><line x1="166.8" y1="184.7" x2="166.8" y2="201.9"/><rect x="164.7" y="195.2" width="4.2" height="4.4"/></g>
+<g class="dn" data-i="23"><line x1="173.6" y1="181.6" x2="173.6" y2="215.7"/><rect x="171.5" y="195.2" width="4.2" height="8.1"/></g>
+<g class="up" data-i="24"><line x1="180.4" y1="185.3" x2="180.4" y2="209.3"/><rect x="178.3" y="191.9" width="4.2" height="11.4"/></g>
+<g class="up" data-i="25"><line x1="187.2" y1="173.8" x2="187.2" y2="205.0"/><rect x="185.1" y="185.3" width="4.2" height="6.6"/></g>
+<g class="up" data-i="26"><line x1="194.0" y1="162.5" x2="194.0" y2="200.0"/><rect x="191.9" y="178.6" width="4.2" height="6.6"/></g>
+<g class="dn" data-i="27"><line x1="200.8" y1="173.6" x2="200.8" y2="202.7"/><rect x="198.7" y="178.6" width="4.2" height="8.5"/></g>
+<g class="up" data-i="28"><line x1="207.6" y1="169.7" x2="207.6" y2="200.2"/><rect x="205.5" y="178.0" width="4.2" height="9.2"/></g>
+<g class="up" data-i="29"><line x1="214.4" y1="159.4" x2="214.4" y2="182.7"/><rect x="212.3" y="173.7" width="4.2" height="4.2"/></g>
+<g class="up" data-i="30"><line x1="221.2" y1="141.6" x2="221.2" y2="182.2"/><rect x="219.1" y="157.2" width="4.2" height="16.5"/></g>
+<g class="up" data-i="31"><line x1="228.0" y1="123.3" x2="228.0" y2="173.7"/><rect x="225.9" y="134.4" width="4.2" height="22.8"/></g>
+<g class="up" data-i="32"><line x1="234.8" y1="109.9" x2="234.8" y2="151.1"/><rect x="232.7" y="122.4" width="4.2" height="12.0"/></g>
+<g class="up" data-i="33"><line x1="241.6" y1="109.2" x2="241.6" y2="124.7"/><rect x="239.5" y="111.2" width="4.2" height="11.2"/></g>
+<g class="up" data-i="34"><line x1="248.4" y1="97.3" x2="248.4" y2="124.4"/><rect x="246.3" y="100.2" width="4.2" height="11.1"/></g>
+<g class="up" data-i="35"><line x1="255.2" y1="86.9" x2="255.2" y2="107.0"/><rect x="253.0" y="99.4" width="4.2" height="1.5"/></g>
+<g class="up" data-i="36"><line x1="261.9" y1="93.2" x2="261.9" y2="108.0"/><rect x="259.8" y="99.2" width="4.2" height="1.5"/></g>
+<g class="up" data-i="37"><line x1="268.7" y1="65.4" x2="268.7" y2="108.4"/><rect x="266.6" y="78.2" width="4.2" height="21.0"/></g>
+<g class="dn" data-i="38"><line x1="275.5" y1="68.6" x2="275.5" y2="84.8"/><rect x="273.4" y="78.2" width="4.2" height="3.3"/></g>
+<g class="up" data-i="39"><line x1="282.3" y1="63.8" x2="282.3" y2="95.9"/><rect x="280.2" y="69.9" width="4.2" height="11.6"/></g>
+<g class="up" data-i="40"><line x1="289.1" y1="50.0" x2="289.1" y2="85.7"/><rect x="287.0" y="66.2" width="4.2" height="3.7"/></g>
+<g class="dn" data-i="41"><line x1="295.9" y1="51.8" x2="295.9" y2="87.0"/><rect x="293.8" y="66.2" width="4.2" height="17.5"/></g>
+<g class="dn" data-i="42"><line x1="302.7" y1="66.4" x2="302.7" y2="91.3"/><rect x="300.6" y="83.7" width="4.2" height="1.5"/></g>
+<g class="dn" data-i="43"><line x1="309.5" y1="70.9" x2="309.5" y2="111.7"/><rect x="307.4" y="84.8" width="4.2" height="17.1"/></g>
+<g class="up" data-i="44"><line x1="316.3" y1="82.3" x2="316.3" y2="109.6"/><rect x="314.2" y="95.9" width="4.2" height="6.0"/></g></svg></div></figure>
+      <p class="dr-f" role="status"></p>
+      <div class="dr-ex" hidden><p>The longest bar is the price where the most was traded. That&#x27;s the point of control.</p></div>
+      <div class="dr-hint" hidden>Look for the longest bar on the right, then tap at that height.</div>
+      <button type="button" class="dr-show" hidden>Show me the answer</button>
+    </section><section class="l-sec l-num" id="where-to-get-it"><h2><span class="l-no" aria-hidden="true">3</span>Where to get it</h2><p>On most platforms it&#x27;s an indicator called volume profile. Some charge extra for it, so check before you pay for anything.</p><p><mark class="mk-l">It works best where all the trading goes through one exchange, like futures.</mark> In forex there&#x27;s no single exchange, so your profile only shows your broker&#x27;s or your platform&#x27;s share.</p></section>
+        <section class="l-sec" id="step-by-step"><h2>Step by step</h2><ol class="l-steps"><li>Add a volume profile for yesterday.</li><li>Find the longest bar. That&#x27;s the point of control.</li><li>Draw a line there on today&#x27;s chart.</li><li>Watch how price behaves when it gets back to it.</li></ol></section>
+        
+        <div class="l-box warn"><p class="l-h">Watch out</p><p>Treating the point of control as a buy or sell signal. It&#x27;s a busy price, not a direction.</p></div>
+        <section class="l-sec l-kw" id="key-words"><h2>Key words</h2><p class="l-kw-h">Say what each one means in your head, then tap to check.</p><div class="l-cards"><details class="fc"><summary>Volume profile</summary><p>How much was traded at each price, drawn as bars from the side.</p></details><details class="fc"><summary>Point of control (POC)</summary><p>The price where the most was traded.</p></details></div></section>
+        <div class="l-recap"><p class="l-h">Remember</p><ul><li>Normal volume shows when. Volume profile shows where.</li><li>The point of control is the busiest price.</li><li>Quiet days often return to it. Trend days often don&#x27;t.</li></ul></div>
+        <div class="l-more"><a class="l-try" href="/replay">Look for the busy prices in the replay simulator →</a><a class="lv-pdf l-pdf" href="/pdf/bxtrades-level-14-volume-profile.pdf" download data-goatcounter-click="pdf-level-14"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download Level 14 as a PDF<small>305 KB · read offline or print</small></a></div>
+    
+    <section class="qz" aria-labelledby="qz-h">
+      <h2 id="qz-h">Quick check</h2>
+      <p class="muted">Get all three right and the lesson is ticked off.</p>
+      <ol class="qz-list"><li class="qz-q" data-c="0"><p class="qz-t">1. What does volume profile show that normal volume doesn&#x27;t?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">Which prices were busy</button><button type="button" class="qz-o" data-i="1">Which hours were busy</button><button type="button" class="qz-o" data-i="2">Who was trading</button></div><p class="qz-f" role="status"></p></li><li class="qz-q" data-c="2"><p class="qz-t">2. What is the point of control?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">The highest price of the day</button><button type="button" class="qz-o" data-i="1">The price in the exact middle</button><button type="button" class="qz-o" data-i="2">The price with the most trading</button></div><p class="qz-f" role="status"></p></li><li class="qz-q" data-c="1"><p class="qz-t">3. Where does volume profile work best?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">It&#x27;s the same everywhere</button><button type="button" class="qz-o" data-i="1">Futures, because it all goes through one exchange</button><button type="button" class="qz-o" data-i="2">Forex, because there&#x27;s no exchange</button></div><p class="qz-f" role="status"></p></li></ol>
+      <p class="qz-done" role="status" hidden>✓ Lesson done. Nice one.</p>
+      <button type="button" class="qz-again" hidden>Try again</button>
+    </section>
+    <nav class="l-nav" aria-label="Lessons"><a class="l-prev" href="/learn/market-breadth">← <span>Market breadth: is everyone joining in?</span></a><a class="l-next btn primary" href="/learn/value-area"><span class="l-next-k">Up next · Lesson 70</span><b>The value area</b><svg class="lt-g" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><rect class="g-up" x="30" y="4" width="10" height="5" rx="1"/><rect class="g-up" x="22" y="11" width="24" height="5" rx="1"/><rect class="g-up" x="10" y="18" width="50" height="5" rx="1"/><rect class="g-up" x="18" y="25" width="32" height="5" rx="1"/><rect class="g-up" x="27" y="32" width="16" height="5" rx="1"/></svg><span class="l-next-go" aria-hidden="true">→</span></a></nav>
+    <div class="l-after">
+    <div class="hp" data-hp="volume-profile"><b>Was this lesson helpful?</b><div class="hp-btns"><button type="button" data-hp-v="yes" aria-pressed="false">👍 Yes</button><button type="button" data-hp-v="no" aria-pressed="false">👎 Not really</button></div><p class="hp-msg" role="status"></p></div>
+    <section class="ask" aria-labelledby="ask-h">
+      <h2 id="ask-h">Stuck on something?</h2>
+      <p>Ask in <b>❓ questions</b> on my free Discord. No question is too basic. Someone in the server, often me, will help.</p>
+      <div class="ask-go">
+        <a class="btn primary" href="https://discord.com/channels/1565385965348847718/1565393456099229776" target="_blank" rel="noopener" data-ask="Lesson 69: Volume profile" data-goatcounter-click="ask-volume-profile">Ask about this lesson ↗</a>
+        <a class="ask-join" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener" data-goatcounter-click="ask-join-volume-profile">Not in the server yet? Join free first</a>
+      </div>
+      <p class="ask-tip small">Tip: we copy "<span>Lesson 69: Volume profile</span>" for you, so you can paste it as your post title. Pick the <b>Beginner</b> tag.</p>
+    </section>
+    <div data-nl="lesson"></div>
+    </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-ft">
+    <nav class="ft-dir" aria-label="Site map">
+      <div><h2>Plan a trade</h2><ul>
+        <li><a href="/plan">Trading plan builder</a></li><li><a href="/risk">Risk calculator</a></li><li><a href="/today">Today</a></li><li><a href="/calendar">News calendar</a></li><li><a href="/sessions">Session clock</a></li></ul></div>
+      <div><h2>Practise and review</h2><ul>
+        <li><a href="/replay">Replay simulator</a></li><li><a href="/backtester">Strategy backtester</a></li><li><a href="/bullrun">Bull Run</a></li><li><a href="/playground">Playgrounds</a></li><li><a href="/journal">Trade journal</a></li><li><a href="/templates">Free templates</a></li><li><a href="/backtests">Backtests</a></li></ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="/learn/">Free course</a></li><li><a href="/progress">My progress</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/cheatsheet">Cheat sheets</a></li><li><a href="/videos">Videos</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
+      <div><h2>Prop firms and more</h2><ul>
+        <li><a href="/prop-firms">Prop firm comparison</a></li><li><a href="/tracker">Eval tracker</a></li><li><a href="/prop-calculator">Prop calculator</a></li><li><a href="/simulator">Pass simulator</a></li><li><a href="/#deal">TradersScale 40% off</a></li>
+        <li><a href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">Discord</a></li><li><a href="https://www.tiktok.com/@bxtrades_" target="_blank" rel="noopener">TikTok</a></li><li><a href="/about">About BX</a></li><li><a href="/vote">Vote on what's next</a></li><li><a href="/media">Media kit</a></li></ul></div>
+    </nav>
+    <div class="ft-foot">
+      <p><strong>Not a broker.</strong> BXTrades is my personal education site. I'm not a broker or investment firm, I never manage anyone's money, and I'll never DM you asking you to invest.</p>
+      <p><strong>Disclaimer:</strong> Everything here is for education and entertainment, not financial advice. I'm not a financial adviser. Results shown are from a paper (simulated) account or backtests. Trading carries a high risk of loss and isn't suitable for everyone. Past performance doesn't guarantee future results.</p>
+      <p>Brand deals or questions: <a href="mailto:bxtrades1@gmail.com">bxtrades1@gmail.com</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+      <p class="mono">© <span id="year">2026</span> BXTrades · <span id="updated"></span></p>
+    </div>
+  </footer>
+
+  <script src="/script.js?v=37"></script>
+  <script src="/learn.js?v=18"></script><script src="/course-fx.js?v=5"></script><script src="/chart-play.js?v=2"></script><script src="/nl.js?v=5" defer></script>
+</body>
+</html>

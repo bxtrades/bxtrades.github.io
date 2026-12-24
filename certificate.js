@@ -7,8 +7,13 @@
   function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   var tests = get("bxt-tests-v1", {});
   // "Build and test your own strategy" joined on 24 Dec 2026. Anyone who had passed the other sixteen keeps theirs too.
-  var rest = C.levels.filter(function (l) { return l.id !== "build-a-strategy"; });
-  if (!(tests["build-a-strategy"] >= 80) && rest.every(function (l) { return tests[l.id] >= 80; })) C.levels = rest;
+  // Three levels were added on 24 Dec 2026 too. If you'd passed everything else before they existed, you keep your certificate.
+  [["big-picture", "volume-profile", "advanced-smart-money"], ["build-a-strategy", "big-picture", "volume-profile", "advanced-smart-money"]].some(function (late) {
+    var rest = C.levels.filter(function (l) { return late.indexOf(l.id) < 0; });
+    var all = C.levels.every(function (l) { return tests[l.id] >= 80; });
+    if (all || !rest.every(function (l) { return tests[l.id] >= 80; })) return all;
+    C.levels = rest; return true;
+  });
   // The course grew from 9 to 12 to 16 levels in Dec 2026. Anyone who had already passed the original nine keeps their certificate.
   var FIRST9 = ["foundations", "price-action", "chart-patterns", "indicators", "news-and-economy", "markets", "risk", "psychology", "putting-it-together"];
   if (FIRST9.every(function (id) { return tests[id] >= 80; }) && !C.levels.every(function (l) { return tests[l.id] >= 80; }))

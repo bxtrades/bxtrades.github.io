@@ -202,7 +202,7 @@ def level_doc(lv, lnum, start):
 async def main():
     async with async_playwright() as p:
         exe = "/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None
-        b = await p.chromium.launch(executable_path=exe, args=["--no-sandbox"]) if exe else await p.chromium.launch()
+        b = await p.chromium.launch(executable_path=exe, args=["--no-sandbox"]) if exe else await p.chromium.launch(executable_path=os.environ.get("BX_CHROME"))
         pg = await b.new_page()
         start = 1
         keep = set()
