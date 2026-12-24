@@ -373,7 +373,12 @@
      "try": [
       "/learn/how-a-trade-makes-money",
       "See how a trade makes money"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/what-is-trading.mp4",
+      "poster": "/clips/what-is-trading.jpg",
+      "len": "0:54"
+     }
     },
     {
      "id": "how-a-trade-makes-money",
@@ -576,7 +581,12 @@
      "try": [
       "/learn/what-you-can-trade",
       "See what you can trade"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/how-a-trade-makes-money.mp4",
+      "poster": "/clips/how-a-trade-makes-money.jpg",
+      "len": "0:50"
+     }
     },
     {
      "id": "what-you-can-trade",
@@ -743,6 +753,11 @@
       "answer": 2,
       "hint": "Which market never closes?",
       "explain": "Crypto trades 24 hours a day, 7 days a week. Stocks, forex and most futures are closed at the weekend."
+     },
+     "clip": {
+      "src": "/clips/what-you-can-trade.mp4",
+      "poster": "/clips/what-you-can-trade.jpg",
+      "len": "0:47"
      }
     },
     {
@@ -954,6 +969,11 @@
       "answer": 0,
       "hint": "What did you decide before you got in?",
       "explain": "It was planned as a day trade, so it ends today. Keeping it overnight means a new trade you never planned."
+     },
+     "clip": {
+      "src": "/clips/trading-styles.mp4",
+      "poster": "/clips/trading-styles.jpg",
+      "len": "0:52"
      }
     },
     {
@@ -1102,7 +1122,12 @@
      "try": [
       "/learn/what-you-need-to-start",
       "See what you need to get started"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/what-to-expect.mp4",
+      "poster": "/clips/what-to-expect.jpg",
+      "len": "0:45"
+     }
     },
     {
      "id": "what-you-need-to-start",
@@ -1225,7 +1250,12 @@
      "try": [
       "/journal",
       "Open the free trading journal"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/what-you-need-to-start.mp4",
+      "poster": "/clips/what-you-need-to-start.jpg",
+      "len": "0:48"
+     }
     },
     {
      "id": "trading-words",
@@ -1480,7 +1510,12 @@
      "try": [
       "/glossary",
       "Look up any word in the glossary"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/trading-words.mp4",
+      "poster": "/clips/trading-words.jpg",
+      "len": "0:49"
+     }
     }
    ]
   },

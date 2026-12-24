@@ -1,0 +1,9 @@
+const BU=cand([[0,1],[.3,2.6],[.45,2.1],[1,6]],16,22,.3),BE=cand([[0,6],[.3,4.4],[.45,5],[1,1]],16,27,.3),TR=cand([[0,103],[.28,99.4],[.4,100],[.62,103.4],[.72,102.2],[1,106]],24,33,.35);
+const trade=(a,t1,t2,t3,n)=>card(140,T>s(8)-.2?330:180,1640,T>s(8)-.2?530:660,a,(w,h)=>{const Y=yf(60,h-120,97.2,107.2),x=70,W=1130;candles(TR,x,W,Y,cl((T-a-.3)/2));lvl(x,W,Y,100,n?'100':'Entry',INK,t1);lvl(x,W,Y,98,n?'98':'Stop',RE,t2);lvl(x,W,Y,106,n?'106':'Target',GR,t3);if(!n){}});
+function scenes(){
+sc(.25,s(2)-.25,()=>{ser('Trading words',960,300,160,s(0)+.1);sub('in plain English',960,430,76,s(1)+.4);['Long','Filled','Bearish','Stop','Bullish','Target','Flat'].forEach((t,i)=>pill(t,300+i*220,[620,740,640,760,620,740,640][i],s(0)+.7+i*.16,[INK,INK,RE,RE,GR,GR,INK][i],{z:50}))});
+sc(s(2)-.2,s(5)-.25,()=>{const c=(x,a,t,d,cs,col,b)=>card(x,150,790,700,a,(w,h)=>{ser(t,60,120,112,a+.2,{al:'left',c:col});candles(cs,60,w-120,yf(230,270,.4,6.8),cl((T-a-.4)/1.8));hair(60,540,w-120);sub(d,60,615,58,b,{al:'left',c:INK})});c(140,s(2)-.1,'Bullish','Thinks it\'ll go up',BU,GR,s(2)+1.5);c(990,s(3)-.1,'Bearish','Thinks it\'ll go down',BE,RE,s(3)+1.2)});
+sc(s(5)-.2,s(8)-.25,()=>trade(s(5)-.15,s(5)+.3,s(6)+.2,s(7)+.3));
+sc(s(8)-.2,s(12)-.25,()=>{const W=[['Long from 100.',INK,s(9)],['Stop at 98.',RE,s(9)+1.5],['Target 106.',GR,s(9)+2.9]];let x=250;W.forEach(([t,c,a],i)=>{ser(t,[425,985,1455][i],200,78,a,{c})});A(p(s(8)+.2)*(1-p(s(9)-.1,.4)),()=>tx('Can you read this?',960,200,96,{f:'Ser'}));trade(s(9)+.1,s(10)+.5,s(11)+.6,s(11)+2.6,1)});
+sc(s(12)-.2,e(L)+.6,()=>{ser('Watch out for',960,180,120,s(12)+.2);['Guaranteed','Can\'t lose','100% win rate'].forEach((t,i)=>card(140+i*560,330,520,230,[s(13)+1,s(13)+2,s(13)+2.7][i],(w,h)=>tx(t,w/2,h/2,64,{f:'Ser',c:RE})));ser('Not trading words. Sales words.',960,700,92,s(14)+.6)});
+END('Can\'t explain it?','Don\'t trade it.')}
