@@ -490,3 +490,12 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - Order: headline, one short line, the free course (big card, the only yellow button), cheat sheets and Bull Run (two small cards), Discord count, last-session recap strip (`#ah-recap`, from data/recap.json).
 - The 3D monitor was removed: it repeated the menu, pushed "Start here" down and showed a made-up price. `desk-hero.js`, `desk-hero.css` and the still pictures are kept in the repo but nothing loads them.
 - The faint candles fade out behind the words on computers and are off on phones.
+
+## Trade review on /replay (24 Dec 2026)
+- After a replay trade closes, a card scores **how it was taken**, never whether it won. Rules and points are in `engine/review.js` (stop 30, size 20, room for the stop 15, reward 15, timing 10, patience 10). One real mistake caps the score at 70. Tests: `node --test engine/test/*.test.js`.
+- It only reads candles already on screen, so it can't give away what comes next. Keep that.
+- "Try this trade again" uses `rewindToEntry()` in the engine. Second tries never go to the journal, because the visitor has seen the future. Trades undone by a retry can still be saved.
+- The page part is `replay-review.js` and `replay-review.css`. GoatCounter: `replay-review` (first review of a visit), `replay-review-open`, `replay-retry`.
+
+## Question on the bio page (24 Dec 2026)
+- `links-q.js` on /links: one made-up chart, three stops, then the reason and a lesson. GoatCounter: `links-q-a`, `-b`, `-c` and `links-q-lesson`. Compare `links-website` plus `links-q-lesson` with the week before (12 taps from 343 visits), and make sure `links-discord` (296) hasn't dropped.

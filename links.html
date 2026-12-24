@@ -27,12 +27,12 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css?v=42">
   <style>
-    .lk { max-width: 480px; margin: 0 auto; padding: 2.2rem 16px 3rem; text-align: center; }
-    .lk-logo { width: 84px; height: 84px; border: 1px solid var(--soft-line, rgba(29,28,26,.14)); box-shadow: var(--shadow); margin: 0 auto 1rem; display: block; border-radius: var(--radius, 12px)}
+    .lk { max-width: 480px; margin: 0 auto; padding: 1.3rem 16px 3rem; text-align: center; }
+    .lk-logo { width: 68px; height: 68px; border: 1px solid var(--soft-line, rgba(29,28,26,.14)); box-shadow: var(--shadow); margin: 0 auto .7rem; display: block; border-radius: var(--radius, 12px)}
     .lk h1 { font-family: var(--serif); font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
     .lk h1 span { font-weight: 400; color: var(--muted); }
-    .lk .tagline { color: var(--body-ink); margin: .5rem 0 .3rem; }
-    .lk .dc-count { justify-content: center; margin-bottom: 1.4rem; }
+    .lk .tagline { color: var(--body-ink); margin: .35rem 0 .2rem; }
+    .lk .dc-count { justify-content: center; margin-bottom: 1rem; }
     .lk-list { display: flex; flex-direction: column; gap: 1.15rem; text-align: left; }
     .lk-card { display: flex; align-items: center; gap: .6rem; width: 100%; box-sizing: border-box; text-align: left; text-decoration: none; cursor: pointer; font: inherit; color: var(--ink);
       background: color-mix(in srgb, var(--c) 18%, var(--card)); transition: transform .18s; }
@@ -48,6 +48,26 @@
     .lk-card i { display: inline-block; margin-top: .8rem; padding: .6rem 1rem; border-radius: 12px; font: 600 1rem var(--sans); background: var(--hi); color: var(--on-hi); }
     .lk-txt { flex: 1; min-width: 0; }
     .lk-txt b, .lk-txt small { display: block; }
+    /* Try-it question (links-q.js) */
+    .lq { --c: #e3b02e; text-align: left; margin: 0 0 1.3rem; padding: 1rem 1rem 1.05rem; background: var(--card); border: 2px solid var(--ink); border-radius: var(--ink-r); box-shadow: 5px 6px 0 color-mix(in srgb, var(--c) 38%, var(--paper)); }
+    .lq h2 { font: 600 1.25rem/1.25 var(--serif); margin: 0; max-width: none; }
+    .lq-s { margin: .15rem 0 .4rem; font-size: .88rem; max-width: none; text-wrap: wrap; color: var(--body-ink); }
+    .lq-c { aspect-ratio: 360 / 172; }
+    .lq svg { display: block; width: 100%; height: auto; }
+    .lq .cu { stroke: var(--green); fill: var(--green); } .lq .cd { stroke: var(--red); fill: var(--red); }
+    .lq .new { animation: lqin .18s ease-out; } @keyframes lqin { from { opacity: 0; } }
+    .lq .ln { stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 5 4; } .lq .buy { stroke-dasharray: none; stroke-width: 1.6; }
+    .lq .dim { opacity: .28; } .lq .pick { stroke-width: 2.6; }
+    .lq text { font: 600 12.5px var(--sans); fill: var(--ink); } .lq .tag circle { fill: var(--card); stroke: var(--ink); stroke-width: 1.5; } .lq .tag text { text-anchor: middle; }
+    .lq .hit text { fill: var(--red); }
+    .lq-o { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-top: .6rem; }
+    .lq-o button { min-height: 52px; padding: .3rem .2rem; font: 500 .9rem/1.2 var(--sans); color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink); border-radius: 12px; cursor: pointer; }
+    .lq-o b { display: block; font-size: 1.05rem; }
+    .lq-o button:disabled { cursor: default; opacity: .5; } .lq-o button.on { opacity: 1; box-shadow: inset 0 0 0 1.5px var(--ink); }
+    .lq-o button.right { opacity: 1; color: var(--ink); background: color-mix(in srgb, var(--green) 20%, var(--card)); border-color: var(--green); }
+    .lq :is(button, a):focus-visible { outline: 3px solid var(--hi); outline-offset: 2px; }
+    .lq-r:empty { display: none; } .lq-r { margin-top: .8rem; } .lq-r p { margin: 0 0 .75rem; line-height: 1.5; font-size: .98rem; color: var(--body-ink); } .lq-r p b { color: var(--ink); }
+    .lq-go { display: block; text-align: center; padding: .75rem 1rem; border-radius: 12px; font: 600 1.02rem var(--sans); text-decoration: none; background: var(--hi); color: var(--on-hi); }
     .lk-foot { margin-top: 2rem; font-size: .78rem; color: var(--muted); }
     .lk-foot a { color: var(--muted); }
     .lk-theme { position: absolute; top: 14px; right: 14px; }
@@ -78,6 +98,18 @@
     <h1>BXTrades <span>by Boris</span></h1>
     <p class="tagline">19 year old futures trader. Trading made simple.</p>
     <p class="dc-count" id="dc-count" hidden><span><b id="dc-members">–</b> in the Discord</span><span class="dc-online"><b id="dc-online">–</b> online now</span></p>
+
+    <section class="lq" id="lq" aria-labelledby="lq-t">
+      <h2 id="lq-t">Where does your stop loss go?</h2>
+      <p class="lq-s">You just bought. Tap where you'd bail out.</p>
+      <div class="lq-c" id="lq-c"></div>
+      <div class="lq-o" id="lq-o" role="group" aria-label="Pick a stop">
+        <button type="button" data-k="a"><b>A</b> Just below</button>
+        <button type="button" data-k="b"><b>B</b> Under lows</button>
+        <button type="button" data-k="c"><b>C</b> Far away</button>
+      </div>
+      <div class="lq-r" id="lq-r" role="status"></div>
+    </section>
 
     <div class="lk-list">
       <a class="lk-card big" style="--c:#3f8f63" href="/learn/" data-goatcounter-click="links-website" data-goatcounter-title="Links: Website">
@@ -143,6 +175,7 @@
     })();
   </script>
 <script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});</script>
+<script src="/links-q.js?v=1" defer></script>
 <script src="/nl.js?v=5" defer></script>
 </body>
 </html>

@@ -1,0 +1,48 @@
+/* Trade review on /replay (24 Dec 2026). One ink card, because it's the answer; the checks under it stay plain. */
+html body .wrap:has(#cv) #trBox{--c:#6d9b7c;margin:1.2rem 0 0;padding:1.3rem 1.4rem 1.1rem;color:var(--ink);background:color-mix(in srgb,var(--c) 13%,var(--card));border:2px solid var(--ink);border-radius:var(--ink-r);box-shadow:5px 6px 0 color-mix(in srgb,var(--c) 38%,var(--paper));scroll-margin-top:calc(var(--tb,60px) + 14px)}
+#trBox[hidden],#trChip[hidden],#trTabs[hidden]{display:none!important}
+#trBox+.panel{margin-top:1.4rem}
+.tr-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .9rem;margin:0 0 .9rem}
+.tr-h h2{font:600 1.35rem/1.2 var(--serif);margin:0}
+.tr-h span{font-size:.92rem;color:var(--body-ink);font-variant-numeric:tabular-nums}
+.tr-tabs{display:flex;gap:.5rem;overflow-x:auto;margin:0 0 1rem;padding:3px;scrollbar-width:none}
+.tr-tabs button{flex:none;display:flex;gap:.5rem;align-items:baseline;min-height:42px;padding:.45rem .85rem;font:500 .92rem var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--soft-line-strong,rgba(29,28,26,.28));border-radius:12px;cursor:pointer}
+.tr-tabs button b{font-weight:700;font-variant-numeric:tabular-nums}
+.tr-tabs button[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tr-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem;align-items:center}
+.tr-l{display:flex;gap:1.1rem;align-items:center}
+.tr-l .px-art{flex:none;width:122px}
+.tr-l h3{font:600 1.5rem/1.15 var(--serif);margin:0 0 .35rem}
+.tr-l p{margin:0 0 .4rem;font-size:.98rem;line-height:1.45;color:var(--body-ink)}
+.tr-l .tr-res{color:var(--ink);font-variant-numeric:tabular-nums;margin:0}
+.tr-try{font-weight:600;margin:.4rem 0 0!important}
+.tr-pic{display:block;width:100%;height:auto;background:var(--card);border:1px solid var(--soft-line,rgba(29,28,26,.14));border-radius:12px}
+.tr-pic .cu{stroke:var(--green);fill:var(--green)}.tr-pic .cd{stroke:var(--red);fill:var(--red)}
+.tr-pic .z-r{fill:var(--red);opacity:.13}.tr-pic .z-g{fill:var(--green);opacity:.15}
+.tr-pic .ln{fill:none;stroke-width:1.3;stroke-dasharray:4 3;stroke:var(--ink)}.tr-pic .ln.l-s{stroke:var(--red)}.tr-pic .ln.l-t{stroke:var(--green)}
+.tr-pic text{font:600 12px var(--sans);fill:var(--ink)}.tr-pic text.l-s{fill:var(--red)}.tr-pic text.l-t{fill:var(--green)}
+.tr-pic .pt{fill:var(--card);stroke:var(--ink);stroke-width:2}.tr-pic .pt.out{fill:var(--ink)}
+.tr-act{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;margin:1.2rem 0 0}
+.tr-go{font:600 1rem var(--sans);min-height:46px;padding:.6rem 1.2rem;border:0;border-radius:12px;background:var(--hi);color:var(--on-hi);cursor:pointer}
+.tr-go.quiet{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--soft-line-strong,rgba(29,28,26,.28))}
+.tr-go:disabled{opacity:.55;cursor:default}
+.tr-act a{color:var(--ink);font-weight:600;text-underline-offset:3px;padding:.5rem 0}
+.tr-note{margin:.5rem 0 0;font-size:.88rem;color:var(--muted)}
+#trBox .tr-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem;margin:1.1rem 0 0;padding:0;list-style:none}
+#trBox .tr-checks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:.8rem;padding:.8rem 0;margin:0;border-top:1px solid var(--soft-line,rgba(29,28,26,.14))}
+#trBox .tr-checks .px-pen{width:22px;height:22px;margin-top:.1rem}
+#trBox .tr-checks b{display:block;font-size:1rem}
+#trBox .tr-checks p{font-size:.92rem;line-height:1.45;margin:.1rem 0 0;color:var(--body-ink)}
+.tr-mid{font:700 1.7rem/1 var(--sans);color:#b8701a}
+.tr-foot{margin:.7rem 0 0;font-size:.85rem;color:var(--muted)}
+.tr-chip{display:flex;width:100%;justify-content:space-between;align-items:center;gap:.6rem;min-height:44px;margin:0 0 .5rem;padding:.5rem .8rem;font:500 .92rem/1.3 var(--sans);text-align:left;color:var(--ink);background:color-mix(in srgb,#6d9b7c 13%,var(--card));border:1.5px solid var(--ink);border-radius:12px;cursor:pointer}
+.tr-chip i{font-style:normal;font-weight:600;white-space:nowrap}
+#trBox :is(button,a):focus-visible,.tr-chip:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+:root[data-theme="dark"] .tr-mid{color:#e9a558}
+@media(max-width:1250px){.tr-top{grid-template-columns:minmax(0,1fr)}.tr-pic{max-width:560px}}
+@media(max-width:760px){
+  html body .wrap:has(#cv) #trBox{padding:1.1rem 1rem .9rem}
+  #trBox .tr-checks{grid-template-columns:minmax(0,1fr)}
+  .tr-l{align-items:flex-start;gap:.8rem}.tr-l .px-art{width:92px}.tr-l h3{font-size:1.3rem}
+  .tr-go{width:100%}
+}

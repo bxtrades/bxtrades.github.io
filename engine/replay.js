@@ -348,7 +348,7 @@
     this.fees = { commission: 0, spread: 0, financing: 0 };
     this.maxDrawdown = 0;
     this._peakEq = this.balance; this._marginCalled = false;
-    this._id = 0; this._buf = null; this._listeners = {}; this._history = [];
+    this._id = 0; this._buf = null; this._listeners = {}; this._history = []; this._entries = [];
     this.rules = pr ? new PropRules(pr, this) : null;
   }
   var S = Session.prototype;
@@ -474,6 +474,7 @@
       var order = { id: ++self._id, side: o.side, dir: dir, type: type, size: size, price: price, sl: sl, tp: tp,
                     reduceOnly: !!o.reduceOnly, time: self.time, status: "working" };
       if (type === "market") {
+        self._entries.push({ log: self.log.length, i: self.i, snap: self._snapshot() });      // so this moment can be tried again
         var f = self._fill({ dir: dir, size: size, sl: sl, tp: tp, reduceOnly: order.reduceOnly, reason: "market", orderId: order.id },
                            self._side(dir) + dir * self._slip);
         if (f.rejected && !f.closed) { order.status = "rejected"; res = { ok: false, error: f.rejected }; return; }
@@ -571,7 +572,8 @@
                    points: pts, pointName: I.pointName, grossPnl: money(gross),
                    commission: money(cIn + comm * s / closeSize), financing: money(fin),
                    netPnl: money(gross - cIn - comm * s / closeSize - fin),
-                   r: lot.risk ? pts * I.pointSize / lot.risk : null, reason: f.reason, currency: this.currency };
+                   r: lot.risk ? pts * I.pointSize / lot.risk : null, reason: f.reason, currency: this.currency,
+                   stop: lot.stop, target: lot.target, riskMoney: lot.risk ? money(lot.risk * s * k) : null, balanceBefore: money(lot.bal) };
         this.trades.push(tr);
         this._emit("trade", { trade: tr });
         lot.size = Inst.roundSize(I, lot.size - s);
@@ -584,11 +586,12 @@
     }
 
     if (openSize > 0) {
-      var c2 = this._commission(openSize, px);
+      var c2 = this._commission(openSize, px), bal = this.balance;
       this.balance -= c2; this.fees.commission += c2;
       if (!pos) pos = this.pos = { dir: f.dir, size: 0, avg: 0, lots: [], sl: null, tp: null };
       var stop = f.sl != null ? f.sl : pos.sl;
-      pos.lots.push({ size: openSize, price: px, time: this.time, comm: c2, fin: 0, risk: stop != null ? Math.abs(px - stop) : null });
+      pos.lots.push({ size: openSize, price: px, time: this.time, comm: c2, fin: 0, risk: stop != null ? Math.abs(px - stop) : null,
+                      stop: stop, target: f.tp != null ? f.tp : pos.tp, bal: bal });
       if (f.sl != null) pos.sl = f.sl;
       if (f.tp != null) pos.tp = f.tp;
       this._recalc();
@@ -759,6 +762,21 @@
     if (snap) { this._restore(snap); this._emit("rewind", { candles: count }); }
     return count;
   };
+  /* Go back to just before the position opened by the fill at log[pos], with waiting orders cleared, so it
+     can be traded again. A market entry returns to the same view it was placed from; a limit or stop entry
+     returns to the candle before it filled. Everything after that point is undone. Returns true if it worked. */
+  S.rewindToEntry = function (pos) {
+    var fill = this.log[pos], now = this.i, e = null;
+    if (!fill || fill.type !== "fill") return false;
+    if (fill.reason === "market") this._entries.forEach(function (x) { if (x.log <= pos && x.i === fill.index) e = x; });
+    if (e) {
+      this._restore(e.snap);
+      this._history.length = Math.max(0, this._history.length - (now - this.i));
+      this._emit("rewind", { candles: now - this.i });
+    } else if (now - fill.index + 1 > this._history.length || !this.stepBack(now - fill.index + 1)) return false;
+    this.cancelAll("retry");
+    return true;
+  };
   S.canStepBack = function () { return this._history.length > 0; };
   S._snapshot = function () {
     var r = this.rules;
@@ -772,12 +790,13 @@
     this.i = z.i; this.mid = z.mid; this.time = z.time; this.balance = z.balance; this.pos = z.pos; this.orders = z.orders;
     this.trades.length = z.trades; this.log.length = z.log; this.fees = z.fees; this.maxDrawdown = z.maxDrawdown; this._peakEq = z.peakEq;
     this._marginCalled = z.marginCalled; this._id = z.id;
+    this._entries = this._entries.filter(function (x) { return x.log < z.log; });
     if (r && z.rules) { r.peak = z.rules.peak; r.dayStart = z.rules.dayStart; r.status = z.rules.status; r.reason = z.rules.reason;
                         r.dayLocked = z.rules.dayLocked; r._days = z.rules.days; r.dayCount = z.rules.dayCount; }
   };
 
   return {
-    version: "1.2.0",
+    version: "1.3.0",
     instruments: Inst,
     createSession: function (opts) { return new Session(opts); },
     Session: Session,

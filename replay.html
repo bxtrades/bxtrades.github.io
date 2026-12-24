@@ -148,7 +148,9 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://bxtrades.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Replay simulator", "item": "https://bxtrades.com/replay"}]}</script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Replay simulator", "url": "https://bxtrades.com/replay", "description": "Free trade replay simulator. Step through real NQ futures candles, draw on the chart, place practice trades and track prop firm rules.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://bxtrades.com/#boris"}}</script>
   <link rel="stylesheet" href="/tool-kit.css?v=2">
+  <link rel="stylesheet" href="/pro.css?v=2">
   <link rel="stylesheet" href="/finish.css?v=6">
+  <link rel="stylesheet" href="/replay-review.css?v=1">
 </head>
 <body>
 <div class="topbar">
@@ -223,6 +225,7 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
             <span class="clock" id="clock"></span>
           </div>
           <div class="ptrade ph-only" id="ptrade" role="group" aria-label="Quick trade">
+            <button type="button" class="tr-chip" id="trChip" hidden></button>
             <p class="pt-pos" id="ptPos" hidden><span id="ptTxt"></span><button type="button" class="b small" id="ptClose">Close trade</button></p>
             <div class="quick"><button type="button" class="sell" id="ptSell">Sell<b id="ptBid">–</b></button><button type="button" class="buy" id="ptBuy">Buy<b id="ptAsk">–</b></button></div>
             <p class="pt-set"><span id="ptSet"></span> <a href="#ticket">Change</a></p>
@@ -231,6 +234,12 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
         <p class="hint" id="hint"></p>
       </div>
 
+      <section id="trBox" aria-label="Trade review" hidden>
+        <div class="tr-h"><h2>Trade review</h2><span id="trSum"></span></div>
+        <div class="tr-tabs" id="trTabs" role="group" aria-label="Pick a trade" hidden></div>
+        <div id="trBody"></div>
+        <p class="tr-foot">The score is for how you took the trade, not whether it won. It can't see your reason for getting in, so that part is on you.</p>
+      </section>
       <div class="panel c-log">
         <div class="ph"><h2>Your trades</h2><p>Open position, waiting orders and closed trades</p><span class="sum ph-r" id="sum"></span></div>
         <div class="tabs" role="tablist">
@@ -295,9 +304,12 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
       <p class="mono">© <span id="year">2026</span> BXTrades · <span id="updated"></span></p>
     </div>
   </footer>
-<script src="/engine/instruments.js?v=9"></script>
-<script src="/engine/replay.js?v=9"></script>
+<script src="/engine/instruments.js?v=10"></script>
+<script src="/engine/replay.js?v=10"></script>
 <script src="/engine/chart.js?v=10"></script>
+<script src="/engine/review.js?v=1"></script>
+<script src="/pro-ink.js?v=1"></script>
+<script src="/replay-review.js?v=1"></script>
 <script>
 (function () {
   var E = window.BXEngine, $ = function (id) { return document.getElementById(id); };
@@ -459,7 +471,7 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
       var I = E.instruments.get(id), rules = E.PropRules.presets[$("rules").value] || null;
       S = E.createSession({ instrument: id, candles: ses.candles, startIndex: Math.max(5, Math.floor(ses.candles.length / 3)),
                             account: { currency: I.currency, balance: rules ? rules.startBalance : (I.type === "future" ? 50000 : 10000) }, propRules: rules });
-      S.on("*", feed);
+      S.on("*", feed); knownTo = 0; aside = []; review.reset();
       $("feed").innerHTML = ""; say("");
       $("size").value = I.minSize; $("size").step = I.sizeStep; $("size").min = I.minSize;
       $("oprice").step = I.tickSize;
@@ -571,12 +583,32 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
 
   /* ---------- finished trades go to the journal ---------- */
   var JK = "bxt-journal-v1";
-  function unsaved() { return S.trades.filter(function (t) { return t.r != null && !t.inJournal; }); }
+  /* After a retry you've already seen what comes next, so those trades are practice and stay out of the journal.
+     Trades a retry undoes are kept aside, so they can still be saved. */
+  var knownTo = 0, aside = [];
+  function real(t) { return t.r != null && !t.inJournal && !(t.entryTime < knownTo); }
+  function unsaved() { return aside.filter(function (t) { return !t.inJournal; }).concat(S.trades.filter(real)); }
+  var review = window.BXReplayReview.create({
+    session: function () { return S; }, px: px, cash: function (x) { return (x > 0 ? "+" : "") + cash(x, S.currency); }, unit: function () { return S.instrument.pointName; },
+    retry: function (t) {
+      stop();
+      var had = S.trades.filter(real), to = S.time;
+      had.forEach(function (x) { var g = review.scoreOf(x); x.score = g ? g.score : null; });
+      if (!S.rewindToEntry(t.pos)) return false;
+      had.forEach(function (x) { if (S.trades.indexOf(x) < 0) aside.push(x); });
+      knownTo = Math.max(knownTo, to);
+      if (t.suggest) { $("sl").value = +t.suggest.stop.toFixed(1); $("tp").value = +t.suggest.target.toFixed(1); }
+      say(""); render();
+      $("cv").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "center" });
+      return true;
+    }
+  });
   function journalBar() {
-    var n = unsaved().length, noR = S.trades.filter(function (t) { return t.r == null; }).length;
-    $("toJr").hidden = !S.trades.length;
+    var n = unsaved().length, noR = S.trades.filter(function (t) { return t.r == null; }).length, again = S.trades.filter(function (t) { return t.entryTime < knownTo; }).length;
+    $("toJr").hidden = !S.trades.length && !n;
     $("toJrBtn").hidden = !n; $("toJrBtn").textContent = "Save " + n + " trade" + (n === 1 ? "" : "s") + " to my journal";
     if (n) $("toJrMsg").textContent = noR ? noR + " without a stop loss can't be saved, because there's no risk to measure against." : "";
+    else if (again) $("toJrMsg").textContent = "Second tries aren't saved to your journal, because you'd already seen what happened next.";
     else if (!S.trades.some(function (t) { return t.inJournal; })) $("toJrMsg").textContent = "Add a stop loss to your trades and you can save them to your journal.";
   }
   $("toJrBtn").onclick = function () {
@@ -584,10 +616,11 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
     var add = unsaved(), stamp = Date.now().toString(36), sym = $("market").value;
     add.forEach(function (t, k) {
       var d = new Date(t.entryTime * 1000), two = function (n) { return ("0" + n).slice(-2); };
+      var g = review.scoreOf(t), sc = g ? g.score : t.score;
       var why = { sl: "Stop hit", tp: "Target hit" }[t.reason] || "";
       list.push({ id: stamp + k + Math.random().toString(36).slice(2, 6), date: d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()), time: two(d.getHours()) + ":" + two(d.getMinutes()),
         inst: sym, dir: /^(buy|long)/i.test(t.side) ? "Long" : "Short", mode: "backtest", r: Math.round(t.r * 100) / 100, aligned: "", steps: [], stepNames: [], q: "", setup: "", link: "",
-        notes: "Replay: " + px(t.entryPrice) + " to " + px(t.exitPrice), grade: "", emo: "", exit: why, riskp: "", lesson: "", imgs: [] });
+        notes: "Replay: " + px(t.entryPrice) + " to " + px(t.exitPrice) + (sc != null ? ". Review score " + sc + "/100" : ""), grade: sc == null ? "" : sc >= 80 ? "A" : sc >= 50 ? "B" : "C", emo: "", exit: why, riskp: "", lesson: "", imgs: [] });
     });
     try { localStorage.setItem(JK, JSON.stringify(list)); } catch (e) { $("toJrMsg").textContent = "This browser wouldn't save them. Your storage may be full."; return; }
     add.forEach(function (t) { t.inJournal = true; });
@@ -595,6 +628,7 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
     $("toJrMsg").innerHTML = add.length + " saved. <a href='/journal#trade-log'>Open my journal</a>";
   };
 
+  var WHY = { sl: "Stop hit", tp: "Target hit", market: "You closed it", limit: "Limit order", stop: "Stop order", maxDrawdown: "Max drawdown", dailyLoss: "Daily limit", stopOut: "Broker closed it" };
   /* ---------- bottom tabs ---------- */
   function setTab(t) {
     tab = t;
@@ -628,7 +662,7 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
       h = "<tr><th>Side</th><th>Size</th><th>Entry</th><th>Exit</th><th>" + ptsHead + "</th><th>R</th><th>Net</th><th>Why</th></tr>";
       rows = S.trades.slice().reverse().map(function (t) {
         return "<tr><td>" + t.side + "</td><td>" + t.size + "</td><td>" + px(t.entryPrice) + "</td><td>" + px(t.exitPrice) + "</td><td class='" + cls(t.points) + "'>" + t.points.toFixed(1) +
-               "</td><td class='" + cls(t.r) + "'>" + (t.r == null ? "–" : t.r.toFixed(2)) + "</td><td class='" + cls(t.netPnl) + "'>" + cash(t.netPnl, cur) + "</td><td>" + t.reason + "</td></tr>";
+               "</td><td class='" + cls(t.r) + "'>" + (t.r == null ? "–" : t.r.toFixed(2)) + "</td><td class='" + cls(t.netPnl) + "'>" + cash(t.netPnl, cur) + "</td><td>" + (WHY[t.reason] || t.reason) + "</td></tr>";
       }).join("") || "<tr><td colspan='8'>No closed trades yet</td></tr>";
     }
     $("tbl").innerHTML = "<thead>" + h + "</thead><tbody>" + rows + "</tbody>";
@@ -693,7 +727,7 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
     $("buyBtn").disabled = $("sellBtn").disabled = !!lock;
     $("stepBtn").disabled = $("playBtn").disabled = S.isDone(); $("backBtn").disabled = !S.canStepBack();
     if (lock && !$("msg").textContent) say("Trading is locked: " + lock);
-    ticket(); table(); phonePanel(); journalBar(); draw(mode);
+    ticket(); table(); phonePanel(); review.update(); journalBar(); draw(mode);
   }
   function draw(mode) {
     var p = S.position(), cur = S.currency, lines = [], tfSec = E.timeframeSeconds(tf);
