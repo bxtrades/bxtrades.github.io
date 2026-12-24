@@ -141,7 +141,7 @@ _C = 'class="g-c"'
 GOAL = {
     "start-here": "Know what trading is, what you can trade and what to expect.",
     "foundations": "Read candles, spot a trend and mark key levels.",
-    "first-trade": "Place an order and finish one practice trade.",
+    "first-trade": "Set up a practice account, follow a simple plan and place your first trade.",
     "risk": "Set a stop loss and work out how much to risk.",
     "stay-safe": "Spot scams, check a broker and see the real costs.",
     "chart-patterns": "Recognise the common shapes and what they often mean.",
@@ -215,24 +215,6 @@ def lv_card(j, kind):
     k = "Previous level" if kind == "prev" else "Next level"
     return f'<a class="lv-nc lv-nc-{kind}" href="#{LVS[j]["id"]}" data-lv-jump="{LVS[j]["id"]}"><span class="lv-nc-k mono">{"← " if kind == "prev" else ""}{k} · {j + 1:02d}{" →" if kind == "next" else ""}</span><b>{esc(LVS[j]["title"])}</b><span class="lv-nc-b">{esc(LVS[j]["blurb"])}</span></a>'
 
-# One chart from each level, shown playing on the course page: level id -> (lesson id, section number)
-DEMO = {"start-here": ("what-is-trading", 0), "foundations": ("trends-and-ranges", 0), "first-trade": ("your-first-practice-trade", 0),
-        "risk": ("managing-a-trade", 0), "stay-safe": ("spotting-trading-scams", 1), "chart-patterns": ("double-tops-and-head-and-shoulders", 1),
-        "indicators": ("bollinger-bands", 0), "price-action": ("fair-value-gaps", 1), "trading-day": ("the-opening-range", 2),
-        "news-and-economy": ("cpi-and-inflation", 2), "markets": ("trading-gold", 1), "setups": ("setup-sweep-and-reverse", 1),
-        "psychology": ("losing-streaks", 1), "putting-it-together": ("a-full-trade", 0), "your-numbers": ("how-many-trades-is-enough", 0), "build-a-strategy": ("write-your-rules", 2),
-        "prop-firms": ("how-drawdown-works", 1),
-        "big-picture": ("the-vix", 0), "volume-profile": ("value-area", 0), "advanced-smart-money": ("breaker-blocks", 0)}
-def level_demo(lv):
-    if lv["id"] not in DEMO:
-        return ""
-    lid, si = DEMO[lv["id"]]
-    le = next(x for x in flat if x["id"] == lid)
-    sec = le["sections"][si]
-    alt_ = sec.get("cap") or sec["h"]
-    return (f'<figure class="ch lv-demo"><div class="ch-d">{chart_svg(dict(sec["chart"], h=225), alt_)}</div><div class="ch-m" aria-hidden="true">{chart_svg(dict(sec["chart"], h=240), alt_, w=420)}</div>'
-            f'<figcaption>From lesson {le["n"]}: <a href="/learn/{lid}">{esc(le["title"])}</a></figcaption></figure>')
-
 # ---------- course page ----------
 # Level tiles act as tabs: pick a level, see its lessons. Without JavaScript every level shows.
 tiles, panels, LV_MIN = [], [], {}
@@ -259,7 +241,6 @@ for li, lv in enumerate(C["levels"]):
       <div class="lv-top"><button type="button" class="lv-all" data-lv-all><span aria-hidden="true">↑</span> All levels</button><span class="lv-step mono">Level {li + 1} of {len(C["levels"])}</span><span class="lv-arrows">{lv_arrow(li - 1, "prev")}{lv_arrow(li + 1, "next")}</span></div>
       <header class="lv-head"><span class="lv-n" aria-hidden="true">{li + 1:02d}</span><p class="lv-k">{STAGE_OF[lv["id"]]["title"]} · Level {li + 1} of {len(C["levels"])}</p><h2>{esc(lv["title"])}</h2><p class="lv-goal"><b>By the end you can:</b> {esc(GOAL[lv["id"]][0].lower() + GOAL[lv["id"]][1:])}</p><ul class="lv-meta mono">{"".join(f"<li>{m}</li>" for m in meta)}</ul><p class="lv-p mono"><span data-lv-done>0</span> of {n} done</p><a class="btn primary lv-go" data-lv-go href="/learn/{lv_lessons[0]["id"]}">Start with lesson {lv_lessons[0]["n"]} →</a>{pdf_link(lv, li + 1)}</header>
       <div class="lv-body">
-      {level_demo(lv)}
       <ol class="ls">{"".join(rows)}</ol>
       <a class="lv-test" href="/learn/test-{lv["id"]}" data-test="{lv["id"]}"><span class="lv-test-i">{TEST_ICON}</span><span class="lv-test-t"><b>Level {li + 1} test</b><span>{nq} questions · get {npass} right to pass</span><em data-test-res></em></span><span class="lv-test-go">Take the test <span aria-hidden="true">→</span></span></a>
       <nav class="lv-nav" aria-label="Other levels">{lv_card(li - 1, "prev")}{lv_card(li + 1, "next")}</nav>
@@ -308,7 +289,7 @@ hub_main = f'''  <main class="page course nbk" data-total="{TOTAL}" data-ids="{"
       </div>
     </div>
     <section class="sk" data-sk="course" aria-label="Daily streak" hidden></section>
-    <div class="lf" id="lf" data-v="3" role="search">
+    <div class="lf" id="lf" data-v="4" role="search">
       <label for="lf-q">Looking for a lesson?</label>
       <div class="lf-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 3.4Q17.6 3.6 17.5 10.4Q17.2 17.3 10.3 17.2Q3.4 16.9 3.6 10Q4 3.5 10.6 3.4M15.7 15.6L21 21.2"/></svg><input id="lf-q" type="search" placeholder="e.g. order blocks" autocomplete="off" spellcheck="false" maxlength="60" role="combobox" aria-expanded="false" aria-controls="lf-r" aria-autocomplete="list"><button type="button" class="lf-x" aria-label="Clear search" hidden>×</button></div>
       <p class="lf-t">Try <button type="button">stop loss</button><button type="button">FVG</button><button type="button">backtest</button><button type="button">volume profile</button></p>
@@ -327,6 +308,17 @@ SEO_TITLES = {
     "What to expect (the honest version)": "Do most traders lose money? The honest numbers",
     "What you need to get started": "What you need to start trading (it's mostly free)",
     "Your first practice trade": "How to place your first practice trade, step by step",
+    "How a trade makes or loses money": "How do you make money trading? A simple explanation",
+    "Trading words you'll hear everywhere": "Trading words for beginners, in plain English",
+    "Your first look at a chart": "How to read a trading chart for the first time",
+    "Mark up your first chart, step by step": "How to mark up a chart, step by step",
+    "Open your practice account": "How to open a free paper trading account",
+    "The order ticket, box by box": "How to fill in an order ticket, box by box",
+    "How big should your first trade be?": "How big should your first trade be? Simple sums",
+    "A simple plan for your first trade": "A simple first trading plan for beginners",
+    "What to do while your trade is open": "What to do while a trade is open",
+    "What to do after your first trade": "What to do after your first trade",
+    "Your next 20 practice trades": "Why you should take 20 practice trades first",
     "How drawdown really works": "Prop firm drawdown explained: trailing, EOD, intraday",
     "Daily limits and consistency rules": "Prop firm consistency rule and daily loss limit",
     "Sizing trades for an eval": "How to size trades for a prop firm eval",

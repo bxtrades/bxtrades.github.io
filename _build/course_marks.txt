@@ -525,3 +525,56 @@
 = If one of these is true, you sit out.
 = Boredom is what makes people click.
 ? You didn't take a single trade today. Was the day wasted? | Yes | No | 2 | No. If nothing fitted your rules, sitting out was the right trade.
+@how-a-trade-makes-money
+= What you make depends on how many you bought.
+= When you close the trade, the number stops moving
+= You pay the cost on every one.
+? Two people buy at the same price and sell at the same price. Can one lose ten times more? | Yes | No | 1 | Yes, if they bought ten times as much. Size is the part you control.
+@trading-words
+= a bull attacks by throwing its horns up, and a bear swipes its paws down
+= If it drops to 98 they'll get out with a small loss.
+= Real traders talk about what they'll do when they're wrong
+? A trader says they're bullish. Which way do they think price will go? | Up | Down | 1 | Up. Think of a bull throwing its horns in the air.
+@your-first-look-at-a-chart
+= Further right means more recent.
+= check the name and the timeframe first
+= scroll back a few weeks first
+? On a chart, where is "now"? | On the left | On the right | 2 | On the right. Charts read left to right, like a sentence.
+@marking-up-a-chart
+= Are they climbing, falling, or stuck between two prices?
+= draw two lines, and only two
+= Write one sentence that starts with "if".
+? How many lines do you need on your first chart? | Two | Ten | 1 | Two. One above the price and one below. You can always add more.
+@open-a-practice-account
+= You never need to add a card or deposit anything to practise.
+= type in an amount you might really start with one day
+= If it isn't working with pretend money, it isn't ready for real money.
+? Is it better to practise with £100,000 or £1,500? | £100,000 | £1,500 | 2 | £1,500, or whatever you'd really have. Practise the thing you'll actually do.
+@the-order-ticket
+= Press Buy if you think price will go up.
+= On a buy, your stop sits below your entry and your target sits above it.
+= read the ticket back to yourself
+? You're buying. Where does your stop loss go? | Below your entry | Above your entry | 1 | Below. It's on the side where you'd be losing.
+@your-first-trade-size
+= Pick a small slice of your account that you'd be fine losing.
+= £15 divided by £3 is 5.
+= When that happens, skip the trade.
+? What should you decide first? | How much I could make | How much I could lose | 2 | How much you could lose. The size comes from that.
+@a-simple-first-plan
+= It isn't magic, and it loses plenty of the time.
+= You're risking 3 to make 6.
+= Knowing when to skip is half the plan.
+? Price has just touched your floor. Do you buy straight away? | Yes | No, wait for the candle to close | 2 | Wait. A floor that's about to break looks the same until the candle closes.
+@while-your-trade-is-open
+= It's only broken at your stop.
+= It doesn't mean the stop was wrong.
+? Your trade goes red in the first five minutes. Is something wrong? | Probably not | Yes, close it | 1 | Probably not. Nearly every trade spends some time losing, even the winners.
+@after-your-first-trade
+= There are really four results, not two.
+= For your first week, one trade a day is plenty.
+? You followed your plan and lost. Was it a bad trade? | Yes | No | 2 | No. It was a good trade that lost. That happens all the time.
+@your-next-20-trades
+= Don't add anything, and don't improve it halfway through.
+= They lost more often than they won, and still finished £60 up before costs.
+= Twenty trades is too few to prove the plan makes money.
+? Can you lose more trades than you win and still make money? | Yes | No | 1 | Yes, if your wins are bigger than your losses. There's an example in this lesson.

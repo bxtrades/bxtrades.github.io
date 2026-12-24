@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to read a trading chart for the first time | BXTrades</title>
+  <meta name="description" content="A chart is a picture of price over time. Up the side is the price, along the bottom is the time, and the far right is now.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BXTrades">
+  <meta property="og:title" content="How to read a trading chart for the first time | BXTrades">
+  <meta property="og:description" content="A chart is a picture of price over time. Up the side is the price, along the bottom is the time, and the far right is now.">
+  <meta property="og:image" content="https://bxtrades.com/images/og-home.jpg">
+  <meta property="og:url" content="https://bxtrades.com/learn/your-first-look-at-a-chart">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bxtrades.com/images/og-home.jpg">
+  <link rel="icon" href="/images/bx-icon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/images/bx-icon-48.png?v=2" sizes="48x48" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=42">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BXTrades">
+  <script>try{var t=localStorage.getItem("bxt-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <script>window.goatcounter={referrer:function(){var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}</script>
+  <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <link rel="canonical" href="https://bxtrades.com/learn/your-first-look-at-a-chart">
+  <link rel="stylesheet" href="/site-extras.css?v=56">
+  <link rel="stylesheet" href="/site-fx.css?v=5">
+  <link rel="stylesheet" href="/pages.css?v=36">
+  <script src="/site-extras.js?v=88" defer></script>
+  <script src="/site-fx.js?v=5" defer></script>
+  <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Free course", "item": "https://bxtrades.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "Your first look at a chart", "item": "https://bxtrades.com/learn/your-first-look-at-a-chart"}]}</script>
+  <link rel="stylesheet" href="/course-fx.css?v=5">
+  <link rel="stylesheet" href="/lesson.css?v=3">
+  
+  <link rel="stylesheet" href="/finish.css?v=6">
+</head>
+<body id="top" class="subpage">
+  <!-- ===== TOP BAR (same on every page) ===== -->
+  <div class="topbar">
+    <header class="bar">
+      <a href="/" class="logo"><img src="/images/logo-bx.png" alt="" width="36" height="36">BXTrades <span>by Boris</span></a>
+      <nav class="links" aria-label="Main">
+        <a href="/" class="nav-home">Home</a>
+        <a href="/learn/" aria-current="page">Free course</a>
+        <a href="/cheatsheet">Cheat sheets</a>
+        <a href="/bullrun">Bull Run</a>
+        <a href="/calendar">News</a>
+        <a href="/tools">Tools</a>
+        <a href="https://discord.gg/6UCdDEGptX" class="nav-dc" target="_blank" rel="noopener">Discord</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Switch dark mode" title="Dark / light mode" onclick="(function(){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('bxt-theme',d)}catch(e){}document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=d==='dark'?'#161719':'#f3efe6'});window.dispatchEvent(new Event('themechange'))})()"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <button class="menu-btn" aria-label="Open menu" onclick="document.body.classList.toggle('menu-open')">Menu</button>
+    </header>
+  </div>
+
+  <main class="page lesson" style="--lv:#2f5f86" data-id="your-first-look-at-a-chart" data-total="117" data-ids="what-is-trading how-a-trade-makes-money what-you-can-trade trading-styles what-to-expect what-you-need-to-start trading-words your-first-look-at-a-chart candlesticks how-the-market-moves trends-and-ranges support-and-resistance timeframes setting-up-your-charts marking-up-a-chart pips-lots-and-spreads order-types open-a-practice-account the-order-ticket your-first-trade-size a-simple-first-plan your-first-practice-trade while-your-trade-is-open after-your-first-trade your-next-20-trades risk-to-reward stop-loss-placement position-sizing recovering-from-losses leverage managing-a-trade spotting-trading-scams how-to-check-a-broker what-a-trade-really-costs signals-and-gurus candlestick-patterns trend-lines-and-channels breakouts-and-fakeouts double-tops-and-head-and-shoulders triangles-and-flags fibonacci moving-averages rsi macd bollinger-bands atr-and-volatility volume-and-vwap divergence liquidity break-of-structure supply-and-demand order-blocks fair-value-gaps premium-and-discount trading-sessions previous-day-high-and-low the-opening-range trend-days-and-range-days price-gaps what-makes-a-setup setup-trend-pullback setup-break-and-retest setup-range-trade setup-sweep-and-reverse interest-rates cpi-and-inflation the-jobs-report risk-on-risk-off trading-the-news trading-forex trading-stocks trading-indices-and-futures trading-gold trading-crypto correlation dollar-index bond-yields the-vix market-breadth volume-profile value-area busy-and-empty-prices the-order-book delta-and-absorption inversion-fvg breaker-blocks smt-divergence internal-and-external-liquidity amd-daily-cycle top-down-analysis confluence a-full-trade good-and-bad-losses when-not-to-trade trading-plan losing-streaks revenge-trading fomo-and-overtrading trading-journal a-daily-routine thinking-in-r expectancy how-many-trades-is-enough how-to-backtest pick-one-setup write-your-rules backtest-step-by-step log-your-trades read-your-results paper-trade-it moving-to-real-money prop-firms-vs-live how-drawdown-works daily-limits-and-consistency sizing-for-an-eval your-eval-game-plan after-you-pass">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">Your first look at a chart</li></ol></nav>
+    <div class="l-grid">
+      <aside class="l-side"><nav class="l-toc" aria-label="In this lesson"><p>In this lesson</p><ol><li><a href="#price-up-the-side-time-along-the-bottom">Price up the side, time along the bottom</a></li><li><a href="#what-the-top-of-the-screen-tells-you">What the top of the screen tells you</a></li><li><a href="#dr-h0">Your turn</a></li><li><a href="#a-line-or-candles">A line or candles</a></li><li><a href="#zoom-out-before-you-zoom-in">Zoom out before you zoom in</a></li><li><a href="#step-by-step">Step by step</a></li><li><a href="#qz-h">Quick check</a></li></ol></nav></aside>
+      <div class="l-body">
+    <header class="cv">
+      <span class="cv-art" aria-hidden="true"><svg class="lt-g" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><line x1="14" y1="8" x2="14" y2="34"/><rect class="g-up" x="10" y="14" width="8" height="14" rx="1.5"/><line x1="32" y1="5" x2="32" y2="30"/><rect class="g-dn" x="28" y="11" width="8" height="13" rx="1.5"/><line x1="50" y1="3" x2="50" y2="27"/><rect class="g-up" x="46" y="7" width="8" height="15" rx="1.5"/></svg></span>
+      <div class="l-hero">
+        <a class="l-lvl" href="/learn/#foundations"><svg class="lt-g" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><line x1="14" y1="8" x2="14" y2="34"/><rect class="g-up" x="10" y="14" width="8" height="14" rx="1.5"/><line x1="32" y1="5" x2="32" y2="30"/><rect class="g-dn" x="28" y="11" width="8" height="13" rx="1.5"/><line x1="50" y1="3" x2="50" y2="27"/><rect class="g-up" x="46" y="7" width="8" height="15" rx="1.5"/></svg><span><small>Beginner · Level 2</small>Read a chart</span></a>
+        <div class="l-track"><div class="cdots" aria-label="Lessons in this level"><a href="/learn/your-first-look-at-a-chart" data-id="your-first-look-at-a-chart" class="st here" title="Your first look at a chart" aria-current="page"><span class="sr-only">Lesson 8: Your first look at a chart</span></a><a href="/learn/candlesticks" data-id="candlesticks" class="st" title="Candlesticks"><span class="sr-only">Lesson 9: Candlesticks</span></a><a href="/learn/how-the-market-moves" data-id="how-the-market-moves" class="st" title="How and why the market moves"><span class="sr-only">Lesson 10: How and why the market moves</span></a><a href="/learn/trends-and-ranges" data-id="trends-and-ranges" class="st" title="Trends and ranges"><span class="sr-only">Lesson 11: Trends and ranges</span></a><a href="/learn/support-and-resistance" data-id="support-and-resistance" class="st" title="Support and resistance"><span class="sr-only">Lesson 12: Support and resistance</span></a><a href="/learn/timeframes" data-id="timeframes" class="st" title="Timeframes"><span class="sr-only">Lesson 13: Timeframes</span></a><a href="/learn/setting-up-your-charts" data-id="setting-up-your-charts" class="st" title="Setting up your charts"><span class="sr-only">Lesson 14: Setting up your charts</span></a><a href="/learn/marking-up-a-chart" data-id="marking-up-a-chart" class="st" title="Mark up your first chart, step by step"><span class="sr-only">Lesson 15: Mark up your first chart, step by step</span></a></div><span class="l-track-n mono">1 of 8</span></div>
+      </div>
+      <p class="cv-k">Lesson 8 of 117</p>
+      <h1 class="page-title">Your first look at a chart</h1>
+      <p class="l-idea l-lead">A chart is a picture of price over time. Up the side is the price, along the bottom is the time, and the far right is now.</p>
+      <ul class="cv-in" aria-label="What's in this lesson"><li>About 5 min</li><li>3 charts</li><li>1 practice question</li></ul>
+    </header>
+    <section class="qk" aria-label="60-second version"><div class="l-acts"><button type="button" class="qk-open" aria-expanded="false"><b>60-second version</b></button></div><div class="qk-deck" hidden><div class="qk-bar"><i></i></div><div class="qk-track"><article class="qk-card" aria-label="Card 1 of 4: The idea"><p class="qk-n">1 / 4 · The idea</p><p class="qk-big">A chart is a picture of price over time. Up the side is the price, along the bottom is the time, and the far right is now.</p><figure class="qk-ch"><svg class="chs" viewBox="0 0 420 300" role="img" aria-label="Read it left to right, like a sentence. It ends at the price now." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="300"/><g class="meta" data-x0="14.00" data-w="280.80" data-n="29" data-y0="22.00" data-h="252.00" data-lo="99.4127" data-hi="108.3490"></g>
+<line class="ln k" x1="217.3" y1="116.4" x2="294.8" y2="116.4" stroke-dasharray="7 5"/>
+<text class="ll k" x="300.8" y="120.4">Price now: 105</text>
+<g class="up" data-i="0"><line x1="18.8" y1="225.9" x2="18.8" y2="250.0"/><rect x="15.8" y="229.2" width="6.0" height="14.1"/></g>
+<g class="up" data-i="1"><line x1="28.5" y1="202.7" x2="28.5" y2="242.9"/><rect x="25.5" y="208.5" width="6.0" height="20.7"/></g>
+<g class="up" data-i="2"><line x1="38.2" y1="195.8" x2="38.2" y2="221.8"/><rect x="35.2" y="203.1" width="6.0" height="5.4"/></g>
+<g class="up" data-i="3"><line x1="47.9" y1="192.1" x2="47.9" y2="206.9"/><rect x="44.9" y="193.5" width="6.0" height="9.6"/></g>
+<g class="up" data-i="4"><line x1="57.6" y1="150.6" x2="57.6" y2="203.9"/><rect x="54.6" y="160.8" width="6.0" height="32.7"/></g>
+<g class="up" data-i="5"><line x1="67.3" y1="142.6" x2="67.3" y2="162.7"/><rect x="64.3" y="151.3" width="6.0" height="9.5"/></g>
+<g class="up" data-i="6"><line x1="76.9" y1="138.3" x2="76.9" y2="162.5"/><rect x="73.9" y="144.6" width="6.0" height="6.7"/></g>
+<g class="dn" data-i="7"><line x1="86.6" y1="135.2" x2="86.6" y2="154.6"/><rect x="83.6" y="144.6" width="6.0" height="8.4"/></g>
+<g class="dn" data-i="8"><line x1="96.3" y1="140.7" x2="96.3" y2="186.1"/><rect x="93.3" y="153.1" width="6.0" height="19.8"/></g>
+<g class="dn" data-i="9"><line x1="106.0" y1="163.4" x2="106.0" y2="188.1"/><rect x="103.0" y="172.9" width="6.0" height="10.8"/></g>
+<g class="dn" data-i="10"><line x1="115.7" y1="170.9" x2="115.7" y2="185.6"/><rect x="112.7" y="183.7" width="6.0" height="1.5"/></g>
+<g class="up" data-i="11"><line x1="125.4" y1="154.3" x2="125.4" y2="192.1"/><rect x="122.4" y="157.2" width="6.0" height="27.0"/></g>
+<g class="up" data-i="12"><line x1="135.0" y1="150.7" x2="135.0" y2="160.6"/><rect x="132.0" y="152.6" width="6.0" height="4.5"/></g>
+<g class="up" data-i="13"><line x1="144.7" y1="116.2" x2="144.7" y2="157.4"/><rect x="141.7" y="118.8" width="6.0" height="33.8"/></g>
+<g class="up" data-i="14"><line x1="154.4" y1="106.5" x2="154.4" y2="121.2"/><rect x="151.4" y="117.7" width="6.0" height="1.5"/></g>
+<g class="up" data-i="15"><line x1="164.1" y1="79.8" x2="164.1" y2="128.8"/><rect x="161.1" y="93.3" width="6.0" height="24.4"/></g>
+<g class="up" data-i="16"><line x1="173.8" y1="69.1" x2="173.8" y2="101.2"/><rect x="170.8" y="81.7" width="6.0" height="11.6"/></g>
+<g class="up" data-i="17"><line x1="183.4" y1="57.7" x2="183.4" y2="91.3"/><rect x="180.4" y="60.0" width="6.0" height="21.7"/></g>
+<g class="dn" data-i="18"><line x1="193.1" y1="50.0" x2="193.1" y2="90.7"/><rect x="190.1" y="60.0" width="6.0" height="20.2"/></g>
+<g class="up" data-i="19"><line x1="202.8" y1="68.1" x2="202.8" y2="82.3"/><rect x="199.8" y="77.9" width="6.0" height="2.3"/></g>
+<g class="dn" data-i="20"><line x1="212.5" y1="75.3" x2="212.5" y2="108.4"/><rect x="209.5" y="77.9" width="6.0" height="23.2"/></g>
+<g class="dn" data-i="21"><line x1="222.2" y1="88.8" x2="222.2" y2="125.8"/><rect x="219.2" y="101.1" width="6.0" height="15.3"/></g>
+<text class="nt m" x="260.9" y="146.4" text-anchor="middle">The future</text>
+<line class="vl m" x1="18.8" y1="22.0" x2="18.8" y2="274.0" stroke-dasharray="4 4"/>
+<text class="vt m" x="23.8" y="34.0">09:00</text>
+<line class="vl m" x1="115.7" y1="22.0" x2="115.7" y2="274.0" stroke-dasharray="4 4"/>
+<text class="vt m" x="120.7" y="34.0">11:30</text>
+<line class="vl m" x1="222.2" y1="22.0" x2="222.2" y2="274.0" stroke-dasharray="4 4"/>
+<text class="vt m" x="227.2" y="34.0">Now</text></svg></figure></article><article class="qk-card" aria-label="Card 2 of 4: Picture it"><p class="qk-n">2 / 4 · Picture it</p><p>It&#x27;s like the height marks on a child&#x27;s bedroom door. Each mark shows how tall they were on that day. Look at them together and you can see how things have changed.</p><figure class="qk-ch"><div class="chp" style="--n:2" role="img" aria-label="The same eight closes, drawn two ways."><svg class="chs" viewBox="0 0 420 240" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="240"/><text class="tt" x="14" y="15">Line: just the closes</text>
+<polyline class="series" points="14.0,198.3 69.7,158.9 125.4,172.0 181.1,119.6 236.9,140.6 292.6,77.6 348.3,93.3 404.0,40.9"/></svg><svg class="chs" viewBox="0 0 420 240" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="240"/><g class="meta" data-x0="14.00" data-w="394.00" data-n="8" data-y0="22.00" data-h="192.00" data-lo="97.8760" data-hi="107.5780"></g>
+<text class="tt" x="14" y="15">Candles: the full story</text>
+<g class="up" data-i="0"><line x1="38.6" y1="160.1" x2="38.6" y2="195.7"/><rect x="23.4" y="172.0" width="30.5" height="11.9"/></g>
+<g class="up" data-i="1"><line x1="87.9" y1="132.4" x2="87.9" y2="177.9"/><rect x="72.6" y="142.3" width="30.5" height="29.7"/></g>
+<g class="dn" data-i="2"><line x1="137.1" y1="126.5" x2="137.1" y2="164.1"/><rect x="121.9" y="142.3" width="30.5" height="9.9"/></g>
+<g class="up" data-i="3"><line x1="186.4" y1="100.7" x2="186.4" y2="156.1"/><rect x="171.1" y="112.6" width="30.5" height="39.6"/></g>
+<g class="dn" data-i="4"><line x1="235.6" y1="102.7" x2="235.6" y2="140.3"/><rect x="220.4" y="112.6" width="30.5" height="15.8"/></g>
+<g class="up" data-i="5"><line x1="284.9" y1="73.0" x2="284.9" y2="132.4"/><rect x="269.6" y="80.9" width="30.5" height="47.5"/></g>
+<g class="dn" data-i="6"><line x1="334.1" y1="67.1" x2="334.1" y2="106.7"/><rect x="318.9" y="80.9" width="30.5" height="11.9"/></g>
+<g class="up" data-i="7"><line x1="383.4" y1="43.3" x2="383.4" y2="96.8"/><rect x="368.1" y="53.2" width="30.5" height="39.6"/></g></svg></div></figure></article><article class="qk-card" aria-label="Card 3 of 4: Remember"><p class="qk-n">3 / 4 · Remember</p><ul class="qk-pts"><li>Price goes up the side. Time goes along the bottom.</li><li>The right-hand edge is now.</li><li>Zoom out before you decide anything.</li></ul></article><article class="qk-card warn" aria-label="Card 4 of 4: Watch out"><p class="qk-n">4 / 4 · Watch out</p><p>Staring at the last few minutes and thinking that&#x27;s the whole market. Zoom out first, every time.</p><div class="qk-end"><a class="btn primary" href="#qz-h" data-qk="quiz">Take the 3-question check</a><button type="button" class="btn" data-qk="full">Read the full lesson</button></div></article></div><div class="qk-nav"><button type="button" class="btn qk-prev" aria-label="Previous card">←</button><button type="button" class="btn primary qk-next">Next →</button></div></div></section>
+        <section class="gs" data-c="1" data-id="your-first-look-at-a-chart" aria-labelledby="gs-q"><p class="gs-k">Guess first</p><p class="gs-q" id="gs-q">On a chart, where is &quot;now&quot;?</p><div class="gs-os"><button type="button" data-i="0">On the left</button><button type="button" data-i="1">On the right</button></div><p class="gs-a" role="status" data-r="On the right. Charts read left to right, like a sentence.">No score. Just see what you think.</p></section>
+        <p class="l-why"><b>Why it matters.</b> A trading screen looks like a plane cockpit the first time you open one. You only need three things on it to start: the price, the time, and where now is.</p>
+        <div class="l-box pic"><p class="l-h">Picture it</p><p>It&#x27;s like the height marks on a child&#x27;s bedroom door. Each mark shows how tall they were on that day. Look at them together and you can see how things have changed.</p></div>
+        
+        <section class="l-sec l-num" id="price-up-the-side-time-along-the-bottom"><h2><span class="l-no" aria-hidden="true">1</span>Price up the side, time along the bottom</h2><p>Higher on the chart means a higher price. <mark class="mk-l">Further right means more recent.</mark></p><p>So the last bit on the right is what&#x27;s happening now, and the empty space after it is the future. Nobody knows what goes there.</p><figure class="ch"><div class="ch-d"><svg class="chs" viewBox="0 0 640 300" role="img" aria-label="Read it left to right, like a sentence. It ends at the price now." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="640" height="300"/><g class="meta" data-x0="14.00" data-w="500.80" data-n="29" data-y0="22.00" data-h="252.00" data-lo="99.4127" data-hi="108.3490"></g>
+<line class="ln k" x1="376.6" y1="116.4" x2="514.8" y2="116.4" stroke-dasharray="7 5"/>
+<text class="ll k" x="520.8" y="120.4">Price now: 105</text>
+<g class="up" data-i="0"><line x1="22.6" y1="225.9" x2="22.6" y2="250.0"/><rect x="17.3" y="229.2" width="10.7" height="14.1"/></g>
+<g class="up" data-i="1"><line x1="39.9" y1="202.7" x2="39.9" y2="242.9"/><rect x="34.6" y="208.5" width="10.7" height="20.7"/></g>
+<g class="up" data-i="2"><line x1="57.2" y1="195.8" x2="57.2" y2="221.8"/><rect x="51.8" y="203.1" width="10.7" height="5.4"/></g>
+<g class="up" data-i="3"><line x1="74.4" y1="192.1" x2="74.4" y2="206.9"/><rect x="69.1" y="193.5" width="10.7" height="9.6"/></g>
+<g class="up" data-i="4"><line x1="91.7" y1="150.6" x2="91.7" y2="203.9"/><rect x="86.4" y="160.8" width="10.7" height="32.7"/></g>
+<g class="up" data-i="5"><line x1="109.0" y1="142.6" x2="109.0" y2="162.7"/><rect x="103.6" y="151.3" width="10.7" height="9.5"/></g>
+<g class="up" data-i="6"><line x1="126.2" y1="138.3" x2="126.2" y2="162.5"/><rect x="120.9" y="144.6" width="10.7" height="6.7"/></g>
+<g class="dn" data-i="7"><line x1="143.5" y1="135.2" x2="143.5" y2="154.6"/><rect x="138.2" y="144.6" width="10.7" height="8.4"/></g>
+<g class="dn" data-i="8"><line x1="160.8" y1="140.7" x2="160.8" y2="186.1"/><rect x="155.4" y="153.1" width="10.7" height="19.8"/></g>
+<g class="dn" data-i="9"><line x1="178.1" y1="163.4" x2="178.1" y2="188.1"/><rect x="172.7" y="172.9" width="10.7" height="10.8"/></g>
+<g class="dn" data-i="10"><line x1="195.3" y1="170.9" x2="195.3" y2="185.6"/><rect x="190.0" y="183.7" width="10.7" height="1.5"/></g>
+<g class="up" data-i="11"><line x1="212.6" y1="154.3" x2="212.6" y2="192.1"/><rect x="207.2" y="157.2" width="10.7" height="27.0"/></g>
+<g class="up" data-i="12"><line x1="229.9" y1="150.7" x2="229.9" y2="160.6"/><rect x="224.5" y="152.6" width="10.7" height="4.5"/></g>
+<g class="up" data-i="13"><line x1="247.1" y1="116.2" x2="247.1" y2="157.4"/><rect x="241.8" y="118.8" width="10.7" height="33.8"/></g>
+<g class="up" data-i="14"><line x1="264.4" y1="106.5" x2="264.4" y2="121.2"/><rect x="259.0" y="117.7" width="10.7" height="1.5"/></g>
+<g class="up" data-i="15"><line x1="281.7" y1="79.8" x2="281.7" y2="128.8"/><rect x="276.3" y="93.3" width="10.7" height="24.4"/></g>
+<g class="up" data-i="16"><line x1="298.9" y1="69.1" x2="298.9" y2="101.2"/><rect x="293.6" y="81.7" width="10.7" height="11.6"/></g>
+<g class="up" data-i="17"><line x1="316.2" y1="57.7" x2="316.2" y2="91.3"/><rect x="310.9" y="60.0" width="10.7" height="21.7"/></g>
+<g class="dn" data-i="18"><line x1="333.5" y1="50.0" x2="333.5" y2="90.7"/><rect x="328.1" y="60.0" width="10.7" height="20.2"/></g>
+<g class="up" data-i="19"><line x1="350.7" y1="68.1" x2="350.7" y2="82.3"/><rect x="345.4" y="77.9" width="10.7" height="2.3"/></g>
+<g class="dn" data-i="20"><line x1="368.0" y1="75.3" x2="368.0" y2="108.4"/><rect x="362.7" y="77.9" width="10.7" height="23.2"/></g>
+<g class="dn" data-i="21"><line x1="385.3" y1="88.8" x2="385.3" y2="125.8"/><rect x="379.9" y="101.1" width="10.7" height="15.3"/></g>
+<text class="nt m" x="454.4" y="146.4" text-anchor="middle">The future</text>
+<line class="vl m" x1="22.6" y1="22.0" x2="22.6" y2="274.0" stroke-dasharray="4 4"/>
+<text class="vt m" x="27.6" y="34.0">09:00</text>
+<line class="vl m" x1="195.3" y1="22.0" x2="195.3" y2="274.0" stroke-dasharray="4 4"/>
+<text class="vt m" x="200.3" y="34.0">11:30</text>
+<line class="vl m" x1="385.3" y1="22.0" x2="385.3" y2="274.0" stroke-dasharray="4 4"/>
+<text class="vt m" x="390.3" y="34.0">Now</text></svg></div><div class="ch-m" aria-hidden="true"><svg class="chs" viewBox="0 0 420 300" role="img" aria-label="Read it left to right, like a sentence. It ends at the price now." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="300"/><g class="meta" data-x0="14.00" data-w="280.80" data-n="29" data-y0="22.00" data-h="252.00" data-lo="99.4127" data-hi="108.3490"></g>
+<line class="ln k" x1="217.3" y1="116.4" x2="294.8" y2="116.4" stroke-dasharray="7 5"/>
+<text class="ll k" x="300.8" y="120.4">Price now: 105</text>
+<g class="up" data-i="0"><line x1="18.8" y1="225.9" x2="18.8" y2="250.0"/><rect x="15.8" y="229.2" width="6.0" height="14.1"/></g>
+<g class="up" data-i="1"><line x1="28.5" y1="202.7" x2="28.5" y2="242.9"/><rect x="25.5" y="208.5" width="6.0" height="20.7"/></g>
+<g class="up" data-i="2"><line x1="38.2" y1="195.8" x2="38.2" y2="221.8"/><rect x="35.2" y="203.1" width="6.0" height="5.4"/></g>
+<g class="up" data-i="3"><line x1="47.9" y1="192.1" x2="47.9" y2="206.9"/><rect x="44.9" y="193.5" width="6.0" height="9.6"/></g>
+<g class="up" data-i="4"><line x1="57.6" y1="150.6" x2="57.6" y2="203.9"/><rect x="54.6" y="160.8" width="6.0" height="32.7"/></g>
+<g class="up" data-i="5"><line x1="67.3" y1="142.6" x2="67.3" y2="162.7"/><rect x="64.3" y="151.3" width="6.0" height="9.5"/></g>
+<g class="up" data-i="6"><line x1="76.9" y1="138.3" x2="76.9" y2="162.5"/><rect x="73.9" y="144.6" width="6.0" height="6.7"/></g>
+<g class="dn" data-i="7"><line x1="86.6" y1="135.2" x2="86.6" y2="154.6"/><rect x="83.6" y="144.6" width="6.0" height="8.4"/></g>
+<g class="dn" data-i="8"><line x1="96.3" y1="140.7" x2="96.3" y2="186.1"/><rect x="93.3" y="153.1" width="6.0" height="19.8"/></g>
+<g class="dn" data-i="9"><line x1="106.0" y1="163.4" x2="106.0" y2="188.1"/><rect x="103.0" y="172.9" width="6.0" height="10.8"/></g>
+<g class="dn" data-i="10"><line x1="115.7" y1="170.9" x2="115.7" y2="185.6"/><rect x="112.7" y="183.7" width="6.0" height="1.5"/></g>
+<g class="up" data-i="11"><line x1="125.4" y1="154.3" x2="125.4" y2="192.1"/><rect x="122.4" y="157.2" width="6.0" height="27.0"/></g>
+<g class="up" data-i="12"><line x1="135.0" y1="150.7" x2="135.0" y2="160.6"/><rect x="132.0" y="152.6" width="6.0" height="4.5"/></g>
+<g class="up" data-i="13"><line x1="144.7" y1="116.2" x2="144.7" y2="157.4"/><rect x="141.7" y="118.8" width="6.0" height="33.8"/></g>
+<g class="up" data-i="14"><line x1="154.4" y1="106.5" x2="154.4" y2="121.2"/><rect x="151.4" y="117.7" width="6.0" height="1.5"/></g>
+<g class="up" data-i="15"><line x1="164.1" y1="79.8" x2="164.1" y2="128.8"/><rect x="161.1" y="93.3" width="6.0" height="24.4"/></g>
+<g class="up" data-i="16"><line x1="173.8" y1="69.1" x2="173.8" y2="101.2"/><rect x="170.8" y="81.7" width="6.0" height="11.6"/></g>
+<g class="up" data-i="17"><line x1="183.4" y1="57.7" x2="183.4" y2="91.3"/><rect x="180.4" y="60.0" width="6.0" height="21.7"/></g>
+<g class="dn" data-i="18"><line x1="193.1" y1="50.0" x2="193.1" y2="90.7"/><rect x="190.1" y="60.0" width="6.0" height="20.2"/></g>
+<g class="up" data-i="19"><line x1="202.8" y1="68.1" x2="202.8" y2="82.3"/><rect x="199.8" y="77.9" width="6.0" height="2.3"/></g>
+<g class="dn" data-i="20"><line x1="212.5" y1="75.3" x2="212.5" y2="108.4"/><rect x="209.5" y="77.9" width="6.0" height="23.2"/></g>
+<g class="dn" data-i="21"><line x1="222.2" y1="88.8" x2="222.2" y2="125.8"/><rect x="219.2" y="101.1" width="6.0" height="15.3"/></g>
+<text class="nt m" x="260.9" y="146.4" text-anchor="middle">The future</text>
+<line class="vl m" x1="18.8" y1="22.0" x2="18.8" y2="274.0" stroke-dasharray="4 4"/>
+<text class="vt m" x="23.8" y="34.0">09:00</text>
+<line class="vl m" x1="115.7" y1="22.0" x2="115.7" y2="274.0" stroke-dasharray="4 4"/>
+<text class="vt m" x="120.7" y="34.0">11:30</text>
+<line class="vl m" x1="222.2" y1="22.0" x2="222.2" y2="274.0" stroke-dasharray="4 4"/>
+<text class="vt m" x="227.2" y="34.0">Now</text></svg></div><figcaption>Read it left to right, like a sentence. It ends at the price now.</figcaption></figure></section><section class="l-sec l-num" id="what-the-top-of-the-screen-tells-you"><h2><span class="l-no" aria-hidden="true">2</span>What the top of the screen tells you</h2><p>Every charting app puts the same few things near the top. Find these first and ignore the rest.</p><div class="l-tabwrap"><table class="l-tab"><thead><tr><th>What you see</th><th>What it means</th><th>Example</th></tr></thead><tbody><tr><td data-label="What you see">Name or symbol</td><td data-label="What it means">Which market you&#x27;re looking at</td><td data-label="Example">EURUSD, US500</td></tr><tr><td data-label="What you see">Timeframe</td><td data-label="What it means">How much time each candle covers</td><td data-label="Example">5m, 1h, 1D</td></tr><tr><td data-label="What you see">Last price</td><td data-label="What it means">What it&#x27;s trading at now</td><td data-label="Example">1.1000</td></tr><tr><td data-label="What you see">Change</td><td data-label="What it means">How far it has moved today</td><td data-label="Example">+0.35%</td></tr></tbody></table></div><p>If a chart ever looks wrong, <mark class="mk-l">check the name and the timeframe first</mark>. It&#x27;s nearly always one of those two.</p></section><section class="dr" data-type="level" data-ans="102.9,105.1" aria-labelledby="dr-h0">
+      <h2 id="dr-h0">Your turn </h2>
+      <p class="dr-task">Click the price this market is at right now.</p>
+      <p class="dr-how muted">Tap or click a price level on the chart.</p>
+      <figure class="ch dr-ch"><div class="ch-d"><svg class="chs" viewBox="0 0 640 300" role="img" aria-label="Click the price this market is at right now." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="640" height="300"/><g class="meta" data-x0="14.00" data-w="547.60" data-n="26" data-y0="22.00" data-h="252.00" data-lo="99.6337" data-hi="110.5766"></g>
+<g class="dn" data-i="0"><line x1="24.5" y1="56.7" x2="24.5" y2="82.7"/><rect x="18.0" y="58.3" width="13.1" height="23.0"/></g>
+<g class="dn" data-i="1"><line x1="45.6" y1="73.1" x2="45.6" y2="108.9"/><rect x="39.1" y="81.3" width="13.1" height="22.0"/></g>
+<g class="dn" data-i="2"><line x1="66.7" y1="100.6" x2="66.7" y2="123.1"/><rect x="60.1" y="103.4" width="13.1" height="16.8"/></g>
+<g class="dn" data-i="3"><line x1="87.7" y1="118.3" x2="87.7" y2="160.3"/><rect x="81.2" y="120.2" width="13.1" height="31.9"/></g>
+<g class="dn" data-i="4"><line x1="108.8" y1="146.2" x2="108.8" y2="183.6"/><rect x="102.2" y="152.1" width="13.1" height="29.2"/></g>
+<g class="dn" data-i="5"><line x1="129.8" y1="179.6" x2="129.8" y2="205.4"/><rect x="123.3" y="181.4" width="13.1" height="17.3"/></g>
+<g class="dn" data-i="6"><line x1="150.9" y1="195.0" x2="150.9" y2="228.6"/><rect x="144.4" y="198.7" width="13.1" height="25.7"/></g>
+<g class="dn" data-i="7"><line x1="172.0" y1="217.6" x2="172.0" y2="246.8"/><rect x="165.4" y="224.4" width="13.1" height="18.1"/></g>
+<g class="up" data-i="8"><line x1="193.0" y1="209.7" x2="193.0" y2="250.0"/><rect x="186.5" y="213.6" width="13.1" height="28.9"/></g>
+<g class="up" data-i="9"><line x1="214.1" y1="167.4" x2="214.1" y2="220.4"/><rect x="207.6" y="176.0" width="13.1" height="37.6"/></g>
+<g class="up" data-i="10"><line x1="235.1" y1="139.7" x2="235.1" y2="177.4"/><rect x="228.6" y="147.3" width="13.1" height="28.7"/></g>
+<g class="up" data-i="11"><line x1="256.2" y1="107.0" x2="256.2" y2="151.9"/><rect x="249.7" y="112.0" width="13.1" height="35.3"/></g>
+<g class="up" data-i="12"><line x1="277.3" y1="77.7" x2="277.3" y2="117.9"/><rect x="270.7" y="85.8" width="13.1" height="26.2"/></g>
+<g class="up" data-i="13"><line x1="298.3" y1="50.0" x2="298.3" y2="88.2"/><rect x="291.8" y="58.3" width="13.1" height="27.5"/></g>
+<g class="dn" data-i="14"><line x1="319.4" y1="50.8" x2="319.4" y2="85.9"/><rect x="312.9" y="58.3" width="13.1" height="19.0"/></g>
+<g class="dn" data-i="15"><line x1="340.5" y1="75.7" x2="340.5" y2="101.4"/><rect x="333.9" y="77.3" width="13.1" height="17.9"/></g>
+<g class="dn" data-i="16"><line x1="361.5" y1="86.8" x2="361.5" y2="106.8"/><rect x="355.0" y="95.2" width="13.1" height="9.6"/></g>
+<g class="dn" data-i="17"><line x1="382.6" y1="102.2" x2="382.6" y2="129.3"/><rect x="376.0" y="104.8" width="13.1" height="19.1"/></g>
+<g class="dn" data-i="18"><line x1="403.6" y1="121.6" x2="403.6" y2="149.8"/><rect x="397.1" y="123.9" width="13.1" height="21.2"/></g>
+<g class="dn" data-i="19"><line x1="424.7" y1="143.1" x2="424.7" y2="157.6"/><rect x="418.2" y="145.1" width="13.1" height="4.4"/></g>
+<g class="dn" data-i="20"><line x1="445.8" y1="147.5" x2="445.8" y2="178.3"/><rect x="439.2" y="149.5" width="13.1" height="24.0"/></g>
+<g class="rv"><line class="ln g" x1="435.2" y1="173.4" x2="561.6" y2="173.4" stroke-dasharray="7 5"/><text class="ll g" x="567.6" y="177.4">Now: 104</text></g></svg></div><div class="ch-m"><svg class="chs" viewBox="0 0 420 300" role="img" aria-label="Click the price this market is at right now." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="300"/><g class="meta" data-x0="14.00" data-w="327.60" data-n="26" data-y0="22.00" data-h="252.00" data-lo="99.6337" data-hi="110.5766"></g>
+<g class="dn" data-i="0"><line x1="20.3" y1="56.7" x2="20.3" y2="82.7"/><rect x="16.4" y="58.3" width="7.8" height="23.0"/></g>
+<g class="dn" data-i="1"><line x1="32.9" y1="73.1" x2="32.9" y2="108.9"/><rect x="29.0" y="81.3" width="7.8" height="22.0"/></g>
+<g class="dn" data-i="2"><line x1="45.5" y1="100.6" x2="45.5" y2="123.1"/><rect x="41.6" y="103.4" width="7.8" height="16.8"/></g>
+<g class="dn" data-i="3"><line x1="58.1" y1="118.3" x2="58.1" y2="160.3"/><rect x="54.2" y="120.2" width="7.8" height="31.9"/></g>
+<g class="dn" data-i="4"><line x1="70.7" y1="146.2" x2="70.7" y2="183.6"/><rect x="66.8" y="152.1" width="7.8" height="29.2"/></g>
+<g class="dn" data-i="5"><line x1="83.3" y1="179.6" x2="83.3" y2="205.4"/><rect x="79.4" y="181.4" width="7.8" height="17.3"/></g>
+<g class="dn" data-i="6"><line x1="95.9" y1="195.0" x2="95.9" y2="228.6"/><rect x="92.0" y="198.7" width="7.8" height="25.7"/></g>
+<g class="dn" data-i="7"><line x1="108.5" y1="217.6" x2="108.5" y2="246.8"/><rect x="104.6" y="224.4" width="7.8" height="18.1"/></g>
+<g class="up" data-i="8"><line x1="121.1" y1="209.7" x2="121.1" y2="250.0"/><rect x="117.2" y="213.6" width="7.8" height="28.9"/></g>
+<g class="up" data-i="9"><line x1="133.7" y1="167.4" x2="133.7" y2="220.4"/><rect x="129.8" y="176.0" width="7.8" height="37.6"/></g>
+<g class="up" data-i="10"><line x1="146.3" y1="139.7" x2="146.3" y2="177.4"/><rect x="142.4" y="147.3" width="7.8" height="28.7"/></g>
+<g class="up" data-i="11"><line x1="158.9" y1="107.0" x2="158.9" y2="151.9"/><rect x="155.0" y="112.0" width="7.8" height="35.3"/></g>
+<g class="up" data-i="12"><line x1="171.5" y1="77.7" x2="171.5" y2="117.9"/><rect x="167.6" y="85.8" width="7.8" height="26.2"/></g>
+<g class="up" data-i="13"><line x1="184.1" y1="50.0" x2="184.1" y2="88.2"/><rect x="180.2" y="58.3" width="7.8" height="27.5"/></g>
+<g class="dn" data-i="14"><line x1="196.7" y1="50.8" x2="196.7" y2="85.9"/><rect x="192.8" y="58.3" width="7.8" height="19.0"/></g>
+<g class="dn" data-i="15"><line x1="209.3" y1="75.7" x2="209.3" y2="101.4"/><rect x="205.4" y="77.3" width="7.8" height="17.9"/></g>
+<g class="dn" data-i="16"><line x1="221.9" y1="86.8" x2="221.9" y2="106.8"/><rect x="218.0" y="95.2" width="7.8" height="9.6"/></g>
+<g class="dn" data-i="17"><line x1="234.5" y1="102.2" x2="234.5" y2="129.3"/><rect x="230.6" y="104.8" width="7.8" height="19.1"/></g>
+<g class="dn" data-i="18"><line x1="247.1" y1="121.6" x2="247.1" y2="149.8"/><rect x="243.2" y="123.9" width="7.8" height="21.2"/></g>
+<g class="dn" data-i="19"><line x1="259.7" y1="143.1" x2="259.7" y2="157.6"/><rect x="255.8" y="145.1" width="7.8" height="4.4"/></g>
+<g class="dn" data-i="20"><line x1="272.3" y1="147.5" x2="272.3" y2="178.3"/><rect x="268.4" y="149.5" width="7.8" height="24.0"/></g>
+<g class="rv"><line class="ln g" x1="266.0" y1="173.4" x2="341.6" y2="173.4" stroke-dasharray="7 5"/><text class="ll g" x="347.6" y="177.4">Now: 104</text></g></svg></div></figure>
+      <p class="dr-f" role="status"></p>
+      <div class="dr-ex" hidden><p>The last candle on the right closed at 104. That&#x27;s the price now.</p></div>
+      <div class="dr-hint" hidden>Find the last candle on the right. Where did it finish?</div>
+      <button type="button" class="dr-show" hidden>Show me the answer</button>
+    </section><section class="l-sec l-num" id="a-line-or-candles"><h2><span class="l-no" aria-hidden="true">3</span>A line or candles</h2><p>A line chart joins up the closing prices. It&#x27;s clean and quick to read.</p><p>A candle chart shows the same market with more detail: where price started, where it finished, and how far it went in between. Traders mostly use candles, so that&#x27;s what you&#x27;ll learn next.</p><figure class="ch"><div class="ch-d"><div class="chp" style="--n:2" role="img" aria-label="The same eight closes, drawn two ways."><svg class="chs" viewBox="0 0 420 240" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="240"/><text class="tt" x="14" y="15">Line: just the closes</text>
+<polyline class="series" points="14.0,198.3 69.7,158.9 125.4,172.0 181.1,119.6 236.9,140.6 292.6,77.6 348.3,93.3 404.0,40.9"/></svg><svg class="chs" viewBox="0 0 420 240" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="240"/><g class="meta" data-x0="14.00" data-w="394.00" data-n="8" data-y0="22.00" data-h="192.00" data-lo="97.8760" data-hi="107.5780"></g>
+<text class="tt" x="14" y="15">Candles: the full story</text>
+<g class="up" data-i="0"><line x1="38.6" y1="160.1" x2="38.6" y2="195.7"/><rect x="23.4" y="172.0" width="30.5" height="11.9"/></g>
+<g class="up" data-i="1"><line x1="87.9" y1="132.4" x2="87.9" y2="177.9"/><rect x="72.6" y="142.3" width="30.5" height="29.7"/></g>
+<g class="dn" data-i="2"><line x1="137.1" y1="126.5" x2="137.1" y2="164.1"/><rect x="121.9" y="142.3" width="30.5" height="9.9"/></g>
+<g class="up" data-i="3"><line x1="186.4" y1="100.7" x2="186.4" y2="156.1"/><rect x="171.1" y="112.6" width="30.5" height="39.6"/></g>
+<g class="dn" data-i="4"><line x1="235.6" y1="102.7" x2="235.6" y2="140.3"/><rect x="220.4" y="112.6" width="30.5" height="15.8"/></g>
+<g class="up" data-i="5"><line x1="284.9" y1="73.0" x2="284.9" y2="132.4"/><rect x="269.6" y="80.9" width="30.5" height="47.5"/></g>
+<g class="dn" data-i="6"><line x1="334.1" y1="67.1" x2="334.1" y2="106.7"/><rect x="318.9" y="80.9" width="30.5" height="11.9"/></g>
+<g class="up" data-i="7"><line x1="383.4" y1="43.3" x2="383.4" y2="96.8"/><rect x="368.1" y="53.2" width="30.5" height="39.6"/></g></svg></div></div><div class="ch-m" aria-hidden="true"><div class="chp" style="--n:2" role="img" aria-label="The same eight closes, drawn two ways."><svg class="chs" viewBox="0 0 420 240" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="240"/><text class="tt" x="14" y="15">Line: just the closes</text>
+<polyline class="series" points="14.0,198.3 69.7,158.9 125.4,172.0 181.1,119.6 236.9,140.6 292.6,77.6 348.3,93.3 404.0,40.9"/></svg><svg class="chs" viewBox="0 0 420 240" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="240"/><g class="meta" data-x0="14.00" data-w="394.00" data-n="8" data-y0="22.00" data-h="192.00" data-lo="97.8760" data-hi="107.5780"></g>
+<text class="tt" x="14" y="15">Candles: the full story</text>
+<g class="up" data-i="0"><line x1="38.6" y1="160.1" x2="38.6" y2="195.7"/><rect x="23.4" y="172.0" width="30.5" height="11.9"/></g>
+<g class="up" data-i="1"><line x1="87.9" y1="132.4" x2="87.9" y2="177.9"/><rect x="72.6" y="142.3" width="30.5" height="29.7"/></g>
+<g class="dn" data-i="2"><line x1="137.1" y1="126.5" x2="137.1" y2="164.1"/><rect x="121.9" y="142.3" width="30.5" height="9.9"/></g>
+<g class="up" data-i="3"><line x1="186.4" y1="100.7" x2="186.4" y2="156.1"/><rect x="171.1" y="112.6" width="30.5" height="39.6"/></g>
+<g class="dn" data-i="4"><line x1="235.6" y1="102.7" x2="235.6" y2="140.3"/><rect x="220.4" y="112.6" width="30.5" height="15.8"/></g>
+<g class="up" data-i="5"><line x1="284.9" y1="73.0" x2="284.9" y2="132.4"/><rect x="269.6" y="80.9" width="30.5" height="47.5"/></g>
+<g class="dn" data-i="6"><line x1="334.1" y1="67.1" x2="334.1" y2="106.7"/><rect x="318.9" y="80.9" width="30.5" height="11.9"/></g>
+<g class="up" data-i="7"><line x1="383.4" y1="43.3" x2="383.4" y2="96.8"/><rect x="368.1" y="53.2" width="30.5" height="39.6"/></g></svg></div></div><figcaption>The same eight closes, drawn two ways.</figcaption></figure></section><section class="l-sec l-num" id="zoom-out-before-you-zoom-in"><h2><span class="l-no" aria-hidden="true">4</span>Zoom out before you zoom in</h2><p>Close up, a tiny dip fills the whole screen and looks like a crash. Zoom out, and you see it was nothing.</p><p>When you open any chart, <mark class="mk-l">scroll back a few weeks first</mark>. Then come back to today.</p><figure class="ch"><div class="ch-d"><div class="chp" style="--n:2" role="img" aria-label="The yellow box is the whole of the zoomed-in chart."><svg class="chs" viewBox="0 0 420 240" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="240"/><g class="meta" data-x0="14.00" data-w="394.00" data-n="12" data-y0="22.00" data-h="192.00" data-lo="105.7032" data-hi="110.8857"></g>
+<text class="tt" x="14" y="15">Zoomed in: a crash?</text>
+<g class="dn" data-i="0"><line x1="30.4" y1="43.3" x2="30.4" y2="58.0"/><rect x="20.2" y="49.9" width="20.4" height="4.9"/></g>
+<g class="dn" data-i="1"><line x1="63.2" y1="51.2" x2="63.2" y2="73.0"/><rect x="53.1" y="54.8" width="20.4" height="9.5"/></g>
+<g class="up" data-i="2"><line x1="96.1" y1="57.8" x2="96.1" y2="72.2"/><rect x="85.9" y="63.5" width="20.4" height="1.5"/></g>
+<g class="dn" data-i="3"><line x1="128.9" y1="53.4" x2="128.9" y2="79.7"/><rect x="118.7" y="63.5" width="20.4" height="6.1"/></g>
+<g class="dn" data-i="4"><line x1="161.8" y1="68.2" x2="161.8" y2="91.3"/><rect x="151.6" y="69.6" width="20.4" height="15.9"/></g>
+<g class="dn" data-i="5"><line x1="194.6" y1="80.9" x2="194.6" y2="110.7"/><rect x="184.4" y="85.5" width="20.4" height="18.1"/></g>
+<g class="dn" data-i="6"><line x1="227.4" y1="95.5" x2="227.4" y2="128.3"/><rect x="217.2" y="103.7" width="20.4" height="14.2"/></g>
+<g class="dn" data-i="7"><line x1="260.2" y1="114.2" x2="260.2" y2="127.6"/><rect x="250.1" y="117.9" width="20.4" height="3.9"/></g>
+<g class="dn" data-i="8"><line x1="293.1" y1="111.3" x2="293.1" y2="157.6"/><rect x="282.9" y="121.8" width="20.4" height="27.5"/></g>
+<g class="dn" data-i="9"><line x1="325.9" y1="144.2" x2="325.9" y2="160.4"/><rect x="315.7" y="149.3" width="20.4" height="5.9"/></g>
+<g class="dn" data-i="10"><line x1="358.8" y1="147.1" x2="358.8" y2="169.6"/><rect x="348.6" y="155.2" width="20.4" height="11.2"/></g>
+<g class="dn" data-i="11"><line x1="391.6" y1="165.0" x2="391.6" y2="195.7"/><rect x="381.4" y="166.4" width="20.4" height="21.8"/></g></svg><svg class="chs" viewBox="0 0 420 240" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="240"/><g class="meta" data-x0="14.00" data-w="394.00" data-n="38" data-y0="22.00" data-h="192.00" data-lo="88.7181" data-hi="113.7852"></g>
+<text class="tt" x="14" y="15">Zoomed out: a small dip</text>
+<rect class="zone h" x="356.2" y="43.3" width="51.8" height="41.4"/>
+<g class="up" data-i="0"><line x1="19.2" y1="186.1" x2="19.2" y2="195.7"/><rect x="16.0" y="188.9" width="6.4" height="5.7"/></g>
+<g class="up" data-i="1"><line x1="29.6" y1="185.3" x2="29.6" y2="189.9"/><rect x="26.3" y="185.9" width="6.4" height="2.9"/></g>
+<g class="up" data-i="2"><line x1="39.9" y1="176.6" x2="39.9" y2="188.4"/><rect x="36.7" y="177.8" width="6.4" height="8.1"/></g>
+<g class="up" data-i="3"><line x1="50.3" y1="169.2" x2="50.3" y2="180.6"/><rect x="47.1" y="170.6" width="6.4" height="7.3"/></g>
+<g class="up" data-i="4"><line x1="60.7" y1="165.3" x2="60.7" y2="172.5"/><rect x="57.4" y="166.7" width="6.4" height="3.9"/></g>
+<g class="up" data-i="5"><line x1="71.0" y1="159.9" x2="71.0" y2="167.1"/><rect x="67.8" y="161.2" width="6.4" height="5.5"/></g>
+<g class="up" data-i="6"><line x1="81.4" y1="155.6" x2="81.4" y2="163.9"/><rect x="78.2" y="156.1" width="6.4" height="5.1"/></g>
+<g class="up" data-i="7"><line x1="91.8" y1="144.6" x2="91.8" y2="159.2"/><rect x="88.5" y="146.5" width="6.4" height="9.6"/></g>
+<g class="up" data-i="8"><line x1="102.1" y1="141.4" x2="102.1" y2="146.9"/><rect x="98.9" y="142.9" width="6.4" height="3.6"/></g>
+<g class="dn" data-i="9"><line x1="112.5" y1="140.3" x2="112.5" y2="149.3"/><rect x="109.3" y="142.9" width="6.4" height="3.6"/></g>
+<g class="dn" data-i="10"><line x1="122.9" y1="144.0" x2="122.9" y2="154.4"/><rect x="119.7" y="146.5" width="6.4" height="6.4"/></g>
+<g class="dn" data-i="11"><line x1="133.2" y1="152.5" x2="133.2" y2="158.9"/><rect x="130.0" y="152.9" width="6.4" height="3.6"/></g>
+<g class="dn" data-i="12"><line x1="143.6" y1="155.0" x2="143.6" y2="159.6"/><rect x="140.4" y="156.5" width="6.4" height="1.7"/></g>
+<g class="up" data-i="13"><line x1="154.0" y1="152.0" x2="154.0" y2="161.3"/><rect x="150.8" y="152.5" width="6.4" height="5.7"/></g>
+<g class="up" data-i="14"><line x1="164.3" y1="138.0" x2="164.3" y2="154.3"/><rect x="161.1" y="140.2" width="6.4" height="12.3"/></g>
+<g class="up" data-i="15"><line x1="174.7" y1="134.6" x2="174.7" y2="141.0"/><rect x="171.5" y="135.0" width="6.4" height="5.2"/></g>
+<g class="up" data-i="16"><line x1="185.1" y1="125.7" x2="185.1" y2="137.9"/><rect x="181.9" y="126.3" width="6.4" height="8.7"/></g>
+<g class="up" data-i="17"><line x1="195.4" y1="116.7" x2="195.4" y2="128.6"/><rect x="192.2" y="118.8" width="6.4" height="7.6"/></g>
+<g class="up" data-i="18"><line x1="205.8" y1="108.9" x2="205.8" y2="119.2"/><rect x="202.6" y="109.8" width="6.4" height="9.0"/></g>
+<g class="up" data-i="19"><line x1="216.2" y1="100.9" x2="216.2" y2="110.9"/><rect x="213.0" y="103.9" width="6.4" height="6.0"/></g>
+<g class="up" data-i="20"><line x1="226.6" y1="96.9" x2="226.6" y2="104.4"/><rect x="223.3" y="98.5" width="6.4" height="5.4"/></g>
+<g class="up" data-i="21"><line x1="236.9" y1="87.3" x2="236.9" y2="100.1"/><rect x="233.7" y="90.3" width="6.4" height="8.2"/></g>
+<g class="up" data-i="22"><line x1="247.3" y1="80.1" x2="247.3" y2="91.3"/><rect x="244.1" y="81.6" width="6.4" height="8.7"/></g>
+<g class="dn" data-i="23"><line x1="257.7" y1="81.0" x2="257.7" y2="89.6"/><rect x="254.4" y="81.6" width="6.4" height="5.2"/></g>
+<g class="dn" data-i="24"><line x1="268.0" y1="84.7" x2="268.0" y2="93.2"/><rect x="264.8" y="86.8" width="6.4" height="5.5"/></g>
+<g class="dn" data-i="25"><line x1="278.4" y1="89.4" x2="278.4" y2="93.0"/><rect x="275.2" y="92.3" width="6.4" height="1.5"/></g>
+<g class="dn" data-i="26"><line x1="288.8" y1="90.4" x2="288.8" y2="102.3"/><rect x="285.5" y="92.6" width="6.4" height="7.4"/></g>
+<g class="up" data-i="27"><line x1="299.1" y1="94.8" x2="299.1" y2="100.9"/><rect x="295.9" y="95.8" width="6.4" height="4.2"/></g>
+<g class="up" data-i="28"><line x1="309.5" y1="82.5" x2="309.5" y2="98.0"/><rect x="306.3" y="84.1" width="6.4" height="11.6"/></g>
+<g class="up" data-i="29"><line x1="319.9" y1="78.6" x2="319.9" y2="86.8"/><rect x="316.7" y="80.6" width="6.4" height="3.5"/></g>
+<g class="up" data-i="30"><line x1="330.2" y1="69.4" x2="330.2" y2="82.7"/><rect x="327.0" y="70.5" width="6.4" height="10.1"/></g>
+<g class="up" data-i="31"><line x1="340.6" y1="66.7" x2="340.6" y2="73.0"/><rect x="337.4" y="67.8" width="6.4" height="2.7"/></g>
+<g class="up" data-i="32"><line x1="351.0" y1="56.6" x2="351.0" y2="70.4"/><rect x="347.8" y="58.4" width="6.4" height="9.4"/></g>
+<g class="up" data-i="33"><line x1="361.3" y1="50.4" x2="361.3" y2="59.1"/><rect x="358.1" y="51.0" width="6.4" height="7.4"/></g>
+<g class="dn" data-i="34"><line x1="371.7" y1="49.2" x2="371.7" y2="61.4"/><rect x="368.5" y="51.0" width="6.4" height="7.5"/></g>
+<g class="dn" data-i="35"><line x1="382.1" y1="57.6" x2="382.1" y2="65.5"/><rect x="378.9" y="58.5" width="6.4" height="5.9"/></g>
+<g class="dn" data-i="36"><line x1="392.4" y1="62.8" x2="392.4" y2="75.1"/><rect x="389.2" y="64.4" width="6.4" height="9.1"/></g>
+<g class="dn" data-i="37"><line x1="402.8" y1="71.7" x2="402.8" y2="79.4"/><rect x="399.6" y="73.5" width="6.4" height="5.1"/></g></svg></div></div><div class="ch-m" aria-hidden="true"><div class="chp" style="--n:2" role="img" aria-label="The yellow box is the whole of the zoomed-in chart."><svg class="chs" viewBox="0 0 420 240" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="240"/><g class="meta" data-x0="14.00" data-w="394.00" data-n="12" data-y0="22.00" data-h="192.00" data-lo="105.7032" data-hi="110.8857"></g>
+<text class="tt" x="14" y="15">Zoomed in: a crash?</text>
+<g class="dn" data-i="0"><line x1="30.4" y1="43.3" x2="30.4" y2="58.0"/><rect x="20.2" y="49.9" width="20.4" height="4.9"/></g>
+<g class="dn" data-i="1"><line x1="63.2" y1="51.2" x2="63.2" y2="73.0"/><rect x="53.1" y="54.8" width="20.4" height="9.5"/></g>
+<g class="up" data-i="2"><line x1="96.1" y1="57.8" x2="96.1" y2="72.2"/><rect x="85.9" y="63.5" width="20.4" height="1.5"/></g>
+<g class="dn" data-i="3"><line x1="128.9" y1="53.4" x2="128.9" y2="79.7"/><rect x="118.7" y="63.5" width="20.4" height="6.1"/></g>
+<g class="dn" data-i="4"><line x1="161.8" y1="68.2" x2="161.8" y2="91.3"/><rect x="151.6" y="69.6" width="20.4" height="15.9"/></g>
+<g class="dn" data-i="5"><line x1="194.6" y1="80.9" x2="194.6" y2="110.7"/><rect x="184.4" y="85.5" width="20.4" height="18.1"/></g>
+<g class="dn" data-i="6"><line x1="227.4" y1="95.5" x2="227.4" y2="128.3"/><rect x="217.2" y="103.7" width="20.4" height="14.2"/></g>
+<g class="dn" data-i="7"><line x1="260.2" y1="114.2" x2="260.2" y2="127.6"/><rect x="250.1" y="117.9" width="20.4" height="3.9"/></g>
+<g class="dn" data-i="8"><line x1="293.1" y1="111.3" x2="293.1" y2="157.6"/><rect x="282.9" y="121.8" width="20.4" height="27.5"/></g>
+<g class="dn" data-i="9"><line x1="325.9" y1="144.2" x2="325.9" y2="160.4"/><rect x="315.7" y="149.3" width="20.4" height="5.9"/></g>
+<g class="dn" data-i="10"><line x1="358.8" y1="147.1" x2="358.8" y2="169.6"/><rect x="348.6" y="155.2" width="20.4" height="11.2"/></g>
+<g class="dn" data-i="11"><line x1="391.6" y1="165.0" x2="391.6" y2="195.7"/><rect x="381.4" y="166.4" width="20.4" height="21.8"/></g></svg><svg class="chs" viewBox="0 0 420 240" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="240"/><g class="meta" data-x0="14.00" data-w="394.00" data-n="38" data-y0="22.00" data-h="192.00" data-lo="88.7181" data-hi="113.7852"></g>
+<text class="tt" x="14" y="15">Zoomed out: a small dip</text>
+<rect class="zone h" x="356.2" y="43.3" width="51.8" height="41.4"/>
+<g class="up" data-i="0"><line x1="19.2" y1="186.1" x2="19.2" y2="195.7"/><rect x="16.0" y="188.9" width="6.4" height="5.7"/></g>
+<g class="up" data-i="1"><line x1="29.6" y1="185.3" x2="29.6" y2="189.9"/><rect x="26.3" y="185.9" width="6.4" height="2.9"/></g>
+<g class="up" data-i="2"><line x1="39.9" y1="176.6" x2="39.9" y2="188.4"/><rect x="36.7" y="177.8" width="6.4" height="8.1"/></g>
+<g class="up" data-i="3"><line x1="50.3" y1="169.2" x2="50.3" y2="180.6"/><rect x="47.1" y="170.6" width="6.4" height="7.3"/></g>
+<g class="up" data-i="4"><line x1="60.7" y1="165.3" x2="60.7" y2="172.5"/><rect x="57.4" y="166.7" width="6.4" height="3.9"/></g>
+<g class="up" data-i="5"><line x1="71.0" y1="159.9" x2="71.0" y2="167.1"/><rect x="67.8" y="161.2" width="6.4" height="5.5"/></g>
+<g class="up" data-i="6"><line x1="81.4" y1="155.6" x2="81.4" y2="163.9"/><rect x="78.2" y="156.1" width="6.4" height="5.1"/></g>
+<g class="up" data-i="7"><line x1="91.8" y1="144.6" x2="91.8" y2="159.2"/><rect x="88.5" y="146.5" width="6.4" height="9.6"/></g>
+<g class="up" data-i="8"><line x1="102.1" y1="141.4" x2="102.1" y2="146.9"/><rect x="98.9" y="142.9" width="6.4" height="3.6"/></g>
+<g class="dn" data-i="9"><line x1="112.5" y1="140.3" x2="112.5" y2="149.3"/><rect x="109.3" y="142.9" width="6.4" height="3.6"/></g>
+<g class="dn" data-i="10"><line x1="122.9" y1="144.0" x2="122.9" y2="154.4"/><rect x="119.7" y="146.5" width="6.4" height="6.4"/></g>
+<g class="dn" data-i="11"><line x1="133.2" y1="152.5" x2="133.2" y2="158.9"/><rect x="130.0" y="152.9" width="6.4" height="3.6"/></g>
+<g class="dn" data-i="12"><line x1="143.6" y1="155.0" x2="143.6" y2="159.6"/><rect x="140.4" y="156.5" width="6.4" height="1.7"/></g>
+<g class="up" data-i="13"><line x1="154.0" y1="152.0" x2="154.0" y2="161.3"/><rect x="150.8" y="152.5" width="6.4" height="5.7"/></g>
+<g class="up" data-i="14"><line x1="164.3" y1="138.0" x2="164.3" y2="154.3"/><rect x="161.1" y="140.2" width="6.4" height="12.3"/></g>
+<g class="up" data-i="15"><line x1="174.7" y1="134.6" x2="174.7" y2="141.0"/><rect x="171.5" y="135.0" width="6.4" height="5.2"/></g>
+<g class="up" data-i="16"><line x1="185.1" y1="125.7" x2="185.1" y2="137.9"/><rect x="181.9" y="126.3" width="6.4" height="8.7"/></g>
+<g class="up" data-i="17"><line x1="195.4" y1="116.7" x2="195.4" y2="128.6"/><rect x="192.2" y="118.8" width="6.4" height="7.6"/></g>
+<g class="up" data-i="18"><line x1="205.8" y1="108.9" x2="205.8" y2="119.2"/><rect x="202.6" y="109.8" width="6.4" height="9.0"/></g>
+<g class="up" data-i="19"><line x1="216.2" y1="100.9" x2="216.2" y2="110.9"/><rect x="213.0" y="103.9" width="6.4" height="6.0"/></g>
+<g class="up" data-i="20"><line x1="226.6" y1="96.9" x2="226.6" y2="104.4"/><rect x="223.3" y="98.5" width="6.4" height="5.4"/></g>
+<g class="up" data-i="21"><line x1="236.9" y1="87.3" x2="236.9" y2="100.1"/><rect x="233.7" y="90.3" width="6.4" height="8.2"/></g>
+<g class="up" data-i="22"><line x1="247.3" y1="80.1" x2="247.3" y2="91.3"/><rect x="244.1" y="81.6" width="6.4" height="8.7"/></g>
+<g class="dn" data-i="23"><line x1="257.7" y1="81.0" x2="257.7" y2="89.6"/><rect x="254.4" y="81.6" width="6.4" height="5.2"/></g>
+<g class="dn" data-i="24"><line x1="268.0" y1="84.7" x2="268.0" y2="93.2"/><rect x="264.8" y="86.8" width="6.4" height="5.5"/></g>
+<g class="dn" data-i="25"><line x1="278.4" y1="89.4" x2="278.4" y2="93.0"/><rect x="275.2" y="92.3" width="6.4" height="1.5"/></g>
+<g class="dn" data-i="26"><line x1="288.8" y1="90.4" x2="288.8" y2="102.3"/><rect x="285.5" y="92.6" width="6.4" height="7.4"/></g>
+<g class="up" data-i="27"><line x1="299.1" y1="94.8" x2="299.1" y2="100.9"/><rect x="295.9" y="95.8" width="6.4" height="4.2"/></g>
+<g class="up" data-i="28"><line x1="309.5" y1="82.5" x2="309.5" y2="98.0"/><rect x="306.3" y="84.1" width="6.4" height="11.6"/></g>
+<g class="up" data-i="29"><line x1="319.9" y1="78.6" x2="319.9" y2="86.8"/><rect x="316.7" y="80.6" width="6.4" height="3.5"/></g>
+<g class="up" data-i="30"><line x1="330.2" y1="69.4" x2="330.2" y2="82.7"/><rect x="327.0" y="70.5" width="6.4" height="10.1"/></g>
+<g class="up" data-i="31"><line x1="340.6" y1="66.7" x2="340.6" y2="73.0"/><rect x="337.4" y="67.8" width="6.4" height="2.7"/></g>
+<g class="up" data-i="32"><line x1="351.0" y1="56.6" x2="351.0" y2="70.4"/><rect x="347.8" y="58.4" width="6.4" height="9.4"/></g>
+<g class="up" data-i="33"><line x1="361.3" y1="50.4" x2="361.3" y2="59.1"/><rect x="358.1" y="51.0" width="6.4" height="7.4"/></g>
+<g class="dn" data-i="34"><line x1="371.7" y1="49.2" x2="371.7" y2="61.4"/><rect x="368.5" y="51.0" width="6.4" height="7.5"/></g>
+<g class="dn" data-i="35"><line x1="382.1" y1="57.6" x2="382.1" y2="65.5"/><rect x="378.9" y="58.5" width="6.4" height="5.9"/></g>
+<g class="dn" data-i="36"><line x1="392.4" y1="62.8" x2="392.4" y2="75.1"/><rect x="389.2" y="64.4" width="6.4" height="9.1"/></g>
+<g class="dn" data-i="37"><line x1="402.8" y1="71.7" x2="402.8" y2="79.4"/><rect x="399.6" y="73.5" width="6.4" height="5.1"/></g></svg></div></div><figcaption>The yellow box is the whole of the zoomed-in chart.</figcaption></figure></section>
+        <section class="l-sec" id="step-by-step"><h2>Step by step</h2><ol class="l-steps"><li>Check the name: is it the market you wanted?</li><li>Check the timeframe.</li><li>Scroll back and look at the bigger picture.</li><li>Come back to the right-hand edge and find the price now.</li></ol></section>
+        
+        <div class="l-box warn"><p class="l-h">Watch out</p><p>Staring at the last few minutes and thinking that&#x27;s the whole market. Zoom out first, every time.</p></div>
+        <section class="l-sec l-kw" id="key-words"><h2>Key words</h2><p class="l-kw-h">Say what each one means in your head, then tap to check.</p><div class="l-cards"><details class="fc"><summary>Symbol</summary><p>The short name for a market, like EURUSD.</p></details><details class="fc"><summary>Timeframe</summary><p>How much time each candle covers.</p></details><details class="fc"><summary>Line chart</summary><p>A simple chart that joins up the closing prices.</p></details></div></section>
+        <div class="l-recap"><p class="l-h">Remember</p><ul><li>Price goes up the side. Time goes along the bottom.</li><li>The right-hand edge is now.</li><li>Zoom out before you decide anything.</li></ul></div>
+        <div class="l-more"><a class="l-try" href="/today">See what markets are doing on the Today page →</a><a class="lv-pdf l-pdf" href="/pdf/bxtrades-level-2-foundations.pdf" download data-goatcounter-click="pdf-level-2"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download Level 2 as a PDF<small>373 KB · read offline or print</small></a></div>
+    
+    <section class="qz" aria-labelledby="qz-h">
+      <h2 id="qz-h">Quick check</h2>
+      <p class="muted">Get all three right and the lesson is ticked off.</p>
+      <ol class="qz-list"><li class="qz-q" data-c="1"><p class="qz-t">1. Where on a chart is the most recent price?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">The very top</button><button type="button" class="qz-o" data-i="1">The far right</button><button type="button" class="qz-o" data-i="2">The far left</button></div><p class="qz-f" role="status"></p></li><li class="qz-q" data-c="0"><p class="qz-t">2. Something looks wrong with your chart. What do you check first?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">The name and the timeframe</button><button type="button" class="qz-o" data-i="1">Your internet speed</button><button type="button" class="qz-o" data-i="2">The news</button></div><p class="qz-f" role="status"></p></li><li class="qz-q" data-c="2"><p class="qz-t">3. Why zoom out first?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">It makes price move slower</button><button type="button" class="qz-o" data-i="1">Candles only work zoomed out</button><button type="button" class="qz-o" data-i="2">A small dip can look like a crash up close</button></div><p class="qz-f" role="status"></p></li></ol>
+      <p class="qz-done" role="status" hidden>✓ Lesson done. Nice one.</p>
+      <button type="button" class="qz-again" hidden>Try again</button>
+    </section>
+    <nav class="l-nav" aria-label="Lessons"><a class="l-prev" href="/learn/trading-words">← <span>Trading words you&#x27;ll hear everywhere</span></a><a class="l-next btn primary" href="/learn/candlesticks"><span class="l-next-k">Up next · Lesson 9</span><b>Candlesticks</b><svg class="lt-g" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><line x1="14" y1="8" x2="14" y2="34"/><rect class="g-up" x="10" y="14" width="8" height="14" rx="1.5"/><line x1="32" y1="5" x2="32" y2="30"/><rect class="g-dn" x="28" y="11" width="8" height="13" rx="1.5"/><line x1="50" y1="3" x2="50" y2="27"/><rect class="g-up" x="46" y="7" width="8" height="15" rx="1.5"/></svg><span class="l-next-go" aria-hidden="true">→</span></a></nav>
+    <div class="l-after">
+    <div class="hp" data-hp="your-first-look-at-a-chart"><b>Was this lesson helpful?</b><div class="hp-btns"><button type="button" data-hp-v="yes" aria-pressed="false">👍 Yes</button><button type="button" data-hp-v="no" aria-pressed="false">👎 Not really</button></div><p class="hp-msg" role="status"></p></div>
+    <section class="ask" aria-labelledby="ask-h">
+      <h2 id="ask-h">Stuck on something?</h2>
+      <p>Ask in <b>❓ questions</b> on my free Discord. No question is too basic. Someone in the server, often me, will help.</p>
+      <div class="ask-go">
+        <a class="btn primary" href="https://discord.com/channels/1565385965348847718/1565393456099229776" target="_blank" rel="noopener" data-ask="Lesson 8: Your first look at a chart" data-goatcounter-click="ask-your-first-look-at-a-chart">Ask about this lesson ↗</a>
+        <a class="ask-join" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener" data-goatcounter-click="ask-join-your-first-look-at-a-chart">Not in the server yet? Join free first</a>
+      </div>
+      <p class="ask-tip small">Tip: we copy "<span>Lesson 8: Your first look at a chart</span>" for you, so you can paste it as your post title. Pick the <b>Beginner</b> tag.</p>
+    </section>
+    <div data-nl="lesson"></div>
+    </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-ft">
+    <nav class="ft-dir" aria-label="Site map">
+      <div><h2>Plan a trade</h2><ul>
+        <li><a href="/plan">Trading plan builder</a></li><li><a href="/risk">Risk calculator</a></li><li><a href="/today">Today</a></li><li><a href="/calendar">News calendar</a></li><li><a href="/sessions">Session clock</a></li></ul></div>
+      <div><h2>Practise and review</h2><ul>
+        <li><a href="/replay">Replay simulator</a></li><li><a href="/backtester">Strategy backtester</a></li><li><a href="/bullrun">Bull Run</a></li><li><a href="/playground">Playgrounds</a></li><li><a href="/journal">Trade journal</a></li><li><a href="/templates">Free templates</a></li><li><a href="/backtests">Backtests</a></li></ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="/learn/">Free course</a></li><li><a href="/progress">My progress</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/cheatsheet">Cheat sheets</a></li><li><a href="/videos">Videos</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
+      <div><h2>Prop firms and more</h2><ul>
+        <li><a href="/prop-firms">Prop firm comparison</a></li><li><a href="/tracker">Eval tracker</a></li><li><a href="/prop-calculator">Prop calculator</a></li><li><a href="/simulator">Pass simulator</a></li><li><a href="/#deal">TradersScale 40% off</a></li>
+        <li><a href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">Discord</a></li><li><a href="https://www.tiktok.com/@bxtrades_" target="_blank" rel="noopener">TikTok</a></li><li><a href="/about">About BX</a></li><li><a href="/vote">Vote on what's next</a></li><li><a href="/media">Media kit</a></li></ul></div>
+    </nav>
+    <div class="ft-foot">
+      <p><strong>Not a broker.</strong> BXTrades is my personal education site. I'm not a broker or investment firm, I never manage anyone's money, and I'll never DM you asking you to invest.</p>
+      <p><strong>Disclaimer:</strong> Everything here is for education and entertainment, not financial advice. I'm not a financial adviser. Results shown are from a paper (simulated) account or backtests. Trading carries a high risk of loss and isn't suitable for everyone. Past performance doesn't guarantee future results.</p>
+      <p>Brand deals or questions: <a href="mailto:bxtrades1@gmail.com">bxtrades1@gmail.com</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+      <p class="mono">© <span id="year">2026</span> BXTrades · <span id="updated"></span></p>
+    </div>
+  </footer>
+
+  <script src="/script.js?v=37"></script>
+  <script src="/learn.js?v=18"></script><script src="/course-fx.js?v=5"></script><script src="/chart-play.js?v=2"></script><script src="/nl.js?v=5" defer></script>
+</body>
+</html>

@@ -462,9 +462,16 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - Saved as `bxt-find-level-v1` in this browser: the course page then points its start button and the right notebook at the result. It never ticks lessons off. GoatCounter: `level-check-start` and `level-check-<n>`, which show where people land.
 
 ## Stages (24 Dec 2026): overrides older notes about course order
-- 106 lessons, 20 levels, four stages of five levels: **Beginner** (1-5), **Intermediate** (6-10), **Advanced** (11-15), **Trading for real** (16-20). Boris asked for groups like BabyPips. They live in `stages` in `data/course.json`; `course.py` stops if stages and levels don't match.
+- 117 lessons, 20 levels, four stages of five levels: **Beginner** (1-5), **Intermediate** (6-10), **Advanced** (11-15), **Trading for real** (16-20). Boris asked for groups like BabyPips. They live in `stages` in `data/course.json`; `course.py` stops if stages and levels don't match.
 - The four cards at the top of /learn/ jump to their shelf and fill with colour as lessons get done (learn.js). The word next to a level is always its stage: "Beginner · Level 3".
 - New levels: The bigger picture, Volume profile and order flow, Advanced smart money. Anyone who had passed everything else keeps their certificate (certificate.js).
 - `charts.py` can draw a volume profile (`"profile"`, worked out from the candles) and an order book (`"type": "book"`).
 - Lessons mention "Level N" in two places (pick-one-setup and paper-trade-it). Check them if levels move.
 - Level numbers are in the PDF file names, so old ones must be deleted when levels move.
+
+## Zero to first trade (24 Dec 2026)
+- 11 new lessons so a complete beginner can get to a first practice trade: Level 1 and 2 got two each, Level 3 got seven. Level 3 now runs: pips, order types, practice account, order ticket, size, a simple plan, the trade, while it's open, afterwards, the next 20.
+- Level 3 uses one trade the whole way through: £1,500 account, 1% risk (£15), buy at 101, stop 98, target 107, 5 units. Change one number and you have to change them all.
+- `charts.py` can draw an order ticket (`"type": "ticket"`).
+- The animated chart under each level's lessons on /learn/ was removed (Boris didn't think it was needed). Charts inside lessons still play.
+- The TradingView steps in open-a-practice-account were checked on 24 Dec 2026. Check them again if their menus change.

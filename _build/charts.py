@@ -8,6 +8,7 @@ A chart spec is a dict. Types:
   line:    {"type":"line", "series":[[x, y], ...], "lines":[...], "notes":[...]}
   bars:    {"type":"bars", "bars":[["label", value, "g|r|ink|hi"], ...], "unit":"£"}
   candles can also take "profile": {"from":0, "to":40, "va":true, "lines":["poc","vah","val"]} with "pad" for the empty space it's drawn in
+  ticket:  {"type":"ticket", "side":"buy", "rows":[["Price", "101.00", "Where you get in"], ...], "button":"Buy 5 at 101.00"}
   book:    {"type":"book", "asks":[[price, size], ...], "bids":[...]}
   panels:  {"type":"panels", "panels":[spec, spec, ...]}  (side by side)
 Price references: a number, or {"i":5,"at":"high|low|open|close"}.
@@ -451,8 +452,46 @@ def draw_book(spec, x0, y0, w, h):
     return o
 
 
+def draw_ticket(spec, x0, y0, w, h):
+    """An order ticket: {"type":"ticket", "side":"buy", "rows":[["Price", "101.00", "Where you get in"], ...], "button":"Buy 5 at 101.00"}.
+    The third part of a row is the explanation beside it (leave it empty for a ticket without labels)."""
+    rows = spec["rows"]; helped = any(r[2] for r in rows); narrow = w < 500
+    cw = min(w - 28, 300) if not helped else (200 if narrow else 290)
+    x = x0 + 14 if helped else x0 + (w - cw) / 2
+    top, buy = y0 + 14, spec.get("side", "buy") == "buy"
+    o = [f'<rect class="subbg" x="{x:.1f}" y="{top}" width="{cw}" height="{h - 28}" rx="10"/>']
+    hw = (cw - 30) / 2
+    for k, (lab, on, c) in enumerate((("Sell", not buy, "r"), ("Buy", buy, "g"))):
+        bx = x + 10 + k * (hw + 10)
+        o.append(f'<rect class="{"zone " + c if on else "pbg"}" x="{bx:.1f}" y="{top + 10}" width="{hw:.1f}" height="32" rx="7"/>')
+        o.append(f'<text class="{c if on else "m"}" x="{bx + hw / 2:.1f}" y="{top + 31}" text-anchor="middle">{lab}</text>')
+    if helped:
+        o.append(f'<text class="nt k" x="{x + cw + 16:.1f}" y="{top + 31}">Up or down?</text>')
+    y1 = top + 54; rh = (h - 28 - 54 - 52) / len(rows)
+    for k, (lab, val, tip) in enumerate(rows):
+        y = y1 + k * rh; mid = y + rh / 2 + 4
+        c = "g" if lab == "Take profit" else "r" if lab == "Stop loss" else "k"
+        bw = 78 if narrow else 104
+        o.append(f'<text class="bl" x="{x + 12:.1f}" y="{mid:.1f}">{esc(lab)}</text>')
+        o.append(f'<rect class="pbg" x="{x + cw - bw - 10:.1f}" y="{y + 4:.1f}" width="{bw}" height="{rh - 8:.1f}" rx="6"/>')
+        o.append(f'<text class="{c}" x="{x + cw - 20:.1f}" y="{mid:.1f}" text-anchor="end">{esc(val)}</text>')
+        if tip:
+            ws, ls = tip.split(), [""]
+            for z in ws:  # wrap on phones
+                if len(ls[-1]) + len(z) > (21 if narrow else 34): ls.append("")
+                ls[-1] = (ls[-1] + " " + z).strip()
+            for j, l in enumerate(ls):
+                o.append(f'<text class="nt {c}" x="{x + cw + 16:.1f}" y="{mid + (j - (len(ls) - 1) / 2) * 17:.1f}">{esc(l)}</text>')
+    by = top + h - 28 - 44
+    o.append(f'<rect class="zone {"g" if buy else "r"}" x="{x + 10:.1f}" y="{by}" width="{cw - 20}" height="34" rx="8"/>')
+    o.append(f'<text class="{"g" if buy else "r"}" x="{x + cw / 2:.1f}" y="{by + 22}" text-anchor="middle">{esc(spec["button"])}</text>')
+    return o
+
+
 def draw(spec, x0, y0, w, h):
     t = spec.get("type", "candles")
+    if t == "ticket":
+        return draw_ticket(spec, x0, y0, w, h)
     if t == "line":
         return draw_line(spec, x0, y0, w, h)
     if t == "book":

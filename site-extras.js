@@ -248,7 +248,7 @@
 
   function load() {
     if (data) return Promise.resolve(data);
-    return fetch("/data/search.json?v=7").then(function (r) { return r.json(); }).then(function (j) { data = j; return j; });
+    return fetch("/data/search.json?v=8").then(function (r) { return r.json(); }).then(function (j) { data = j; return j; });
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function score(e, q, words) {
@@ -503,7 +503,7 @@
   function refresh() { var s = compute(); paintChip(s); if (!panel.hidden) paintPanel(s); return s; }
   function open() {
     var s = refresh(); paintPanel(s); panel.hidden = false; place(); chip.setAttribute("aria-expanded", "true");
-    if (!lessons) fetch("/data/lessons.json?v=4").then(function (r) { return r.json(); }).then(function (j) { lessons = j; if (!panel.hidden) paintPanel(compute()); }).catch(function () {});
+    if (!lessons) fetch("/data/lessons.json?v=5").then(function (r) { return r.json(); }).then(function (j) { lessons = j; if (!panel.hidden) paintPanel(compute()); }).catch(function () {});
     if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "xp-open", title: "XP panel opened", event: true });
   }
   function close() { panel.hidden = true; chip.setAttribute("aria-expanded", "false"); }
@@ -583,7 +583,7 @@ window.BX_PATHS = {
     return;
   }
   var ids = BX_PATHS[type];
-  fetch("/data/lessons.json?v=4").then(function (r) { return r.json(); }).then(function (all) {
+  fetch("/data/lessons.json?v=5").then(function (r) { return r.json(); }).then(function (all) {
     var T = {}; all.forEach(function (l) { T[l[0]] = l[1]; });
     var n = ids.filter(function (id) { return done[id]; }).length, next = ids.filter(function (id) { return !done[id]; })[0];
     box.innerHTML = '<p class="lpath-k">Your path · ' + NAMES[type] + '</p><h2>' + (next ? n + " of 8 done" : "Path complete 🎉") + "</h2>" +
@@ -866,7 +866,7 @@ window.BXBadge = function (b) {
     return p.year + "-" + p.month + "-" + p.day;
   }
   var lessonsP = null;
-  function lessons() { if (!lessonsP) lessonsP = fetch("/data/lessons.json?v=4").then(function (r) { return r.json(); }).catch(function () { return []; }); return lessonsP; }
+  function lessons() { if (!lessonsP) lessonsP = fetch("/data/lessons.json?v=5").then(function (r) { return r.json(); }).catch(function () { return []; }); return lessonsP; }
 
   function summary() {
     var s = window.BXXP ? BXXP.compute() : { xp: 0, lv: 0, course: {}, due: 0, playedToday: false };
