@@ -125,7 +125,7 @@ def _words(o):
     if isinstance(o, list):
         return sum(_words(x) for x in o)
     if isinstance(o, dict):
-        return sum(_words(v) for k, v in o.items() if k not in ("id", "thumb", "pic", "video", "ep"))
+        return sum(_words(v) for k, v in o.items() if k not in ("id", "thumb", "pic", "video", "ep", "clip"))
     return 0
 
 
@@ -222,11 +222,11 @@ for li, lv in enumerate(C["levels"]):
     rows = []
     lv_lessons = [x for x in flat if x["level"] is lv]
     for le in lv_lessons:
-        vid = '<span class="ls-v" title="Has a video">▶</span>' if le.get("video") else ""
+        vid = '<span class="ls-v" title="Has a video">▶</span>' if le.get("video") or le.get("clip") else ""
         rows.append(f'''<li data-id="{le["id"]}" data-title="{esc(le["title"])}"><a href="/learn/{le["id"]}"><span class="ls-n">{le["n"]:02d}</span><span class="ls-t">{esc(le["title"])}<small>{esc(le["idea"][:96].rsplit(" ", 1)[0] + ("…" if len(le["idea"]) > 96 else ""))}</small></span>{vid}<span class="ls-s" aria-hidden="true"></span><span class="sr-only ls-sr"></span></a></li>''')
     n = len(rows)
     mins = sum(lesson_min(x) for x in lv_lessons)
-    vids = sum(1 for x in lv_lessons if x.get("video"))
+    vids = sum(1 for x in lv_lessons if x.get("video") or x.get("clip"))
     LV_MIN[lv["id"]] = mins
     nq, npass = test_size(lv)
     tiles.append(f'''<button type="button" class="lt" role="tab" id="lt-{lv["id"]}" aria-controls="lv-{lv["id"]}" aria-selected="false" data-level="{lv["id"]}" style="--lv:{ink(lv["id"])}">
@@ -348,7 +348,7 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free trading course for complete beginners: {TOTAL} short lessons in order, from what trading is to your first practice trade, risk, strategy and prop firm evals.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/notebook.css?v=6">', scripts='<script src="/learn.js?v=18"></script><script src="/lesson-find.js?v=1"></script><script src="/level-check.js?v=3"></script>' + FX_JS))
+    head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/notebook.css?v=6">', scripts='<script src="/learn.js?v=19"></script><script src="/lesson-find.js?v=1"></script><script src="/level-check.js?v=3"></script>' + FX_JS))
 
 # ---------- lesson search (lesson-find.js): title, idea, headings and key words of every lesson. Raise data-v on #lf when it changes ----------
 FIND = []
@@ -513,13 +513,16 @@ for i, le in enumerate(flat):
                   '<div class="qk-deck" hidden><div class="qk-bar"><i></i></div><div class="qk-track">' +
                   "".join(f'<article class="qk-card{" warn" if t == "Watch out" else ""}" aria-label="Card {ci + 1} of 4: {t}"><p class="qk-n">{ci + 1} / 4 · {t}</p>{b}</article>' for ci, (t, b) in enumerate(qcards)) +
                   '</div><div class="qk-nav"><button type="button" class="btn qk-prev" aria-label="Previous card">←</button><button type="button" class="btn primary qk-next">Next →</button></div></div></section>')
+    clip = le.get("clip")  # our own explainer video (made with _build/video), after the guess box so it doesn't give the answer away
+    clip_html = (f'<figure class="lclip" id="watch"><div class="lclip-v"><video src="{clip["src"]}" poster="{clip["poster"]}" width="1280" height="720" preload="none" playsinline controls data-clip="{le["id"]}" aria-label="Video: {esc(le["title"])}"></video><button type="button" class="lclip-b" hidden aria-label="Play the video"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg></span></button></div>'
+                 f'<figcaption><b>Prefer to watch?</b> {clip["len"]}, with captions. The full lesson is below.</figcaption></figure>') if clip else ""
     gs = GUESS.get(le["id"])
     guess_html = (f'<section class="gs" data-c="{gs["c"]}" data-id="{le["id"]}" aria-labelledby="gs-q"><p class="gs-k">Before you read: what do you think? <span class="gs-n">No score, just a guess</span></p><p class="gs-q" id="gs-q">{esc(gs["q"])}</p>'
                   '<div class="gs-os">' + "".join(f'<button type="button" data-i="{k}">{esc(a)}</button>' for k, a in enumerate(gs["a"])) + "</div>"
                   f'<p class="gs-a" role="status" data-r="{esc(gs["r"])}"></p></section>') if gs else ""
     n_ch = len([x for x in le.get("sections", []) if x.get("chart")])
     plural = lambda n, w: f"{n} {w}{'' if n == 1 else 's'}"
-    chips = "".join(f"<li>{x}</li>" for x in [f"About {lesson_min(le)} min"] + ([plural(n_ch, "chart")] if n_ch else []) + ([plural(len(all_dr), "practice question")] if all_dr else []) + ([f"Something to play with"] if le.get("play") else []))
+    chips = "".join(f"<li>{x}</li>" for x in [f"About {lesson_min(le)} min"] + (["1 video"] if le.get("clip") else []) + ([plural(n_ch, "chart")] if n_ch else []) + ([plural(len(all_dr), "practice question")] if all_dr else []) + ([f"Something to play with"] if le.get("play") else []))
     main = f'''  <main class="page lesson" style="--lv:{ink(lv["id"])}" data-id="{le["id"]}" data-total="{TOTAL}" data-ids="{" ".join(ids)}">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">{esc(le["title"])}</li></ol></nav>
     <div class="l-grid">
@@ -538,6 +541,7 @@ for i, le in enumerate(flat):
     </header>
     {quick_html}
         {guess_html}
+        {clip_html}
         {why_html}
         <div class="l-box pic"><p class="l-h">Picture it</p><p>{esc(le["picture"])}</p></div>
         {pic}
@@ -576,7 +580,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=4">', scripts='<script src="/learn.js?v=18"></script>' + FX_JS + '<script src="/nl.js?v=5" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
+        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=5">', scripts='<script src="/learn.js?v=19"></script>' + FX_JS + '<script src="/nl.js?v=5" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
 
 lost = [(k, m) for k, v in MARKS.items() for m in v if (k, m) not in USED]
 assert not lost, f"Highlights that don't match the lesson text any more: {lost}"

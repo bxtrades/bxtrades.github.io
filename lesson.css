@@ -301,3 +301,18 @@ main.lesson .l-why b.w-up{color:var(--green)}main.lesson .l-why b.w-dn{color:var
 main.lesson .cp-bar{padding:.55rem .7rem 0}
 main.lesson .cp .cp-bar+figcaption{border-top:0;padding-top:.3rem}
 main.lesson .cp .cp-bar:last-child{padding-bottom:.55rem}
+
+/* Explainer video, after the guess box */
+.lclip{margin:1.4rem 0 0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.lclip-v{position:relative}
+.lclip video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#f3ecdd}
+.lclip-b{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.lclip-b span{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#f6d64a;box-shadow:0 10px 30px rgba(60,45,20,.28);transition:transform .2s}
+.lclip-b:hover span{transform:scale(1.06)}
+.lclip-b svg{width:34px;height:34px;margin-left:5px;fill:#1d1c1a}
+.lclip-b:focus-visible{outline:3px solid var(--hi);outline-offset:-6px;border-radius:18px}
+.lclip-b[hidden]{display:none}
+.lclip figcaption{padding:.8rem 1.2rem .9rem;font-size:.95rem;line-height:1.45;color:var(--muted)}
+.lclip figcaption b{color:var(--ink);margin-right:.3rem}
+@media(max-width:700px){.lclip-b span{width:64px;height:64px}.lclip-b svg{width:26px;height:26px}}
+@media print{.lclip{display:none}}

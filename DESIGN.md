@@ -479,3 +479,8 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 ## Discount wording (24 Dec 2026)
 - Say "max discount", never a fixed percentage: the offers change on the firms' own sites. One code, BXTRADES, for TradersScale and FundedNext. Always labelled "Ad".
 - It appears on the homepage (`#deal` and the FAQ, twice), tools.html, the footer (footer.html, shell.py and every page), live-banner.html, about, terms, privacy, media and llms.txt.
+
+## Lesson videos (24 Dec 2026)
+- A lesson gets a video with `"clip": {"src", "poster", "len"}` in data/course.json. Files live in /clips (720p, under about 5 MB). It sits after the guess box, loads only when tapped, and the service worker must never cache .mp4.
+- Style Boris approved: clean cards on cream, real trade charts, big text, soft piano, logo end card. No doodle people. Scripts are in `_build/video` (page.html draws it, film.py films it, voice3.py records the free Pocket TTS "bria" voice, mix.py adds music). Check every take by turning it back into text: these voices sometimes skip words.
+- GoatCounter: clip-play-<lesson> and clip-end-<lesson>.

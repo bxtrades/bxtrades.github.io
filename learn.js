@@ -368,3 +368,15 @@
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove("wait"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -12% 0px" });
   ms.forEach(function (m) { if (m.getBoundingClientRect().top > innerHeight) { m.classList.add("wait"); io.observe(m); } });
 })();
+
+// Explainer videos: count who presses play and who gets to the end (GoatCounter: clip-play-<lesson>, clip-end-<lesson>)
+(function () {
+  var v = document.querySelector("video[data-clip]"); if (!v) return;
+  var did = {};
+  function hit(k) { if (did[k]) return; did[k] = 1; try { window.goatcounter && goatcounter.count({ path: "clip-" + k + "-" + v.dataset.clip, title: "Lesson video " + k, event: true }); } catch (e) {} }
+  // Big play button first, the browser's own controls once it's running
+  var b = v.parentNode.querySelector(".lclip-b");
+  if (b) { v.controls = false; b.hidden = false; b.addEventListener("click", function () { v.controls = true; b.hidden = true; v.focus(); v.play(); }); }
+  v.addEventListener("play", function () { hit("play"); });
+  v.addEventListener("timeupdate", function () { if (v.duration && v.currentTime > v.duration * 0.9) hit("end"); });
+})();

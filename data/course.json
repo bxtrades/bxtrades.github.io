@@ -33243,7 +33243,12 @@
        "hint": "Turn each one into R.",
        "explain": "That's +1R, +3R and +0.5R. The smallest amount of money was the best trading."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/thinking-in-r.mp4",
+      "poster": "/clips/thinking-in-r.jpg",
+      "len": "1:23"
+     }
     },
     {
      "id": "expectancy",
