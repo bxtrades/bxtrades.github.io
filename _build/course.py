@@ -514,9 +514,9 @@ for i, le in enumerate(flat):
                   "".join(f'<article class="qk-card{" warn" if t == "Watch out" else ""}" aria-label="Card {ci + 1} of 4: {t}"><p class="qk-n">{ci + 1} / 4 · {t}</p>{b}</article>' for ci, (t, b) in enumerate(qcards)) +
                   '</div><div class="qk-nav"><button type="button" class="btn qk-prev" aria-label="Previous card">←</button><button type="button" class="btn primary qk-next">Next →</button></div></div></section>')
     gs = GUESS.get(le["id"])
-    guess_html = (f'<section class="gs" data-c="{gs["c"]}" data-id="{le["id"]}" aria-labelledby="gs-q"><p class="gs-k">Guess first</p><p class="gs-q" id="gs-q">{esc(gs["q"])}</p>'
+    guess_html = (f'<section class="gs" data-c="{gs["c"]}" data-id="{le["id"]}" aria-labelledby="gs-q"><p class="gs-k">Before you read: what do you think? <span class="gs-n">No score, just a guess</span></p><p class="gs-q" id="gs-q">{esc(gs["q"])}</p>'
                   '<div class="gs-os">' + "".join(f'<button type="button" data-i="{k}">{esc(a)}</button>' for k, a in enumerate(gs["a"])) + "</div>"
-                  f'<p class="gs-a" role="status" data-r="{esc(gs["r"])}">No score. Just see what you think.</p></section>') if gs else ""
+                  f'<p class="gs-a" role="status" data-r="{esc(gs["r"])}"></p></section>') if gs else ""
     n_ch = len([x for x in le.get("sections", []) if x.get("chart")])
     plural = lambda n, w: f"{n} {w}{'' if n == 1 else 's'}"
     chips = "".join(f"<li>{x}</li>" for x in [f"About {lesson_min(le)} min"] + ([plural(n_ch, "chart")] if n_ch else []) + ([plural(len(all_dr), "practice question")] if all_dr else []) + ([f"Something to play with"] if le.get("play") else []))
@@ -576,7 +576,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=3">', scripts='<script src="/learn.js?v=18"></script>' + FX_JS + '<script src="/nl.js?v=5" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
+        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=4">', scripts='<script src="/learn.js?v=18"></script>' + FX_JS + '<script src="/nl.js?v=5" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
 
 lost = [(k, m) for k, v in MARKS.items() for m in v if (k, m) not in USED]
 assert not lost, f"Highlights that don't match the lesson text any more: {lost}"
