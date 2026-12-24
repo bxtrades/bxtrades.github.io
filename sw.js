@@ -2,7 +2,7 @@
 // Pages: try the network first (so updates show straight away), fall back to the saved copy.
 // Files like CSS, JS and images: show the saved copy instantly, refresh it in the background.
 // Change VERSION whenever you want every visitor to drop their old saved copies.
-const VERSION = "bxt-v155";
+const VERSION = "bxt-v156";
 const CORE = [
   "/", "/tracker", "/prop-calculator", "/journal",
   "/sessions", "/calendar", "/calendar.css?v=32", "/calendar.js?v=29", "/data/us-calendar.json", "/glossary", "/cheatsheet", "/candlestick-patterns-cheat-sheet", "/chart-patterns-cheat-sheet", "/smart-money-cheat-sheet", "/order-types-cheat-sheet", "/indicators-cheat-sheet", "/trading-setups-cheat-sheet", "/news-cheat-sheet", "/volume-profile-cheat-sheet", "/cheatsheets.css?v=3", "/links", "/privacy", "/terms", "/404.html",

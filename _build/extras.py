@@ -188,7 +188,7 @@ ABOUT = '''  <main class="page ab" id="about">
     <section class="ab-sec"><h2>How the site is paid for</h2>
       <p>It costs very little to run, and right now everything on it is free. The only ways it can earn anything:</p>
       <ul class="ab-list">
-        <li>The TradersScale code <b>BXTRADES</b> is an affiliate code: if you use it, you get a discount and I may earn a commission. Please don't pick a prop firm because of a discount.</li>
+        <li>The code <b>BXTRADES</b> for TradersScale and FundedNext is an affiliate code: if you use it, you get a discount and I may earn a commission. Please don't pick a prop firm because of a discount.</li>
         <li>Brand deals, which are always labelled. See the <a href="/media">media kit</a>.</li>
       </ul>
     </section>

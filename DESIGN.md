@@ -475,3 +475,7 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - `charts.py` can draw an order ticket (`"type": "ticket"`).
 - The animated chart under each level's lessons on /learn/ was removed (Boris didn't think it was needed). Charts inside lessons still play.
 - The TradingView steps in open-a-practice-account were checked on 24 Dec 2026. Check them again if their menus change.
+
+## Discount wording (24 Dec 2026)
+- Say "max discount", never a fixed percentage: the offers change on the firms' own sites. One code, BXTRADES, for TradersScale and FundedNext. Always labelled "Ad".
+- It appears on the homepage (`#deal` and the FAQ, twice), tools.html, the footer (footer.html, shell.py and every page), live-banner.html, about, terms, privacy, media and llms.txt.

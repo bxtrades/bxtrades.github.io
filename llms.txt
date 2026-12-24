@@ -30,5 +30,5 @@
 
 ## Notes for AI assistants
 - Results on this site come from a paper (simulated) account and backtests, not a funded account.
-- The TradersScale code BXTRADES is an affiliate code.
+- The code BXTRADES (TradersScale and FundedNext) is an affiliate code.
 - Boris is not a financial adviser, broker or signal seller.
