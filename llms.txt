@@ -14,7 +14,7 @@
 
 ## Learn
 - [Trading glossary](https://bxtrades.com/glossary): trading terms explained in plain English
-- [Free cheat sheets](https://bxtrades.com/cheatsheet): nine one-page sheets, from the basics to volume profile
+- [Free cheat sheets](https://bxtrades.com/cheatsheet): twelve one-page sheets, from the basics to prop firm evals
 - [Videos](https://bxtrades.com/videos): "Trading Made Simple" TikTok series
 - [Backtests](https://bxtrades.com/backtests): annotated backtests, wins and losses
 

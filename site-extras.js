@@ -115,10 +115,11 @@
   if (sheetLink) {
     var SH = [["/cheatsheet#basics", "cheatsheet", "#e3b02e", "The basics", "New to this? Start here"], ["/candlestick-patterns-cheat-sheet", "sheet-candles", "#c9693f", "Candlestick patterns", "12 candles worth knowing"], ["/order-types-cheat-sheet", "sheet-orders", "#a8506b", "Order types", "Limit, stop, market and more"],
       ["/chart-patterns-cheat-sheet", "sheet-charts", "#5a6fae", "Chart patterns", "And when each one is wrong"], ["/indicators-cheat-sheet", "sheet-indicators", "#3f8f63", "Indicators", "RSI, MACD, VWAP and more"], ["/smart-money-cheat-sheet", "sheet-smc", "#4a8f6c", "Smart money", "Sweeps, gaps and order blocks"],
-      ["/trading-setups-cheat-sheet", "sheet-setups", "#d0843a", "Four setups", "Entry, stop and target"], ["/news-cheat-sheet", "sheet-news", "#4f7aa8", "Big news", "CPI, NFP, the Fed and more"], ["/volume-profile-cheat-sheet", "sheet-volume", "#3a8a8a", "Volume profile", "Busy prices and order flow"]];
+      ["/trading-setups-cheat-sheet", "sheet-setups", "#d0843a", "Four setups", "Entry, stop and target"], ["/news-cheat-sheet", "sheet-news", "#4f7aa8", "Big news", "CPI, NFP, the Fed and more"], ["/volume-profile-cheat-sheet", "sheet-volume", "#3a8a8a", "Volume profile", "Busy prices and order flow"],
+      ["/futures-contracts-cheat-sheet", "sheet-contracts", "#b98a2f", "Futures contracts", "What every point is worth"], ["/prop-firm-eval-cheat-sheet", "sheet-evals", "#5f8f52", "Prop firm evals", "Drawdown, traps and a plan"], ["/trading-psychology-cheat-sheet", "sheet-moment", "#c2573f", "In the moment", "When it goes wrong, do this"]];
     caretFor(sheetLink);
     makeMenu(sheetLink, "mega-sheets", '<div class="mm-grid">' + SH.map(tile).join("") + '</div>' +
-      '<div class="mega-foot"><span>One page each. Read them here or save the PDF.</span><a href="/cheatsheet">See all nine, with PDFs →</a></div>',
+      '<div class="mega-foot"><span>One page each. Read them here or save the PDF.</span><a href="/cheatsheet">See all twelve, with PDFs →</a></div>',
       { desktopOnly: true, cls: "mega-sheets", onOpen: art });
   }
 
@@ -316,7 +317,7 @@
   };
   var TABS = [
     ["home", "Home", "/", function (p) { return p === "/"; }],
-    ["tools", "Tools", "/tools", function (p) { return /^\/(tools|risk|today|calendar|sessions|replay|backtester|journal|tracker|prop-calculator|prop-firms|simulator|backtests|cheatsheet|candlestick-patterns-cheat-sheet|chart-patterns-cheat-sheet|smart-money-cheat-sheet|order-types-cheat-sheet|indicators-cheat-sheet|trading-setups-cheat-sheet|news-cheat-sheet|volume-profile-cheat-sheet)$/.test(p); }],
+    ["tools", "Tools", "/tools", function (p) { return /^\/(tools|risk|today|calendar|sessions|replay|backtester|journal|tracker|prop-calculator|prop-firms|simulator|backtests|cheatsheet|candlestick-patterns-cheat-sheet|chart-patterns-cheat-sheet|smart-money-cheat-sheet|order-types-cheat-sheet|indicators-cheat-sheet|trading-setups-cheat-sheet|news-cheat-sheet|volume-profile-cheat-sheet|futures-contracts-cheat-sheet|prop-firm-eval-cheat-sheet|trading-psychology-cheat-sheet)$/.test(p); }],
     ["learn", "Learn", "/learn/", function (p) { return p.indexOf("/learn") === 0 || p === "/glossary" || p === "/videos"; }],
     ["bullrun", "Bull Run", "/bullrun", function (p) { return p === "/bullrun"; }],
     ["discord", "Discord", "https://discord.gg/6UCdDEGptX", function (p) { return p === "/community"; }]
@@ -356,7 +357,7 @@
     "/clash": ["replay", "learn"], "/bullrun": ["learn", "replay"], "/today": ["calendar", "risk"], "/calendar": ["today", "sessions"],
     "/sessions": ["calendar", "today"], "/tracker": ["prop-calculator", "simulator"], "/prop-firms": ["prop-calculator", "simulator"],
     "/prop-calculator": ["simulator", "tracker"], "/simulator": ["tracker", "risk"],
-    "/glossary": ["learn", "bullrun"], "/cheatsheet": ["learn", "glossary"], "/candlestick-patterns-cheat-sheet": ["replay", "bullrun"], "/chart-patterns-cheat-sheet": ["replay", "bullrun"], "/smart-money-cheat-sheet": ["replay", "bullrun"], "/order-types-cheat-sheet": ["risk", "replay"], "/indicators-cheat-sheet": ["replay", "bullrun"], "/trading-setups-cheat-sheet": ["replay", "plan"], "/news-cheat-sheet": ["calendar", "today"], "/volume-profile-cheat-sheet": ["replay", "bullrun"], "/backtests": ["journal", "replay"]
+    "/glossary": ["learn", "bullrun"], "/cheatsheet": ["learn", "glossary"], "/candlestick-patterns-cheat-sheet": ["replay", "bullrun"], "/chart-patterns-cheat-sheet": ["replay", "bullrun"], "/smart-money-cheat-sheet": ["replay", "bullrun"], "/order-types-cheat-sheet": ["risk", "replay"], "/indicators-cheat-sheet": ["replay", "bullrun"], "/trading-setups-cheat-sheet": ["replay", "plan"], "/news-cheat-sheet": ["calendar", "today"], "/volume-profile-cheat-sheet": ["replay", "bullrun"], "/futures-contracts-cheat-sheet": ["risk", "replay"], "/prop-firm-eval-cheat-sheet": ["tracker", "risk"], "/trading-psychology-cheat-sheet": ["journal", "replay"], "/backtests": ["journal", "replay"]
   };
   var picks = NEXT[path], foot = document.querySelector("body > footer, footer");
   if (!picks || !foot) return;
@@ -379,7 +380,7 @@
   // fills every empty data-art spot with its drawing, and hands the drawing's colour to the card around it
   window.BXArt = function (root) { root.querySelectorAll("[data-art]").forEach(function (el) { load(el.dataset.art).then(function (t) { el.innerHTML = t; var c = el.firstChild.style.getPropertyValue("--c"); var card = el.closest(".nx-card, .wb-t"); if (card) card.style.setProperty("--c", c); }).catch(function () {}); }); };
   BXArt(document);
-  var P = { "/progress": "progress", "/community": "discord", "/league": "league", "/quiz": "quiz", "/about": "about", "/videos": "videos", "/playground": "playground", "/today": "today", "/cheatsheet": "cheatsheet", "/candlestick-patterns-cheat-sheet": "sheet-candles", "/chart-patterns-cheat-sheet": "sheet-charts", "/smart-money-cheat-sheet": "sheet-smc", "/order-types-cheat-sheet": "sheet-orders", "/indicators-cheat-sheet": "sheet-indicators", "/trading-setups-cheat-sheet": "sheet-setups", "/news-cheat-sheet": "sheet-news", "/volume-profile-cheat-sheet": "sheet-volume",
+  var P = { "/progress": "progress", "/community": "discord", "/league": "league", "/quiz": "quiz", "/about": "about", "/videos": "videos", "/playground": "playground", "/today": "today", "/cheatsheet": "cheatsheet", "/candlestick-patterns-cheat-sheet": "sheet-candles", "/chart-patterns-cheat-sheet": "sheet-charts", "/smart-money-cheat-sheet": "sheet-smc", "/order-types-cheat-sheet": "sheet-orders", "/indicators-cheat-sheet": "sheet-indicators", "/trading-setups-cheat-sheet": "sheet-setups", "/news-cheat-sheet": "sheet-news", "/volume-profile-cheat-sheet": "sheet-volume", "/futures-contracts-cheat-sheet": "sheet-contracts", "/prop-firm-eval-cheat-sheet": "sheet-evals", "/trading-psychology-cheat-sheet": "sheet-moment",
     "/glossary": "glossary", "/journal": "journal", "/plan": "plan", "/risk": "risk", "/prop-firms": "prop-firms", "/prop-calculator": "prop-calculator", "/simulator": "simulator", "/tracker": "tracker", "/sessions": "sessions",
     "/calendar": "calendar", "/templates": "templates", "/vote": "vote", "/media": "media", "/backtester": "backtester", "/backtests": "backtests", "/week-ahead": "week-ahead" };
   var path = location.pathname.replace(/\.html$/, "").replace(/\/$/, ""), k = document.querySelector("main.notfound") ? "lost" : P[path], h1 = document.querySelector("main h1, .wrap > header h1, h1");
@@ -1082,7 +1083,7 @@ window.BXBadge = function (b) {
   // Tools: on each tool's tile, and on the tool's own page next to its title
   var TOOLS = { "/journal": "Trade journal", "/risk": "Risk calculator", "/calendar": "News calendar", "/bullrun": "Bull Run", "/replay": "Replay simulator", "/backtester": "Strategy backtester",
     "/plan": "Trading plan builder", "/sessions": "Session clock", "/tracker": "Eval tracker", "/prop-calculator": "Prop firm calculator", "/prop-firms": "Prop firm comparison", "/simulator": "Pass simulator",
-    "/templates": "Free templates", "/cheatsheet": "Cheat sheets", "/candlestick-patterns-cheat-sheet": "Candlestick patterns", "/chart-patterns-cheat-sheet": "Chart patterns", "/smart-money-cheat-sheet": "Smart money", "/order-types-cheat-sheet": "Order types", "/indicators-cheat-sheet": "Indicators", "/trading-setups-cheat-sheet": "Four setups", "/news-cheat-sheet": "Big news", "/volume-profile-cheat-sheet": "Volume profile", "/today": "Today", "/review": "Review my mistakes", "/league": "Weekly league" };
+    "/templates": "Free templates", "/cheatsheet": "Cheat sheets", "/candlestick-patterns-cheat-sheet": "Candlestick patterns", "/chart-patterns-cheat-sheet": "Chart patterns", "/smart-money-cheat-sheet": "Smart money", "/order-types-cheat-sheet": "Order types", "/indicators-cheat-sheet": "Indicators", "/trading-setups-cheat-sheet": "Four setups", "/news-cheat-sheet": "Big news", "/volume-profile-cheat-sheet": "Volume profile", "/futures-contracts-cheat-sheet": "Futures contracts", "/prop-firm-eval-cheat-sheet": "Prop firm evals", "/trading-psychology-cheat-sheet": "In the moment", "/today": "Today", "/review": "Review my mistakes", "/league": "Weekly league" };
   document.querySelectorAll(".tl li > a[href]").forEach(function (a) {
     var u = a.getAttribute("href"); if (!TOOLS[u]) return;
     a.parentNode.classList.add("sv-host"); a.parentNode.appendChild(btn({ u: u, t: TOOLS[u], k: "Tool" }, true));

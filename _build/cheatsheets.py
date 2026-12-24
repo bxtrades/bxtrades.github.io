@@ -252,6 +252,61 @@ VOLUME = [
  ("Absorption", FLOW, sub(66) + dash("8,50 212,50") + L("8,10 34,30 58,48 84,42 110,49 136,43 160,48") + L("160,48 190,18", "gk") + L("8,74 58,86 110,98 160,112", "rk") + tx(186, 62, "price holds") + tx(182, 92, "delta falls"), "Sellers push hard but price won't drop.", "a big buyer may be taking it all.", "wait for the turn. The buyer can run out."),
  ("How to use it", ("up", "In this order"), dash("8,84 212,84") + L("8,20 40,50 58,40 96,82 116,74 134,83") + L("134,83 160,48 176,58 206,20", "gk") + tx(110, 102, "1") + tx(134, 102, "2") + tx(166, 42, "3"), "1. Have a level. 2. Check the volume there. 3. Wait for the turn.", "it checks a trade you already like.", "never trade it on its own.", "Remember"),
 ]
+# ---------- Futures contracts: what one move is worth. Figures checked against CME contract specs, 24 Dec 2026 ----------
+def worth(move, big, small, a, b):
+    """Same move, two sizes: a big box and a small one."""
+    return (tx(110, 15, move, "tb") + zone(12, 26, 122, 80, "hb2") + zone(144, 62, 62, 44, "mc") + tx(73, 71, big, "big") + tx(73, 94, a) + tx(175, 84, small, "tb b") + tx(175, 99, b))
+IX, CM, FXC = ("no", "Stock index"), ("no", "Commodity"), ("no", "Currency and crypto")
+CONTRACTS = [
+ ("Nasdaq 100", IX, worth("20 points", "$400", "$40", "1 NQ", "1 MNQ"), "One point is <strong>$20</strong> on NQ, <strong>$2</strong> on MNQ.", "0.25 points = $5, or $0.50 on the micro.", "fast. Give your stop room and trade smaller."),
+ ("S&amp;P 500", IX, worth("5 points", "$250", "$25", "1 ES", "1 MES"), "One point is <strong>$50</strong> on ES, <strong>$5</strong> on MES.", "0.25 points = $12.50, or $1.25 on the micro.", "calmer than NQ, but each point costs more."),
+ ("Dow", IX, worth("50 points", "$250", "$25", "1 YM", "1 MYM"), "One point is <strong>$5</strong> on YM, <strong>$0.50</strong> on MYM.", "1 point = $5, or $0.50 on the micro.", "only 30 companies, so one can move it."),
+ ("Russell 2000", IX, worth("5 points", "$250", "$25", "1 RTY", "1 M2K"), "One point is <strong>$50</strong> on RTY, <strong>$5</strong> on M2K.", "0.1 points = $5, or $0.50 on the micro.", "smaller companies, so it can go its own way."),
+ ("Gold", CM, worth("$5 move", "$500", "$50", "1 GC", "1 MGC"), "A $1 move is <strong>$100</strong> on GC, <strong>$10</strong> on MGC.", "$0.10 = $10, or $1 on the micro.", "a $10 swing is normal, and that's $1,000 on GC."),
+ ("Crude oil", CM, worth("20 cents", "$200", "$20", "1 CL", "1 MCL"), "A $1 move is <strong>$1,000</strong> on CL, <strong>$100</strong> on MCL.", "1 cent = $10, or $1 on the micro.", "it jumps on Wednesday\u2019s oil report and world news."),
+ ("Euro", FXC, worth("20 pips", "$250", "$25", "1 6E", "1 M6E"), "One pip is <strong>$12.50</strong> on 6E, <strong>$1.25</strong> on M6E.", "half a pip = $6.25. On the micro, 1 pip = $1.25.", "up means the euro is getting stronger."),
+ ("Bitcoin", FXC, worth("$500 move", "$2,500", "$50", "1 BTC", "1 MBT"), "A $1 move is <strong>$5</strong> on BTC, <strong>$0.10</strong> on MBT.", "$5 = $25, or $0.50 on the micro.", "this micro is 50 times smaller, not 10."),
+ ("Point or tick?", KN, dash("30,30 206,30") + dash("30,94 206,94") + "".join(f'<line class="lead" x1="36" y1="{y}" x2="58" y2="{y}"/>' for y in (30, 46, 62, 78, 94)) + tx(134, 66, "1 NQ point = 4 ticks", "tb"), "A tick is the smallest step the price can take.", "$ per point \u00d7 points in your stop \u00d7 contracts.", "mixing them up makes your risk 4 times wrong.", "Your risk", "Careful"),
+ ("When it's open", KN, zone(14, 44, 176, 26, "sl") + zone(192, 44, 14, 26, "zr") + tx(100, 61, "open 23 hours", "tb") + tx(26, 88, "6pm") + tx(170, 88, "5pm") + tx(182, 34, "1 hour shut"), "Sunday 6pm to Friday 5pm, New York time.", "11pm to 10pm, with a break each night.", "for a few weeks in March and around late October, UK times are an hour earlier.", "In the UK", "Careful"),
+ ("Month letters", KN, "".join(zone(x, 40, 42, 36, "hb2" if i % 2 == 0 else "mc") + tx(x + 21, 65, l, "tb b") + tx(x + 21, 94, m) for i, (x, l, m) in enumerate(((14, "H", "March"), (64, "M", "June"), (114, "U", "Sept"), (164, "Z", "Dec")))), "MNQH7 is the Nasdaq micro for March 2027.", "indices and the euro use H, M, U and Z. Gold and oil use other months too.", "check the letter before you click.", "Good to know", "Careful"),
+ ("Changing month", KN, L("10,92 70,84 110,62", "") + L("110,62 150,40 206,26", "gk") + dash("110,14 110,106") + tx(56, 112, "old contract") + tx(166, 112, "new contract") + tx(110, 10, "switch"), "Each contract runs out, so you move to the next.", "about a week before it ends. Index futures end on a 3rd Friday.", "stay too long and hardly anyone's left to trade with.", "When", "Careful"),
+]
+
+# ---------- Prop firm evals ----------
+RU, TRP, PL = ("no", "The rules"), ("dn", "Where people fail"), ("up", "Your plan")
+bal = lambda c="": L("12,72 40,52 62,62 92,26 118,44 142,34", c)  # noqa: E731
+EVALS = [
+ ("Profit target", RU, dash("10,24 210,24") + L("12,96 48,74 70,84 112,50 136,60 184,24", "gk") + dot(184, 24, "gd") + tx(40, 17, "target") + tx(30, 112, "start"), "The profit you need to pass.", "often 6% of the account, so $3,000 on a 50K.", "there's usually no prize for being quick.", "Typical", "Remember"),
+ ("Max drawdown", RU, dash("10,92 210,92") + L("12,34 46,20 74,56 104,40 140,78 164,66", "") + zone(10, 92, 200, 22, "zr") + tx(176, 107, "account over"), "The most you can fall before it's over.", "about $2,000 on a 50K account.", "this is your real account size, not the 50K.", "Typical", "Remember"),
+ ("Static drawdown", RU, bal() + dash("10,98 210,98") + tx(176, 92, "never moves"), "The floor stays where it started.", "profits give you more room.", "rarer, and it often costs more.", "Good", "Bad"),
+ ("End-of-day trailing", RU, bal() + dash("10,106 62,106 62,96 118,96 118,74 210,74") + tx(166, 88, "moves at the close"), "The floor follows your balance once a day.", "swings during the day don't move it.", "a good day lifts the floor for tomorrow.", "Good", "Bad"),
+ ("Intraday trailing", TRP, bal() + dash("10,112 40,92 62,92 92,66 210,66") + tx(160, 80, "moves with every tick"), "The floor follows your best moment, even in an open trade.", "you're up $800, then close at $100. The floor still moved up as if you'd made $800.", "don't let winners come all the way back.", "The trap", "Fix"),
+ ("Daily loss limit", TRP, L("12,30 40,42 58,34 86,66 104,58 130,88", "rk") + dash("10,88 210,88") + dot(130, 88, "rd") + tx(174, 82, "done for today"), "Lose this much in a day and you're locked out, or out for good.", "using all of it on two trades.", "stop yourself at half of it.", "The trap", "Fix"),
+ ("Consistency rule", TRP, zone(28, 74, 26, 30, "sg") + zone(66, 80, 26, 24, "sg") + zone(104, 20, 26, 84, "rb") + zone(142, 70, 26, 34, "sg") + tx(117, 14, "too big") + '<line class="ax" x1="16" y1="104" x2="206" y2="104"/>', "One day can't be too much of your total profit.", "a 50% rule means a $2,000 day needs $4,000 in total.", "aim for steady days, not one big one.", "Example", "Fix"),
+ ("News and overnight", TRP, dash("110,12 110,108") + L("12,62 40,56 66,66 92,58 108,62") + L("108,62 118,18 134,104 154,52", "rk") + tx(66, 24, "8:30am NY"), "Some firms ban trades around big news or overnight.", "you win the trade and break the rule.", "read your firm's list, then check the news calendar.", "The trap", "Fix"),
+ ("Risk per trade", PL, "".join(zone(14 + i * 19.6, 44, 15, 34, "gb" if i > 1 else "rb") for i in range(10)) + tx(110, 30, "10 full losses before you're out", "tb") + tx(110, 98, "$2,000 drawdown, $200 a trade"), "Divide your drawdown by 10 or more.", "$200 a trade on a $2,000 drawdown.", "20 tries is even safer than 10.", "Example", "Better still"),
+ ("Your own stop", PL, L("12,40 40,64 58,54 84,86", "rk") + dash("10,86 210,86") + dash("10,108 210,108") + tx(162, 80, "you stop here") + tx(162, 102, "firm's limit"), "Pick a number of losses that ends your day.", "two full losses and you're done.", "decide before the session, not during it.", "Example", "When"),
+ ("Near the target", PL, dash("10,26 210,26") + L("12,96 50,64 72,76 116,42 134,48 150,38 164,42 190,26", "gk") + tx(36, 20, "target"), "Trade smaller once you're close.", "halve your size for the last 20%.", "one big push here undoes weeks of work.", "Do", "Because"),
+ ("After you pass", PL, zone(14, 34, 84, 50, "hb2") + zone(122, 34, 84, 50, "zg") + tx(56, 64, "Eval", "tb b") + tx(164, 64, "Funded", "tb b") + tx(110, 63, "\u203a", "tb b") + tx(110, 106, "rules can change here"), "The funded account can have different rules.", "drawdown type, payout days and the smallest payout.", "trade the same small size you passed with.", "Check", "Do"),
+]
+
+# ---------- In the moment: what to do when it goes wrong ----------
+BE, DU, AF = ("no", "Before you're in"), ("no", "While you're in"), ("no", "After it's over")
+MOMENT = [
+ ("You missed it", BE, dash("10,84 210,84") + L("12,92 44,80 64,88 92,50 112,58 150,14", "gk") + tx(60, 104, "your entry") + tx(178, 24, "gone"), "It left without you.", "let it go. Mark where it would come back to, and set an alert.", "jump in late with a wider stop."),
+ ("You're not sure", BE, now + L("100,60 140,26 170,20", "gk") + L("100,60 140,94 170,100", "rk") + tx(188, 64, "?", "big"), "You keep looking for reasons to take it.", "skip it. A real setup is quick to explain.", "drop to a lower timeframe to find a yes."),
+ ("News in 10 minutes", BE, dash("120,10 120,110") + L("12,64 40,58 66,66 92,60 118,63") + L("120,62 128,14 142,106 156,40", "rk") + tx(66, 30, "quiet..."), "The chart goes quiet, then jumps.", "wait until the first big moves are done.", "leave a tight stop sitting there."),
+ ("Nothing's happening", BE, L("8,62 24,56 40,66 56,58 72,65 88,57 104,64 120,58 136,66 152,58 168,64 184,59 206,62"), "Price is stuck in the middle.", "close the chart and come back at the next session.", "trade because you're bored."),
+ ("It's going against you", DU, zone(60, 56, 148, 38, "zr") + dash("60,56 210,56") + dash("60,94 210,94") + L("8,40 40,62 60,56 86,70 104,64 130,82", "rk") + tx(180, 50, "entry") + tx(180, 106, "stop"), "It hasn't hit your stop yet.", "nothing. You chose that stop when you were calm.", "move it further away, or buy more."),
+ ("Nearly at target", DU, dash("10,22 210,22") + L("10,98 50,66 72,76 118,34 134,40 152,28", "gk") + tx(40, 16, "target") + dot(152, 28, "gd"), "You want to grab the money now.", "follow the plan. If your plan says take some off here, do that.", "close it just because you feel nervous."),
+ ("Up 1R, then falling", DU, dash("10,72 210,72") + L("10,78 30,72 70,26 88,34 118,58", "") + tx(186, 66, "entry") + tx(70, 18, "+1R"), "A winner is slipping away.", "whatever you decided before: stop to entry, or leave it alone.", "make up a new rule mid-trade."),
+ ("You broke a rule", DU, L("44,24 92,72", "rk") + L("92,24 44,72", "rk") + L("124,50 142,70 182,22", "gk") + tx(68, 98, "the trade") + tx(154, 98, "getting out"), "Wrong size, no stop, or no setup.", "get out now, even if it's winning.", "wait and see if you get away with it."),
+ ("Stopped, then it flew", AF, dash("10,92 210,92") + L("10,40 40,64 60,56 88,96", "rk") + L("88,96 118,60 136,68 182,14", "gk") + tx(178, 106, "your stop"), "You were right, but you're out.", "write it down. If it keeps happening, your stops are too tight.", "jump back in without a new setup."),
+ ("Two losses in a row", AF, zone(30, 40, 44, 50, "rb") + zone(88, 40, 44, 50, "rb") + zone(146, 40, 44, 50, "mc") + tx(52, 70, "-1R", "tb b") + tx(110, 70, "-1R", "tb b") + tx(168, 70, "stop", "tb b"), "You want it back today.", "finish for the day. That's a rule, not a punishment.", "double your size to win it back."),
+ ("Best day ever", AF, L("10,100 40,80 60,86 96,44 114,50 156,12", "gk") + L("156,12 172,40 184,34 206,78", "rk") + tx(94, 24, "you, now"), "You feel like you can't lose.", "bank it and stop. Keep tomorrow's size the same.", "go bigger with the profits."),
+ ("Losing for weeks", AF, L("8,20 34,38 52,30 80,56 98,48 126,74") + L("126,74 206,74", "") + tx(168, 66, "back on paper"), "Nothing seems to work.", "go back to paper and check your last 20 trades for one repeated mistake.", "switch to a brand new strategy."),
+]
+
 fig = lambda name, d, body: f'<svg class="cs-fig" viewBox="0 0 220 120" role="img" aria-label="{esc(name)}: {esc(re.sub("<[^>]+>", "", body))}">{d}</svg>'  # noqa: E731
 
 
@@ -311,6 +366,24 @@ SHEETS = {
     rows=VOLUME, card="POC, value area, the order book and delta, all drawn.", lessons=[("/learn/volume-profile", "Volume profile"), ("/learn/value-area", "The value area"), ("/learn/the-order-book", "The order book")],
     honest="It shows what has already traded, not what happens next. Use it to check a trade, and always use a stop.",
     seo="Free volume profile cheat sheet: point of control, value area high and low, high and low volume nodes, order book, delta and absorption, drawn simply. Free PDF."),
+ "contracts": dict(file="bxtrades-futures-contracts", path="/futures-contracts-cheat-sheet", title="Futures contracts", h1="Futures contracts cheat sheet",
+    lead="What a normal move is worth in dollars, on the big contract and the small one.", lab=("One tick", "Careful"),
+    checks=[("Big or micro?", "One letter can mean 10 times the risk."), ("What's my stop worth?", "Work it out in dollars before you click."), ("Is it the right month?", "Trade the busiest one.")],
+    rows=CONTRACTS, card="NQ, ES, gold, oil and more: what every point and tick is worth.", lessons=[("/learn/trading-indices-and-futures", "Indices and futures"), ("/learn/position-sizing", "Position sizing")],
+    honest="Futures can lose you more than you put in. Start with the micros, on paper.",
+    seo="Free futures contracts cheat sheet: tick value and point value for NQ, MNQ, ES, MES, YM, RTY, gold, crude oil, euro and bitcoin futures. Free one-page PDF."),
+ "evals": dict(file="bxtrades-prop-firm-evals", path="/prop-firm-eval-cheat-sheet", title="Prop firm evals", h1="Prop firm eval cheat sheet",
+    lead="The rules, where people fail, and a plan to get through it.",
+    checks=[("Which drawdown is it?", "Static, end of day or intraday. It changes everything."), ("How many losses can I take?", "Drawdown \u00f7 risk per trade. Aim for 10 or more."), ("Could I lose the fee?", "Most people fail, so only pay what you can lose.")],
+    rows=EVALS, card="Every drawdown type drawn, the traps, and how to size for it.", lessons=[("/learn/how-drawdown-works", "How drawdown really works"), ("/learn/daily-limits-and-consistency", "Daily limits and consistency"), ("/learn/your-eval-game-plan", "Your eval game plan")],
+    honest="Every firm is different and rules change, so check your firm's own page. Most people don't pass.",
+    seo="Free prop firm evaluation cheat sheet: static, end-of-day and intraday trailing drawdown drawn, daily loss limits, consistency rules and position sizing. Free PDF."),
+ "moment": dict(file="bxtrades-in-the-moment", path="/trading-psychology-cheat-sheet", title="In the moment", h1="What do I do now? Trading psychology cheat sheet",
+    lead="12 moments that catch every trader out, and what to do in each one.", lab=("Do", "Don't"),
+    checks=[("Is this in my plan?", "If it isn't, the answer is no."), ("Would I take it fresh?", "Pretend you've just sat down."), ("Am I calm?", "If not, stand up for five minutes first.")],
+    rows=MOMENT, card="Missed it? Stopped out? Two losses in a row? What to do next.", lessons=[("/learn/revenge-trading", "Revenge trading"), ("/learn/fomo-and-overtrading", "FOMO and overtrading"), ("/learn/losing-streaks", "Losing streaks are normal")],
+    honest="Print this one and keep it by your screen. It only works if you read it before you act.",
+    seo="Free trading psychology cheat sheet: what to do after a missed trade, a stop-out, two losses in a row, a winning streak and more. Clear do and don't. Free PDF."),
 }
 HONEST = "Patterns fail often, even perfect-looking ones. They're clues, not signals, so always use a stop."
 
@@ -318,7 +391,8 @@ LAB = ("Counts when", "Wrong if")
 # How the sheets are grouped on /cheatsheet: the same stages as the course
 GROUPS = [("beginner", "Beginner", "Start with these three.", ["basics", "candles", "orders"]),
           ("intermediate", "Intermediate", "Once you can read a chart.", ["charts", "indicators", "smc", "setups"]),
-          ("advanced", "Advanced", "For when you want the bigger picture.", ["news", "volume"])]
+          ("advanced", "Advanced", "For when you want the bigger picture.", ["news", "volume"]),
+          ("real", "Trading for real", "Keep these by your screen.", ["contracts", "evals", "moment"])]
 assert sorted(x for g in GROUPS for x in g[3]) == sorted(["basics", *SHEETS])
 # ---------- PDFs: one landscape A4 page each ----------
 LOGO = "data:image/png;base64," + base64.b64encode(open(os.path.join(ROOT, "images/logo-bx.png"), "rb").read()).decode()
@@ -338,7 +412,7 @@ p,ul{margin:0 0 .7mm}ul{padding-left:3.6mm}strong,b{font-weight:600}.ps-tag{disp
 .cs-fig .d{fill:none;stroke:#6a645a;stroke-width:1.2;stroke-dasharray:4 3}.cs-fig .t{font:600 9px 'IBM Plex Sans'}.cs-fig .tm{font:500 9px 'IBM Plex Sans';fill:#6a645a}.cs-fig .gt{fill:#1f7a4d}.cs-fig .rt{fill:#b5392b}
 .cs-fig .hl{fill:#f6d64a;opacity:.55}.cs-fig .zg{fill:#1f7a4d;opacity:.18}.cs-fig .zr{fill:#b5392b;opacity:.18}.cs-fig .sa{fill:#ece7dc;stroke:#cfc7b6}.cs-fig .sl{fill:#3d6fb6;opacity:.35}.cs-fig .sn{fill:#b5392b;opacity:.3}.cs-fig .ax{stroke:#6a645a}.cs-fig .sep{stroke:#cfc7b6}
 .cs-fig .ma{stroke:#c39a2c}.cs-fig .gb{fill:#1f7a4d;opacity:.6}.cs-fig .rb{fill:#b5392b;opacity:.6}.cs-fig .hb{fill:#d9b02a}.cs-fig .sg{fill:#b9b1a2}.cs-fig .nd{fill:none;stroke:#b9b1a2;stroke-width:1.4}.cs-fig .tb{font:500 12.5px 'IBM Plex Sans';fill:#3b3832}.cs-fig .big{font:700 34px 'Source Serif 4',serif;fill:#1d1c1a}
-.indicators,.setups,.volume,.news{--f:19.4mm}.indicators .g4,.setups .g4,.news .g4,.volume .g4{font-size:7.9pt;line-height:1.32}
+.indicators,.setups,.volume,.news{--f:19.4mm}.contracts{--f:18mm}.evals{--f:17mm}.moment{--f:20mm}.contracts .g4,.evals .g4,.moment .g4{font-size:7.9pt;line-height:1.32}.cs-fig .hb2{fill:#f3dc83}.cs-fig .mc{fill:#e2dac8}.cs-fig .b{font-weight:600;fill:#1d1c1a}.indicators .g4,.setups .g4,.news .g4,.volume .g4{font-size:7.9pt;line-height:1.32}
 .charts{--f:22.8mm}.smc{--f:20mm}.orders{--f:19mm}.smc .g4{font-size:7.9pt;line-height:1.32}.k0{fill:#1d1c1a}
 table{width:100%;border-collapse:collapse;margin:1mm 0}th,td{text-align:left;padding:1mm 0;border-bottom:1px dashed #cfc7b6}th{font-weight:600}
 .basics{font-size:7.8pt;line-height:1.34}.basics .cs-fig{height:27mm}.basics section:nth-child(8) .cs-fig{height:18.5mm}.basics h2{font-size:10.4pt}
@@ -408,7 +482,7 @@ def web():
     <p class="ps-honest"><strong>{x.get("honest", HONEST)}</strong> To learn them properly, with practice charts, take the free lesson{"s" if len(x["lessons"]) > 1 else ""}: {ls}.</p>
     <p class="small muted">Education only, not financial advice. Trading is risky and most people who try it lose money.</p>
   </main>'''
-        h = page(x["path"], x["h1"] + ", free PDF | BXTrades", x["seo"], main, current="/cheatsheet", crumbs=[("Home", "/"), ("Cheat sheets", "/cheatsheet"), (x["title"], x["path"])], head_extra='<link rel="stylesheet" href="/cheatsheets.css?v=3">')
+        h = page(x["path"], x["h1"] + ", free PDF | BXTrades", x["seo"], main, current="/cheatsheet", crumbs=[("Home", "/"), ("Cheat sheets", "/cheatsheet"), (x["title"], x["path"])], head_extra='<link rel="stylesheet" href="/cheatsheets.css?v=4">')
         open(os.path.join(ROOT, x["path"].strip("/") + ".html"), "w", encoding="utf-8").write(h)
     print("cards and pages written")
 
