@@ -1,0 +1,28 @@
+/* Real days lesson. Sits on top of desk.css (band, tabs, ink cards). */
+.rd-desk{display:grid;gap:1.6rem;align-items:start}
+@media(min-width:900px){.rd-desk{grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr)}.rd-q{position:sticky;top:5.2rem}}
+html.dk.dk.dk.dk body .rd-card{background:var(--card);border:2px solid var(--ink);border-radius:16px 22px 18px 24px/22px 16px 24px 18px;box-shadow:7px 7px 0 var(--dk-pr);margin:0 7px 7px 0;padding:1.1rem 1.2rem;min-width:0}
+.rd-card header{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;margin:0 0 .6rem}
+.rd-card h2{font:600 1.35rem/1.25 var(--serif);margin:0}.rd-card header p{margin:.15rem 0 0;color:var(--body-ink)}
+.rd-card header .rd-t{flex:none;font:600 .92rem var(--sans);color:var(--ink);font-variant-numeric:tabular-nums;background:var(--paper-2);padding:.35rem .7rem;border-radius:9px;margin:0}
+.rd-ch svg{display:block;width:100%;height:auto}
+.rd-ch .gr{stroke:var(--rule);stroke-width:1;opacity:.55}.rd-ch text{font:500 12px var(--sans)}.rd-ch .ax{fill:var(--muted);font-variant-numeric:tabular-nums}
+.rd-ch .u path,.rd-ch .d path{stroke-width:1.5}.rd-ch .u path{stroke:var(--green)}.rd-ch .d path{stroke:var(--red)}.rd-ch .u rect,.rd-ch .tag.u{fill:var(--green)}.rd-ch .d rect,.rd-ch .tag.d{fill:var(--red)}
+.rd-ch .lv{stroke-width:1.6;stroke-dasharray:6 5}.rd-ch .lv.g{stroke:var(--green)}.rd-ch .lv.r{stroke:var(--red)}.rd-ch .lt{font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:4px}.rd-ch .lt.g{fill:var(--green)}.rd-ch .lt.r{fill:var(--red)}
+.rd-ch .op{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 4}.rd-ch .nw{stroke:var(--ink);stroke-width:1.8}.rd-ch .nt{fill:var(--body-ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}.rd-ch .nt.b{fill:var(--ink);font-weight:600}
+.rd-ch .tg{fill:var(--card);font-weight:600;font-variant-numeric:tabular-nums}
+.rd-q{background:var(--dk-in);border-radius:18px;padding:1.3rem 1.4rem;min-height:20rem}
+.rd-q h2{font:600 1.3rem/1.35 var(--serif);margin:0 0 1rem}.rd-q h3{font:600 1.05rem var(--sans);margin:1.2rem 0 .4rem}.rd-q p{line-height:1.55;margin:0 0 .9rem}.rd-q ul{margin:0 0 1rem;padding-left:1.15rem}.rd-q li{margin:.35rem 0;line-height:1.5}
+.rd-dots{list-style:none;display:flex;gap:.5rem;margin:0 0 1rem;padding:0}.rd-q .rd-dots li{margin:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 .9rem var(--sans);border:2px solid var(--dk);box-sizing:border-box}
+.rd-dots .now{background:var(--dk);color:var(--dk-on)}.rd-dots .ok{background:var(--green);border-color:var(--green)!important;color:var(--card)}.rd-dots .no{background:var(--card)}
+.rd-a{display:grid;gap:.6rem;margin:0 0 1.1rem}
+html body .rd-a button,.rd-q .rd-a p{font:500 1.02rem/1.4 var(--sans);text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--dk-line);border-radius:12px;padding:.85rem 1rem;min-height:52px;margin:0;box-sizing:border-box}
+html body .rd-a button{cursor:pointer}html body .rd-a button:hover{border-color:var(--ink)}html body :is(.rd-a button,.rd-go,.rd-b2):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.rd-q .rd-a.done p{opacity:.6}.rd-q .rd-a.done .best{opacity:1;border:2.5px solid var(--green);font-weight:600}.rd-q .rd-a.done .best::after{content:" \2713";color:var(--green)}.rd-q .rd-a.done .you{opacity:1;border-color:var(--red)}
+.rd-w{background:var(--card);border-radius:12px;padding:.95rem 1.05rem;margin:0 0 1.1rem}.rd-w b{font:600 1.08rem var(--serif)}.rd-w p{margin:.3rem 0 0!important}
+html body .rd-go{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:54px;font:600 1.06rem var(--sans);background:var(--hi);color:#1d1c1a;border:0;border-radius:12px;cursor:pointer;text-decoration:none;text-align:center;padding:.6rem 1rem}
+html body .rd-b2{display:block;margin:.8rem auto 0;font:600 .97rem var(--sans);background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer}
+.rd-play{font:600 1.15rem var(--serif)}.rd-s{font-weight:600}.rd-l{font-size:.95rem;margin-top:.8rem!important}.rd-l a{color:var(--ink)}
+.rd-tick{margin-left:.15rem}.rd-foot{margin:1.6rem 0 0;max-width:52rem}
+@media(max-width:899px){html.dk.dk.dk.dk body .rd-card{padding:.9rem .8rem}.rd-card header{flex-direction:column;gap:.5rem}.rd-ch{scroll-margin-top:5rem}.rd-ch text{font-size:13px}.rd-q{min-height:0}}
+.rd-ch .lt{text-anchor:end!important}

@@ -460,14 +460,77 @@ SHEETS = {
     honest="Print this one and keep it by your screen. It only works if you read it before you act.",
     seo="Free trading psychology cheat sheet: what to do after a missed trade, a stop-out, two losses in a row, a winning streak and more. Clear do and don't. Free PDF."),
 }
+# ---- three sheets that are one big table or list, not twelve drawings: they carry their own `body` ----
+def _win():
+    rs = (1, 1.5, 2, 2.5, 3, 4)
+    head = "<tr><th>You win</th>" + "".join(f"<th>{r:g}R<span> winners</span></th>" for r in rs) + "</tr>"
+    o = []
+    for w in range(20, 75, 5):
+        tds = ""
+        for r in rs:
+            n = w * r - (100 - w); k = min(5, int(abs(n) // 15) + 1)
+            tds += f'<td class="{"z" if n == 0 else ("w" if n > 0 else "l") + str(k)}">{"0" if n == 0 else f"{n:+g}".replace("-", "\u2212")}R</td>'
+        o.append(f"<tr><th>{w} in 100</th>{tds}</tr>")
+    side = "".join(f"<div><h2>{h}</h2><p>{t}</p></div>" for h, t in (
+        ("How to read it", "Find how often you win on the left. Go across to how big your winners are. The number is what you'd make or lose over <b>100 trades</b>, if every loss is 1R."),
+        ("Turn R into money", "1R is what you risk on one trade. If that's \u00a310, then +20R is \u00a3200 and \u221220R is a \u00a3200 loss."),
+        ("The break-even sum", "1 \u00f7 (1 + winner size). For 2R winners that's 1 \u00f7 3, so you need to win 33 in 100. For 3R, 25 in 100."),
+        ("Don't forget costs", "Spread and fees come out of every trade. If they cost you 0.1R each, take 10R off every box."),
+        ("Winning more isn't always better", "Winning 60 in 100 with 1R winners makes 20R. Winning 40 in 100 with 2.5R winners makes 40R."),
+        ("Use your own numbers", "Get them from at least 30 trades in your journal, and 100 is far better. Guesses always look good.")))
+    return f'<div class="tb-win"><table><thead>{head}</thead><tbody>{"".join(o)}</tbody></table><aside>{side}</aside></div>'
+SLANG = [
+ ("Smart money", (("FVG", "Fair value gap. A fast move left a gap price may come back to"), ("BOS", "Break of structure. Price closed past the last high or low, so the trend goes on"), ("CHoCH", "Change of character. The first break against the trend"), ("OB", "Order block. The last candle before a strong move the other way"), ("Sweep", "A quick poke past a high or low that hits stops, then turns back"), ("SMT", "Two similar markets disagree. One makes a new low, the other doesn't"), ("BSL / SSL", "Stop orders sitting above highs / below lows"), ("EQH / EQL", "Equal highs / equal lows. Lots of stops sit just past them"), ("IFVG", "A gap that price closed right through, so it may work the other way"))),
+ ("Times and levels", (("PDH / PDL", "Yesterday's high / yesterday's low"), ("ONH / ONL", "The high / low made overnight"), ("ORB", "Opening range breakout. Trading the break of the first few minutes"), ("HTF / LTF", "Higher / lower timeframe"), ("RTH / ETH", "Main US hours / the overnight hours"), ("Killzone", "The busy hours, like the London or New York open"), ("ATH", "All-time high"), ("POC", "The price where the most was traded"), ("VWAP", "The day's average price, counting how much traded"))),
+ ("Your trade", (("SL / TP", "Stop loss / take profit"), ("BE", "Breakeven. Usually moving your stop to your entry"), ("RR", "Risk to reward. 1:2 means risking 1 to make 2"), ("R", "What you risk on one trade. +2R means you made twice that"), ("Partials", "Closing some of the trade early and leaving the rest"), ("Runner", "The last bit you leave on for a bigger move"), ("Stopped out", "Price hit your stop, so the trade closed"), ("Slippage", "Getting a worse price than you asked for"), ("Chop", "Price going sideways and catching people both ways"))),
+ ("Money and prop firms", (("DD", "Drawdown. How far you've fallen from your best point"), ("DLL / MLL", "Daily loss limit / maximum loss limit"), ("EOD", "End of day. When some firms move your fail line"), ("Eval", "The test you pay for before a funded account"), ("PnL", "Profit and loss"), ("Mini / micro", "NQ is the big contract. MNQ is a tenth of the size"), ("Edge", "A reason your trades make money over time"), ("Blown", "The account hit its loss limit and it's over"), ("FOMO", "Fear of missing out. Jumping in late"))),
+]
+def _slang():
+    return '<div class="tb-sl">' + "".join(f"<div><h2>{h}</h2><dl>" + "".join(f"<div class=\"si\"><dt>{a}</dt><dd>{b}</dd></div>" for a, b in l) + "</dl></div>" for h, l in SLANG) + "</div>"
+UK_C = [
+ ("Spread bet", "\u00a31 a point", "You bet pounds per point of movement. No Capital Gains Tax for most people, and losses can't be used to cut tax either."),
+ ("CFD", "Per contract", "Same kind of trade, sized in contracts. Profits can be taxed, and losses can be taken off other gains."),
+ ("Futures", "On an exchange", "Fixed-size contracts like NQ and MNQ. Everyone sees the same price. You can owe more than you put in."),
+ ("Shares", "You own a slice", "Inside a Stocks and Shares ISA there's no tax on profits. Outside one, there can be."),
+ ("Tax-free amount", "\u00a33,000", "How much profit you can make in the 2026 to 2027 tax year before Capital Gains Tax. It covers all your gains added up, after losses."),
+ ("Capital Gains Tax", "18% or 24%", "What you pay above that. It depends on your income tax band. Prop firm payouts are often treated as income instead, so ask."),
+ ("Tax year", "6 April to 5 April", "Download your broker statements before you close an account. You'll want them for losing years too."),
+ ("Check the broker", "FCA Register", "Search the firm's name yourself, then check the phone number and website match. Copycat scams use real firms' names."),
+ ("Most leverage", "30 to 1", "The FCA limit on major forex pairs for everyday customers. Big indices are 20 to 1. Offered 500 to 1? You're not protected by UK rules."),
+ ("London open", "8am", "The first big push for forex, gold and the FTSE."),
+ ("US news", "1:30pm", "Jobs and inflation numbers land here. The Fed is usually 7pm."),
+ ("US open", "2:30pm", "The busiest hour for US indices. For a few weeks in March and around late October, everything American is an hour earlier."),
+]
+def _uk():
+    return '<div class="tb-uk">' + "".join(f"<div><h2>{h}</h2><b>{n}</b><p>{t}</p></div>" for h, n, t in UK_C) + "</div>"
+SHEETS.update({
+ "win": dict(file="bxtrades-win-rate", path="/win-rate-cheat-sheet", title="Win rate and reward", h1="Win rate and risk to reward cheat sheet",
+    lead="Does your strategy make money? Find your row, find your column.",
+    checks=[("How often do you win?", "Count your real trades, not your best week."), ("How big are your winners?", "Measured in R, on average."), ("Is the box green?", "If not, change one of the two.")],
+    body=_win(), card="One table that tells you if your win rate and your targets add up.", lessons=[("/learn/risk-to-reward", "Risk to reward"), ("/learn/expectancy", "Does your strategy make money?")],
+    honest="These are averages. Real trades come in streaks, so even a green box has bad months.",
+    seo="Free win rate and risk to reward cheat sheet: one table showing profit over 100 trades for every win rate and reward, plus the break-even formula. Free PDF."),
+ "slang": dict(file="bxtrades-trading-slang", path="/trading-slang-cheat-sheet", title="Trading slang decoder", h1="Trading slang and abbreviations cheat sheet",
+    lead="What everyone on Discord and TikTok is on about, in plain English.",
+    checks=[("Don't nod along.", "If you can't explain it, look it up here first."), ("Short words, big claims.", "Knowing the slang isn't the same as having a strategy."), ("Want more?", "The full glossary goes deeper.")],
+    body=_slang(), card="FVG, BOS, PDH, DD and the rest. 36 bits of slang in plain English.", lessons=[("/learn/trading-words", "Trading words you'll hear everywhere"), ("/glossary", "The full glossary")],
+    honest="A chart full of abbreviations isn't a better chart. Learn a few and use them well.",
+    seo="Trading slang and abbreviations explained: FVG, BOS, CHoCH, PDH, ORB, SL, TP, DD, RR and more in plain English. Free one-page PDF cheat sheet."),
+ "uk": dict(file="bxtrades-uk-trader", path="/uk-trading-cheat-sheet", title="UK trader essentials", h1="UK trading cheat sheet: tax, brokers and times",
+    lead="Ways to trade, tax, broker checks and the times that matter, for the UK.",
+    checks=[("Is the broker on the FCA Register?", "Check it yourself. Never use a link they send you."), ("What will tax look like?", "It depends on how you trade, not just how much you make."), ("What time is it in New York?", "Five hours behind, most of the year.")],
+    body=_uk(), card="Spread bets, tax, broker checks and US times in UK time.", lessons=[("/learn/uk-tax-basics", "Tax on trading"), ("/learn/how-to-check-a-broker", "How to check a broker"), ("/learn/ways-to-trade", "Ways to trade")],
+    honest="Tax figures are for 2026 to 2027, checked on GOV.UK on 25 December 2026. This isn't tax advice.",
+    seo="Free UK trading cheat sheet: spread bets vs CFDs vs futures, Capital Gains Tax 2026 to 2027, how to check a broker on the FCA Register, and US market times in UK time."),
+})
 HONEST = "Patterns fail often, even perfect-looking ones. They're clues, not signals, so always use a stop."
 
 LAB = ("Counts when", "Wrong if")
 # How the sheets are grouped on /cheatsheet: the same stages as the course
-GROUPS = [("beginner", "Beginner", "Start with these four.", ["basics", "candles", "orders", "risk"]),
+GROUPS = [("beginner", "Beginner", "Start with these five.", ["basics", "candles", "orders", "risk", "slang"]),
           ("intermediate", "Intermediate", "Once you can read a chart.", ["charts", "indicators", "smc", "setups"]),
           ("advanced", "Advanced", "For when you want the bigger picture.", ["news", "markets", "volume"]),
-          ("real", "Trading for real", "Keep these by your screen.", ["sessions", "contracts", "evals", "moment"])]
+          ("real", "Trading for real", "Keep these by your screen.", ["sessions", "contracts", "evals", "moment", "win", "uk"])]
 assert sorted(x for g in GROUPS for x in g[3]) == sorted(["basics", *SHEETS])
 # ---------- PDFs: one landscape A4 page each ----------
 LOGO = "data:image/png;base64," + base64.b64encode(open(os.path.join(ROOT, "images/logo-bx.png"), "rb").read()).decode()
@@ -492,6 +555,14 @@ p,ul{margin:0 0 .7mm}ul{padding-left:3.6mm}strong,b{font-weight:600}.ps-tag{disp
 table{width:100%;border-collapse:collapse;margin:1mm 0}th,td{text-align:left;padding:1mm 0;border-bottom:1px dashed #cfc7b6}th{font-weight:600}
 .basics{font-size:7.8pt;line-height:1.34}.basics .cs-fig{height:27mm}.basics section:nth-child(8) .cs-fig{height:18.5mm}.basics h2{font-size:10.4pt}
 .end{display:flex;justify-content:space-between;gap:6mm;margin-top:2.4mm;font-size:8pt;color:#3b3832}.end b{background:#f6d64a;padding:.4mm 1.6mm;color:#1d1c1a}
+.tb{flex:1;min-height:0;overflow:hidden}.tb h2{font-size:11pt}
+.tb-win{display:grid;grid-template-columns:1.75fr 1fr;gap:7mm;height:100%}.tb-win table{height:100%;border-collapse:separate;border-spacing:1mm;margin:-1mm}.tb-win th{border:0;font-size:9.4pt;padding:0 1mm;white-space:nowrap}.tb-win thead th{text-align:center;height:7mm}.tb-win thead th:first-child{text-align:left}.tb-win td{border:0;text-align:center;font:600 11.5pt 'IBM Plex Sans';border-radius:1.6mm;padding:0}
+.tb-win aside{display:flex;flex-direction:column;justify-content:space-between}.tb-win aside div{background:#f3eee2;border-radius:2mm;padding:2.6mm 3.4mm}.tb-win aside p{margin:0;font-size:8.8pt;line-height:1.42}
+.z{background:#f6e08a}.w1{background:#d5e6da}.w2{background:#b4d6c0}.w3{background:#90c3a2}.w4{background:#6bb085}.w5{background:#4a9c69;color:#fff}.l1{background:#f3dbd5}.l2{background:#eac3ba}.l3{background:#dfa699}.l4{background:#d38878}.l5{background:#c26a58;color:#fff}
+.tb-sl{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;height:100%}.tb-sl>div{border-radius:2.5mm;padding:3mm 3.6mm;background:#e3edf5}.tb-sl>div:nth-child(2){background:#f5e8d6}.tb-sl>div:nth-child(3){background:#deebe2}.tb-sl>div:nth-child(4){background:#f3dfdb}
+.tb-sl>div{display:flex;flex-direction:column}.tb-sl h2{font-size:12.5pt}.tb-sl dl{margin:1.4mm 0 0;flex:1;display:grid;grid-template-columns:1fr;align-content:space-between}.tb-sl dt{font:700 10.6pt 'Source Serif 4',serif}.tb-sl dd{margin:0;font-size:8.7pt;line-height:1.32}
+.tb-uk{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:3.4mm;height:100%}.tb-uk>div{border-radius:2.5mm;padding:3.4mm 4mm;background:#e3edf5}.tb-uk>div:nth-child(n+5){background:#f5e8d6}.tb-uk>div:nth-child(n+8){background:#f3dfdb}.tb-uk>div:nth-child(n+10){background:#deebe2}
+.tb-uk b{display:block;font:700 17pt/1.2 'Source Serif 4',serif;margin:.4mm 0 1.4mm}.tb-uk p{margin:0;font-size:9pt;line-height:1.42}.tb-uk h2{color:#3b3832;font:600 9.4pt 'IBM Plex Sans'}
 """
 
 
@@ -499,7 +570,7 @@ def pdf_html(title, sub, body, checks=None, cls="", honest=HONEST):
     c = '<div class="chk">' + "".join(f"<p><b>{i+1}. {q}</b> {a}</p>" for i, (q, a) in enumerate(checks)) + "</div>" if checks else ""
     end = f"<b>{honest}</b>" if checks else "<span>Futures trading is risky and most people lose money.</span>"
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{title} | BXTrades</title><style>{CSS}</style></head><body><div class="sheet {cls}"><div class="top"><img src="{LOGO}" alt=""><h1>{title}</h1><p>{sub}</p></div>'
-            f'{c}<div class="g4">{body}</div><div class="end">{end}<span>More free sheets: bxtrades.com/cheatsheet · Education only, not financial advice</span></div></div></body></html>')
+            f'{c}<div class="{"tb" if "tb-" in body[:20] else "g4"}">{body}</div><div class="end">{end}<span>More free sheets: bxtrades.com/cheatsheet · Education only, not financial advice</span></div></div></body></html>')
 
 
 def basics():
@@ -511,12 +582,12 @@ def basics():
 
 
 async def pdfs():
-    jobs = [("bxtrades-the-basics", basics())] + [(s["file"], pdf_html(s["title"], s["lead"], cells(s["rows"], s.get("lab", LAB)), s["checks"], cls=k, honest=s.get("honest", HONEST))) for k, s in SHEETS.items()]
+    jobs = [("bxtrades-the-basics", basics())] + [(s["file"], pdf_html(s["title"], s["lead"], s.get("body") or cells(s["rows"], s.get("lab", LAB)), s["checks"], cls=k, honest=s.get("honest", HONEST))) for k, s in SHEETS.items()]
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ.get("BX_CHROME")); pg = await b.new_page()
         for name, h in jobs:
             await pg.set_content(h, wait_until="load"); await pg.evaluate("document.fonts.ready")
-            over = await pg.evaluate("[...document.querySelectorAll('.g4 section')].filter(e=>e.scrollHeight>e.clientHeight+1).map(e=>e.querySelector('h2').textContent+' '+(e.scrollHeight-e.clientHeight))")
+            over = await pg.evaluate("[...document.querySelectorAll('.g4 section,.tb')].filter(e=>e.scrollHeight>e.clientHeight+1).map(e=>(e.querySelector('h2')||e).textContent.slice(0,40)+' '+(e.scrollHeight-e.clientHeight))")
             path = os.path.join(OUT, name + ".pdf")
             await pg.pdf(path=path, format="A4", landscape=True, print_background=True, margin=dict(top="10mm", bottom="10mm", left="10mm", right="10mm"))
             info = subprocess.run(["pdfinfo", path], capture_output=True, text=True).stdout
@@ -553,11 +624,11 @@ def web():
     <div class="cheat-actions">{dl(x["file"], t="Download PDF")}<a class="text-link" href="/cheatsheet">All the cheat sheets →</a></div>
     <h2 class="ps-h">Three checks first</h2>
     <ol class="ps-chk">{ck}</ol>
-    <div class="ps-grid ps-{k}">{cells(x["rows"], x.get("lab", LAB))}</div>
+    <div class="{"tb" if x.get("body") else f"ps-grid ps-{k}"}">{x.get("body") or cells(x["rows"], x.get("lab", LAB))}</div>
     <p class="ps-honest"><strong>{x.get("honest", HONEST)}</strong> To learn them properly, with practice charts, take the free lesson{"s" if len(x["lessons"]) > 1 else ""}: {ls}.</p>
     <p class="small muted">Education only, not financial advice. Trading is risky and most people who try it lose money.</p>
   </main>'''
-        h = page(x["path"], x["h1"] + ", free PDF | BXTrades", x["seo"], main, current="/cheatsheet", crumbs=[("Home", "/"), ("Cheat sheets", "/cheatsheet"), (x["title"], x["path"])], head_extra='<link rel="stylesheet" href="/cheatsheets.css?v=4">')
+        h = page(x["path"], x["h1"] + ", free PDF | BXTrades", x["seo"], main, current="/cheatsheet", crumbs=[("Home", "/"), ("Cheat sheets", "/cheatsheet"), (x["title"], x["path"])], head_extra='<link rel="stylesheet" href="/cheatsheets.css?v=5">')
         open(os.path.join(ROOT, x["path"].strip("/") + ".html"), "w", encoding="utf-8").write(h)
     print("cards and pages written")
 
