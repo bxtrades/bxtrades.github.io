@@ -198,6 +198,7 @@
 = in an uptrend, try not to buy at the top of the move
 ? The market is going up. Where would you rather buy? | Top half of the move | Bottom half | 2 | The bottom half. Same trend, better price.
 @trading-sessions
+= Treat those as days off.
 = Asia is quiet and builds a range.
 = roughly 13:30 to 16:30 UK time, the most traders are active at once
 ? When do markets usually move the most? | London and New York both open | The middle of the night | 1 | When both are open at once. That's early afternoon in the UK and morning in New York.
@@ -551,6 +552,7 @@
 = If it isn't working with pretend money, it isn't ready for real money.
 ? Is it better to practise with £100,000 or £1,500? | £100,000 | £1,500 | 2 | £1,500, or whatever you'd really have. Practise the thing you'll actually do.
 @the-order-ticket
+= When one of them fills, the other one should cancel by itself.
 = Press Buy if you think price will go up.
 = On a buy, your stop sits below your entry and your target sits above it.
 = read the ticket back to yourself
@@ -578,3 +580,28 @@
 = They lost more often than they won, and still finished £60 up before costs.
 = Twenty trades is too few to prove the plan makes money.
 ? Can you lose more trades than you win and still make money? | Yes | No | 1 | Yes, if your wins are bigger than your losses. There's an example in this lesson.
+@going-short
+= You press Sell to get in, and you buy to get out.
+= A short is the mirror image.
+= a short with no stop has no worst case
+= You're only short if you had nothing open when you sold.
+? On a short, where does your stop go? | Below your entry | Above your entry | 2 | Above. You're wrong if the price rises, so that's where you get out.
+@ways-to-trade
+= Spread betting is only for the UK and Ireland
+= None of them is better at finding winners.
+= If the market jumps past your stop, you can owe your broker money.
+= Start with the one you can practise for free and trade at the smallest size.
+? Two people buy the Nasdaq at the same moment. Can they end up with different results? | Yes | No | 1 | Yes. The product they used changes the size, the costs and even the tax.
+@uk-tax-basics
+= It isn't tax advice, and your own situation can change it.
+= only on the part above a yearly allowance
+= Download them every month
+= Check GOV.UK for the year you're in
+? Do you pay tax on every winning trade? | Yes | No | 2 | No. It's worked out on your profit for the whole year, and there's an allowance first.
+@how-futures-contracts-work
+= four ticks make one point
+= So that's the Micro Nasdaq for March 2027.
+= Traders move to the next contract a few days earlier
+= Redraw your levels on the new one.
+= Size from your stop, never from the margin.
+? Can you hold the same futures contract forever? | Yes | No | 2 | No. Each one has an end date, so you move to the next.

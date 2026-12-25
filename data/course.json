@@ -6182,6 +6182,14 @@
        "cap": "The stop is always on the side where you'd be losing."
       },
       {
+       "h": "Make sure your exits are linked",
+       "p": [
+        "Your stop and your target are two separate orders. When one of them fills, the other one should cancel by itself. Platforms call this a bracket, or OCO, which is short for one cancels the other.",
+        "If they aren't linked, the leftover order stays there. Say your target fills and you're out. Later the price drops to your old stop, it sells, and now you're in a new trade you never wanted."
+       ],
+       "after": "Test it on your practice account. Let a trade finish, then look at your open orders. The list should be empty."
+      },
+      {
        "h": "The ten-second check",
        "p": [
         "Before you press the button, read the ticket back to yourself."
@@ -6232,6 +6240,10 @@
       [
        "Take profit",
        "An order that closes your trade at your target."
+      ],
+      [
+       "OCO",
+       "One cancels the other: when your stop or target fills, the other order is removed."
       ]
      ],
      "points": [
@@ -9893,6 +9905,351 @@
       "hint": "In an uptrend, what does price have to break to show the trend is over?",
       "explain": "Trailing under the latest higher low keeps you in while the uptrend holds and gets you out if it breaks."
      }
+    },
+    {
+     "id": "going-short",
+     "title": "Going short: trading a falling price",
+     "idea": "Going short means you sell first and buy back later. You make money if the price falls, and lose money if it rises.",
+     "picture": "You borrow your mate's games console and sell it for £300. A week later the same one is £250 in the shop. You buy it, give it back, and keep the £50. If the price had gone up to £350, you'd be £50 down.",
+     "why": "Prices spend plenty of time falling. If you only know how to buy, you'll sit there all day looking for a buy in a market that's going down.",
+     "sections": [
+      {
+       "h": "Sell first, buy back later",
+       "p": [
+        "When you go short, the trade runs backwards. You press Sell to get in, and you buy to get out.",
+        "Sell at £104 and buy back at £98, and you keep the £6 difference. If the price goes up to £107 instead, you've lost £3."
+       ],
+       "table": {
+        "head": [
+         "",
+         "Going long",
+         "Going short"
+        ],
+        "rows": [
+         [
+          "To get in",
+          "Buy",
+          "Sell"
+         ],
+         [
+          "To get out",
+          "Sell",
+          "Buy back"
+         ],
+         [
+          "You want the price to",
+          "Rise",
+          "Fall"
+         ],
+         [
+          "Your stop goes",
+          "Below your entry",
+          "Above your entry"
+         ],
+         [
+          "Your target goes",
+          "Above your entry",
+          "Below your entry"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "It's the first plan, upside down",
+       "p": [
+        "In Level 3 you waited for price to fall to a floor and bounce. A short is the mirror image. You wait for price to rise to a ceiling, and for a red candle to close back below it.",
+        "Here the ceiling is at 105. You get in at 104, with your stop above the ceiling at 107 and your target at 98. You're risking 3 to make 6, the same as before."
+       ],
+       "chart": {
+        "keys": [
+         [
+          0,
+          99
+         ],
+         [
+          6,
+          104.6
+         ],
+         [
+          14,
+          97.6
+         ],
+         [
+          23,
+          104.7
+         ],
+         [
+          24,
+          104
+         ],
+         [
+          28,
+          102
+         ],
+         [
+          31,
+          103.4
+         ],
+         [
+          39,
+          98
+         ]
+        ],
+        "n": 40,
+        "seed": 911,
+        "noise": 0.35,
+        "wick": 0.4,
+        "set": {
+         "23": [
+          104.1,
+          105.3,
+          103.9,
+          104.8
+         ],
+         "24": [
+          104.8,
+          105.1,
+          103.8,
+          104
+         ]
+        },
+        "lines": [
+         {
+          "y": 107,
+          "from": 24,
+          "to": 39,
+          "label": "Stop 107",
+          "c": "r"
+         },
+         {
+          "y": 104,
+          "from": 24,
+          "to": 39,
+          "label": "Sell 104",
+          "c": "k"
+         },
+         {
+          "y": 98,
+          "from": 24,
+          "to": 39,
+          "label": "Target 98",
+          "c": "g"
+         }
+        ],
+        "notes": [
+         {
+          "i": 24,
+          "at": "high",
+          "text": "Red close: sell",
+          "c": "r",
+          "dx": -70,
+          "dy": 18
+         }
+        ]
+       },
+       "cap": "Price turned down at the ceiling once before. The red close is the trigger, and the stop sits above."
+      },
+      {
+       "h": "Why your stop matters even more",
+       "p": [
+        "If you buy something for £100, the worst that can happen is it goes to £0. You lose £100. A price can keep rising though, so a short with no stop has no worst case.",
+        "Shorts can also jump against you. When lots of people are short and the price rises, they all have to buy to get out, and that pushes it up even faster. That's called a short squeeze."
+       ],
+       "chart": {
+        "type": "bars",
+        "h": 250,
+        "unit": "£",
+        "title": "Short one share at £100, with no stop. What you've lost if it goes to…",
+        "bars": [
+         [
+          "£110",
+          10,
+          "r"
+         ],
+         [
+          "£150",
+          50,
+          "r"
+         ],
+         [
+          "£200",
+          100,
+          "r"
+         ],
+         [
+          "£300",
+          200,
+          "r"
+         ]
+        ]
+       },
+       "cap": "The loss keeps growing for as long as the price does. A stop is what ends it.",
+       "after": "With a stop in place, a short is sized exactly like a buy: your risk divided by the distance to your stop."
+      },
+      {
+       "h": "Where you can do it",
+       "p": [
+        "On futures, forex, CFDs and spread bets, going short is as easy as pressing Sell. With ordinary shares your broker has to borrow them first, so it isn't always possible and it can cost extra.",
+        "Watch the button too. If you're already in a buy, pressing Sell usually just closes it. You're only short if you had nothing open when you sold."
+       ]
+      }
+     ],
+     "steps": [
+      "Check the market is falling, or sitting under a ceiling.",
+      "Find a level where price has turned down before.",
+      "Wait for a red candle to close back below it.",
+      "Put your stop above the level and your target below.",
+      "Work out your size, then press Sell."
+     ],
+     "words": [
+      [
+       "Short",
+       "A trade that makes money if the price falls. You sell first and buy back later."
+      ],
+      [
+       "Buy back",
+       "Closing a short trade. Some platforms call it buy to cover."
+      ],
+      [
+       "Short squeeze",
+       "A fast rise caused by lots of short sellers buying to get out at once."
+      ]
+     ],
+     "points": [
+      "Sell to get in, buy to get out.",
+      "On a short, the stop goes above and the target goes below.",
+      "A price can rise further than it can fall, so never short without a stop."
+     ],
+     "mistake": "Shorting something just because it's gone up a lot. A strong price can stay strong for much longer than you can stay in the trade.",
+     "try": [
+      "/replay",
+      "Practise a short in the replay simulator"
+     ],
+     "drill": {
+      "type": "level",
+      "task": "You're going short at 104. Click where your stop loss should go.",
+      "answer": [
+       105.4,
+       108.6
+      ],
+      "hint": "On a short you're wrong if the price rises. Which side of the ceiling is that?",
+      "explain": "The stop goes above the ceiling. If price gets up there, sellers have lost and your idea is wrong.",
+      "chart": {
+       "keys": [
+        [
+         0,
+         99
+        ],
+        [
+         6,
+         104.6
+        ],
+        [
+         14,
+         97.6
+        ],
+        [
+         23,
+         104.7
+        ],
+        [
+         24,
+         104
+        ]
+       ],
+       "n": 25,
+       "pad": 8,
+       "seed": 911,
+       "noise": 0.35,
+       "wick": 0.4,
+       "set": {
+        "23": [
+         104.1,
+         105.3,
+         103.9,
+         104.8
+        ],
+        "24": [
+         104.8,
+         105.1,
+         103.8,
+         104
+        ]
+       },
+       "lines": [
+        {
+         "y": 104,
+         "from": 24,
+         "to": 31,
+         "label": "Sell 104",
+         "c": "k"
+        }
+       ],
+       "reveal": {
+        "lines": [
+         {
+          "y": 107,
+          "from": 24,
+          "to": 31,
+          "label": "Stop 107",
+          "c": "r"
+         }
+        ]
+       }
+      }
+     },
+     "drills": [
+      {
+       "type": "choice",
+       "task": "You short 5 units at £50 and buy them back at £46. What happened, before costs?",
+       "options": [
+        "You lost £20",
+        "You made £4",
+        "You made £20"
+       ],
+       "answer": 2,
+       "hint": "How far did it fall, and how many did you sell?",
+       "explain": "The price fell £4 and you were short 5 units. £4 × 5 is £20, and a falling price is a profit on a short."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "You go short. What do you want the price to do?",
+       "a": [
+        "Fall",
+        "Rise",
+        "Stay still"
+       ],
+       "c": 0
+      },
+      {
+       "q": "How do you close a short trade?",
+       "a": [
+        "Buy back",
+        "Sell again",
+        "Wait for it to expire"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Why is a short with no stop so risky?",
+       "a": [
+        "The price can keep rising",
+        "The price can only fall to zero",
+        "Shorts cost nothing to hold"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Where does the target go on a short?",
+       "a": [
+        "Below your entry",
+        "Above your entry",
+        "On your entry"
+       ],
+       "c": 0
+      }
+     ]
     }
    ]
   },
@@ -10247,6 +10604,410 @@
      "try": [
       "/glossary",
       "Look up any word in a broker's small print"
+     ]
+    },
+    {
+     "id": "ways-to-trade",
+     "title": "Spread bets, CFDs, futures and shares",
+     "idea": "You can trade the same market in several different ways. The chart looks the same, but how you're charged, what you can lose and how it's taxed all change.",
+     "picture": "It's like getting to the airport. A taxi, a train and your own car all end up in the same place. What changes is the cost, the rules and what happens if something goes wrong.",
+     "why": "Two people can take the same Nasdaq trade and end up with different costs, different protection and a different tax bill. Knowing which account you're opening stops nasty surprises.",
+     "sections": [
+      {
+       "h": "Five ways to take the same trade",
+       "p": [
+        "This is how they work for everyday traders in the UK. If you live somewhere else, some won't be on offer. Spread betting is only for the UK and Ireland, and US brokers can't offer CFDs to everyday traders."
+       ],
+       "table": {
+        "head": [
+         "Way",
+         "How it works",
+         "Most you can lose"
+        ],
+        "rows": [
+         [
+          "Spread bet",
+          "You bet an amount per point, like £1",
+          "What's in your account"
+         ],
+         [
+          "CFD",
+          "A contract that pays the change in price",
+          "What's in your account"
+         ],
+         [
+          "Futures",
+          "A fixed-size contract on an exchange",
+          "More than you put in"
+         ],
+         [
+          "Shares",
+          "You own a piece of the company",
+          "What you paid"
+         ],
+         [
+          "Prop firm",
+          "You pay a fee to take a test",
+          "The fee"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "The same move, three ways",
+       "p": [
+        "Say an index rises 20 points. On a £1 a point spread bet, you make £20. On one Micro Nasdaq future, worth $2 a point, you make $40.",
+        "A CFD does the same job, but you choose how many contracts and it's often priced in the market's own currency. None of them is better at finding winners. They only change the size of the steps."
+       ],
+       "after": "It works the same in reverse. If the index falls 20 points, those are your losses."
+      },
+      {
+       "h": "What protects you",
+       "p": [
+        "Firms regulated in the UK have to limit how much leverage they give everyday customers on spread bets and CFDs. They also have to stop you losing more than the money in your account.",
+        "They have to show you what share of their customers lose money, too. It's usually well over half, and it's printed on their own website. Read it before you open anything.",
+        "Futures don't come with that safety net. If the market jumps past your stop, you can owe your broker money."
+       ]
+      },
+      {
+       "h": "Which one suits you?",
+       "p": [
+        "Start with the one you can practise for free and trade at the smallest size. For most people that's a paper account on the market they like, whatever they use later."
+       ],
+       "table": {
+        "head": [
+         "If you…",
+         "Look at"
+        ],
+        "rows": [
+         [
+          "want to choose tiny sizes in pounds",
+          "Spread bets"
+         ],
+         [
+          "trade US indices and like set sizes",
+          "Micro futures"
+         ],
+         [
+          "want to hold a company for a long time",
+          "Shares"
+         ],
+         [
+          "have a tested plan but not much money",
+          "A prop firm, after Level 20"
+         ]
+        ]
+       },
+       "after": "Whatever you pick, check the firm on the FCA's website first, like the last lesson showed you."
+      }
+     ],
+     "steps": [
+      "Decide which market you want to trade.",
+      "See which ways you can trade it where you live.",
+      "Compare the smallest size each one lets you take.",
+      "Check what happens if you lose more than you put in.",
+      "Practise on paper with that exact product."
+     ],
+     "words": [
+      [
+       "Spread bet",
+       "A bet of so many pounds per point on which way a price will go. UK and Ireland only."
+      ],
+      [
+       "CFD",
+       "Contract for difference: it pays you the change in price, without you owning the thing."
+      ],
+      [
+       "Negative balance protection",
+       "A rule that stops you losing more than the money in your account."
+      ]
+     ],
+     "points": [
+      "Same chart, different costs, protection and tax.",
+      "UK spread bets and CFDs can't take more than your account. Futures can.",
+      "Pick the one that lets you start smallest."
+     ],
+     "mistake": "Picking the account with the most leverage. That's the one that lets you lose the fastest.",
+     "try": [
+      "/risk",
+      "Work out a trade's size in pounds"
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "You spread bet £2 a point and the price moves 15 points your way. What do you make, before costs?",
+      "options": [
+       "£15",
+       "£30",
+       "£2"
+      ],
+      "answer": 1,
+      "hint": "Pounds per point × points.",
+      "explain": "£2 × 15 points is £30. If it had gone the wrong way, you'd have lost £30."
+     },
+     "drills": [
+      {
+       "type": "choice",
+       "task": "Which one could leave you owing money to your broker?",
+       "options": [
+        "A UK spread bet",
+        "Shares you paid for in full",
+        "A futures contract"
+       ],
+       "answer": 2,
+       "hint": "Which one has no safety net?",
+       "explain": "Futures can lose more than you put in if the price jumps. UK rules stop that on spread bets and CFDs, and shares you own can only fall to zero."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "With a spread bet, what do you choose?",
+       "a": [
+        "An amount per point",
+        "How many shares to own",
+        "Which month it ends"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What do you actually own when you trade a CFD?",
+       "a": [
+        "Nothing, it's a contract",
+        "A share of the company",
+        "A share of the broker"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Which one gives you a real piece of a company?",
+       "a": [
+        "Shares",
+        "CFDs",
+        "Futures"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What must UK firms show you about CFDs?",
+       "a": [
+        "What share of customers lose money",
+        "Their best trader's results",
+        "Tomorrow's prices"
+       ],
+       "c": 0
+      }
+     ]
+    },
+    {
+     "id": "uk-tax-basics",
+     "title": "Tax on trading: the UK basics",
+     "idea": "In the UK, how your trading is taxed depends on how you trade. Spread bets, shares, futures and prop firm payouts can all be treated differently.",
+     "picture": "Think of a kitchen drawer for receipts. If you drop each one in as you go, the end of the year takes ten minutes. If you don't, it takes a weekend and a lot of swearing.",
+     "why": "Most beginners won't owe anything. But if you have a good year, you don't want to find out about tax when it's already late. Keeping records costs nothing.",
+     "sections": [
+      {
+       "h": "It depends how you trade",
+       "p": [
+        "This is the usual picture for someone in the UK trading in their spare time. It isn't tax advice, and your own situation can change it."
+       ],
+       "table": {
+        "head": [
+         "How you trade",
+         "Usually"
+        ],
+        "rows": [
+         [
+          "Spread bets",
+          "No Capital Gains Tax. Losses don't count either"
+         ],
+         [
+          "Shares, CFDs and futures",
+          "Capital Gains Tax, once you're over the yearly allowance"
+         ],
+         [
+          "Shares inside an ISA",
+          "No tax to pay"
+         ],
+         [
+          "Prop firm payouts",
+          "Often treated as income, not gains. Ask"
+         ]
+        ]
+       },
+       "after": "If trading is how you earn your living, HMRC may see it as a business and tax it as income. That's when an accountant is worth paying for."
+      },
+      {
+       "h": "The yearly allowance",
+       "p": [
+        "Capital Gains Tax is only on your profit, and only on the part above a yearly allowance. For 2026 to 2027 that allowance is £3,000.",
+        "You add up your winners, take away your losers, then take away the allowance. Tax is charged on what's left."
+       ],
+       "chart": {
+        "type": "bars",
+        "h": 250,
+        "unit": "£",
+        "title": "Example: one year of share and CFD trades",
+        "bars": [
+         [
+          "Winners",
+          5000,
+          "g"
+         ],
+         [
+          "Losers",
+          800,
+          "r"
+         ],
+         [
+          "Allowance",
+          3000,
+          "k"
+         ],
+         [
+          "Taxed",
+          1200,
+          "hi"
+         ]
+        ]
+       },
+       "cap": "£5,000 minus £800 is £4,200. Take off the £3,000 allowance and £1,200 is left to be taxed."
+      },
+      {
+       "h": "What to keep",
+       "p": [
+        "Your broker's statements do most of the work. Download them every month, because accounts get closed and firms disappear.",
+        "Keep a losing year's records as well. If you report those losses to HMRC, they can reduce the tax on a better year later."
+       ],
+       "table": {
+        "head": [
+         "Keep",
+         "Why"
+        ],
+        "rows": [
+         [
+          "Every statement",
+          "Proof of what you made and lost"
+         ],
+         [
+          "Money in and out",
+          "Shows what's profit and what's just your deposit"
+         ],
+         [
+          "Fees and costs",
+          "Some can come off your profit"
+         ],
+         [
+          "Exchange rates",
+          "Tax is worked out in pounds, even if you trade in dollars"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "Where to check",
+       "p": [
+        "Rules and allowances change, often in the Budget. Check GOV.UK for the year you're in, and don't trust a number from a video, or from this page, without looking it up.",
+        "The UK tax year runs from 6 April to 5 April. If you live outside the UK, your rules will be different."
+       ]
+      }
+     ],
+     "steps": [
+      "Write down which way you trade: spread bet, CFD, futures, shares or prop firm.",
+      "Make a folder for this tax year.",
+      "Download your statement at the end of every month.",
+      "In April, add up your winners and losers.",
+      "Check GOV.UK, and ask an accountant if you're unsure."
+     ],
+     "words": [
+      [
+       "Capital Gains Tax",
+       "A UK tax on the profit you make when you sell something that's gone up in value."
+      ],
+      [
+       "Allowance",
+       "The amount of profit you can make in a year before you pay the tax."
+      ],
+      [
+       "HMRC",
+       "The part of the UK government that collects tax."
+      ],
+      [
+       "Tax year",
+       "6 April to 5 April the next year."
+      ]
+     ],
+     "points": [
+      "How you trade decides how it's taxed.",
+      "Tax is on profit above the allowance, not on every win.",
+      "Save your statements every month, even in a losing year."
+     ],
+     "mistake": "Assuming nobody needs to know because it's only a trading app. Keep the records, and check what you need to report.",
+     "try": [
+      "/journal",
+      "Start keeping records in the trade journal"
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "You made £2,500 profit from CFDs this year and have no other gains. The allowance is £3,000. How much of it is taxed?",
+      "options": [
+       "All of it",
+       "£500 of it",
+       "None of it"
+      ],
+      "answer": 2,
+      "hint": "Are you above or below the allowance?",
+      "explain": "£2,500 is under the £3,000 allowance, so there's no Capital Gains Tax on it. Keep the records anyway."
+     },
+     "drills": [
+      {
+       "type": "choice",
+       "task": "You had a losing year trading shares. What should you do with the statements?",
+       "options": [
+        "Delete them, there's no tax to pay",
+        "Keep them, and report the losses",
+        "Only keep the winning trades"
+       ],
+       "answer": 1,
+       "hint": "Losses can be useful later.",
+       "explain": "Losses you've reported can be taken off gains in later years, so a losing year's paperwork can save you money."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "What is Capital Gains Tax charged on?",
+       "a": [
+        "Profit above the allowance",
+        "Every trade you make",
+        "Money you deposit"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Which of these usually has no Capital Gains Tax in the UK?",
+       "a": [
+        "Spread bets",
+        "CFDs",
+        "Shares in a normal account"
+       ],
+       "c": 0
+      },
+      {
+       "q": "When does the UK tax year start?",
+       "a": [
+        "6 April",
+        "1 January",
+        "1 September"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Where should you check the current rules?",
+       "a": [
+        "GOV.UK",
+        "A trading group chat",
+        "Your broker's adverts"
+       ],
+       "c": 0
+      }
      ]
     },
     {
@@ -19824,6 +20585,46 @@
         "When London and New York are both open, roughly 13:30 to 16:30 UK time, the most traders are active at once. That's usually when price moves the most.",
         "The quietest hours are late in the US afternoon and the middle of the Asian session. Trading in quiet hours often means small, choppy moves that go nowhere."
        ]
+      },
+      {
+       "h": "Clock changes and holidays",
+       "p": [
+        "The US changes its clocks before the UK in spring and after it in autumn. In between, New York opens an hour earlier for you: 13:30 instead of 14:30. US news moves too, from 13:30 to 12:30.",
+        "US holidays matter as well. The stock market shuts, futures usually close early, and prices barely move. Treat those as days off."
+       ],
+       "table": {
+        "head": [
+         "In 2027",
+         "What changes for you"
+        ],
+        "rows": [
+         [
+          "15 to 25 March",
+          "New York opens at 13:30 UK time"
+         ],
+         [
+          "26 March",
+          "Good Friday: US stocks closed"
+         ],
+         [
+          "1 to 5 November",
+          "New York opens at 13:30 UK time"
+         ],
+         [
+          "25 November",
+          "Thanksgiving: US stocks closed"
+         ],
+         [
+          "26 November",
+          "US stocks close early, at 18:00 UK time"
+         ],
+         [
+          "24 December",
+          "US stocks closed for Christmas"
+         ]
+        ]
+       },
+       "after": "The other US closures are listed on the New York Stock Exchange's website."
       }
      ],
      "steps": [
@@ -24950,6 +25751,245 @@
        "answer": 0,
        "explain": "Micros are a tenth of the size, so mistakes cost a tenth as much while you learn.",
        "hint": "Smaller is safer while learning."
+      }
+     ]
+    },
+    {
+     "id": "how-futures-contracts-work",
+     "title": "How futures contracts work",
+     "idea": "A futures contract has a fixed size, moves in small steps called ticks, and has an end date. Before it ends, traders switch to the next one.",
+     "picture": "It's like a carton of milk. It's a set size, it has a date on it, and when the date gets close you swap it for a new one. The milk's the same. You've just changed cartons.",
+     "why": "Most prop firm accounts trade futures. If you don't know what a tick is worth or which month to trade, you can lose money without getting the chart wrong.",
+     "sections": [
+      {
+       "h": "Points and ticks",
+       "p": [
+        "A tick is the smallest step a price can take. On the Nasdaq and S&P futures, four ticks make one point.",
+        "Platforms often let you set your stop in ticks. A 40 tick stop is only 10 points, so check which one the box is asking for."
+       ],
+       "table": {
+        "head": [
+         "Contract",
+         "One tick",
+         "One point"
+        ],
+        "rows": [
+         [
+          "NQ",
+          "$5",
+          "$20"
+         ],
+         [
+          "MNQ, the micro",
+          "$0.50",
+          "$2"
+         ],
+         [
+          "ES",
+          "$12.50",
+          "$50"
+         ],
+         [
+          "MES, the micro",
+          "$1.25",
+          "$5"
+         ]
+        ]
+       },
+       "after": "There are even smaller ones now, called E-nanos, at a tenth of a micro. Not every broker or prop firm offers them, and their ticks are a different size."
+      },
+      {
+       "h": "Reading the name",
+       "p": [
+        "MNQH7 looks like a password, but it's three facts. MNQ is the market, H is the month, and 7 is the year. So that's the Micro Nasdaq for March 2027.",
+        "Nasdaq and S&P futures only use four months, and each has a letter."
+       ],
+       "table": {
+        "head": [
+         "Letter",
+         "Month"
+        ],
+        "rows": [
+         [
+          "H",
+          "March"
+         ],
+         [
+          "M",
+          "June"
+         ],
+         [
+          "U",
+          "September"
+         ],
+         [
+          "Z",
+          "December"
+         ]
+        ]
+       },
+       "after": "A name with 1! on the end, like NQ1!, is a joined-up chart of every contract. It's fine for looking at, but you place trades on a real month."
+      },
+      {
+       "h": "Every contract ends",
+       "p": [
+        "Index futures end on the third Friday of their month. You don't wait for that. Traders move to the next contract a few days earlier, which is called rolling over.",
+        "For the Nasdaq and S&P it's usually the Monday of that same week. For March 2027, that means switching on Monday 15 March, because the contract ends on Friday 19 March."
+       ],
+       "chart": {
+        "type": "bars",
+        "h": 250,
+        "suffix": "%",
+        "title": "Example: where the trading happens",
+        "bars": [
+         [
+          "Friday before: March",
+          85,
+          "k"
+         ],
+         [
+          "Friday before: June",
+          15,
+          "g"
+         ],
+         [
+          "Tuesday: March",
+          25,
+          "k"
+         ],
+         [
+          "Tuesday: June",
+          75,
+          "g"
+         ]
+        ]
+       },
+       "cap": "A made-up example of switch week. In a few days, nearly everyone moves from the March contract to the June one."
+      },
+      {
+       "h": "What happens if you forget",
+       "p": [
+        "If you stay in the old contract, there are fewer people to trade with, so your fills get worse. Many brokers and prop firms close your trade for you, and some count holding too long as a broken rule.",
+        "The new contract also has a slightly different price. So your chart can jump on the switch day without anything really happening. Redraw your levels on the new one."
+       ]
+      },
+      {
+       "h": "The deposit isn't the risk",
+       "p": [
+        "To hold a contract, your broker sets aside some of your money, called margin. For a day trade on a micro it can be less than $100.",
+        "That's a deposit, not the most you can lose. A 100 point move on one MNQ is $200, whatever the deposit was. Size from your stop, never from the margin."
+       ]
+      }
+     ],
+     "steps": [
+      "Check which month is the busiest before you trade.",
+      "Know what one tick and one point are worth.",
+      "See if your stop box wants ticks or points.",
+      "Put the four switch weeks in your calendar.",
+      "On switch day, move your chart and redraw your levels."
+     ],
+     "words": [
+      [
+       "Tick",
+       "The smallest step a price can move. On NQ it's 0.25 of a point."
+      ],
+      [
+       "Expiry",
+       "The day a futures contract ends."
+      ],
+      [
+       "Rollover",
+       "Moving from the contract that's about to end to the next one."
+      ],
+      [
+       "Front month",
+       "The contract that's nearest to ending, and usually the busiest."
+      ]
+     ],
+     "points": [
+      "Four ticks make a point on NQ and ES.",
+      "The letter in the name is the month.",
+      "Switch to the next contract a few days before the old one ends."
+     ],
+     "mistake": "Typing 40 in the stop box thinking it's points when it's ticks. Your stop ends up four times closer than you planned.",
+     "try": [
+      "/futures-contracts-cheat-sheet",
+      "Keep the futures contracts cheat sheet handy"
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "Your stop on one MNQ is 20 ticks away. How much are you risking?",
+      "options": [
+       "$40",
+       "$10",
+       "$20"
+      ],
+      "answer": 1,
+      "hint": "One MNQ tick is $0.50.",
+      "explain": "20 ticks × $0.50 is $10. That's 5 points, at $2 a point. If you said $40, you counted ticks as points."
+     },
+     "drills": [
+      {
+       "type": "choice",
+       "task": "What is ESU7?",
+       "options": [
+        "The S&P 500 future for September 2027",
+        "The S&P 500 future for June 2027",
+        "The Nasdaq future for September 2027"
+       ],
+       "answer": 0,
+       "hint": "U is one of the four month letters.",
+       "explain": "ES is the S&P 500, U is September and 7 is 2027."
+      },
+      {
+       "type": "choice",
+       "task": "It's switch week and your chart jumps 150 points overnight with no news. What's the most likely reason?",
+       "options": [
+        "A crash",
+        "You're looking at the next contract now",
+        "Your broker made a mistake"
+       ],
+       "answer": 1,
+       "hint": "The new contract has its own price.",
+       "explain": "The next contract trades at a slightly different price, so a chart can jump when it switches. Redraw your levels."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "How many ticks are in one NQ point?",
+       "a": [
+        "4",
+        "10",
+        "1"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What does the letter in MNQH7 tell you?",
+       "a": [
+        "The month",
+        "The size",
+        "The broker"
+       ],
+       "c": 0
+      },
+      {
+       "q": "When do index futures end?",
+       "a": [
+        "The third Friday of their month",
+        "Every Friday",
+        "On New Year's Eve"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What is margin on a futures trade?",
+       "a": [
+        "A deposit, not your maximum loss",
+        "The most you can lose",
+        "A fee you don't get back"
+       ],
+       "c": 0
       }
      ]
     },

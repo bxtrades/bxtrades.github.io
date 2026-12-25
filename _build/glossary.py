@@ -53,6 +53,12 @@ NEW = {
         ("lot", "Lot", "The size of a forex trade. A standard lot is 100,000 units, a mini lot 10,000 and a micro lot 1,000.", ["lot size", "micro lot", "standard lot", "mini lot"], "pips-lots-and-spreads"),
         ("slippage", "Slippage", "When your order fills at a worse price than you expected, usually in a fast market or around big news.", ["slippage"], "order-types"),
         ("leverage", "Leverage", "Trading a bigger position than the cash in your account, using money borrowed from your broker. It makes wins and losses bigger.", ["leverage", "leveraged"], "leverage"),
+        ("tick", "Tick", "The smallest step a price can move. On NQ and ES a tick is 0.25 of a point, so four ticks make one point.", ["tick size", "ticks"], "how-futures-contracts-work"),
+        ("rollover", "Rollover", "Moving from a futures contract that's about to end to the next one. For the Nasdaq and S&amp;P it's usually the Monday before the third Friday of March, June, September and December.", ["rollover", "rolling over"], "how-futures-contracts-work"),
+        ("cfd", "CFD", "Contract for difference: a contract that pays you the change in price without you owning the thing itself. You lose the difference if it goes against you.", ["CFD", "CFDs"], "ways-to-trade"),
+        ("spread-bet", "Spread bet", "A bet of so many pounds per point on which way a price will go. Only offered in the UK and Ireland.", ["spread bet", "spread bets", "spread betting"], "ways-to-trade"),
+        ("oco", "OCO order", "One cancels the other: your stop and target are linked, so when one fills the other is removed. Also called a bracket.", ["OCO"], "the-order-ticket"),
+        ("short-squeeze", "Short squeeze", "A fast rise caused by lots of short sellers buying to get out at the same time, which pushes the price up even more.", ["short squeeze"], "going-short"),
         ("margin", "Margin", "The cash your broker holds as a deposit while a leveraged trade is open. If losses eat into it, you can get a margin call or be closed out.", ["margin", "margin call"], "leverage"),
     ],
     "Price action ideas": [

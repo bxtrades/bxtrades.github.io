@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How futures contracts work explained simply | BXTrades</title>
+  <meta name="description" content="A futures contract has a fixed size, moves in small steps called ticks, and has an end date. Before it ends, traders switch to the next one.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BXTrades">
+  <meta property="og:title" content="How futures contracts work explained simply | BXTrades">
+  <meta property="og:description" content="A futures contract has a fixed size, moves in small steps called ticks, and has an end date. Before it ends, traders switch to the next one.">
+  <meta property="og:image" content="https://bxtrades.com/images/og-home.jpg">
+  <meta property="og:url" content="https://bxtrades.com/learn/how-futures-contracts-work">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bxtrades.com/images/og-home.jpg">
+  <link rel="icon" href="/images/bx-icon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/images/bx-icon-48.png?v=2" sizes="48x48" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=42">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BXTrades">
+  <script>try{var t=localStorage.getItem("bxt-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <script>window.goatcounter={referrer:function(){var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}</script>
+  <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <link rel="canonical" href="https://bxtrades.com/learn/how-futures-contracts-work">
+  <link rel="stylesheet" href="/site-extras.css?v=56">
+  <link rel="stylesheet" href="/site-fx.css?v=5">
+  <link rel="stylesheet" href="/pages.css?v=36">
+  <script src="/site-extras.js?v=89" defer></script>
+  <script src="/site-fx.js?v=5" defer></script>
+  <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Free course", "item": "https://bxtrades.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "How futures contracts work", "item": "https://bxtrades.com/learn/how-futures-contracts-work"}]}</script>
+  <link rel="stylesheet" href="/course-fx.css?v=5">
+  <link rel="stylesheet" href="/lesson.css?v=5">
+  
+  <link rel="stylesheet" href="/finish.css?v=6">
+</head>
+<body id="top" class="subpage">
+  <!-- ===== TOP BAR (same on every page) ===== -->
+  <div class="topbar">
+    <header class="bar">
+      <a href="/" class="logo"><img src="/images/logo-bx.png" alt="" width="36" height="36">BXTrades <span>by Boris</span></a>
+      <nav class="links" aria-label="Main">
+        <a href="/" class="nav-home">Home</a>
+        <a href="/learn/" aria-current="page">Free course</a>
+        <a href="/cheatsheet">Cheat sheets</a>
+        <a href="/bullrun">Bull Run</a>
+        <a href="/calendar">News</a>
+        <a href="/tools">Tools</a>
+        <a href="https://discord.gg/6UCdDEGptX" class="nav-dc" target="_blank" rel="noopener">Discord</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Switch dark mode" title="Dark / light mode" onclick="(function(){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('bxt-theme',d)}catch(e){}document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=d==='dark'?'#161719':'#f3efe6'});window.dispatchEvent(new Event('themechange'))})()"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <button class="menu-btn" aria-label="Open menu" onclick="document.body.classList.toggle('menu-open')">Menu</button>
+    </header>
+  </div>
+
+  <main class="page lesson" style="--lv:#4f6b22" data-id="how-futures-contracts-work" data-total="121" data-ids="what-is-trading how-a-trade-makes-money what-you-can-trade trading-styles what-to-expect what-you-need-to-start trading-words your-first-look-at-a-chart candlesticks how-the-market-moves trends-and-ranges support-and-resistance timeframes setting-up-your-charts marking-up-a-chart pips-lots-and-spreads order-types open-a-practice-account the-order-ticket your-first-trade-size a-simple-first-plan your-first-practice-trade while-your-trade-is-open after-your-first-trade your-next-20-trades risk-to-reward stop-loss-placement position-sizing recovering-from-losses leverage managing-a-trade going-short spotting-trading-scams how-to-check-a-broker ways-to-trade uk-tax-basics what-a-trade-really-costs signals-and-gurus candlestick-patterns trend-lines-and-channels breakouts-and-fakeouts double-tops-and-head-and-shoulders triangles-and-flags fibonacci moving-averages rsi macd bollinger-bands atr-and-volatility volume-and-vwap divergence liquidity break-of-structure supply-and-demand order-blocks fair-value-gaps premium-and-discount trading-sessions previous-day-high-and-low the-opening-range trend-days-and-range-days price-gaps what-makes-a-setup setup-trend-pullback setup-break-and-retest setup-range-trade setup-sweep-and-reverse interest-rates cpi-and-inflation the-jobs-report risk-on-risk-off trading-the-news trading-forex trading-stocks trading-indices-and-futures how-futures-contracts-work trading-gold trading-crypto correlation dollar-index bond-yields the-vix market-breadth volume-profile value-area busy-and-empty-prices the-order-book delta-and-absorption inversion-fvg breaker-blocks smt-divergence internal-and-external-liquidity amd-daily-cycle top-down-analysis confluence a-full-trade good-and-bad-losses when-not-to-trade trading-plan losing-streaks revenge-trading fomo-and-overtrading trading-journal a-daily-routine thinking-in-r expectancy how-many-trades-is-enough how-to-backtest pick-one-setup write-your-rules backtest-step-by-step log-your-trades read-your-results paper-trade-it moving-to-real-money prop-firms-vs-live how-drawdown-works daily-limits-and-consistency sizing-for-an-eval your-eval-game-plan after-you-pass">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">How futures contracts work</li></ol></nav>
+    <div class="l-grid">
+      <aside class="l-side"><nav class="l-toc" aria-label="In this lesson"><p>In this lesson</p><ol><li><a href="#points-and-ticks">Points and ticks</a></li><li><a href="#reading-the-name">Reading the name</a></li><li><a href="#dr-h0">Your turn</a></li><li><a href="#every-contract-ends">Every contract ends</a></li><li><a href="#what-happens-if-you-forget">What happens if you forget</a></li><li><a href="#the-deposit-isn-t-the-risk">The deposit isn&#x27;t the risk</a></li><li><a href="#step-by-step">Step by step</a></li><li><a href="#dr-h1">Practice</a></li><li><a href="#qz-h">Quick check</a></li></ol></nav></aside>
+      <div class="l-body">
+    <header class="cv">
+      <span class="cv-art" aria-hidden="true"><svg class="lt-g" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><rect class="g-box" x="2" y="2" width="28" height="16" rx="3"/><rect class="g-box" x="34" y="2" width="28" height="16" rx="3"/><rect class="g-box" x="2" y="22" width="28" height="16" rx="3"/><rect class="g-box" x="34" y="22" width="28" height="16" rx="3"/><polyline class="g-ln g-up-ln" points="6,14 12,11 17,12 22,7 27,6"/><polyline class="g-ln g-dn-ln" points="38,6 43,9 48,8 53,13 58,14"/><polyline class="g-ln g-up-ln" points="6,34 11,30 16,32 21,27 27,25"/><polyline class="g-ln" points="38,30 43,27 48,32 53,26 58,29"/></svg></span>
+      <div class="l-hero">
+        <a class="l-lvl" href="/learn/#markets"><svg class="lt-g" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><rect class="g-box" x="2" y="2" width="28" height="16" rx="3"/><rect class="g-box" x="34" y="2" width="28" height="16" rx="3"/><rect class="g-box" x="2" y="22" width="28" height="16" rx="3"/><rect class="g-box" x="34" y="22" width="28" height="16" rx="3"/><polyline class="g-ln g-up-ln" points="6,14 12,11 17,12 22,7 27,6"/><polyline class="g-ln g-dn-ln" points="38,6 43,9 48,8 53,13 58,14"/><polyline class="g-ln g-up-ln" points="6,34 11,30 16,32 21,27 27,25"/><polyline class="g-ln" points="38,30 43,27 48,32 53,26 58,29"/></svg><span><small>Advanced · Level 12</small>Markets up close</span></a>
+        <div class="l-track"><div class="cdots" aria-label="Lessons in this level"><a href="/learn/trading-forex" data-id="trading-forex" class="st" title="Trading forex"><span class="sr-only">Lesson 73: Trading forex</span></a><a href="/learn/trading-stocks" data-id="trading-stocks" class="st" title="Trading single stocks"><span class="sr-only">Lesson 74: Trading single stocks</span></a><a href="/learn/trading-indices-and-futures" data-id="trading-indices-and-futures" class="st" title="Indices and futures"><span class="sr-only">Lesson 75: Indices and futures</span></a><a href="/learn/how-futures-contracts-work" data-id="how-futures-contracts-work" class="st here" title="How futures contracts work" aria-current="page"><span class="sr-only">Lesson 76: How futures contracts work</span></a><a href="/learn/trading-gold" data-id="trading-gold" class="st" title="Trading gold"><span class="sr-only">Lesson 77: Trading gold</span></a><a href="/learn/trading-crypto" data-id="trading-crypto" class="st" title="Trading crypto"><span class="sr-only">Lesson 78: Trading crypto</span></a></div><span class="l-track-n mono">4 of 6</span></div>
+      </div>
+      <p class="cv-k">Lesson 76 of 121</p>
+      <h1 class="page-title">How futures contracts work</h1>
+      <p class="l-idea l-lead">A futures contract has a fixed size, moves in small steps called ticks, and has an end date. Before it ends, traders switch to the next one.</p>
+      <ul class="cv-in" aria-label="What's in this lesson"><li>About 6 min</li><li>1 chart</li><li>3 practice questions</li></ul>
+    </header>
+    <section class="qk" aria-label="60-second version"><div class="l-acts"><button type="button" class="qk-open" aria-expanded="false"><b>60-second version</b></button></div><div class="qk-deck" hidden><div class="qk-bar"><i></i></div><div class="qk-track"><article class="qk-card" aria-label="Card 1 of 4: The idea"><p class="qk-n">1 / 4 · The idea</p><p class="qk-big">A futures contract has a fixed size, moves in small steps called ticks, and has an end date. Before it ends, traders switch to the next one.</p><figure class="qk-ch"><svg class="chs" viewBox="0 0 420 250" role="img" aria-label="A made-up example of switch week. In a few days, nearly everyone moves from the March contract to the June one." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="250"/><text class="tt" x="14" y="15">Example: where the trading happens</text>
+<rect class="bar k" x="33.6" y="50.0" width="58.8" height="166.0"/>
+<text class="bv" x="63.0" y="42.0" text-anchor="middle">85%</text>
+<text class="bl" x="63.0" y="236.0" text-anchor="middle">Friday before: March</text>
+<rect class="bar g" x="131.6" y="186.7" width="58.8" height="29.3"/>
+<text class="bv" x="161.0" y="178.7" text-anchor="middle">15%</text>
+<text class="bl" x="161.0" y="236.0" text-anchor="middle">Friday before: June</text>
+<rect class="bar k" x="229.6" y="167.2" width="58.8" height="48.8"/>
+<text class="bv" x="259.0" y="159.2" text-anchor="middle">25%</text>
+<text class="bl" x="259.0" y="236.0" text-anchor="middle">Tuesday: March</text>
+<rect class="bar g" x="327.6" y="69.5" width="58.8" height="146.5"/>
+<text class="bv" x="357.0" y="61.5" text-anchor="middle">75%</text>
+<text class="bl" x="357.0" y="236.0" text-anchor="middle">Tuesday: June</text>
+<line class="axis" x1="14" y1="216" x2="406" y2="216"/></svg></figure></article><article class="qk-card" aria-label="Card 2 of 4: Picture it"><p class="qk-n">2 / 4 · Picture it</p><p>It&#x27;s like a carton of milk. It&#x27;s a set size, it has a date on it, and when the date gets close you swap it for a new one. The milk&#x27;s the same. You&#x27;ve just changed cartons.</p></article><article class="qk-card" aria-label="Card 3 of 4: Remember"><p class="qk-n">3 / 4 · Remember</p><ul class="qk-pts"><li>Four ticks make a point on NQ and ES.</li><li>The letter in the name is the month.</li><li>Switch to the next contract a few days before the old one ends.</li></ul></article><article class="qk-card warn" aria-label="Card 4 of 4: Watch out"><p class="qk-n">4 / 4 · Watch out</p><p>Typing 40 in the stop box thinking it&#x27;s points when it&#x27;s ticks. Your stop ends up four times closer than you planned.</p><div class="qk-end"><a class="btn primary" href="#qz-h" data-qk="quiz">Take the 3-question check</a><button type="button" class="btn" data-qk="full">Read the full lesson</button></div></article></div><div class="qk-nav"><button type="button" class="btn qk-prev" aria-label="Previous card">←</button><button type="button" class="btn primary qk-next">Next →</button></div></div></section>
+        <section class="gs" data-c="1" data-id="how-futures-contracts-work" aria-labelledby="gs-q"><p class="gs-k">Before you read: what do you think? <span class="gs-n">No score, just a guess</span></p><p class="gs-q" id="gs-q">Can you hold the same futures contract forever?</p><div class="gs-os"><button type="button" data-i="0">Yes</button><button type="button" data-i="1">No</button></div><p class="gs-a" role="status" data-r="No. Each one has an end date, so you move to the next."></p></section>
+        
+        <p class="l-why"><b>Why it matters.</b> Most prop firm accounts trade futures. If you don&#x27;t know what a tick is worth or which month to trade, you can lose money without getting the chart wrong.</p>
+        <div class="l-box pic"><p class="l-h">Picture it</p><p>It&#x27;s like a carton of milk. It&#x27;s a set size, it has a date on it, and when the date gets close you swap it for a new one. The milk&#x27;s the same. You&#x27;ve just changed cartons.</p></div>
+        
+        <section class="l-sec l-num" id="points-and-ticks"><h2><span class="l-no" aria-hidden="true">1</span>Points and ticks</h2><p>A tick is the smallest step a price can take. On the Nasdaq and S&amp;P futures, <mark class="mk-l">four ticks make one point</mark>.</p><p>Platforms often let you set your stop in ticks. A 40 tick stop is only 10 points, so check which one the box is asking for.</p><div class="l-tabwrap"><table class="l-tab"><thead><tr><th>Contract</th><th>One tick</th><th>One point</th></tr></thead><tbody><tr><td data-label="Contract">NQ</td><td data-label="One tick">$5</td><td data-label="One point">$20</td></tr><tr><td data-label="Contract">MNQ, the micro</td><td data-label="One tick">$0.50</td><td data-label="One point">$2</td></tr><tr><td data-label="Contract">ES</td><td data-label="One tick">$12.50</td><td data-label="One point">$50</td></tr><tr><td data-label="Contract">MES, the micro</td><td data-label="One tick">$1.25</td><td data-label="One point">$5</td></tr></tbody></table></div><p>There are even smaller ones now, called E-nanos, at a tenth of a micro. Not every broker or prop firm offers them, and their ticks are a different size.</p></section><section class="l-sec l-num" id="reading-the-name"><h2><span class="l-no" aria-hidden="true">2</span>Reading the name</h2><p>MNQH7 looks like a password, but it&#x27;s three facts. MNQ is the market, H is the month, and 7 is the year. <mark class="mk-l">So that&#x27;s the Micro Nasdaq for March 2027.</mark></p><p>Nasdaq and S&amp;P futures only use four months, and each has a letter.</p><div class="l-tabwrap"><table class="l-tab two"><thead><tr><th>Letter</th><th>Month</th></tr></thead><tbody><tr><td data-label="Letter">H</td><td data-label="Month">March</td></tr><tr><td data-label="Letter">M</td><td data-label="Month">June</td></tr><tr><td data-label="Letter">U</td><td data-label="Month">September</td></tr><tr><td data-label="Letter">Z</td><td data-label="Month">December</td></tr></tbody></table></div><p>A name with 1! on the end, like NQ1!, is a joined-up chart of every contract. It&#x27;s fine for looking at, but you place trades on a real month.</p></section><section class="dr" data-type="choice" data-ans="1" aria-labelledby="dr-h0">
+      <h2 id="dr-h0">Your turn <span class="dr-n">1 of 3</span></h2>
+      <p class="dr-task">Your stop on one MNQ is 20 ticks away. How much are you risking?</p>
+      <p class="dr-how muted">Pick an answer.</p>
+      <div class="dr-os"><button type="button" class="qz-o" data-i="0">$40</button><button type="button" class="qz-o" data-i="1">$10</button><button type="button" class="qz-o" data-i="2">$20</button></div>
+      <p class="dr-f" role="status"></p>
+      <div class="dr-ex" hidden><p>20 ticks × $0.50 is $10. That&#x27;s 5 points, at $2 a point. If you said $40, you counted ticks as points.</p></div>
+      <div class="dr-hint" hidden>One MNQ tick is $0.50.</div>
+      <button type="button" class="dr-show" hidden>Show me the answer</button>
+    </section><section class="l-sec l-num" id="every-contract-ends"><h2><span class="l-no" aria-hidden="true">3</span>Every contract ends</h2><p>Index futures end on the third Friday of their month. You don&#x27;t wait for that. <mark class="mk-l">Traders move to the next contract a few days earlier</mark>, which is called rolling over.</p><p>For the Nasdaq and S&amp;P it&#x27;s usually the Monday of that same week. For March 2027, that means switching on Monday 15 March, because the contract ends on Friday 19 March.</p><figure class="ch"><div class="ch-d"><svg class="chs" viewBox="0 0 640 250" role="img" aria-label="A made-up example of switch week. In a few days, nearly everyone moves from the March contract to the June one." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="640" height="250"/><text class="tt" x="14" y="15">Example: where the trading happens</text>
+<rect class="bar k" x="44.6" y="50.0" width="91.8" height="166.0"/>
+<text class="bv" x="90.5" y="42.0" text-anchor="middle">85%</text>
+<text class="bl" x="90.5" y="236.0" text-anchor="middle">Friday before: March</text>
+<rect class="bar g" x="197.6" y="186.7" width="91.8" height="29.3"/>
+<text class="bv" x="243.5" y="178.7" text-anchor="middle">15%</text>
+<text class="bl" x="243.5" y="236.0" text-anchor="middle">Friday before: June</text>
+<rect class="bar k" x="350.6" y="167.2" width="91.8" height="48.8"/>
+<text class="bv" x="396.5" y="159.2" text-anchor="middle">25%</text>
+<text class="bl" x="396.5" y="236.0" text-anchor="middle">Tuesday: March</text>
+<rect class="bar g" x="503.6" y="69.5" width="91.8" height="146.5"/>
+<text class="bv" x="549.5" y="61.5" text-anchor="middle">75%</text>
+<text class="bl" x="549.5" y="236.0" text-anchor="middle">Tuesday: June</text>
+<line class="axis" x1="14" y1="216" x2="626" y2="216"/></svg></div><div class="ch-m" aria-hidden="true"><svg class="chs" viewBox="0 0 420 250" role="img" aria-label="A made-up example of switch week. In a few days, nearly everyone moves from the March contract to the June one." xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="250"/><text class="tt" x="14" y="15">Example: where the trading happens</text>
+<rect class="bar k" x="33.6" y="50.0" width="58.8" height="166.0"/>
+<text class="bv" x="63.0" y="42.0" text-anchor="middle">85%</text>
+<text class="bl" x="63.0" y="236.0" text-anchor="middle">Friday before: March</text>
+<rect class="bar g" x="131.6" y="186.7" width="58.8" height="29.3"/>
+<text class="bv" x="161.0" y="178.7" text-anchor="middle">15%</text>
+<text class="bl" x="161.0" y="236.0" text-anchor="middle">Friday before: June</text>
+<rect class="bar k" x="229.6" y="167.2" width="58.8" height="48.8"/>
+<text class="bv" x="259.0" y="159.2" text-anchor="middle">25%</text>
+<text class="bl" x="259.0" y="236.0" text-anchor="middle">Tuesday: March</text>
+<rect class="bar g" x="327.6" y="69.5" width="58.8" height="146.5"/>
+<text class="bv" x="357.0" y="61.5" text-anchor="middle">75%</text>
+<text class="bl" x="357.0" y="236.0" text-anchor="middle">Tuesday: June</text>
+<line class="axis" x1="14" y1="216" x2="406" y2="216"/></svg></div><figcaption>A made-up example of switch week. In a few days, nearly everyone moves from the March contract to the June one.</figcaption></figure></section><section class="l-sec l-num" id="what-happens-if-you-forget"><h2><span class="l-no" aria-hidden="true">4</span>What happens if you forget</h2><p>If you stay in the old contract, there are fewer people to trade with, so your fills get worse. Many brokers and prop firms close your trade for you, and some count holding too long as a broken rule.</p><p>The new contract also has a slightly different price. So your chart can jump on the switch day without anything really happening. <mark class="mk-l">Redraw your levels on the new one.</mark></p></section><section class="l-sec l-num" id="the-deposit-isn-t-the-risk"><h2><span class="l-no" aria-hidden="true">5</span>The deposit isn&#x27;t the risk</h2><p>To hold a contract, your broker sets aside some of your money, called margin. For a day trade on a micro it can be less than $100.</p><p>That&#x27;s a deposit, not the most you can lose. A 100 point move on one MNQ is $200, whatever the deposit was. <mark class="mk-l">Size from your stop, never from the margin.</mark></p></section>
+        <section class="l-sec" id="step-by-step"><h2>Step by step</h2><ol class="l-steps"><li>Check which month is the busiest before you trade.</li><li>Know what one tick and one point are worth.</li><li>See if your stop box wants ticks or points.</li><li>Put the four switch weeks in your calendar.</li><li>On switch day, move your chart and redraw your levels.</li></ol></section>
+        
+        <div class="l-box warn"><p class="l-h">Watch out</p><p>Typing 40 in the stop box thinking it&#x27;s points when it&#x27;s ticks. Your stop ends up four times closer than you planned.</p></div>
+        <section class="l-sec l-kw" id="key-words"><h2>Key words</h2><p class="l-kw-h">Say what each one means in your head, then tap to check.</p><div class="l-cards"><details class="fc"><summary>Tick</summary><p>The smallest step a price can move. On NQ it&#x27;s 0.25 of a point.</p></details><details class="fc"><summary>Expiry</summary><p>The day a futures contract ends.</p></details><details class="fc"><summary>Rollover</summary><p>Moving from the contract that&#x27;s about to end to the next one.</p></details><details class="fc"><summary>Front month</summary><p>The contract that&#x27;s nearest to ending, and usually the busiest.</p></details></div></section>
+        <div class="l-recap"><p class="l-h">Remember</p><ul><li>Four ticks make a point on NQ and ES.</li><li>The letter in the name is the month.</li><li>Switch to the next contract a few days before the old one ends.</li></ul></div>
+        <div class="l-more"><a class="l-try" href="/futures-contracts-cheat-sheet">Keep the futures contracts cheat sheet handy →</a><a class="lv-pdf l-pdf" href="/pdf/bxtrades-level-12-markets.pdf" download data-goatcounter-click="pdf-level-12"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download Level 12 as a PDF<small>281 KB · read offline or print</small></a></div>
+    <section class="dr dr-more" data-type="choice" data-ans="0" aria-labelledby="dr-h1">
+      <h2 id="dr-h1">Practice <span class="dr-n">2 of 3</span></h2>
+      <p class="dr-task">What is ESU7?</p>
+      <p class="dr-how muted">Pick an answer.</p>
+      <div class="dr-os"><button type="button" class="qz-o" data-i="0">The S&amp;P 500 future for September 2027</button><button type="button" class="qz-o" data-i="1">The S&amp;P 500 future for June 2027</button><button type="button" class="qz-o" data-i="2">The Nasdaq future for September 2027</button></div>
+      <p class="dr-f" role="status"></p>
+      <div class="dr-ex" hidden><p>ES is the S&amp;P 500, U is September and 7 is 2027.</p></div>
+      <div class="dr-hint" hidden>U is one of the four month letters.</div>
+      <button type="button" class="dr-show" hidden>Show me the answer</button>
+    </section>
+    <section class="dr dr-more" data-type="choice" data-ans="1" aria-labelledby="dr-h2">
+      <h2 id="dr-h2">Practice <span class="dr-n">3 of 3</span></h2>
+      <p class="dr-task">It&#x27;s switch week and your chart jumps 150 points overnight with no news. What&#x27;s the most likely reason?</p>
+      <p class="dr-how muted">Pick an answer.</p>
+      <div class="dr-os"><button type="button" class="qz-o" data-i="0">A crash</button><button type="button" class="qz-o" data-i="1">You&#x27;re looking at the next contract now</button><button type="button" class="qz-o" data-i="2">Your broker made a mistake</button></div>
+      <p class="dr-f" role="status"></p>
+      <div class="dr-ex" hidden><p>The next contract trades at a slightly different price, so a chart can jump when it switches. Redraw your levels.</p></div>
+      <div class="dr-hint" hidden>The new contract has its own price.</div>
+      <button type="button" class="dr-show" hidden>Show me the answer</button>
+    </section>
+    <section class="qz" aria-labelledby="qz-h">
+      <h2 id="qz-h">Quick check</h2>
+      <p class="muted">Get all three right and the lesson is ticked off.</p>
+      <ol class="qz-list"><li class="qz-q" data-c="2"><p class="qz-t">1. How many ticks are in one NQ point?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">10</button><button type="button" class="qz-o" data-i="1">1</button><button type="button" class="qz-o" data-i="2">4</button></div><p class="qz-f" role="status"></p></li><li class="qz-q" data-c="1"><p class="qz-t">2. What does the letter in MNQH7 tell you?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">The broker</button><button type="button" class="qz-o" data-i="1">The month</button><button type="button" class="qz-o" data-i="2">The size</button></div><p class="qz-f" role="status"></p></li><li class="qz-q" data-c="0"><p class="qz-t">3. When do index futures end?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">The third Friday of their month</button><button type="button" class="qz-o" data-i="1">Every Friday</button><button type="button" class="qz-o" data-i="2">On New Year&#x27;s Eve</button></div><p class="qz-f" role="status"></p></li><li class="qz-q" data-c="2"><p class="qz-t">4. What is margin on a futures trade?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">The most you can lose</button><button type="button" class="qz-o" data-i="1">A fee you don&#x27;t get back</button><button type="button" class="qz-o" data-i="2">A deposit, not your maximum loss</button></div><p class="qz-f" role="status"></p></li></ol>
+      <p class="qz-done" role="status" hidden>✓ Lesson done. Nice one.</p>
+      <button type="button" class="qz-again" hidden>Try again</button>
+    </section>
+    <nav class="l-nav" aria-label="Lessons"><a class="l-prev" href="/learn/trading-indices-and-futures">← <span>Indices and futures</span></a><a class="l-next btn primary" href="/learn/trading-gold"><span class="l-next-k">Up next · Lesson 77</span><b>Trading gold</b><svg class="lt-g" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><rect class="g-box" x="2" y="2" width="28" height="16" rx="3"/><rect class="g-box" x="34" y="2" width="28" height="16" rx="3"/><rect class="g-box" x="2" y="22" width="28" height="16" rx="3"/><rect class="g-box" x="34" y="22" width="28" height="16" rx="3"/><polyline class="g-ln g-up-ln" points="6,14 12,11 17,12 22,7 27,6"/><polyline class="g-ln g-dn-ln" points="38,6 43,9 48,8 53,13 58,14"/><polyline class="g-ln g-up-ln" points="6,34 11,30 16,32 21,27 27,25"/><polyline class="g-ln" points="38,30 43,27 48,32 53,26 58,29"/></svg><span class="l-next-go" aria-hidden="true">→</span></a></nav>
+    <div class="l-after">
+    <div class="hp" data-hp="how-futures-contracts-work"><b>Was this lesson helpful?</b><div class="hp-btns"><button type="button" data-hp-v="yes" aria-pressed="false">👍 Yes</button><button type="button" data-hp-v="no" aria-pressed="false">👎 Not really</button></div><p class="hp-msg" role="status"></p></div>
+    <section class="ask" aria-labelledby="ask-h">
+      <h2 id="ask-h">Stuck on something?</h2>
+      <p>Ask in <b>❓ questions</b> on my free Discord. No question is too basic. Someone in the server, often me, will help.</p>
+      <div class="ask-go">
+        <a class="btn primary" href="https://discord.com/channels/1565385965348847718/1565393456099229776" target="_blank" rel="noopener" data-ask="Lesson 76: How futures contracts work" data-goatcounter-click="ask-how-futures-contracts-work">Ask about this lesson ↗</a>
+        <a class="ask-join" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener" data-goatcounter-click="ask-join-how-futures-contracts-work">Not in the server yet? Join free first</a>
+      </div>
+      <p class="ask-tip small">Tip: we copy "<span>Lesson 76: How futures contracts work</span>" for you, so you can paste it as your post title. Pick the <b>Beginner</b> tag.</p>
+    </section>
+    <div data-nl="lesson"></div>
+    </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-ft">
+    <nav class="ft-dir" aria-label="Site map">
+      <div><h2>Plan a trade</h2><ul>
+        <li><a href="/plan">Trading plan builder</a></li><li><a href="/risk">Risk calculator</a></li><li><a href="/today">Today</a></li><li><a href="/calendar">News calendar</a></li><li><a href="/sessions">Session clock</a></li></ul></div>
+      <div><h2>Practise and review</h2><ul>
+        <li><a href="/replay">Replay simulator</a></li><li><a href="/backtester">Strategy backtester</a></li><li><a href="/bullrun">Bull Run</a></li><li><a href="/playground">Playgrounds</a></li><li><a href="/journal">Trade journal</a></li><li><a href="/templates">Free templates</a></li><li><a href="/backtests">Backtests</a></li></ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="/learn/">Free course</a></li><li><a href="/progress">My progress</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/cheatsheet">Cheat sheets</a></li><li><a href="/videos">Videos</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
+      <div><h2>Prop firms and more</h2><ul>
+        <li><a href="/prop-firms">Prop firm comparison</a></li><li><a href="/tracker">Eval tracker</a></li><li><a href="/prop-calculator">Prop calculator</a></li><li><a href="/simulator">Pass simulator</a></li><li><a href="/#deal">Max prop firm discounts</a></li>
+        <li><a href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">Discord</a></li><li><a href="https://www.tiktok.com/@bxtrades_" target="_blank" rel="noopener">TikTok</a></li><li><a href="/about">About BX</a></li><li><a href="/vote">Vote on what's next</a></li><li><a href="/media">Media kit</a></li></ul></div>
+    </nav>
+    <div class="ft-foot">
+      <p><strong>Not a broker.</strong> BXTrades is my personal education site. I'm not a broker or investment firm, I never manage anyone's money, and I'll never DM you asking you to invest.</p>
+      <p><strong>Disclaimer:</strong> Everything here is for education and entertainment, not financial advice. I'm not a financial adviser. Results shown are from a paper (simulated) account or backtests. Trading carries a high risk of loss and isn't suitable for everyone. Past performance doesn't guarantee future results.</p>
+      <p>Brand deals or questions: <a href="mailto:bxtrades1@gmail.com">bxtrades1@gmail.com</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+      <p class="mono">© <span id="year">2026</span> BXTrades · <span id="updated"></span></p>
+    </div>
+  </footer>
+
+  <script src="/script.js?v=37"></script>
+  <script src="/learn.js?v=19"></script><script src="/course-fx.js?v=5"></script><script src="/chart-play.js?v=2"></script><script src="/nl.js?v=5" defer></script>
+</body>
+</html>

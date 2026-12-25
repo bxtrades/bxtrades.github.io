@@ -509,3 +509,7 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 ## Level 2 videos (25 Dec 2026)
 - All eight Level 2 lessons have a video: bulls push up, bears push down, one simple comparison, a quiz with a 3-second countdown, then "The bottom line". Sources in `_build/video/level2`.
 - Level 3 has a video for all ten lessons too. Sources in `_build/video/level3`.
+
+## Gap lessons (25 Dec 2026)
+- 121 lessons now. New: going-short (Level 4), ways-to-trade and uk-tax-basics (Level 5), how-futures-contracts-work (Level 12). Extra sections: "Make sure your exits are linked" in the-order-ticket, "Clock changes and holidays" in trading-sessions.
+- Check once a year: the UK tax allowance (£3,000 for 2026 to 2027, GOV.UK, each April), the 2027 clock change and US holiday dates in trading-sessions (each December), and the example roll dates in how-futures-contracts-work.
