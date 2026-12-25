@@ -5407,6 +5407,11 @@
       "answer": 1,
       "hint": "Look at the 4th decimal place: 1.1050 to 1.1080.",
       "explain": "0.0030 is 30 pips. On a standard lot that's about $300, on a micro lot about $3."
+     },
+     "clip": {
+      "src": "/clips/pips-lots-and-spreads.mp4",
+      "poster": "/clips/pips-lots-and-spreads.jpg",
+      "len": "1:08"
      }
     },
     {
@@ -5850,7 +5855,12 @@
        "hint": "A buy limit sits below the price, at support.",
        "explain": "Your buy limit sits at support, where price bounced before."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/order-types.mp4",
+      "poster": "/clips/order-types.jpg",
+      "len": "1:02"
+     }
     },
     {
      "id": "open-a-practice-account",
@@ -6006,7 +6016,12 @@
      "try": [
       "/replay",
       "Open the replay simulator"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/open-a-practice-account.mp4",
+      "poster": "/clips/open-a-practice-account.jpg",
+      "len": "0:58"
+     }
     },
     {
      "id": "the-order-ticket",
@@ -6301,7 +6316,12 @@
      "try": [
       "/replay",
       "Find these boxes in the replay simulator"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/the-order-ticket.mp4",
+      "poster": "/clips/the-order-ticket.jpg",
+      "len": "0:59"
+     }
     },
     {
      "id": "your-first-trade-size",
@@ -6460,7 +6480,12 @@
      "try": [
       "/risk",
       "Work out a size in the risk calculator"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/your-first-trade-size.mp4",
+      "poster": "/clips/your-first-trade-size.jpg",
+      "len": "1:03"
+     }
     },
     {
      "id": "a-simple-first-plan",
@@ -6852,7 +6877,12 @@
      "try": [
       "/replay",
       "Look for this in the replay simulator"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/a-simple-first-plan.mp4",
+      "poster": "/clips/a-simple-first-plan.jpg",
+      "len": "0:58"
+     }
     },
     {
      "id": "your-first-practice-trade",
@@ -7101,7 +7131,12 @@
      "try": [
       "/replay",
       "Place a practice trade in the replay simulator"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/your-first-practice-trade.mp4",
+      "poster": "/clips/your-first-practice-trade.jpg",
+      "len": "0:53"
+     }
     },
     {
      "id": "while-your-trade-is-open",
@@ -7477,7 +7512,12 @@
      "try": [
       "/replay",
       "Practise leaving a trade alone in the replay"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/while-your-trade-is-open.mp4",
+      "poster": "/clips/while-your-trade-is-open.jpg",
+      "len": "0:55"
+     }
     },
     {
      "id": "after-your-first-trade",
@@ -7629,7 +7669,12 @@
      "try": [
       "/journal",
       "Write up your first trade in the journal"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/after-your-first-trade.mp4",
+      "poster": "/clips/after-your-first-trade.jpg",
+      "len": "0:58"
+     }
     },
     {
      "id": "your-next-20-trades",
@@ -7885,7 +7930,12 @@
      "try": [
       "/learn/risk-to-reward",
       "Start Level 4: Protect your money"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/your-next-20-trades.mp4",
+      "poster": "/clips/your-next-20-trades.jpg",
+      "len": "0:52"
+     }
     }
    ]
   },

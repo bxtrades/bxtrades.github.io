@@ -508,3 +508,4 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 
 ## Level 2 videos (25 Dec 2026)
 - All eight Level 2 lessons have a video: bulls push up, bears push down, one simple comparison, a quiz with a 3-second countdown, then "The bottom line". Sources in `_build/video/level2`.
+- Level 3 has a video for all ten lessons too. Sources in `_build/video/level3`.

@@ -1,0 +1,15 @@
+function scenes(){
+show(0,1,()=>{ser('Your first trade',960,280,150,a(0)-.05);A(p(at(0,0,.5)),()=>{note20(960,560,1.2,-.05+.03*Math.sin(T*2));pill('PRETEND',960,650,at(0,0,.6),'#cf4a3a',{z:46})});face('bull',500,600+hop(1.4),130,2)});
+show(1,2,()=>{const P=[[200,780],[480,700],[720,760],[980,560],[1240,600],[1560,330]],u=cl((T-a(1,1)+.2)/(b(1)-a(1,1)+.2));g.save();g.strokeStyle='#d9d3c5';g.lineWidth=74;g.lineCap=g.lineJoin='round';g.beginPath();P.forEach((z,i)=>i?g.lineTo(...z):g.moveTo(...z));g.stroke();g.restore();for(let i=0;i<5;i++)dash(P[i][0],P[i][1],P[i+1][0],P[i+1][1],'#fffdf8',7,[24,24]);ser('Like a road trip',560,170,110,a(1)-.05);
+ const f=(x,y,c,t,s0)=>A(p(s0),()=>{seg(x,y,x,y-130,INK,8);g.fillStyle=c;g.beginPath();g.moveTo(x,y-132);g.lineTo(x+100,y-100);g.lineTo(x,y-68);g.fill();tx(t,x+20,y-175,50,{f:'Ser',c})});f(1560,310,GR,'Going here',at(1,1,.12));f(720,740,RE,'Turn back here',at(1,1,.45));car(260+hop(3,3),700,.8,'#3f7fb0','bull',2)});
+show(2,6,()=>{const go=T>at(5,0,.62),n=T<a(3)?mix(0,NPRE,io((T-a(2)+.3)/(at(2,0,.8)-a(2)))):NPRE,k=cl((T-at(5,0,.62))/(b(5)-at(5,0,.62)+.35)),o=tch(n+16*k);floorZ(o,q(a(2)+.3,.7),'Floor',1190);const x=o.X(29)-12,w=o.X(44)-x+20;
+ if(T>at(2,0,.78)&&T<a(3)-.1)A(1-q(a(3)-.4,.25),()=>{g.strokeStyle='#c9a21a';g.lineWidth=7;g.beginPath();g.roundRect(o.X(28)-26,o.Y(101.6)-8,52,o.Y(99.4)-o.Y(101.6)+16,12);g.stroke();pill('Green close',o.X(28)+30,o.Y(101.6)-70,at(2,0,.78),GR,{z:48})});
+ if(T>a(3)-.1){g.save();exits(o,x,w,q(at(3,0,.65),.5),q(a(3,1),.5),q(at(3,1,.55),.6),50);g.restore();ALL.slice(0,0)}
+ if(k>0){ch(ALL,{x:170,y:200,w:1180,h:620,lo:96,hi:110,pg:(NPRE+16*k)/ALL.length,grid:0,dim:i=>i<NPRE?0:1})}
+ if(T>a(3)&&T<a(4)-.1)A(1-q(a(4)-.4,.3),()=>{const c=[at(3,0,.3),at(3,0,.65),a(3,1),at(3,1,.55)].filter(t=>T>t).length;tx(c?c+' of 4':'4 decisions',1640,210,70,{f:'Ser',c:'#b98f12'});if(T>at(3,0,.3)&&T<at(3,0,.9))arrow(1640,520,1640,330,q(at(3,0,.3),.5),GR,18)});
+ if(T>a(4)-.1){A(p(at(4,0,.62)),()=>tx('-£15',1700,o.Y(98)+78,76,{f:'Ser',c:RE}));A(p(at(4,1,.4)),()=>tx('+£30',1700,o.Y(107)-82,76,{f:'Ser',c:GR}))}
+ if(T>a(5)-.1&&k<.98)A(1-q(at(5,0,.75),.3),()=>{const pr=T>at(5,0,.5)&&T<at(5,0,.6);g.save();g.translate(960,870);g.scale(pr?.92:1,pr?.92:1);box(-190,-42,380,84,42,GO);tx('Buy 5',0,0,52);g.restore()});
+ if(k>.97)face('bull',o.X(44)-10,o.Y(107)-85,60,2);
+ H('Back at the floor',700,110,96,a(2),a(3)-.3);H('Four decisions',700,110,96,a(3)-.05,a(4)-.3);H('We buy 5',620,110,96,a(4)-.05,a(5)-.3);H('Click, then hands off',720,110,96,a(5)-.05,1e9,{c:GR})});
+show(6,8,()=>{ticketUI(180,130,640,a(6)-.1,[1,1,1,T>a(7)+.3?1:0,T>a(7)+.6?1:0],T>a(7)?(T>a(7)+.55?4:3):-1);quiz(6,'Before you press buy?',[['Set both exits',GR,(x,y)=>{seg(x-70,y-45,x+70,y-45,GR,11);seg(x-70,y,x+70,y,INK,11);seg(x-70,y+45,x+70,y+45,RE,11)}],['Cross fingers',RE,(x,y)=>face('bear',x,y,75,1)]],0,{cx:1400,w:380,tz:72,z:50})});
+bottom(8,[['Decide','before you click'],['Click','both exits already set'],['Leave it','then write it down']],D.next,[a(8),at(8,0,.3),at(8,0,.55)])}
