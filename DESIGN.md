@@ -505,3 +505,6 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 
 ## Homepage top, one card (25 Dec 2026)
 - Only the free course card sits under the headline. The small cheat sheets and Bull Run cards were removed, because the big cards just below repeat them.
+
+## Level 2 videos (25 Dec 2026)
+- All eight Level 2 lessons have a video: bulls push up, bears push down, one simple comparison, a quiz with a 3-second countdown, then "The bottom line". Sources in `_build/video/level2`.

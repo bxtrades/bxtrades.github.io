@@ -1929,7 +1929,12 @@
      "try": [
       "/today",
       "See what markets are doing on the Today page"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/your-first-look-at-a-chart.mp4",
+      "poster": "/clips/your-first-look-at-a-chart.jpg",
+      "len": "1:08"
+     }
     },
     {
      "id": "candlesticks",
@@ -2367,7 +2372,12 @@
      ],
      "play": [
       "candle"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/candlesticks.mp4",
+      "poster": "/clips/candlesticks.jpg",
+      "len": "1:39"
+     }
     },
     {
      "id": "how-the-market-moves",
@@ -2733,7 +2743,12 @@
        "hint": "Compare the peaks and dips from left to right.",
        "explain": "Lower highs and lower lows: a downtrend."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/how-the-market-moves.mp4",
+      "poster": "/clips/how-the-market-moves.jpg",
+      "len": "1:05"
+     }
     },
     {
      "id": "trends-and-ranges",
@@ -3468,7 +3483,12 @@
        "hint": "Compare the peaks and dips from left to right.",
        "explain": "Higher highs and higher lows: an uptrend."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/trends-and-ranges.mp4",
+      "poster": "/clips/trends-and-ranges.jpg",
+      "len": "1:07"
+     }
     },
     {
      "id": "support-and-resistance",
@@ -3997,7 +4017,12 @@
        "hint": "Where has price bounced up from more than once?",
        "explain": "Price bounced from the same area three times. That's support."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/support-and-resistance.mp4",
+      "poster": "/clips/support-and-resistance.jpg",
+      "len": "0:58"
+     }
     },
     {
      "id": "timeframes",
@@ -4388,7 +4413,12 @@
      ],
      "play": [
       "zoom"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/timeframes.mp4",
+      "poster": "/clips/timeframes.jpg",
+      "len": "1:02"
+     }
     },
     {
      "id": "setting-up-your-charts",
@@ -4810,7 +4840,12 @@
        "explain": "A higher timeframe like the 1 hour shows the bigger direction. You'd then time the entry on something smaller.",
        "hint": "Think bigger picture first."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/setting-up-your-charts.mp4",
+      "poster": "/clips/setting-up-your-charts.jpg",
+      "len": "1:02"
+     }
     },
     {
      "id": "marking-up-a-chart",
@@ -5141,7 +5176,12 @@
      "try": [
       "/replay",
       "Mark up a real chart in the replay simulator"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/marking-up-a-chart.mp4",
+      "poster": "/clips/marking-up-a-chart.jpg",
+      "len": "1:02"
+     }
     }
    ]
   },
