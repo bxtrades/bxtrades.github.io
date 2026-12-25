@@ -509,6 +509,8 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 ## Level 2 videos (25 Dec 2026)
 - All eight Level 2 lessons have a video: bulls push up, bears push down, one simple comparison, a quiz with a 3-second countdown, then "The bottom line". Sources in `_build/video/level2`.
 - Level 3 has a video for all ten lessons too. Sources in `_build/video/level3`.
+- Every one of the 121 lessons now has a video. Levels 4 to 20 are in `_build/video/level4-20`.
+- Every lesson ends with the `.l-edu` line ("Education only, not financial advice"), between the quiz and Up next. Boris asked for it, so keep it. Keep the BXTRADES affiliate code out of lessons.
 
 ## Gap lessons (25 Dec 2026)
 - 121 lessons now. New: going-short (Level 4), ways-to-trade and uk-tax-basics (Level 5), how-futures-contracts-work (Level 12). Extra sections: "Make sure your exits are linked" in the-order-ticket, "Clock changes and holidays" in trading-sessions.

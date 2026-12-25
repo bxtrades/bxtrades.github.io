@@ -1,0 +1,2 @@
+cd /root/vid
+while true; do n=0; for f in $(ls -tr v9/*.pkl 2>/dev/null); do l=$(basename $f .pkl); if [ -f v9/$l.ok ] && { [ ! -f v9/$l.mp4 ] || [ v9/$l.pkl -nt v9/$l.mp4 ] || [ v9/$l.ok -nt v9/$l.mp4 ]; }; then n=1; timeout 900 python3 make9.py $l film 2>&1 | grep -v sherpa; [ v9/$l.mp4 -nt v9/$l.pkl ] || { echo "FAIL $l"; rm v9/$l.ok; }; break; fi; done; [ $n = 0 ] && sleep 5; [ -f lv/STOP ] && break; done; echo FILMSTOP

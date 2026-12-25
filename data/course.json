@@ -8397,7 +8397,12 @@
      ],
      "play": [
       "ruin"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/risk-to-reward.mp4",
+      "poster": "/clips/risk-to-reward.jpg",
+      "len": "1:08"
+     }
     },
     {
      "id": "stop-loss-placement",
@@ -8979,7 +8984,12 @@
      ],
      "play": [
       "stop"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/stop-loss-placement.mp4",
+      "poster": "/clips/stop-loss-placement.jpg",
+      "len": "0:58"
+     }
     },
     {
      "id": "position-sizing",
@@ -9298,7 +9308,12 @@
      ],
      "play": [
       "stop"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/position-sizing.mp4",
+      "poster": "/clips/position-sizing.jpg",
+      "len": "1:04"
+     }
     },
     {
      "id": "recovering-from-losses",
@@ -9458,6 +9473,11 @@
       "answer": 1,
       "hint": "You need £400, and you're growing £1,600.",
       "explain": "£400 ÷ £1,600 is 25%. The loss was 20%, but the climb back is steeper."
+     },
+     "clip": {
+      "src": "/clips/recovering-from-losses.mp4",
+      "poster": "/clips/recovering-from-losses.jpg",
+      "len": "1:08"
      }
     },
     {
@@ -9683,7 +9703,12 @@
      },
      "play": [
       "leverage"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/leverage.mp4",
+      "poster": "/clips/leverage.jpg",
+      "len": "1:03"
+     }
     },
     {
      "id": "managing-a-trade",
@@ -9904,6 +9929,11 @@
       "answer": 0,
       "hint": "In an uptrend, what does price have to break to show the trend is over?",
       "explain": "Trailing under the latest higher low keeps you in while the uptrend holds and gets you out if it breaks."
+     },
+     "clip": {
+      "src": "/clips/managing-a-trade.mp4",
+      "poster": "/clips/managing-a-trade.jpg",
+      "len": "1:00"
      }
     },
     {
@@ -10249,7 +10279,12 @@
        ],
        "c": 0
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/going-short.mp4",
+      "poster": "/clips/going-short.jpg",
+      "len": "1:03"
+     }
     }
    ]
   },
@@ -10463,7 +10498,12 @@
        "hint": "Is a balance the same as money?",
        "explain": "Real trading has losing days. Try to take it all out, and never pay a fee to do it."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/spotting-trading-scams.mp4",
+      "poster": "/clips/spotting-trading-scams.jpg",
+      "len": "1:10"
+     }
     },
     {
      "id": "how-to-check-a-broker",
@@ -10604,7 +10644,12 @@
      "try": [
       "/glossary",
       "Look up any word in a broker's small print"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/how-to-check-a-broker.mp4",
+      "poster": "/clips/how-to-check-a-broker.jpg",
+      "len": "1:02"
+     }
     },
     {
      "id": "ways-to-trade",
@@ -10795,7 +10840,12 @@
        ],
        "c": 0
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/ways-to-trade.mp4",
+      "poster": "/clips/ways-to-trade.jpg",
+      "len": "1:14"
+     }
     },
     {
      "id": "uk-tax-basics",
@@ -11008,7 +11058,12 @@
        ],
        "c": 0
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/uk-tax-basics.mp4",
+      "poster": "/clips/uk-tax-basics.jpg",
+      "len": "1:14"
+     }
     },
     {
      "id": "what-a-trade-really-costs",
@@ -11191,7 +11246,12 @@
        "hint": "Divide the spread by the stop.",
        "explain": "2 ÷ 40 is 5%. For the 5 point stop it's 40%."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/what-a-trade-really-costs.mp4",
+      "poster": "/clips/what-a-trade-really-costs.jpg",
+      "len": "1:07"
+     }
     },
     {
      "id": "signals-and-gurus",
@@ -11363,7 +11423,12 @@
      "try": [
       "/journal",
       "Build your own record in the free journal"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/signals-and-gurus.mp4",
+      "poster": "/clips/signals-and-gurus.jpg",
+      "len": "1:04"
+     }
     }
    ]
   },
@@ -11804,7 +11869,12 @@
        "hint": "Look for the longest thin line below a body.",
        "explain": "Buyers pushed price back up from down there."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/candlestick-patterns.mp4",
+      "poster": "/clips/candlestick-patterns.jpg",
+      "len": "1:03"
+     }
     },
     {
      "id": "trend-lines-and-channels",
@@ -12447,7 +12517,12 @@
        "hint": "Follow the line to the right.",
        "explain": "Price came back to the line and bounced: the third touch."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/trend-lines-and-channels.mp4",
+      "poster": "/clips/trend-lines-and-channels.jpg",
+      "len": "0:58"
+     }
     },
     {
      "id": "breakouts-and-fakeouts",
@@ -13004,7 +13079,12 @@
        "hint": "A long wick through the line, with the body still on the other side.",
        "explain": "It went through the level, trapped the breakout traders, and closed back inside."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/breakouts-and-fakeouts.mp4",
+      "poster": "/clips/breakouts-and-fakeouts.jpg",
+      "len": "1:04"
+     }
     },
     {
      "id": "double-tops-and-head-and-shoulders",
@@ -13646,7 +13726,12 @@
        "hint": "Bodies, not wicks.",
        "explain": "That candle closed through the neckline, so the pattern is complete."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/double-tops-and-head-and-shoulders.mp4",
+      "poster": "/clips/double-tops-and-head-and-shoulders.jpg",
+      "len": "1:07"
+     }
     },
     {
      "id": "triangles-and-flags",
@@ -14049,7 +14134,12 @@
        "hint": "Find the first body that finishes above the dashed line.",
        "explain": "That close above the flag confirmed the pause was over."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/triangles-and-flags.mp4",
+      "poster": "/clips/triangles-and-flags.jpg",
+      "len": "1:04"
+     }
     },
     {
      "id": "fibonacci",
@@ -14556,7 +14646,12 @@
      ],
      "play": [
       "fib"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/fibonacci.mp4",
+      "poster": "/clips/fibonacci.jpg",
+      "len": "1:03"
+     }
     }
    ]
   },
@@ -14854,7 +14949,12 @@
      ],
      "play": [
       "avg"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/moving-averages.mp4",
+      "poster": "/clips/moving-averages.jpg",
+      "len": "1:08"
+     }
     },
     {
      "id": "rsi",
@@ -15237,7 +15337,12 @@
      ],
      "play": [
       "rsi"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/rsi.mp4",
+      "poster": "/clips/rsi.jpg",
+      "len": "1:05"
+     }
     },
     {
      "id": "macd",
@@ -15473,7 +15578,12 @@
        "hint": "In the bottom panel, find where the black line moves above the yellow line.",
        "explain": "That cross up was the shift in momentum, near the start of the rally."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/macd.mp4",
+      "poster": "/clips/macd.jpg",
+      "len": "1:15"
+     }
     },
     {
      "id": "bollinger-bands",
@@ -15824,7 +15934,12 @@
        "hint": "Find where the top and bottom bands come closest together.",
        "explain": "The tightest squeeze often comes just before a big move, as it did here."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/bollinger-bands.mp4",
+      "poster": "/clips/bollinger-bands.jpg",
+      "len": "1:00"
+     }
     },
     {
      "id": "atr-and-volatility",
@@ -16003,6 +16118,11 @@
       "answer": 2,
       "hint": "1.5 × 20.",
       "explain": "1.5 × 20 = 30 points. Then set your trade size so a 30 point loss costs what you planned."
+     },
+     "clip": {
+      "src": "/clips/atr-and-volatility.mp4",
+      "poster": "/clips/atr-and-volatility.jpg",
+      "len": "1:08"
      }
     },
     {
@@ -16281,7 +16401,12 @@
        "hint": "Look at the tallest bar in the volume panel underneath.",
        "explain": "The tallest volume bar lines up with the breakout candle. The biggest volume often comes with the most important move."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/volume-and-vwap.mp4",
+      "poster": "/clips/volume-and-vwap.jpg",
+      "len": "1:02"
+     }
     },
     {
      "id": "divergence",
@@ -16632,7 +16757,12 @@
        "hint": "Find the second peak: higher on the price chart, but lower on the RSI panel.",
        "explain": "Price made a higher high, but RSI made a lower high. Momentum was fading."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/divergence.mp4",
+      "poster": "/clips/divergence.jpg",
+      "len": "1:07"
+     }
     }
    ]
   },
@@ -17204,7 +17334,12 @@
      ],
      "play": [
       "hunt"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/liquidity.mp4",
+      "poster": "/clips/liquidity.jpg",
+      "len": "1:11"
+     }
     },
     {
      "id": "break-of-structure",
@@ -17788,7 +17923,12 @@
      ],
      "play": [
       "bos"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/break-of-structure.mp4",
+      "poster": "/clips/break-of-structure.jpg",
+      "len": "1:09"
+     }
     },
     {
      "id": "supply-and-demand",
@@ -18637,7 +18777,12 @@
        "hint": "Look for the small, quiet candles just before the big move up.",
        "explain": "The quiet base is where buyers soaked up orders before price shot away. That's the zone."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/supply-and-demand.mp4",
+      "poster": "/clips/supply-and-demand.jpg",
+      "len": "1:04"
+     }
     },
     {
      "id": "order-blocks",
@@ -19335,7 +19480,12 @@
        "hint": "Find the strong move that broke the old swing, then step back to the last candle going the other way.",
        "explain": "That last down candle is where the big orders came in. Price often comes back to it later."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/order-blocks.mp4",
+      "poster": "/clips/order-blocks.jpg",
+      "len": "1:02"
+     }
     },
     {
      "id": "fair-value-gaps",
@@ -19906,7 +20056,12 @@
      ],
      "play": [
       "fvg"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/fair-value-gaps.mp4",
+      "poster": "/clips/fair-value-gaps.jpg",
+      "len": "1:02"
+     }
     },
     {
      "id": "premium-and-discount",
@@ -20350,7 +20505,12 @@
        "hint": "Premium is above the halfway point of the move.",
        "explain": "Anything above 110, the 50% level, is premium: the expensive half."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/premium-and-discount.mp4",
+      "poster": "/clips/premium-and-discount.jpg",
+      "len": "1:02"
+     }
     }
    ]
   },
@@ -20889,7 +21049,12 @@
      ],
      "play": [
       "sessions"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/trading-sessions.mp4",
+      "poster": "/clips/trading-sessions.jpg",
+      "len": "1:04"
+     }
     },
     {
      "id": "previous-day-high-and-low",
@@ -21234,7 +21399,12 @@
         ]
        }
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/previous-day-high-and-low.mp4",
+      "poster": "/clips/previous-day-high-and-low.jpg",
+      "len": "1:05"
+     }
     },
     {
      "id": "the-opening-range",
@@ -21553,7 +21723,12 @@
        "hint": "Is 20,130 inside or outside?",
        "explain": "20,130 is inside the box. Until a candle closes above 20,160 or below 20,100, there's nothing to do."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/the-opening-range.mp4",
+      "poster": "/clips/the-opening-range.jpg",
+      "len": "1:03"
+     }
     },
     {
      "id": "trend-days-and-range-days",
@@ -21872,7 +22047,12 @@
        "hint": "With the motorway, not against it.",
        "explain": "On a trend day you go with the move. A small pullback gives you a better price and a place for your stop."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/trend-days-and-range-days.mp4",
+      "poster": "/clips/trend-days-and-range-days.jpg",
+      "len": "1:09"
+     }
     },
     {
      "id": "price-gaps",
@@ -22189,7 +22369,12 @@
        "hint": "Your stop fills at the next price available.",
        "explain": "10 × £5 = £50. You planned to lose £20, but the price jumped over your stop."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/price-gaps.mp4",
+      "poster": "/clips/price-gaps.jpg",
+      "len": "1:09"
+     }
     }
    ]
   },
@@ -22422,7 +22607,12 @@
        "hint": "Which one tells you when?",
        "explain": "The first is the market and the third is the target. Only the second tells you the exact moment to act."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/what-makes-a-setup.mp4",
+      "poster": "/clips/what-makes-a-setup.jpg",
+      "len": "1:08"
+     }
     },
     {
      "id": "setup-trend-pullback",
@@ -22768,7 +22958,12 @@
         "wick": 0.45
        }
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/setup-trend-pullback.mp4",
+      "poster": "/clips/setup-trend-pullback.jpg",
+      "len": "0:59"
+     }
     },
     {
      "id": "setup-break-and-retest",
@@ -23123,7 +23318,12 @@
         ]
        }
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/setup-break-and-retest.mp4",
+      "poster": "/clips/setup-break-and-retest.jpg",
+      "len": "1:03"
+     }
     },
     {
      "id": "setup-range-trade",
@@ -23385,7 +23585,12 @@
        "hint": "How far away are your stop and your target?",
        "explain": "In the middle there's no level behind you and the reward is small. Wait for an edge."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/setup-range-trade.mp4",
+      "poster": "/clips/setup-range-trade.jpg",
+      "len": "1:03"
+     }
     },
     {
      "id": "setup-sweep-and-reverse",
@@ -23785,7 +23990,12 @@
        "hint": "There's a third step.",
        "explain": "The sweep is step one and the close is step two. You still need the last small low to break."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/setup-sweep-and-reverse.mp4",
+      "poster": "/clips/setup-sweep-and-reverse.jpg",
+      "len": "1:09"
+     }
     }
    ]
   },
@@ -24002,6 +24212,11 @@
       "answer": 0,
       "hint": "A bigger surprise hike makes holding pounds more attractive.",
       "explain": "An unexpectedly big hike makes the pound more attractive, so it usually jumps. Expect volatility, and remember the press conference can change the mood again."
+     },
+     "clip": {
+      "src": "/clips/interest-rates.mp4",
+      "poster": "/clips/interest-rates.jpg",
+      "len": "1:10"
      }
     },
     {
@@ -24278,7 +24493,12 @@
        "explain": "The first minutes after CPI are wild, with wide spreads. Waiting is usually the safer choice.",
        "hint": "Think about spreads and spikes."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/cpi-and-inflation.mp4",
+      "poster": "/clips/cpi-and-inflation.jpg",
+      "len": "1:13"
+     }
     },
     {
      "id": "the-jobs-report",
@@ -24516,7 +24736,12 @@
        "explain": "Spreads widen and price spikes both ways at 8:30. Waiting keeps you out of the chaos.",
        "hint": "What happens in the first minute?"
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/the-jobs-report.mp4",
+      "poster": "/clips/the-jobs-report.jpg",
+      "len": "1:06"
+     }
     },
     {
      "id": "risk-on-risk-off",
@@ -24786,6 +25011,11 @@
       "answer": 0,
       "hint": "Where does money go when people want safety?",
       "explain": "In a risk-off panic, money flows to safe havens like gold and the yen, while stocks and crypto usually fall."
+     },
+     "clip": {
+      "src": "/clips/risk-on-risk-off.mp4",
+      "poster": "/clips/risk-on-risk-off.jpg",
+      "len": "1:04"
      }
     },
     {
@@ -25074,7 +25304,12 @@
        "hint": "News makes lots of people act at once. Find the candle much bigger than the rest.",
        "explain": "Hours of small candles, then one huge one: that's what a big news release usually looks like."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/trading-the-news.mp4",
+      "poster": "/clips/trading-the-news.jpg",
+      "len": "1:01"
+     }
     }
    ]
   },
@@ -25296,7 +25531,12 @@
        "explain": "Yen pairs are quoted to two decimal places, so a pip is 0.01.",
        "hint": "Yen pairs are the exception."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/trading-forex.mp4",
+      "poster": "/clips/trading-forex.jpg",
+      "len": "1:06"
+     }
     },
     {
      "id": "trading-stocks",
@@ -25526,6 +25766,11 @@
       "answer": 0,
       "hint": "Can a stop loss work while the market is closed?",
       "explain": "A stop can't fill while the market is shut. With no plan for a jump, the simple answer is not to be in it."
+     },
+     "clip": {
+      "src": "/clips/trading-stocks.mp4",
+      "poster": "/clips/trading-stocks.jpg",
+      "len": "1:07"
      }
     },
     {
@@ -25752,7 +25997,12 @@
        "explain": "Micros are a tenth of the size, so mistakes cost a tenth as much while you learn.",
        "hint": "Smaller is safer while learning."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/trading-indices-and-futures.mp4",
+      "poster": "/clips/trading-indices-and-futures.jpg",
+      "len": "1:05"
+     }
     },
     {
      "id": "how-futures-contracts-work",
@@ -25991,7 +26241,12 @@
        ],
        "c": 0
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/how-futures-contracts-work.mp4",
+      "poster": "/clips/how-futures-contracts-work.jpg",
+      "len": "1:12"
+     }
     },
     {
      "id": "trading-gold",
@@ -26260,7 +26515,12 @@
        "explain": "Gold is a safe haven. In a scare, money often flows into it.",
        "hint": "Think umbrella."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/trading-gold.mp4",
+      "poster": "/clips/trading-gold.jpg",
+      "len": "1:01"
+     }
     },
     {
      "id": "trading-crypto",
@@ -26524,7 +26784,12 @@
        "explain": "High leverage turns small moves into liquidations. Size by your stop and your risk per trade instead.",
        "hint": "Remember liquidation."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/trading-crypto.mp4",
+      "poster": "/clips/trading-crypto.jpg",
+      "len": "1:08"
+     }
     }
    ]
   },
@@ -26822,6 +27087,11 @@
       "answer": 0,
       "hint": "Which one follows US stocks?",
       "explain": "NQ and ES are both US stock indices and usually move together. If one hits its stop, the other often does too."
+     },
+     "clip": {
+      "src": "/clips/correlation.mp4",
+      "poster": "/clips/correlation.jpg",
+      "len": "1:12"
      }
     },
     {
@@ -27068,6 +27338,11 @@
       "answer": 0,
       "hint": "What often happens to things priced in dollars when the dollar gets stronger?",
       "explain": "A strong dollar often weighs on gold. It doesn't make the trade impossible, but one big reason is now against you."
+     },
+     "clip": {
+      "src": "/clips/dollar-index.mp4",
+      "poster": "/clips/dollar-index.jpg",
+      "len": "1:10"
      }
     },
     {
@@ -27281,6 +27556,11 @@
       "answer": 0,
       "hint": "What does a fast jump in yields often do to tech?",
       "explain": "Support can still hold, but a sudden jump in yields is a strong headwind for tech. Let the price prove it first."
+     },
+     "clip": {
+      "src": "/clips/bond-yields.mp4",
+      "poster": "/clips/bond-yields.jpg",
+      "len": "1:15"
      }
     },
     {
@@ -27497,6 +27777,11 @@
       "answer": 0,
       "hint": "If candles are about twice as big, what happens to a 10-point stop?",
       "explain": "Moves are roughly twice the size, so a 10-point stop is likely to be hit by normal noise. A wider stop with a smaller size keeps your risk the same."
+     },
+     "clip": {
+      "src": "/clips/the-vix.mp4",
+      "poster": "/clips/the-vix.jpg",
+      "len": "1:06"
      }
     },
     {
@@ -27787,6 +28072,11 @@
       "answer": 0,
       "hint": "Is this a warning light or a signal?",
       "explain": "A few names are doing all the work. That can carry on for a while, so it isn't a reason to short, but it's a good reason to be careful."
+     },
+     "clip": {
+      "src": "/clips/market-breadth.mp4",
+      "poster": "/clips/market-breadth.jpg",
+      "len": "1:05"
      }
     }
    ]
@@ -28048,6 +28338,11 @@
         "to": 44
        }
       }
+     },
+     "clip": {
+      "src": "/clips/volume-profile.mp4",
+      "poster": "/clips/volume-profile.jpg",
+      "len": "1:08"
      }
     },
     {
@@ -28380,6 +28675,11 @@
         }
        ]
       }
+     },
+     "clip": {
+      "src": "/clips/value-area.mp4",
+      "poster": "/clips/value-area.jpg",
+      "len": "1:11"
      }
     },
     {
@@ -28619,6 +28919,11 @@
       "answer": 0,
       "hint": "Where is price likely to slow down?",
       "explain": "Price often travels across the empty area and slows when it meets the next busy one. That makes the edge of it a sensible first target."
+     },
+     "clip": {
+      "src": "/clips/busy-and-empty-prices.mp4",
+      "poster": "/clips/busy-and-empty-prices.jpg",
+      "len": "0:59"
      }
     },
     {
@@ -28826,6 +29131,11 @@
         ]
        ]
       }
+     },
+     "clip": {
+      "src": "/clips/the-order-book.mp4",
+      "poster": "/clips/the-order-book.jpg",
+      "len": "1:07"
      }
     },
     {
@@ -29123,6 +29433,11 @@
       "answer": 0,
       "hint": "Could the big buyer run out?",
       "explain": "It looks like absorption, but the buyer could still run out. Waiting for price to turn costs a few points and saves you when the level breaks."
+     },
+     "clip": {
+      "src": "/clips/delta-and-absorption.mp4",
+      "poster": "/clips/delta-and-absorption.jpg",
+      "len": "1:07"
      }
     }
    ]
@@ -29660,7 +29975,12 @@
        "hint": "A wick doesn't count. Find the first body that finishes beyond the yellow zone.",
        "explain": "That close through the gap flipped its role."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/inversion-fvg.mp4",
+      "poster": "/clips/inversion-fvg.jpg",
+      "len": "1:10"
+     }
     },
     {
      "id": "breaker-blocks",
@@ -30036,6 +30356,11 @@
         }
        ]
       }
+     },
+     "clip": {
+      "src": "/clips/breaker-blocks.mp4",
+      "poster": "/clips/breaker-blocks.jpg",
+      "len": "1:09"
      }
     },
     {
@@ -30297,6 +30622,11 @@
       "answer": 0,
       "hint": "Two related markets, one key low, two different answers.",
       "explain": "The two pairs disagreed at a key low. That's SMT divergence. Now you'd wait for a break of structure up to confirm."
+     },
+     "clip": {
+      "src": "/clips/smt-divergence.mp4",
+      "poster": "/clips/smt-divergence.jpg",
+      "len": "1:03"
      }
     },
     {
@@ -30595,6 +30925,11 @@
       "answer": 0,
       "hint": "Internal has been done. What's left?",
       "explain": "Price often goes from internal back to external, so the old high, where stops are waiting, makes a sensible target."
+     },
+     "clip": {
+      "src": "/clips/internal-and-external-liquidity.mp4",
+      "poster": "/clips/internal-and-external-liquidity.jpg",
+      "len": "1:11"
      }
     },
     {
@@ -31097,7 +31432,12 @@
        "hint": "Find the candle that pokes furthest outside the range, just before the real move the other way.",
        "explain": "That fake move swept the stops, then the real move went the other way."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/amd-daily-cycle.mp4",
+      "poster": "/clips/amd-daily-cycle.jpg",
+      "len": "1:13"
+     }
     }
    ]
   },
@@ -31345,6 +31685,11 @@
       "answer": 0,
       "hint": "Which way does the daily trend point, and what is price doing at the level?",
       "explain": "The daily says down and price has pulled back into resistance, so you want the small chart to show sellers taking over before going short."
+     },
+     "clip": {
+      "src": "/clips/top-down-analysis.mp4",
+      "poster": "/clips/top-down-analysis.jpg",
+      "len": "1:07"
      }
     },
     {
@@ -31598,7 +31943,12 @@
        "hint": "You have direction and location.",
        "explain": "You know which way and where. Wait for a sign on the small chart, like a break of structure, before you get in."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/confluence.mp4",
+      "poster": "/clips/confluence.jpg",
+      "len": "1:06"
+     }
     },
     {
      "id": "a-full-trade",
@@ -32357,7 +32707,12 @@
        "hint": "Your idea is wrong if price goes back past the sweep. Go a little beyond it.",
        "explain": "Just past the sweep, with a small buffer."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/a-full-trade.mp4",
+      "poster": "/clips/a-full-trade.jpg",
+      "len": "1:12"
+     }
     },
     {
      "id": "good-and-bad-losses",
@@ -32548,6 +32903,11 @@
       "answer": 0,
       "hint": "Would you want to do it the same way 100 times?",
       "explain": "The money was good but the decision wasn't. Log it as a rule break, or you'll teach yourself to do it again."
+     },
+     "clip": {
+      "src": "/clips/good-and-bad-losses.mp4",
+      "poster": "/clips/good-and-bad-losses.jpg",
+      "len": "1:09"
      }
     },
     {
@@ -32776,6 +33136,11 @@
       "answer": 0,
       "hint": "Would you take it on a busy day?",
       "explain": "Waiting a long time doesn't make a setup better. Nearly fitting the rules means it doesn't fit the rules."
+     },
+     "clip": {
+      "src": "/clips/when-not-to-trade.mp4",
+      "poster": "/clips/when-not-to-trade.jpg",
+      "len": "1:09"
      }
     }
    ]
@@ -32944,6 +33309,11 @@
       "answer": 1,
       "hint": "What does your plan say?",
       "explain": "The plan exists for moments like this. News can move price wildly in seconds, which is exactly why the rule is there."
+     },
+     "clip": {
+      "src": "/clips/trading-plan.mp4",
+      "poster": "/clips/trading-plan.jpg",
+      "len": "1:04"
      }
     },
     {
@@ -33298,7 +33668,12 @@
      },
      "play": [
       "ruin"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/losing-streaks.mp4",
+      "poster": "/clips/losing-streaks.jpg",
+      "len": "1:08"
+     }
     },
     {
      "id": "revenge-trading",
@@ -33571,6 +33946,11 @@
       "answer": 2,
       "hint": "Two things are wrong here: how you feel, and the setup itself.",
       "explain": "It's not on your plan, and you're trading angry. Taking a break is the trade that protects your account."
+     },
+     "clip": {
+      "src": "/clips/revenge-trading.mp4",
+      "poster": "/clips/revenge-trading.jpg",
+      "len": "1:10"
      }
     },
     {
@@ -33841,7 +34221,12 @@
        "hint": "Look for the dip before the big push, not the peak.",
        "explain": "Buying the pullback gives a better price and a tighter stop. Buying near the top is the FOMO entry."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/fomo-and-overtrading.mp4",
+      "poster": "/clips/fomo-and-overtrading.jpg",
+      "len": "1:10"
+     }
     },
     {
      "id": "trading-journal",
@@ -34023,6 +34408,11 @@
       "answer": 0,
       "hint": "Where is the setup working, and where isn't it?",
       "explain": "Same setup, very different results. Cutting the weak session is a simple change the journal has earned you. Keep logging to check it holds up."
+     },
+     "clip": {
+      "src": "/clips/trading-journal.mp4",
+      "poster": "/clips/trading-journal.jpg",
+      "len": "1:01"
      }
     },
     {
@@ -34235,7 +34625,12 @@
        "explain": "Preparation comes first, so a big release can't surprise you mid-trade.",
        "hint": "Before, during, after."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/a-daily-routine.mp4",
+      "poster": "/clips/a-daily-routine.jpg",
+      "len": "1:01"
+     }
     }
    ]
   },
@@ -34595,7 +34990,12 @@
        "hint": "Add them all up, then divide by 5.",
        "explain": "−1 + 2 − 1 − 1 + 3 = +2R. Divide by 5 and it's +0.4R. A good start, but five trades prove nothing yet."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/expectancy.mp4",
+      "poster": "/clips/expectancy.jpg",
+      "len": "1:17"
+     }
     },
     {
      "id": "how-many-trades-is-enough",
@@ -34814,7 +35214,12 @@
      "try": [
       "/replay",
       "Build up your 100 trades faster in the replay simulator"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/how-many-trades-is-enough.mp4",
+      "poster": "/clips/how-many-trades-is-enough.jpg",
+      "len": "1:07"
+     }
     },
     {
      "id": "how-to-backtest",
@@ -35371,6 +35776,11 @@
       "answer": 0,
       "hint": "Look at the chart in this lesson. What did it look like after 10 trades?",
       "explain": "8 trades is far too few to judge. Keep following the same rules until you have a proper sample, then decide."
+     },
+     "clip": {
+      "src": "/clips/how-to-backtest.mp4",
+      "poster": "/clips/how-to-backtest.jpg",
+      "len": "1:05"
      }
     }
    ]
@@ -35537,7 +35947,12 @@
      "try": [
       "/plan",
       "Write your one setup into the trading plan builder"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/pick-one-setup.mp4",
+      "poster": "/clips/pick-one-setup.jpg",
+      "len": "1:16"
+     }
     },
     {
      "id": "write-your-rules",
@@ -35858,7 +36273,12 @@
      "try": [
       "/backtester",
       "Build your rules from blocks and test them on real NQ data"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/write-your-rules.mp4",
+      "poster": "/clips/write-your-rules.jpg",
+      "len": "1:06"
+     }
     },
     {
      "id": "backtest-step-by-step",
@@ -36145,7 +36565,12 @@
      "try": [
       "/replay",
       "Start your first replay trades"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/backtest-step-by-step.mp4",
+      "poster": "/clips/backtest-step-by-step.jpg",
+      "len": "1:08"
+     }
     },
     {
      "id": "log-your-trades",
@@ -36320,7 +36745,12 @@
      "try": [
       "/journal",
       "Log your first test trades in the journal"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/log-your-trades.mp4",
+      "poster": "/clips/log-your-trades.jpg",
+      "len": "1:08"
+     }
     },
     {
      "id": "read-your-results",
@@ -37570,7 +38000,12 @@
      "try": [
       "/backtester",
       "See the four checks run on a strategy"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/read-your-results.mp4",
+      "poster": "/clips/read-your-results.jpg",
+      "len": "1:16"
+     }
     },
     {
      "id": "paper-trade-it",
@@ -37739,7 +38174,12 @@
      "try": [
       "/plan",
       "Add your pass marks to your trading plan"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/paper-trade-it.mp4",
+      "poster": "/clips/paper-trade-it.jpg",
+      "len": "1:10"
+     }
     },
     {
      "id": "moving-to-real-money",
@@ -37982,7 +38422,12 @@
        "hint": "Look at the ladder.",
        "explain": "Twelve isn't enough to know. Finish the 30, following your rules, then try the smallest real size."
       }
-     ]
+     ],
+     "clip": {
+      "src": "/clips/moving-to-real-money.mp4",
+      "poster": "/clips/moving-to-real-money.jpg",
+      "len": "1:02"
+     }
     }
    ]
   },
@@ -38313,6 +38758,11 @@
         }
        ]
       }
+     },
+     "clip": {
+      "src": "/clips/prop-firms-vs-live.mp4",
+      "poster": "/clips/prop-firms-vs-live.jpg",
+      "len": "1:14"
      }
     },
     {
@@ -38538,7 +38988,12 @@
      "try": [
       "/prop-firms",
       "Compare drawdown types across firms"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/how-drawdown-works.mp4",
+      "poster": "/clips/how-drawdown-works.jpg",
+      "len": "1:14"
+     }
     },
     {
      "id": "daily-limits-and-consistency",
@@ -38691,7 +39146,12 @@
      "try": [
       "/prop-calculator",
       "Check your numbers in the prop firm calculator"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/daily-limits-and-consistency.mp4",
+      "poster": "/clips/daily-limits-and-consistency.jpg",
+      "len": "1:11"
+     }
     },
     {
      "id": "sizing-for-an-eval",
@@ -38826,7 +39286,12 @@
      "try": [
       "/simulator",
       "See your odds of passing in the pass simulator"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/sizing-for-an-eval.mp4",
+      "poster": "/clips/sizing-for-an-eval.jpg",
+      "len": "1:10"
+     }
     },
     {
      "id": "your-eval-game-plan",
@@ -39087,7 +39552,12 @@
      "try": [
       "/tracker",
       "Track your eval day by day"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/your-eval-game-plan.mp4",
+      "poster": "/clips/your-eval-game-plan.jpg",
+      "len": "1:14"
+     }
     },
     {
      "id": "after-you-pass",
@@ -39240,7 +39710,12 @@
      "try": [
       "/prop-firms",
       "Compare funded rules and splits"
-     ]
+     ],
+     "clip": {
+      "src": "/clips/after-you-pass.mp4",
+      "poster": "/clips/after-you-pass.jpg",
+      "len": "1:06"
+     }
     }
    ]
   }

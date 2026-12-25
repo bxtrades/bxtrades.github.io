@@ -560,6 +560,7 @@ for i, le in enumerate(flat):
       <p class="qz-done" role="status" hidden>✓ Lesson done. Nice one.</p>
       <button type="button" class="qz-again" hidden>Try again</button>
     </section>
+    <p class="l-edu"><b>Education only, not financial advice.</b> The examples show how things work. They aren't tips to buy or sell, and most people who trade lose money. <a href="/terms">Read the full terms</a></p>
     {nav}
     <div class="l-after">
     <div class="hp" data-hp="{le["id"]}"><b>Was this lesson helpful?</b><div class="hp-btns"><button type="button" data-hp-v="yes" aria-pressed="false">👍 Yes</button><button type="button" data-hp-v="no" aria-pressed="false">👎 Not really</button></div><p class="hp-msg" role="status"></p></div>
@@ -580,7 +581,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=5">', scripts='<script src="/learn.js?v=19"></script>' + FX_JS + '<script src="/nl.js?v=5" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
+        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=6">', scripts='<script src="/learn.js?v=19"></script>' + FX_JS + '<script src="/nl.js?v=5" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
 
 lost = [(k, m) for k, v in MARKS.items() for m in v if (k, m) not in USED]
 assert not lost, f"Highlights that don't match the lesson text any more: {lost}"

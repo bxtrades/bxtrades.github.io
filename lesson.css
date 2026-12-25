@@ -90,6 +90,8 @@ main.lesson .qz-os,main.lesson .dr-os{display:flex;flex-direction:column;gap:.5r
 main.lesson .qz-o,main.lesson .dr-os .qz-o{border-radius:12px;padding:.75rem 1.05rem;min-height:48px;background:var(--paper);border:1px solid var(--line-2);width:100%;box-sizing:border-box}
 
 /* Next lesson comes straight after the quiz */
+main.lesson .l-edu{margin:1.8rem 0 0;max-width:none;font-size:.95rem;line-height:1.55;color:var(--muted)}
+main.lesson .l-edu b{color:var(--ink)}
 main.lesson .l-nav{margin:1.6rem 0 0;padding:0;display:flex;flex-direction:column;align-items:stretch;gap:.9rem}
 main.lesson .l-next.btn.primary{order:-1;width:100%;box-sizing:border-box;padding:1.15rem 1.4rem;border-radius:16px}
 main.lesson .l-next-k{font:600 .88rem var(--sans);letter-spacing:0;text-transform:none}
