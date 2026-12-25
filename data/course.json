@@ -11429,6 +11429,279 @@
       "poster": "/clips/signals-and-gurus.jpg",
       "len": "1:04"
      }
+    },
+    {
+     "id": "trading-bots-and-ai",
+     "title": "Trading bots and AI",
+     "idea": "A bot is a program that follows trading rules for you. It can save you time, but it can't see the future, and most of the ones sold online are worth nothing.",
+     "picture": "A bot is like a washing machine. It does the same job the same way every time. It can't tell that you've left a red sock in with the whites.",
+     "why": "You'll see adverts for bots that make money while you sleep. Knowing what a bot can really do helps you use the good ones and walk away from the rest.",
+     "sections": [
+      {
+       "h": "What a bot really does",
+       "p": [
+        "Someone writes down the rules: when to get in, where the stop goes, when to get out. The bot checks the price and follows those rules, all day, without getting bored or scared.",
+        "That's all it is. If the rules lose money by hand, a bot loses the same money faster."
+       ],
+       "table": {
+        "head": [
+         "A bot is good at",
+         "A bot is bad at"
+        ],
+        "rows": [
+         [
+          "Following rules exactly",
+          "Knowing when the rules have stopped working"
+         ],
+         [
+          "Watching a market all night",
+          "Understanding surprise news"
+         ],
+         [
+          "Placing orders quickly",
+          "Spotting that something looks wrong"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "Why they look so good in the advert",
+       "p": [
+        "Anyone can build a bot that did brilliantly last year. You try hundreds of settings on old prices and keep the one that happened to win.",
+        "It has learned the past by heart, like a pupil who memorised last year's exam answers. Then the questions change."
+       ],
+       "chart": {
+        "type": "line",
+        "h": 270,
+        "title": "A bot's account (made-up example)",
+        "series": [
+         [
+          0,
+          100
+         ],
+         [
+          4,
+          109
+         ],
+         [
+          8,
+          114
+         ],
+         [
+          12,
+          126
+         ],
+         [
+          16,
+          131
+         ],
+         [
+          20,
+          143
+         ],
+         [
+          24,
+          150
+         ],
+         [
+          28,
+          146
+         ],
+         [
+          32,
+          148
+         ],
+         [
+          36,
+          137
+         ],
+         [
+          40,
+          133
+         ],
+         [
+          44,
+          122
+         ],
+         [
+          48,
+          116
+         ]
+        ],
+        "c": "k",
+        "label": "",
+        "notes": [
+         {
+          "at": [
+           12,
+           126
+          ],
+          "text": "The advert: old prices",
+          "c": "g",
+          "pos": "above",
+          "anchor": "end"
+         },
+         {
+          "at": [
+           36,
+           137
+          ],
+          "text": "Then real trading",
+          "c": "r",
+          "pos": "above",
+          "anchor": "start"
+         }
+        ]
+       },
+       "after": "This is called overfitting. It's why a test on old prices is a start, not proof."
+      },
+      {
+       "h": "What about AI?",
+       "p": [
+        "AI is good at sorting through a lot of information. You can use it to explain a term, tidy up your journal or check your plan for gaps.",
+        "It can't tell you what the price does next. The US futures regulator, the CFTC, has published a warning with a very plain title: AI Won't Turn Trading Bots into Money Machines.",
+        "AI also makes things up and sounds sure while doing it. Check any number it gives you."
+       ]
+      },
+      {
+       "h": "Six signs it's a scam",
+       "p": [
+        "Real trading firms don't sell their best bot to strangers on social media. If it worked that well, they'd keep it quiet and use it."
+       ],
+       "table": {
+        "head": [
+         "What they say",
+         "What it means"
+        ],
+        "rows": [
+         [
+          "Guaranteed profit",
+          "Nobody can promise that"
+         ],
+         [
+          "90% win rate",
+          "It may be hiding a few huge losses"
+         ],
+         [
+          "Send us crypto to start",
+          "You won't get it back"
+         ],
+         [
+          "Give us your account password",
+          "They can empty it"
+         ],
+         [
+          "Only 5 spaces left",
+          "They're rushing you"
+         ],
+         [
+          "Look at these screenshots",
+          "Anyone can fake those"
+         ]
+        ]
+       }
+      }
+     ],
+     "steps": [
+      "Learn the setup by hand first.",
+      "Write the rules so clearly a stranger could follow them.",
+      "Test them on old prices, then on months you've never looked at.",
+      "Run it on a practice account for a few weeks.",
+      "Give it a daily loss limit, and check on it every day."
+     ],
+     "words": [
+      [
+       "Bot",
+       "A program that places trades by following set rules. Also called an algo or an EA."
+      ],
+      [
+       "Overfitting",
+       "Tuning rules so tightly to old prices that they fail on new ones."
+      ],
+      [
+       "API key",
+       "A password that lets a program use your account. Never give one that can withdraw money."
+      ]
+     ],
+     "points": [
+      "A bot follows rules. It doesn't find them for you.",
+      "A great result on old prices proves very little.",
+      "AI can help you learn. It can't predict the price."
+     ],
+     "mistake": "Buying a bot because of the results in the advert. You're looking at the one version that won, not the hundreds that lost.",
+     "try": [
+      "/backtester",
+      "Test some rules on real Nasdaq prices"
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "A bot made 300% in a test on last year's prices. What do you know for sure?",
+      "options": [
+       "It'll make money this year",
+       "Its rules fitted last year's prices",
+       "It's better than trading by hand"
+      ],
+      "answer": 1,
+      "hint": "What was it tested on?",
+      "explain": "All you know is that the rules matched the past. You'd need to see it work on prices it has never seen."
+     },
+     "drills": [
+      {
+       "type": "choice",
+       "task": "Someone offers you a bot with a 95% win rate. What could they be hiding?",
+       "options": [
+        "That the few losses are enormous",
+        "That it only trades gold",
+        "That it's too slow"
+       ],
+       "answer": 0,
+       "hint": "Think about how big each loss is.",
+       "explain": "Win £1 ninety-five times and lose £50 five times, and you're down £155. The win rate alone tells you almost nothing."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "What does a trading bot do?",
+       "a": [
+        "Follows rules someone wrote",
+        "Predicts the next price",
+        "Removes all the risk"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What is overfitting?",
+       "a": [
+        "Tuning rules too closely to old prices",
+        "Using too much leverage",
+        "Trading too many markets"
+       ],
+       "c": 0
+      },
+      {
+       "q": "What's a sensible use of AI for a trader?",
+       "a": [
+        "Checking your plan for gaps",
+        "Telling you when to buy",
+        "Holding your account password"
+       ],
+       "c": 0
+      },
+      {
+       "q": "A stranger's bot needs your account password. What do you do?",
+       "a": [
+        "Walk away",
+        "Send it, then change it later",
+        "Ask for a discount"
+       ],
+       "c": 0
+      }
+     ],
+     "clip": {
+      "src": "/clips/trading-bots-and-ai.mp4",
+      "poster": "/clips/trading-bots-and-ai.jpg",
+      "len": "1:16"
+     }
     }
    ]
   },
@@ -26789,6 +27062,278 @@
       "src": "/clips/trading-crypto.mp4",
       "poster": "/clips/trading-crypto.jpg",
       "len": "1:08"
+     }
+    },
+    {
+     "id": "what-are-options",
+     "title": "Options, explained simply",
+     "idea": "An option lets you pay a small amount now for the right to buy or sell something at a set price later. You don't have to use it, but you don't get the money back.",
+     "picture": "It's like paying £200 to hold a car at £10,000 for a month. If its value jumps to £11,000, you're glad you did. If it drops, you walk away and lose the £200.",
+     "why": "Options are all over social media, usually with a screenshot of a huge win. They're harder than they look, and the losing side doesn't get posted.",
+     "sections": [
+      {
+       "h": "Two kinds: calls and puts",
+       "p": [
+        "A call is the right to buy at a set price. People buy calls when they think the price is going up.",
+        "A put is the right to sell at a set price. People buy puts when they think it's going down, or to protect shares they already own, a bit like insurance."
+       ],
+       "table": {
+        "head": [
+         "Word",
+         "What it means"
+        ],
+        "rows": [
+         [
+          "Strike",
+          "The set price you've agreed"
+         ],
+         [
+          "Premium",
+          "What you pay for the option"
+         ],
+         [
+          "Expiry",
+          "The day it ends"
+         ]
+        ]
+       },
+       "after": "On US shares, one contract usually covers 100 shares. So an option priced at $3 costs you $300."
+      },
+      {
+       "h": "Buying one call",
+       "p": [
+        "Say a share is at $100. You buy a call with a strike of $100 for $300. At the end, you need the price above $103 just to get your money back.",
+        "At $110 you'd be up $700. At $99, or $60, you've lost the whole $300, but never more than that."
+       ],
+       "chart": {
+        "type": "line",
+        "h": 290,
+        "title": "Your profit when the option ends ($)",
+        "series": [
+         [
+          0,
+          -300
+         ],
+         [
+          5,
+          -300
+         ],
+         [
+          10,
+          -300
+         ],
+         [
+          13,
+          0
+         ],
+         [
+          16,
+          300
+         ],
+         [
+          20,
+          700
+         ]
+        ],
+        "c": "g",
+        "label": "",
+        "lines": [
+         {
+          "y": 0,
+          "label": "Break even",
+          "c": "m"
+         }
+        ],
+        "notes": [
+         {
+          "at": [
+           5,
+           -300
+          ],
+          "text": "Under $100: you lose the $300",
+          "c": "r",
+          "pos": "above"
+         },
+         {
+          "at": [
+           13,
+           0
+          ],
+          "text": "$103: you're even",
+          "c": "k",
+          "pos": "below",
+          "anchor": "start"
+         },
+         {
+          "at": [
+           18,
+           500
+          ],
+          "text": "$108: up $500",
+          "c": "g",
+          "pos": "above",
+          "anchor": "end"
+         }
+        ]
+       }
+      },
+      {
+       "h": "The clock is against you",
+       "p": [
+        "This is what catches people out. An option loses a bit of its value every day, even if the price goes nowhere. The nearer the end, the faster it melts, like an ice cube.",
+        "So you can't just be right. You have to be right soon enough."
+       ],
+       "chart": {
+        "type": "bars",
+        "h": 250,
+        "unit": "$",
+        "title": "The same option, if the share doesn't move (example)",
+        "bars": [
+         [
+          "30 days left",
+          300,
+          "g",
+          "$300"
+         ],
+         [
+          "20 days left",
+          245,
+          "k",
+          "$245"
+         ],
+         [
+          "10 days left",
+          173,
+          "k",
+          "$173"
+         ],
+         [
+          "Last day",
+          0,
+          "r",
+          "$0"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "Selling them is a different game",
+       "p": [
+        "Someone has to sell you that option. They keep your $300 if nothing happens, so they win small amounts often.",
+        "But if the price runs away, the seller has to pay up. On a call with nothing to back it, there's no limit to how much they can lose. That's not a beginner's trade, however easy the income looks."
+       ]
+      },
+      {
+       "h": "Watch out for binary options",
+       "p": [
+        "These sound similar but they're really a yes or no bet on the price, often over a few minutes. The UK regulator, the FCA, has banned selling them to everyday customers since 2019.",
+        "If someone offers you binary options in the UK today, treat it as a scam."
+       ]
+      }
+     ],
+     "steps": [
+      "Learn to read the market with something simpler first.",
+      "Work out the most you can lose before you buy. It's the full premium.",
+      "Work out the price you need just to break even.",
+      "Give yourself more time than you think you need.",
+      "Practise on paper, and watch what each day costs you."
+     ],
+     "words": [
+      [
+       "Call",
+       "The right to buy at a set price."
+      ],
+      [
+       "Put",
+       "The right to sell at a set price."
+      ],
+      [
+       "Premium",
+       "The price you pay for an option."
+      ],
+      [
+       "Time decay",
+       "The value an option loses each day as it gets closer to ending."
+      ]
+     ],
+     "points": [
+      "Calls are for up, puts are for down.",
+      "Buy one and the most you can lose is what you paid. Sell one and it can be far more.",
+      "Time costs you money every day."
+     ],
+     "mistake": "Buying cheap options that end this week. They're cheap because they nearly always finish worth nothing.",
+     "try": [
+      "/glossary",
+      "Look up any word you don't know"
+     ],
+     "drill": {
+      "type": "choice",
+      "task": "You buy a call for $300 with a strike of $100. It ends with the share at $101. What happened?",
+      "options": [
+       "You made $100",
+       "You lost $200",
+       "You lost $300"
+      ],
+      "answer": 1,
+      "hint": "It's worth $1 a share, times 100. Then take off what you paid.",
+      "explain": "The option is worth $1 × 100 = $100. You paid $300, so you're down $200, even though the price went up."
+     },
+     "drills": [
+      {
+       "type": "choice",
+       "task": "You own shares and you're worried about a drop. Which option works like insurance?",
+       "options": [
+        "Buying a put",
+        "Buying a call",
+        "Selling a call"
+       ],
+       "answer": 0,
+       "hint": "Which one lets you sell at a set price?",
+       "explain": "A put lets you sell at the strike price, however far the shares fall. You pay the premium for that, like any insurance."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "What's the most you can lose when you buy an option?",
+       "a": [
+        "What you paid for it",
+        "Nothing",
+        "As much as the market moves"
+       ],
+       "c": 0
+      },
+      {
+       "q": "The share price doesn't move for two weeks. What happens to your option?",
+       "a": [
+        "It loses value",
+        "It gains value",
+        "It stays the same"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Which one do you buy if you think the price will fall?",
+       "a": [
+        "A put",
+        "A call",
+        "A future"
+       ],
+       "c": 0
+      },
+      {
+       "q": "Who can lose far more than the premium?",
+       "a": [
+        "Someone who sells a call with nothing to back it",
+        "Someone who buys a put",
+        "Someone who buys a call"
+       ],
+       "c": 0
+      }
+     ],
+     "clip": {
+      "src": "/clips/what-are-options.mp4",
+      "poster": "/clips/what-are-options.jpg",
+      "len": "1:15"
      }
     }
    ]

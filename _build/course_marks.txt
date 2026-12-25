@@ -605,3 +605,15 @@
 = Redraw your levels on the new one.
 = Size from your stop, never from the margin.
 ? Can you hold the same futures contract forever? | Yes | No | 2 | No. Each one has an end date, so you move to the next.
+@trading-bots-and-ai
+= If the rules lose money by hand, a bot loses the same money faster.
+= It has learned the past by heart
+= It can't tell you what the price does next.
+= Check any number it gives you.
+? A bot did brilliantly on old prices. Will it do well on new ones? | Yes | Maybe not | 2 | Maybe not. It may have just learned the old prices by heart.
+@what-are-options
+= you need the price above $103 just to get your money back
+= You have to be right soon enough.
+= there's no limit to how much they can lose
+= treat it as a scam
+? You buy a call and the price goes up a little. Have you made money? | Yes, always | Not always | 2 | Not always. It has to go up by more than you paid, before time runs out.

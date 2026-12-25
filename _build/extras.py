@@ -8,7 +8,7 @@ esc = lambda s: _html.escape(str(s), quote=True)  # noqa: E731
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = json.load(open(os.path.join(ROOT, "data/course.json"), encoding="utf-8"))
-V = {"review": 3, "certificate": 6, "plan": 2, "league": 1, "progress": 4, "templates": 1, "playground": 5}
+V = {"review": 3, "certificate": 6, "plan": 3, "league": 1, "progress": 4, "templates": 1, "playground": 5}
 
 def wrap(inner, cls="tst"):
     return f'''  <main class="page {cls}" id="main">
@@ -42,10 +42,11 @@ open(os.path.join(ROOT, "plan.html"), "w", encoding="utf-8").write(page(
     wrap('''    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">Trading plan</li></ol></nav>
     <p class="kicker">Free tool · any market</p>
     <h1 class="page-title">Build your trading plan</h1>
-    <p class="lead">Your rules, written down before you trade, so emotions don't make the calls. Takes about 5 minutes.</p>
+    <p class="lead">Your rules, written down before you trade, so emotions don't make the calls. Takes about 5 minutes. Then check it before every trade.</p>
     <div id="plan"></div>''', cls="pl"),
     current="/tools", og="og-plan.jpg", crumbs=[("Home", "/"), ("Tools", "/tools"), ("Trading plan", "/plan")],
-    scripts=f'<script src="/plan.js?v={V["plan"]}"></script>'))
+    scripts=f'<script src="/plan.js?v={V["plan"]}"></script>',
+    head_extra='<link rel="stylesheet" href="/pro.css?v=3">\n  <link rel="stylesheet" href="/plan.css?v=1">'))
 # Weekly league
 open(os.path.join(ROOT, "league.html"), "w", encoding="utf-8").write(page(
     "/league", "Weekly XP league | BXTrades",

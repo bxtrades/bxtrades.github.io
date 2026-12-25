@@ -6,7 +6,7 @@ import glob, html, json, re, pathlib
 
 SKIP = {"404.html", "bio-banner.html", "live-banner.html", "new-home.html", "links.html"}
 TOOLS = {"plan", "review", "certificate", "quiz", "risk", "today", "calendar", "sessions", "replay", "backtester", "journal", "bullrun", "tracker",
-         "prop-calculator", "prop-firms", "simulator", "cheatsheet", "candlestick-patterns-cheat-sheet", "chart-patterns-cheat-sheet", "smart-money-cheat-sheet", "order-types-cheat-sheet", "indicators-cheat-sheet", "trading-setups-cheat-sheet", "news-cheat-sheet", "volume-profile-cheat-sheet", "futures-contracts-cheat-sheet", "prop-firm-eval-cheat-sheet", "trading-psychology-cheat-sheet", "backtests", "glossary", "tools", "league", "progress", "templates", "playground",
+         "prop-calculator", "prop-firms", "simulator", "cheatsheet", "candlestick-patterns-cheat-sheet", "chart-patterns-cheat-sheet", "smart-money-cheat-sheet", "order-types-cheat-sheet", "indicators-cheat-sheet", "trading-setups-cheat-sheet", "news-cheat-sheet", "risk-management-cheat-sheet", "trading-sessions-cheat-sheet", "market-correlation-cheat-sheet", "volume-profile-cheat-sheet", "futures-contracts-cheat-sheet", "prop-firm-eval-cheat-sheet", "trading-psychology-cheat-sheet", "backtests", "glossary", "tools", "league", "progress", "templates", "playground",
          "forex-position-size-calculator", "gold-lot-size-calculator", "futures-position-size-calculator", "crypto-position-size-calculator", "stock-position-size-calculator"}
 
 def clean(s):

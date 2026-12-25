@@ -197,12 +197,30 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   <link rel="canonical" href="https://bxtrades.com/prop-calculator">
   <link rel="stylesheet" href="/site-extras.css?v=56">
   <link rel="stylesheet" href="/site-fx.css?v=5">
-  <script src="/site-extras.js?v=89" defer></script>
+  <script src="/site-extras.js?v=90" defer></script>
   <script src="/site-fx.js?v=5" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://bxtrades.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Prop calculator", "item": "https://bxtrades.com/prop-calculator"}]}</script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Prop calculator", "url": "https://bxtrades.com/prop-calculator", "description": "Free prop firm risk calculator. Pick a firm and account size, enter your stop, and see how many contracts to trade and how many losses you can take before the account fails.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://bxtrades.com/#boris"}}</script>
   <link rel="stylesheet" href="/tool-kit.css?v=2">
   <link rel="stylesheet" href="/finish.css?v=6">
+  <link rel="stylesheet" href="/pro.css?v=3">
+  <style>
+  html body main.grid:has(.pc-more){grid-template-areas:"res" "basic" "more";gap:1.6rem}
+  html body .pc-hero{grid-area:res;margin:0 6px .4rem 0;min-width:0}
+  .pc-hero .seg{margin:0 0 1.5rem}.pc-hero .seg button{background:var(--card)}
+  .pc-hero .px-big small{font:600 1.35rem var(--serif);letter-spacing:0}
+  .pc-tank{width:190px}.pc-tank rect{transition:fill .25s}
+  .pc-mix{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0 0}
+  .pc-mix>div{flex:1 1 15rem;background:var(--card);border-radius:10px 14px 11px 13px;padding:.85rem 1rem}.pc-mix span{display:block;font-size:.88rem;color:var(--muted)}.pc-mix b{display:block;font:600 1.3rem/1.35 var(--serif)}.pc-mix small{font-size:.88rem;color:var(--body-ink)}
+  .pc-mix .on{box-shadow:inset 0 0 0 2px var(--ink)}
+  .pc-after{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1.3rem}.pc-after .bx-share{margin:0}.pc-after .bx-preview,.pc-hero .bx-preview{display:none}
+  .pc-hero .warns{margin-top:1.1rem}.pc-hero .warns:empty{display:none}
+  .pc-hero .btn.go{background:var(--card);border:1px solid var(--tk-line-2);color:var(--ink);min-height:46px;display:inline-flex;align-items:center;padding:0 1.15rem;font:600 .95rem var(--sans);text-decoration:none}
+  html body .pc-run{border-collapse:collapse;width:100%;min-width:0;font-family:var(--sans);white-space:normal;font-variant-numeric:tabular-nums}html body .pc-run td{font-family:var(--sans)}.pc-run td,.pc-run th{white-space:normal;padding:.55rem .6rem .55rem 0;text-align:left;border-bottom:1px solid var(--tk-line)}.pc-run th{font:600 .85rem var(--sans);color:var(--muted)}.pc-run td:nth-child(n+2),.pc-run th:nth-child(n+2){text-align:right;padding-right:0}
+  .pc-side{grid-area:more;align-self:start}
+  @media(min-width:880px){html body main.grid:has(.pc-more){grid-template-areas:"res res" "basic more";grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;align-items:start}}
+  @media(max-width:760px){.pc-tank{width:150px}.pc-hero .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem}.pc-hero .seg button{padding:.4rem .2rem;white-space:nowrap}}
+  </style>
 </head>
 <body>
 <div class="topbar">
@@ -239,6 +257,21 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   </header>
 
   <main class="grid">
+    <section class="px px-hero pc-hero" id="pcHero" aria-live="polite">
+      <div class="seg" id="mkt" role="group" aria-label="Market"></div>
+      <div class="px-lead">
+        <svg class="px-art pc-tank" id="tank" viewBox="0 0 190 170" aria-hidden="true"></svg>
+        <div><h2>Your size at this stop</h2>
+          <p class="px-big"><span id="contracts">0</span></p>
+          <p class="px-sub" id="riskLine"></p>
+          <div class="pc-mix" id="mix"></div>
+        </div>
+      </div>
+      <div class="px-ba"><div><span>Full losses you can take</span><b id="lives">–</b></div><div><span>Losses before the daily limit</span><b id="dailyLosses">–</b></div><div><span id="winsLabel">Wins to pass</span><b id="winsNeeded">–</b></div><div><span>Share of your drawdown</span><b id="ddShare">–</b></div></div>
+      <ul class="warns" id="warns"></ul>
+      <div class="pc-after" id="pcAfter"><a class="btn go" id="toSim" href="/simulator">See my chance of passing</a></div>
+    </section>
+
     <section class="panel pc-basic" aria-label="Your account and trade">
       <div class="group pc-top" id="pcTop" hidden><h2>Your saved accounts</h2></div>
 
@@ -263,39 +296,13 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
             <button data-v="ticks">Ticks</button>
           </div>
         </div>
-        <p class="hint">1 point = 4 ticks on NQ, MNQ, ES and MES.</p>
+        <p class="hint" id="tickHint"></p>
       </div>
 
-    </section>
-
-    <section class="results" aria-live="polite">
-      <div class="panel">
-        <div class="seg" id="inst" role="group" aria-label="Instrument"></div>
-
-        <div class="headline"><span class="big" id="contracts">0</span><span class="unit" id="contractsUnit">contracts</span></div>
-        <p class="sub" id="riskLine"></p>
-
-        <div class="runway">
-          <h3>Full losses before the account fails: <span class="count" id="lives">0</span></h3>
-          <div class="candles" id="candles" aria-hidden="true"></div>
-          <p class="hint" id="livesHint">Each red candle is one losing trade at this size.</p>
-        </div>
-
-        <div class="stats">
-          <div class="stat"><b id="dailyLosses">–</b><span>losses before the daily limit</span></div>
-          <div class="stat"><b id="winsNeeded">–</b><span id="winsLabel">wins to reach the target</span></div>
-        </div>
-
-        <ul class="warns" id="warns"></ul>
-
-        <details class="pc-all" id="pcAll"><summary>All instruments at this stop</summary>
-        <div class="tablewrap">
-          <table>
-            <thead><tr><th>Instrument</th><th>$ per point</th><th>Risk per contract</th><th>Contracts</th><th>Total risk</th></tr></thead>
-            <tbody id="tbody"></tbody>
-          </table>
-        </div>
-        </details>
+      <div class="group" style="margin-bottom:0">
+        <h2>If you hit a losing run</h2>
+        <table class="pc-run"><thead><tr><th>Losses in a row</th><th>Drawdown left</th><th>Safer size</th></tr></thead><tbody id="runT"></tbody></table>
+        <p class="hint" id="runHint"></p>
       </div>
     </section>
 
@@ -359,7 +366,7 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
     <h2>Points to money converter</h2>
     <p class="hint" style="margin:0 0 16px">How much is a move worth? Pick the contract, type the points and how many contracts, and see it in dollars. Or type dollars to see how many points that is.</p>
     <div class="seg" id="cvInst" role="group" aria-label="Contract">
-      <button data-v="NQ">NQ</button><button data-v="MNQ">MNQ</button><button data-v="ES">ES</button><button data-v="MES">MES</button>
+      
     </div>
     <div class="conv-grid">
       <label class="f">Move
@@ -380,7 +387,7 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   </section>
 
   <section class="tool-notes">
-    <p class="small-note">Made by bxtrades. Contract values: NQ $20, MNQ $2, ES $50, MES $5 per point. Commissions and slippage are not included.</p>
+    <p class="small-note">Made by bxtrades. Contract values are from CME. Commissions and slippage are not included.</p>
     <p class="small-note">Firm rules last checked November 2026. Firms change their rules often, so confirm the numbers on your firm’s dashboard or help centre before you trade.</p>
     <p class="small-note">This is a planning tool, not financial advice.</p>
   </section>
@@ -417,12 +424,12 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 
 <script>
 (function(){
-  var INST = {
-    NQ:{name:"NQ", full:"E-mini Nasdaq-100", pv:20, micro:"MNQ"},
-    MNQ:{name:"MNQ", full:"Micro Nasdaq-100", pv:2, micro:null},
-    ES:{name:"ES", full:"E-mini S&P 500", pv:50, micro:"MES"},
-    MES:{name:"MES", full:"Micro S&P 500", pv:5, micro:null}
+  // Each market: [name, big contract, $ per point, small contract, $ per point, smallest step, word for one point]
+  var MK = {
+    NQ:["Nasdaq","NQ",20,"MNQ",2,.25,"point"], ES:["S&P 500","ES",50,"MES",5,.25,"point"], YM:["Dow","YM",5,"MYM",.5,1,"point"],
+    RTY:["Russell","RTY",50,"M2K",5,.1,"point"], GC:["Gold","GC",100,"MGC",10,.1,"dollar"], CL:["Oil","CL",1000,"MCL",100,.01,"dollar"]
   };
+  var STOPS = {NQ:20, ES:5, YM:50, RTY:5, GC:5, CL:.3};
   var FIRMS = {
     custom:{name:"Custom or other firm", dd:"", note:"Typical starting values. Type in your own firm’s rules.",
       sizes:{25000:[1500,1500,500,0],50000:[3000,2500,1000,0],100000:[6000,3000,2000,0],150000:[9000,4500,3000,0],300000:[20000,7500,4500,0]}},
@@ -440,18 +447,20 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   function preset(f, size){ var p = FIRMS[f].sizes[size]; return p ? {target:p[0], dd:p[1], dll:p[2], max:p[3]} : null; }
   var KEY = "bxt-risk-calc-v2";
   var defaults = {firm:"topstep", size:50000, maxMini:5, balance:50000, ddLeft:2000, dll:1000, target:3000,
-    riskMode:"acct", risk:1, stop:20, stopUnit:"pts", rr:2, inst:"NQ"};
+    riskMode:"dd", risk:10, stop:20, stopUnit:"pts", rr:2, inst:"NQ"};
+  function fixInst(){ Object.keys(MK).forEach(function(k){ if(s.inst === MK[k][3]) s.inst = k; }); if(!MK[s.inst]) s.inst = "NQ"; }
   var s = Object.assign({}, defaults);
   try{
     var saved = localStorage.getItem(KEY);
     if(saved){ s = Object.assign(s, JSON.parse(saved)); }
   }catch(e){}
 
+  fixInst();
   var h = (location.hash||"").slice(1);
   if(FIRMS[h] && h !== s.firm){ applyFirm(h, true); }
   function $(id){ return document.getElementById(id); }
   // Computers have room for everything. Phones start with three questions and the answer.
-  if(matchMedia("(min-width:880px)").matches){ $("pcMore").open = true; $("pcAll").open = true; }
+  if(matchMedia("(min-width:880px)").matches) $("pcMore").open = true;
   function num(v){ var n = parseFloat(String(v).replace(/[^0-9.\-]/g,"")); return isFinite(n) ? n : 0; }
   function money(n){ return "$" + Math.round(n).toLocaleString("en-US"); }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
@@ -486,12 +495,8 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
     var k = location.hash.slice(1);
     if(FIRMS[k] && k !== s.firm){ applyFirm(k); buildSizes(); fillInputs(); update(); }
   });
-  var instEl = $("inst");
-  Object.keys(INST).forEach(function(k){
-    var b = document.createElement("button");
-    b.dataset.v = k; b.textContent = k; b.title = INST[k].full;
-    instEl.appendChild(b);
-  });
+  var mktEl = $("mkt");
+  mktEl.innerHTML = Object.keys(MK).map(function(k){ return '<button type="button" data-v="'+k+'">'+MK[k][0].replace("&","&amp;")+'</button>'; }).join("");
 
   function setPressed(el, val){
     Array.prototype.forEach.call(el.querySelectorAll("button"), function(b){
@@ -514,9 +519,11 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
     var b = e.target.closest("button"); if(!b) return;
     applySize(b.dataset.v); fillInputs(); update();
   });
-  instEl.addEventListener("click", function(e){
-    var b = e.target.closest("button"); if(!b) return;
-    s.inst = b.dataset.v; update();
+  mktEl.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b || b.dataset.v === s.inst) return;
+    s.inst = b.dataset.v;  // a Nasdaq stop makes no sense on gold, so start from a normal one for this market
+    s.stop = s.stopUnit === "ticks" ? Math.round(STOPS[s.inst] / MK[s.inst][5]) : STOPS[s.inst];
+    $("stop").value = s.stop; update();
   });
   $("riskMode").addEventListener("click", function(e){
     var b = e.target.closest("button"); if(!b) return;
@@ -530,31 +537,20 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   $("stopUnit").addEventListener("click", function(e){
     var b = e.target.closest("button"); if(!b) return;
     var prev = s.stopUnit; s.stopUnit = b.dataset.v;
-    if(prev === "pts" && s.stopUnit === "ticks") s.stop = Math.round(s.stop*4);
-    if(prev === "ticks" && s.stopUnit === "pts") s.stop = +(s.stop/4).toFixed(2);
+    if(prev === "pts" && s.stopUnit === "ticks") s.stop = Math.round(s.stop / MK[s.inst][5]);
+    if(prev === "ticks" && s.stopUnit === "pts") s.stop = +(s.stop * MK[s.inst][5]).toFixed(2);
     $("stop").value = s.stop;
     update();
   });
   ["balance","ddLeft","dll","target","risk","stop","rr"].forEach(function(id){
     $(id).addEventListener("input", function(){ s[id] = num(this.value); update(); });
   });
-  $("tbody").addEventListener("click", function(e){
-    var tr = e.target.closest("tr"); if(!tr) return;
-    s.inst = tr.dataset.v; update();
-  });
-  $("tbody").addEventListener("keydown", function(e){
-    if(e.key === "Enter" || e.key === " "){
-      var tr = e.target.closest("tr"); if(!tr) return;
-      e.preventDefault(); s.inst = tr.dataset.v; update();
-    }
-  });
-
   function budget(){
     if(s.riskMode === "acct") return s.balance * s.risk / 100;
     if(s.riskMode === "dd") return s.ddLeft * s.risk / 100;
     return s.risk;
   }
-  function stopPts(){ return s.stopUnit === "ticks" ? s.stop / 4 : s.stop; }
+  function stopPts(){ return s.stopUnit === "ticks" ? s.stop * MK[s.inst][5] : s.stop; }
 
   function update(){
     $("pcMoreSum").textContent = "Risking " + (s.riskMode === "usd" ? "$" + s.risk : s.risk + "% of " + (s.riskMode === "dd" ? "drawdown" : "balance")) + " · aiming for " + s.rr + "R";
@@ -568,97 +564,56 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
     $("firmInfo").innerHTML = (f.dd ? "Drawdown: <strong>" + f.dd + "</strong>. " : "") +
       (lim ? "Max size: <strong>" + lim + " mini" + (lim===1?"":"s") + " or " + (lim*10) + " micros</strong>. " : "") + f.note;
     setPressed(sizesEl, matched || "");
-    setPressed(instEl, s.inst);
+    setPressed(mktEl, s.inst);
     setPressed($("riskMode"), s.riskMode);
     setPressed($("stopUnit"), s.stopUnit);
     $("riskPrefix").textContent = s.riskMode === "usd" ? "$" : "%";
     $("stopUnitLabel").textContent = s.stopUnit === "ticks" ? "ticks" : "pts";
 
-    var B = budget(), pts = stopPts();
-    var rows = Object.keys(INST).map(function(k){
-      var i = INST[k], per = pts * i.pv;
-      var c = per > 0 ? Math.floor(B / per + 1e-9) : 0;
-      var cap = lim ? (i.micro ? lim : lim*10) : 0, capped = false;
-      if(cap && c > cap){ c = cap; capped = true; }
-      return {k:k, i:i, per:per, c:c, total:c*per, capped:capped, cap:cap};
-    });
-
-    // Table
-    $("tbody").innerHTML = rows.map(function(r){
-      return '<tr tabindex="0" data-v="'+r.k+'" class="'+(r.k===s.inst?"pick":"")+'">'+
-        '<td>'+r.k+'</td><td>$'+r.i.pv+'</td><td>'+money(r.per)+'</td>'+
-        '<td class="'+(r.c===0?"zero":"")+'">'+r.c+'</td><td>'+money(r.total)+'</td></tr>';
-    }).join("");
-
-    var cur = rows.filter(function(r){ return r.k === s.inst; })[0];
-    $("contracts").textContent = cur.c;
-    $("contractsUnit").textContent = cur.k + (cur.c === 1 ? " contract" : " contracts");
-
+    var B = budget(), pts = stopPts(), M = MK[s.inst], big = M[1], sm = M[3], perB = pts*M[2], perS = pts*M[4], word = M[6];
+    $("tickHint").textContent = "1 " + word + " = " + Math.round(1/M[5]) + (M[5] === 1 ? " tick" : " ticks") + " on " + big + " and " + sm + ", worth $" + M[2].toLocaleString("en-US") + " on " + big + " and $" + M[4].toFixed(M[4] % 1 ? 2 : 0) + " on " + sm + ".";
+    function n(b, m){ return [b ? b + " " + big : "", m ? m + " " + sm : ""].filter(Boolean).join(" + ") || "0 " + sm; }
+    // The closest you can get to the budget without going over: as many big ones as fit, then micros
+    var capS = lim ? lim*10 : Infinity, nS = perS > 0 ? Math.floor(B/perS + 1e-9) : 0, capped = nS > capS; if(capped) nS = capS;
+    var mb = Math.floor(nS/10), mm = nS - mb*10, risk = nS*perS, bigOnly = mb, bigRisk = mb*perB;
+    $("contracts").textContent = n(mb, mm);
     var warns = [];
-    if(cur.capped){
-      warns.push({c:"", t:"Your budget allows more, but this account’s limit is "+cur.cap+" "+cur.k+" contracts, so it’s capped there."});
-    }
-    if(pts <= 0){
-      $("riskLine").innerHTML = "Enter your stop loss to see your size.";
-    } else if(cur.c === 0){
-      $("riskLine").innerHTML = "Your risk budget is <strong>"+money(B)+"</strong>, but one "+cur.k+" contract risks <strong>"+money(cur.per)+"</strong> at this stop.";
-    } else {
-      $("riskLine").innerHTML = "<strong>"+money(cur.total)+"</strong> at risk if your "+(+pts.toFixed(2))+"-point stop is hit. Your budget was "+money(B)+".";
-    }
+    if(pts <= 0) $("riskLine").textContent = "Type your stop loss to see your size.";
+    else if(!nS) $("riskLine").innerHTML = "You're risking <strong>"+money(B)+"</strong>, but one "+sm+" loses <strong>"+money(perS)+"</strong> at this stop.";
+    else $("riskLine").innerHTML = "You lose <strong>"+money(risk)+"</strong> if your stop is hit. You allowed "+money(B)+".";
+    $("mix").innerHTML = !nS ? "" : '<div'+(mb && mm ? '' : ' class="on"')+'><span>Just '+(mb && !mm ? big : sm)+'</span><b>'+(mb && !mm ? mb+" "+big : nS+" "+sm)+'</b><small>'+money(risk)+' at risk'+(nS > 1 && !(mb && !mm) ? ', easy to sell in parts' : '')+'</small></div>' +
+      (mb && mm ? '<div class="on"><span>Both together</span><b>'+n(mb,mm)+'</b><small>'+money(risk)+' at risk, usually lower fees</small></div>' : '') +
+      (mb && mm ? '<div><span>Just '+big+'</span><b>'+mb+" "+big+'</b><small>'+money(bigRisk)+' at risk, rounded down</small></div>' : !mb ? '<div><span>One '+big+' would risk</span><b>'+money(perB)+'</b><small>too big for this stop</small></div>' : '<div><span>The same in '+sm+'</span><b>'+nS+" "+sm+'</b><small>easier to sell in parts</small></div>');
 
-    // Lives
-    var risk = cur.total, lives = 0, cEl = $("candles");
-    cEl.innerHTML = "";
-    if(risk > 0){
-      lives = Math.floor(s.ddLeft / risk + 1e-9);
-      $("lives").textContent = lives;
-      var show = Math.min(lives, 20);
-      for(var n=0;n<show;n++){
-        var d = document.createElement("div"); d.className = "candle";
-        d.style.animationDelay = (n*25)+"ms";
-        d.style.height = (26 + ((n*7)%3)*8) + "px";
-        cEl.appendChild(d);
-      }
-      if(lives > 20){
-        var m = document.createElement("span"); m.className = "more"; m.textContent = "+" + (lives-20) + " more";
-        cEl.appendChild(m);
-      }
-      if(lives === 0){
-        var x = document.createElement("span"); x.className = "dead"; x.textContent = "One loss fails the account";
-        cEl.appendChild(x);
-      }
-      $("livesHint").textContent = "Each red candle is one losing trade of " + money(risk) + ".";
-    } else {
-      $("lives").textContent = "–";
-      $("livesHint").textContent = "Each red candle is one losing trade at this size.";
-    }
-
-    // Stats
-    $("dailyLosses").textContent = (s.dll > 0 && risk > 0) ? Math.floor(s.dll / risk + 1e-9) : "–";
+    var lives = risk > 0 ? Math.floor(s.ddLeft/risk + 1e-9) : 0, share = risk > 0 && s.ddLeft > 0 ? risk/s.ddLeft : 0;
+    $("lives").textContent = risk > 0 ? lives : "–";
+    $("dailyLosses").textContent = (s.dll > 0 && risk > 0) ? Math.floor(s.dll/risk + 1e-9) : s.dll > 0 ? "–" : "No limit";
     var rr = s.rr > 0 ? s.rr : 0;
-    $("winsLabel").textContent = "wins at " + (+rr.toFixed(2)) + "R to reach the target";
-    $("winsNeeded").textContent = (risk > 0 && rr > 0 && s.target > 0) ? Math.ceil(s.target / (risk*rr) - 1e-9) : "–";
+    $("winsLabel").textContent = "Wins to pass at " + (+rr.toFixed(2)) + "R";
+    $("winsNeeded").textContent = (risk > 0 && rr > 0 && s.target > 0) ? Math.ceil(s.target/(risk*rr) - 1e-9) : "–";
+    $("ddShare").textContent = share ? (share*100 < 1 ? "<1" : Math.round(share*100)) + "%" : "–";
+    $("pcHero").style.setProperty("--c", !share || lives < 5 ? "#c2573f" : lives < 10 ? "#d9a62a" : "#3f8f63");
 
-    // Warnings
-    if(pts > 0 && cur.c === 0){
-      warns.push({c:"bad", t: cur.i.micro
-        ? "Your stop is too wide for one "+cur.k+" contract at this risk. Switch to "+cur.i.micro+" (one tenth the size) or tighten the stop."
-        : "Your stop is too wide for even one micro contract at this risk. Tighten the stop or skip the trade."});
-    }
-    if(risk > 0 && risk > s.ddLeft){
-      warns.push({c:"bad", t:"One loss is bigger than your drawdown left, so it would fail the account."});
-    } else if(risk > 0 && s.dll > 0 && risk > s.dll){
-      warns.push({c:"bad", t:"One loss is bigger than your daily loss limit."});
-    } else if(risk > 0 && lives > 0 && lives <= 4){
-      warns.push({c:"", t:"Only "+lives+" losses of room. A normal losing streak could end the account at this size."});
-    } else if(risk > 0 && lives >= 5){
-      warns.push({c:"ok", t:"You have room for "+lives+" losses in a row before the account fails."});
-    }
-    if(s.riskMode === "acct" && risk > 0 && s.ddLeft > 0){
-      var pctDD = Math.round(risk / s.ddLeft * 100);
-      if(pctDD >= 20) warns.push({c:"", t:"This trade uses "+pctDD+"% of your drawdown. In an evaluation, the drawdown is your real account size, not the headline number."});
-    }
+    // The tank: your drawdown, sliced into full losses. The red slice is the next one.
+    var k = Math.min(Math.max(lives, 1), 20), H = 132, gap = k > 12 ? 2 : 3, sl = (H - gap*(k-1))/k, svg = "";
+    if(risk > 0) for(var q=0;q<k;q++) svg += '<rect x="42" y="'+(20+q*(sl+gap)).toFixed(1)+'" width="86" height="'+sl.toFixed(1)+'" rx="3" style="fill:'+(q === 0 ? "#c2573f" : "#3f8f63")+'"/>';
+    $("tank").innerHTML = svg + '<path class="ink" d="M36 14C35 60 36 110 35 157C70 159 105 158 135 157C134 110 136 60 134 14"/>' + (risk > 0 ? '<text x="144" y="'+(20+sl/2+5).toFixed(0)+'">1 loss</text>' : '') + (lives > 20 ? '<text x="144" y="150">+'+(lives-20)+'</text>' : '');
+
+    // A losing run, and the size that keeps ten losses in the tank
+    $("runT").innerHTML = [1,3,5].map(function(z){
+      var left = s.ddLeft - risk*z, m = perS > 0 ? Math.min(nS, Math.floor(left/10/perS + 1e-9)) : 0;
+      return '<tr><td>'+z+'</td><td>'+(risk <= 0 ? "–" : left <= 0 ? "Account gone" : money(left))+'</td><td>'+(risk <= 0 || left <= 0 ? "–" : m > 0 ? n(Math.floor(m/10), m%10) : "Too small to trade")+'</td></tr>';
+    }).join("");
+    $("runHint").textContent = "The safer size risks a tenth of the drawdown you'd have left, so you'd still have 10 tries.";
+
+    if(capped) warns.push({c:"", t:"Your budget allows more, but this account's limit is "+lim+" "+big+" or "+(lim*10)+" "+sm+", so it stops there."});
+    if(pts > 0 && !nS) warns.push({c:"bad", t:"Your stop is too wide for even one micro at this risk. Skip the trade, or risk a bit more if your drawdown can take it. Don't squeeze the stop to make it fit."});
+    if(risk > 0 && risk >= s.ddLeft) warns.push({c:"bad", t:"One loss would fail the account."});
+    else if(risk > 0 && s.dll > 0 && risk > s.dll) warns.push({c:"bad", t:"One loss is bigger than your daily loss limit."});
+    else if(risk > 0 && lives < 5) warns.push({c:"bad", t:"Only "+lives+" losses of room. A normal bad run could end the account at this size."});
+    else if(risk > 0 && lives < 10) warns.push({c:"", t:"This trade uses "+Math.round(share*100)+"% of your drawdown. The drawdown is your real account size, so aim for 10% or less."});
     $("warns").innerHTML = warns.map(function(w){ return '<li class="'+w.c+'">'+w.t+'</li>'; }).join("");
+    $("toSim").href = "/simulator#firm=" + s.firm + "&size=" + (matched || s.size) + (risk > 0 ? "&risk=" + Math.round(risk) : "");
 
     save();
   }
@@ -690,7 +645,7 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
       presets.splice(+b.dataset.del, 1); savePresets(); renderPresets(); return;
     }
     var q = presets[+b.dataset.load]; if(!q) return;
-    s = Object.assign({}, defaults, q.data);
+    s = Object.assign({}, defaults, q.data); fixInst();
     if(!FIRMS[s.firm]) s.firm = "custom";
     buildSizes(); fillInputs(); update(); msg("Loaded “"+q.name+"”.");
   });
@@ -704,31 +659,34 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 <script>
 // ---- Points to money converter ----
 (function(){
-  var PV = {NQ:20, MNQ:2, ES:50, MES:5}, inst = "MNQ", unit = "pts";
+  var PV = {MNQ:2, NQ:20, MES:5, ES:50, MYM:.5, YM:5, M2K:5, RTY:50, MGC:10, GC:100, MCL:100, CL:1000}, inst = "MNQ", unit = "pts";
+  var TK = {MYM:1, YM:1, M2K:.1, RTY:.1, MGC:.1, GC:.1, MCL:.01, CL:.01};
+  function tk(){ return TK[inst] || .25; }
+  document.getElementById("cvInst").innerHTML = Object.keys(PV).map(function(k){ return '<button data-v="'+k+'">'+k+'</button>'; }).join("");
   try{ var saved = JSON.parse(localStorage.getItem("bxt-converter-v1")||"null"); if(saved && PV[saved.inst]){ inst = saved.inst; unit = saved.unit==="ticks"?"ticks":"pts"; } }catch(e){}
   var $ = function(id){ return document.getElementById(id); };
-  var money = function(v){ return (v<0?"−$":"$") + Math.abs(v).toLocaleString(undefined,{maximumFractionDigits:2}); };
+  var money = function(v){ return (v<0?"−$":"$") + Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}); };
   var num = function(v){ return Math.round(v*100)/100; };
   function press(group, v){ Array.prototype.forEach.call($(group).querySelectorAll("button"), function(b){ b.setAttribute("aria-pressed", String(b.dataset.v===v)); }); }
   function save(){ try{ localStorage.setItem("bxt-converter-v1", JSON.stringify({inst:inst, unit:unit})); }catch(e){} }
   function qty(){ var q = parseFloat($("cvQty").value); return q > 0 ? q : 1; }
-  function pts(){ var v = parseFloat($("cvPts").value); if(!isFinite(v)) return null; return unit==="ticks" ? v/4 : v; }
+  function pts(){ var v = parseFloat($("cvPts").value); if(!isFinite(v)) return null; return unit==="ticks" ? v*tk() : v; }
   function show(p){
-    var q = qty(), usd = p * PV[inst] * q, ticks = p*4;
+    var q = qty(), usd = p * PV[inst] * q, ticks = p/tk();
     $("cvOut").innerHTML = num(p) + " pts (" + num(ticks) + " ticks) × " + q + " " + inst + " = <b>" + money(usd) + "</b>";
-    $("cvRef").textContent = "1 point on " + inst + " = " + money(PV[inst]) + " per contract, and 1 tick = " + money(PV[inst]/4) + ".";
+    $("cvRef").textContent = "1 point on " + inst + " = " + money(PV[inst]) + " per contract, and 1 tick = " + money(PV[inst]*tk()) + ".";
   }
   function fromPts(){ var p = pts(); if(p===null){ $("cvOut").textContent = "Type a move size."; return; } $("cvUsd").value = num(p*PV[inst]*qty()); show(p); }
   function fromUsd(){
     var u = parseFloat($("cvUsd").value); if(!isFinite(u)) return;
     var p = u / (PV[inst]*qty());
-    $("cvPts").value = unit==="ticks" ? num(p*4) : num(p); show(p);
+    $("cvPts").value = unit==="ticks" ? num(p/tk()) : num(p); show(p);
   }
   $("cvInst").addEventListener("click", function(e){ var b=e.target.closest("button"); if(!b) return; inst=b.dataset.v; press("cvInst",inst); save(); fromPts(); });
   $("cvUnit").addEventListener("click", function(e){
     var b=e.target.closest("button"); if(!b || b.dataset.v===unit) return;
     var p = pts(); unit=b.dataset.v; press("cvUnit",unit); $("cvUnitLabel").textContent = unit;
-    if(p!==null) $("cvPts").value = unit==="ticks" ? num(p*4) : num(p);
+    if(p!==null) $("cvPts").value = unit==="ticks" ? num(p/tk()) : num(p);
     save(); fromPts();
   });
   $("cvPts").addEventListener("input", fromPts);
@@ -746,16 +704,16 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   function $(id) { return document.getElementById(id); }
   BXShare.mount({
     name: "prop-calculator",
-    after: document.querySelector(".results .stats"),
+    into: document.getElementById("pcAfter"),
     label: "Share my position size",
     text: function () {
       var lives = parseInt($("lives").textContent, 10), c = $("contracts").textContent.trim();
-      if (!isFinite(lives) || !c || c === "0") return null;
+      if (!isFinite(lives) || !c || c.charAt(0) === "0") return null;
       var firm = $("firm").options[$("firm").selectedIndex], size = document.querySelector("#sizes button[aria-pressed='true']");
       var reds = new Array(Math.min(lives, 10) + 1).join("🟥") + (lives > 10 ? " +" + (lives - 10) : "");
       return "📐 My prop firm sizing\n" +
         (firm ? firm.text : "Prop firm") + (size ? " " + size.textContent : "") + " · " + $("stop").value + " " + $("stopUnitLabel").textContent + " stop\n" +
-        "➡️ " + c + " " + $("contractsUnit").textContent + "\n" +
+        "➡️ " + c + "\n" +
         "🕯️ Full losses before the account fails: " + lives + "\n" + reds + "\n" +
         "Size yours free 👉 bxtrades.com/prop-calculator";
     }

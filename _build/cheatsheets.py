@@ -307,6 +307,63 @@ MOMENT = [
  ("Losing for weeks", AF, L("8,20 34,38 52,30 80,56 98,48 126,74") + L("126,74 206,74", "") + tx(168, 66, "back on paper"), "Nothing seems to work.", "go back to paper and check your last 20 trades for one repeated mistake.", "switch to a brand new strategy."),
 ]
 
+# ---------- Risk and money (Levels 4, 17 and 18) ----------
+SZ, KE, NUM = ("up", "Before you click"), ("no", "While you're in"), ("dn", "The numbers")
+stack = lambda x, hs, c: "".join(zone(x, y, 34, h, k) for (y, h), k in zip(hs, c))  # noqa: E731
+RISK = [
+ ("The 1% rule", SZ, zone(14, 34, 190, 30, "sg") + zone(14, 34, 5, 30, "rb") + tx(112, 54, "\u00a31,000 account", "tb b") + tx(30, 84, "\u00a310") + tx(134, 84, "the most you lose on one trade"), "Risk about 1% of your account on each trade.", "\u00a310 on \u00a31,000. \u00a350 on \u00a35,000.", "that's your loss at the stop, not what you put in.", "Example", "Careful"),
+ ("Position size", SZ, zone(10, 38, 54, 38, "hb2") + zone(84, 38, 54, 38, "mc") + zone(158, 38, 54, 38, "zg") + tx(37, 62, "\u00a310", "tb b") + tx(74, 63, "\u00f7", "tb b") + tx(111, 62, "20 pts", "tb b") + tx(148, 63, "=", "tb b") + tx(185, 62, "50p a pt", "tb b") + tx(37, 94, "risk") + tx(111, 94, "stop") + tx(185, 94, "size"), "Your risk \u00f7 the size of your stop.", "a wider stop means a smaller trade, not a bigger loss.", "pick the stop first. Never shrink it to trade bigger.", "So", "Careful"),
+ ("Risk to reward (R)", SZ, zone(50, 16, 110, 54, "zg") + zone(50, 70, 110, 27, "zr") + dash("30,70 180,70") + tx(105, 46, "2R", "big") + tx(105, 90, "1R", "tb b") + tx(196, 73, "entry") + tx(184, 20, "target") + tx(180, 100, "stop"), "1R is what you risk. A 2R winner makes twice that.", "risk \u00a310, aim for \u00a320. That's 1 to 2.", "a big target only helps if price can get there.", "Example", "Careful"),
+ ("Wins you need", NUM, "".join(bar(14 + i * 52, 98 - h, h, c, 34) + tx(31 + i * 52, 92 - h, v, "tb b") + tx(31 + i * 52, 112, l) for i, (h, c, v, l) in enumerate(((70, "rb", "50%", "1 to 1"), (47, "sg", "33%", "1 to 2"), (35, "gb", "25%", "1 to 3"), (28, "gb", "20%", "1 to 4")))), "How often you have to win just to break even.", "at 1 to 2, winning 4 in 10 makes money.", "these are before costs, so you need a bit more.", "So", "Careful"),
+ ("Climbing back", NUM, "".join(bar(14 + i * 52, 98 - h, h, c, 34) + tx(31 + i * 52, 92 - h, v, "tb b") + tx(31 + i * 52, 112, l) for i, (h, c, v, l) in enumerate(((8, "gb", "11%", "-10%"), (18, "gb", "25%", "-20%"), (48, "hb", "67%", "-40%"), (72, "rb", "100%", "-50%")))), "What you need to make to get back to even.", "lose half and you have to double what's left.", "small losses are easy to fix. Big ones aren't.", "So", "Remember"),
+ ("Losing streaks", NUM, "".join(bar(14 + i * 52, 98 - h, h, "sg" if i else "rb", 34) + tx(31 + i * 52, 92 - h, v, "tb b") + tx(31 + i * 52, 112, l) for i, (h, v, l) in enumerate(((68, "81%", "5 in a row"), (46, "55%", "6"), (27, "32%", "7"), (14, "17%", "8")))), "The chance of each one in 100 trades, winning half.", "five in a row will probably happen to you.", "a streak alone doesn't mean your plan is broken.", "So", "Remember"),
+ ("Ten losses in a row", NUM, L("10,20 60,24 110,28 160,32 206,36", "gk") + L("10,20 40,46 70,66 100,80 140,91 206,99", "rk") + tx(170, 24, "risking 1%: down 10%") + tx(60, 104, "risking 10%: down 65%"), "The same bad luck, with two sizes of risk.", "at 1% you're bruised. At 10% you're nearly done.", "your size decides if you survive, not your setup.", "So", "Remember"),
+ ("Expectancy", NUM, zone(8, 36, 62, 40, "zg") + zone(80, 36, 62, 40, "zr") + zone(152, 36, 62, 40, "hb2") + tx(39, 61, "+0.8R", "tb b") + tx(111, 61, "-0.6R", "tb b") + tx(183, 61, "+0.2R", "tb b") + tx(39, 94, "40% win 2R") + tx(111, 94, "60% lose 1R") + tx(183, 94, "each trade"), "What an average trade makes you.", "wins \u00d7 their size, minus losses \u00d7 their size.", "a high win rate can still lose money.", "Work it out", "Careful"),
+ ("Two trades or one?", KE, L("8,70 34,40 58,58 84,28 110,46 142,14 206,20", "gk") + L("8,98 34,68 58,86 84,56 110,74 142,42 206,48", "") + tx(182, 12, "Nasdaq") + tx(182, 66, "S&amp;P 500"), "Markets that move together count as one trade.", "split your 1% between them.", "three \u201cdifferent\u201d trades can all lose at once.", "Do", "Careful"),
+ ("Moving your stop", KE, dash("10,96 86,96 86,66 150,66 150,40 210,40") + L("10,84 40,60 60,74 92,36 112,54 150,18 170,30 206,8", "gk") + tx(44, 110, "stop") + tx(180, 54, "only this way"), "Your stop can move towards profit, never away.", "move it once price has made a new high, not after every candle.", "move it further away. That turns 1R into 3R.", "When", "Never"),
+ ("Your daily limit", KE, zone(18, 36, 50, 50, "rb") + zone(84, 36, 50, 50, "rb") + zone(150, 36, 50, 50, "mc") + tx(43, 66, "-1R", "tb b") + tx(109, 66, "-1R", "tb b") + tx(175, 66, "stop", "tb b"), "Two or three full losses and you're done for the day.", "write it down before you start.", "the trade you take to win it back is usually the worst one.", "When", "Because"),
+ ("After a bad run", KE, L("8,24 34,20 60,44 84,36 112,72") + L("112,72 140,64 164,58 186,50 206,40", "gk") + tx(60, 90, "1% a trade") + tx(168, 90, "0.5% a trade"), "Down 10% from your best? Halve your risk.", "go back to normal once you've made it back.", "go bigger to catch up.", "Then", "Never"),
+]
+
+# ---------- The trading day, in UK time (Level 9). 24 hours across 200 px ----------
+hx = lambda h: 10 + h * 200 / 24  # noqa: E731
+def day(blocks, lines=(), lab=()):
+    ax = '<line class="ax" x1="10" y1="84" x2="210" y2="84"/>' + "".join(tx(f"{hx(h):.0f}", 100, t) for h, t in ((0, "12am"), (6, "6am"), (12, "12pm"), (18, "6pm")))
+    return "".join(zone(f"{hx(a):.1f}", y, f"{(b - a) * 200 / 24:.1f}", 20, c) for a, b, y, c in blocks) + "".join(dash(f"{hx(h):.1f},16 {hx(h):.1f},84") for h in lines) + ax + "".join(tx(f"{hx(h):.0f}", y, t, "tb b") for h, y, t in lab)
+SES, HOT, MAPS = ("no", "Session"), ("dn", "Busiest"), ("up", "Lines to mark")
+SESSIONS = [
+ ("Asia", SES, day([(0, 9, 48, "sl")], lab=[(5.6, 38, "midnight to 9am")]), "Tokyo. Usually the quietest of the three.", "yen pairs, and marking the overnight range.", "tight ranges and fake moves.", "Good for", "Careful"),
+ ("London", SES, day([(8, 16.5, 48, "zg")], lab=[(12.3, 38, "8am to 4:30pm")]), "Europe wakes up, and forex gets going.", "the pound, the euro and gold.", "it often runs past the Asia high or low, then turns.", "Good for", "Careful"),
+ ("New York", SES, day([(14.5, 21, 48, "hb2")], lab=[(17.2, 38, "2:30pm to 9pm")]), "US shares open, and indices really move.", "Nasdaq, S&amp;P 500, US shares and gold.", "US news often lands at 1:30pm, an hour before.", "Good for", "Careful"),
+ ("The overlap", HOT, day([(8, 16.5, 22, "zg"), (14.5, 21, 48, "hb2"), (14.5, 16.5, 22, "rb"), (14.5, 16.5, 48, "rb")], lab=[(15.5, 16, "2:30 to 4:30pm")]), "London and New York are both open.", "the biggest moves and the tightest spreads.", "it moves fast, so trade smaller if you're new.", "Expect", "Careful"),
+ ("The first hour", HOT, L("8,62 34,58 60,64 86,60 108,62") + L("108,62 122,20 136,90 152,34 176,46 206,18", "") + dash("108,10 108,108") + tx(108, 118, "2:30pm"), "The first few minutes after New York opens are wild.", "wait 15 minutes and let a range form.", "the first move is often the wrong one.", "Try", "Careful"),
+ ("Lunchtime", SES, L("8,24 34,62 60,34 84,70") + L("84,70 100,62 116,70 132,63 148,70 164,62 180,69 206,63", "") + dash("84,10 84,108") + tx(150, 92, "4:30pm to 6:30pm"), "New York's lunch, and London has gone home.", "a slow, choppy chart.", "it's a good time to stop for the day.", "Expect", "Do"),
+ ("Yesterday's high and low", MAPS, zone(12, 28, 84, 60, "mc") + dash("12,28 208,28") + dash("12,88 208,88") + L("16,60 34,30 58,86 80,50 96,62") + L("96,62 120,80 146,40 170,30 190,46") + tx(54, 20, "high") + tx(54, 104, "low"), "Two lines everyone can see.", "before you start, every day.", "wait for a close past them. Lots of pokes fail.", "Mark them", "Careful"),
+ ("The overnight range", MAPS, zone(12, 44, 100, 32, "sl") + dash("12,44 208,44") + dash("12,76 208,76") + L("14,60 32,48 50,72 72,50 92,70 112,58") + L("112,58 134,92 158,40 180,48 206,16", "gk") + tx(62, 36, "quiet") + tx(136, 108, "fake move"), "The high and low made while it was quiet.", "at 8am for London, 2:30pm for New York.", "the first break is often the fake one.", "Mark it", "Careful"),
+ ("The opening range", MAPS, zone(28, 40, 46, 38, "hb2") + dash("28,40 208,40") + dash("28,78 208,78") + L("30,62 42,42 56,76 74,56") + L("74,56 98,26 122,40 160,18 206,8", "gk") + tx(51, 94, "2:30 to 2:45"), "The high and low of the first 15 minutes.", "a candle that closes outside it.", "on a slow day it breaks both ways and goes nowhere.", "Wait for", "Careful"),
+ ("When clocks change", SES, zone(12, 26, 90, 58, "mc") + zone(118, 26, 90, 58, "hb2") + tx(57, 54, "2:30pm", "tb b") + tx(163, 54, "1:30pm", "tb b") + tx(57, 72, "most of the year") + tx(163, 72, "a few weeks"), "The US changes its clocks on different days.", "about 3 weeks in March and 1 near late October.", "New York opens at 1:30pm then.", "When", "Remember"),
+ ("Days with no market", SES, zone(14, 40, 56, 44, "zr") + zone(82, 40, 56, 44, "hb2") + zone(150, 40, 56, 44, "zr") + tx(42, 66, "shut", "tb b") + tx(110, 66, "half day", "tb b") + tx(178, 66, "shut", "tb b") + tx(110, 104, "US holidays"), "On US holidays, shares are shut and the rest is slow.", "Thanksgiving, Christmas, 4 July and a few more.", "check the calendar at the start of each week.", "The big ones", "Do"),
+ ("Your own hours", MAPS, day([(14.5, 16.5, 48, "gb")], lab=[(15.5, 40, "just these two")]), "You can't trade all day well. Nobody can.", "the same two hours, every day you trade.", "you'll learn how that window behaves.", "Pick", "Because"),
+]
+
+# ---------- What moves what (Levels 11 to 13) ----------
+two = lambda a, b, la, lb, ca="gk", cb="rk": L("10,44 34,36 56,42 82,24 104,30 132,12" if a else "10,12 34,20 56,14 82,32 104,26 132,46", ca if a else "rk") + L("10,104 34,96 56,102 82,84 104,90 132,72" if b else "10,72 34,80 56,74 82,92 104,86 132,106", "gk" if b else cb) + f'<text class="tb b" x="142" y="{16 if a else 48}">{la}</text><text class="tb b" x="142" y="{76 if b else 108}">{lb}</text>'  # noqa: E731
+MOOD, DOL, WHY = ("no", "The mood"), ("no", "The dollar"), ("no", "The reason")
+MARKETS = [
+ ("Risk on", MOOD, two(1, 1, "shares, crypto", "Aussie dollar"), "People feel relaxed, so they buy riskier things.", "shares, crypto and the Aussie dollar.", "gold and the yen.", "Often goes up", "Often goes down"),
+ ("Risk off", MOOD, two(0, 1, "shares, crypto", "gold, yen"), "People are scared, so they run for safety.", "gold, the yen and government bonds.", "shares and crypto.", "Often goes up", "Often goes down"),
+ ("The VIX", MOOD, two(0, 1, "S&amp;P 500", "VIX", cb="rk"), "How nervous people are about US shares.", "under 15 is calm. Over 30 is scared.", "it says how big the moves are, not which way.", "Read it", "Careful"),
+ ("Dollar up, euro down", DOL, two(1, 0, "dollar index", "EUR/USD"), "The euro is over half of the dollar index.", "a stronger dollar pulls EUR/USD and GBP/USD down.", "it's nearly one chart, so it's one reason.", "Usually", "Careful"),
+ ("Dollar up, gold down", DOL, two(1, 0, "dollar", "gold"), "Gold is priced in dollars.", "a stronger dollar makes gold fall.", "in a real panic they can both go up.", "Often", "But"),
+ ("Dollar and yen", DOL, two(1, 1, "US yields", "USD/JPY"), "This pair follows US interest rates.", "higher US yields push USD/JPY up.", "Japan's central bank can step in with no warning.", "Often", "Careful"),
+ ("Higher rates", WHY, two(1, 0, "interest rates", "tech shares"), "Saving pays more and borrowing costs more.", "the currency rises, while shares and gold fall.", "if everyone expected it, not much happens.", "Often", "But"),
+ ("Bond yields jump", WHY, two(1, 0, "10-year yield", "Nasdaq"), "What you'd earn lending to the US government.", "a fast jump hurts tech shares and gold.", "a slow climb is easier to live with.", "Often", "But"),
+ ("Oil goes up", WHY, two(1, 1, "oil", "Canadian dollar"), "Everything that's made or moved costs more.", "oil companies and the Canadian dollar rise.", "airlines fall, and inflation can pick up.", "Often", "Also"),
+ ("Nasdaq and S&amp;P 500", ("no", "Together"), two(1, 1, "Nasdaq", "S&amp;P 500"), "They share a lot of the same big companies.", "they go the same way. The Nasdaq goes further.", "if only one makes a new high, be careful.", "Usually", "Watch"),
+ ("Bitcoin leads", ("no", "Together"), two(1, 1, "Bitcoin", "smaller coins"), "Most coins follow Bitcoin.", "when it drops, the small ones drop harder.", "on scary days it moves with shares too.", "Usually", "Also"),
+ ("How to use it", ("up", "Before a trade"), zone(12, 24, 56, 28, "hb2") + zone(84, 24, 56, 28, "hb2") + zone(156, 24, 56, 28, "zg") + tx(40, 42, "dollar", "tb b") + tx(112, 42, "shares", "tb b") + tx(184, 42, "yours", "tb b") + tx(76, 43, "+", "tb b") + tx(148, 43, "\u203a", "tb b") + tx(112, 82, "10 seconds each", "tb"), "Look at the dollar and the S&amp;P 500 first.", "do they agree with your trade, or fight it?", "these links can break for weeks. They're a clue, not a rule.", "Ask", "Careful"),
+]
+
 fig = lambda name, d, body: f'<svg class="cs-fig" viewBox="0 0 220 120" role="img" aria-label="{esc(name)}: {esc(re.sub("<[^>]+>", "", body))}">{d}</svg>'  # noqa: E731
 
 
@@ -320,6 +377,24 @@ def cells(rows, lab=("Counts when", "Wrong if")):
 
 
 SHEETS = {
+ "risk": dict(file="bxtrades-risk-and-money", path="/risk-management-cheat-sheet", title="Risk and money", h1="Risk management cheat sheet",
+    lead="How much to trade, how much you can lose, and how to still be here next month.",
+    checks=[("What do I lose if I'm wrong?", "Know the number before you click."), ("Is it about 1%?", "Risk \u00f7 stop = size."), ("How many losses can I take?", "If the answer isn't 10 or more, go smaller.")],
+    rows=RISK, card="Position size, risk to reward, losing streaks and the numbers behind them.", lessons=[("/learn/position-sizing", "Position sizing"), ("/learn/risk-to-reward", "Risk to reward"), ("/learn/losing-streaks", "Losing streaks")],
+    honest="Good risk keeps losses small. It can't stop them happening.",
+    seo="Free risk management cheat sheet for traders: the 1% rule, position size formula, risk to reward, win rate needed, drawdown recovery and losing streaks. Free PDF."),
+ "sessions": dict(file="bxtrades-session-times", path="/trading-sessions-cheat-sheet", title="The trading day", h1="Trading session times cheat sheet (UK time)",
+    lead="When each market opens in UK time, when it moves, and the lines to mark first.",
+    checks=[("Who's awake?", "Trade a market when its own part of the world is open."), ("Where are the lines?", "Yesterday's high and low, then the overnight range."), ("Is there news today?", "Check the calendar before the open.")],
+    rows=SESSIONS, card="Asia, London and New York in UK time, and what to mark before each one.", lessons=[("/learn/trading-sessions", "Trading sessions"), ("/learn/the-opening-range", "The opening range"), ("/learn/previous-day-high-and-low", "Yesterday's high and low")],
+    honest="All times are UK time. For a few weeks in March and around late October, New York opens an hour earlier.",
+    seo="Free trading sessions cheat sheet in UK time: Asia, London and New York open times, the overlap, the opening range and what to mark before you trade. Free PDF."),
+ "markets": dict(file="bxtrades-what-moves-what", path="/market-correlation-cheat-sheet", title="What moves what", h1="What moves what: market correlation cheat sheet",
+    lead="How the dollar, rates, gold, oil and shares usually push each other around.",
+    checks=[("What's the mood?", "Are people buying risk, or running from it?"), ("What's the dollar doing?", "It's on the other side of most trades."), ("Is this really a new trade?", "If two markets move together, it's one bet.")],
+    rows=MARKETS, card="How the dollar, rates, gold, oil and shares usually push each other.", lessons=[("/learn/correlation", "Correlation"), ("/learn/risk-on-risk-off", "Risk-on and risk-off"), ("/learn/dollar-index", "The dollar index")],
+    honest="These are habits, not laws. They can break for weeks, so check today's chart.",
+    seo="Free market correlation cheat sheet: how the dollar index, gold, bond yields, VIX, oil, Nasdaq and Bitcoin usually move together or apart. Free one-page PDF."),
  "candles": dict(file="bxtrades-candlestick-patterns", path="/candlestick-patterns-cheat-sheet", title="Candlestick patterns", h1="Candlestick patterns cheat sheet",
     lead="12 candle shapes worth knowing, each one drawn. The faded candles show what came before.",
     checks=[("Where is it?", "At a key level it means something. In the middle of nowhere it's noise."), ("Has it closed?", "A candle can change shape until its last second. Wait for the close."), ("What's the bigger picture?", "It works better when the higher timeframe agrees.")],
@@ -389,10 +464,10 @@ HONEST = "Patterns fail often, even perfect-looking ones. They're clues, not sig
 
 LAB = ("Counts when", "Wrong if")
 # How the sheets are grouped on /cheatsheet: the same stages as the course
-GROUPS = [("beginner", "Beginner", "Start with these three.", ["basics", "candles", "orders"]),
+GROUPS = [("beginner", "Beginner", "Start with these four.", ["basics", "candles", "orders", "risk"]),
           ("intermediate", "Intermediate", "Once you can read a chart.", ["charts", "indicators", "smc", "setups"]),
-          ("advanced", "Advanced", "For when you want the bigger picture.", ["news", "volume"]),
-          ("real", "Trading for real", "Keep these by your screen.", ["contracts", "evals", "moment"])]
+          ("advanced", "Advanced", "For when you want the bigger picture.", ["news", "markets", "volume"]),
+          ("real", "Trading for real", "Keep these by your screen.", ["sessions", "contracts", "evals", "moment"])]
 assert sorted(x for g in GROUPS for x in g[3]) == sorted(["basics", *SHEETS])
 # ---------- PDFs: one landscape A4 page each ----------
 LOGO = "data:image/png;base64," + base64.b64encode(open(os.path.join(ROOT, "images/logo-bx.png"), "rb").read()).decode()
@@ -412,7 +487,7 @@ p,ul{margin:0 0 .7mm}ul{padding-left:3.6mm}strong,b{font-weight:600}.ps-tag{disp
 .cs-fig .d{fill:none;stroke:#6a645a;stroke-width:1.2;stroke-dasharray:4 3}.cs-fig .t{font:600 9px 'IBM Plex Sans'}.cs-fig .tm{font:500 9px 'IBM Plex Sans';fill:#6a645a}.cs-fig .gt{fill:#1f7a4d}.cs-fig .rt{fill:#b5392b}
 .cs-fig .hl{fill:#f6d64a;opacity:.55}.cs-fig .zg{fill:#1f7a4d;opacity:.18}.cs-fig .zr{fill:#b5392b;opacity:.18}.cs-fig .sa{fill:#ece7dc;stroke:#cfc7b6}.cs-fig .sl{fill:#3d6fb6;opacity:.35}.cs-fig .sn{fill:#b5392b;opacity:.3}.cs-fig .ax{stroke:#6a645a}.cs-fig .sep{stroke:#cfc7b6}
 .cs-fig .ma{stroke:#c39a2c}.cs-fig .gb{fill:#1f7a4d;opacity:.6}.cs-fig .rb{fill:#b5392b;opacity:.6}.cs-fig .hb{fill:#d9b02a}.cs-fig .sg{fill:#b9b1a2}.cs-fig .nd{fill:none;stroke:#b9b1a2;stroke-width:1.4}.cs-fig .tb{font:500 12.5px 'IBM Plex Sans';fill:#3b3832}.cs-fig .big{font:700 34px 'Source Serif 4',serif;fill:#1d1c1a}
-.indicators,.setups,.volume,.news{--f:19.4mm}.contracts{--f:18mm}.evals{--f:17mm}.moment{--f:20mm}.contracts .g4,.evals .g4,.moment .g4{font-size:7.9pt;line-height:1.32}.cs-fig .hb2{fill:#f3dc83}.cs-fig .mc{fill:#e2dac8}.cs-fig .b{font-weight:600;fill:#1d1c1a}.indicators .g4,.setups .g4,.news .g4,.volume .g4{font-size:7.9pt;line-height:1.32}
+.indicators,.setups,.volume,.news{--f:19.4mm}.contracts{--f:18mm}.risk,.sessions{--f:17mm}.markets{--f:17.5mm}:is(.risk,.sessions,.markets) .g4{font-size:7.9pt;line-height:1.32}.evals{--f:17mm}.moment{--f:20mm}.contracts .g4,.evals .g4,.moment .g4{font-size:7.9pt;line-height:1.32}.cs-fig .hb2{fill:#f3dc83}.cs-fig .mc{fill:#e2dac8}.cs-fig .b{font-weight:600;fill:#1d1c1a}.indicators .g4,.setups .g4,.news .g4,.volume .g4{font-size:7.9pt;line-height:1.32}
 .charts{--f:22.8mm}.smc{--f:20mm}.orders{--f:19mm}.smc .g4{font-size:7.9pt;line-height:1.32}.k0{fill:#1d1c1a}
 table{width:100%;border-collapse:collapse;margin:1mm 0}th,td{text-align:left;padding:1mm 0;border-bottom:1px dashed #cfc7b6}th{font-weight:600}
 .basics{font-size:7.8pt;line-height:1.34}.basics .cs-fig{height:27mm}.basics section:nth-child(8) .cs-fig{height:18.5mm}.basics h2{font-size:10.4pt}

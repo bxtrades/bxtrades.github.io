@@ -112,3 +112,22 @@ dict(k='pics',cd=1,t='How do they get paid?',i=[dict(e='chart-increasing',l='Fro
 dict(k='quiz',q='What do you ask?',v=[dict(e='1st-place-medal',l='90% win rate!',s='trust me')],o=[('Where do I pay?','credit-card','r'),('How big are the losses?','magnifying-glass-tilted-left','g')],a=1,ans='That is the part they leave out'),
 dict(k='bottom')],
 b=[('Copies come late','and teach you nothing','Copying'),('Ask about losses','not just the wins','losses'),('Ask who pays them','trading, or you?','paid')])
+V['trading-bots-and-ai']=dict(p=[
+["This bot makes ten percent a month, while you sleep.","So why's he selling it to you for fifty quid?"],
+["A bot is a washing machine. It does the same job, the same way, every time.","But it can't tell you've left a red sock in with the whites."],
+["Somebody writes the rules, and the bot follows them. It never gets bored, and it never gets scared.","But if the rules lose money, it just loses it faster."],
+["Here's how the adverts work. You try hundreds of settings on old prices, and keep the one that won.","Then you run it on new prices, and it falls apart. It only learned last year's answers."],
+["What about A I? It's great for explaining things, or checking your plan.","It can't tell you what the price does next. And it can be wrong, while sounding really sure."],
+["So walk away if they guarantee a profit, if they want crypto, or if they want your password."],
+["Your turn. A bot wins ninety five percent of its trades. Is it a good one?"],
+["You can't tell. The other five percent might be huge. One big loss can wipe out all the small wins."],
+["A bot follows rules, it doesn't find them. Old results don't prove much. And nobody sells a money machine."]],
+s=[dict(k='say',t='Too good to be true',i=[dict(e='bear2',l='It makes money while you sleep!',at='while you sleep')],e='robot'),
+dict(k='pics',cd=1,t='Like a washing machine',i=[dict(e='t-shirt',l='Same job, every time',at='same job',c='g'),dict(e='socks',l="Can't spot a red sock",at='red sock',c='r')]),
+dict(k='pics',ar=1,t='What a bot does',i=[dict(e='memo',l='Someone writes rules',at='writes'),dict(e='robot',l='The bot follows them',at='follows'),dict(e='chart-decreasing',l='Bad rules lose faster',at='lose money',c='r')]),
+dict(k='chart',c=1,t=[['The advert',None],['Real trading','new prices','r']],r=[('old prices',.3),('keep the one',.5),('falls apart',1)]),
+dict(k='pics',cd=1,t='What about AI?',i=[dict(e='light-bulb',l='Good for explaining',at='explaining',c='g',m='v'),dict(e='crystal-ball',l="Can't see the future",at="can't tell",c='r',m='x'),dict(e='face-with-monocle',l='Can be wrong, and sure',at='wrong')]),
+dict(k='list',t='Walk away if they...',i=[dict(l='Guarantee a profit',at='guarantee',ok=0),dict(l='Want crypto',at='want crypto',ok=0),dict(l='Want your password',at='password',ok=0)]),
+dict(k='quiz',q='Is it a good bot?',v=[dict(e='robot',l='Wins 95% of its trades')],o=[('Yes','thumbs-up','r'),("Can't tell",'thinking-face','g')],a=1,ans='The losses might be huge'),
+dict(k='bottom')],
+b=[('It follows rules',"it doesn't find them",'follows rules'),('Old results',"don't prove much",'Old results'),('A money machine?','nobody sells one','money machine')])

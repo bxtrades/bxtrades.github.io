@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trading bots and AI explained simply, with charts | BXTrades</title>
+  <meta name="description" content="A bot is a program that follows trading rules for you. It can save you time, but it can&#x27;t see the future, and most of the ones sold online are worth nothing.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BXTrades">
+  <meta property="og:title" content="Trading bots and AI explained simply, with charts | BXTrades">
+  <meta property="og:description" content="A bot is a program that follows trading rules for you. It can save you time, but it can&#x27;t see the future, and most of the ones sold online are worth nothing.">
+  <meta property="og:image" content="https://bxtrades.com/images/og-home.jpg">
+  <meta property="og:url" content="https://bxtrades.com/learn/trading-bots-and-ai">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bxtrades.com/images/og-home.jpg">
+  <link rel="icon" href="/images/bx-icon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/images/bx-icon-48.png?v=2" sizes="48x48" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=42">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BXTrades">
+  <script>try{var t=localStorage.getItem("bxt-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <script>window.goatcounter={referrer:function(){var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}</script>
+  <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <link rel="canonical" href="https://bxtrades.com/learn/trading-bots-and-ai">
+  <link rel="stylesheet" href="/site-extras.css?v=56">
+  <link rel="stylesheet" href="/site-fx.css?v=5">
+  <link rel="stylesheet" href="/pages.css?v=36">
+  <script src="/site-extras.js?v=90" defer></script>
+  <script src="/site-fx.js?v=5" defer></script>
+  <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Free course", "item": "https://bxtrades.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "Trading bots and AI", "item": "https://bxtrades.com/learn/trading-bots-and-ai"}]}</script>
+  <link rel="stylesheet" href="/course-fx.css?v=5">
+  <link rel="stylesheet" href="/lesson.css?v=6">
+  
+  <link rel="stylesheet" href="/finish.css?v=6">
+</head>
+<body id="top" class="subpage">
+  <!-- ===== TOP BAR (same on every page) ===== -->
+  <div class="topbar">
+    <header class="bar">
+      <a href="/" class="logo"><img src="/images/logo-bx.png" alt="" width="36" height="36">BXTrades <span>by Boris</span></a>
+      <nav class="links" aria-label="Main">
+        <a href="/" class="nav-home">Home</a>
+        <a href="/learn/" aria-current="page">Free course</a>
+        <a href="/cheatsheet">Cheat sheets</a>
+        <a href="/bullrun">Bull Run</a>
+        <a href="/calendar">News</a>
+        <a href="/tools">Tools</a>
+        <a href="https://discord.gg/6UCdDEGptX" class="nav-dc" target="_blank" rel="noopener">Discord</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Switch dark mode" title="Dark / light mode" onclick="(function(){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',d);try{localStorage.setItem('bxt-theme',d)}catch(e){}document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=d==='dark'?'#161719':'#f3efe6'});window.dispatchEvent(new Event('themechange'))})()"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <button class="menu-btn" aria-label="Open menu" onclick="document.body.classList.toggle('menu-open')">Menu</button>
+    </header>
+  </div>
+
+  <main class="page lesson" style="--lv:#26696d" data-id="trading-bots-and-ai" data-total="123" data-ids="what-is-trading how-a-trade-makes-money what-you-can-trade trading-styles what-to-expect what-you-need-to-start trading-words your-first-look-at-a-chart candlesticks how-the-market-moves trends-and-ranges support-and-resistance timeframes setting-up-your-charts marking-up-a-chart pips-lots-and-spreads order-types open-a-practice-account the-order-ticket your-first-trade-size a-simple-first-plan your-first-practice-trade while-your-trade-is-open after-your-first-trade your-next-20-trades risk-to-reward stop-loss-placement position-sizing recovering-from-losses leverage managing-a-trade going-short spotting-trading-scams how-to-check-a-broker ways-to-trade uk-tax-basics what-a-trade-really-costs signals-and-gurus trading-bots-and-ai candlestick-patterns trend-lines-and-channels breakouts-and-fakeouts double-tops-and-head-and-shoulders triangles-and-flags fibonacci moving-averages rsi macd bollinger-bands atr-and-volatility volume-and-vwap divergence liquidity break-of-structure supply-and-demand order-blocks fair-value-gaps premium-and-discount trading-sessions previous-day-high-and-low the-opening-range trend-days-and-range-days price-gaps what-makes-a-setup setup-trend-pullback setup-break-and-retest setup-range-trade setup-sweep-and-reverse interest-rates cpi-and-inflation the-jobs-report risk-on-risk-off trading-the-news trading-forex trading-stocks trading-indices-and-futures how-futures-contracts-work trading-gold trading-crypto what-are-options correlation dollar-index bond-yields the-vix market-breadth volume-profile value-area busy-and-empty-prices the-order-book delta-and-absorption inversion-fvg breaker-blocks smt-divergence internal-and-external-liquidity amd-daily-cycle top-down-analysis confluence a-full-trade good-and-bad-losses when-not-to-trade trading-plan losing-streaks revenge-trading fomo-and-overtrading trading-journal a-daily-routine thinking-in-r expectancy how-many-trades-is-enough how-to-backtest pick-one-setup write-your-rules backtest-step-by-step log-your-trades read-your-results paper-trade-it moving-to-real-money prop-firms-vs-live how-drawdown-works daily-limits-and-consistency sizing-for-an-eval your-eval-game-plan after-you-pass">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">Trading bots and AI</li></ol></nav>
+    <div class="l-grid">
+      <aside class="l-side"><nav class="l-toc" aria-label="In this lesson"><p>In this lesson</p><ol><li><a href="#what-a-bot-really-does">What a bot really does</a></li><li><a href="#why-they-look-so-good-in-the-advert">Why they look so good in the advert</a></li><li><a href="#dr-h0">Your turn</a></li><li><a href="#what-about-ai">What about AI?</a></li><li><a href="#six-signs-it-s-a-scam">Six signs it&#x27;s a scam</a></li><li><a href="#step-by-step">Step by step</a></li><li><a href="#dr-h1">Practice</a></li><li><a href="#qz-h">Quick check</a></li></ol></nav></aside>
+      <div class="l-body">
+    <header class="cv">
+      <span class="cv-art" aria-hidden="true"><svg class="lt-g" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><path class="g-ln" d="M32 4 L48 9 V20 C48 29 41 34 32 37 C23 34 16 29 16 20 V9 Z"/><polyline class="g-ln g-up-ln" points="25,20 30,25 40,14"/></svg></span>
+      <div class="l-hero">
+        <a class="l-lvl" href="/learn/#stay-safe"><svg class="lt-g" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><path class="g-ln" d="M32 4 L48 9 V20 C48 29 41 34 32 37 C23 34 16 29 16 20 V9 Z"/><polyline class="g-ln g-up-ln" points="25,20 30,25 40,14"/></svg><span><small>Beginner · Level 5</small>Stay safe</span></a>
+        <div class="l-track"><div class="cdots" aria-label="Lessons in this level"><a href="/learn/spotting-trading-scams" data-id="spotting-trading-scams" class="st" title="Spotting trading scams"><span class="sr-only">Lesson 33: Spotting trading scams</span></a><a href="/learn/how-to-check-a-broker" data-id="how-to-check-a-broker" class="st" title="How to check a broker"><span class="sr-only">Lesson 34: How to check a broker</span></a><a href="/learn/ways-to-trade" data-id="ways-to-trade" class="st" title="Spread bets, CFDs, futures and shares"><span class="sr-only">Lesson 35: Spread bets, CFDs, futures and shares</span></a><a href="/learn/uk-tax-basics" data-id="uk-tax-basics" class="st" title="Tax on trading: the UK basics"><span class="sr-only">Lesson 36: Tax on trading: the UK basics</span></a><a href="/learn/what-a-trade-really-costs" data-id="what-a-trade-really-costs" class="st" title="What a trade really costs"><span class="sr-only">Lesson 37: What a trade really costs</span></a><a href="/learn/signals-and-gurus" data-id="signals-and-gurus" class="st" title="Signals, courses and gurus"><span class="sr-only">Lesson 38: Signals, courses and gurus</span></a><a href="/learn/trading-bots-and-ai" data-id="trading-bots-and-ai" class="st here" title="Trading bots and AI" aria-current="page"><span class="sr-only">Lesson 39: Trading bots and AI</span></a></div><span class="l-track-n mono">7 of 7</span></div>
+      </div>
+      <p class="cv-k">Lesson 39 of 123</p>
+      <h1 class="page-title">Trading bots and AI</h1>
+      <p class="l-idea l-lead">A bot is a program that follows trading rules for you. It can save you time, but it can&#x27;t see the future, and most of the ones sold online are worth nothing.</p>
+      <ul class="cv-in" aria-label="What's in this lesson"><li>About 6 min</li><li>1 video</li><li>1 chart</li><li>2 practice questions</li></ul>
+    </header>
+    <section class="qk" aria-label="60-second version"><div class="l-acts"><button type="button" class="qk-open" aria-expanded="false"><b>60-second version</b></button></div><div class="qk-deck" hidden><div class="qk-bar"><i></i></div><div class="qk-track"><article class="qk-card" aria-label="Card 1 of 4: The idea"><p class="qk-n">1 / 4 · The idea</p><p class="qk-big">A bot is a program that follows trading rules for you. It can save you time, but it can&#x27;t see the future, and most of the ones sold online are worth nothing.</p><figure class="qk-ch"><svg class="chs" viewBox="0 0 420 270" role="img" aria-label="Why they look so good in the advert" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="270"/><text class="tt" x="14" y="15">A bot&#x27;s account (made-up example)</text>
+<polyline class="series k" points="14.0,225.8 46.5,193.0 79.0,174.9 111.5,131.2 144.0,113.0 176.5,69.3 209.0,43.8 241.5,58.4 274.0,51.1 306.5,91.1 339.0,105.7 371.5,145.7 404.0,167.6"/>
+<circle class="dot g" cx="111.5" cy="131.2" r="4.5"/>
+<text class="nt g" x="111.5" y="115.2" text-anchor="end">The advert: old prices</text>
+<circle class="dot r" cx="306.5" cy="91.1" r="4.5"/>
+<text class="nt r" x="306.5" y="75.1" text-anchor="start">Then real trading</text></svg></figure></article><article class="qk-card" aria-label="Card 2 of 4: Picture it"><p class="qk-n">2 / 4 · Picture it</p><p>A bot is like a washing machine. It does the same job the same way every time. It can&#x27;t tell that you&#x27;ve left a red sock in with the whites.</p></article><article class="qk-card" aria-label="Card 3 of 4: Remember"><p class="qk-n">3 / 4 · Remember</p><ul class="qk-pts"><li>A bot follows rules. It doesn&#x27;t find them for you.</li><li>A great result on old prices proves very little.</li><li>AI can help you learn. It can&#x27;t predict the price.</li></ul></article><article class="qk-card warn" aria-label="Card 4 of 4: Watch out"><p class="qk-n">4 / 4 · Watch out</p><p>Buying a bot because of the results in the advert. You&#x27;re looking at the one version that won, not the hundreds that lost.</p><div class="qk-end"><a class="btn primary" href="#qz-h" data-qk="quiz">Take the 3-question check</a><button type="button" class="btn" data-qk="full">Read the full lesson</button></div></article></div><div class="qk-nav"><button type="button" class="btn qk-prev" aria-label="Previous card">←</button><button type="button" class="btn primary qk-next">Next →</button></div></div></section>
+        <section class="gs" data-c="1" data-id="trading-bots-and-ai" aria-labelledby="gs-q"><p class="gs-k">Before you read: what do you think? <span class="gs-n">No score, just a guess</span></p><p class="gs-q" id="gs-q">A bot did brilliantly on old prices. Will it do well on new ones?</p><div class="gs-os"><button type="button" data-i="0">Yes</button><button type="button" data-i="1">Maybe not</button></div><p class="gs-a" role="status" data-r="Maybe not. It may have just learned the old prices by heart."></p></section>
+        <figure class="lclip" id="watch"><div class="lclip-v"><video src="/clips/trading-bots-and-ai.mp4" poster="/clips/trading-bots-and-ai.jpg" width="1280" height="720" preload="none" playsinline controls data-clip="trading-bots-and-ai" aria-label="Video: Trading bots and AI"></video><button type="button" class="lclip-b" hidden aria-label="Play the video"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg></span></button></div><figcaption><b>Prefer to watch?</b> 1:16, with captions. The full lesson is below.</figcaption></figure>
+        <p class="l-why"><b>Why it matters.</b> You&#x27;ll see adverts for bots that make money while you sleep. Knowing what a bot can really do helps you use the good ones and walk away from the rest.</p>
+        <div class="l-box pic"><p class="l-h">Picture it</p><p>A bot is like a washing machine. It does the same job the same way every time. It can&#x27;t tell that you&#x27;ve left a red sock in with the whites.</p></div>
+        
+        <section class="l-sec l-num" id="what-a-bot-really-does"><h2><span class="l-no" aria-hidden="true">1</span>What a bot really does</h2><p>Someone writes down the rules: when to get in, where the stop goes, when to get out. The bot checks the price and follows those rules, all day, without getting bored or scared.</p><p>That&#x27;s all it is. <mark class="mk-l">If the rules lose money by hand, a bot loses the same money faster.</mark></p><div class="l-tabwrap"><table class="l-tab two"><thead><tr><th>A bot is good at</th><th>A bot is bad at</th></tr></thead><tbody><tr><td data-label="A bot is good at">Following rules exactly</td><td data-label="A bot is bad at">Knowing when the rules have stopped working</td></tr><tr><td data-label="A bot is good at">Watching a market all night</td><td data-label="A bot is bad at">Understanding surprise news</td></tr><tr><td data-label="A bot is good at">Placing orders quickly</td><td data-label="A bot is bad at">Spotting that something looks wrong</td></tr></tbody></table></div></section><section class="l-sec l-num" id="why-they-look-so-good-in-the-advert"><h2><span class="l-no" aria-hidden="true">2</span>Why they look so good in the advert</h2><p>Anyone can build a bot that did brilliantly last year. You try hundreds of settings on old prices and keep the one that happened to win.</p><p><mark class="mk-l">It has learned the past by heart</mark>, like a pupil who memorised last year&#x27;s exam answers. Then the questions change.</p><figure class="ch"><div class="ch-d"><svg class="chs" viewBox="0 0 640 270" role="img" aria-label="Why they look so good in the advert" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="640" height="270"/><text class="tt" x="14" y="15">A bot&#x27;s account (made-up example)</text>
+<polyline class="series k" points="14.0,225.8 64.8,193.0 115.7,174.9 166.5,131.2 217.3,113.0 268.2,69.3 319.0,43.8 369.8,58.4 420.7,51.1 471.5,91.1 522.3,105.7 573.2,145.7 624.0,167.6"/>
+<circle class="dot g" cx="166.5" cy="131.2" r="4.5"/>
+<text class="nt g" x="166.5" y="115.2" text-anchor="end">The advert: old prices</text>
+<circle class="dot r" cx="471.5" cy="91.1" r="4.5"/>
+<text class="nt r" x="471.5" y="75.1" text-anchor="start">Then real trading</text></svg></div><div class="ch-m" aria-hidden="true"><svg class="chs" viewBox="0 0 420 270" role="img" aria-label="Why they look so good in the advert" xmlns="http://www.w3.org/2000/svg"><rect class="bg" width="420" height="270"/><text class="tt" x="14" y="15">A bot&#x27;s account (made-up example)</text>
+<polyline class="series k" points="14.0,225.8 46.5,193.0 79.0,174.9 111.5,131.2 144.0,113.0 176.5,69.3 209.0,43.8 241.5,58.4 274.0,51.1 306.5,91.1 339.0,105.7 371.5,145.7 404.0,167.6"/>
+<circle class="dot g" cx="111.5" cy="131.2" r="4.5"/>
+<text class="nt g" x="111.5" y="115.2" text-anchor="end">The advert: old prices</text>
+<circle class="dot r" cx="306.5" cy="91.1" r="4.5"/>
+<text class="nt r" x="306.5" y="75.1" text-anchor="start">Then real trading</text></svg></div></figure><p>This is called overfitting. It&#x27;s why a test on old prices is a start, not proof.</p></section><section class="dr" data-type="choice" data-ans="1" aria-labelledby="dr-h0">
+      <h2 id="dr-h0">Your turn <span class="dr-n">1 of 2</span></h2>
+      <p class="dr-task">A bot made 300% in a test on last year&#x27;s prices. What do you know for sure?</p>
+      <p class="dr-how muted">Pick an answer.</p>
+      <div class="dr-os"><button type="button" class="qz-o" data-i="0">It&#x27;ll make money this year</button><button type="button" class="qz-o" data-i="1">Its rules fitted last year&#x27;s prices</button><button type="button" class="qz-o" data-i="2">It&#x27;s better than trading by hand</button></div>
+      <p class="dr-f" role="status"></p>
+      <div class="dr-ex" hidden><p>All you know is that the rules matched the past. You&#x27;d need to see it work on prices it has never seen.</p></div>
+      <div class="dr-hint" hidden>What was it tested on?</div>
+      <button type="button" class="dr-show" hidden>Show me the answer</button>
+    </section><section class="l-sec l-num" id="what-about-ai"><h2><span class="l-no" aria-hidden="true">3</span>What about AI?</h2><p>AI is good at sorting through a lot of information. You can use it to explain a term, tidy up your journal or check your plan for gaps.</p><p><mark class="mk-l">It can&#x27;t tell you what the price does next.</mark> The US futures regulator, the CFTC, has published a warning with a very plain title: AI Won&#x27;t Turn Trading Bots into Money Machines.</p><p>AI also makes things up and sounds sure while doing it. <mark class="mk-l">Check any number it gives you.</mark></p></section><section class="l-sec l-num" id="six-signs-it-s-a-scam"><h2><span class="l-no" aria-hidden="true">4</span>Six signs it&#x27;s a scam</h2><p>Real trading firms don&#x27;t sell their best bot to strangers on social media. If it worked that well, they&#x27;d keep it quiet and use it.</p><div class="l-tabwrap"><table class="l-tab two"><thead><tr><th>What they say</th><th>What it means</th></tr></thead><tbody><tr><td data-label="What they say">Guaranteed profit</td><td data-label="What it means">Nobody can promise that</td></tr><tr><td data-label="What they say">90% win rate</td><td data-label="What it means">It may be hiding a few huge losses</td></tr><tr><td data-label="What they say">Send us crypto to start</td><td data-label="What it means">You won&#x27;t get it back</td></tr><tr><td data-label="What they say">Give us your account password</td><td data-label="What it means">They can empty it</td></tr><tr><td data-label="What they say">Only 5 spaces left</td><td data-label="What it means">They&#x27;re rushing you</td></tr><tr><td data-label="What they say">Look at these screenshots</td><td data-label="What it means">Anyone can fake those</td></tr></tbody></table></div></section>
+        <section class="l-sec" id="step-by-step"><h2>Step by step</h2><ol class="l-steps"><li>Learn the setup by hand first.</li><li>Write the rules so clearly a stranger could follow them.</li><li>Test them on old prices, then on months you&#x27;ve never looked at.</li><li>Run it on a practice account for a few weeks.</li><li>Give it a daily loss limit, and check on it every day.</li></ol></section>
+        
+        <div class="l-box warn"><p class="l-h">Watch out</p><p>Buying a bot because of the results in the advert. You&#x27;re looking at the one version that won, not the hundreds that lost.</p></div>
+        <section class="l-sec l-kw" id="key-words"><h2>Key words</h2><p class="l-kw-h">Say what each one means in your head, then tap to check.</p><div class="l-cards"><details class="fc"><summary>Bot</summary><p>A program that places trades by following set rules. Also called an algo or an EA.</p></details><details class="fc"><summary>Overfitting</summary><p>Tuning rules so tightly to old prices that they fail on new ones.</p></details><details class="fc"><summary>API key</summary><p>A password that lets a program use your account. Never give one that can withdraw money.</p></details></div></section>
+        <div class="l-recap"><p class="l-h">Remember</p><ul><li>A bot follows rules. It doesn&#x27;t find them for you.</li><li>A great result on old prices proves very little.</li><li>AI can help you learn. It can&#x27;t predict the price.</li></ul></div>
+        <div class="l-more"><a class="l-try" href="/backtester">Test some rules on real Nasdaq prices →</a><a class="lv-pdf l-pdf" href="/pdf/bxtrades-level-5-stay-safe.pdf" download data-goatcounter-click="pdf-level-5"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download Level 5 as a PDF<small>288 KB · read offline or print</small></a></div>
+    <section class="dr dr-more" data-type="choice" data-ans="0" aria-labelledby="dr-h1">
+      <h2 id="dr-h1">Practice <span class="dr-n">2 of 2</span></h2>
+      <p class="dr-task">Someone offers you a bot with a 95% win rate. What could they be hiding?</p>
+      <p class="dr-how muted">Pick an answer.</p>
+      <div class="dr-os"><button type="button" class="qz-o" data-i="0">That the few losses are enormous</button><button type="button" class="qz-o" data-i="1">That it only trades gold</button><button type="button" class="qz-o" data-i="2">That it&#x27;s too slow</button></div>
+      <p class="dr-f" role="status"></p>
+      <div class="dr-ex" hidden><p>Win £1 ninety-five times and lose £50 five times, and you&#x27;re down £155. The win rate alone tells you almost nothing.</p></div>
+      <div class="dr-hint" hidden>Think about how big each loss is.</div>
+      <button type="button" class="dr-show" hidden>Show me the answer</button>
+    </section>
+    <section class="qz" aria-labelledby="qz-h">
+      <h2 id="qz-h">Quick check</h2>
+      <p class="muted">Get all three right and the lesson is ticked off.</p>
+      <ol class="qz-list"><li class="qz-q" data-c="0"><p class="qz-t">1. What does a trading bot do?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">Follows rules someone wrote</button><button type="button" class="qz-o" data-i="1">Predicts the next price</button><button type="button" class="qz-o" data-i="2">Removes all the risk</button></div><p class="qz-f" role="status"></p></li><li class="qz-q" data-c="2"><p class="qz-t">2. What is overfitting?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">Using too much leverage</button><button type="button" class="qz-o" data-i="1">Trading too many markets</button><button type="button" class="qz-o" data-i="2">Tuning rules too closely to old prices</button></div><p class="qz-f" role="status"></p></li><li class="qz-q" data-c="1"><p class="qz-t">3. What&#x27;s a sensible use of AI for a trader?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">Holding your account password</button><button type="button" class="qz-o" data-i="1">Checking your plan for gaps</button><button type="button" class="qz-o" data-i="2">Telling you when to buy</button></div><p class="qz-f" role="status"></p></li><li class="qz-q" data-c="0"><p class="qz-t">4. A stranger&#x27;s bot needs your account password. What do you do?</p><div class="qz-os"><button type="button" class="qz-o" data-i="0">Walk away</button><button type="button" class="qz-o" data-i="1">Send it, then change it later</button><button type="button" class="qz-o" data-i="2">Ask for a discount</button></div><p class="qz-f" role="status"></p></li></ol>
+      <p class="qz-done" role="status" hidden>✓ Lesson done. Nice one.</p>
+      <button type="button" class="qz-again" hidden>Try again</button>
+    </section>
+    <p class="l-edu"><b>Education only, not financial advice.</b> The examples show how things work. They aren't tips to buy or sell, and most people who trade lose money. <a href="/terms">Read the full terms</a></p>
+    <a class="l-test" href="/learn/test-stay-safe" data-test="stay-safe"><i class="l-test-i"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><circle cx="20" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="17" r="7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.2"/><path d="M15.8 17.2l2.9 2.9 5.6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 26l-3 10 5.2-2.4 3 4.4 2.3-10.8M26.5 26l3 10-5.2-2.4-3 4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></i><span>You've reached the end of Level 5</span><b>Take the Level 5 test ›</b><small>10 questions from this level · get 8 right to pass</small></a><nav class="l-nav" aria-label="Lessons"><a class="l-prev" href="/learn/signals-and-gurus">← <span>Signals, courses and gurus</span></a><a class="l-next btn primary" href="/learn/candlestick-patterns"><span class="l-next-k">Up next · Lesson 40</span><b>Candlestick patterns</b><svg class="lt-g" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><line class="g-dash" x1="2" y1="28" x2="62" y2="28"/><polyline class="g-ln" points="3,35 13,20 20,28 32,7 44,28 51,20 61,35"/></svg><span class="l-next-go" aria-hidden="true">→</span></a></nav>
+    <div class="l-after">
+    <div class="hp" data-hp="trading-bots-and-ai"><b>Was this lesson helpful?</b><div class="hp-btns"><button type="button" data-hp-v="yes" aria-pressed="false">👍 Yes</button><button type="button" data-hp-v="no" aria-pressed="false">👎 Not really</button></div><p class="hp-msg" role="status"></p></div>
+    <section class="ask" aria-labelledby="ask-h">
+      <h2 id="ask-h">Stuck on something?</h2>
+      <p>Ask in <b>❓ questions</b> on my free Discord. No question is too basic. Someone in the server, often me, will help.</p>
+      <div class="ask-go">
+        <a class="btn primary" href="https://discord.com/channels/1565385965348847718/1565393456099229776" target="_blank" rel="noopener" data-ask="Lesson 39: Trading bots and AI" data-goatcounter-click="ask-trading-bots-and-ai">Ask about this lesson ↗</a>
+        <a class="ask-join" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener" data-goatcounter-click="ask-join-trading-bots-and-ai">Not in the server yet? Join free first</a>
+      </div>
+      <p class="ask-tip small">Tip: we copy "<span>Lesson 39: Trading bots and AI</span>" for you, so you can paste it as your post title. Pick the <b>Beginner</b> tag.</p>
+    </section>
+    <div data-nl="lesson"></div>
+    </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-ft">
+    <nav class="ft-dir" aria-label="Site map">
+      <div><h2>Plan a trade</h2><ul>
+        <li><a href="/plan">Trading plan builder</a></li><li><a href="/risk">Risk calculator</a></li><li><a href="/today">Today</a></li><li><a href="/calendar">News calendar</a></li><li><a href="/sessions">Session clock</a></li></ul></div>
+      <div><h2>Practise and review</h2><ul>
+        <li><a href="/replay">Replay simulator</a></li><li><a href="/backtester">Strategy backtester</a></li><li><a href="/bullrun">Bull Run</a></li><li><a href="/playground">Playgrounds</a></li><li><a href="/journal">Trade journal</a></li><li><a href="/templates">Free templates</a></li><li><a href="/backtests">Backtests</a></li></ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="/learn/">Free course</a></li><li><a href="/progress">My progress</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/cheatsheet">Cheat sheets</a></li><li><a href="/videos">Videos</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
+      <div><h2>Prop firms and more</h2><ul>
+        <li><a href="/prop-firms">Prop firm comparison</a></li><li><a href="/tracker">Eval tracker</a></li><li><a href="/prop-calculator">Prop calculator</a></li><li><a href="/simulator">Pass simulator</a></li><li><a href="/#deal">Max prop firm discounts</a></li>
+        <li><a href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener">Discord</a></li><li><a href="https://www.tiktok.com/@bxtrades_" target="_blank" rel="noopener">TikTok</a></li><li><a href="/about">About BX</a></li><li><a href="/vote">Vote on what's next</a></li><li><a href="/media">Media kit</a></li></ul></div>
+    </nav>
+    <div class="ft-foot">
+      <p><strong>Not a broker.</strong> BXTrades is my personal education site. I'm not a broker or investment firm, I never manage anyone's money, and I'll never DM you asking you to invest.</p>
+      <p><strong>Disclaimer:</strong> Everything here is for education and entertainment, not financial advice. I'm not a financial adviser. Results shown are from a paper (simulated) account or backtests. Trading carries a high risk of loss and isn't suitable for everyone. Past performance doesn't guarantee future results.</p>
+      <p>Brand deals or questions: <a href="mailto:bxtrades1@gmail.com">bxtrades1@gmail.com</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+      <p class="mono">© <span id="year">2026</span> BXTrades · <span id="updated"></span></p>
+    </div>
+  </footer>
+
+  <script src="/script.js?v=37"></script>
+  <script src="/learn.js?v=19"></script><script src="/course-fx.js?v=5"></script><script src="/chart-play.js?v=2"></script><script src="/nl.js?v=5" defer></script>
+</body>
+</html>

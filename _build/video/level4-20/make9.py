@@ -8,7 +8,7 @@ def allspecs():
         ns={};exec(open(f).read(),ns);V.update(ns['V'])
     return V
 def cap(t):
-    t=t.replace('M N Q','MNQ').replace('B O S','BOS').replace('GOV UK','GOV.UK').replace('A M D','AMD').replace('S M T','SMT').replace('N Q','NQ')
+    t=t.replace('A I?','AI?').replace('M N Q','MNQ').replace('B O S','BOS').replace('GOV UK','GOV.UK').replace('A M D','AMD').replace('S M T','SMT').replace('N Q','NQ')
     if len(t)<=60:return [t]
     W=t.split();n=int(np.ceil(len(t)/56));best=None
     while best is None:

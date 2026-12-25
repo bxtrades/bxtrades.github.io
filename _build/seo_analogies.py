@@ -21,6 +21,8 @@ A = {
     "lot": "Like buying eggs. You don't buy one egg, you buy a box of six or twelve. A lot is the standard box size for a forex trade.",
     "tick": "Like pennies in a price tag. A shop can't charge you half a penny, and a price can't move by less than one tick.",
     "rollover": "Like swapping to a new carton of milk when the old one's nearly at its date. It's the same milk with a later date on it.",
+    "option": "Like paying £200 to hold a car at £10,000 for a month. If its value jumps you're glad you did. If it drops you walk away, and all you've lost is the £200.",
+    "trading-bot": "Like a washing machine. It does the same job the same way every time, but it can't tell that you've left a red sock in with the whites.",
     "cfd": "Like betting your mate the difference on what a house sells for. Neither of you owns the house. You just settle up on the change in price.",
     "spread-bet": "Like betting £1 for every goal scored above two. The further the score goes your way, the more you win, and the same goes for losing.",
     "oco": "Like booking a table at two restaurants through one app that cancels the second as soon as you sit down at the first.",

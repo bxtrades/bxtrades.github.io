@@ -113,3 +113,22 @@ dict(k='big',t='The real killer',i=[dict(l='100x',s='leverage',at='hundred times
 dict(k='quiz',q='What do you do?',v=[dict(e='roller-coaster',l='Huge wobbles')],o=[('Wider stop, smaller trade','shield','g'),('Tighter stop, bigger trade','bomb','r')],a=0,ans='You still risk the same'),
 dict(k='bottom')],
 b=[('Never closes','it moves while you sleep','never closes'),('Bitcoin leads','small coins fall harder','Bitcoin'),('Leverage','go easy on it','leverage')])
+V['what-are-options']=dict(next='the bigger picture',p=[
+["You can be right about the price, and still lose all your money.","Welcome to options."],
+["You see a car for ten thousand pounds. You pay two hundred to hold it at that price for a month.","If it's suddenly worth eleven thousand, brilliant. If it isn't, you walk away, and you've lost the two hundred."],
+["That's an option. A call is the right to buy at a set price, so it's for going up.","A put is the right to sell at a set price, so it's for going down."],
+["Say the share's at a hundred, and your call costs three hundred dollars. You need it above a hundred and three, just to get your money back.","If it doesn't get there, the most you lose is what you paid."],
+["And here's the catch. Every day, it's worth a bit less, even if the price doesn't move.","It melts like an ice cube, and it melts fastest at the end."],
+["Selling options looks like easy money, because you keep what people pay you.","But if the price runs away, you can lose far more than you made."],
+["Quick test. You bought a call, and nothing's moved for two weeks. What's happened to it?"],
+["It's worth less. Time's been eating it the whole way."],
+["Calls are for up, and puts are for down. If you buy one, you can only lose what you paid. And time is always against you."]],
+s=[dict(k='pics',t='Right, and still broke',i=[dict(e='bullseye',l='You were right',at='right about',c='g',m='v'),dict(e='money-with-wings',l='The money still went',at='lose all',c='r')]),
+dict(k='pics',ar=1,t='Holding a car',i=[dict(e='automobile',l='£10,000',at='ten thousand'),dict(e='handshake',l='£200 to hold it',at='two hundred',c='h'),dict(e='waving-hand',l='Or walk away',at='walk away')]),
+dict(k='pics',cd=1,t='Two kinds',i=[dict(e='chart-increasing',l='Call: the right to buy',at='A call',c='g'),dict(e='chart-decreasing',l='Put: the right to sell',at='A put',c='r')]),
+dict(k='chart',c=1,t='Your profit at the end',r=[('at a hundred',.35),('hundred and three',.65),('what you paid',1)]),
+dict(k='chart',c=2,t='It melts, even if nothing moves'),
+dict(k='pics',cd=1,t='Selling them',i=[dict(e='coin',l='Small wins, often',at='easy money',c='h'),dict(e='bomb',l='Then one huge loss',at='runs away',c='r')]),
+dict(k='quiz',q="What's happened to it?",v=[dict(e='hourglass-not-done',l='Two weeks, no movement')],o=[("It's worth the same",'heavy-equals-sign'),("It's worth less",'ice','g')],a=1,ans='Time has been eating it'),
+dict(k='bottom')],
+b=[('Calls up, puts down','the right to buy or sell','Calls'),('If you buy','you can only lose what you paid','buy one'),('Time','is always against you','time is')])

@@ -1,0 +1,25 @@
+/* Trading plan builder (25 Dec 2026). Loaded after pro.css, which has the ink-style cards. */
+html body main.pl{max-width:1200px}
+.pl-hero .px-art{width:190px}.pl-hero .px-meter{max-width:30rem;height:14px;background:var(--card)}
+.pl-hero .px-big{margin-bottom:.3rem}
+.pl-start{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin-top:.8rem}
+.pl-start button{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:var(--card);border:1.6px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:10px 14px 11px 13px;padding:.8rem .9rem;color:var(--ink);cursor:pointer;font:400 .88rem/1.4 var(--sans)}
+.pl-start button:hover{border-color:var(--ink)}.pl-start b{display:block;font:600 1.05rem/1.3 var(--serif);margin-bottom:.15rem}
+.pl-start button[aria-pressed="true"]{border:2.4px solid var(--ink);padding:.75rem .85rem}
+.pl-split{display:grid;gap:1.6rem;align-items:start}
+@media(min-width:980px){.pl-split{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.pl-live{position:sticky;top:5.2rem;max-height:calc(100vh - 6.2rem);overflow-y:auto}}
+@media(max-width:979px){.pl-live{display:none}}
+.pl-live .pl-sheet{padding:1.2rem 1.3rem;border:1px solid var(--soft-line)}.pl-live .pl-sheet h2{font-size:1.45rem}.pl-live .pl-sheet .pl-nm{display:none}.pl-live .pl-row{grid-template-columns:7.2rem 1fr;padding:.5rem 0;font-size:.92rem}
+.pl-row .no{color:var(--muted);font-style:italic}
+.pl-sec h2{display:flex;align-items:center;gap:.6rem}.pl-sec h2 i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--rule);display:grid;place-items:center;font:700 .8rem var(--sans);color:transparent}
+.pl-sec.ok h2 i{background:var(--green);border-color:var(--green);color:var(--card)}.pl-sec.ok h2 i::before{content:"\2713"}
+.pl-go{display:grid;gap:1.6rem;align-items:start}.pl-go>.pl-main>.px{margin-bottom:1.2rem}.pl-go .px ul{padding-left:1.2rem;margin:.3rem 0 0}
+@media(min-width:980px){.pl-go{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}.pl-go>.px-hero{position:sticky;top:5.4rem}}
+.pl-tick{list-style:none;margin:0;padding:0}.pl-tick li{margin:0;padding:0}.pl-tick li::before{content:none}
+.pl-tick label{display:grid;grid-template-columns:28px 1fr;gap:.9rem;align-items:center;padding:.85rem 1rem;margin-bottom:.55rem;border:1px solid var(--soft-line-strong);border-radius:12px;background:var(--card);cursor:pointer;font-size:1.03rem;font-weight:500}
+.pl-tick input{width:24px;height:24px;margin:0;accent-color:var(--green)}.pl-tick label:has(:checked){background:color-mix(in srgb,var(--green) 12%,var(--card));border-color:color-mix(in srgb,var(--green) 45%,transparent)}
+.pl-cnt{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:1rem 0 0}.pl-cnt>div{background:var(--card);border-radius:10px 14px 11px 13px;padding:.8rem 1rem}.pl-cnt span{display:block;font-size:.88rem;color:var(--body-ink)}.pl-cnt p{display:flex;align-items:center;justify-content:space-between;margin:.3rem 0 0}.pl-cnt b{font:600 1.35rem var(--serif)}
+.pl-cnt button{width:42px;height:42px;border-radius:10px;border:1px solid var(--soft-line-strong);background:var(--paper);color:var(--ink);font:600 1.2rem var(--sans);cursor:pointer}
+@media(max-width:760px){.pl-start{grid-template-columns:1fr 1fr}.pl-hero .px-art{width:130px}.pl-tabs button{flex:1;padding:.6rem .4rem}}
+@media print{.pl-hero{display:none!important}}
+.pl .tst-go:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}

@@ -515,3 +515,10 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 ## Gap lessons (25 Dec 2026)
 - 121 lessons now. New: going-short (Level 4), ways-to-trade and uk-tax-basics (Level 5), how-futures-contracts-work (Level 12). Extra sections: "Make sure your exits are linked" in the-order-ticket, "Clock changes and holidays" in trading-sessions.
 - Check once a year: the UK tax allowance (£3,000 for 2026 to 2027, GOV.UK, each April), the 2027 clock change and US holiday dates in trading-sessions (each December), and the example roll dates in how-futures-contracts-work.
+
+## Tools round 2 (25 Dec 2026)
+- **Pass simulator, prop calculator and plan builder** now use the ink card (`.px-hero` in pro.css) with the answer first, like the risk calculator and tracker.
+- Pass simulator: dial, best risk, "What would help you most?", price per attempt, and journal numbers (only shows with 5+ journal trades). It also says when small risk only looks bad because of the days limit. Accepts `/simulator#firm=topstep&size=50000&risk=200`.
+- Prop calculator: six markets (`MK`), big + micro mix, losing-run table. New visitors start at 10% of the drawdown, not 1% of the balance, because 1% of a 50K is a quarter of a $2,000 drawdown.
+- Plan builder: starters come from the four Level 10 setups, `plan.css` holds its styles, and "Before I trade" saves to `bxt-plan-day-v1` and resets each day.
+- 15 cheat sheets. A new one needs: `SHEETS` + `GROUPS` in cheatsheets.py, a drawing in art.py, then the menu, titles, next links and art map in site-extras.js, search_index.py, sw.js and sitemap.xml.
