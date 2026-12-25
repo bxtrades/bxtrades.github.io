@@ -188,3 +188,4 @@ html body main.course.nbk .stg-c:hover{transform:translateY(-4px)}
 @media(max-width:900px){.stg{gap:.8rem;margin:1.2rem 0 2.4rem}html body main.course.nbk .stg-c{padding:.85rem .9rem}.stg-c b{font-size:1.2rem}.stg-w{font-size:.9rem;margin-bottom:.6rem}.stg-n{font-size:.84rem}
   .nbk .shf-h{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.2rem .8rem}.shf-h>div{flex:1;min-width:0}html body main.course.nbk .shf-h .shf-n{flex-basis:100%;margin:0 0 0 3.7rem}}
 @media(prefers-reduced-motion:reduce){html body main.course.nbk .stg-c,html body main.course.nbk .stg-c:hover{transition:none;transform:none}}
+.rd-link{margin-top:.35rem}

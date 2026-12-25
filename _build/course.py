@@ -273,6 +273,7 @@ hub_main = f'''  <main class="page course nbk" data-total="{TOTAL}" data-ids="{"
         <h1 class="page-title">Trading Made <span class="hl">Simple</span></h1>
         <p class="lead">Never traded before? Start at lesson 1 and go in order. {TOTAL} short lessons, each one building on the last, with charts, a practice drill and a quick quiz.</p>
         <p class="fl-link" id="fl-hub">Know some already? <a href="/learn/find-your-level">Find your level</a> in 3 minutes.</p>
+        <p class="fl-link rd-link">New: <a href="/learn/real-days">Real days</a>. Play five real Nasdaq days, one candle at a time.</p>
         <dl class="c-stats">
           <div><dt>Lessons</dt><dd class="mono">{TOTAL}</dd></div>
           <div><dt>Levels</dt><dd class="mono">{len(C["levels"])}</dd></div>
@@ -348,7 +349,7 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free trading course for complete beginners: {TOTAL} short lessons in order, from what trading is to your first practice trade, risk, strategy and prop firm evals.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/notebook.css?v=6">', scripts='<script src="/learn.js?v=19"></script><script src="/lesson-find.js?v=1"></script><script src="/level-check.js?v=3"></script>' + FX_JS))
+    head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/notebook.css?v=7">', scripts='<script src="/learn.js?v=19"></script><script src="/lesson-find.js?v=1"></script><script src="/level-check.js?v=3"></script>' + FX_JS))
 
 # ---------- lesson search (lesson-find.js): title, idea, headings and key words of every lesson. Raise data-v on #lf when it changes ----------
 FIND = []
@@ -388,7 +389,7 @@ open(os.path.join(ROOT, "learn/find-your-level.html"), "w", encoding="utf-8").wr
     <script type="application/json" id="fl-data">{CHK_DATA}</script>
   </main>''',
     current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), ("Find your level", "/learn/find-your-level")],
-    head_extra='<link rel="stylesheet" href="/notebook.css?v=6">\n  <link rel="stylesheet" href="/pro.css?v=2">',
+    head_extra='<link rel="stylesheet" href="/notebook.css?v=7">\n  <link rel="stylesheet" href="/pro.css?v=2">',
     scripts='<script src="/pro-ink.js?v=1"></script><script src="/level-check.js?v=3"></script>'))
 
 # ---------- lesson pages ----------
@@ -588,7 +589,7 @@ assert not lost, f"Highlights that don't match the lesson text any more: {lost}"
 
 # Remove pages for lessons that no longer exist
 for f in os.listdir(os.path.join(ROOT, "learn")):
-    if f != "find-your-level.html" and f.endswith(".html") and f != "index.html" and not f.startswith("test-") and f[:-5] not in ids:
+    if f not in ("find-your-level.html", "real-days.html") and f.endswith(".html") and f != "index.html" and not f.startswith("test-") and f[:-5] not in ids:
         os.remove(os.path.join(ROOT, "learn", f))
 # ---------- level tests: 10 random questions from the level's lesson quizzes, pass with 8 ----------
 TEST_JS = open(os.path.join(os.path.dirname(__file__), "test.js"), encoding="utf-8").read()

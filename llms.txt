@@ -14,7 +14,8 @@
 
 ## Learn
 - [Trading glossary](https://bxtrades.com/glossary): trading terms explained in plain English
-- [Free cheat sheets](https://bxtrades.com/cheatsheet): fifteen one-page sheets, from the basics to prop firm evals
+- [Free cheat sheets](https://bxtrades.com/cheatsheet): eighteen one-page sheets, from the basics to prop firm evals
+- [Real days](https://bxtrades.com/learn/real-days): play five real Nasdaq days candle by candle, with a question at each hard moment
 - [Videos](https://bxtrades.com/videos): "Trading Made Simple" TikTok series
 - [Backtests](https://bxtrades.com/backtests): annotated backtests, wins and losses
 

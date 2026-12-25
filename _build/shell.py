@@ -2,7 +2,7 @@
 Keeps the head, top bar and footer the same as the rest of the site."""
 import html, json
 
-V = {"style": 42, "extras_css": 56, "extras_js": 90, "script": 37, "pages_css": 36, "site_fx": 5, "site_fx_js": 5, "finish": 6}
+V = {"style": 42, "extras_css": 56, "extras_js": 91, "script": 37, "pages_css": 36, "site_fx": 5, "site_fx_js": 5, "finish": 6}
 
 NAV = [("/", "Home", "nav-home"), ("/learn/", "Free course", ""), ("/cheatsheet", "Cheat sheets", ""),
        ("/bullrun", "Bull Run", ""), ("/calendar", "News", ""), ("/tools", "Tools", ""),
@@ -76,8 +76,7 @@ def page(path, title, desc, main, current="", og="og-home.jpg", crumbs=None, hea
   {ld}
   {head_extra}
   {TOOLKIT if path in TOOL_PAGES else ""}
-  <link rel="stylesheet" href="/finish.css?v={V['finish']}">
-  {'<link rel="stylesheet" href="/desk.css?v=1">' if path in DESK_PAGES else ""}
+  <link rel="stylesheet" href="/finish.css?v={V['finish']}">{chr(10) + '  <link rel="stylesheet" href="/desk.css?v=1">' if path in DESK_PAGES else ""}
 </head>
 <body id="top" class="{body_class}">
   <!-- ===== TOP BAR (same on every page) ===== -->
@@ -116,8 +115,7 @@ def page(path, title, desc, main, current="", og="og-home.jpg", crumbs=None, hea
   </footer>
 
   <script src="/script.js?v={V['script']}"></script>
-  {scripts}
-  {'<script src="/desk.js?v=1"></script>' if path in DESK_PAGES else ""}
+  {scripts}{chr(10) + '  <script src="/desk.js?v=1"></script>' if path in DESK_PAGES else ""}
 </body>
 </html>
 """

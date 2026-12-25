@@ -30,7 +30,7 @@
     "bxt-sim-v1", "bxt-converter-v1", "bxt-bt-v1",
     "bxt-cal",
     "bxt-candle-clash", "daily-direction-v1", "cc-nick", "cc-player-key",
-    "bxt-theme", "bxt-trader-type", "bxt-tests-v1", "bxt-review-v1", "bxt-plan-v1", "bxt-cert-name", "bxt-mastery-v1", "bxt-saved-v1", "bxt-market", "bxt-streak-v1"
+    "bxt-theme", "bxt-trader-type", "bxt-tests-v1", "bxt-review-v1", "bxt-plan-v1", "bxt-cert-name", "bxt-mastery-v1", "bxt-saved-v1", "bxt-market", "bxt-streak-v1", "bxt-realdays-v1"
   ];
   var LABELS = {
     "bxt-journal-v1": "Backtesting journal", "bxt-eval-tracker-v1": "Eval tracker",

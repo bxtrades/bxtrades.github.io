@@ -530,3 +530,8 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - No long scroll: a second question gets a tab, not another box underneath. `#tab-name` in the address opens that tab, and so does a link to anything inside it. Charts redraw on `resize`, which the tabs fire.
 - Journal: Long/Short are candle buttons (green, red), results run red to green, and `journal-live.js` draws the running total beside the form. Plan: one step at a time (`STEPS` in plan.js) with the finished plan beside it.
 - A chosen button is filled with the tool's colour. Yellow stays for the one main action.
+
+## Real days, and list-style cheat sheets (25 Dec 2026)
+- `/learn/real-days` is built by `_build/realdays.py` (days, questions, answers) and played by `real-days.js`. Every number in the text has an `assert` against the candles, so keep adding those when you add a day. It isn't one of the 123 lessons, so `course.py` leaves it alone. Progress: `bxt-realdays-v1`.
+- 18 cheat sheets. Win rate, slang and UK are one table or list, so they carry their own `body` in SHEETS instead of twelve drawn `rows`. **Refresh the UK sheet's tax figures and "checked" date every April.**
+- PDFs need the real fonts: `BX_FONTS` must point at fontsource packages laid out as `<name>/package/files`.
