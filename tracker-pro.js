@@ -2,13 +2,9 @@
 // Loaded before script.js, which draws the chart with the fail line from BXEval.compute().
 (function () {
   // Same numbers as the pass simulator and prop calculator: [target, drawdown, daily limit]. Update all three together.
-  var FIRMS = {
-    topstep: ["Topstep (Trading Combine)", "eod", 0, { 50000: [3000, 2000, 1000], 100000: [6000, 3000, 2000], 150000: [9000, 4500, 3000] }],
-    apex: ["Apex (Intraday)", "intraday", 0, { 25000: [1500, 1000, 0], 50000: [3000, 2000, 0], 100000: [6000, 3000, 0], 150000: [9000, 4000, 0] }],
-    tpt: ["Take Profit Trader (Test)", "eod", 0, { 25000: [1500, 1500, 0], 50000: [3000, 2000, 0], 75000: [4500, 2500, 0], 100000: [6000, 3000, 0], 150000: [9000, 4500, 0] }],
-    mffu: ["My Funded Futures (Rapid)", "eod", 0, { 25000: [1500, 1000, 0], 50000: [3000, 2000, 0], 100000: [6000, 3000, 0], 150000: [9000, 4500, 0] }],
-    tradeify: ["Tradeify (Growth)", "eod", 1, { 25000: [1500, 1000, 600], 50000: [3000, 2000, 1250], 100000: [6000, 3500, 2500], 150000: [9000, 5000, 3750] }]
-  };
+  // The firms' numbers live in /firms.js: [name, drawdown type, soft daily limit, sizes, trailing stops at start]
+  var FIRMS = {};
+  Object.keys(BXFirms.list).forEach(function (k) { var f = BXFirms.list[k]; FIRMS[k] = [f.name, f.dd, f.soft, f.sizes, f.lock]; });
   function byDate(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }
   function localToday() { return new Date().toLocaleDateString("en-CA"); }
 
@@ -61,12 +57,14 @@
     var f = FIRMS[$("acc-firm").value]; if (!f) return;
     var s = +$("acc-size").value, r = f[3][s];
     $("acc-start").value = s; $("acc-target").value = r[0]; $("acc-maxloss").value = r[1]; $("acc-daily").value = r[2] || "";
-    $("acc-dd").value = f[1]; $("acc-soft").checked = !!f[2]; $("acc-lock").checked = true;
+    $("acc-dd").value = f[1]; $("acc-soft").checked = !!f[2]; $("acc-lock").checked = f[4];
   }
   $("acc-firm").addEventListener("change", function () { sizes(); applyFirm(); });
   $("acc-size").addEventListener("change", applyFirm);
   window.BXEval.fill = function (A) {
-    $("acc-firm").value = FIRMS[A.firm] ? A.firm : ""; sizes(A.start);
+    // Accounts saved before 25 Dec 2026 used the same names for plans that are no longer sold
+    var k = A.firm; if ((k === "tradeify" && +A.daily > 0) || (k === "tpt" && (!FIRMS.tpt[3][A.start] || (+A.start === 25000 && +A.maxLoss === 1500)))) k += "old";
+    $("acc-firm").value = FIRMS[k] ? k : ""; sizes(A.start);
     $("acc-dd").value = A.dd || "static"; $("acc-risk").value = A.risk || ""; $("acc-cons").value = A.cons || "";
     $("acc-lock").checked = A.lock !== false; $("acc-soft").checked = !!A.soft;
   };

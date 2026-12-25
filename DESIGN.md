@@ -446,7 +446,7 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 
 ## Deeper tools (23 Dec 2026)
 - Boris wanted the tools to be genuinely useful, not space fillers. Each one answers one question, loudest number first, simple inputs unchanged. Shared styles: `pro.css` (`.px`).
-- **Eval tracker** (`tracker-pro.js`, loaded before script.js): firm presets, static / end-of-day / intraday drawdown, "you can lose this much today", best day limit, day table. `BXEval.compute()` holds the rules. The firm numbers are also in simulator.html and prop-calculator.html: change all three together.
+- **Eval tracker** (`tracker-pro.js`, loaded before script.js): firm presets, static / end-of-day / intraday drawdown, "you can lose this much today", best day limit, day table. `BXEval.compute()` holds the rules. The firm numbers for the tracker, simulator and prop calculator all live in `firms.js` (checked 25 Dec 2026). Bump its `v` when rules change so saved visitors get the new ones, and update `_build/propfirms.py` too. `old: true` keeps a plan that is no longer sold, tracker only.
 - **Journal** (`journal-pro.js`): what's costing you and what's working (groups of 5+), "Leave out" what-if, likely range for the average, spread of results.
 - **Backtester** (`backtester-pro.js`): four trust checks (100+ trades, both halves, 70% of nearby settings, 95% of 2,000 random redraws) and a CSV download. A losing strategy can never pass the nearby settings check.
 - **Risk calculator** (`risk-pro.js`, also on the five market pages): exit plan in parts, costs, losing streaks. Saved in this browser as `bxt-risk-tp-v1`.

@@ -388,7 +388,7 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 
   <section class="tool-notes">
     <p class="small-note">Made by bxtrades. Contract values are from CME. Commissions and slippage are not included.</p>
-    <p class="small-note">Firm rules last checked November 2026. Firms change their rules often, so confirm the numbers on your firm’s dashboard or help centre before you trade.</p>
+    <p class="small-note">Firm rules last checked on each firm’s own site on <span id="rulesDate">25 December 2026</span>. Firms change their rules often, so confirm the numbers on your firm’s dashboard or help centre before you trade.</p>
     <p class="small-note">This is a planning tool, not financial advice.</p>
   </section>
 </div>
@@ -422,9 +422,11 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
     </div>
   </footer>
 
+<script src="/firms.js?v=1"></script>
 <script>
 (function(){
   // Each market: [name, big contract, $ per point, small contract, $ per point, smallest step, word for one point]
+  document.getElementById("rulesDate").textContent = BXFirms.checked;
   var MK = {
     NQ:["Nasdaq","NQ",20,"MNQ",2,.25,"point"], ES:["S&P 500","ES",50,"MES",5,.25,"point"], YM:["Dow","YM",5,"MYM",.5,1,"point"],
     RTY:["Russell","RTY",50,"M2K",5,.1,"point"], GC:["Gold","GC",100,"MGC",10,.1,"dollar"], CL:["Oil","CL",1000,"MCL",100,.01,"dollar"]
@@ -432,28 +434,36 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   var STOPS = {NQ:20, ES:5, YM:50, RTY:5, GC:5, CL:.3};
   var FIRMS = {
     custom:{name:"Custom or other firm", dd:"", note:"Typical starting values. Type in your own firm’s rules.",
-      sizes:{25000:[1500,1500,500,0],50000:[3000,2500,1000,0],100000:[6000,3000,2000,0],150000:[9000,4500,3000,0],300000:[20000,7500,4500,0]}},
-    topstep:{name:"Topstep – Trading Combine", dd:"end-of-day trailing", note:"The daily loss limit depends on your platform and plan, and can be switched off on TopstepX. Check your dashboard.",
-      sizes:{50000:[3000,2000,1000,5],100000:[6000,3000,2000,10],150000:[9000,4500,3000,15]}},
-    apex:{name:"Apex Trader Funding – Intraday", dd:"intraday trailing (moves with every tick)", note:"Rules from Apex’s 4.0 update. No daily loss limit on the Intraday plan. If you’re on the EOD plan, type in its daily loss limit.",
-      sizes:{25000:[1500,1000,0,4],50000:[3000,2000,0,6],100000:[6000,3000,0,8],150000:[9000,4000,0,12]}},
-    tpt:{name:"Take Profit Trader – Test", dd:"end-of-day trailing (intraday once you reach PRO)", note:"No daily loss limit, so the trailing drawdown is the only hard stop.",
-      sizes:{25000:[1500,1500,0,3],50000:[3000,2000,0,6],75000:[4500,2500,0,9],100000:[6000,3000,0,12],150000:[9000,4500,0,15]}},
-    mffu:{name:"My Funded Futures – Rapid", dd:"end-of-day trailing", note:"No daily loss limit. Contract limits differ between plans (Rapid shown), and 25K is the Flex plan.",
-      sizes:{25000:[1500,1000,0,3],50000:[3000,2000,0,5],100000:[6000,3000,0,10],150000:[9000,4500,0,15]}},
-    tradeify:{name:"Tradeify – Growth", dd:"end-of-day trailing", note:"The daily loss limit is a soft breach: trading pauses for the day but the account doesn’t fail.",
-      sizes:{25000:[1500,1000,600,1],50000:[3000,2000,1250,4],100000:[6000,3500,2500,8],150000:[9000,5000,3750,12]}}
+      sizes:{25000:[1500,1500,500,0],50000:[3000,2500,1000,0],100000:[6000,3000,2000,0],150000:[9000,4500,3000,0],300000:[20000,7500,4500,0]}}
   };
+  // The firms' numbers live in /firms.js. This one is futures only, so forex/CFD firms are left out.
+  var DDT = {eod:"end-of-day trailing", intraday:"intraday trailing (moves with every tick)", static:"static (never moves)"};
+  Object.keys(BXFirms.list).forEach(function(k){
+    var f = BXFirms.list[k]; if(f.old || f.fx) return;
+    FIRMS[k] = {name:f.name, dd:DDT[f.dd], note:f.note, sizes:f.sizes};
+  });
   function preset(f, size){ var p = FIRMS[f].sizes[size]; return p ? {target:p[0], dd:p[1], dll:p[2], max:p[3]} : null; }
   var KEY = "bxt-risk-calc-v2";
   var defaults = {firm:"topstep", size:50000, maxMini:5, balance:50000, ddLeft:2000, dll:1000, target:3000,
-    riskMode:"dd", risk:10, stop:20, stopUnit:"pts", rr:2, inst:"NQ"};
+    riskMode:"dd", risk:10, stop:20, stopUnit:"pts", rr:2, inst:"NQ", rules:BXFirms.v};
+  // Firm rules changed since this was saved: load the new ones, unless they're part-way through an account they typed in
+  function fixRules(){
+    if(!FIRMS[s.firm]) s.firm = "custom";
+    if(s.rules === BXFirms.v) return;
+    s.rules = BXFirms.v;
+    if(s.firm === "custom") return;
+    var p = preset(s.firm, s.size);
+    if(s.balance === s.size) applyFirm(s.firm);
+    else if(p) s.maxMini = p.max;
+    else s.firm = "custom";
+  }
   function fixInst(){ Object.keys(MK).forEach(function(k){ if(s.inst === MK[k][3]) s.inst = k; }); if(!MK[s.inst]) s.inst = "NQ"; }
   var s = Object.assign({}, defaults);
   try{
     var saved = localStorage.getItem(KEY);
-    if(saved){ s = Object.assign(s, JSON.parse(saved)); }
+    if(saved){ s = Object.assign(s, {rules:0}, JSON.parse(saved)); }
   }catch(e){}
+  fixRules();
 
   fixInst();
   var h = (location.hash||"").slice(1);
@@ -645,8 +655,7 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
       presets.splice(+b.dataset.del, 1); savePresets(); renderPresets(); return;
     }
     var q = presets[+b.dataset.load]; if(!q) return;
-    s = Object.assign({}, defaults, q.data); fixInst();
-    if(!FIRMS[s.firm]) s.firm = "custom";
+    s = Object.assign({}, defaults, {rules:0}, q.data); fixRules(); fixInst();
     buildSizes(); fillInputs(); update(); msg("Loaded “"+q.name+"”.");
   });
 

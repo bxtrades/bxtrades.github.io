@@ -204,7 +204,7 @@ html body .sm-hero{margin-top:1.4rem}
 <label class="f">Trades per day<div class="inp"><input id="tpd" inputmode="numeric"></div></label>
 <label class="f">Breakeven trades<div class="inp"><input id="be" inputmode="decimal"><span>%</span></div></label>
 <label class="f">Fees + slippage<div class="inp"><span>$</span><input id="cost" inputmode="decimal"><span>/trade</span></div></label>
-<label class="f">Days allowed<div class="inp"><input id="days" inputmode="numeric"><span>days</span></div></label>
+<label class="f">Trading days allowed<div class="inp"><input id="days" inputmode="numeric"><span>days</span></div></label>
 </div>
 <div class="fields sm-fee"><label class="f">Price of one attempt (optional)<div class="inp"><span>$</span><input id="fee" inputmode="decimal" placeholder="e.g. 49"></div></label></div>
 <p class="sm-feeout" id="feeOut" aria-live="polite" hidden></p>
@@ -300,53 +300,34 @@ html body .sm-hero{margin-top:1.4rem}
   </footer>
 
 <script src="script.js?v=37"></script>
+<script src="/firms.js?v=1"></script>
 <script>
 (function () {
-  // ---------- Firm presets (same numbers as the prop firm risk calculator) ----------
+  // ---------- Firm presets: the numbers live in /firms.js ----------
   // sizes: [profit target, max drawdown, daily loss limit (0 = none), phase 2 target (0 = one phase)]
-  function pctSizes(list, t, dd, dll, t2) {
-    var o = {}; list.forEach(function (k) { o[k] = [k * t, k * dd, k * dll, k * (t2 || 0)]; }); return o;
-  }
-  var TS_SIZES = [10000, 25000, 50000, 100000, 200000];
-  var FIRMS = {
-    topstep: { name: "Topstep – Trading Combine", ddType: "eod", softDll: false,
-      note: "End-of-day trailing drawdown. The daily loss limit depends on your platform and plan, and can be switched off on TopstepX.",
-      sizes: { 50000: [3000, 2000, 1000], 100000: [6000, 3000, 2000], 150000: [9000, 4500, 3000] } },
-    apex: { name: "Apex Trader Funding – Intraday", ddType: "intraday", softDll: false,
-      note: "Intraday trailing drawdown that moves with every tick. No daily loss limit on the Intraday plan.",
-      sizes: { 25000: [1500, 1000, 0], 50000: [3000, 2000, 0], 100000: [6000, 3000, 0], 150000: [9000, 4000, 0] } },
-    tpt: { name: "Take Profit Trader – Test", ddType: "eod", softDll: false,
-      note: "End-of-day trailing drawdown. No daily loss limit, so the drawdown is the only hard stop.",
-      sizes: { 25000: [1500, 1500, 0], 50000: [3000, 2000, 0], 75000: [4500, 2500, 0], 100000: [6000, 3000, 0], 150000: [9000, 4500, 0] } },
-    mffu: { name: "My Funded Futures – Rapid", ddType: "eod", softDll: false,
-      note: "End-of-day trailing drawdown. No daily loss limit. 25K is the Flex plan.",
-      sizes: { 25000: [1500, 1000, 0], 50000: [3000, 2000, 0], 100000: [6000, 3000, 0], 150000: [9000, 4500, 0] } },
-    tradeify: { name: "Tradeify – Growth", ddType: "eod", softDll: true,
-      note: "End-of-day trailing drawdown. The daily loss limit is a soft breach: trading pauses for the day but the account doesn't fail.",
-      sizes: { 25000: [1500, 1000, 600], 50000: [3000, 2000, 1250], 100000: [6000, 3500, 2500], 150000: [9000, 5000, 3750] } },
-    ts2: { name: "TradersScale – 2-Step Pro (forex/CFD)", ddType: "static", softDll: false,
-      note: "Forex and CFDs on MT5 or Match-Trader, not futures. Two phases: +8%, then +5%. 5% daily loss limit and a static 10% max loss that never trails. No time limit (set to 120 days here), 4 minimum trading days (not modelled), no consistency rule.",
-      sizes: pctSizes(TS_SIZES, 0.08, 0.10, 0.05, 0.05), days: 120 },
-    ts1: { name: "TradersScale – Speedy 1-Step (forex/CFD)", ddType: "static", softDll: false,
-      note: "Forex and CFDs on MT5 or Match-Trader, not futures. One +10% target, 4% daily loss limit, 8% max loss. No time limit (set to 120 days here). Its 40% consistency rule isn't modelled.",
-      sizes: pctSizes(TS_SIZES, 0.10, 0.08, 0.04, 0), days: 120 },
-    custom: { name: "Custom or other firm", ddType: "eod", softDll: false,
-      note: "Typical starting values. Type in your own firm's rules.",
-      sizes: { 25000: [1500, 1500, 500], 50000: [3000, 2500, 1000], 100000: [6000, 3000, 2000], 150000: [9000, 4500, 3000] } }
-  };
+  var FIRMS = {};
+  Object.keys(BXFirms.list).forEach(function (k) {
+    var f = BXFirms.list[k], z = {}; if (f.old) return;
+    Object.keys(f.sizes).forEach(function (n) { var r = f.sizes[n]; z[n] = [r[0], r[1], r[2], r[4] || 0]; });
+    FIRMS[k] = { name: f.name, ddType: f.dd, lock: f.lock, softDll: f.soft, days: f.days, note: f.note, sizes: z };
+  });
+  FIRMS.custom = { name: "Custom or other firm", ddType: "eod", lock: true, softDll: false,
+    note: "Typical starting values. Type in your own firm's rules.",
+    sizes: { 25000: [1500, 1500, 500], 50000: [3000, 2500, 1000], 100000: [6000, 3000, 2000], 150000: [9000, 4500, 3000] } };
 
   var KEY = "bxt-sim-v1";
-  var defaults = { firm: "topstep", size: 50000, target: 3000, dd: 2000, dll: 1000, target2: 0, ddType: "eod", softDll: false, lock: true,
-    win: 45, rr: 2, risk: 250, tpd: 2, be: 0, cost: 10, days: 30, fee: 0 };
+  var defaults = { firm: "topstep", size: 50000, target: 3000, dd: 2000, dll: 1000, target2: 0, ddType: "eod", softDll: true, lock: true,
+    win: 45, rr: 2, risk: 250, tpd: 2, be: 0, cost: 10, days: 120, fee: 0, rules: BXFirms.v };
   var s = Object.assign({}, defaults);
-  try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) s = Object.assign(s, saved); } catch (e) {}
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) s = Object.assign(s, { rules: 0 }, saved); } catch (e) {}
   if (!FIRMS[s.firm]) s.firm = "topstep";
+  // The firm rules have changed since this visitor last saved: load the new ones, keep how they trade
+  if (s.rules !== BXFirms.v) { s.rules = BXFirms.v; if (s.firm !== "custom") applyFirm(s.firm); }
 
   // The prop calculator can send its firm, size and risk across: /simulator#firm=apex&size=50000&risk=200
   var hs = {}; location.hash.slice(1).split("&").forEach(function (x) { var y = x.split("="); hs[y[0]] = y[1]; });
   if (FIRMS[hs.firm] && FIRMS[hs.firm].sizes[hs.size]) {
-    var hf = FIRMS[hs.firm], hp = hf.sizes[hs.size];
-    s.firm = hs.firm; s.size = +hs.size; s.target = hp[0]; s.dd = hp[1]; s.dll = hp[2]; s.target2 = hp[3] || 0; s.ddType = hf.ddType; s.softDll = hf.softDll; s.lock = true; if (hf.days) s.days = hf.days;
+    s.size = +hs.size; applyFirm(hs.firm);
   }
   if (+hs.risk > 0) s.risk = +hs.risk;
 
@@ -420,7 +401,7 @@ html body .sm-hero{margin-top:1.4rem}
   }
   function applyFirm(k) {
     s.firm = k; var f = FIRMS[k];
-    s.ddType = f.ddType; s.softDll = f.softDll; s.lock = true; if (f.days) s.days = f.days;
+    s.ddType = f.ddType; s.softDll = f.softDll; s.lock = f.lock; if (f.days) s.days = f.days;
     applySize(f.sizes[s.size] ? s.size : (f.sizes[50000] ? 50000 : +Object.keys(f.sizes)[0]));
   }
   var FIELDS = ["target", "target2", "dd", "dll", "win", "rr", "risk", "tpd", "be", "cost", "days", "fee"];
@@ -428,7 +409,7 @@ html body .sm-hero{margin-top:1.4rem}
     firmEl.value = s.firm;
     FIELDS.forEach(function (id) { $(id).value = id === "fee" ? (s.fee || "") : s[id]; });
     $("ddType").value = s.ddType; $("softDll").checked = s.softDll; $("lock").checked = s.lock;
-    $("firmNote").textContent = FIRMS[s.firm].note + " Check the firm's current rules before you pay.";
+    $("firmNote").textContent = FIRMS[s.firm].note + (s.firm === "custom" ? "" : " Rules checked " + BXFirms.checked + ".") + (FIRMS[s.firm].days === 120 ? " We use 120 trading days to stand in for no time limit." : "") + " Check the firm's current rules before you pay.";
     Array.prototype.forEach.call(sizesEl.querySelectorAll("button"), function (b) {
       var p = FIRMS[s.firm].sizes[b.dataset.v];
       var match = +b.dataset.v === s.size && p && p[0] === s.target && p[1] === s.dd && p[2] === s.dll && (p[3] || 0) === s.target2;

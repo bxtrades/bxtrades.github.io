@@ -1,6 +1,7 @@
 """Build /prop-firms: the big futures prop firms' 50K evaluations, side by side.
 
 Every figure comes from the firm's own website or help centre (links in SOURCES).
+The calculators read firms.js, so update that too.
 Rules and prices change often: re-check each row and update CHECKED when you do.
     python3 _build/propfirms.py
 """
@@ -10,8 +11,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shell import page  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CHECKED = "21 December 2026"
-CHECKED_ISO = "2026-12-21"
+CHECKED = "25 December 2026"
+CHECKED_ISO = "2026-12-25"
 esc = html.escape
 
 # One row per firm: its main 50K evaluation. price = list price before any discount code.
@@ -21,17 +22,17 @@ FIRMS = [
     dict(id="topstep", name="Topstep", plan="Trading Combine 50K", price=49, monthly=True, act=149,
          act_note="or $95/mo with no activation fee", target=3000, mll=2000, dd="eod", fdd="eod",
          dll="Optional $1,000", dll_k=1, cons="55%", cons_n=55, days=2, split="90%", split_n=90,
-         note="Oldest of the six (since 2012). Monthly billing until you pass.",
+         note="Oldest of the six (since 2012). Monthly billing until you pass. The daily loss limit is your choice at checkout, and hitting it only pauses your day.",
          url="https://www.topstep.com/"),
     dict(id="apex", name="Apex Trader Funding", plan="50K EOD Trail", price=599, monthly=False, act=149,
          act_note="no-activation-fee version also sold", target=3000, mll=2000, dd="eod", fdd="eod",
          dll="$1,000", dll_k=2, cons="None", cons_n=100, days=1, split="100%", split_n=100,
-         note="Eval lasts 30 days, no resets. Max 6 payouts per funded account. Codes often take 80 to 90% off.",
+         note="Eval lasts 30 days, no resets. Hitting the daily loss limit pauses your day, it doesn't fail you. Max 6 payouts per funded account. Codes often take 80 to 90% off.",
          url="https://apextraderfunding.com/"),
-    dict(id="lucid", name="Lucid Trading", plan="LucidFlex 50K", price=130, monthly=False, act=0,
+    dict(id="lucid", name="Lucid Trading", plan="LucidFlex 50K", price=128, monthly=False, act=0,
          act_note="", target=3000, mll=2000, dd="eod", fdd="eod",
          dll="Optional", dll_k=1, cons="40%", cons_n=40, days=3, split="90%", split_n=90,
-         note="50% best-day add-on at checkout lets you pass in 2 days. No consistency rule once funded.",
+         note="A 50% best-day option at checkout lets you pass in 2 days. No consistency rule once funded.",
          url="https://lucidtrading.com/"),
     dict(id="tradeify", name="Tradeify", plan="Select 50K", price=174, monthly=False, act=0,
          act_note="", target=3000, mll=2000, dd="eod", fdd="eod",
@@ -41,12 +42,12 @@ FIRMS = [
     dict(id="tpt", name="Take Profit Trader", plan="Classic 50K Test", price=170, monthly=True, act=130,
          act_note="", target=3000, mll=2000, dd="eod", fdd="intraday",
          dll="None", dll_k=0, cons="50%", cons_n=50, days=3, split="80% (90% live)", split_n=80,
-         note="Drawdown switches to intraday once funded. Their EOD plan keeps it end-of-day for a higher price.",
+         note="Drawdown switches to intraday once funded. Their EOD plan keeps it end-of-day for a higher price. Since 23 November it only comes in 25K, 50K and 150K.",
          url="https://takeprofittrader.com/"),
     dict(id="mffu", name="My Funded Futures", plan="Rapid 50K", price=209, monthly=False, act=0,
          act_note="", target=3000, mll=2000, dd="eod", fdd="intraday",
          dll="None", dll_k=0, cons="50%", cons_n=50, days=2, split="90%", split_n=90,
-         note="Daily payouts. Drawdown switches to intraday once funded (their Rapid EOD plan keeps it end-of-day).",
+         note="Daily payouts. Drawdown switches to intraday once funded (their Rapid EOD plan keeps it end-of-day). A 50K bought since 8 December allows 4 minis, not 5.",
          url="https://myfundedfutures.com/"),
 ]
 for f in FIRMS:
@@ -61,7 +62,7 @@ SOURCES = [
     ("Lucid: LucidFlex funded account", "https://support.lucidtrading.com/en/articles/12945795-lucidflex-funded-account"),
     ("Tradeify: Select evaluation", "https://help.tradeify.co/en/articles/12853921-select-evaluation-accounts"),
     ("Tradeify: pricing reference", "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference"),
-    ("Take Profit Trader: plans", "https://takeprofittrader.com/blog/plans"),
+    ("Take Profit Trader: Classic plan", "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438124957-Classic-Plan-Overview-Specifications"),
     ("Take Profit Trader: Classic vs EOD vs Intraday", "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40739474201501"),
     ("My Funded Futures: Rapid 50K", "https://help.myfundedfutures.com/en/articles/13134709-rapid-plan-50k-a-comprehensive-look"),
     ("My Funded Futures: Rapid plan", "https://myfundedfutures.com/plans/rapid"),
