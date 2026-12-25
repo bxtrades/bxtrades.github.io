@@ -597,6 +597,42 @@ async def pdfs():
             print(name, os.path.getsize(path) // 1024, "KB")
         await b.close()
 
+# ---------- The pack: every sheet in one PDF, with a cover you can click ----------
+PACK = "bxtrades-cheat-sheet-pack"
+async def pack():
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.annotations import Link
+    from pypdf.generic import Fit
+    names = {"basics": ("bxtrades-the-basics", "The basics")}; names.update({k: (x["file"], x["title"]) for k, x in SHEETS.items()})
+    order = [k for g in GROUPS for k in g[3]]; no = {k: i + 2 for i, k in enumerate(order)}   # the cover is page 1
+    tint = ["#dfece3", "#e1ebf4", "#f5e6d3", "#f3dfdb"]
+    cols = "".join(f'<div style="background:{c}"><h2>{t}</h2><ul>' + "".join(f'<li data-k="{k}"><span>{names[k][1]}</span><b>{no[k]}</b></li>' for k in ks) + "</ul></div>" for (_, t, _d, ks), c in zip(GROUPS, tint))
+    h = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>BXTrades cheat sheet pack</title><style>{font_css()}
+*{{box-sizing:border-box}}html,body{{margin:0}}body{{width:297mm;height:209.5mm;padding:15mm 16mm 12mm;background:#f3efe6;color:#1d1c1a;font:400 11pt/1.45 'IBM Plex Sans',sans-serif;display:flex;flex-direction:column;-webkit-print-color-adjust:exact}}
+.b{{display:flex;align-items:center;gap:3mm;font:700 15pt 'Source Serif 4',serif}}.b img{{width:12mm;height:12mm;border-radius:50%}}
+h1{{font:700 45pt/1.03 'Source Serif 4',serif;letter-spacing:-.02em;margin:9mm 0 4mm}}h1 span{{background:linear-gradient(transparent 60%,#f6d64a 60%,#f6d64a 92%,transparent 92%)}}
+.l{{font-size:13.5pt;color:#3b3832;margin:0 0 9mm;max-width:190mm}}.g{{display:grid;grid-template-columns:repeat(4,1fr);gap:4.5mm;flex:1}}.g>div{{border:1.6px solid #1d1c1a;border-radius:4mm 5.5mm 4.5mm 6mm;padding:5mm 5.5mm}}
+h2{{font:700 14pt 'Source Serif 4',serif;margin:0 0 2.5mm}}ul{{list-style:none;margin:0;padding:0}}li{{display:flex;justify-content:space-between;gap:3mm;padding:1.75mm 0;border-bottom:1px solid rgba(29,28,26,.16);font-size:11.2pt}}li:last-child{{border:0}}li b{{font-weight:600}}
+.f{{display:flex;justify-content:space-between;margin:6mm 0 0;font-size:9.5pt;color:#3b3832}}</style></head><body><div class="b"><img src="{LOGO}" alt="">BXTrades</div>
+<h1>The <span>cheat sheet</span> pack</h1><p class="l">{len(order)} one-page trading sheets in plain English. Tap a name to jump to it, or print the ones you use and keep them by your screen.</p>
+<div class="g">{cols}</div><p class="f"><span>Education only, not financial advice. Trading is risky and most people lose money.</span><span>The free course: bxtrades.com/learn</span></p></body></html>'''
+    cov = "/tmp/pack-cover.pdf"
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path=os.environ.get("BX_CHROME")); pg = await b.new_page(viewport=dict(width=1123, height=794))
+        await pg.set_content(h, wait_until="load"); await pg.evaluate("document.fonts.ready")
+        spots = await pg.evaluate("[...document.querySelectorAll('li')].map(e=>{const r=e.getBoundingClientRect();return [e.dataset.k,r.left,r.top,r.right,r.bottom]})")
+        await pg.pdf(path=cov, format="A4", landscape=True, print_background=True); await b.close()
+    w = PdfWriter(); w.append(cov, import_outline=False); assert len(w.pages) == 1
+    for k in order:
+        r = PdfReader(os.path.join(OUT, names[k][0] + ".pdf")); assert len(r.pages) == 1, k
+        w.append(r, import_outline=False); w.add_outline_item(names[k][1], len(w.pages) - 1)
+    H = float(w.pages[0].mediabox.height)
+    for k, x1, y1, x2, y2 in spots:
+        w.add_annotation(0, Link(rect=(x1 * .75, H - y2 * .75, x2 * .75, H - y1 * .75), target_page_index=no[k] - 1, fit=Fit.fit(), border=[0, 0, 0]))
+    w.add_metadata({"/Title": "BXTrades cheat sheet pack", "/Author": "BXTrades"}); w.compress_identical_objects()
+    w.write(os.path.join(OUT, PACK + ".pdf")); print(PACK, len(w.pages), "pages,", kb(PACK))
+
+
 # ---------- Web pages ----------
 def kb(f): return f"{round(os.path.getsize(os.path.join(OUT, f + '.pdf')) / 1024)} KB"
 def dl(f, cls="btn primary", t="Download PDF"): return f'<a class="{cls}" href="/cheatsheets/{f}.pdf" download data-goatcounter-click="sheet-{f[9:]}">{t}</a>'
@@ -611,7 +647,7 @@ def web():
     p = os.path.join(ROOT, "cheatsheet.html"); s = open(p, encoding="utf-8").read()
     one = {"basics": ("bxtrades-the-basics", "#basics", "The basics", "New to this? Start here. Candles, trends, risk and more on one page.")}
     one.update({k: (x["file"], x["path"], x["title"], x["card"]) for k, x in SHEETS.items()})
-    cards = "".join(f'<section class="cs-grp" aria-labelledby="g-{g}"><div class="cs-gh"><h2 id="g-{g}">{t}</h2><p>{d}</p></div><div class="cs-cards">' + "".join(card(0, *one[k], "Read it here") for k in ks) + "</div></section>" for g, t, d, ks in GROUPS)
+    cards = "".join(f'<section class="cs-grp" aria-labelledby="g-{g}"><div class="cs-gh"><h2 id="g-{g}">{t}</h2><p>{d}</p></div><div class="cs-cards">' + "".join(card(0, *one[k], "Read it here") for k in ks) + "</div></section>" + ('<div data-nl="sheets"></div>' if g == "beginner" else "") for g, t, d, ks in GROUPS)
     s, n = re.subn(r'(<!--sheets-->).*?(<!--/sheets-->)', lambda m: m[1] + cards + m[2], s, flags=re.S); assert n == 1
     open(p, "w", encoding="utf-8").write(s)
     for k, x in SHEETS.items():
@@ -626,12 +662,13 @@ def web():
     <ol class="ps-chk">{ck}</ol>
     <div class="{"tb" if x.get("body") else f"ps-grid ps-{k}"}">{x.get("body") or cells(x["rows"], x.get("lab", LAB))}</div>
     <p class="ps-honest"><strong>{x.get("honest", HONEST)}</strong> To learn them properly, with practice charts, take the free lesson{"s" if len(x["lessons"]) > 1 else ""}: {ls}.</p>
+    <div data-nl="sheet-{k}"></div>
     <p class="small muted">Education only, not financial advice. Trading is risky and most people who try it lose money.</p>
   </main>'''
-        h = page(x["path"], x["h1"] + ", free PDF | BXTrades", x["seo"], main, current="/cheatsheet", crumbs=[("Home", "/"), ("Cheat sheets", "/cheatsheet"), (x["title"], x["path"])], head_extra='<link rel="stylesheet" href="/cheatsheets.css?v=5">')
+        h = page(x["path"], x["h1"] + ", free PDF | BXTrades", x["seo"], main, current="/cheatsheet", crumbs=[("Home", "/"), ("Cheat sheets", "/cheatsheet"), (x["title"], x["path"])], head_extra='<link rel="stylesheet" href="/cheatsheets.css?v=5">', scripts='<script src="/nl.js?v=6" defer></script>')
         open(os.path.join(ROOT, x["path"].strip("/") + ".html"), "w", encoding="utf-8").write(h)
     print("cards and pages written")
 
 
 if __name__ == "__main__":
-    asyncio.run(pdfs()); web()
+    asyncio.run(pdfs()); asyncio.run(pack()); web()

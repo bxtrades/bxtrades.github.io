@@ -535,3 +535,7 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - `/learn/real-days` is built by `_build/realdays.py` (days, questions, answers) and played by `real-days.js`. Every number in the text has an `assert` against the candles, so keep adding those when you add a day. It isn't one of the 123 lessons, so `course.py` leaves it alone. Progress: `bxt-realdays-v1`.
 - 18 cheat sheets. Win rate, slang and UK are one table or list, so they carry their own `body` in SHEETS instead of twelve drawn `rows`. **Refresh the UK sheet's tax figures and "checked" date every April.**
 - PDFs need the real fonts: `BX_FONTS` must point at fontsource packages laid out as `<name>/package/files`.
+
+## Cheat sheet pack (25 Dec 2026)
+- `pack()` in `_build/cheatsheets.py` joins all the sheets into `cheatsheets/bxtrades-cheat-sheet-pack.pdf` with a clickable cover. Every sheet stays free on its own; the pack is the thank-you for joining the Sunday email. After changing or adding a sheet, rebuild it, raise `PACK ?v=` and `N` in `nl.js`.
+- `data-nl="sheets"` or `data-nl="sheet-..."` shows the pack version of the sign-up box. Anywhere else it's the normal one with the pack mentioned. The download appears as soon as the sign-up is saved, and stays for people already on the list.
