@@ -42,7 +42,7 @@
   }
   function answer(i) {
     var s = day.stops[at], ok = i === s.best; picks[at] = i;
-    side("<h2>" + esc(s.q) + '</h2><div class="rd-a done">' + s.a.map(function (a, k) { return '<p class="' + (k === s.best ? "best" : k === i ? "you" : "") + '">' + esc(a) + "</p>"; }).join("") + '</div><div class="rd-w" role="status"><b>' + (ok ? "That's what I'd do too" : "I'd do it differently") + "</b><p>" + esc(s.why) + '</p></div><button type="button" class="rd-go">See what happened</button>');
+    side("<h2>" + esc(s.q) + '</h2><div class="rd-a done">' + s.a.map(function (a, k) { return '<p class="' + (k === s.best ? "best" : k === i ? "you" : "") + '">' + esc(a) + "</p>"; }).join("") + '</div><div class="rd-w" role="status"><b>' + (ok ? "That's how I see it too" : "I see it differently") + "</b><p>" + esc(s.why) + '</p></div><button type="button" class="rd-go">See what happened</button>');
     var g = root.querySelector(".rd-go"); g.focus({ preventScroll: true });
     if (innerWidth < 900) root.querySelector(".rd-w").scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
     g.addEventListener("click", function () { at++; if (innerWidth < 900) root.querySelector(".rd-ch").scrollIntoView({ block: "start" }); play(at < day.stops.length ? idx(day.stops[at].at) + 1 : 96, at < day.stops.length ? ask : end); });

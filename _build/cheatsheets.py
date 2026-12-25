@@ -470,7 +470,7 @@ def _win():
         for r in rs:
             n = w * r - (100 - w); k = min(5, int(abs(n) // 15) + 1)
             tds += f'<td class="{"z" if n == 0 else ("w" if n > 0 else "l") + str(k)}">{"0" if n == 0 else f"{n:+g}".replace("-", "\u2212")}R</td>'
-        o.append(f"<tr><th>{w} in 100</th>{tds}</tr>")
+        o.append(f"<tr><th>{w}<span> in 100</span></th>{tds}</tr>")
     side = "".join(f"<div><h2>{h}</h2><p>{t}</p></div>" for h, t in (
         ("How to read it", "Find how often you win on the left. Go across to how big your winners are. The number is what you'd make or lose over <b>100 trades</b>, if every loss is 1R."),
         ("Turn R into money", "1R is what you risk on one trade. If that's \u00a310, then +20R is \u00a3200 and \u221220R is a \u00a3200 loss."),
