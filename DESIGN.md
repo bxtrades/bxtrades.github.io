@@ -522,3 +522,11 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - Prop calculator: six markets (`MK`), big + micro mix, losing-run table. New visitors start at 10% of the drawdown, not 1% of the balance, because 1% of a 50K is a quarter of a $2,000 drawdown.
 - Plan builder: starters come from the four Level 10 setups, `plan.css` holds its styles, and "Before I trade" saves to `bxt-plan-day-v1` and resets each day.
 - 15 cheat sheets. A new one needs: `SHEETS` + `GROUPS` in cheatsheets.py, a drawing in art.py, then the menu, titles, next links and art map in site-extras.js, search_index.py, sw.js and sitemap.xml.
+
+## The tool desk (25 Dec 2026): read this for anything about how tools look
+- Boris found the tools "very plain and just one big white box". Every tool now has its own colour and a desk layout. It replaces the older "calculators stay calm" notes above.
+- `desk.js` (last script on the page) moves what each tool has already built into a **colour band with binder tabs**, **controls on a tinted panel** and **answers on ink-outlined cards**. Colours, tabs and what goes where are in `T` at the top. `desk.css` (last stylesheet) holds the look; `--dk` is the tool's colour.
+- Colours: journal green, risk (and the five market calculators) amber, tracker teal, plan rose, simulator blue, prop calculator brick, backtester olive, session clock navy, replay slate.
+- No long scroll: a second question gets a tab, not another box underneath. `#tab-name` in the address opens that tab, and so does a link to anything inside it. Charts redraw on `resize`, which the tabs fire.
+- Journal: Long/Short are candle buttons (green, red), results run red to green, and `journal-live.js` draws the running total beside the form. Plan: one step at a time (`STEPS` in plan.js) with the finished plan beside it.
+- A chosen button is filled with the tool's colour. Yellow stays for the one main action.

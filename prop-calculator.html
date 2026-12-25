@@ -221,6 +221,7 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   @media(min-width:880px){html body main.grid:has(.pc-more){grid-template-areas:"res res" "basic more";grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;align-items:start}}
   @media(max-width:760px){.pc-tank{width:150px}.pc-hero .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem}.pc-hero .seg button{padding:.4rem .2rem;white-space:nowrap}}
   </style>
+<link rel="stylesheet" href="/desk.css?v=1">
 </head>
 <body>
 <div class="topbar">
@@ -743,5 +744,6 @@ tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   new MutationObserver(place).observe(pr, { childList: true }); place();
 })();
 </script>
+<script src="/desk.js?v=1"></script>
 </body>
 </html>

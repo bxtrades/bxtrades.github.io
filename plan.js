@@ -36,7 +36,9 @@
       return '<button type="button" aria-pressed="' + on + '" data-v="' + esc(v) + '">' + esc(v) + "</button>";
     }).join("") + "</div>";
   }
-  var view = "edit";
+  var view = "edit", step = 0;
+  // One question at a time: the steps down the side, and what each one is ticked off by (null = always has an answer)
+  var STEPS = [["Markets", "markets"], ["Sessions", "sessions"], ["Timeframes", null], ["Your setup", "setup"], ["Checklist", "rules"], ["Risk", "risk"], ["Managing it", null], ["Staying out", "no"], ["Review", null]];
   var K2 = "bxt-plan-day-v1", DAY = new Date().toLocaleDateString("en-CA"), T = null;
   try { T = JSON.parse(localStorage.getItem(K2)); } catch (e) {}
   if (!T || T.d !== DAY) T = { d: DAY, on: [], trades: 0, streak: 0 };
@@ -59,7 +61,7 @@
   function paint() {
     var h = document.getElementById("pl-hero"); if (h) h.innerHTML = hero();
     var l = document.getElementById("pl-live"); if (l) l.innerHTML = paper(false);
-    var d = parts(); root.querySelectorAll(".pl-sec[data-p]").forEach(function (x) { x.classList.toggle("ok", !!d[x.dataset.p]); });
+    var d = parts(); root.querySelectorAll("[data-p]").forEach(function (x) { x.classList.toggle("ok", !!d[x.dataset.p]); });
   }
 
   // Before I trade: today's checklist, and a clear yes or no
@@ -81,36 +83,41 @@
   function tab(v, t) { return '<button type="button" role="tab" aria-selected="' + (view === v) + '" data-view="' + v + '">' + t + "</button>"; }
   function render() {
     root.innerHTML = '<div class="pl-tabs" role="tablist">' + tab("edit", "Build it") + tab("plan", "My plan") + tab("go", "Before I trade") + "</div>" +
-      (view === "edit" ? '<section class="px px-hero pl-hero" id="pl-hero" style="--c:#d9a62a" aria-live="polite"></section>' + starters() + '<div class="pl-split">' + form() + '<aside class="pl-live" id="pl-live" aria-label="Your plan so far"></aside></div>' : view === "go" ? before() : sheet());
+      (view === "edit" ? '<div class="pl-split">' + form() + '<aside class="pl-live" id="pl-live" aria-label="Your plan so far"></aside></div>' : view === "go" ? before() : sheet());
     if (view === "edit") paint();
   }
   function starters() {
-    return '<section class="pl-sec"><h2>Not sure where to start?</h2><p>Pick a setup from Level 10 of the course and it fills in the setup and checklist. Change anything you like.</p><div class="pl-start">' + START.map(function (x) {
+    return '<section class="pl-sec"><h2>Stuck? Start from one of these</h2><p>Pick a setup from Level 10 of the course and it fills in the setup and checklist. Change anything you like.</p><div class="pl-start">' + START.map(function (x) {
       return '<button type="button" data-start="' + x[0] + '" aria-pressed="' + (P.setup === x[3]) + '"><b>' + x[1] + "</b>" + x[2] + "</button>"; }).join("") + "</div></section>";
   }
 
   function form() {
-    return '<div class="pl-form">' +
-      sec("markets|What do you trade?", "Pick the markets you'll stick to. Fewer is better.", chips("markets", MARKETS, P.markets, true)) +
-      sec("sessions|When do you trade?", "Pick the sessions you can actually be at the screen for.", chips("sessions", SESSIONS, P.sessions, true)) +
+    var S = [
+      sec("markets|What do you trade?", "Pick the markets you'll stick to. Fewer is better.", chips("markets", MARKETS, P.markets, true)),
+      sec("sessions|When do you trade?", "Pick the sessions you can actually be at the screen for.", chips("sessions", SESSIONS, P.sessions, true)),
       sec("Which timeframes?", "One for direction, one for timing. See the top-down analysis lesson.",
-        '<div class="pl-two"><label>Direction (bias)' + sel("bias", BIAS) + '</label><label>Entry' + sel("entry", ENTRY) + "</label></div>") +
+        '<div class="pl-two"><label>Direction (bias)' + sel("bias", BIAS) + '</label><label>Entry' + sel("entry", ENTRY) + "</label></div>"),
       sec("setup|Your setup", "Describe it in a sentence or two, like you'd explain it to a mate.",
-        '<textarea data-f="setup" rows="3" aria-label="Your setup" placeholder="e.g. In an uptrend, wait for price to pull back to a marked level, then buy the first break of structure up on the 5-minute.">' + esc(P.setup) + "</textarea>") +
+        '<textarea data-f="setup" rows="3" aria-label="Your setup" placeholder="e.g. In an uptrend, wait for price to pull back to a marked level, then buy the first break of structure up on the 5-minute.">' + esc(P.setup) + "</textarea>"),
       sec("rules|Entry checklist", "Every box must be ticked before you enter. These can become your journal checklist.",
         '<div class="pl-rules">' + P.rules.map(function (r, i) { return '<input type="text" aria-label="Rule ' + (i + 1) + '" data-rule="' + i + '" value="' + esc(r) + '" placeholder="Rule ' + (i + 1) + '">'; }).join("") +
-        (P.rules.length < 8 ? '<button type="button" class="pl-add" data-act="addrule">+ Add a rule</button>' : "") + "</div>") +
+        (P.rules.length < 8 ? '<button type="button" class="pl-add" data-act="addrule">+ Add a rule</button>' : "") + "</div>"),
       sec("risk|Risk", "These numbers keep you in the game. Most traders risk 1% or less.",
         '<div class="pl-nums">' + num("risk", "Risk per trade", "%", 0.1, 5, 0.1) + num("maxTrades", "Max trades a day", "", 1, 20, 1) +
         num("dailyLoss", "Daily loss limit", "%", 0.5, 10, 0.5) + num("streakStop", "Stop after losses in a row", "", 1, 10, 1) + "</div>" +
-        '<p class="pl-hint">At ' + P.risk + "% a trade, " + P.streakStop + " losses in a row costs about " + (Math.round(P.risk * P.streakStop * 10) / 10) + '% of your account. <a href="/risk">Size each trade ›</a></p>') +
+        '<p class="pl-hint">At ' + P.risk + "% a trade, " + P.streakStop + " losses in a row costs about " + (Math.round(P.risk * P.streakStop * 10) / 10) + '% of your account. <a href="/risk">Size each trade ›</a></p>'),
       sec("Managing the trade", "Decide now, so you're not deciding with money on the line.",
-        '<div class="pl-radio" data-f="manage">' + MANAGE.map(function (m) { return '<button type="button" aria-pressed="' + (P.manage === m[0]) + '" data-v="' + m[0] + '">' + esc(m[1]) + "</button>"; }).join("") + "</div>") +
+        '<div class="pl-radio" data-f="manage">' + MANAGE.map(function (m) { return '<button type="button" aria-pressed="' + (P.manage === m[0]) + '" data-v="' + m[0] + '">' + esc(m[1]) + "</button>"; }).join("") + "</div>"),
       sec("no|When I don't trade", "Tick the ones you'll follow, and add your own.",
         '<div class="pl-checks">' + NO.map(function (n) { return '<label><input type="checkbox" data-no="' + esc(n) + '"' + (P.no.indexOf(n) > -1 ? " checked" : "") + "> " + esc(n) + "</label>"; }).join("") +
-        '<input type="text" aria-label="Any other rule" data-f="extra" value="' + esc(P.extra) + '" placeholder="Anything else? e.g. No trading on Fridays"></div>') +
-      sec("Review", "When will you look back over your week in the journal?", sel("review", ["Friday", "Saturday", "Sunday", "Monday"])) +
-      '<div class="pl-done"><button type="button" class="tst-go" data-view="plan">See my plan ›</button><p class="pl-hint">Saved on this device as you go. Sign in to keep it on every device.</p></div></div>';
+        '<input type="text" aria-label="Any other rule" data-f="extra" value="' + esc(P.extra) + '" placeholder="Anything else? e.g. No trading on Fridays"></div>'),
+      sec("Review", "When will you look back over your week in the journal?", sel("review", ["Friday", "Saturday", "Sunday", "Monday"])) ];
+    return '<nav class="pl-rail" aria-label="Steps">' + STEPS.map(function (x, i) {
+        return '<button type="button" data-step="' + i + '"' + (x[1] ? ' data-p="' + x[1] + '"' : ' class="ok"') + (i === step ? ' aria-current="step"' : "") + "><i>" + (i + 1) + "</i><span>" + x[0] + "</span></button>"; }).join("") + "</nav>" +
+      '<div class="pl-form"><div class="pl-card">' + S[step] + (step === 3 ? starters() : "") + '<div class="pl-step">' +
+      (step ? '<button type="button" class="tst-again" data-step="' + (step - 1) + '">Back</button>' : "<span></span>") +
+      (step < S.length - 1 ? '<button type="button" class="tst-go" data-step="' + (step + 1) + '">Next: ' + STEPS[step + 1][0].toLowerCase() + "</button>" : '<button type="button" class="tst-go" data-view="plan">See my plan</button>') +
+      '</div></div><section class="px px-hero pl-hero" id="pl-hero" style="--c:#d9a62a" aria-live="polite"></section><p class="pl-hint">Saved on this device as you go. Sign in to keep it on every device.</p></div>';
   }
   function sec(h, p, inner) { var k = h.split("|"); if (k[1]) h = k[1]; return '<section class="pl-sec"' + (k[1] ? ' data-p="' + k[0] + '"' : "") + "><h2>" + (k[1] ? '<i aria-hidden="true"></i>' : "") + h + "</h2><p>" + p + "</p>" + inner + "</section>"; }
   function sel(f, list) { return '<select aria-label="' + f.charAt(0).toUpperCase() + f.slice(1) + ' day" data-f="' + f + '">' + list.map(function (v) { return "<option" + (P[f] === v ? " selected" : "") + ">" + esc(v) + "</option>"; }).join("") + "</select>"; }
@@ -161,6 +168,7 @@
     }
     if (b.dataset.cnt) { T[b.dataset.cnt] = Math.max(0, T[b.dataset.cnt] + +b.dataset.by); saveDay(); keep('[data-cnt="' + b.dataset.cnt + '"][data-by="' + b.dataset.by + '"]'); return; }
     if (b.dataset.act === "took" || b.dataset.act === "clear") { T.on = []; if (b.dataset.act === "took") T.trades++; saveDay(); render(); return; }
+    if (b.dataset.step) { step = +b.dataset.step; render(); var cd = root.querySelector(".pl-card"); if (cd.getBoundingClientRect().top < 60) window.scrollTo(0, cd.getBoundingClientRect().top + window.scrollY - 80); var nb = root.querySelector('.pl-rail [data-step="' + step + '"]'); if (nb) { nb.focus({ preventScroll: true }); nb.parentNode.scrollLeft = nb.offsetLeft - 60; } return; }
     if (b.dataset.view) { view = b.dataset.view; render(); window.scrollTo(0, root.getBoundingClientRect().top + window.scrollY - 90);
       if (view === "plan" && window.goatcounter && goatcounter.count) goatcounter.count({ path: "plan-view", title: "Trading plan viewed", event: true }); return; }
     var wrap = b.closest("[data-f]");
@@ -195,6 +203,7 @@
     if (t.type === "number") { var hint = root.querySelector(".pl-nums + .pl-hint"); if (hint) hint.firstChild.textContent = "At " + P.risk + "% a trade, " + P.streakStop + " losses in a row costs about " + (Math.round(P.risk * P.streakStop * 10) / 10) + "% of your account. "; }
     if (view === "edit") paint();
   });
+  (function () { var d = parts(), i = STEPS.findIndex(function (x) { return x[1] && !d[x[1]]; }); step = i < 0 ? 0 : i; })();
   root.addEventListener("change", function (e) { if (e.target.dataset.f && e.target.tagName === "SELECT") { P[e.target.dataset.f] = e.target.value; save(); if (view === "edit") paint(); } });
   render();
 })();

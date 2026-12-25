@@ -273,6 +273,7 @@ tr.chosen td{background:var(--soft)}
   <link rel="stylesheet" href="/tool-kit.css?v=2">
   <link rel="stylesheet" href="/finish.css?v=6">
 <link rel="stylesheet" href="/pro.css?v=2">
+<link rel="stylesheet" href="/desk.css?v=1">
 </head>
 <body>
 <div class="topbar">
@@ -315,6 +316,7 @@ tr.chosen td{background:var(--soft)}
   </nav>
 
   <div class="layout">
+    <aside class="jr-live" id="jrLive" aria-label="Your journal so far"></aside>
     <section class="panel sec c1" id="add-trade" aria-labelledby="h-add">
       <div class="sechead"><span class="num">1</span><div><h2 id="h-add">Add a trade</h2><p>Pick a direction, tap the result, save. That's it.</p></div></div>
       <p class="tip" id="tip" hidden><strong>Quick start:</strong> pick Long or Short, tap your result, press Save. Everything else is optional and you can fill it in later with Edit.</p>
@@ -494,7 +496,7 @@ tr.chosen td{background:var(--soft)}
     </div>
   </footer>
 
-<script src="/pro-ink.js?v=1"></script><script src="/journal-pro.js?v=2"></script>
+<script src="/pro-ink.js?v=1"></script><script src="/journal-pro.js?v=2"></script><script src="/journal-live.js?v=1"></script>
 <script>
 (function(){
   var KEY = "bxt-journal-v1";
@@ -882,6 +884,7 @@ tr.chosen td{background:var(--soft)}
     calM = d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2); render();
   });
   function render(){
+    if(window.BXLive) BXLive(trades);
     var lc = document.getElementById("logCnt"); if(lc) lc.textContent = trades.length ? "(" + trades.length + ")" : "";
     var names={}; trades.forEach(function(t){ if(t.setup) names[t.setup]=1; });
     $("setupList").innerHTML = Object.keys(names).sort().map(function(n){ return '<option value="'+esc(n)+'">'; }).join("");
@@ -1105,7 +1108,7 @@ tr.chosen td{background:var(--soft)}
   var TABS = ["add-trade", "stats", "trade-log"];
   function showTab(id, noScroll){
     if(TABS.indexOf(id) < 0) id = "add-trade";
-    TABS.forEach(function(t){ $(t).hidden = (t !== id); });
+    TABS.forEach(function(t){ $(t).hidden = (t !== id); }); $("jrLive").hidden = id !== "add-trade";
     Array.prototype.forEach.call(document.querySelectorAll(".jump a"), function(a){ a.setAttribute("aria-current", String(a.dataset.sec === id)); });
     try{ history.replaceState(null, "", id === "add-trade" ? location.pathname + location.search : "#" + id); }catch(e){}
     if(!noScroll){
@@ -1160,5 +1163,6 @@ tr.chosen td{background:var(--soft)}
   });
 })();
 </script>
+<script src="/desk.js?v=1"></script>
 </body>
 </html>

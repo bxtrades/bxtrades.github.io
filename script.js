@@ -305,7 +305,7 @@ function renderTracker() {
   // Rules
   $("rules").innerHTML = T.rules.length
     ? T.rules.map(r => `<li>${esc(r)}</li>`).join("")
-    : `<li class="small" style="list-style:none">No rules yet. Open "Your account &amp; rules" above to add your own.</li>`;
+    : `<li class="small" style="list-style:none">No rules yet. Add your own under Account and rules.</li>`;
 
   // Stats
   const pnl = trades.reduce((sum, t) => sum + t.result, 0);

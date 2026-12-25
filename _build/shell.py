@@ -11,6 +11,8 @@ NAV = [("/", "Home", "nav-home"), ("/learn/", "Free course", ""), ("/cheatsheet"
 
 # Tools share one look: tool-kit.css loads last on these pages (static tool pages link it by hand)
 TOOLKIT = '<link rel="stylesheet" href="/tool-kit.css?v=2">'
+# The desk look (colour band, tabs): last stylesheet and last script on these pages
+DESK_PAGES = {"/risk", "/plan", "/backtester", "/forex-position-size-calculator", "/gold-lot-size-calculator", "/futures-position-size-calculator", "/stock-position-size-calculator", "/crypto-position-size-calculator"}
 TOOL_PAGES = {"/risk", "/plan", "/backtester", "/prop-firms", "/today", "/playground", "/forex-position-size-calculator", "/gold-lot-size-calculator",
               "/futures-position-size-calculator", "/crypto-position-size-calculator", "/stock-position-size-calculator"}
 
@@ -75,6 +77,7 @@ def page(path, title, desc, main, current="", og="og-home.jpg", crumbs=None, hea
   {head_extra}
   {TOOLKIT if path in TOOL_PAGES else ""}
   <link rel="stylesheet" href="/finish.css?v={V['finish']}">
+  {'<link rel="stylesheet" href="/desk.css?v=1">' if path in DESK_PAGES else ""}
 </head>
 <body id="top" class="{body_class}">
   <!-- ===== TOP BAR (same on every page) ===== -->
@@ -114,6 +117,7 @@ def page(path, title, desc, main, current="", og="og-home.jpg", crumbs=None, hea
 
   <script src="/script.js?v={V['script']}"></script>
   {scripts}
+  {'<script src="/desk.js?v=1"></script>' if path in DESK_PAGES else ""}
 </body>
 </html>
 """
