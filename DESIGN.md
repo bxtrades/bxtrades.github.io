@@ -499,6 +499,7 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - The page part is `replay-review.js` and `replay-review.css`. GoatCounter: `replay-review` (first review of a visit), `replay-review-open`, `replay-retry`.
 
 ## Question on the bio page (24 Dec 2026)
+- /links order (26 Dec 2026): course card with one full-width button straight to lesson 1, Discord, then the question. The question used to sit on top and pushed the course button off the first screen.
 - `links-q.js` on /links: one made-up chart, three stops, then the reason and a lesson. GoatCounter: `links-q-a`, `-b`, `-c` and `links-q-lesson`. Compare `links-website` plus `links-q-lesson` with the week before (12 taps from 343 visits), and make sure `links-discord` (296) hasn't dropped.
 
 ## More cheat sheets (24 Dec 2026)
