@@ -555,3 +555,9 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - Bull Run has its own popup (Daily Charge, Blitz, Bulls vs Bears, Stampede). `/bullrun?play=daily|blitz|bvb|stampede` opens a mode directly.
 - `/deals`: the code is the biggest thing on the page, on a yellow panel, and repeated on each deal. This is the one place a big yellow panel is allowed.
 - Home: the code sits in one slim yellow strip (`.hd`) under the Discord card, replacing the old ad sentence. Boris asked for the home page not to be cluttered, so no second mention of the code there.
+
+## Tools round 3 (26 Dec 2026)
+- **Import trades** (`import.js`, journal and eval tracker): reads CSV, .xlsx and MetaTrader HTML in the browser. Columns are found by name (`NAMES`), so add a new broker's heading there. Files that only list buys and sells are paired into trades using `PV` (dollars per point). If nothing matches, the visitor picks the columns. Each imported trade keeps an `imp` key so the same file can't be added twice. Pages expose `window.BXJournal` / `window.BXTracker` (`all`, `add`, `remove`). Load it before desk.js. GoatCounter events: `import-journal`, `import-tracker`.
+- **Chance of passing from here** (`BXEval.odds` in tracker-pro.js, Your progress tab): replays the visitor's own trades from today's balance with the same rules as `compute()`. Needs 10 trades with 3 wins and 3 losses. Never shows 0% or 100%.
+- **Stop as a distance** (risk.js, also on the five market pages): "Use distance" takes pips or points instead of two prices.
+- Tests: `node --test engine/test/*.test.js`.

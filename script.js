@@ -377,6 +377,12 @@ function renderTracker() {
 }
 
 fillSetup();
+// Used by import.js
+window.BXTracker = {
+  all: () => T.trades,
+  add: list => { T.trades = T.trades.concat(list); saveT(); renderTracker(); },
+  remove: ids => { T.trades = T.trades.filter(t => !ids.includes(t.id)); saveT(); renderTracker(); }
+};
 renderTracker();
 window.addEventListener("themechange", renderTracker);
 }

@@ -25,7 +25,7 @@
   $("rk-pair").innerHTML = PAIRS.map(function (p) { return "<option>" + p + "</option>"; }).join("");
   $("rk-fut").innerHTML = FUT.map(function (f) { return '<option value="' + f[0] + '">' + f[1] + "</option>"; }).join("");
 
-  var st = { m: "forex", acc: 10000, ccy: "GBP", pct: 1, pair: "EUR/USD", fut: "MNQ", entry: "", stop: "", fx: {} };
+  var st = { m: "forex", acc: 10000, ccy: "GBP", pct: 1, pair: "EUR/USD", fut: "MNQ", entry: "", stop: "", by: "price", dist: "", fx: {} };
   var had = false;
   try { var s = JSON.parse(localStorage.getItem(KEY)); if (s) { had = true; for (var k in s) st[k] = s[k]; } } catch (e) {}
   // Built-in rates get refreshed now and then: drop saved copies of the old ones
@@ -36,10 +36,10 @@
   // A link like /risk?m=gold opens straight on that market
   var qm = new URLSearchParams(location.search).get("m");
   if (qm === "indices") qm = "futures";
-  if (qm && PH[qm] && qm !== st.m) { st.m = qm; st.entry = ""; st.stop = ""; }
+  if (qm && PH[qm] && qm !== st.m) { st.m = qm; st.entry = ""; st.stop = ""; st.dist = ""; }
   // Market pages (e.g. /gold-lot-size-calculator) always open on their own market
   var pageM = root.getAttribute("data-m");
-  if (pageM && PH[pageM] && pageM !== st.m) { st.m = pageM; st.entry = ""; st.stop = ""; }
+  if (pageM && PH[pageM] && pageM !== st.m) { st.m = pageM; st.entry = ""; st.stop = ""; st.dist = ""; }
 
   function money(v, c) {
     try { return new Intl.NumberFormat("en-GB", { style: "currency", currency: c, currencyDisplay: "narrowSymbol", maximumFractionDigits: v < 100 ? 2 : 0 }).format(v); }
@@ -52,10 +52,22 @@
     return st.ccy; // stocks and crypto: prices typed in the account's currency
   }
 
+  // The stop can be typed as two prices, or just as how far away it is
+  var UNIT = { forex: ["pips", "20"], gold: ["dollars of price", "10"], stocks: ["price per share", "5"], crypto: ["price per coin", "750"], futures: ["points", "20"] };
+  var prices = $("rk-entry").closest(".rk-row"), by = document.createElement("div"), far = document.createElement("label");
+  by.className = "rk-chips rk-by"; by.setAttribute("role", "group"); by.setAttribute("aria-label", "How to enter your stop");
+  by.innerHTML = '<button type="button" data-by="price">Use prices</button><button type="button" data-by="dist">Use distance</button>';
+  far.className = "rk-f"; far.innerHTML = 'Stop distance<small id="rk-dist-u"></small><input id="rk-dist" type="number" inputmode="decimal" min="0" step="any">';
+  prices.before(by); prices.after(far);
+  function pipOf() { return st.m === "forex" ? (/JPY/.test(st.pair) ? 0.01 : 0.0001) : 1; }
+
   function paintInputs() {
+    var dd = st.by === "dist"; prices.hidden = dd; far.hidden = !dd; prices.style.display = dd ? "none" : "";
+    by.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.by === (dd ? "dist" : "price"))); });
+    $("rk-dist").value = st.dist; $("rk-dist").placeholder = UNIT[st.m][1]; $("rk-dist-u").textContent = "How far your stop is from your entry, in " + UNIT[st.m][0];
     root.querySelectorAll(".rk-mk button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.m === st.m)); });
     root.querySelectorAll("[data-only]").forEach(function (el) { el.hidden = el.dataset.only !== st.m; });
-    root.querySelectorAll(".rk-chips button").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.r === +st.pct)); });
+    root.querySelectorAll(".rk-chips [data-r]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.r === +st.pct)); });
     $("rk-acc").value = st.acc; $("rk-ccy").value = st.ccy; $("rk-pct").value = st.pct; $("rk-pair").value = st.pair; $("rk-fut").value = st.fut;
     $("rk-entry").value = st.entry; $("rk-stop").value = st.stop;
     $("rk-entry").placeholder = ph()[0]; $("rk-stop").placeholder = ph()[1];
@@ -71,17 +83,19 @@
     }
     var rate = need ? +st.fx[fxKey] : 1;
     // Both price boxes empty: work through the example prices shown in them, clearly labelled as an example
-    var ex = String(st.entry) === "" && String(st.stop) === "" && ph()[0] !== "";
+    var byD = st.by === "dist", ex = byD ? String(st.dist) === "" : String(st.entry) === "" && String(st.stop) === "" && ph()[0] !== "";
     var eT = ex ? ph()[0] : String(st.entry), sT = ex ? ph()[1] : String(st.stop);
     if (ex) root.setAttribute("data-ex", ""); else root.removeAttribute("data-ex");
     var lossE = 0; // what the rounded size really loses at the stop, in account currency
     $("rk-lad").innerHTML = ""; $("rk-lad-h").hidden = true;
-    var acc = +st.acc, pct = +st.pct, e = +eT, s = +sT, dist = Math.round(Math.abs(e - s) * 1e8) / 1e8;
+    var acc = +st.acc, pct = +st.pct, e = +eT, s = +sT, dist = byD ? Math.round((+(ex ? UNIT[st.m][1] : st.dist) || 0) * pipOf() * 1e8) / 1e8 : Math.round(Math.abs(e - s) * 1e8) / 1e8;
     var big = $("rk-big"), unit = $("rk-unit"), lines = [], warn = "", note = "";
     if (!(acc > 0) || !(pct > 0)) { big.textContent = "–"; unit.textContent = "Enter your account size and risk"; $("rk-lines").innerHTML = ""; if (jr) jr.hidden = true; $("rk-warn").hidden = true; $("rk-note").textContent = ""; if (window.BXRiskPro) BXRiskPro(null); return; }
     var risk = acc * pct / 100, riskP = risk * rate; // money at risk, in account currency and in the price's currency
     lines.push(["Money at risk", money(risk, st.ccy)]);
-    if (!(e > 0) || !(s > 0) || !dist) {
+    if (byD && !(dist > 0)) {
+      big.textContent = "–"; unit.textContent = "Now add how far away your stop is";
+    } else if (!byD && (!(e > 0) || !(s > 0) || !dist)) {
       big.textContent = "–"; unit.textContent = !(e > 0) || !(s > 0) ? "Now add your entry and stop" : "Entry and stop can't be the same";
     } else if (st.m === "forex") {
       var pip = /JPY/.test(st.pair) ? 0.01 : 0.0001, units = riskP / dist + 1e-6, lots = Math.floor(units / 1000) / 100;
@@ -100,18 +114,18 @@
     } else if (st.m === "stocks") {
       var sh = Math.floor(risk / dist + 1e-9);
       big.textContent = num(sh, 0); unit.textContent = sh === 1 ? "share" : "shares";
-      lines.push(["Stop distance", money(dist, st.ccy) + " a share"], ["Position value", money(sh * e, st.ccy)]);
+      lines.push(["Stop distance", money(dist, st.ccy) + " a share"]); if (!byD) lines.push(["Position value", money(sh * e, st.ccy)]);
       lossE = sh * dist;
       if (sh < 1) warn = "Your stop is wider than your risk allows, even for 1 share.";
-      else if (sh * e > acc) warn = "That's more than your account. You'd need margin (borrowed money) to buy this many.";
-      note = "Enter prices in your account currency.";
+      else if (!byD && sh * e > acc) warn = "That's more than your account. You'd need margin (borrowed money) to buy this many.";
+      note = byD ? "Switch to prices to check if you can afford this many shares." : "Enter prices in your account currency.";
     } else if (st.m === "crypto") {
       var u = risk / dist, val = u * e;
       big.textContent = num(u, u < 1 ? 5 : 3); unit.textContent = "coins";
-      lines.push(["Stop distance", money(dist, st.ccy)], ["Position value", money(val, st.ccy)]);
+      lines.push(["Stop distance", money(dist, st.ccy)]); if (!byD) lines.push(["Position value", money(val, st.ccy)]);
       lossE = u * dist;
-      if (val > acc) warn = "That's " + num(val / acc, 1) + "× your account, so you'd need leverage. Remember: leverage makes losses grow just as fast.";
-      note = "Enter prices in your account currency.";
+      if (!byD && val > acc) warn = "That's " + num(val / acc, 1) + "× your account, so you'd need leverage. Remember: leverage makes losses grow just as fast.";
+      note = byD ? "Switch to prices to see if you'd need leverage." : "Enter prices in your account currency.";
     } else if (st.m === "futures") {
       var f = FUT.filter(function (x) { return x[0] === st.fut; })[0], per = f[2], c = Math.floor(riskP / (dist * per) + 1e-9);
       big.textContent = num(c, 0); unit.textContent = (c === 1 ? "contract" : "contracts") + " of " + f[0];
@@ -124,10 +138,10 @@
       note = f[0] + " is $" + per + " per point per contract.";
     }
     if (need) note += " Worked out with 1 " + st.ccy + " = " + rate + " " + pc + ".";
-    if (ex) note = "These are example prices. Type your own entry and stop to replace them. " + note;
-    ladder(e, s, dist, eT, sT, lossE);
+    if (ex) note = (byD ? "This is an example distance. Type your own to replace it. " : "These are example prices. Type your own entry and stop to replace them. ") + note;
+    if (byD) steps(dist, lossE); else ladder(e, s, dist, eT, sT, lossE);
     if (window.BXRiskPro) BXRiskPro({ loss: lossE, acc: acc, ccy: st.ccy, money: money });
-    journalBtn(e, s, eT, sT, !ex && lossE > 0);
+    journalBtn(e, s, eT, sT, !ex && !byD && lossE > 0);
     $("rk-lines").innerHTML = lines.map(function (l) { return "<li><span>" + l[0] + "</span><b>" + l[1] + "</b></li>"; }).join("");
     $("rk-warn").hidden = !warn; $("rk-warn").textContent = warn; $("rk-note").textContent = note;
   }
@@ -143,6 +157,16 @@
     if (!up) rows.reverse(); // selling: stop at the top, targets underneath, like on a chart
     $("rk-lad").className = "rk-lad" + (up ? "" : " short");
     $("rk-lad").innerHTML = rows.map(function (r) { return '<li class="' + r[0] + '"><b>' + r[1] + "</b><span>" + p(r[2]) + "</span><i>" + r[3] + "</i></li>"; }).join("");
+    $("rk-lad-h").hidden = false;
+  }
+
+  // The same ladder without prices: how far it has to move, not where
+  function steps(dist, loss) {
+    if (!(loss > 0)) return;
+    var n = dist / pipOf(), u = { forex: " pips", futures: " points" }[st.m] || "", f = function (v) { return num(v, 2) + u; };
+    $("rk-lad").className = "rk-lad";
+    $("rk-lad").innerHTML = [3, 2, 1].map(function (r) { return '<li class="t"><b>' + r + "R</b><span>" + f(n * r) + " your way</span><i>+" + money(loss * r, st.ccy) + "</i></li>"; }).join("") +
+      '<li class="s"><b>Stop</b><span>' + f(n) + " against you</span><i>−" + money(loss, st.ccy) + "</i></li>";
     $("rk-lad-h").hidden = false;
   }
 
@@ -167,14 +191,21 @@
   function update() { save(); calc(); }
   root.querySelector(".rk-mk").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.m !== st.m) { st.m = b.dataset.m; st.entry = ""; st.stop = ""; }
+    if (b.dataset.m !== st.m) { st.m = b.dataset.m; st.entry = ""; st.stop = ""; st.dist = ""; }
     paintInputs(); update();
   });
-  root.querySelector(".rk-chips").addEventListener("click", function (e) {
+  by.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    // Carry the distance across when they already typed prices
+    if (b.dataset.by === "dist" && st.by !== "dist" && +st.entry > 0 && +st.stop > 0) st.dist = String(+(Math.abs(st.entry - st.stop) / pipOf()).toFixed(5));
+    st.by = b.dataset.by; paintInputs(); update();
+  });
+  $("rk-dist").addEventListener("input", function () { st.dist = this.value; update(); });
+  root.querySelector("#rk-risk-f .rk-chips").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return; st.pct = +b.dataset.r; paintInputs(); update();
   });
   [["rk-acc", "acc"], ["rk-pct", "pct"], ["rk-entry", "entry"], ["rk-stop", "stop"]].forEach(function (p) {
-    $(p[0]).addEventListener("input", function () { st[p[1]] = this.value; if (p[1] === "pct") root.querySelectorAll(".rk-chips button").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.r === +st.pct)); }); update(); });
+    $(p[0]).addEventListener("input", function () { st[p[1]] = this.value; if (p[1] === "pct") root.querySelectorAll(".rk-chips [data-r]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.r === +st.pct)); }); update(); });
   });
   [["rk-ccy", "ccy"], ["rk-pair", "pair"], ["rk-fut", "fut"]].forEach(function (p) {
     $(p[0]).addEventListener("change", function () { st[p[1]] = this.value; if (p[1] !== "ccy") paintInputs(); update(); });
