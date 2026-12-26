@@ -1409,5 +1409,10 @@
 
   // ---------- start ----------
   var rm = location.search.match(/[?&]room=([A-Za-z]{4})/);
-  if (rm) joinRoom(rm[1].toUpperCase()); else home();
+  if (rm) joinRoom(rm[1].toUpperCase()); else {
+    home();
+    // Links like /bullrun?play=blitz (the top bar menu) open straight on that mode
+    var pl = location.search.match(/[?&]play=(daily|blitz|bvb|stampede)/), pb = pl && $({ daily: "#brDaily", blitz: "#brBlitz", bvb: "#brBvb", stampede: "#brStamp" }[pl[1]]);
+    if (pb) { try { history.replaceState(null, "", location.pathname); } catch (e) {} pb.click(); }
+  }
 })();

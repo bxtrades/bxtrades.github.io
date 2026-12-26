@@ -548,3 +548,8 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 ## Menu button (26 Dec 2026)
 - Boris couldn't reach some pages from the top bar, so there is a "Menu" button at the far right that lists every page, in six groups. The same list sits under the big links in the phone menu. It opens on click only, not on hover.
 - The list is `ALL` in site-extras.js. Every new page goes there and in the footer.
+
+## Top bar popups and the deals code (26 Dec 2026)
+- Cheat sheets: four short groups with small drawings, about 310px tall. Boris found the wall of 18 cards too much. A new sheet goes in `SH` and in one group in `SHG` (site-extras.js).
+- Bull Run has its own popup (Daily Charge, Blitz, Bulls vs Bears, Stampede). `/bullrun?play=daily|blitz|bvb|stampede` opens a mode directly.
+- `/deals`: the code is the biggest thing on the page, on a yellow panel, and repeated on each deal. This is the one place a big yellow panel is allowed.

@@ -23,7 +23,8 @@ def card(d):
     return f"""<section class="dl" id="{d['id']}">
       <div class="dl-l"><p class="dl-off">{'<small>up to</small>' if d['upto'] else ''}<b>{d['off']}%</b><small>off</small></p>
         <h2>{d['firm']}</h2><p class="dl-w">{d['what']}</p>
-        <a class="btn{' primary' if d['off'] >= 20 else ''}" href="{d['url']}" target="_blank" rel="sponsored noopener" data-goatcounter-click="deal-{d['id']}">Go to {d['firm']}</a></div>
+        <a class="btn{' primary' if d['off'] >= 20 else ''}" href="{d['url']}" target="_blank" rel="sponsored noopener" data-goatcounter-click="deal-{d['id']}">Go to {d['firm']}</a>
+        <button class="dl-mini" type="button" data-copy="{D['code']}" aria-label="Copy code {D['code']}"><span>Code</span> <b>{D['code']}</b> <em>Copy</em></button></div>
       <div class="dl-r"><table><caption class="sr-only">{d['firm']}, {d['what']}: prices with and without the code</caption>
         <thead><tr><th scope="col">Account</th><th scope="col">Normal</th><th scope="col">With code</th><th scope="col">Off</th></tr></thead><tbody>{rows}</tbody></table>
         <p class="dl-n">{d['note']}</p></div></section>"""
@@ -35,9 +36,12 @@ CSS = """<style>
 .dl-lead{font-size:1.1rem;line-height:1.55;max-width:38rem;margin:0;color:var(--body-ink)}
 .dl-ad{margin:1.1rem 0 0;font-size:.95rem;line-height:1.5;max-width:42rem;color:var(--body-ink)}
 .dl-ad b{background:var(--hi);color:#1d1c1a;padding:.05em .45em;border-radius:5px;margin-right:.35em}
-.dl-top{display:flex;flex-wrap:wrap;gap:.9rem 1.3rem;align-items:center;margin:1.6rem 0 2rem}
-html body .dls .code{background:var(--card);border:1.5px dashed var(--soft-line-strong);border-radius:12px;color:var(--ink);box-shadow:none}html body .dls .code :is(.mono,small){color:var(--ink)}
-.dl-date{margin:0;font-size:.95rem;color:var(--muted)}.dl-date b{color:var(--ink)}
+.dl-top{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;margin:1.6rem 0 .9rem;padding:1.3rem 1.6rem 1.35rem;background:var(--hi);color:#1d1c1a;border:2px solid #1d1c1a;border-radius:16px 20px 17px 21px/20px 16px 21px 17px}
+.dl-top p{margin:0}.dl-k{font-weight:600;font-size:1.02rem}.dl-c{font:700 clamp(2.5rem,9vw,4.2rem)/1.05 var(--mono);letter-spacing:.04em}.dl-both{font-size:1rem}
+.dl-copy{font:600 1.1rem var(--sans);min-height:54px;padding:0 1.6rem;background:#fbf9f4;color:#1d1c1a;border:2px solid #1d1c1a;border-radius:12px;cursor:pointer}.dl-copy:hover{background:#fff}
+.dl-mini{display:flex;align-items:center;gap:.5rem;margin:.8rem 0 0;padding:.5rem .8rem;min-height:44px;font:500 .95rem var(--sans);color:var(--ink);background:color-mix(in srgb,var(--hi) 30%,var(--card));border:1.5px dashed color-mix(in srgb,var(--ink) 55%,transparent);border-radius:10px;cursor:pointer}
+.dl-mini b{font-weight:700;letter-spacing:.05em}.dl-mini em{font-style:normal;text-decoration:underline;text-underline-offset:3px;margin-left:auto}
+.dl-date{margin:0 0 1.8rem;font-size:.95rem;color:var(--muted)}.dl-date b{color:var(--ink)}
 .dl-old{color:var(--red);display:block}
 .dl{display:grid;grid-template-columns:minmax(200px,250px) minmax(0,1fr);gap:1.2rem 2.2rem;background:var(--card);border:1px solid var(--soft-line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.6rem;margin:0 0 1.2rem}
 .dl h2{font:700 1.45rem/1.2 var(--serif);margin:.5rem 0 .15rem}.dl-w{margin:0 0 1rem;color:var(--muted)}
@@ -53,7 +57,7 @@ html body .dls .code{background:var(--card);border:1.5px dashed var(--soft-line-
 .dl-n{margin:.7rem 0 0;font-size:.92rem;line-height:1.5;color:var(--muted)}
 .dl-q{margin:2.6rem 0 0}.dl-q h2{font:700 1.5rem/1.2 var(--serif);margin:0 0 .5rem}
 .dl-q p,.dl-q li{line-height:1.6;max-width:42rem}.dl-q ol{padding-left:1.3rem}.dl-q li{margin:.35rem 0}
-@media(max-width:700px){.dl{grid-template-columns:minmax(0,1fr);padding:1.2rem}.dl .btn{width:100%}.dls .dl table{font-size:.9rem}.dl th,.dl td{padding:.6rem .2rem}}
+@media(max-width:700px){.dl{grid-template-columns:minmax(0,1fr);padding:1.2rem}.dl .btn,.dl-mini,.dl-copy{width:100%}.dl-top{padding:1.1rem 1.2rem 1.2rem}.dls .dl table{font-size:.9rem}.dl th,.dl td{padding:.6rem .2rem}}
 </style>"""
 
 main = f"""<main class="dls">
@@ -61,9 +65,10 @@ main = f"""<main class="dls">
     <p class="dl-lead">What my code really takes off, checked at each firm's own checkout.</p>
     <p class="dl-ad"><b>Ad</b>These are affiliate links. If you buy through them I may earn a commission, at no extra cost to you.</p>
     <div class="dl-top">
-      <button class="code" id="copy-code" type="button" aria-label="Copy code {D['code']}"><span class="mono">{D['code']}</span><small id="copy-msg">Tap to copy</small></button>
-      <p class="dl-date" data-checked="{D['checked']}">Prices checked <b>{nice}</b>, in US dollars.</p>
+      <div><p class="dl-k">Use this code at checkout</p><p class="dl-c">{D['code']}</p><p class="dl-both">Works at FundedNext and Traderscale</p></div>
+      <button class="dl-copy" type="button" data-copy="{D['code']}">Copy code</button>
     </div>
+    <p class="dl-date" data-checked="{D['checked']}">Prices checked <b>{nice}</b>, in US dollars.</p>
     {"".join(card(d) for d in D["deals"])}
     <section class="dl-q"><h2>How to use it</h2><ol>
       <li>Tap the button for the firm you want and pick your account.</li>
@@ -78,7 +83,9 @@ main = f"""<main class="dls">
   </main>"""
 
 # If nobody has re-checked for two weeks, the page says so by itself.
-JS = """<script>(function(){var e=document.querySelector("[data-checked]"),n=Math.floor((Date.now()-new Date(e.dataset.checked+"T12:00:00Z"))/864e5);
+JS = """<script>(function(){document.querySelectorAll("[data-copy]").forEach(function(b){var t=b.querySelector("em")||b,was=t.textContent,go=function(m){t.textContent=m;clearTimeout(b._t);b._t=setTimeout(function(){t.textContent=was},2500)};
+b.addEventListener("click",function(){try{navigator.clipboard.writeText(b.dataset.copy).then(function(){go("Copied ✓")},function(){go("Press and hold to copy")})}catch(e){go("Press and hold to copy")}})});
+var e=document.querySelector("[data-checked]"),n=Math.floor((Date.now()-new Date(e.dataset.checked+"T12:00:00Z"))/864e5);
 if(n>14){var s=document.createElement("span");s.className="dl-old";s.textContent="That was "+n+" days ago, so these may have changed. Trust the checkout price.";e.appendChild(s)}})()</script>"""
 
 out = page("/deals", "Prop firm deals: what code BXTRADES really takes off | BXTrades",

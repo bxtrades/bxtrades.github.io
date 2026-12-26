@@ -140,9 +140,34 @@
       ["/trading-sessions-cheat-sheet", "sheet-sessions", "#7a6bb0", "The trading day", "Session times in UK time"], ["/futures-contracts-cheat-sheet", "sheet-contracts", "#b98a2f", "Futures contracts", "What every point is worth"], ["/prop-firm-eval-cheat-sheet", "sheet-evals", "#5f8f52", "Prop firm evals", "Drawdown, traps and a plan"], ["/trading-psychology-cheat-sheet", "sheet-moment", "#c2573f", "In the moment", "When it goes wrong, do this"],
       ["/trading-slang-cheat-sheet", "sheet-slang", "#4f7aa8", "Trading slang", "36 bits of jargon decoded"], ["/win-rate-cheat-sheet", "sheet-win", "#3f8f63", "Win rate and reward", "Do your numbers make money?"], ["/uk-trading-cheat-sheet", "sheet-uk", "#a8506b", "UK trader essentials", "Tax, brokers and US times"]];
     caretFor(sheetLink);
-    makeMenu(sheetLink, "mega-sheets", '<div class="mm-grid">' + SH.map(tile).join("") + '</div>' +
+    // Four short groups instead of a wall of eighteen cards (26 Dec 2026)
+    var SHG = [["New to trading", ["cheatsheet", "sheet-orders", "sheet-slang", "sheet-uk"]], ["Read a chart", ["sheet-candles", "sheet-charts", "sheet-indicators", "sheet-smc", "sheet-volume"]],
+      ["Plan a trade", ["sheet-setups", "sheet-sessions", "sheet-news", "sheet-markets", "sheet-contracts"]], ["Protect your money", ["sheet-risk", "sheet-win", "sheet-moment", "sheet-evals"]]];
+    var shRow = function (k) { var t = SH.filter(function (x) { return x[1] === k; })[0]; return '<li><a class="sg" href="' + t[0] + '" style="--c:' + t[2] + '"' + (t[0].split("#")[0] === here ? ' aria-current="page"' : "") + '><i data-art="' + t[1] + '" aria-hidden="true"></i>' + t[3] + "</a></li>"; };
+    makeMenu(sheetLink, "mega-sheets", '<div class="sg-cols">' + SHG.map(function (g) { return '<section><h2 class="all-h">' + g[0] + "</h2><ul>" + g[1].map(shRow).join("") + "</ul></section>"; }).join("") + "</div>" +
       '<div class="mega-foot"><span>One page each. Read them here or save the PDF.</span><a href="/cheatsheet">See all eighteen, with PDFs →</a></div>',
       { desktopOnly: true, cls: "mega-sheets", onOpen: art });
+  }
+
+  // ----- Bull Run: today's game and the three other modes, with your own scores -----
+  var brLink = links.querySelector('a[href="/bullrun"]');
+  if (brLink) {
+    var drawBull = function (panel) {
+      var days = {}, blitz = 0, d = {}, k = function (v) { return "$" + (Math.round(v / 100) / 10) + "k"; };
+      try { days = (JSON.parse(localStorage.getItem("bxt-floor-v1")) || {}).days || {}; } catch (e) {}
+      try { blitz = +localStorage.getItem("bxt-br-blitz") || 0; } catch (e) {}
+      new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(new Date()).forEach(function (p) { d[p.type] = +p.value; });
+      var done = days[Math.round((Date.UTC(d.year, d.month - 1, d.day) - Date.UTC(2026, 11, 12)) / 864e5) + 1];
+      panel.querySelector("[data-br-day]").textContent = done && done.bal ? "Done today: you finished on " + k(done.bal) : "7 questions, same for everyone today";
+      panel.querySelector("[data-br-go]").textContent = done ? "See your result" : "Play today's";
+      panel.querySelector("[data-br-blitz]").textContent = blitz ? "Your best: " + k(blitz) : "60 seconds, on your own";
+    };
+    caretFor(brLink);
+    makeMenu(brLink, "mega-bull", '<div class="bm">' +
+      '<a class="bm-day" href="/bullrun?play=daily"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#a9bbdc" d="M0 92 50 58 96 88 150 50 210 96 262 66 330 94 400 60V150H0Z"/><path fill="#8d8f9a" d="M170 150 262 34 286 20 316 36 400 142V150Z"/><path fill="#fff" d="M250 49 286 20 326 48 304 43 286 52 268 43Z"/><path fill="#7fae74" d="M0 120Q90 98 190 116T400 108V150H0Z"/></svg><span class="bm-t"><b>Daily Charge</b><span data-br-day></span></span><span class="bm-go" data-br-go></span></a>' +
+      '<div class="bm-m"><a href="/bullrun?play=blitz" style="--c:#c9693f"><i aria-hidden="true">⚡</i><span><b>Blitz</b><small data-br-blitz></small></span></a><a href="/bullrun?play=bvb" style="--c:#3f8f63"><i aria-hidden="true">🐂</i><span><b>Bulls vs Bears</b><small>Live, one against one</small></span></a><a href="/bullrun?play=stampede" style="--c:#6d63a8"><i aria-hidden="true">🏁</i><span><b>Stampede</b><small>Group race, 2 to 20 players</small></span></a></div></div>' +
+      '<div class="mega-foot"><span>Right answers climb the mountain. Wrong ones meet the bear.</span><a href="/bullrun">Open Bull Run →</a></div>',
+      { desktopOnly: true, cls: "mega-bull", onOpen: drawBull });
   }
 
   // ----- Learn: your next lesson, plus every level with your progress -----
