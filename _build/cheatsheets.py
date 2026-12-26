@@ -639,7 +639,7 @@ def dl(f, cls="btn primary", t="Download PDF"): return f'<a class="{cls}" href="
 
 
 def card(n, f, href, t, d, read):
-    return (f'<article class="cs-card"><a class="cs-pre" href="{href}" tabindex="-1" aria-hidden="true"><img src="/cheatsheets/{f}.webp" alt="" width="912" height="645"></a>'
+    return (f'<article class="cs-card"><a class="cs-pre" href="{href}" tabindex="-1" aria-hidden="true"><img src="/cheatsheets/{f}.webp" alt="" width="912" height="645" loading="lazy" decoding="async"></a>'
             f'<div><h3>{t}</h3><p>{d}</p><div class="cs-go">{dl(f)}<a class="text-link" href="{href}">{read}</a></div></div></article>')
 
 

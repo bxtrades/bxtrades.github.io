@@ -157,7 +157,7 @@
   fetch("/data/results.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) { RES = j.r || {}; if (events.length) render(); }).catch(function () {});
   fetch("/data/us-calendar.json").then(function (r) { return r.json(); }).then(function (j) { build(j); render(); setInterval(render, 1000); })
     .catch(function () { $("td-news").innerHTML = '<p class="td-none">Couldn\'t load the news. <a href="/calendar">Open the calendar</a>.</p>'; });
-  fetch("/data/course.json").then(function (r) { return r.json(); }).then(function (c) {
+  fetch("/data/course-menu.json").then(function (r) { return r.json(); }).then(function (c) {
     c.levels.forEach(function (l) { l.lessons.forEach(function (x) { lessons.push(x); }); }); lessonOfDay();
   }).catch(function () {});
 })();

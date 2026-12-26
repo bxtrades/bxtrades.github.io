@@ -200,7 +200,7 @@
       '<div class="ml-grid"><div class="ml-go"><p class="mono">Loading…</p></div><div><div class="ml-lvls"></div></div></div>' +
       '<div class="mega-foot"><span>Lessons with charts, practice and quizzes. Free, no sign-up.</span><a href="/learn/">Open the course →</a></div>',
       { desktopOnly: true, cls: "mega-learn", onOpen: function (panel) {
-        if (!course) fetch("/data/course.json").then(function (r) { return r.json(); }).then(function (j) { course = j; drawLearn(panel); }).catch(function () {});
+        if (!course) fetch("/data/course-menu.json").then(function (r) { return r.json(); }).then(function (j) { course = j; drawLearn(panel); }).catch(function () {});
         drawLearn(panel);
       } });
   }

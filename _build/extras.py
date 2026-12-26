@@ -8,6 +8,7 @@ esc = lambda s: _html.escape(str(s), quote=True)  # noqa: E731
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = json.load(open(os.path.join(ROOT, "data/course.json"), encoding="utf-8"))
+_N = sum(len(l["lessons"]) for l in C["levels"])
 V = {"review": 4, "certificate": 6, "plan": 4, "league": 1, "progress": 4, "templates": 1, "playground": 5}
 
 def wrap(inner, cls="tst"):
@@ -37,7 +38,7 @@ open(os.path.join(ROOT, "certificate.html"), "w", encoding="utf-8").write(page(
 
 # Trading plan builder
 open(os.path.join(ROOT, "plan.html"), "w", encoding="utf-8").write(page(
-    "/plan", "Free trading plan builder: write your plan in 5 minutes | BXTrades",
+    "/plan", "Free trading plan builder: done in 5 minutes | BXTrades",
     "Build your trading plan step by step: markets, sessions, setup, entry checklist, risk rules and when not to trade. Print it, copy it, or use it as your journal checklist.",
     wrap('''    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">Trading plan</li></ol></nav>
     <p class="kicker">Free tool · any market</p>
@@ -89,7 +90,7 @@ cards = "".join(f'''
         <a class="btn primary" href="/templates/{f}" download data-goatcounter-click="tpl-{f.split('.')[0]}">Download free</a></div>
       </article>''' for f, img, t, kind, d, n in TPL)
 open(os.path.join(ROOT, "templates.html"), "w", encoding="utf-8").write(page(
-    "/templates", "Free trading templates: journal spreadsheet, checklist, weekly review | BXTrades",
+    "/templates", "Free trading journal spreadsheet and templates | BXTrades",
     "Free trading templates: a trading journal spreadsheet that works out your R and win rate, a printable pre-market checklist, a weekly review sheet and a one-page trading plan.",
     wrap(f'''    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">Templates</li></ol></nav>
     <p class="kicker">Free · no sign-up</p>
@@ -101,7 +102,7 @@ open(os.path.join(ROOT, "templates.html"), "w", encoding="utf-8").write(page(
     current="/tools", crumbs=[("Home", "/"), ("Tools", "/tools"), ("Templates", "/templates")]))
 # Playgrounds
 open(os.path.join(ROOT, "playground.html"), "w", encoding="utf-8").write(page(
-    "/playground", "Trading playgrounds: build a candle, watch a stop hunt, see risk and leverage in action | BXTrades",
+    "/playground", "Trading playgrounds: learn by trying it | BXTrades",
     "Free interactive trading explainers: build your own candle, zoom from 5 minutes to daily, watch a stop hunt, see what risk does over 100 trades, drag a stop loss and compare leverage.",
     wrap('''    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Free course</a></li><li aria-current="page">Playgrounds</li></ol></nav>
     <p class="kicker">Free · learn by playing</p>
@@ -167,7 +168,7 @@ ABOUT = '''  <main class="page ab" id="about">
     <p class="lead">I'm Boris, or BX. I'm an engineering student learning to trade ES and NQ futures in public, and explaining one idea at a time in plain English.</p>
 
     <section class="ab-sec"><h2>What this site is</h2>
-      <p>Free tools, a free 87-lesson course and a daily chart game, for traders in any market. No sign-up, nothing to buy. Everything you type is saved in your own browser unless you choose to sign in.</p>
+      <p>Free tools, a free ''' + str(_N) + '''-lesson course and a daily quiz game, for traders in any market. No sign-up, nothing to buy. Everything you type is saved in your own browser unless you choose to sign in.</p>
     </section>
 
     <section class="ab-sec"><h2>Where I'm at, honestly</h2>
@@ -210,7 +211,7 @@ VOTE_OPTS = [
     ("checklist", "\"Ready to trade?\" checklist", "Tick your plan's rules before each trade. All ticked = go."),
     ("flashcards", "Daily 5 flashcards", "Five quick cards a day from lessons you've done, so they stick."),
     ("reality", "Reality-check calculators", "Drawdown recovery, honest compounding, funded payout after split and fees."),
-    ("clash-leagues", "Private Clash leagues", "Make a league code and play Candle Clash against your friends."),
+    ("clash-leagues", "Private Bull Run leagues", "Make a league code and play Bull Run against your friends."),
 ]
 VOTE = '''  <main class="page vt" id="vote">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Vote</li></ol></nav>

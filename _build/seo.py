@@ -78,7 +78,7 @@ for g in gl:
     <p class="small muted">Education only, not financial advice.</p>
     {"".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in ld)}
   </main>'''
-    W(f"what-is/{s}.html", page(path, f"{strip(t)}: meaning in trading, explained simply | BXTrades",
+    W(f"what-is/{s}.html", page(path, f"{strip(t)}: what it means in trading | BXTrades",
                                  (plain[:150].rsplit(" ", 1)[0] + "…") if len(plain) > 155 else plain,
                                  main, current="/learn/", og="og-home.jpg",
                                  crumbs=[("Home", "/"), ("Glossary", "/glossary"), (strip(t), path)]))
@@ -195,7 +195,7 @@ NYO_JS = '''<script>
   });
 })();
 </script>''' % json.dumps(sorted(MARKET_CLOSED))
-W("new-york-open-uk-time.html", page("/new-york-open-uk-time", "What time does the New York stock market open in the UK? | BXTrades",
+W("new-york-open-uk-time.html", page("/new-york-open-uk-time", "What time does the US stock market open in the UK? | BXTrades",
     "The New York stock market opens at 2:30pm UK time, or 1:30pm in the clock-change weeks. Live countdown, every key US time in UK time, and the dates to watch.",
     NYO, current="/tools", og="og-sessions.jpg", crumbs=[("Home", "/"), ("Tools", "/tools"), ("New York open in UK time", "/new-york-open-uk-time")],
     scripts=NYO_JS))

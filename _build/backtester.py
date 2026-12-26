@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from shell import page  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = {"css": 1, "js": 1, "engine": 1}
+V = {"css": 1, "js": 2, "engine": 1}
 
 TPL = [("orb", "Opening range breakout"), ("pdhl", "Yesterday's high/low sweep"), ("onhl", "Overnight high/low sweep"),
        ("fvg", "Fair value gap retest"), ("ema", "EMA crossover"), ("rsi", "RSI bounce"), ("brk", "20-candle breakout")]
@@ -141,9 +141,9 @@ main = f'''  <main class="page bt-page" id="bt">
   </main>'''
 
 open(os.path.join(ROOT, "backtester.html"), "w", encoding="utf-8").write(page(
-    "/backtester", "Free NQ strategy backtester: test your trading rules on real data | BXTrades",
+    "/backtester", "Free NQ strategy backtester on real data | BXTrades",
     "Build a trading strategy from simple blocks and backtest it on real Nasdaq futures (NQ) candles. Opening range breakouts, liquidity sweeps, fair value gaps, EMA and RSI. Free, no sign-up.",
     main, current="/tools", crumbs=[("Home", "/"), ("Tools", "/tools"), ("Strategy backtester", "/backtester")],
-    head_extra=f'<link rel="stylesheet" href="/backtester.css?v={V["css"]}">',
-    scripts=f'<script src="/engine/backtest.js?v={V["engine"]}"></script><script src="/backtester.js?v={V["js"]}"></script>'))
+    head_extra=f'<link rel="stylesheet" href="/pro.css?v=3"><link rel="stylesheet" href="/backtester.css?v={V["css"]}">',
+    scripts=f'<script src="/engine/backtest.js?v={V["engine"]}"></script><script src="/pro-ink.js?v=1"></script><script src="/backtester-pro.js?v=2"></script><script src="/backtester.js?v={V["js"]}"></script>'))
 print("Built backtester.html")

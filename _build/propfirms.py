@@ -80,7 +80,7 @@ for f in FIRMS:
     price = f'{money(f["price"])}<small>{"/month" if f["monthly"] else " one-time"}</small>'
     act = money(f["act"]) + (f'<small>{esc(f["act_note"])}</small>' if f["act_note"] else "")
     rows.append(f'''<tr data-firm="{f["id"]}" data-act="{f["act"]}" data-monthly="{1 if f["monthly"] else 0}" data-dll="{f["dll_k"]}" data-fdd="{f["fdd"]}" data-days="{f["days"]}" data-split="{f["split_n"]}" data-allin="{f["allin"]}" data-name="{esc(f["name"])}">
-        <th scope="row"><a href="{f["url"]}" rel="noopener nofollow" target="_blank">{esc(f["name"])}</a><small>{esc(f["plan"])}</small></th>
+        <th scope="row"><a href="/{f["name"].lower().replace(" ", "-")}-rules">{esc(f["name"])}</a><small>{esc(f["plan"])}</small><small><a class="pf-x" href="{f["url"]}" rel="noopener nofollow" target="_blank">Their site ↗</a></small></th>
         <td data-v="{f["allin"]}" class="pf-allin"><b>{money(f["allin"])}</b><small>{"first month + fee" if f["monthly"] else "price + fee"}</small></td>
         <td data-v="{f["price"]}">{price}</td>
         <td data-v="{f["act"]}" class="{"good" if f["act"] == 0 else ""}">{act}</td>
@@ -138,7 +138,7 @@ FAQ = [
     ("Are these real accounts?",
      "No. The evaluation and the first funded stage are simulated at all six firms. The payouts are real money. Each firm can move you to a live account later on its own terms."),
     ("Do you get paid to recommend any of these?",
-     "No. There are no affiliate links on this page. The links go straight to each firm."),
+     "No. There are no affiliate links on this page. The outside links go straight to each firm."),
 ]
 faq = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in FAQ)
 faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
@@ -172,6 +172,7 @@ CSS = '''<style>
 .pf-t th[scope=row],.pf-t thead th:first-child{position:sticky;left:0;background:var(--card);z-index:2;min-width:11rem;box-shadow:1px 0 0 var(--rule)}
 .pf-t thead th:first-child{background:var(--paper-2);z-index:3}
 .pf-t th[scope=row] a{font:700 1.02rem var(--serif);color:var(--ink);text-decoration:none}
+.pf-t th[scope=row] a.pf-x{font:500 .8rem var(--sans);color:var(--muted);text-decoration:underline}
 .pf-t th[scope=row] a:hover{text-decoration:underline}
 .pf-t small{display:block;font-size:.76rem;color:var(--muted);font-weight:400;margin-top:.15rem;line-height:1.3}
 .pf-t td.good{color:var(--green);font-weight:600}
@@ -376,12 +377,14 @@ MAIN = f'''  <main class="page pf">
     <script type="application/ld+json">{json.dumps(faq_ld)}</script>
   </main>'''
 
-out = page("/prop-firms", "Prop firm comparison: Topstep vs Apex vs Lucid vs Tradeify and more | BXTrades",
+out = page("/prop-firms", "Prop firm comparison: Topstep vs Apex vs Lucid | BXTrades",
            "The six biggest futures prop firms' 50K evaluations side by side: price, activation fee, drawdown type, daily loss limit, consistency rule and profit split. Checked " + CHECKED + ".",
            MAIN, current="/tools", og="og-home.jpg",
            crumbs=[("Home", "/"), ("Tools", "/tools"), ("Prop firm comparison", "/prop-firms")],
            head_extra=CSS, scripts=JS)
 open(os.path.join(ROOT, "prop-firms.html"), "w", encoding="utf-8").write(out)
+import firmguides  # noqa: E402  one rules page per firm
+print("Guides:", ", ".join(firmguides.build(FIRMS, SOURCES, CHECKED, firmguides.CSS)))
 # The Discord /prop command reads this
 json.dump({"checked": CHECKED, "firms": [{k: f[k] for k in ("id", "name", "plan", "price", "monthly", "act", "target", "mll", "dd", "fdd", "dll", "cons", "days", "split", "note")} for f in FIRMS]},
           open(os.path.join(ROOT, "data", "prop-firms.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

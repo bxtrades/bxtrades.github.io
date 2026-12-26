@@ -567,3 +567,15 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - Bull Run: the end screen lists what you missed with the reason, and "Retry" replays only those (never on the leaderboard). Event: `br-retry-start`. With fewer than 3 players today, the board shows each player's best run of the last 7 days. 14 of 18 players had only played once, so watch whether that changes.
 - News calendar: 2027 dates for CPI, jobs report, PPI, JOLTS (bls.gov/schedule/2027), GDP and PCE (bea.gov/news/schedule/next-year), added 26 Dec 2026. seo.py builds week pages five weeks ahead.
 - Discord bot: /start, /explain (suggests words as you type) and /prop (reads data/prop-firms.json, written by propfirms.py).
+
+## Tools round 4: gaps competitors charge for (26 Dec 2026)
+- Looked at Edgeful, TradingStats, NQ Stats, Steady Turtle, TradeZella, Tradervue, TraderSync, LuxAlgo Prop Firm Sim, BabyPips. Take ideas, never their words, code, numbers or look.
+- **Nasdaq odds** (`/odds`; `_build/odds.py` writes `data/odds.json` and the page, `odds.js`, `odds.css`). Guess first, then the count, the likely range (Wilson 95%) and a "So what?". Run `python3 _build/odds.py` whenever data/nq is topped up. The two 9:30 questions only have about 3 months of 5-minute candles, and the page says so. Events: `odds-<question>`.
+- **Journal exits** (`exits()` in journal-pro.js): trades can hold `mfe` and `mae` in R ("Best / Worst it got to"). 8+ trades show what a fixed target or tighter stop would have made. The replay simulator fills them in.
+- **Pass simulator:** best day rule (`cons`), and a Getting paid tab: chance of a first payout, and the average result of one attempt. Firm figures (`cons`, `fdd`, `split`, `fee`, `act`, `monthly`) live in firms.js and must match `_build/propfirms.py`.
+
+## Rest of the site (26 Dec 2026)
+- **Prop firm guides:** `/topstep-rules` and five more, one per firm. Text and layout in `_build/firmguides.py`, facts only in `_build/propfirms.py`, odds from the pass simulator's own code (`node _build/firm_odds.mjs` first, then `python3 _build/propfirms.py`). When a rule changes: propfirms.py, firms.js, then run both.
+- **`data/course-menu.json`** (27 KB) is for menus and /today. Never fetch course.json (1 MB) in the browser.
+- `shell.py` `fit()` trims Google descriptions to a full sentence under 160 characters. Titles: aim for 65 or fewer.
+- The builders for /risk, the market calculators and /backtester now include pro.css, pro-ink and the -pro scripts. They used to drop them. Compare script lists before committing a rebuild.

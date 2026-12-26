@@ -356,6 +356,9 @@ for _i, _lv in enumerate(C["levels"]):
     for _l in _lv["lessons"]:
         FIND.append({"id": _l["id"], "n": len(FIND) + 1, "t": _l["title"], "v": _i + 1, "l": _lv["title"], "c": ink(_lv["id"]),
                      "d": _l["idea"], "h": [x["h"] for x in _l["sections"]], "w": [w[0] for w in _l["words"]]})
+# What the menu and /today need from the course: 1 MB of lessons down to a small list
+json.dump({"levels": [{"id": lv["id"], "title": lv["title"], "lessons": [{k: x[k] for k in ("id", "title", "idea", "thumb") if x.get(k)} for x in lv["lessons"]]} for lv in C["levels"]]},
+          open(os.path.join(ROOT, "data/course-menu.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 json.dump(FIND, open(os.path.join(ROOT, "data/lesson-search.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 # ---------- find your level (questions in level_check.json, page logic in level-check.js) ----------
@@ -603,7 +606,7 @@ for li, lv in enumerate(C["levels"]):
     <div id="tst" aria-live="polite"></div>
   </main>'''
     open(os.path.join(ROOT, f'learn/test-{lv["id"]}.html'), "w", encoding="utf-8").write(page(
-        f'/learn/test-{lv["id"]}', f'Level {li + 1} test: {lv["title"]} | Free trading course | BXTrades',
+        f'/learn/test-{lv["id"]}', f'Level {li + 1} test: {lv["title"]} | BXTrades',
         f'Test yourself on Level {li + 1} of the free trading course: {lv["title"].lower()}. 10 quick questions, get 8 right to pass.', tmain,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (f"Level {li + 1} test", f'/learn/test-{lv["id"]}')],
         head_extra=FX_CSS, scripts=f'<script>window.BX_TEST = {data};</script>\n<script>{TEST_JS}</script>' + FX_JS))

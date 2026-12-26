@@ -2,7 +2,7 @@
 Keeps the head, top bar and footer the same as the rest of the site."""
 import html, json
 
-V = {"style": 42, "extras_css": 59, "extras_js": 94, "script": 40, "pages_css": 37, "site_fx": 5, "site_fx_js": 5, "finish": 6}
+V = {"style": 42, "extras_css": 59, "extras_js": 96, "script": 40, "pages_css": 37, "site_fx": 5, "site_fx_js": 5, "finish": 6}
 
 NAV = [("/", "Home", "nav-home"), ("/learn/", "Free course", ""), ("/cheatsheet", "Cheat sheets", ""),
        ("/bullrun", "Bull Run", ""), ("/calendar", "News", ""), ("/tools", "Tools", ""),
@@ -31,7 +31,18 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+def fit(d, n=160):
+    """Google cuts descriptions at about 160 characters, so stop at the last full sentence (or comma) that fits"""
+    if len(d) <= n: return d
+    cut = d[:n + 1]
+    for stop in (". ", "? ", ", ", " "):
+        i = cut.rfind(stop, 70)
+        if i > 0: return cut[:i].rstrip(" ,:") + ("?" if stop == "? " else ".")
+    return d
+
+
 def page(path, title, desc, main, current="", og="og-home.jpg", crumbs=None, head_extra="", scripts="", body_class="subpage"):
+    desc = fit(desc)
     url = "https://bxtrades.com" + path
     ld = ""
     if crumbs:
