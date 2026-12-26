@@ -255,51 +255,50 @@ assert all(len(st["levels"]) == 5 for st in STAGES), "each shelf holds five note
 _num = {lv["id"]: i + 1 for i, lv in enumerate(C["levels"])}
 _les = lambda st: sum(len(lv["lessons"]) for lv in C["levels"] if lv["id"] in st["levels"])  # noqa: E731
 _rng = lambda st: f'Levels {_num[st["levels"][0]]} to {_num[st["levels"][-1]]}'  # noqa: E731
+# Stage tabs: learn.js shows one shelf at a time. Without JavaScript they are plain #links and every shelf shows.
 STAGE_NAV = '<nav class="stg" aria-label="The four stages">' + "".join(
-    f'''<a class="stg-c" href="#stage-{st["id"]}" data-stage="{st["id"]}" data-goatcounter-click="stage-{st["id"]}" style="--c:{ST_COL[st["id"]]}"><span class="nb-cover" aria-hidden="true"><i></i><svg viewBox="0 0 200 240" preserveAspectRatio="none"><use href="#nb-{"ab"[k % 2]}"/></svg></span><span class="stg-k">Stage {k + 1}</span><b>{st["title"]}</b><span class="stg-w">{esc(st["who"])}</span><span class="stg-n"><span>{_rng(st)}</span><span data-stg>{_les(st)} lessons</span></span></a>'''
-    for k, st in enumerate(STAGES)) + "</nav>"
+    f'''<a class="stg-c" href="#stage-{st["id"]}" data-stage="{st["id"]}" data-goatcounter-click="stage-{st["id"]}" style="--c:{ST_COL[st["id"]]}"><b>{st["title"]}</b><span class="stg-n"><span>{_rng(st)}</span><span data-stg></span></span></a>'''
+    for st in STAGES) + "</nav>"
 levels_html = ['<div class="shelves">' + "".join(
     f'''<section class="shf" id="stage-{st["id"]}" data-stage="{st["id"]}" style="--c:{ST_COL[st["id"]]}"><div class="shf-h"><span class="shf-k" aria-hidden="true">{k + 1}</span><div><h2>{st["title"]}</h2><p><b>{_rng(st)}.</b> By the end: {esc(st["goal"][0].lower() + st["goal"][1:])}</p></div><p class="shf-n" data-shf></p></div><div class="shf-row five" role="tablist" aria-label="{st["title"]}">{"".join(tiles[k * 5:k * 5 + 5])}</div><svg class="shf-board" viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true"><use href="#nb-board"/></svg></section>'''
     for k, st in enumerate(STAGES)) + '</div>'] + panels
 ALL_MIN = sum(LV_MIN.values())
 HOURS = f"{ALL_MIN / 60:.1f}".rstrip("0").rstrip(".")
+HOURS_R = round(ALL_MIN / 60)
 RING_C = 326.7  # 2πr for r=52 in the progress ring
 
-hub_main = f'''  <main class="page course nbk" data-total="{TOTAL}" data-ids="{" ".join(ids)}">
+hub_main = f'''  <main class="page course nbk hub" data-total="{TOTAL}" data-ids="{" ".join(ids)}">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Free course</li></ol></nav>
     <div class="c-hero">
       <div class="c-hero-t">
-        <p class="kicker">Free course · by Boris</p>
         <h1 class="page-title">Trading Made <span class="hl">Simple</span></h1>
-        <p class="lead">Never traded before? Start at lesson 1 and go in order. {TOTAL} short lessons, each one building on the last, with charts, a practice drill and a quick quiz.</p>
+        <p class="lead">{TOTAL} short lessons, in order, from your first chart to your own strategy. All free, about {HOURS_R} hours in total.</p>
         <p class="fl-link" id="fl-hub">Know some already? <a href="/learn/find-your-level">Find your level</a> in 3 minutes.</p>
-        <p class="fl-link rd-link">New: <a href="/learn/real-days">Real days</a>. Play five real Nasdaq days, one candle at a time.</p>
-        <dl class="c-stats">
-          <div><dt>Lessons</dt><dd class="mono">{TOTAL}</dd></div>
-          <div><dt>Levels</dt><dd class="mono">{len(C["levels"])}</dd></div>
-          <div><dt>Hours</dt><dd class="mono">~{HOURS}</dd></div>
-          <div><dt>Cost</dt><dd class="mono">£0</dd></div>
-        </dl>
       </div>
       <div class="cprog">
-        <span class="cprog-k">Your progress</span>
         <div class="c-ring" aria-hidden="true"><svg viewBox="0 0 120 120" width="120" height="120"><circle class="c-ring-bg" cx="60" cy="60" r="52"/><circle class="c-ring-fg" cx="60" cy="60" r="52" stroke-dasharray="{RING_C}" stroke-dashoffset="{RING_C}"/></svg><span class="c-ring-n mono"><b data-pct>0</b>%</span></div>
         <div class="cprog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="{TOTAL}" aria-valuenow="0" aria-label="Course progress"><i style="width:0"></i></div>
         <p class="mono"><b data-done>0</b> of {TOTAL} lessons done</p>
         <a class="btn primary" id="c-go" href="/learn/{ids[0]}">Start lesson 1 →</a>
       </div>
     </div>
-    <section class="sk" data-sk="course" aria-label="Daily streak" hidden></section>
-    <div class="lf" id="lf" data-v="4" role="search">
-      <label for="lf-q">Looking for a lesson?</label>
-      <div class="lf-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 3.4Q17.6 3.6 17.5 10.4Q17.2 17.3 10.3 17.2Q3.4 16.9 3.6 10Q4 3.5 10.6 3.4M15.7 15.6L21 21.2"/></svg><input id="lf-q" type="search" placeholder="e.g. order blocks" autocomplete="off" spellcheck="false" maxlength="60" role="combobox" aria-expanded="false" aria-controls="lf-r" aria-autocomplete="list"><button type="button" class="lf-x" aria-label="Clear search" hidden>×</button></div>
-      <p class="lf-t">Try <button type="button">stop loss</button><button type="button">FVG</button><button type="button">backtest</button><button type="button">volume profile</button></p>
-      <p class="lf-n" role="status"></p>
-      <ul class="lf-r" id="lf-r" role="listbox" aria-label="Matching lessons" hidden></ul>
+    {SYMBOLS}<div class="lts-head"><h2 class="lts-h">Pick a level</h2>
+      <div class="lf" id="lf" data-v="4" role="search">
+        <label class="sr-only" for="lf-q">Search the lessons</label>
+        <div class="lf-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 3.4Q17.6 3.6 17.5 10.4Q17.2 17.3 10.3 17.2Q3.4 16.9 3.6 10Q4 3.5 10.6 3.4M15.7 15.6L21 21.2"/></svg><input id="lf-q" type="search" placeholder="Search lessons, e.g. stop loss" autocomplete="off" spellcheck="false" maxlength="60" role="combobox" aria-expanded="false" aria-controls="lf-r" aria-autocomplete="list"><button type="button" class="lf-x" aria-label="Clear search" hidden>×</button></div>
+        <p class="lf-t" hidden></p>
+        <div class="lf-p"><p class="lf-n" role="status"></p>
+        <ul class="lf-r" id="lf-r" role="listbox" aria-label="Matching lessons" hidden></ul></div>
+      </div>
     </div>
-    {SYMBOLS}<div class="lts-head"><h2 class="lts-h">Four stages, {len(C["levels"])} levels</h2><p class="lts-hint">Pick the stage that sounds like you, or start at Level 1 and go in order. Each notebook is one level.</p></div>
     {STAGE_NAV}
     {"".join(levels_html)}
+    <section class="c-more" aria-labelledby="c-more-h"><h2 id="c-more-h">Keep it going</h2>
+      <section class="sk" data-sk="course" aria-label="Daily streak" hidden></section>
+      <div data-path-here></div>
+      <p class="fl-link rd-link">Want to practise? <a href="/learn/real-days">Real days</a> plays five real Nasdaq days, one candle at a time.</p>
+      <div class="c-mst"></div>
+    </section>
     <a class="c-play" href="/playground" data-goatcounter-click="course-playground"><b>Try the playgrounds</b><span>Slide and drag to see what risk, stops and leverage really do. 2 minutes, no reading.</span></a>
     <p class="small muted c-note">Your progress saves in this browser. Use <b>Sign in</b> at the top if you want it on every device.</p>
   </main>'''
@@ -349,7 +348,7 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free trading course for complete beginners: {TOTAL} short lessons in order, from what trading is to your first practice trade, risk, strategy and prop firm evals.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/notebook.css?v=7">', scripts='<script src="/learn.js?v=19"></script><script src="/lesson-find.js?v=1"></script><script src="/level-check.js?v=3"></script>' + FX_JS))
+    head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/notebook.css?v=8">', scripts='<script src="/learn.js?v=20"></script><script src="/lesson-find.js?v=2"></script><script src="/level-check.js?v=3"></script>' + FX_JS))
 
 # ---------- lesson search (lesson-find.js): title, idea, headings and key words of every lesson. Raise data-v on #lf when it changes ----------
 FIND = []
@@ -389,7 +388,7 @@ open(os.path.join(ROOT, "learn/find-your-level.html"), "w", encoding="utf-8").wr
     <script type="application/json" id="fl-data">{CHK_DATA}</script>
   </main>''',
     current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), ("Find your level", "/learn/find-your-level")],
-    head_extra='<link rel="stylesheet" href="/notebook.css?v=7">\n  <link rel="stylesheet" href="/pro.css?v=2">',
+    head_extra='<link rel="stylesheet" href="/notebook.css?v=8">\n  <link rel="stylesheet" href="/pro.css?v=2">',
     scripts='<script src="/pro-ink.js?v=1"></script><script src="/level-check.js?v=3"></script>'))
 
 # ---------- lesson pages ----------
@@ -582,7 +581,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=6">', scripts='<script src="/learn.js?v=19"></script>' + FX_JS + '<script src="/nl.js?v=6" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
+        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=6">', scripts='<script src="/learn.js?v=20"></script>' + FX_JS + '<script src="/nl.js?v=6" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
 
 lost = [(k, m) for k, v in MARKS.items() for m in v if (k, m) not in USED]
 assert not lost, f"Highlights that don't match the lesson text any more: {lost}"

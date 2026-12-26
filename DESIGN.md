@@ -539,3 +539,7 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 ## Cheat sheet pack (25 Dec 2026)
 - `pack()` in `_build/cheatsheets.py` joins all the sheets into `cheatsheets/bxtrades-cheat-sheet-pack.pdf` with a clickable cover. Every sheet stays free on its own; the pack is the thank-you for joining the Sunday email. After changing or adding a sheet, rebuild it, raise `PACK ?v=` and `N` in `nl.js`.
 - `data-nl="sheets"` or `data-nl="sheet-..."` shows the pack version of the sign-up box. Anywhere else it's the normal one with the pack mentioned. The download appears as soon as the sign-up is saved, and stays for people already on the list.
+
+## Course page order (26 Dec 2026)
+- Levels come first: short header with one button, "Pick a level" with search beside it, the four stages as tabs (one shelf at a time), then the open level's lessons. Boris felt there was too much to scroll past before the course.
+- Streak, learning path, Real days, mastery, playgrounds and certificate live under the lessons in `.c-more`. Don't add anything between the header and the levels.

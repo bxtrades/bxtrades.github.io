@@ -37,7 +37,7 @@
       p.textContent = on === bx.length ? "Stage complete" : on + " of " + bx.length + " lessons";
       // the matching stage card at the top fills up too
       var sc = document.querySelector('.stg-c[data-stage="' + p.closest(".shf").dataset.stage + '"]');
-      if (sc) { sc.style.setProperty("--p", on / bx.length); sc.classList.toggle("done", on === bx.length); if (on) sc.querySelector("[data-stg]").textContent = on === bx.length ? "Done ✓" : on + " of " + bx.length + " done"; }
+      if (sc) { sc.style.setProperty("--p", on / bx.length); sc.classList.toggle("done", on === bx.length); sc.querySelector("[data-stg]").textContent = on === bx.length ? "Done ✓" : on ? on + " of " + bx.length + " done" : ""; }
     });
     // Course page: each level's own Start / Carry on button
     document.querySelectorAll("[data-lv-go]").forEach(function (b) {
@@ -90,7 +90,19 @@
   if (tiles.length) {
     main.classList.add("js-tabs");
     var tabs = null;
+    // The four stages are tabs too: only the shelf you're on shows, so the lessons sit right under it
+    var stages = [].slice.call(document.querySelectorAll(".stg-c")), shelves = [].slice.call(document.querySelectorAll(".shf"));
+    var stage = function (st) {
+      shelves.forEach(function (s) { s.hidden = s.dataset.stage !== st; });
+      stages.forEach(function (a) { if (a.dataset.stage === st) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    };
+    // Opening a stage picks its first unfinished level
+    var openStage = function (st) {
+      var own = tiles.filter(function (t) { return t.closest(".shf").dataset.stage === st; });
+      if (own.length) pick((own.filter(function (t) { return !t.classList.contains("done"); })[0] || own[0]).dataset.level);
+    };
     var pick = function (id, focus) {
+      var mine = document.getElementById("lt-" + id); if (mine) stage(mine.closest(".shf").dataset.stage);
       tiles.forEach(function (t) { var on = t.dataset.level === id; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
       document.querySelectorAll(".lv").forEach(function (p) {
         var show = p.dataset.level === id, was = !p.hidden;
@@ -118,6 +130,7 @@
         pick(tiles[(j + tiles.length) % tiles.length].dataset.level, true);
       });
     });
+    stages.forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); openStage(a.dataset.stage); }); });
     // Previous / next level links inside a panel
     document.querySelectorAll("[data-lv-jump]").forEach(function (a) {
       a.addEventListener("click", function (e) { e.preventDefault(); pick(a.dataset.lvJump); reveal(a.dataset.lvJump); });
@@ -143,10 +156,11 @@
     var start = location.hash.slice(1);
     var linked = !!document.getElementById("lt-" + start); // check before pick(), which writes the level into the address itself
     if (!linked) start = nextRow ? nextRow.closest(".lv").dataset.level : tiles[0].dataset.level;
-    pick(start);
+    var toStage = /^stage-/.test(location.hash.slice(1)) && document.getElementById(location.hash.slice(1));
+    if (toStage) { openStage(toStage.dataset.stage); setTimeout(function () { document.querySelector(".lts-head").scrollIntoView({ block: "start" }); }, 120); } else pick(start);
     // Arrived from a link to one level (e.g. the level badge on a lesson): open on that level's lessons
     if (linked) setTimeout(function () { reveal(start); }, 120);
-    window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if (document.getElementById("lt-" + h)) { pick(h); reveal(h); } });
+    window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if (document.getElementById("lt-" + h)) { pick(h); reveal(h); } else if (/^stage-/.test(h) && document.getElementById(h)) { openStage(h.slice(6)); document.querySelector(".lts-head").scrollIntoView({ block: "start" }); } });
   }
 
   // Quiz

@@ -189,3 +189,46 @@ html body main.course.nbk .stg-c:hover{transform:translateY(-4px)}
   .nbk .shf-h{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.2rem .8rem}.shf-h>div{flex:1;min-width:0}html body main.course.nbk .shf-h .shf-n{flex-basis:100%;margin:0 0 0 3.7rem}}
 @media(prefers-reduced-motion:reduce){html body main.course.nbk .stg-c,html body main.course.nbk .stg-c:hover{transition:none;transform:none}}
 .rd-link{margin-top:.35rem}
+
+/* ----- Course page, 26 Dec 2026: levels first. Short header, stages as tabs, one shelf at a time, extras under the lessons ----- */
+html body main.course.hub .c-hero{grid-template-columns:minmax(0,1fr) 23rem;gap:1.2rem 3rem;align-items:center;margin:0 0 1.9rem}
+html body main.course.hub .c-hero .page-title{font-size:clamp(2.1rem,4.6vw,3.3rem);margin:0 0 .55rem}
+.hub .fl-link{margin-top:.6rem}
+html body main.course.hub .cprog{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ring p" "ring btn";align-items:center;text-align:left;gap:.5rem 1.1rem;padding:1rem 1.15rem;margin:0}
+html body main.course.hub .cprog .c-ring{grid-area:ring;width:88px;height:88px}
+html body main.course.hub .cprog .c-ring svg{width:88px;height:88px}
+html body main.course.hub .cprog .c-ring-n b{font-size:1.45rem}
+html body main.course.hub .cprog>p.mono:first-of-type{grid-area:p;align-self:end}
+html body main.course.hub .cprog .btn{grid-area:btn;align-self:start;margin:0;padding:.7rem .9rem;line-height:1.25}
+html body main.course.hub .lts-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem 2rem;margin:0;scroll-margin-top:84px}
+html body main.course.hub .lts-head h2.lts-h{font-size:clamp(1.5rem,3vw,1.9rem)!important}
+.hub .lf{position:relative;margin:0;flex:0 1 23rem;max-width:none}
+.hub .lf-b{border-width:1.5px;box-shadow:none}.hub .lf-b svg{width:21px;height:21px;margin-left:.85rem}
+html body .hub .lf-b input{font-size:1rem;min-height:46px;padding:.5rem .7rem}
+.hub .lf-x{height:46px}
+.hub .lf-p{position:absolute;right:0;top:calc(100% + 8px);width:min(34rem,calc(100vw - 32px));z-index:30;max-height:min(70vh,30rem);overflow:auto;background:var(--card);border:1px solid var(--soft-line-strong);border-radius:14px;box-shadow:var(--shadow-lg);padding:.5rem .8rem}
+.hub .lf-p:not(:has(.lf-r:not([hidden]))):not(:has(.lf-n:not(:empty))){display:none}
+.hub .lf-n{margin:.3rem 0}
+.hub .stg{gap:.6rem;margin:1rem 0 1.5rem}
+html body main.course.hub .stg-c{min-height:62px;padding:.65rem .95rem .7rem;justify-content:center;border:1.5px solid var(--soft-line-strong);border-radius:12px;background:var(--card);overflow:hidden}
+html body main.course.hub .stg-c:hover{transform:none;background:color-mix(in srgb,var(--c) 14%,var(--card))}
+html body main.course.hub .stg-c[aria-current]{background:color-mix(in srgb,var(--c) 30%,var(--card));border-color:var(--ink)}
+.hub .stg-c::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:calc(var(--p,0)*100%);background:var(--c)}
+.hub .stg-c b{font-size:1.18rem;margin:0}.hub .stg-n{font-weight:500;font-size:.88rem;color:var(--body-ink);margin:.05rem 0 0}
+.hub .shelves{margin:0 0 1.8rem}.hub .shf[hidden]{display:none}
+.hub .shf-k,.hub .shf-h h2{display:none}.nbk.hub .shf-h{margin-bottom:1rem}
+.hub .shf-h p b{display:none}
+html body main.course.nbk.hub .shf-row .lt{min-height:15.6rem}
+.hub .c-more{margin:3rem 0 0}.hub .c-more>h2{font:600 1.7rem/1.2 var(--serif);letter-spacing:-.01em;margin:0 0 1rem}
+.hub .c-more .lpath{margin:0 0 1.4rem}.hub .c-more .rd-link{margin:0 0 .8rem}
+.hub .c-mst .mst-all{font-size:.92rem;margin:0 0 1.4rem}
+@media(max-width:900px){
+  html body main.course.hub .c-hero{grid-template-columns:minmax(0,1fr);margin-bottom:1.5rem}
+  html body main.course.hub .cprog .c-ring,html body main.course.hub .cprog .c-ring svg{width:76px;height:76px}
+  .hub .stg{gap:.5rem;margin:.8rem 0 1.1rem}.hub .stg-c b{font-size:1.05rem}
+  html body main.course.hub .stg-c{padding:.55rem .8rem .65rem}
+}
+@media(max-width:600px){html body main.course.hub .lts-head{flex-direction:column;align-items:stretch;gap:.6rem}.hub .lf{flex:none}.hub .lf-p{left:0;width:auto}}
+.hub .lf-t{display:none}
+@media(max-width:600px){html body main.course.hub .shf-h{display:none}html body main.course.nbk.hub .shf-row .lt{min-height:0;padding-top:.8rem;padding-bottom:.8rem}.hub .shf-row .lt .lt-g{margin-top:.5rem;margin-bottom:.5rem}.hub .shf-row{padding-top:10px}.hub .fl-link{font-size:1rem}}
+@media(max-width:600px){.hub .stg-n [data-stg]{display:none}.hub .lf,.hub .lf-b{min-width:0;max-width:100%}}

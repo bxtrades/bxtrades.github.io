@@ -563,7 +563,7 @@
   };
 })();
 
-// ----- Learning paths: 8 lessons picked for each trading style (from the /quiz result) -----
+// ----- Learning paths: lessons picked for each trading style (from the /quiz result) -----
 window.BX_PATHS = {
   s: ["what-is-trading", "candlesticks", "timeframes", "setting-up-your-charts", "pips-lots-and-spreads", "order-types", "stop-loss-placement", "position-sizing", "what-a-trade-really-costs", "trading-sessions", "the-opening-range", "fomo-and-overtrading", "a-daily-routine"],
   d: ["what-is-trading", "candlesticks", "support-and-resistance", "setting-up-your-charts", "position-sizing", "liquidity", "break-of-structure", "order-blocks", "trading-sessions", "previous-day-high-and-low", "trend-days-and-range-days", "setup-break-and-retest", "cpi-and-inflation", "trading-indices-and-futures", "a-daily-routine", "a-full-trade"],
@@ -571,7 +571,7 @@ window.BX_PATHS = {
   p: ["what-is-trading", "what-you-can-trade", "how-the-market-moves", "position-sizing", "leverage", "moving-averages", "interest-rates", "cpi-and-inflation", "risk-on-risk-off", "trading-gold", "losing-streaks"]
 };
 (function () {
-  var anchor = document.querySelector("main.course .lts-head") || document.querySelector("main.course .lts-h");
+  var anchor = document.querySelector("main.course [data-path-here]");
   if (!anchor) return;
   var NAMES = { s: "Scalper", d: "Day trader", w: "Swing trader", p: "Position trader" };
   var type = null, done = {};
@@ -588,13 +588,13 @@ window.BX_PATHS = {
   fetch("/data/lessons.json?v=5").then(function (r) { return r.json(); }).then(function (all) {
     var T = {}; all.forEach(function (l) { T[l[0]] = l[1]; });
     var n = ids.filter(function (id) { return done[id]; }).length, next = ids.filter(function (id) { return !done[id]; })[0];
-    box.innerHTML = '<p class="lpath-k">Your path · ' + NAMES[type] + '</p><h2>' + (next ? n + " of 8 done" : "Path complete 🎉") + "</h2>" +
-      '<div class="lpath-bar"><i style="width:' + (100 * n / 8) + '%"></i></div>' +
+    box.innerHTML = '<p class="lpath-k">Your path · ' + NAMES[type] + '</p><h2>' + (next ? n + " of " + ids.length + " done" : "Path complete 🎉") + "</h2>" +
+      '<div class="lpath-bar"><i style="width:' + (100 * n / ids.length) + '%"></i></div>' +
       '<ol class="lpath-list">' + ids.map(function (id) {
         return '<li class="' + (done[id] ? "done" : id === next ? "next" : "") + '"><a href="/learn/' + id + '">' + (T[id] || id) + "</a></li>";
       }).join("") + "</ol>" +
       (next ? '<a class="lpath-go" href="/learn/' + next + '">' + (n ? "Carry on: " : "Start: ") + (T[next] || next) + " ›</a>" : '<a class="lpath-go" href="/quiz">Retake the quiz for a new path ›</a>') +
-      '<p class="lpath-small">Not your style? <a href="/quiz">Retake the quiz</a> or pick any level below.</p>';
+      '<p class="lpath-small">Not your style? <a href="/quiz">Retake the quiz</a> or pick any level above.</p>';
   }).catch(function () { box.remove(); });
 })();
 
@@ -666,7 +666,7 @@ if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-
       var m = p.querySelector(".mst-c"); if (!m) { m = document.createElement("span"); m.className = "mst-c"; p.appendChild(m); }
       m.textContent = " · " + c + " mastered";
     });
-    var cp = document.querySelector(".cprog");
+    var cp = document.querySelector(".c-mst") || document.querySelector(".cprog");
     if (cp) {
       var line = cp.querySelector(".mst-all");
       if (!line) { line = document.createElement("p"); line.className = "mst-all mono"; var after = cp.querySelector("p"); cp.insertBefore(line, after ? after.nextSibling : null); }
