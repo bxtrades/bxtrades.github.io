@@ -348,7 +348,7 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free trading course for complete beginners: {TOTAL} short lessons in order, from what trading is to your first practice trade, risk, strategy and prop firm evals.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/notebook.css?v=8">', scripts='<script src="/learn.js?v=20"></script><script src="/lesson-find.js?v=2"></script><script src="/level-check.js?v=3"></script>' + FX_JS))
+    head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/notebook.css?v=8">', scripts='<script src="/learn.js?v=21"></script><script src="/lesson-find.js?v=2"></script><script src="/level-check.js?v=3"></script>' + FX_JS))
 
 # ---------- lesson search (lesson-find.js): title, idea, headings and key words of every lesson. Raise data-v on #lf when it changes ----------
 FIND = []
@@ -483,7 +483,7 @@ for i, le in enumerate(flat):
         k = (le["n"] + qi) % len(q["a"])
         order = list(range(len(q["a"])))[k:] + list(range(len(q["a"])))[:k]
         opts = "".join(f'<button type="button" class="qz-o" data-i="{pos}">{esc(q["a"][oi])}</button>' for pos, oi in enumerate(order))
-        qs.append(f'<li class="qz-q" data-c="{order.index(q["c"])}"><p class="qz-t">{qi + 1}. {esc(q["q"])}</p><div class="qz-os">{opts}</div><p class="qz-f" role="status"></p></li>')
+        qs.append(f'<li class="qz-q" data-c="{order.index(q["c"])}"{f' data-e="{esc(q["e"])}"' if q.get("e") else ""}><p class="qz-t">{qi + 1}. {esc(q["q"])}</p><div class="qz-os">{opts}</div><p class="qz-f" role="status"></p></li>')
     lv_flat = [x for x in flat if x["level"] is lv]
     pos = lv_flat.index(le) + 1
     steps = "".join(f'<a href="/learn/{x["id"]}" data-id="{x["id"]}" class="st{" here" if x is le else ""}" title="{esc(x["title"])}"{" aria-current=\"page\"" if x is le else ""}><span class="sr-only">Lesson {x["n"]}: {esc(x["title"])}</span></a>' for x in lv_flat)
@@ -581,7 +581,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=6">', scripts='<script src="/learn.js?v=20"></script>' + FX_JS + '<script src="/nl.js?v=6" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
+        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=6">', scripts='<script src="/learn.js?v=21"></script>' + FX_JS + '<script src="/nl.js?v=6" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
 
 lost = [(k, m) for k, v in MARKS.items() for m in v if (k, m) not in USED]
 assert not lost, f"Highlights that don't match the lesson text any more: {lost}"

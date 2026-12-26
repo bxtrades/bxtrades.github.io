@@ -561,3 +561,9 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - **Chance of passing from here** (`BXEval.odds` in tracker-pro.js, Your progress tab): replays the visitor's own trades from today's balance with the same rules as `compute()`. Needs 10 trades with 3 wins and 3 losses. Never shows 0% or 100%.
 - **Stop as a distance** (risk.js, also on the five market pages): "Use distance" takes pips or points instead of two prices.
 - Tests: `node --test engine/test/*.test.js`.
+
+## Usage-led fixes (26 Dec 2026)
+- Quiz explanations: every quiz question in levels 1 to 5 has `"e"` in data/course.json, shown under the answer whether it was right or wrong, and again on /review. Add `e` to levels 6 to 20 next.
+- Bull Run: the end screen lists what you missed with the reason, and "Retry" replays only those (never on the leaderboard). Event: `br-retry-start`. With fewer than 3 players today, the board shows each player's best run of the last 7 days. 14 of 18 players had only played once, so watch whether that changes.
+- News calendar: 2027 dates for CPI, jobs report, PPI, JOLTS (bls.gov/schedule/2027), GDP and PCE (bea.gov/news/schedule/next-year), added 26 Dec 2026. seo.py builds week pages five weeks ahead.
+- Discord bot: /start, /explain (suggests words as you type) and /prop (reads data/prop-firms.json, written by propfirms.py).

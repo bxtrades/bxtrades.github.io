@@ -1,4 +1,4 @@
-// BXTrades Discord commands: /size, /news, /bullrun (old /clash), /league  (a Supabase Edge Function, slug "discord")
+// BXTrades Discord commands: /start, /explain, /prop, /size, /news, /bullrun (old /clash), /league  (a Supabase Edge Function, slug "discord")
 // Discord sends each slash command here as an HTTP request. We check it's really from Discord (Ed25519 signature
 // with the bot's PUBLIC key, which isn't a secret), then reply with a short message and a link to the full tool.
 // Settings (Supabase → Edge Functions → Secrets): DISCORD_PUBLIC_KEY. SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are built in.
@@ -139,17 +139,74 @@ async function league() {
   return reply("Weekly XP league", lines, `${SITE}/league`, "See the full table and join");
 }
 
+// ---------- /start: the answer to "how do I start?" ----------
+const PATHS: Record<string, string[]> = {
+  new: ["1. **Lesson 1, 5 minutes:** [What is trading?](https://bxtrades.com/learn/what-is-trading)", "2. **Learn to read a candle:** [Candlesticks](https://bxtrades.com/learn/candlesticks)",
+    "3. **Set up a free practice account:** [step by step](https://bxtrades.com/learn/open-a-practice-account). No deposit needed.", "4. **Take one practice trade:** [your first practice trade](https://bxtrades.com/learn/your-first-practice-trade)"],
+  basics: ["1. **Check what you know:** [Find your level](https://bxtrades.com/learn/find-your-level)", "2. **Pick one setup and test it** in the [replay simulator](https://bxtrades.com/replay)",
+    "3. **Write your rules down:** [trading plan](https://bxtrades.com/plan)", "4. **Log 20 trades:** [free journal](https://bxtrades.com/journal)"],
+  prop: ["1. **Compare the firms:** [rules side by side](https://bxtrades.com/prop-firms)", "2. **Check your odds before you pay:** [pass simulator](https://bxtrades.com/simulator)",
+    "3. **Work out your size:** [prop calculator](https://bxtrades.com/prop-calculator)", "4. **Track your room each day:** [eval tracker](https://bxtrades.com/tracker)"],
+};
+function start(o: Record<string, number | string>) {
+  const p = PATHS[String(o.level)] ? String(o.level) : "new";
+  return reply("Where to start", [...PATHS[p], "", "Stuck on something? Ask in the questions channel and say what you've tried. _Most people lose money trading, so practise for free first._"], `${SITE}/learn/`, "See the whole free course");
+}
+
+// ---------- /explain: any trading word in plain English ----------
+type Term = { id: string; t: string; d: string; m: string[]; l: string | null };
+let TERMS: Term[] = [];
+async function terms() { if (!TERMS.length) { const r = await fetch(`${SITE}/data/glossary.json`); if (!r.ok) throw new Error("glossary"); TERMS = await r.json(); } return TERMS; }
+const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+// Best matches first: the exact word, then starts with it, then contains it
+async function findTerms(w: string) {
+  const q = plain(w), all = await terms(); if (!q) return all.slice(0, 25);
+  return all.map((t) => {
+    const names = [t.t, ...(t.m ?? [])].map(plain);
+    const s = t.id === w || names.includes(q) ? 3 : names.some((n) => n.startsWith(q)) ? 2 : names.some((n) => (" " + n).includes(" " + q)) || (q.length > 3 && names.some((n) => n.length > 2 && (" " + q + " ").includes(" " + n + " "))) ? 1 : 0;
+    return { t, s };
+  }).filter((x) => x.s).sort((a, b) => b.s - a.s).map((x) => x.t);
+}
+async function explain(o: Record<string, number | string>) {
+  const w = String(o.word ?? "").slice(0, 60), hit = (await findTerms(w))[0];
+  if (!hit) return json({ type: 4, data: { content: `I don't have "${w.replace(/[`*_~|<>@\\[\]()]/g, "")}" yet. Try another word, or look through ${SITE}/glossary`, flags: 64, allowed_mentions: { parse: [] } } });
+  return reply(hit.t, [hit.d], hit.l ? `${SITE}/learn/${hit.l}` : `${SITE}/glossary`, hit.l ? "Read the free lesson" : "See the full glossary");
+}
+
+// ---------- /prop: one firm's rules ----------
+async function prop(o: Record<string, number | string>) {
+  const r = await fetch(`${SITE}/data/prop-firms.json`); if (!r.ok) throw new Error("firms");
+  const d = await r.json(), f = d.firms.find((x: { id: string }) => x.id === o.firm); if (!f) throw new Error("firm");
+  const n = (v: number) => "$" + v.toLocaleString("en-US"), dd: Record<string, string> = { eod: "end of day", intraday: "intraday (moves with every new high)" };
+  return reply(`${f.name}: ${f.plan}`, [
+    `**List price:** ${n(f.price)}${f.monthly ? " a month" : " once"}${f.act ? `, plus ${n(f.act)} when you pass` : ", no activation fee"}`,
+    `**Profit target:** ${n(f.target)} · **Max drawdown:** ${n(f.mll)}`,
+    `**Drawdown in the eval:** ${dd[f.dd]} · **once funded:** ${dd[f.fdd]}`,
+    `**Daily loss limit:** ${f.dll} · **Best day rule:** ${f.cons}`,
+    `**Fastest pass:** ${f.days} day${f.days === 1 ? "" : "s"} · **You keep:** ${f.split}`,
+    "", `_Checked ${d.checked}. Rules change often, so read the firm's own page before you pay._`,
+  ], `${SITE}/prop-firms`, "Compare all six firms");
+}
+
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("BXTrades Discord commands", { status: 200 });
   const body = await req.text();
   if (!(await verified(req, body))) return new Response("Bad signature", { status: 401 });
   const i = JSON.parse(body);
   if (i.type === 1) return json({ type: 1 }); // Discord's check that this address works
+  if (i.type === 4) { // suggestions while someone types a word into /explain
+    let list: Term[] = [];
+    try { list = await findTerms(String((i.data.options ?? []).find((o: { focused?: boolean }) => o.focused)?.value ?? "")); } catch (_e) { /* no suggestions */ }
+    return json({ type: 8, data: { choices: list.slice(0, 25).map((t) => ({ name: t.t.slice(0, 100), value: t.id })) } });
+  }
   if (i.type !== 2) return json({ type: 4, data: { content: "Not sure what that was." } });
   const opts: Record<string, number | string> = {};
   for (const o of i.data.options ?? []) opts[o.name] = o.value;
   try {
     switch (i.data.name) {
+      case "start": return start(opts);
+      case "explain": return await explain(opts);
+      case "prop": return await prop(opts);
       case "size": return size(opts);
       case "news": return await news();
       case "clash": case "bullrun": return await bullrun();

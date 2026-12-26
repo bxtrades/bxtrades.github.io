@@ -382,4 +382,7 @@ out = page("/prop-firms", "Prop firm comparison: Topstep vs Apex vs Lucid vs Tra
            crumbs=[("Home", "/"), ("Tools", "/tools"), ("Prop firm comparison", "/prop-firms")],
            head_extra=CSS, scripts=JS)
 open(os.path.join(ROOT, "prop-firms.html"), "w", encoding="utf-8").write(out)
+# The Discord /prop command reads this
+json.dump({"checked": CHECKED, "firms": [{k: f[k] for k in ("id", "name", "plan", "price", "monthly", "act", "target", "mll", "dd", "fdd", "dll", "cons", "days", "split", "note")} for f in FIRMS]},
+          open(os.path.join(ROOT, "data", "prop-firms.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("Built prop-firms.html:", len(FIRMS), "firms, checked", CHECKED)

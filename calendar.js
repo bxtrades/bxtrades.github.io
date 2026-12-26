@@ -210,15 +210,15 @@
     if (state.range === "all") list = list.filter(function (e) { return e.ms > now - 3600e3; });
     if (!list.length) {
       var lastConf = Object.keys(data.confirmedThrough).map(function (k) { return data.confirmedThrough[k]; }).sort()[0];
-      if (state.range === "month") { tbody.innerHTML = '<tr class="cal-empty"><td colspan="5">' + (b[0] > lastConf && weekday(b[0]) % 6 ? "No confirmed releases this day yet. Some 2027 dates aren't published by the agencies yet." : "No releases this day" + (state.imp[1] ? "." : " at these impact levels. Try switching on Low.")) + " Pick another day above.</td></tr>"; return; }
+      if (state.range === "month") { tbody.innerHTML = '<tr class="cal-empty"><td colspan="5">' + (b[0] > lastConf && weekday(b[0]) % 6 ? "No confirmed releases this day yet. Some dates this far ahead aren't published." : "No releases this day" + (state.imp[1] ? "." : " at these impact levels. Try switching on Low.")) + " Pick another day above.</td></tr>"; return; }
       tbody.innerHTML = '<tr class="cal-empty"><td colspan="5">' + (b[0] > lastConf
-        ? "No confirmed releases here yet. The BLS and BEA publish their 2027 dates later, and they'll appear as soon as they do."
+        ? "No confirmed releases here yet. Some dates this far ahead aren't published, and they'll appear as soon as they are."
         : "Nothing at these impact levels in this range. Try switching on Medium or Low.") + "</td></tr>";
       return;
     }
     var html = "", lastDay = "";
     var firstGap = Object.keys(data.confirmedThrough).map(function (k) { return data.confirmedThrough[k]; }).sort()[0];
-    if (b[1] > firstGap && state.range !== "month") html += '<tr class="cal-gap"><td colspan="5">Some 2027 dates aren\'t out yet: CPI, the jobs report, PPI, JOLTS, GDP and PCE appear here as soon as the BLS and BEA publish them.</td></tr>';
+    if (b[1] > firstGap && state.range !== "month") html += '<tr class="cal-gap"><td colspan="5">Some dates this far ahead aren\'t published yet. They\'ll appear here as soon as they are.</td></tr>';
     list.forEach(function (e) {
       var k = dayKey(e.ms);
       if (k !== lastDay && state.range !== "month") {

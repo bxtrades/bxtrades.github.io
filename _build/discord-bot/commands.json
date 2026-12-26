@@ -1,12 +1,8 @@
 [
-  {"name": "size", "type": 1, "description": "Work out your position size from your account, risk % and stop",
-   "options": [
-     {"type": 3, "name": "market", "description": "What you're trading", "required": true, "choices": [
-       {"name": "MNQ (micro Nasdaq)", "value": "mnq"}, {"name": "NQ (Nasdaq)", "value": "nq"}, {"name": "MES (micro S&P)", "value": "mes"},
-       {"name": "ES (S&P 500)", "value": "es"}, {"name": "Gold (XAU/USD)", "value": "gold"}, {"name": "Forex (EUR/USD and other USD-quoted pairs)", "value": "fx"}]},
-     {"type": 10, "name": "account", "description": "Account size in dollars, e.g. 50000", "required": true, "min_value": 1},
-     {"type": 10, "name": "risk_percent", "description": "Risk per trade in %, e.g. 0.5", "required": true, "min_value": 0.01, "max_value": 100},
-     {"type": 10, "name": "stop", "description": "Stop size: points (futures), pips (forex) or dollars (gold)", "required": true, "min_value": 0.01}]},
+  {"name": "start", "type": 1, "description": "New here? Your first four steps, free", "options": [{"type": 3, "name": "level", "description": "Where you are now", "required": true, "choices": [{"name": "Never traded before", "value": "new"}, {"name": "I know the basics", "value": "basics"}, {"name": "Going for a prop firm", "value": "prop"}]}]},
+  {"name": "explain", "type": 1, "description": "Any trading word in plain English", "options": [{"type": 3, "name": "word", "description": "e.g. liquidity, drawdown, FVG", "required": true, "autocomplete": true}]},
+  {"name": "prop", "type": 1, "description": "One prop firm's 50K rules at a glance", "options": [{"type": 3, "name": "firm", "description": "Which firm", "required": true, "choices": [{"name": "Topstep", "value": "topstep"}, {"name": "Apex Trader Funding", "value": "apex"}, {"name": "Lucid Trading", "value": "lucid"}, {"name": "Tradeify", "value": "tradeify"}, {"name": "Take Profit Trader", "value": "tpt"}, {"name": "My Funded Futures", "value": "mffu"}]}]},
+  {"name": "size", "type": 1, "description": "Work out your position size from your account, risk % and stop", "options": [{"type": 3, "name": "market", "description": "What you're trading", "required": true, "choices": [{"name": "MNQ (micro Nasdaq)", "value": "mnq"}, {"name": "NQ (Nasdaq)", "value": "nq"}, {"name": "MES (micro S&P)", "value": "mes"}, {"name": "ES (S&P 500)", "value": "es"}, {"name": "Gold (XAU/USD)", "value": "gold"}, {"name": "Forex (EUR/USD and other USD-quoted pairs)", "value": "fx"}]}, {"type": 10, "name": "account", "description": "Account size in dollars, e.g. 50000", "required": true, "min_value": 1}, {"type": 10, "name": "risk_percent", "description": "Risk per trade in %, e.g. 0.5", "required": true, "min_value": 0.01, "max_value": 100}, {"type": 10, "name": "stop", "description": "Stop size: points (futures), pips (forex) or dollars (gold)", "required": true, "min_value": 0.01}]},
   {"name": "news", "type": 1, "description": "The next big US news releases, in your own time zone"},
   {"name": "bullrun", "type": 1, "description": "Today's Bull Run: who's played and the top traders"},
   {"name": "league", "type": 1, "description": "This week's XP league top 5"}

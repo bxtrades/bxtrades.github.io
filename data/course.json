@@ -287,7 +287,8 @@
         "You made £5",
         "Nothing, it doesn't count"
        ],
-       "c": 0
+       "c": 0,
+       "e": "£45 is £5 less than you paid, so that's your loss."
       },
       {
        "q": "You think the price will fall. What would you do?",
@@ -296,7 +297,8 @@
         "Go short",
         "Buy and hold"
        ],
-       "c": 1
+       "c": 1,
+       "e": "Going short means selling first and buying back cheaper, so you gain when price falls."
       },
       {
        "q": "What's the main difference between trading and investing?",
@@ -305,7 +307,8 @@
         "Trading can't lose money",
         "Investing only works on a phone"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Traders hold for minutes to weeks. Investors hold for years. Both can lose money."
       }
      ],
      "drill": {
@@ -545,7 +548,8 @@
         "£3",
         "£53"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Price moved £3 and you had 10 units. 3 × 10 = £30."
       },
       {
        "q": "Your trade shows +£15 but it's still open. What do you have?",
@@ -554,7 +558,8 @@
         "£15 in the bank",
         "A finished trade"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Until you close it, the number moves with every tick. It only becomes yours when you close."
       },
       {
        "q": "Which part of a trade do you fully control?",
@@ -563,7 +568,8 @@
         "How far price moves",
         "Which way price goes"
        ],
-       "c": 0
+       "c": 0,
+       "e": "The market decides where price goes. You decide how much you buy, so that's where your control is."
       }
      ],
      "drill": {
@@ -721,7 +727,8 @@
         "US stocks",
         "Forex"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Crypto never closes. Shares and forex both shut for the weekend."
       },
       {
        "q": "What is an index, like the S&P 500?",
@@ -730,7 +737,8 @@
         "A single company's shares",
         "A type of currency"
        ],
-       "c": 0
+       "c": 0,
+       "e": "It's like an average score for a whole class. The S&P 500 follows about 500 big US companies."
       },
       {
        "q": "What's the best way to start?",
@@ -739,7 +747,8 @@
         "Trade every market at once",
         "Change market every week"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Each market has its own habits. Learning one well beats half-knowing five."
       }
      ],
      "drill": {
@@ -937,7 +946,8 @@
         "It's in a busy market",
         "It makes money in a day"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Day traders finish the day with nothing open, win or lose."
       },
       {
        "q": "You work 9 to 5 and can't look at charts. What fits best?",
@@ -946,7 +956,8 @@
         "Scalping",
         "Trading on your lunch break"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Swing trades last days, so you can check them in the evening. Scalping needs you at the screen."
       },
       {
        "q": "Why do costs hurt scalpers most?",
@@ -955,7 +966,8 @@
         "They pay higher spreads",
         "They only trade at night"
        ],
-       "c": 0
+       "c": 0,
+       "e": "If you aim for £5 and pay £1 in costs, a fifth is gone. The same £1 barely dents a £100 target."
       }
      ],
      "drill": {
@@ -1086,7 +1098,8 @@
         "About 10%",
         "Nobody knows"
        ],
-       "c": 0
+       "c": 0,
+       "e": "The FCA puts it at around 80%. It's normal to find this hard."
       },
       {
        "q": "Someone messages you offering guaranteed returns. What is it?",
@@ -1095,7 +1108,8 @@
         "A lucky break",
         "A normal broker"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Nobody can guarantee a trading result, so anyone who promises one is lying to you."
       },
       {
        "q": "What should you do before using real money?",
@@ -1104,7 +1118,8 @@
         "Borrow more so the wins are bigger",
         "Copy someone from social media"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Lots of practice trades show you if your plan works before it costs you anything."
       }
      ],
      "drill": {
@@ -1214,7 +1229,8 @@
         "A broker's contract",
         "A printed trading log"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Prices are real but the money isn't, like a flight simulator for trading."
       },
       {
        "q": "In the UK, where can you check a broker is genuine?",
@@ -1223,7 +1239,8 @@
         "Its TikTok comments",
         "Its own adverts"
        ],
-       "c": 0
+       "c": 0,
+       "e": "It's the regulator's own list. A broker can write anything it likes in its adverts."
       },
       {
        "q": "Which of these do you need to start practising?",
@@ -1232,7 +1249,8 @@
         "A £500 course",
         "Three monitors"
        ],
-       "c": 0
+       "c": 0,
+       "e": "The app and a practice account are all you need. Courses and screens can wait."
       }
      ],
      "drill": {
@@ -1474,7 +1492,8 @@
         "The price to rise",
         "Nothing to happen"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Bears swipe down, bulls push up. Bearish means expecting a fall."
       },
       {
        "q": "What does it mean if you're flat?",
@@ -1483,7 +1502,8 @@
         "You broke even today",
         "The market isn't moving"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Flat means you're out of the market, with nothing at risk."
       },
       {
        "q": "\"Long from 50, stop at 48.\" What happens at 48?",
@@ -1492,7 +1512,8 @@
         "They take profit",
         "They buy more"
        ],
-       "c": 0
+       "c": 0,
+       "e": "The stop closes the trade 2 below the entry, so the loss stays small."
       }
      ],
      "drill": {
@@ -1859,7 +1880,8 @@
         "The far left",
         "The very top"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Time runs left to right, so the newest price is always at the right edge."
       },
       {
        "q": "Something looks wrong with your chart. What do you check first?",
@@ -1868,7 +1890,8 @@
         "Your internet speed",
         "The news"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Being on the wrong market or timeframe is the most common mix-up, and it takes a second to check."
       },
       {
        "q": "Why zoom out first?",
@@ -1877,7 +1900,8 @@
         "It makes price move slower",
         "Candles only work zoomed out"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Up close, a small drop fills the whole screen. Zooming out shows how big it really is."
       }
      ],
      "drill": {
@@ -1963,7 +1987,8 @@
         "closed lower than it opened",
         "didn't move"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Green means price finished the candle above where it started."
       },
       {
        "q": "What does a long wick on top of a candle show?",
@@ -1972,16 +1997,18 @@
         "Price closed at the top",
         "Lots of people bought at the close"
        ],
-       "c": 0
+       "c": 0,
+       "e": "The top of the wick is the highest price reached. Sellers pushed it back down before the candle closed."
       },
       {
-       "q": "How many prices does one candle show?",
+       "q": "Which prices does one candle show you?",
        "a": [
-        "Two",
-        "Four",
-        "One"
+        "Open and close",
+        "Open, close, high and low",
+        "Only the close"
        ],
-       "c": 1
+       "c": 1,
+       "e": "The body gives you the open and close. The wick tips give you the high and low. That's four prices."
       }
      ],
      "why": "You know what a trade is. Now you need to read the chart you'll trade on. Nearly every chart you'll see is built from candles, so this is like learning the alphabet before you read a book.",
@@ -2405,7 +2432,8 @@
         "It's been going down for a while",
         "The chart says so"
        ],
-       "c": 0
+       "c": 0,
+       "e": "When buyers are keener, they pay a bit more to get in, and that lifts the price."
       },
       {
        "q": "Why do prices often jump when big news comes out?",
@@ -2414,7 +2442,8 @@
         "Markets close during news",
         "Brokers set the price"
        ],
-       "c": 0
+       "c": 0,
+       "e": "News changes what people think something is worth, so lots of them act at the same moment."
       },
       {
        "q": "Which orders move the market the most?",
@@ -2423,7 +2452,8 @@
         "Big players' orders, like banks and funds",
         "Orders placed at night"
        ],
-       "c": 1
+       "c": 1,
+       "e": "One big order can use up all the sellers at a price. A small one hardly leaves a mark."
       }
      ],
      "why": "If you know why price moves, charts stop looking random. Every candle is just the result of buyers and sellers pushing against each other.",
@@ -2777,7 +2807,8 @@
         "a downtrend",
         "a range"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Each peak and each dip is higher than the last, like walking up stairs."
       },
       {
        "q": "Price keeps bouncing between the same top and bottom. That's…",
@@ -2786,7 +2817,8 @@
         "a range",
         "a downtrend"
        ],
-       "c": 1
+       "c": 1,
+       "e": "It's a ball bouncing between a floor and a ceiling. Neither side is winning."
       },
       {
        "q": "In a downtrend, price makes…",
@@ -2795,7 +2827,8 @@
         "lower highs and lower lows",
         "the same highs and lows"
        ],
-       "c": 1
+       "c": 1,
+       "e": "It's a staircase going down: each peak and each dip is lower than the one before."
       }
      ],
      "why": "Before you do anything else on a chart, ask: is it trending or ranging? The answer changes how you trade it, like knowing whether a road is a motorway or a roundabout.",
@@ -3517,7 +3550,8 @@
         "sellers have stepped in before",
         "the market closes"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Support is a floor. Buyers stepped in there before, so they might again."
       },
       {
        "q": "After resistance breaks, it often becomes…",
@@ -3526,7 +3560,8 @@
         "useless",
         "a trend"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Once price gets through the ceiling, that ceiling often becomes the new floor."
       },
       {
        "q": "Is a level an exact price?",
@@ -3535,7 +3570,8 @@
         "No, it's more of a zone",
         "Only on the daily chart"
        ],
-       "c": 1
+       "c": 1,
+       "e": "Price often stops a little before or a little past it, so think of a thick band, not a thin line."
       }
      ],
      "why": "Support and resistance are where price is most likely to react. They're where most traders plan their entries, stops and targets, so learning to spot them is one of the most useful skills on a chart.",
@@ -4051,7 +4087,8 @@
         "one minute of price",
         "one day of price"
        ],
-       "c": 0
+       "c": 0,
+       "e": "The timeframe is simply how much time one candle covers."
       },
       {
        "q": "Which timeframe shows the bigger picture?",
@@ -4060,7 +4097,8 @@
         "Daily",
         "5 minute"
        ],
-       "c": 1
+       "c": 1,
+       "e": "Each daily candle covers a whole day, so you see months at a glance."
       },
       {
        "q": "A common way to use timeframes is to…",
@@ -4069,7 +4107,8 @@
         "only use the 1-minute chart",
         "pick a different timeframe every trade"
        ],
-       "c": 0
+       "c": 0,
+       "e": "It's like using a map: find the city first, then the street."
       }
      ],
      "why": "The same market can look like it's going up and down at the same time, depending on how far you zoom in. Knowing which timeframe you're on stops you getting confused, and stops you trading against the bigger move.",
@@ -4735,7 +4774,8 @@
         "As many indicators as possible",
         "Only a line chart"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Indicators are worked out from price, so price itself comes first. Extra lines mostly hide it."
       },
       {
        "q": "Why use two timeframes?",
@@ -4744,7 +4784,8 @@
         "To make the chart look busy",
         "Because one is always wrong"
        ],
-       "c": 0
+       "c": 0,
+       "e": "The bigger one tells you which way to look. The smaller one helps you pick the moment."
       },
       {
        "q": "What's a price alert for?",
@@ -4753,7 +4794,8 @@
         "Placing trades for you automatically",
         "Predicting the next candle"
        ],
-       "c": 0
+       "c": 0,
+       "e": "It works like a doorbell: it calls you to the chart, but it doesn't trade for you."
       }
      ],
      "drill": {
@@ -5048,7 +5090,8 @@
         "How much money to make",
         "Which indicator to add"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Everything else depends on direction, so work that out before anything else."
       },
       {
        "q": "Price is halfway between your two levels. What do you do?",
@@ -5057,7 +5100,8 @@
         "Buy, just in case",
         "Draw more lines"
        ],
-       "c": 0
+       "c": 0,
+       "e": "In the middle, there's no good place for a stop or a target. Let price come to you."
       },
       {
        "q": "What does a good plan start with?",
@@ -5066,7 +5110,8 @@
         "A profit target",
         "A tip from a friend"
        ],
-       "c": 0
+       "c": 0,
+       "e": "\"If price does this, I'll do that\" stops you acting on a feeling."
       }
      ],
      "drill": {
@@ -5375,7 +5420,8 @@
         "4",
         "400"
        ],
-       "c": 0
+       "c": 0,
+       "e": "On EUR/USD a pip is the fourth decimal place. 1.1040 − 1.1000 = 0.0040, which is 40 pips."
       },
       {
        "q": "On EUR/USD, roughly what is one pip worth on a standard lot?",
@@ -5384,7 +5430,8 @@
         "$1",
         "$100"
        ],
-       "c": 0
+       "c": 0,
+       "e": "A standard lot is 100,000 units. 100,000 × 0.0001 = $10."
       },
       {
        "q": "What is the spread?",
@@ -5393,7 +5440,8 @@
         "The daily range",
         "Your profit target"
        ],
-       "c": 0
+       "c": 0,
+       "e": "You buy at the higher price and sell at the lower one, so that gap is a cost you always pay."
       }
      ],
      "drill": {
@@ -5653,7 +5701,8 @@
         "Buy stop",
         "Market order"
        ],
-       "c": 0
+       "c": 0,
+       "e": "A buy limit waits below the current price and fills if price drops to it."
       },
       {
        "q": "A buy stop order sits…",
@@ -5662,7 +5711,8 @@
         "below the current price",
         "exactly at the current price"
        ],
-       "c": 0
+       "c": 0,
+       "e": "It buys only once price has risen to your level, so it has to sit above."
       },
       {
        "q": "What is slippage?",
@@ -5671,7 +5721,8 @@
         "A type of candle",
         "Moving your stop loss"
        ],
-       "c": 0
+       "c": 0,
+       "e": "In fast markets, price can move before your order fills, so you get the next price available."
       }
      ],
      "drill": {
@@ -5980,7 +6031,8 @@
         "Because big balances cost more",
         "To get better prices"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Losing 1% of a pretend £100,000 teaches you nothing if you'd really start with £500."
       },
       {
        "q": "Do you need to deposit money to paper trade?",
@@ -5989,7 +6041,8 @@
         "Yes, a small amount",
         "Only at weekends"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Practice accounts are free. If a site asks for a deposit to practise, leave."
       },
       {
        "q": "Your practice trades made money. What does that prove?",
@@ -5998,7 +6051,8 @@
         "You'll make the same with real money",
         "You can skip the next levels"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Real money brings nerves, costs and worse fills, so expect it to be harder."
       }
      ],
      "drill": {
@@ -6259,7 +6313,8 @@
         "Above your entry",
         "At your target"
        ],
-       "c": 0
+       "c": 0,
+       "e": "You bought hoping for a rise, so the trade is wrong if price falls below your entry."
       },
       {
        "q": "You meant to buy 5 but typed 50. What happens if you're wrong?",
@@ -6268,7 +6323,8 @@
         "You lose the same",
         "The platform fixes it"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Ten times the size means ten times the loss. Read the size box twice before you click."
       },
       {
        "q": "When should you fill in the stop loss box?",
@@ -6277,7 +6333,8 @@
         "Once you're losing",
         "After it hits the target"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Before the trade, you think clearly. Once you're losing, it's tempting to skip it."
       }
      ],
      "drill": {
@@ -6456,7 +6513,8 @@
         "£200",
         "£2"
        ],
-       "c": 0
+       "c": 0,
+       "e": "1% of £2,000 is £20."
       },
       {
        "q": "You can lose £20 and each unit loses £4. How many do you buy?",
@@ -6465,7 +6523,8 @@
         "80",
         "4"
        ],
-       "c": 0
+       "c": 0,
+       "e": "£20 ÷ £4 = 5 units."
       },
       {
        "q": "Your sum says 7.9 units. What do you do?",
@@ -6474,7 +6533,8 @@
         "Buy 8",
         "Buy 10 to keep it simple"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Rounding down keeps you inside your limit. Rounding up breaks it."
       }
      ],
      "drill": {
@@ -6781,7 +6841,8 @@
         "Price touching the floor",
         "A tip in a group chat"
        ],
-       "c": 0
+       "c": 0,
+       "e": "A touch isn't enough, because price can fall straight through. The green close shows buyers turned up."
       },
       {
        "q": "The market has been falling for days. What do you do?",
@@ -6790,7 +6851,8 @@
         "Buy because it's cheap",
         "Use a bigger size"
        ],
-       "c": 0
+       "c": 0,
+       "e": "This plan buys bounces. In a falling market, floors break more often than they hold."
       },
       {
        "q": "Your stop is 3 away and the target is 2 away. What do you do?",
@@ -6799,7 +6861,8 @@
         "Take it quickly",
         "Move the stop further away"
        ],
-       "c": 0
+       "c": 0,
+       "e": "You'd be risking 3 to make 2, so your wins wouldn't cover your losses."
       }
      ],
      "drill": {
@@ -7053,7 +7116,8 @@
         "After price goes against you",
         "At the end of the day"
        ],
-       "c": 0
+       "c": 0,
+       "e": "You think most clearly before you have money in the trade."
       },
       {
        "q": "You buy at 101 with a stop at 98, using 5 units. What do you lose if the stop is hit?",
@@ -7062,7 +7126,8 @@
         "£3",
         "£98"
        ],
-       "c": 0
+       "c": 0,
+       "e": "101 − 98 is £3 a unit, and 3 × 5 = £15."
       },
       {
        "q": "Your trade followed the plan but lost. What was it?",
@@ -7071,7 +7136,8 @@
         "A bad trade",
         "Proof the plan is broken"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Every plan has losing trades. What you control is whether you followed it."
       }
      ],
      "drill": {
@@ -7428,7 +7494,8 @@
         "Move the stop further away",
         "Buy more"
        ],
-       "c": 0
+       "c": 0,
+       "e": "The stop is there to decide for you. Until price hits it, your idea isn't proven wrong."
       },
       {
        "q": "Why do most trades start slightly red?",
@@ -7437,7 +7504,8 @@
         "The platform is slow",
         "You picked the wrong market"
        ],
-       "c": 0
+       "c": 0,
+       "e": "You buy at the slightly higher price and could only sell at the slightly lower one, so you start a little behind."
       },
       {
        "q": "What's a time stop?",
@@ -7446,7 +7514,8 @@
         "A stop that moves by itself",
         "A break from trading"
        ],
-       "c": 0
+       "c": 0,
+       "e": "If nothing has happened by your set time, you close it and move on."
       }
      ],
      "drill": {
@@ -7645,7 +7714,8 @@
         "A good trade",
         "Proof your rules are wrong"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Driving through a red light and getting home safely doesn't make it a good idea."
       },
       {
        "q": "What matters most in your journal at the start?",
@@ -7654,7 +7724,8 @@
         "How much you made",
         "What other people think"
        ],
-       "c": 0
+       "c": 0,
+       "e": "One result is mostly luck. Following a plan is a skill you can build on."
       },
       {
        "q": "You've just lost your first trade. What now?",
@@ -7663,7 +7734,8 @@
         "Take another one right away",
         "Double your size"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Trading again to win it back is how one small loss becomes three."
       }
      ],
      "drill": {
@@ -7906,7 +7978,8 @@
         "Change the plan",
         "Double your size"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Three losses in a row is normal. Change the plan now and you'll never know if it worked."
       },
       {
        "q": "What do 20 practice trades prove?",
@@ -7915,7 +7988,8 @@
         "That you're ready for real money",
         "That the plan always works"
        ],
-       "c": 0
+       "c": 0,
+       "e": "20 trades is too few to prove the plan makes money, but plenty to show whether you stick to it."
       },
       {
        "q": "You win 8 trades of £30 and lose 12 of £15. How do you finish, before costs?",
@@ -7924,7 +7998,8 @@
         "£60 down",
         "Level"
        ],
-       "c": 0
+       "c": 0,
+       "e": "8 × £30 = £240 won. 12 × £15 = £180 lost. That's £60 up, even though you lost more often."
       }
      ],
      "drill": {
@@ -7983,7 +8058,8 @@
         "3R",
         "150R"
        ],
-       "c": 1
+       "c": 1,
+       "e": "R is what you risked. £150 ÷ £50 = 3, so that's 3R."
       },
       {
        "q": "With 1:3 risk to reward, you win 3 trades and lose 7. Overall you are…",
@@ -7992,7 +8068,8 @@
         "down 4R",
         "exactly even"
        ],
-       "c": 0
+       "c": 0,
+       "e": "3 wins × 3R = 9R. 7 losses × 1R = 7R. 9 − 7 = 2R up."
       },
       {
        "q": "When should you set your stop and target?",
@@ -8001,7 +8078,8 @@
         "After the trade goes against you",
         "Never"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Setting both first stops you moving them because of how you feel."
       }
      ],
      "why": "Risk to reward is how traders can lose more trades than they win and still make money. It's the maths that keeps you in the game.",
@@ -8713,7 +8791,8 @@
         "Always 10 pips away",
         "Wherever feels comfortable"
        ],
-       "c": 0
+       "c": 0,
+       "e": "If price gets there, the reason you took the trade is gone. A set number of pips ignores the chart."
       },
       {
        "q": "Why add a buffer past the level?",
@@ -8722,7 +8801,8 @@
         "To make the trade bigger",
         "Brokers require it"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Price often pokes just past a level before turning. A little room lets that happen."
       },
       {
        "q": "Price is getting close to your stop. What should you do?",
@@ -8731,7 +8811,8 @@
         "Move it further away",
         "Remove it"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Moving it turns a small planned loss into a bigger one you didn't plan."
       }
      ],
      "drill": {
@@ -9190,7 +9271,8 @@
         "Your position size",
         "Your profit"
        ],
-       "c": 0
+       "c": 0,
+       "e": "You can't work out size until you know how much you'll lose per unit. The stop tells you that."
       },
       {
        "q": "Your stop needs to be twice as far away. Your size should…",
@@ -9199,7 +9281,8 @@
         "double",
         "stay the same"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Twice the distance means twice the loss per unit, so half the size keeps your risk the same."
       },
       {
        "q": "Risk £50, stop £5 away per share. How many shares?",
@@ -9208,7 +9291,8 @@
         "50",
         "250"
        ],
-       "c": 0
+       "c": 0,
+       "e": "£50 ÷ £5 = 10 shares."
       }
      ],
      "drill": {
@@ -9441,7 +9525,8 @@
         "50%",
         "75%"
        ],
-       "c": 0
+       "c": 0,
+       "e": "£100 falls to £50. To get back you have to make another £50, which is 100% of what's left."
       },
       {
        "q": "You risk 1% and lose ten in a row. About how far down are you?",
@@ -9450,7 +9535,8 @@
         "1%",
         "50%"
        ],
-       "c": 0
+       "c": 0,
+       "e": "It's a little under 10%, because each 1% is taken from a slightly smaller account."
       },
       {
        "q": "You're down 10% on the month. What's the sensible move?",
@@ -9459,7 +9545,8 @@
         "Trade bigger to recover",
         "Switch to a new market"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Going bigger when you're down can turn a bad month into an empty account."
       }
      ],
      "drill": {
@@ -9506,7 +9593,8 @@
         "£1,000",
         "£10,000"
        ],
-       "c": 2
+       "c": 2,
+       "e": "£100 × 100 = £10,000."
       },
       {
        "q": "A £10,000 position moves 1% against you. You lose…",
@@ -9515,7 +9603,8 @@
         "£100",
         "£10,000"
        ],
-       "c": 1
+       "c": 1,
+       "e": "1% of £10,000 is £100. It doesn't matter how little you put down."
       },
       {
        "q": "Leverage makes your losses…",
@@ -9524,7 +9613,8 @@
         "smaller",
         "disappear"
        ],
-       "c": 0
+       "c": 0,
+       "e": "It works like a magnifying glass: it makes both sides bigger, not just the good one."
       }
      ],
      "why": "Leverage is how a small account can trade big markets. It's also the main reason beginners blow up their accounts. Understanding it is one of the best ways to protect your money.",
@@ -9897,7 +9987,8 @@
         "a partial",
         "widening the stop"
        ],
-       "c": 0
+       "c": 0,
+       "e": "If price comes back, you get out where you got in, so you break even before costs."
       },
       {
        "q": "In a long trade, a trailing stop usually goes…",
@@ -9906,7 +9997,8 @@
         "above each new high",
         "wherever feels safe"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Each higher low is a new floor. If price breaks it, the climb may be over."
       },
       {
        "q": "Price is getting close to your stop. What should you never do?",
@@ -9915,7 +10007,8 @@
         "Leave the stop where it is",
         "Let the stop do its job"
        ],
-       "c": 0
+       "c": 0,
+       "e": "That makes your loss bigger than you agreed to. If you're wrong, the stop should take you out."
       }
      ],
      "drill": {
@@ -10250,7 +10343,8 @@
         "Rise",
         "Stay still"
        ],
-       "c": 0
+       "c": 0,
+       "e": "You sold first, so you want to buy back cheaper."
       },
       {
        "q": "How do you close a short trade?",
@@ -10259,7 +10353,8 @@
         "Sell again",
         "Wait for it to expire"
        ],
-       "c": 0
+       "c": 0,
+       "e": "You sold to open the trade, so you buy to finish it."
       },
       {
        "q": "Why is a short with no stop so risky?",
@@ -10268,7 +10363,8 @@
         "The price can only fall to zero",
         "Shorts cost nothing to hold"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Price can only fall to zero, but there's no limit on how high it can go."
       },
       {
        "q": "Where does the target go on a short?",
@@ -10277,7 +10373,8 @@
         "Above your entry",
         "On your entry"
        ],
-       "c": 0
+       "c": 0,
+       "e": "You make money as price drops, so your target is lower."
       }
      ],
      "clip": {
@@ -10448,7 +10545,8 @@
         "A good fund",
         "Normal for a skilled trader"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Even the best funds in the world can't promise that. The word \"guaranteed\" gives it away."
       },
       {
        "q": "A site wants a 'tax payment' before you can withdraw. You should…",
@@ -10457,7 +10555,8 @@
         "pay it quickly",
         "deposit more to reach the limit"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Real firms don't ask you to pay in to take money out. Paying only loses you more."
       },
       {
        "q": "A trader you follow messages you first, asking for money. It's most likely…",
@@ -10466,7 +10565,8 @@
         "a special offer",
         "a mistake"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Scammers copy names and photos. Check the real account, and never send money from a message."
       }
      ],
      "drill": {
@@ -10608,7 +10708,8 @@
         "At the bottom of the broker's website",
         "In the reviews"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Anyone can put a logo on their own website. The regulator's list is the real check."
       },
       {
        "q": "The firm's name is on the list, but the phone number is different. It could be…",
@@ -10617,7 +10718,8 @@
         "fine, numbers change",
         "a better branch"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Clone firms borrow a real firm's name and swap the contact details. Use the ones on the register."
       },
       {
        "q": "What should you do before sending a large amount?",
@@ -10626,7 +10728,8 @@
         "Ask for a bonus",
         "Pick the highest leverage"
        ],
-       "c": 0
+       "c": 0,
+       "e": "If a small withdrawal is slow or refused, you've found out cheaply."
       }
      ],
      "drill": {
@@ -10811,7 +10914,8 @@
         "How many shares to own",
         "Which month it ends"
        ],
-       "c": 0
+       "c": 0,
+       "e": "At £2 a point, a 10 point move is £20 either way."
       },
       {
        "q": "What do you actually own when you trade a CFD?",
@@ -10820,7 +10924,8 @@
         "A share of the company",
         "A share of the broker"
        ],
-       "c": 0
+       "c": 0,
+       "e": "A CFD is an agreement about the price. You never own the thing itself."
       },
       {
        "q": "Which one gives you a real piece of a company?",
@@ -10829,7 +10934,8 @@
         "CFDs",
         "Futures"
        ],
-       "c": 0
+       "c": 0,
+       "e": "A share is a slice of the company. The other two only follow a price."
       },
       {
        "q": "What must UK firms show you about CFDs?",
@@ -10838,7 +10944,8 @@
         "Their best trader's results",
         "Tomorrow's prices"
        ],
-       "c": 0
+       "c": 0,
+       "e": "The warning is there so you see the odds before you start. Read it on any broker's site."
       }
      ],
      "clip": {
@@ -11029,7 +11136,8 @@
         "Every trade you make",
         "Money you deposit"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Only profit above your yearly allowance counts. Deposits aren't profit."
       },
       {
        "q": "Which of these usually has no Capital Gains Tax in the UK?",
@@ -11038,7 +11146,8 @@
         "CFDs",
         "Shares in a normal account"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Spread betting usually counts as betting, so most people pay no Capital Gains Tax on it. It can depend on your situation."
       },
       {
        "q": "When does the UK tax year start?",
@@ -11047,7 +11156,8 @@
         "1 January",
         "1 September"
        ],
-       "c": 0
+       "c": 0,
+       "e": "It runs from 6 April to 5 April, so it doesn't match the calendar year."
       },
       {
        "q": "Where should you check the current rules?",
@@ -11056,7 +11166,8 @@
         "A trading group chat",
         "Your broker's adverts"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Allowances and rates change, and GOV.UK is where the current ones are published."
       }
      ],
      "clip": {
@@ -11196,7 +11307,8 @@
         "1%",
         "50%"
        ],
-       "c": 0
+       "c": 0,
+       "e": "1 ÷ 10 = 10%. With a 50 pip stop, the same spread would only be 2%."
       },
       {
        "q": "When are spreads usually widest?",
@@ -11205,7 +11317,8 @@
         "In the busiest hours",
         "They never change"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Fewer people trading means fewer offers to match, so the gap opens up."
       },
       {
        "q": "What's slippage?",
@@ -11214,7 +11327,8 @@
         "Missing a trade",
         "A type of stop loss"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Price moved between your click and your fill. It's common around news."
       }
      ],
      "drill": {
@@ -11387,7 +11501,8 @@
         "The market blocks copies",
         "They use more candles"
        ],
-       "c": 0
+       "c": 0,
+       "e": "By the time the message reaches you, price has often moved."
       },
       {
        "q": "Someone wins £10 nine times and loses £100 once. They are…",
@@ -11396,7 +11511,8 @@
         "£80 up",
         "breaking even"
        ],
-       "c": 0
+       "c": 0,
+       "e": "9 × £10 = £90 won, then £100 lost. Winning often isn't the same as making money."
       },
       {
        "q": "What's the best proof that someone can trade?",
@@ -11405,7 +11521,8 @@
         "A screenshot of a big win",
         "A lot of followers"
        ],
-       "c": 0
+       "c": 0,
+       "e": "Anyone can post one good day. A full record shows what happened the rest of the time."
       }
      ],
      "drill": {
@@ -11667,7 +11784,8 @@
         "Predicts the next price",
         "Removes all the risk"
        ],
-       "c": 0
+       "c": 0,
+       "e": "It does what it's told, quickly. If the rules are bad, it loses quickly too."
       },
       {
        "q": "What is overfitting?",
@@ -11676,7 +11794,8 @@
         "Using too much leverage",
         "Trading too many markets"
        ],
-       "c": 0
+       "c": 0,
+       "e": "It's like memorising the answers to last year's exam. You ace that one and fail the next."
       },
       {
        "q": "What's a sensible use of AI for a trader?",
@@ -11685,7 +11804,8 @@
         "Telling you when to buy",
         "Holding your account password"
        ],
-       "c": 0
+       "c": 0,
+       "e": "It can spot what you've missed. It can't see tomorrow's price."
       },
       {
        "q": "A stranger's bot needs your account password. What do you do?",
@@ -11694,7 +11814,8 @@
         "Send it, then change it later",
         "Ask for a discount"
        ],
-       "c": 0
+       "c": 0,
+       "e": "No honest tool needs your password. With it, a stranger can get into your account."
       }
      ],
      "clip": {

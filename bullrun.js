@@ -357,7 +357,7 @@
     $("#brHelp").hidden = true; $("#brHelpBtn").setAttribute("aria-expanded", "false");
     body.innerHTML = '<p class="br-loading">Loading…</p>'; qEl.textContent = "";
     function speed(chart) { var f = (Date.now() - t0) / 1000 / limit; if (chart && f <= .25) return "top"; return f <= .4 ? "fast" : "ok"; }
-    function fmtAns() { return (q.unit === "$" ? "$" : "") + (q.yr ? String(q.a) : fmt(q.a, q.int ? 0 : (q.dp != null ? q.dp : (q.a % 1 ? 1 : 0)))) + (q.unit === "$" || q.unit === "price" ? "" : " " + q.unit); }
+    function fmtAns() { return (q.unit === "$" ? "$" : "") + (q.yr ? String(q.a) : fmt(q.a, q.int ? 0 : (q.dp != null ? q.dp : (q.a % 1 ? 1 : 0)))) + (q.unit === "$" || q.unit === "price" || !q.unit ? "" : " " + q.unit); }
     function numTier(v) {
       var a = q.a, err = Math.abs(v - a);
       if (q.yr) return err === 0 ? "top" : err <= 2 ? "ok" : err <= 6 ? "close" : "miss";
@@ -519,7 +519,7 @@
     var done = S.days[N];
     frame("climb", '<a class="br-back" href="/">← BXTrades</a><span class="br-n"></span>' + muteBtn(),
       (vs && vs.b ? '<div class="br-vs">🐻 <b>' + esc(vs.n || "A friend") + "</b> finished Daily Charge #" + vs.d + " on <b>" + kfmt(vs.b) + "</b> " + esc(vs.g || "") + "<br>" + (vs.d === N ? "Same questions are waiting. Can you beat them?" : "That was a different day, but you can still try to beat it.") + "</div>" : "") +
-      '<button class="br-mode m-daily" type="button" id="brDaily"><span class="mi">🐂</span><span class="mt"><b>Daily Charge</b><small>' + (done ? "✅ Done today · " + kfmt(done.bal) + " " + rank(done.bal)[1] + " · see result" : "7 questions · same for everyone · #" + N) + (S.streak ? " · 🔥" + S.streak : "") + '</small></span><span class="go">' + (done ? "›" : "Play") + "</span></button>" +
+      '<button class="br-mode m-daily" type="button" id="brDaily"><span class="mi">🐂</span><span class="mt"><b>Daily Charge</b><small>' + (done ? "✅ Done today · " + kfmt(done.bal) + " " + rank(done.bal)[1] + " · see result" : "7 questions · same for everyone · #" + N) + (S.streak && (S.days[N] || S.days[N - 1]) ? " · 🔥" + S.streak : "") + '</small></span><span class="go">' + (done ? "›" : "Play") + "</span></button>" +
       '<div class="br-tiles">' +
       '<button class="br-tile m-blitz" type="button" id="brBlitz"><span class="ti">⚡</span><b>Blitz</b><small>60-second sprint</small><span class="chip">' + (blitzBest() ? "Best " + kfmt(blitzBest()) : "Solo") + "</span></button>" +
       '<button class="br-tile m-bvb" type="button" id="brBvb"><span class="ti">🐂<i>vs</i>🐻</span><b>Bulls vs Bears</b><small>Live duel</small><span class="chip">1v1</span></button>' +
@@ -529,7 +529,7 @@
       '<button type="button" role="tab" data-t="lb" aria-selected="true">🏆 Leaderboard</button>' +
       '<button type="button" role="tab" data-t="rooms" aria-selected="false">🌍 Rooms<span class="br-tn" id="brRoomsN"></span></button>' +
       '<button type="button" role="tab" data-t="how" aria-selected="false">❓ Scoring</button></div>' +
-      '<div class="br-pane" data-p="lb"><p class="br-pane-h">Daily Charge #' + N + ' · today\'s top traders</p><ol class="br-lb" id="brHomeLb"><li class="muted">Loading…</li></ol></div>' +
+      '<div class="br-pane" data-p="lb"><p class="br-pane-h" id="brHomeLbH">Daily Charge #' + N + ' · today\'s top traders</p><ol class="br-lb" id="brHomeLb"><li class="muted">Loading…</li></ol></div>' +
       '<div class="br-pane" data-p="rooms" hidden><ul class="br-rooms" id="brRooms"><li class="empty">Looking for rooms…</li></ul>' +
       '</div>' +
       '<div class="br-pane" data-p="how" hidden><ul class="br-how-l"><li>❌ Bear swipe: wrong or out of time, −$2k</li><li>🟡 Close: a number within 15%, +$500</li><li>✅ Right answer: +$1.5k to +$3.5k. The faster you answer, the more you get (⚡ means quick)</li><li>🏁 In live rooms and Blitz, harder questions pay more (up to double for boss)</li><li>👑 Live rooms: fastest right answer each round +$500, a secret final bet before the boss question, and sudden death if the top two finish level</li><li>🎯 Sniper: rare answer, exact number or lightning chart read, +$5k</li><li>💀 The last question is the boss: double stakes</li></ul><p class="br-pane-h">Each answer builds a candle. Climb past the flags: 🐂 Calf · 🐃 Bull · 🏔️ Summit · 👑 Raging Bull</p></div>' +
@@ -584,29 +584,34 @@
   if (WIDE) { var onWide = function () { if (document.getElementById("brDaily") && !room) home(); }; if (WIDE.addEventListener) WIDE.addEventListener("change", onWide); else if (WIDE.addListener) WIDE.addListener(onWide); }
 
   // ---------- Daily Charge ----------
-  function daily(practice) {
+  // Today's (or a practice) round, or just the questions you missed (list)
+  var log = [];
+  function rightOne(q) { return q.kind === "mc" ? q.o[0] : q.kind === "chart" && q.t === "choice" ? q.o[q.a] : ""; }
+  function daily(practice, list) {
     loadBank().then(function () {
-      var Q = plan(practice ? freshSeed(function (sd) { return plan(sd, true); }) : N, practice), i = 0, bal = START, grid = [], steps = [];
-      Q.forEach(function (q) { q.seed = N; });
-      frame("climb", hud("1 / 7"), qDeck(), "play"); wireQ();
+      var Q = list || plan(practice ? freshSeed(function (sd) { return plan(sd, true); }) : N, practice), i = 0, bal = START, grid = [], steps = [], L = Q.length; log = [];
+      Q.forEach(function (q) { q.seed = list ? Date.now() : N; });
+      frame("climb", hud("1 / " + L), qDeck(), "play"); wireQ();
       world.set([{ id: "me", bal: bal, i: 0, me: true, nick: "" }]);
-      SFX.bell(); ev(practice ? "br-practice-start" : "br-daily-start");
+      SFX.bell(); ev(list ? "br-retry-start" : practice ? "br-practice-start" : "br-daily-start");
       $("#brQuit").addEventListener("click", function () { if (confirmLeave()) { if (cancelAsk) cancelAsk(); home(); } });
       function next() {
-        clearRes(); $("#brN").textContent = (i + 1) + " / 7"; $("#brDeck").scrollTop = 0;
+        clearRes(); $("#brN").textContent = (i + 1) + " / " + L; $("#brDeck").scrollTop = 0;
         cur = ask(Q[i], function (tier, why, label, sp) {
+          log.push({ q: Q[i], tier: tier, why: why });
           var fast = practice || N >= 2, d = gain(tier, Q[i], sp, fast), from = bal; bal += d; grid.push(EMO[tier]); steps.push([i + 1, from, bal]);
           setBal(bal, d); world.candle(i + 1, from, bal); world.set([{ id: "me", bal: bal, i: i + 1, me: true }]); react(tier, "me");
-          result(tier, d, why, i === 6 ? "See where you finished" : "Next", label, fast ? sp : null);
+          result(tier, d, why, i === L - 1 ? "See where you finished" : "Next", label, fast ? sp : null);
         });
       }
-      $("#brNext").addEventListener("click", function () { if (i < 6) { i++; next(); } else { if (!practice) record(bal, grid, steps); endDaily(bal, grid, false, practice, steps); } });
+      $("#brNext").addEventListener("click", function () { if (i < L - 1) { i++; next(); } else { if (!practice) record(bal, grid, steps); endDaily(bal, grid, false, practice, steps, !!list); } });
       next();
     }).catch(function () { alert("Couldn't load the questions. Check your connection and try again."); });
   }
   function record(bal, grid, steps) {
+    Object.keys(S.days).forEach(function (k) { delete S.days[k].log; }); // only today's answers are kept
     S.streak = S.days[N - 1] ? (S.streak || 0) + 1 : 1;
-    S.days[N] = { bal: bal, grid: grid, steps: steps, at: Date.now() }; save(S); ev("br-daily-done");
+    S.days[N] = { bal: bal, grid: grid, steps: steps, at: Date.now(), log: log.map(function (x) { return { q: x.q.q, a: rightOne(x.q), t: x.tier, w: x.why }; }) }; save(S); ev("br-daily-done");
     if (CFG.url && nick()) api("rpc/floor_submit", { method: "POST", body: { p_secret: secret(), p_nick: nick(), p_day: today, p_bal: Math.round(bal), p_grid: grid.join("") } }).catch(function () {});
   }
   function shareText(bal, grid) { var r = rank(bal); return "🐂 Bull Run · Daily Charge #" + N + "\n" + r[1] + " " + r[2] + " · " + kfmt(bal) + "\n" + grid.join("") + "\nbxtrades.com/bullrun"; }
@@ -615,17 +620,34 @@
     if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) { navigator.share({ text: t }).catch(function () {}); return; }
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { if (el) el.textContent = msg; }, function () { if (el) el.textContent = t; });
   }
-  function endDaily(bal, grid, already, practice, steps) {
+  // Every answer with the reason, wrong ones first. A game that tells you why is worth coming back to.
+  function review(already) {
+    var L = already ? (S.days[N] || {}).log || [] : log.map(function (x) { return { q: x.q.q, a: rightOne(x.q), t: x.tier, w: x.why }; });
+    if (!L.length) return "";
+    var bad = L.filter(function (x) { return x.t === "miss"; }), good = L.filter(function (x) { return x.t !== "miss"; });
+    var li = function (x) { return '<li class="' + (x.t === "miss" ? "x" : "") + '"><span>' + EMO[x.t] + "</span><div><b>" + esc(x.q) + "</b>" + (x.a ? "<em>" + esc(x.a) + "</em>" : "") + "<p>" + esc(x.w || "") + "</p></div></li>"; };
+    return '<section class="br-rv"><h2 class="br-h2">' + (bad.length ? "What you missed" : "You didn't miss one") + "</h2>" + (bad.length ? "<ul>" + bad.map(li).join("") + '</ul><button class="br-btn" id="brRetry" type="button">Retry ' + (bad.length === 1 ? "the one" : "the " + bad.length) + " you missed</button>" : "") +
+      (good.length ? "<details><summary>See the " + good.length + " you got right</summary><ul>" + good.map(li).join("") + "</ul></details>" : "") + "</section>";
+  }
+  function wireRetry(already) {
+    var b = $("#brRetry"); if (!b) return;
+    var go = already ? null : log.filter(function (x) { return x.tier === "miss"; }).map(function (x) { return x.q; });
+    b.addEventListener("click", function () {
+      if (go) return daily(true, go);
+      loadBank().then(function () { var lg = S.days[N].log; daily(true, plan(N).filter(function (q, k) { return lg[k] && lg[k].t === "miss"; })); });
+    });
+  }
+  function endDaily(bal, grid, already, practice, steps, again) {
     if (cancelAsk) cancelAsk();
     var r = rank(bal);
-    frame("climb", '<button type="button" class="br-ic" id="brHome2" aria-label="All modes">✕</button><span class="br-n">' + (practice ? "Practice" : "Daily Charge #" + N) + '</span><span class="br-bal ' + (bal >= START ? "g" : "r") + '">' + money(bal) + "</span>" + muteBtn(),
+    frame("climb", '<button type="button" class="br-ic" id="brHome2" aria-label="All modes">✕</button><span class="br-n">' + (again ? "Second go" : practice ? "Practice" : "Daily Charge #" + N) + '</span><span class="br-bal ' + (bal >= START ? "g" : "r") + '">' + money(bal) + "</span>" + muteBtn(),
       '<div class="br-rank"><span class="re">' + r[1] + '</span><span class="rn">' + r[2] + "</span></div>" +
       '<p class="br-grid">' + grid.join(" ") + "</p>" +
-      '<p class="br-rank-t" id="brRankT">' + (practice ? "Practice rounds don't go on the leaderboard." : bal >= START ? "You grew the account by " + money(bal - START) + "." : "The bears got you today: down " + money(START - bal) + ".") + "</p>" +
-      (vs && vs.d === N && !practice ? '<div class="br-cmp"><p><b>You</b> 🐂 ' + kfmt(bal) + " " + grid.join("") + "</p><p><b>" + esc(vs.n || "Friend") + "</b> 🐻 " + kfmt(vs.b) + " " + esc(vs.g || "") + '</p><p class="res">' + (bal === vs.b ? "Dead heat 🤝" : bal > vs.b ? "🐂 Bulls win! You beat them." : "🐻 " + esc(vs.n || "They") + " wins this one.") + "</p></div>" : "") +
-      (practice ? "" : '<div class="br-acts"><button class="br-btn" id="brShare" type="button">Share result</button><button class="br-btn ghost" id="brChal" type="button">🐻 Challenge a friend</button></div><p class="br-copied" id="brCopied" role="status"></p>' +
+      '<p class="br-rank-t" id="brRankT">' + (again ? (grid.indexOf("❌") < 0 ? "All of them right this time." : "Some still got away. Have another go below.") : practice ? "Practice rounds don't go on the leaderboard." : bal >= START ? "You grew the account by " + money(bal - START) + "." : "The bears got you today: down " + money(START - bal) + ".") + "</p>" +
+      (vs && vs.d === N && !practice ? '<div class="br-cmp"><p><b>You</b> 🐂 ' + kfmt(bal) + " " + grid.join("") + "</p><p><b>" + esc(vs.n || "Friend") + "</b> 🐻 " + kfmt(vs.b) + " " + esc(vs.g || "") + '</p><p class="res">' + (bal === vs.b ? "Dead heat 🤝" : bal > vs.b ? "🐂 Bulls win! You beat them." : "🐻 " + esc(vs.n || "They") + " wins this one.") + "</p></div>" : "") + (practice ? review(already) : "") +
+      (practice ? "" : '<div class="br-acts"><button class="br-btn" id="brShare" type="button">Share result</button><button class="br-btn ghost" id="brChal" type="button">🐻 Challenge a friend</button></div><p class="br-copied" id="brCopied" role="status"></p>' + review(already) +
         '<div class="br-nick"><label for="brNick">Your name on the leaderboard</label><div class="row"><input id="brNick" maxlength="24" autocomplete="nickname" placeholder="Nickname" value="' + esc(nick()) + '"><button class="br-btn ghost" id="brNickSave" type="button">Save</button></div></div>' +
-        '<h2 class="br-h2">Today\'s top traders</h2><ol class="br-lb" id="brLb"><li class="muted">Loading…</li></ol><p class="br-next">Next Daily Charge in <b id="brCount">--:--:--</b></p>') +
+        '<h2 class="br-h2" id="brLbH">Today\'s top traders</h2><ol class="br-lb" id="brLb"><li class="muted">Loading…</li></ol><p class="br-next">Next Daily Charge in <b id="brCount">--:--:--</b></p>') +
       '<div class="br-acts"><button class="br-btn ghost" id="brAgain" type="button">' + (practice ? "Another practice round" : "Practice round") + '</button><button class="br-btn ghost" id="brHome" type="button">All modes</button></div>' + daysLine(playDays()),
       "end");
     // replay the climb
@@ -633,6 +655,7 @@
     world.set([{ id: "me", bal: START, i: 0, me: true }]);
     (function step() { if (!document.getElementById("brRankT")) return; if (k < st.length) { world.candle(st[k][0], st[k][1], st[k][2]); world.set([{ id: "me", bal: st[k][2], i: st[k][0], me: true }]); k++; setTimeout(step, reduced() ? 0 : 380); } else { world.set([{ id: "me", bal: bal, i: 7, me: true }]); if (bal >= 66000) world.cheer("me", true); } })();
     if (!already && !practice && bal >= 58000) SFX.top();
+    wireRetry(already);
     $("#brAgain").addEventListener("click", function () { daily(true); });
     $("#brHome").addEventListener("click", home); $("#brHome2").addEventListener("click", home);
     if (practice) return;
@@ -644,6 +667,7 @@
       var L = $("#brLb"); if (!L) return;
       if (!CFG.url) { L.innerHTML = '<li class="muted">Leaderboard unavailable.</li>'; return; }
       fetchBoard(20).then(function (bd) {
+        if (bd.all.length < 3) weekBoard(L, $("#brLbH"));
         if (!bd.rows.length) { L.innerHTML = '<li class="muted">' + (nick() ? "No scores yet today. You could be first." : "Add a nickname above to put your score on the board.") + "</li>"; return; }
         L.innerHTML = boardHtml(bd.rows);
         var below = bd.all.filter(function (r) { return r.bal < bal; }).length;
@@ -673,12 +697,26 @@
       });
     });
   }
+  // Quiet day: show each player's best run from the last 7 days, so the board is never empty
+  function weekBoard(L, head) {
+    var from = new Date(Date.parse(today + "T12:00:00Z") - 6 * 864e5).toISOString().slice(0, 10);
+    api("floor_scores?select=player,bal,grid&day=gte." + from + "&order=bal.desc,created_at.asc&limit=300").then(function (rows) {
+      var had = {}, top = (rows || []).filter(function (r) { return !had[r.player] && (had[r.player] = 1); }).slice(0, 10);
+      if (!top.length || !L.isConnected) return;
+      return api("clash_players?select=id,nick&id=in.(" + top.map(function (r) { return r.player; }).join(",") + ")").then(function (ps) {
+        var nm = {}; (ps || []).forEach(function (p) { nm[p.id] = p.nick; });
+        if (head) head.textContent = "Best runs this week";
+        L.innerHTML = boardHtml(top.map(function (r) { return { nick: nm[r.player] || "Trader", bal: r.bal, grid: r.grid }; }));
+      });
+    }).catch(function () {});
+  }
   function boardHtml(rows) { return rows.map(function (r, i) { return '<li><span class="p">' + (["🥇", "🥈", "🥉"][i] || (i + 1) + ".") + '</span><span class="n">' + esc(r.nick) + " " + rank(r.bal)[1] + '</span><span class="b">' + kfmt(r.bal) + '</span><span class="gr">' + esc(r.grid) + "</span></li>"; }).join(""); }
   function homeBoard() {
     var L = $("#brHomeLb"); if (!L) return;
     if (!CFG.url) { L.innerHTML = '<li class="muted">Leaderboard unavailable.</li>'; return; }
     fetchBoard(10).then(function (b) {
       if (!$("#brHomeLb")) return;
+      if (b.all.length < 3) weekBoard(L, $("#brHomeLbH"));
       L.innerHTML = b.rows.length ? boardHtml(b.rows) + (b.all.length > 10 ? '<li class="muted">+ ' + (b.all.length - 10) + " more traders today</li>" : "") : '<li class="muted">No scores yet today. Play the Daily Charge and take the top spot.</li>';
     }).catch(function () { L.innerHTML = '<li class="muted">Couldn\'t load the leaderboard.</li>'; });
   }

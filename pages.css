@@ -1173,3 +1173,5 @@
 .td-recap ul{margin:0;padding-left:1.1rem;color:var(--body-ink)}
 .td-recap li{margin:.25rem 0}
 .td-recap .rc-src,.td-recap .rc-note{font-size:.85rem;color:var(--muted);margin:.4rem 0 0}
+
+.qz-e{display:block;margin-top:.3rem;color:var(--body-ink);font-weight:400;line-height:1.5}

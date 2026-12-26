@@ -233,6 +233,7 @@ for k in {e["k"] for e in cal["events"]}:
 
 # only weeks the agencies have fully published (the earliest "confirmed through" date)
 upto = min(dt.date.fromisoformat(v) for v in cal["confirmedThrough"].values())
+upto = min(upto, dt.date.today() + dt.timedelta(days=35))  # five weeks ahead is plenty; the Sunday refresh adds the next one
 ev = [dict(e) for e in cal["events"]]
 first = min(dt.date.fromisoformat(e["d"]) for e in ev)
 mon0 = first - dt.timedelta(days=first.weekday())

@@ -187,7 +187,7 @@
   function bxReviewAdd(it) {
     try {
       var K = "bxt-review-v1", s = JSON.parse(localStorage.getItem(K)) || {}, k = it.l + "|" + it.q, due = Date.now() + 20 * 3600e3;
-      if (!s[k]) s[k] = { q: it.q, a: it.a, c: it.c, l: it.l, t: it.t, box: 0, due: due }; else { s[k].box = 0; s[k].due = due; }
+      if (!s[k]) s[k] = { q: it.q, a: it.a, c: it.c, l: it.l, t: it.t, e: it.e, box: 0, due: due }; else { if (it.e) s[k].e = it.e; s[k].box = 0; s[k].due = due; }
       localStorage.setItem(K, JSON.stringify(s));
     } catch (e) {}
   }
@@ -202,9 +202,11 @@
         b.classList.add(ok ? "is-right" : "is-wrong"); right.classList.add("is-right");
         q.querySelectorAll(".qz-o").forEach(function (x) { x.setAttribute("aria-disabled", "true"); });
         f.textContent = ok ? "✓ Right" : "✗ Not quite. The answer is: " + right.textContent;
+        // Why it's the answer, whether they got it right or wrong
+        if (q.dataset.e) { var y = document.createElement("span"); y.className = "qz-e"; y.textContent = q.dataset.e; f.appendChild(y); }
         check();
         if (!ok) bxReviewAdd({ q: q.querySelector(".qz-t").textContent.replace(/^\d+\.\s*/, ""), a: [].map.call(q.querySelectorAll(".qz-o"), function (x) { return x.textContent; }),
-          c: c, l: id, t: ((document.querySelector("main h1") || {}).textContent || "").trim() });
+          c: c, l: id, e: q.dataset.e || "", t: ((document.querySelector("main h1") || {}).textContent || "").trim() });
         // How everyone else did on this question (shown once 10+ people have answered it)
         if (window.BXStats && !asked[qi]) {
           asked[qi] = 1;

@@ -71,6 +71,7 @@
           x.box = 0; x.due = Date.now() + 20 * 3600e3;
           f.innerHTML = "✗ It's: <b>" + esc(it.a[it.c]) + '</b>. Back tomorrow. <a href="/learn/' + esc(it.l) + '">Lesson ›</a>';
         }
+        if (it.e) f.innerHTML += '<span class="qz-e">' + esc(it.e) + "</span>";
         save(s2);
       }
       f.className = "tst-f " + (ok ? "ok" : "bad");
