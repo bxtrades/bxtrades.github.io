@@ -553,3 +553,4 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - Cheat sheets: four short groups with small drawings, about 310px tall. Boris found the wall of 18 cards too much. A new sheet goes in `SH` and in one group in `SHG` (site-extras.js).
 - Bull Run has its own popup (Daily Charge, Blitz, Bulls vs Bears, Stampede). `/bullrun?play=daily|blitz|bvb|stampede` opens a mode directly.
 - `/deals`: the code is the biggest thing on the page, on a yellow panel, and repeated on each deal. This is the one place a big yellow panel is allowed.
+- Home: the code sits in one slim yellow strip (`.hd`) under the Discord card, replacing the old ad sentence. Boris asked for the home page not to be cluttered, so no second mention of the code there.

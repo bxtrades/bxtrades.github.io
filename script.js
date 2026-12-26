@@ -177,9 +177,10 @@ if (btList) {
 const copyBtn = document.getElementById("copy-code");
 if (copyBtn) copyBtn.addEventListener("click", async () => {
   const msg = document.getElementById("copy-msg");
+  const was = msg.dataset.was || (msg.dataset.was = msg.textContent);
   try { await navigator.clipboard.writeText("BXTRADES"); msg.textContent = "Copied ✓"; }
-  catch (e) { msg.textContent = "Code: BXTRADES"; }
-  setTimeout(() => { msg.textContent = "Tap to copy"; }, 2500);
+  catch (e) { msg.textContent = "Hold to copy"; }
+  setTimeout(() => { msg.textContent = was; }, 2500);
 });
 
 // --- Discord: live member and online count ---

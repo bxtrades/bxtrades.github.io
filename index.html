@@ -40,7 +40,7 @@
   </script>
   <script>window.goatcounter={referrer:function(){var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}</script>
   <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <link rel="stylesheet" href="/site-extras.css?v=58">
+  <link rel="stylesheet" href="/site-extras.css?v=59">
   <link rel="stylesheet" href="/site-fx.css?v=5">
   <script src="/live-strip.js?v=2" defer></script>
   <script src="/hero-chart.js?v=5" defer></script>
@@ -138,11 +138,6 @@
 }
 
 /* Small print strip for the affiliate deal */
-.ah-deal { max-width: var(--ah-w); margin: 0 auto clamp(3rem, 6vw, 4rem); padding: 0 20px; text-align: center; color: var(--muted); font-size: .95rem; }
-.ah-deal button { font: 600 .95rem var(--mono); background: var(--card); border: 1px dashed var(--soft-line-strong); border-radius: 8px; padding: .25rem .6rem; cursor: pointer; color: var(--ink); }
-.ah-deal a { color: var(--ink); }
-.ah-deal .code { display: inline-flex !important; width: auto !important; margin: 0 .2rem; vertical-align: middle; box-shadow: none !important; }
-.ah-deal .code small { display: none; }
 
 /* Directory footer, like Apple's site map */
 .ah-dir { max-width: var(--ah-w); margin: 0 auto; padding: 2.4rem 20px 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; text-align: left; border-top: 1px solid var(--soft-line); }
@@ -267,7 +262,11 @@
     </div>
   </div>
 
-  <p class="ah-deal" id="deal"><b>Ad</b> · Doing a prop firm eval? Code <button class="code" id="copy-code" type="button" aria-label="Copy code BXTRADES"><span class="mono">BXTRADES</span><small id="copy-msg" hidden>Copied</small></button> gets you money off <a href="https://www.traderscale.com/?a_aid=kqglqu5u1pjri" target="_blank" rel="sponsored noopener">Traderscale</a> and <a href="https://fundednext.com/?fpr=BXTRADES" target="_blank" rel="sponsored noopener">FundedNext</a>. <a href="/deals">See how much</a>. Affiliate links: I may earn a commission.</p>
+  <aside class="hd" id="deal" aria-label="Discount code">
+    <p class="hd-t"><b><i>Ad</i> Buying a prop firm eval?</b><span>Money off <a href="https://www.traderscale.com/?a_aid=kqglqu5u1pjri" target="_blank" rel="sponsored noopener">Traderscale</a> and <a href="https://fundednext.com/?fpr=BXTRADES" target="_blank" rel="sponsored noopener">FundedNext</a>. <a href="/deals">See how much</a></span></p>
+    <button class="hd-c" id="copy-code" type="button" aria-label="Copy code BXTRADES"><b>BXTRADES</b><small id="copy-msg">Copy</small></button>
+  </aside>
+  <p class="hd-ad">Affiliate links: I may earn a commission.</p>
 
   <section id="faq" class="section">
     <header><h2>FAQ</h2><p>The questions traders ask most.</p></header>
@@ -326,7 +325,7 @@
   </dialog>
 
   <script src="/clash-config.js"></script>
-  <script src="script.js?v=37"></script>
+  <script src="script.js?v=38"></script>
   <script>
   // Recap strip under the cards: the last NQ session (same data as /today and the Discord recap)
   (function () {

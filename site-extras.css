@@ -635,3 +635,13 @@ html body .mega :is(.bm-day,.bm-m a){transition:transform .15s,box-shadow .15s}
 html body .mega :is(.bm-day,.bm-m a):is(:hover,:focus-visible){transform:translate(-1px,-2px);box-shadow:4px 5px 0 color-mix(in srgb,var(--ink) 18%,var(--paper))}
 @media(prefers-reduced-motion:reduce){html body .mega :is(.bm-day,.bm-m a){transition:none}}
 html body .mega .bm a.bm-day{color:#1d1c1a}
+
+/* ----- Home: one slim strip for the discount code ----- */
+.hd{display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;max-width:1140px;margin:0 auto;padding:1rem 1.4rem;background:var(--hi);color:#1d1c1a;border:2px solid #1d1c1a;border-radius:16px 20px 17px 21px/20px 16px 21px 17px}
+.hd .hd-t{margin:0;color:#1d1c1a}.hd-t b{display:block;font:600 1.3rem/1.25 var(--serif,Georgia,serif)}.hd-t span{font-size:1rem}html body .hd .hd-t a{color:#1d1c1a;text-decoration:underline;text-underline-offset:3px}
+.hd-c{flex:none;display:flex;align-items:center;gap:1rem;min-height:54px;padding:0 1.2rem;background:#fbf9f4;color:#1d1c1a;border:2px solid #1d1c1a;border-radius:12px;cursor:pointer}.hd-c:hover{background:#fff}
+.hd-c b{font:700 1.6rem/1 var(--mono);letter-spacing:.05em}.hd-c small{font:600 1rem var(--sans);color:#1d1c1a;text-decoration:underline;text-underline-offset:3px}
+.hd-t i{font:600 .85rem var(--sans);border:1.5px solid #1d1c1a;border-radius:6px;padding:.05rem .4rem;margin-right:.35rem;vertical-align:.12em}
+html body .hd-ad{text-align:center;margin:.7rem auto 3.5rem;font-size:.88rem;color:var(--body-ink)}
+@media(max-width:1200px){.hd{margin-inline:1.25rem}}
+@media(max-width:640px){.hd{flex-direction:column;align-items:stretch;padding:1rem 1.1rem 1.1rem}.hd-c{justify-content:space-between}}
