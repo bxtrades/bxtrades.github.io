@@ -476,9 +476,10 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - The animated chart under each level's lessons on /learn/ was removed (Boris didn't think it was needed). Charts inside lessons still play.
 - The TradingView steps in open-a-practice-account were checked on 24 Dec 2026. Check them again if their menus change.
 
-## Discount wording (24 Dec 2026)
-- Say "max discount", never a fixed percentage: the offers change on the firms' own sites. One code, BXTRADES, for TradersScale and FundedNext. Always labelled "Ad".
-- It appears on the homepage (`#deal` and the FAQ, twice), tools.html, the footer (footer.html, shell.py and every page), live-banner.html, about, terms, privacy, media and llms.txt.
+## Discount wording (26 Dec 2026)
+- Percentages appear only on `/deals`, always with the date they were checked. Everywhere else say "money off" and link to `/deals`. Don't say "max discount": other codes may be bigger.
+- To update: put BXTRADES in at each firm's checkout, edit `data/deals.json` and its date, run `python3 _build/deals.py`. The page warns visitors by itself once the date is over 14 days old.
+- Always labelled "Ad".
 
 ## Lesson videos (24 Dec 2026)
 - A lesson gets a video with `"clip": {"src", "poster", "len"}` in data/course.json. Files live in /clips (720p, under about 5 MB). It sits after the guess box, loads only when tapped, and the service worker must never cache .mp4.
