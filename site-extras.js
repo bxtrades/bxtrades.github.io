@@ -74,13 +74,13 @@
     trigger.setAttribute("aria-controls", id); trigger.setAttribute("aria-expanded", "false");
     if (opts.isButton) trigger.addEventListener("click", function (e) { e.stopPropagation(); m.set(panel.hidden); });
     // Hover: open over the trigger, stay open over the menu box, close shortly after the mouse is anywhere else.
-    document.addEventListener("pointerover", function (e) {
+    if (!opts.clickOnly) document.addEventListener("pointerover", function (e) {
       if (e.pointerType !== "mouse" || !hoverMode()) return;
       var onT = trigger.contains(e.target) || (opts.caret && opts.caret.contains(e.target)), onBox = box.contains(e.target);
       if (onT || onBox) { clearTimeout(t); if (onT && panel.hidden) t = setTimeout(function () { m.set(true); }, 120); }
       else if (!panel.hidden) { clearTimeout(t); t = setTimeout(function () { m.set(false); }, 200); }
     });
-    document.documentElement.addEventListener("mouseleave", function () { if (hoverMode() && !panel.hidden) { clearTimeout(t); t = setTimeout(function () { m.set(false); }, 200); } });
+    if (!opts.clickOnly) document.documentElement.addEventListener("mouseleave", function () { if (hoverMode() && !panel.hidden) { clearTimeout(t); t = setTimeout(function () { m.set(false); }, 200); } });
     document.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target) && !trigger.contains(e.target) && !(opts.caret && opts.caret.contains(e.target))) m.set(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { m.set(false); (opts.caret || trigger).focus(); } });
     panel.addEventListener("focusout", function (e) { if (!mobile.matches && !panel.contains(e.relatedTarget) && e.relatedTarget !== trigger && e.relatedTarget !== opts.caret) m.set(false); });
@@ -92,7 +92,28 @@
     link.appendChild(c); return c;
   }
 
-  // (The Explore menu was removed in the Dec 2026 spring clean: the top bar now has six links, and everything else lives on /tools and in the footer.)
+  // ----- Menu, top right: every page in one place (26 Dec 2026). Computers: a panel. Phones: the same list under the big links in the phone menu.
+  // New page? Add it here and to the footer (_build/footer.html and shell.py).
+  var ALL = [
+    ["Learn", [["/learn/", "Free course"], ["/learn/find-your-level", "Find your level"], ["/quiz", "Which trader are you?"], ["/cheatsheet", "Cheat sheets"], ["/glossary", "Glossary"], ["/videos", "Videos"]]],
+    ["Practise", [["/replay", "Replay simulator"], ["/learn/real-days", "Real days"], ["/bullrun", "Bull Run"], ["/playground", "Playgrounds"], ["/backtester", "Strategy backtester"], ["/review", "Review my mistakes"]]],
+    ["Plan and track", [["/risk", "Risk calculator"], ["/plan", "Trading plan"], ["/journal", "Trade journal"], ["/templates", "Free templates"], ["/backtests", "Backtests"], ["/tools", "All tools"]]],
+    ["Markets today", [["/today", "Today"], ["/calendar", "News calendar"], ["/week-ahead", "Week ahead"], ["/sessions", "Session clock"]]],
+    ["Prop firms", [["/prop-firms", "Compare firms"], ["/deals", "Deals and discounts"], ["/tracker", "Eval tracker"], ["/prop-calculator", "Prop calculator"], ["/simulator", "Pass simulator"]]],
+    ["You and BX", [["/progress", "My progress"], ["/league", "Weekly league"], ["/certificate", "Certificate"], ["/about", "About BX"], ["/vote", "Vote on what's next"], ["/media", "Media kit"]]]
+  ];
+  var allHtml = '<div class="all-cols">' + ALL.map(function (g) {
+    return '<section><h2 class="all-h">' + g[0] + "</h2><ul>" + g[1].map(function (l) { return "<li>" + a(l[0], l[1]) + "</li>"; }).join("") + "</ul></section>";
+  }).join("") + "</div>";
+  var inner = bar.querySelector(".bar");
+  if (inner) {
+    var allBtn = document.createElement("button");
+    allBtn.type = "button"; allBtn.className = "all-btn"; allBtn.setAttribute("aria-label", "Menu: every page");
+    allBtn.innerHTML = '<svg viewBox="0 0 20 16" width="17" height="14" aria-hidden="true"><path d="M1 2h18M1 8h18M1 14h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Menu</span>';
+    inner.appendChild(allBtn);
+    makeMenu(allBtn, "mega-all", allHtml, { desktopOnly: true, isButton: true, clickOnly: true, cls: "mega-all" });
+    var phone = document.createElement("div"); phone.className = "links-all"; phone.innerHTML = allHtml; links.appendChild(phone);
+  }
 
   // a card in a menu: link, drawing (images/art), its colour, name, one short line
   function tile(t) { return '<a class="mm" href="' + t[0] + '" style="--c:' + t[2] + '"' + (t[0].split("#")[0] === here ? ' aria-current="page"' : "") + '><i data-art="' + t[1] + '" aria-hidden="true"></i><span><b>' + t[3] + "</b><small>" + t[4] + "</small></span></a>"; }

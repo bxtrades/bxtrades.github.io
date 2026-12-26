@@ -544,3 +544,7 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 ## Course page order (26 Dec 2026)
 - Levels come first: short header with one button, "Pick a level" with search beside it, the four stages as tabs (one shelf at a time), then the open level's lessons. Boris felt there was too much to scroll past before the course.
 - Streak, learning path, Real days, mastery, playgrounds and certificate live under the lessons in `.c-more`. Don't add anything between the header and the levels.
+
+## Menu button (26 Dec 2026)
+- Boris couldn't reach some pages from the top bar, so there is a "Menu" button at the far right that lists every page, in six groups. The same list sits under the big links in the phone menu. It opens on click only, not on hover.
+- The list is `ALL` in site-extras.js. Every new page goes there and in the footer.
