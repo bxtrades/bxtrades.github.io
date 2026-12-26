@@ -1,0 +1,18 @@
+{
+  "checked": "2026-12-26",
+  "code": "BXTRADES",
+  "deals": [
+    {"id": "fn-futures", "firm": "FundedNext", "what": "Futures accounts", "off": 50, "upto": true,
+     "url": "https://fundednext.com/?fpr=BXTRADES",
+     "rows": [["Rapid Pro 50K", 299.99, 149.99], ["Rapid Pro 25K", 125.99, 64.99], ["Direct 50K", 249.99, 129.99], ["Flex 50K", 141.99, 74.99]],
+     "note": "First account price. From your second account on, these cost a bit more."},
+    {"id": "ts", "firm": "Traderscale", "what": "Forex and CFD accounts", "off": 42, "upto": false,
+     "url": "https://www.traderscale.com/?a_aid=kqglqu5u1pjri",
+     "rows": [["2-Step Pro 50K", 297.00, 172.26], ["1-Step Speedy 50K", 476.00, 276.08], ["Instant Funding 50K", 479.00, 277.82]],
+     "note": "Their own Christmas code gives 40%, so mine is slightly better right now. Type it in at checkout."},
+    {"id": "fn-cfd", "firm": "FundedNext", "what": "Forex and CFD accounts", "off": 7, "upto": false,
+     "url": "https://fundednext.com/?fpr=BXTRADES",
+     "rows": [["Stellar 2-Step 6K", 59.99, 55.79], ["Stellar 2-Step 100K", 549.99, 511.49], ["Stellar 1-Step 6K", 65.99, 61.37], ["Stellar Lite 5K", 32.99, 30.68], ["Stellar Instant 2K", 59.99, 55.79]],
+     "note": "Small at the moment. It was 20% on one of these on 24 December, so it's worth checking back."}
+  ]
+}
