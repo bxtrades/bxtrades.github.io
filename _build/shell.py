@@ -41,8 +41,14 @@ def fit(d, n=160):
     return d
 
 
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from og import pick as share_picture
+
+
 def page(path, title, desc, main, current="", og="og-home.jpg", crumbs=None, head_extra="", scripts="", body_class="subpage"):
     desc = fit(desc)
+    og = share_picture(path)  # one picture per part of the site: _build/og.py
     url = "https://bxtrades.com" + path
     ld = ""
     if crumbs:

@@ -621,3 +621,8 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - It is skipped with data saver, on 2g, without WebGL2 and with `?3d=0`; `?3d=1` forces it. If frames are slow it lowers its resolution,
   then hands back to the drawn world. So `bullrun-art.js` must keep working on its own: test both.
 - The home cards use `duel`, `stampede`, `blitz` and `bullrun` from images/obj. Small bulls in lists and chat stay drawn (each has a coat colour).
+
+## Share pictures (27 Dec 2026)
+What Discord, WhatsApp and TikTok show for a link. `python3 _build/og.py` draws all of them into `images/og` and sets every page's tag;
+`pick()` decides which page gets which. White paper with a doodle for reading pages, the tool's own band colour for tools, the 3D world for
+Bull Run. Short title with a gold pen stroke, one line, the address. No fake buttons, no emoji. Raise `V` when a picture changes.
