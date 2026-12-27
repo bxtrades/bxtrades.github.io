@@ -218,7 +218,7 @@
     function actor(id, p) {
       var d = document.createElement("div"); d.className = "bw-bull" + (p.me ? " me" : "");
       d.innerHTML = '<span class="bw-bubble"></span><i class="bw-sh"></i><span class="bw-e">' + (p.icon === "🐻" ? ART.bear() : p.icon === "👀" ? "👀" : ART.bull(p.me || id === "demo" ? "" : ART.coat(p.nick || id))) + '</span><span class="bw-tag">' + esc(p.me ? (p.nick ? p.nick + " (you)" : "You") : p.nick || "") + "</span>";
-      actors.appendChild(d); return d;
+      d.dataset.coat = p.me || id === "demo" ? "" : ART.coat(p.nick || id); actors.appendChild(d); return d;
     }
     var api = {
       // list: [{id, nick, bal, i, me}]
@@ -296,6 +296,7 @@
     var rt = null; function onR() { clearTimeout(rt); rt = setTimeout(size, 120); }
     window.addEventListener("resize", onR);
     size();
+    bw.dataset.mode = mode; if (window.BR3D) window.BR3D.attach(bw, mode);
     return api;
   }
   var LO = 34000, HI = 90000;
@@ -1445,4 +1446,12 @@
     var pl = location.search.match(/[?&]play=(daily|blitz|bvb|stampede)/), pb = pl && $({ daily: "#brDaily", blitz: "#brBlitz", bvb: "#brBvb", stampede: "#brStamp" }[pl[1]]);
     if (pb) { try { history.replaceState(null, "", location.pathname); } catch (e) {} pb.click(); }
   }
+
+  // The 3D world (bullrun-3d.js, about 170 KB) loads once the page is up. No WebGL, data saver or a slow device: the drawn world stays.
+  (function () {
+    var c = navigator.connection || {}; if (c.saveData || /2g/.test(c.effectiveType || "") || /[?&]3d=0/.test(location.search)) return;
+    try { if (!document.createElement("canvas").getContext("webgl2")) return; } catch (e) { return; }
+    var go = function () { var s = document.createElement("script"); s.src = "/bullrun-3d.js?v=1"; s.async = true; document.head.appendChild(s); };
+    if (document.readyState === "complete") go(); else window.addEventListener("load", go);
+  })();
 })();
