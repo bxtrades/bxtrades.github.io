@@ -20,7 +20,7 @@ html.dk.dk.dk body .dk-top>header{margin:0;padding:0;position:static!important;m
 html.dk.dk.dk body .dk-top h1 :is(button,.sv,.bx-sv){color:var(--dk-on);border-color:color-mix(in srgb,var(--dk-on) 55%,transparent);background:transparent}
 .dk-top::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:radial-gradient(60rem 26rem at 78% -10%,color-mix(in srgb,#fff 15%,var(--dk)),transparent 70%),linear-gradient(180deg,var(--dk),color-mix(in srgb,#000 22%,var(--dk)))}
 /* the object stands on the band */
-html.dk.dk.dk body .dk-top .pg-art{width:15rem;right:0;left:auto;top:.7rem!important;display:block}
+html.dk.dk.dk body .dk-top .pg-art{width:10.5rem;right:0;left:auto;top:.7rem!important;display:block}
 html.dk.dk.dk body .dk-top .pg-art .art{filter:drop-shadow(0 14px 18px rgba(0,0,0,.28))}
 
 /* ---- binder tabs ---- */

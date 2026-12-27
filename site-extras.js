@@ -423,9 +423,12 @@
 // The files come from _build/objects (Blender). A page not listed here has none (lessons and Bull Run on purpose).
 (function () {
   var V = "1";
+  var cache = {};
   function pic(k) { return '<img class="art" src="/images/obj/' + k + '.webp?v=' + V + '" alt="" width="640" height="480" decoding="async">'; }
   // fills every empty data-art spot with its picture
-  window.BXArt = function (root) { root.querySelectorAll("[data-art]").forEach(function (el) { if (!el.firstChild) el.innerHTML = pic(el.dataset.art); }); };
+  window.BXArt = function (root) { root.querySelectorAll("[data-art]").forEach(function (el) { if (!el.firstChild) draw(el, el.dataset.art); }); };
+  // the bull is bronze; everything else is a doodle (images/art, from _build/art.py)
+  function draw(el, k) { if (k === "bullrun") { el.innerHTML = pic(k); return; } (cache[k] || (cache[k] = fetch("/images/art/" + k + ".svg?v=2").then(function (r) { if (!r.ok) throw 0; return r.text(); }))).then(function (t) { el.innerHTML = t; }).catch(function () {}); }
   BXArt(document);
   var P = { "/progress": "progress", "/community": "discord", "/league": "league", "/quiz": "quiz", "/about": "about", "/videos": "videos", "/playground": "playground", "/today": "today", "/cheatsheet": "cheatsheet", "/candlestick-patterns-cheat-sheet": "sheet-candles", "/chart-patterns-cheat-sheet": "sheet-charts", "/smart-money-cheat-sheet": "sheet-smc", "/order-types-cheat-sheet": "sheet-orders", "/indicators-cheat-sheet": "sheet-indicators", "/trading-setups-cheat-sheet": "sheet-setups", "/news-cheat-sheet": "sheet-news", "/risk-management-cheat-sheet": "sheet-risk", "/trading-sessions-cheat-sheet": "sheet-sessions", "/market-correlation-cheat-sheet": "sheet-markets", "/volume-profile-cheat-sheet": "sheet-volume", "/futures-contracts-cheat-sheet": "sheet-contracts", "/prop-firm-eval-cheat-sheet": "sheet-evals", "/trading-psychology-cheat-sheet": "sheet-moment", "/trading-slang-cheat-sheet": "sheet-slang", "/win-rate-cheat-sheet": "sheet-win", "/uk-trading-cheat-sheet": "sheet-uk",
     "/glossary": "glossary", "/journal": "journal", "/plan": "plan", "/risk": "risk", "/prop-firms": "prop-firms", "/prop-calculator": "prop-calculator", "/simulator": "simulator", "/tracker": "tracker", "/sessions": "sessions",
@@ -434,7 +437,7 @@
   if (!k || !h1) return;
   (function () {
     var box = document.createElement("span"), host = h1.parentNode, prev = h1.previousElementSibling, first = prev && /kicker|eyebrow|qz-k/.test(prev.className) ? prev : h1;
-    box.className = "pg-art"; box.setAttribute("aria-hidden", "true"); box.innerHTML = pic(k);
+    box.className = "pg-art"; box.setAttribute("aria-hidden", "true"); draw(box, k);
     if (getComputedStyle(host).position === "static") host.style.position = "relative";
     host.insertBefore(box, first);
     // sits to the right of the title; steps outside a narrow page, and gives way if it would touch any words

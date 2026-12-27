@@ -138,15 +138,17 @@ html{--soft-line:rgba(62,50,24,.13);--soft-line-strong:rgba(62,50,24,.24)}html[d
 /* headlines: lighter, tighter, larger letterforms; the marked words turn italic green instead of highlighter */
 html body :is(h1,h2){font-weight:500!important;font-optical-sizing:auto}
 html body h1{letter-spacing:-.028em!important}html body h2{letter-spacing:-.018em!important}
-html body main h1 .hl,html body h1 .hl,html body main h1.page-title .hl{background:none!important;box-shadow:none!important;animation:none!important;padding:0;font-style:italic;font-weight:400;color:var(--deep)!important}html body h1 .hl::before,html body h1 .hl::after{display:none!important}
+html body main h1 .hl,html body h1 .hl,html body main h1.page-title .hl{background:none!important;box-shadow:none!important;animation:none!important;padding:0;font-style:normal;font-weight:inherit;color:inherit!important;position:relative;white-space:nowrap}html body h1 .hl::before{display:none!important}html body h1 .hl::after{content:"";display:block;position:absolute;left:-.03em;right:-.03em;bottom:-.13em;height:.2em;background:var(--brass);-webkit-mask:var(--pen) 0 0/100% 100% no-repeat;mask:var(--pen) 0 0/100% 100% no-repeat}html{--pen:url("/images/art/pen.svg?v=2")}
 html body main :is(p,li,h2,h3) .hl{background:linear-gradient(transparent 88%,color-mix(in srgb,var(--hi) 85%,transparent) 88%)!important;padding:0}
 /* small label above a title */
 html body main :is(.page-kicker,.kicker,.eyebrow,.ah .k,.sig-txt .k){color:var(--brass);letter-spacing:.01em;text-transform:none}
 /* pictures */
-.art{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+.art{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;overflow:visible}svg.art{aspect-ratio:1.6;fill:none}
+.art-c{fill:var(--c);opacity:.82;transform:translate(3px,3px)}.art-l{stroke:var(--ink);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme="dark"] .art-c{opacity:.7}
 [data-art]:not(:empty)>.art{animation:artIn .5s var(--ease) both}@keyframes artIn{from{opacity:0}}
-.pg-art{position:absolute;right:0;width:236px;pointer-events:none}
-.pg-art.is-top{position:static;display:block;margin:0 auto .2rem;width:200px}.pg-art.is-sm{width:148px}
+.pg-art{position:absolute;right:0;width:176px;pointer-events:none}
+.pg-art.is-top{position:static;display:block;margin:0 auto .2rem;width:150px}.pg-art.is-sm{width:148px}
 .pg-art.is-out{right:auto;left:calc(100% + 14px);width:200px}.pg-art.is-off{display:none}
 @media(max-width:759px){.pg-art:not(.is-top){width:112px;right:0}}
 @media print{.pg-art{display:none}}
@@ -157,8 +159,8 @@ html body :is(.nx-card,.sig-grid .sig-card,.tools-art .tl li>a,.lk-card,.c-play,
 html body .nx-card b{font:500 1.3rem/1.25 var(--serif);letter-spacing:-.01em}html body .nx-card small{color:var(--body-ink)}
 @media(prefers-reduced-motion:reduce){html body :is(.nx-card,.sig-card,.tl li>a,.lk-card){transition:none!important}[data-art]>.art{animation:none!important}}
 /* primary button: warm gold, fine edge, no outline */
-html body :is(.btn.primary,.pill,.lpath-go,.tst-go,.qz-go,.savebtn,.gl-next,.g-go,.lv-go){background-image:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 60%)}
-html body :is(.btn.primary,.pill,.g-go){box-shadow:inset 0 0 0 1px rgba(130,92,10,.2),0 1px 2px rgba(90,64,6,.14),0 10px 20px -14px rgba(140,100,10,.75)!important}
+html body :is(.btn.primary,.pill,.lpath-go,.tst-go,.qz-go,.savebtn,.gl-next,.g-go,.lv-go){background-image:none}
+html body :is(.btn.primary,.pill,.g-go){box-shadow:none!important}
 /* top bar and footer */
 html body .topbar{background:color-mix(in srgb,var(--paper) 94%,transparent);border-bottom:1px solid var(--soft-line)}
 html body .topbar .links a[aria-current="page"],html body .topbar .links .nav-explore[aria-current]{color:var(--deep)}
@@ -211,3 +213,9 @@ html body .course .fx-tape{display:none}
 /* big answers: a fine gold rule under the number instead of a marker swipe */
 html body :is(.rk-big,.px-big:not(.bad)>span){background:linear-gradient(var(--hi),var(--hi)) 0 100%/100% 3px no-repeat!important;padding:0 .02em .06em}
 html body .px-big.bad>span{background:linear-gradient(var(--red),var(--red)) 0 100%/100% 3px no-repeat!important;padding:0 .02em .06em}
+/* doodles on the coloured tool bands: cream ink */
+html.dk.dk.dk body .dk-top .pg-art{--ink:#fbf5e6;width:10.5rem;top:1.5rem!important}html.dk.dk.dk body .dk-top .pg-art .art{filter:none}
+html.dk.dk.dk body .dk-top .art-c{fill:#fbf5e6;opacity:.2}
+html body .nx-card .nx-art{padding:20px 18px 16px!important}html body .nx-card .nx-art svg.art{max-width:190px;aspect-ratio:1.6}
+/* the pen stroke sits behind the words, in gold */
+html body h1 .hl{z-index:0}html body h1 .hl::after{z-index:-1;background:var(--hi)!important;bottom:-.1em!important;height:.22em!important}
