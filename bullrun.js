@@ -241,7 +241,7 @@
       resetCandles: function (list) { mine = list ? list.slice() : []; redrawCandles(); },
       // the money you just won or lost floats up from your bull
       money: function (d) {
-        var g = bulls[focusId]; if (!g || !d || reduced()) return; var e = document.createElement("b"); e.className = "bw-pl " + (d > 0 ? "g" : "r"); e.textContent = (d > 0 ? "+" : "") + money(d); g.el.appendChild(e); setTimeout(function () { e.remove(); }, 1500);
+        var g = bulls[focusId]; if (!g || !d || reduced()) return; var o = g.el.querySelector(".bw-pl"); if (o) o.remove(); var e = document.createElement("b"); e.className = "bw-pl " + (d > 0 ? "g" : "r"); e.textContent = (d > 0 ? "+" : "") + money(d); g.el.appendChild(e); setTimeout(function () { e.remove(); }, 1500);
       },
       swipe: function (id) {
         if (reduced()) return; var g = bulls[id] || bulls[focusId]; if (!g) return;
