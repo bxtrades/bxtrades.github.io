@@ -84,7 +84,7 @@
     sum.className = "px px-hero ta-sum" + (cv ? " has-c" : "");
     sum.innerHTML = '<div class="ta-net"><h2>' + (M.length ? t.net >= 0 ? "You're up this much with prop firms" : "Prop firms have cost you this much" : "Are prop firms paying you?") + '</h2><p class="px-big ' + (t.net < 0 ? "bad" : "") + '"><span>' + (M.length ? money(Math.abs(t.net)) : "$0") + '</span></p><p class="px-sub">' +
       (M.length ? "Payouts minus every fee. Profit inside an evaluation isn't counted, because you can't take it out." : "Add what you paid for each account below, and any payouts. You'll see your real total after fees.") + "</p></div>" + cv +
-      '<div class="ta-cells">' + cell("Fees paid", money(t.out)) + cell("Paid out to you", money(t.back), t.back ? "px-up" : "") + cell("Accounts running", live.length) + cell("Evaluations passed", tried ? passed + " of " + tried : "None finished") + (passed && t.out ? cell("Fees for each pass", money(t.out / passed)) : "") + "</div>";
+      '<div class="ta-cells">' + cell("Fees paid", money(t.out)) + cell("Paid out to you", money(t.back), t.back ? "px-up" : "") + cell("Accounts running", live.length) + cell("Evaluations passed", tried ? passed + " of " + tried : "–") + (passed && t.out ? cell("Fees for each pass", money(t.out / passed)) : "") + "</div>";
     var rank = function (l) { return l.i.live ? l.i.left : 9; };
     cards.innerHTML = L.sort(function (a, b) { return rank(a) - rank(b); }).map(function (l) {
       var x = l.x, i = l.i, c = i.c, on = !A || x.id === A.on, tt = totals(M.filter(function (m) { return m.acc === x.id; })), goal = x.T.account.target - c.pnl, tight = i.live && i.left <= .25;
