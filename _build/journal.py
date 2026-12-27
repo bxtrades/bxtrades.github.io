@@ -16,7 +16,7 @@ else:
     s = re.sub(r'<main class="page jx"[\s\S]*?</main>', "@@MAIN@@", s); s = s[:s.index("<!-- journal scripts -->")] + "@@JS@@\n</body>\n</html>\n"
 js = f"""<!-- journal scripts -->
 <script src="/script.js?v=41"></script>
-<script src="/pro-ink.js?v=1"></script><script src="/journal-pro.js?v=2"></script><script src="/journal-live.js?v=1"></script>
+<script src="/pro-ink.js?v=1"></script><script src="/journal-pro.js?v=3"></script><script src="/journal-live.js?v=1"></script>
 <script src="/share-card.js?v=4" defer></script><script src="/share.js"></script>
 <script src="/desk.js?v=4"></script>
 <script src="/journal-calc.js?v={V['calc']}"></script><script src="/journal-app.js?v={V['app']}"></script>

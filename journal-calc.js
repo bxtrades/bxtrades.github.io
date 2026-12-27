@@ -88,8 +88,9 @@
     ["tf", "Timeframe", function (t) { return t.tf; }], ["cond", "Market condition", function (t) { return t.cond; }],
     ["tags", "Confluence", function (t) { return t.tags || []; }], ["mist", "Mistake", function (t) { return t.mist || []; }],
     ["grade", "Grade", function (t) { return t.grade ? t.grade + " grade" : ""; }, "az"], ["emo", "Feeling", function (t) { return t.emo; }],
-    ["exit", "Exit", function (t) { return t.exit; }], ["plan", "Followed plan", function (t) { return t.aligned === "yes" ? "Yes" : t.aligned === "no" ? "No" : ""; }],
-    ["mode", "Backtest or live", function (t) { return { backtest: "Backtest", paper: "Paper", live: "Live / eval" }[t.mode] || t.mode; }],
+    ["exit", "Exit", function (t) { return t.exit; }], 
+    ["mode", "Backtest or live", function (t) { return { backtest: "Backtest", paper: "Paper", live: "Live / eval", missed: "Missed" }[t.mode] || t.mode; }],
+    ["broke", "Kept your rules", function (t) { var b = broke(t); return b === null ? "" : b ? "Broke a rule" : "Kept them all"; }],
     ["month", "Month", function (t) { return t.date.slice(0, 7); }, "az"],
     ["date", "Date", function (t) { return t.date; }, "az"]
   ];
@@ -100,6 +101,51 @@
     list.forEach(function (t) { keys(t, d, o).forEach(function (x) { (g[x] = g[x] || []).push(t); }); });
     out = Object.keys(g).map(function (x) { return { k: x, s: stats(g[x]) }; });
     var ord = d[3]; return out.sort(function (a, b) { return ord === "az" ? (a.k < b.k ? -1 : 1) : ord ? ord.indexOf(a.k) - ord.indexOf(b.k) : b.s.total - a.s.total; });
+  }
+
+  // ---------- rules ----------
+  // true = a rule was broken, false = all kept, null = nothing was recorded either way
+  function broke(t) {
+    var st = t.steps || [], ticked = st.filter(Boolean).length;
+    if (t.aligned === "no" || t.riskp === "more" || (t.mist || []).length || (ticked && ticked < st.length)) return true;
+    return t.aligned === "yes" || t.riskp === "plan" || (st.length && ticked === st.length) ? false : null;
+  }
+  // What the rule breaks added or took away
+  function leak(list) { var b = list.filter(function (t) { return broke(t) === true; }), k = list.filter(function (t) { return broke(t) === false; }); return { broke: stats(b), kept: stats(k), known: b.length + k.length, rate: b.length + k.length ? k.length / (b.length + k.length) : null }; }
+  // Each rule on a strategy: how often it was met, and how trades did with and without it
+  function rules(list, names) {
+    return names.map(function (nm) { var y = [], n = []; list.forEach(function (t) { var i = (t.stepNames || []).indexOf(nm), st = t.steps || []; if (i < 0 || !st.some(Boolean)) return; (st[i] ? y : n).push(t); }); return { name: nm, met: stats(y), miss: stats(n), rate: y.length + n.length ? y.length / (y.length + n.length) : null }; });
+  }
+
+  // ---------- one score out of 100 ----------
+  // Up to five equal parts, each 0 to 1. A part with nothing to go on is left out rather than guessed.
+  function clamp(x) { return Math.max(0, Math.min(1, x)); }
+  function weekOf(d) { var x = new Date(d + "T12:00:00"); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x.getFullYear() + "-" + two(x.getMonth() + 1) + "-" + two(x.getDate()); }
+  function score(list) {
+    if (list.length < 20) return null; var s = stats(list), w = {}, l = leak(list), p = [];
+    list.forEach(function (t) { var k = weekOf(t.date); w[k] = (w[k] || 0) + t.r; }); var wk = Object.keys(w), g = wk.filter(function (k) { return w[k] > 0; }).length;
+    p.push(["Edge", clamp(s.avg / .4), "average trade. Full marks at +0.4R"]);
+    p.push(["Proof", clamp(s.sd ? s.avg / (s.sd / Math.sqrt(s.n)) / 2 : s.avg > 0 ? 1 : 0), "how unlikely this is to be luck"]);
+    p.push(["Smoothness", clamp(s.dd ? s.total / s.dd / 4 : s.total > 0 ? 1 : 0), "total made against your biggest drop. Full marks at 4 to 1"]);
+    if (wk.length >= 4) p.push(["Consistency", clamp((g / wk.length - .3) / .45), g + " of " + wk.length + " weeks finished green"]);
+    if (l.known >= 10) p.push(["Discipline", clamp(l.rate), "trades where you kept to your rules"]);
+    return { v: Math.round(sum(p.map(function (x) { return x[1]; })) / p.length * 100), parts: p };
+  }
+
+  // ---------- the few things worth knowing ----------
+  // Compares every group with the rest of the trades, and only speaks up when the gap is bigger than normal noise.
+  function findings(list, o) {
+    if (list.length < 20) return null; var c = [], out = [], used = {}, L = leak(list);
+    ["setup", "sess", "day", "inst", "dir", "tf", "cond", "tags", "emo"].forEach(function (k) {
+      by(list, k, o).forEach(function (g) {
+        var rest = list.filter(function (t) { return keys(t, dim(k), o).indexOf(g.k) < 0 && keys(t, dim(k), o).length; }), q = stats(rest); if (g.s.n < 8 || q.n < 8) return;
+        var se = Math.sqrt(g.s.sd * g.s.sd / g.s.n + q.sd * q.sd / q.n) || 1e-9, z = (g.s.avg - q.avg) / se; c.push({ dim: k, k: g.k, s: g.s, rest: q, z: z });
+      });
+    });
+    c.sort(function (a, b) { return b.z - a.z; }); var up = c.filter(function (x) { return x.z > 1.3 && x.s.avg > 0; })[0], dn = c.slice().reverse().filter(function (x) { return x.z < -1.3 && x.s.avg < 0; })[0];
+    if (L.broke.n >= 5 && L.kept.n >= 5 && L.broke.avg < L.kept.avg && L.broke.total < 0) out.push({ t: "leak", s: L.broke, rest: L.kept });
+    if (dn) out.push({ t: "bad", dim: dn.dim, k: dn.k, s: dn.s, rest: dn.rest }); if (up) out.push({ t: "good", dim: up.dim, k: up.k, s: up.s, rest: up.rest });
+    return out;
   }
 
   // ---------- what if ----------
@@ -142,6 +188,6 @@
     return u.protocol === "https:" && /\.(png|jpe?g|webp|gif)$/i.test(u.pathname) ? v : "";
   }
 
-  var API = { DAYS: DAYS, MONTHS: MONTHS, SESSIONS: SESSIONS, DIMS: DIMS, dim: dim, keys: keys, by: by, stats: stats, verdict: verdict, order: order, targets: targets, heat: heat, future: future, bins: bins, rng: rng, risk: risk, rFrom: rFrom, clock: clock, sessionAt: sessionAt, sessOf: sessOf, here: here, link: link, isFxr: isFxr, picture: picture, num: num, sum: sum, two: two, quant: quant };
+  var API = { DAYS: DAYS, MONTHS: MONTHS, SESSIONS: SESSIONS, DIMS: DIMS, dim: dim, keys: keys, by: by, stats: stats, verdict: verdict, broke: broke, leak: leak, rules: rules, score: score, findings: findings, weekOf: weekOf, order: order, targets: targets, heat: heat, future: future, bins: bins, rng: rng, risk: risk, rFrom: rFrom, clock: clock, sessionAt: sessionAt, sessOf: sessOf, here: here, link: link, isFxr: isFxr, picture: picture, num: num, sum: sum, two: two, quant: quant };
   if (typeof module !== "undefined") module.exports = API; else window.BXJ = API;
 })();

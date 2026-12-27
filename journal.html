@@ -89,6 +89,7 @@
             <div class="jx-strat" id="fStrat" role="group" aria-label="Strategy"></div>
             <div class="jx-new" id="fNewBox" hidden><label for="fNew">Name your strategy</label><div class="jx-row"><input id="fNew" maxlength="40" placeholder="e.g. NY open sweep"><button type="button" class="jx-btn go" id="fNewGo">Add</button></div></div>
             <p class="jx-sline" id="fStratLine" hidden></p>
+            <div class="jx-q" id="fRules" hidden><span>Which of your rules did it meet? <button type="button" class="jx-link" id="fTickAll">Tick all</button></span><div class="jx-steps" id="fSteps"></div></div>
           </section>
 
           <section class="jx-s"><h2>How did it go?</h2>
@@ -124,7 +125,7 @@
           </section>
 
           <details class="jx-fold" id="fMore"><summary><b>More detail</b><span id="cMore">Optional</span></summary><div>
-            <div class="jx-g3"><label><span>Type</span><select id="fMode"><option value="backtest">Backtest</option><option value="paper">Paper</option><option value="live">Live / eval</option></select></label><label><span>How it ended</span><select id="fExit"><option value="">Choose one</option><option>Target hit</option><option>Stop hit</option><option>Moved to breakeven</option><option>Trailed out</option><option>Closed early</option><option>End of session</option></select></label><label><span>Minutes in the trade</span><input id="fDur" inputmode="numeric" placeholder="e.g. 25"></label></div>
+            <div class="jx-g3"><label><span>Type</span><select id="fMode"><option value="backtest">Backtest</option><option value="paper">Paper</option><option value="live">Live / eval</option><option value="missed">Missed (I didn't take it)</option></select></label><label><span>How it ended</span><select id="fExit"><option value="">Choose one</option><option>Target hit</option><option>Stop hit</option><option>Moved to breakeven</option><option>Trailed out</option><option>Closed early</option><option>End of session</option></select></label><label><span>Minutes in the trade</span><input id="fDur" inputmode="numeric" placeholder="e.g. 25"></label></div>
             <label id="fUsdBox" hidden><span>Result in $ <small>also adds it to your <a href="/tracker">eval tracker</a></small></span><input id="fUsd" inputmode="text" placeholder="e.g. 400 or -200"></label>
             <div class="jx-q"><span id="lTf">Timeframe</span><div class="jx-chips" id="fTf" role="group" aria-labelledby="lTf"></div></div>
             <h3>How price moved</h3>
@@ -132,7 +133,7 @@
             <div class="jx-q"><span id="lCond">The market was</span><div class="jx-chips" id="fCond" role="group" aria-labelledby="lCond"></div></div>
             <h3>Why you took it</h3>
             <div class="jx-chips" id="fTags" role="group" aria-label="Your reasons"></div>
-            <div class="jx-q"><span>Checklist <button type="button" class="jx-link" id="fTickAll">Tick all</button></span><div class="jx-steps" id="fSteps"></div></div>
+            <div id="fRulesB"></div>
             <h3>How you traded it</h3>
             <div class="jx-q"><span id="lMist">Any mistakes?</span><div class="jx-chips" id="fMist" role="group" aria-labelledby="lMist"></div></div>
             <div class="jx-g2">
@@ -177,7 +178,7 @@
       <label><span>Name</span><input id="tName" maxlength="60" placeholder="e.g. NY open sweep"></label>
       <div class="jx-g3"><label><span>Market</span><input id="tInst" list="dlInst" maxlength="24" placeholder="e.g. NQ"></label><label><span>Timeframe</span><select id="tTf"></select></label><label><span>Trades to log</span><input id="tGoal" inputmode="numeric"></label></div>
       <label><span>FX Replay session link</span><input id="tLink" inputmode="url" placeholder="Copy it from your browser's address bar"><small>Adds a button that opens your session. You need to be signed in to FX Replay.</small></label>
-      <label><span>The rules</span><textarea id="tRules" rows="5" placeholder="Entry, stop, target. Write them before you start, then stick to them."></textarea></label>
+      <label><span>Your rules, one per line</span><textarea id="tRules" rows="5" placeholder="Price sweeps the opening high or low&#10;Candle closes back inside&#10;Stop goes past the sweep"></textarea><small>You tick these off each time you log a trade, so you can see which ones really matter.</small></label>
       <p class="jx-msg dn" id="tMsg" role="alert"></p><p class="jx-btns"><button class="jx-btn go">Save strategy</button><button type="button" class="jx-link dn" id="tDel" hidden>Delete strategy</button></p></form></dialog>
     <dialog class="jx-dlg" id="jxSet" aria-labelledby="sTitle"><button type="button" class="jx-x" data-close aria-label="Close">✕</button><form id="sForm" novalidate autocomplete="off"><h2 id="sTitle">Settings</h2>
       <div class="jx-g2"><label><span>What is 1R worth? ($)</span><input id="sRisk" inputmode="decimal" placeholder="e.g. 200"><small>Lets you see everything in dollars.</small></label><label><span>Your chart's clock</span><select id="sZone"></select><small>The time zone your charts are set to.</small></label></div>
@@ -219,7 +220,7 @@
 
 <!-- journal scripts -->
 <script src="/script.js?v=41"></script>
-<script src="/pro-ink.js?v=1"></script><script src="/journal-pro.js?v=2"></script><script src="/journal-live.js?v=1"></script>
+<script src="/pro-ink.js?v=1"></script><script src="/journal-pro.js?v=3"></script><script src="/journal-live.js?v=1"></script>
 <script src="/share-card.js?v=4" defer></script><script src="/share.js"></script>
 <script src="/desk.js?v=4"></script>
 <script src="/journal-calc.js?v=1"></script><script src="/journal-app.js?v=1"></script>

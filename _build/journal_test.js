@@ -26,4 +26,14 @@ A.equal(J.link("javascript:alert(1)"), ""); A.equal(J.link("app.fxreplay.com/x")
 A.equal(J.picture("https://www.tradingview.com/x/AbC12345/"), "https://s3.tradingview.com/snapshots/a/AbC12345.png"); A.equal(J.picture("https://app.fxreplay.com/a"), "");
 // groups with more than one tag count in each
 const g = J.by([T(1, null, { tags: ["FVG", "Sweep"] }), T(-1, null, { tags: ["FVG"] })], "tags"); A.equal(g.find(x => x.k === "FVG").s.n, 2);
+// rules: kept, broken and not recorded are three different things
+A.equal(J.broke(T(1)), null); A.equal(J.broke(T(1, null, { steps: [false, false] })), null); A.equal(J.broke(T(1, null, { steps: [true, false] })), true); A.equal(J.broke(T(1, null, { steps: [true, true] })), false); A.equal(J.broke(T(1, null, { aligned: "yes", mist: ["x"] })), true);
+const L = J.leak([T(2, null, { aligned: "yes" }), T(-1, null, { aligned: "no" }), T(1)]); A.deepEqual([L.broke.total, L.kept.total, L.known, L.rate], [-1, 2, 2, .5]);
+const rr = J.rules([T(2, null, { steps: [true, true], stepNames: ["a", "b"] }), T(-1, null, { steps: [true, false], stepNames: ["a", "b"] }), T(5)], ["a", "b"]); A.deepEqual([rr[0].met.n, rr[0].miss.n, rr[1].met.avg, rr[1].miss.avg, rr[1].rate], [2, 0, 2, -1, .5]);
+// score stays between 0 and 100, needs 20 trades, and a losing strategy can't score well
+const many = (rs, n) => Array.from({ length: n }, (_, i) => T(rs[i % rs.length], J.weekOf("2026-01-05").slice(0, 8) + String(5 + i % 20).padStart(2, "0")));
+A.equal(J.score(many([1], 19)), null); A.equal(J.score(many([1], 40)).v, 100); A.equal(J.score(many([-1], 40)).v, 0); A.equal(J.weekOf("2026-01-04"), "2025-12-29");
+// findings: a real gap is spotted, pure noise isn't
+const mix = Array.from({ length: 80 }, (_, i) => T(i % 2 ? (i % 4 === 1 ? 2 : 1) : (i % 4 ? -1 : -.5), null, { inst: i % 2 ? "ES" : "NQ" })), fd = J.findings(mix, {});
+A.deepEqual(fd.map(x => x.t + x.k), ["badNQ", "goodES"]); A.equal(J.findings(Array.from({ length: 80 }, (_, i) => T(i % 4 < 2 ? 1 : -1, null, { inst: i % 2 ? "ES" : "NQ" })), {}).length, 0);
 console.log("journal maths: all checks passed");
