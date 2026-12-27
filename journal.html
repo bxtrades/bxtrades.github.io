@@ -43,7 +43,7 @@
   <link rel="stylesheet" href="/finish.css?v=8">
 <link rel="stylesheet" href="/pro.css?v=6">
 <link rel="stylesheet" href="/desk.css?v=4">
-<link rel="stylesheet" href="/journal.css?v=4">
+<link rel="stylesheet" href="/journal.css?v=5">
 </head>
 <body>
 <div class="topbar">
@@ -125,10 +125,10 @@
     <datalist id="dlInst"></datalist>
     <div id="edHome" hidden><div class="jx-ed" id="jxEd">
       <div class="jx-q" id="fMkBox" hidden><span id="lMk">Which market?</span><div class="jx-mkr"><div class="jx-chips" id="fMk" role="group" aria-labelledby="lMk"></div><div class="jx-chips"><button type="button" id="fSmt" aria-pressed="false">Used SMT</button></div></div></div>
-      <div class="jx-q"><span>Result <small>1R is what you risked</small></span><div class="jx-res2"><div class="jx-rc" id="fChips" role="group" aria-label="Result"><button type="button" class="dn" data-r="-1">−1R</button><button type="button" data-r="0">0</button><button type="button" class="up" data-r="1">+1R</button><button type="button" class="up" data-r="2">+2R</button><button type="button" class="up" data-r="3">+3R</button></div><input type="text" id="fR" inputmode="text" placeholder="Other" aria-label="Other result in R"></div></div>
-      <div class="jx-q"><span id="lDir">Long or short?</span><div class="jx-chips" id="fDir" role="group" aria-labelledby="lDir"><button type="button" data-v="Long">Long</button><button type="button" data-v="Short">Short</button></div></div>
+      <div class="jx-q jx-tk"><span>Result <small>1R is what you risked</small></span><div class="jx-res2"><div class="jx-rc" id="fChips" role="group" aria-label="Result"><button type="button" class="dn" data-r="-1">−1R</button><button type="button" data-r="0">0</button><button type="button" class="up" data-r="1">+1R</button><button type="button" class="up" data-r="2">+2R</button><button type="button" class="up" data-r="3">+3R</button></div><input type="text" id="fR" inputmode="text" placeholder="Other" aria-label="Other result in R"></div></div>
+      <div class="jx-q jx-tk"><span id="lDir">Long or short?</span><div class="jx-chips" id="fDir" role="group" aria-labelledby="lDir"><button type="button" data-v="Long">Long</button><button type="button" data-v="Short">Short</button></div></div>
       <div id="fRulesA"><div class="jx-q" id="fRules"><span>Which of your rules did it meet? <button type="button" class="jx-link" id="fTickAll">Tick all</button></span><div class="jx-steps" id="fSteps"></div></div></div>
-      <label><span>Description</span><textarea id="fNotes" rows="3" placeholder="What did you see, and why did you take it?"></textarea></label>
+      <label><span id="lNotes">Description</span><textarea id="fNotes" rows="3" placeholder="What did you see, and why did you take it?"></textarea></label>
       <div class="jx-q"><span>Screenshots</span>
         <div class="jx-drop" id="fDrop"><button type="button" class="jx-btn" id="fPick">Add a screenshot</button><p class="jx-w">or paste one with Ctrl+V</p><input type="file" id="fFile" accept="image/*" multiple hidden></div>
         <div class="jx-ths" id="fThumbs"></div></div>
@@ -219,7 +219,7 @@
 <script src="/pro-ink.js?v=1"></script><script src="/journal-pro.js?v=3"></script><script src="/journal-live.js?v=1"></script>
 <script src="/share-card.js?v=4" defer></script><script src="/share.js"></script>
 <script src="/desk.js?v=4"></script>
-<script src="/journal-calc.js?v=2"></script><script src="/journal-app.js?v=4"></script>
+<script src="/journal-calc.js?v=2"></script><script src="/journal-app.js?v=5"></script>
 <script src="/import.js?v=2"></script>
 </body>
 </html>

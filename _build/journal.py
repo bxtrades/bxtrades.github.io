@@ -3,7 +3,7 @@ Keeps the head (titles, share tags), top bar and footer already in journal.html.
 import re, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent
 s = (R / "journal.html").read_text(); body = (R / "_build/journal_main.html").read_text().rstrip()
-V = dict(css=4, calc=2, app=4)
+V = dict(css=5, calc=2, app=5)
 D = "A free backtesting journal for any market. Link FX Replay sessions, save screenshots, and see your win rate, average R, best session and mistakes."
 if 'class="page jx"' not in s:   # first run: swap the old page's own styles for the shared ones
     s = re.sub(r"\n?<style>[\s\S]*?</style>", "", s); s = s.replace('<link rel="stylesheet" href="tools.css?v=6">', '<link rel="stylesheet" href="/style.css?v=43">')
