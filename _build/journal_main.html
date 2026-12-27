@@ -19,12 +19,7 @@
       <div class="jx-two">
         <form class="jx-form" id="jxForm" autocomplete="off" novalidate>
           <div class="jx-wait" id="jxWait" hidden></div>
-          <section class="jx-s" id="jxStratBox"><h2>Which strategy?</h2>
-            <div class="jx-strat" id="fStrat" role="group" aria-label="Strategy"></div>
-            <div class="jx-new" id="fNewBox" hidden><label for="fNew">Name your strategy</label><div class="jx-row"><input id="fNew" maxlength="40" placeholder="e.g. NY open sweep"><button type="button" class="jx-btn go" id="fNewGo">Add</button></div></div>
-            <p class="jx-sline" id="fStratLine" hidden></p>
-          </section>
-          <section class="jx-s jx-days" id="dBox" hidden><h2 id="dH">Set up your days</h2>
+          <section class="jx-s jx-days" id="dBox"><h2 id="dH">Set up your days</h2>
             <div id="dSet"><div class="jx-g2">
               <label><span>First day to log</span><input type="date" id="dStart"></label><label><span>Days to list</span><select id="dWeek"><option value="5">Mon to Fri</option><option value="7">Every day</option></select></label>
               <label><span>Market</span><input id="dInst" list="dlInst" maxlength="40" placeholder="e.g. NQ, or NQ and ES"></label><label><span>Session</span><select id="dSess"></select></label></div>
@@ -61,6 +56,9 @@
 
     <datalist id="dlInst"></datalist>
     <div id="edHome" hidden><div class="jx-ed" id="jxEd">
+      <div class="jx-q jx-tk" id="jxStratBox"><span id="lStrat">Which strategy?</span><div class="jx-strat" id="fStrat" role="group" aria-labelledby="lStrat"></div>
+        <div class="jx-new" id="fNewBox" hidden><label for="fNew">Name your strategy</label><div class="jx-row"><input id="fNew" maxlength="40" placeholder="e.g. NY open sweep"><button type="button" class="jx-btn go" id="fNewGo">Add</button></div></div>
+        <p class="jx-sline" id="fStratLine" hidden></p></div>
       <div class="jx-q" id="fMkBox" hidden><span id="lMk">Which market?</span><div class="jx-mkr"><div class="jx-chips" id="fMk" role="group" aria-labelledby="lMk"></div><div class="jx-chips"><button type="button" id="fSmt" aria-pressed="false">Used SMT</button></div></div></div>
       <div class="jx-q jx-tk"><span>Result <small>1R is what you risked</small></span><div class="jx-res2"><div class="jx-rc" id="fChips" role="group" aria-label="Result"><button type="button" class="dn" data-r="-1">−1R</button><button type="button" data-r="0">0</button><button type="button" class="up" data-r="1">+1R</button><button type="button" class="up" data-r="2">+2R</button><button type="button" class="up" data-r="3">+3R</button></div><input type="text" id="fR" inputmode="text" placeholder="Other" aria-label="Other result in R"></div></div>
       <div class="jx-q jx-tk"><span id="lDir">Long or short?</span><div class="jx-chips" id="fDir" role="group" aria-labelledby="lDir"><button type="button" data-v="Long">Long</button><button type="button" data-v="Short">Short</button></div></div>
@@ -84,7 +82,7 @@
             <div class="jx-g3"><label><span>Entry time</span><input type="time" id="fTime"></label><label><span>Minutes in the trade</span><input id="fDur" inputmode="numeric" placeholder="e.g. 25"></label><label><span>Market</span><input id="fInst" list="dlInst" maxlength="24"></label></div>
             <div class="jx-q"><span id="lSess">Session</span><div class="jx-chips" id="fSess" role="group" aria-labelledby="lSess"></div><p class="jx-hint" id="fSessNote"></p></div>
             <div class="jx-q"><span id="lTf">Timeframe</span><div class="jx-chips" id="fTf" role="group" aria-labelledby="lTf"></div></div>
-            <div class="jx-g2" id="eMove"><label><span>Date</span><input type="date" id="fDate"></label><label><span>Strategy</span><select id="eTest"></select></label></div>
+            <div class="jx-g2" id="eMove"><label><span>Date</span><input type="date" id="fDate"></label></div>
             <h3>How price moved</h3>
             <div class="jx-g2"><label><span>Furthest it went your way</span><input id="fMfe" inputmode="decimal" placeholder="in R, e.g. 3.2"><small>Before it would have hit your first stop, even if you'd closed.</small></label><label><span>Furthest it went against you</span><input id="fMae" inputmode="decimal" placeholder="in R, e.g. 0.4"><small>These two find your best target and stop.</small></label></div>
             <div class="jx-q"><span id="lCond">The market was</span><div class="jx-chips" id="fCond" role="group" aria-labelledby="lCond"></div></div>
