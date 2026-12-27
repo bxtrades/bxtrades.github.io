@@ -24,7 +24,7 @@
 
   // Everything a visitor's progress lives in. Add a key here to sync a new tool.
   var KEYS = [
-    "bxt-journal-v1", "bxt-journal-settings-v1", "bxt-journal-last-v1",
+    "bxt-journal-v1", "bxt-journal-settings-v1", "bxt-journal-last-v1", "bxt-journal-tests-v1",
     "bxt-eval-tracker-v1", "bxt-eval-accounts-v1", // in this order: the list is joined after the open account
     "bxt-risk-calc-v2", "bxt-risk-presets-v1", "bxt-risk-any-v1", "bxt-course-v1",
     "bxt-sim-v1", "bxt-converter-v1", "bxt-bt-v1",
@@ -144,7 +144,7 @@
   function merge(k, local, server) {
     try {
       var L = JSON.parse(local), S = JSON.parse(server);
-      if (k === "bxt-journal-v1" && Array.isArray(L) && Array.isArray(S)) return JSON.stringify(byId(L, S));
+      if ((k === "bxt-journal-v1" || k === "bxt-journal-tests-v1") && Array.isArray(L) && Array.isArray(S)) return JSON.stringify(byId(L, S));
       if (k === "bxt-streak-v1" && L && S && L.d && S.d) { var u = {}; [L.d, S.d].forEach(function (d) { Object.keys(d).forEach(function (x) { u[x] = 1; }); }); return JSON.stringify({ d: u }); }  // a day done on either device counts
       if (k === "bxt-eval-tracker-v1" && L && S && typeof L === "object" && typeof S === "object") {
         // A different account was open on each device: never mix their trades. Keep this one open, file the other in the list.

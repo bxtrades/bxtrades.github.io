@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Backtesting journal | BXTrades</title>
-<meta name="description" content="A free backtesting and paper trading journal. Log trades, tick your setup checklist and see your win rate, average R and equity curve.">
+<meta name="description" content="A free backtesting journal for any market. Link FX Replay sessions, save screenshots, and see your win rate, average R, best session and mistakes.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BXTrades">
   <meta property="og:title" content="Backtesting journal | BXTrades">
-  <meta property="og:description" content="A free backtesting and paper trading journal. Log trades, tick your setup checklist and see your win rate, average R and equity curve.">
+  <meta property="og:description" content="A free backtesting journal for any market. Link FX Replay sessions, save screenshots, and see your win rate, average R, best session and mistakes.">
   <meta property="og:image" content="https://bxtrades.com/images/og/journal.jpg?v=1">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,239 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#EDF0F4; --surface:#FFFFFF; --ink:#1A2230; --muted:#5B6576; --line:#D5DBE3;
-  --soft:#E4E9EF; --amber:#B9731A; --loss:#C4473F; --gain:#237E6C; --focus:#2F6FD6;
-  color-scheme:light; box-sizing:border-box;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#121821; --surface:#1B2330; --ink:#E7EBF1; --muted:#99A3B4; --line:#2C3646;
-    --soft:#243041; --amber:#E5A54A; --loss:#E3665D; --gain:#46B59D; --focus:#7AA7F0;
-    color-scheme:dark;
-  }
-}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0; background:var(--bg); color:var(--ink); font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased}
-a{color:inherit}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
-.wrap{max-width:1080px; margin:0 auto; padding:0 18px}
-
-/* Nav */
-.nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 0; flex-wrap:wrap}
-.brand{font-stretch:125%; font-weight:800; font-size:1.25rem; text-decoration:none; letter-spacing:-0.01em}
-.brand span{font-weight:500; font-stretch:100%}
-.links{display:flex; gap:4px; flex-wrap:wrap}
-.links a{text-decoration:none; font-weight:600; font-size:.95rem; padding:8px 12px; border-radius:8px}
-.links a:hover{background:var(--soft)}
-.links a[aria-current="page"]{background:var(--solid, #34312d); color:var(--surface)}
-
-/* Type */
-h1{font-stretch:118%; font-weight:780; font-size:clamp(2.2rem,7vw,4rem); line-height:1.0; letter-spacing:-0.015em; margin:0 0 16px}
-h2{font-stretch:112%; font-weight:760; font-size:clamp(1.5rem,4vw,2rem); line-height:1.1; margin:0 0 10px}
-h3{font-size:1.1rem; font-weight:700; margin:0 0 6px}
-.lead{font-size:1.12rem; color:var(--muted); max-width:620px; margin:0}
-.muted{color:var(--muted)}
-section{padding:44px 0; border-top:1px solid var(--line)}
-section:first-of-type{border-top:0}
-
-/* Buttons */
-.btns{display:flex; gap:10px; flex-wrap:wrap; margin-top:24px}
-.btn{display:inline-flex; align-items:center; min-height:46px; padding:0 18px; border-radius:10px; font-weight:700; text-decoration:none; border: 1px solid var(--soft-line-strong, rgba(29,28,26,.28)); font-size:1rem; cursor:pointer; font-family:inherit}
-.btn.primary{background:var(--solid, #34312d); color:var(--surface)}
-.btn.ghost{background:transparent; color:var(--ink)}
-.btn.small{min-height:38px; padding:0 12px; font-size:.9rem}
-
-/* Panels */
-.panel{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px}
-
-footer.site{border-top:1px solid var(--line); padding:28px 0 40px; color:var(--muted); font-size:.88rem}
-footer.site p{margin:0 0 6px; max-width:680px}
-
-</style>
-<style>
-.top{padding:20px 0 8px}
-.top h1{font-size:clamp(1.9rem,6vw,2.9rem)}
-.layout{display:grid; gap:18px; grid-template-columns:1fr; margin-top:22px}
-.sec[hidden]{display:none !important}
-.jump a .cnt{font-size:.75rem; font-weight:600; opacity:.7}
-.nextstep{margin-top:16px; text-align:right}
-.nextstep a{font-weight:600; text-decoration:none}
-.nextstep a:hover{text-decoration:underline}
-.empty a{font-weight:600}
-.panel h2{font-size:1.25rem; margin-bottom:14px}
-.fields{display:grid; grid-template-columns:1fr 1fr; gap:12px}
-@media (max-width:420px){.fields{grid-template-columns:1fr}}
-label.f{display:flex; flex-direction:column; gap:5px; font-size:.88rem; font-weight:600}
-label.f[hidden]{display:none}
-.full{grid-column:1 / -1}
-input[type=date],input[type=time],input[type=number],input[type=text],select,textarea{font:inherit; font-size:1rem; font-weight:600; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px; min-height:44px; width:100%}
-textarea{font-weight:400; min-height:72px; resize:vertical}
-.seg{display:flex; gap:6px}
-.seg button{flex:1; font:inherit; font-weight:600; font-size:.95rem; background:var(--soft); color:var(--ink); border:0; border-radius:8px; min-height:44px; cursor:pointer}
-.seg button[aria-pressed="true"]{background:color-mix(in srgb, var(--hi, #f6d64a) 30%, var(--card, var(--surface, #fbf9f4))); color:var(--ink);box-shadow:var(--shadow-sm)}
-fieldset{border:0; padding:0; margin:0}
-legend{font-size:.88rem; font-weight:600; margin-bottom:8px; padding:0}
-.checks{display:grid; gap:6px}
-.checks label{display:flex; gap:10px; align-items:center; font-size:.95rem; padding:8px 10px; background:var(--bg); border:1px solid var(--line); border-radius:8px; cursor:pointer}
-.checks input{width:18px; height:18px; accent-color:var(--gain)}
-.checks .n{font-weight:700; color:var(--muted); width:1.2em; font-variant-numeric:tabular-nums}
-.hint{color:var(--muted); font-size:.86rem; margin:6px 0 0}
-.formfoot{display:flex; gap:10px; align-items:center; margin-top:16px; flex-wrap:wrap}
-.msg{font-size:.9rem; color:var(--gain); font-weight:600}
-
-.filter{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px}
-.filter button{font:inherit; font-size:.9rem; font-weight:600; background:var(--soft); color:var(--ink); border:0; border-radius:8px; padding:8px 12px; cursor:pointer; min-height:38px}
-.filter button[aria-pressed="true"]{background:color-mix(in srgb, var(--hi, #f6d64a) 30%, var(--card, var(--surface, #fbf9f4))); color:var(--ink);box-shadow:var(--shadow-sm)}
-.big{display:flex; gap:28px; flex-wrap:wrap; align-items:baseline}
-.big div b{display:block; font-stretch:125%; font-weight:800; font-size:clamp(2rem,7vw,2.8rem); line-height:1; font-variant-numeric:tabular-nums}
-.big div span{font-size:.88rem; color:var(--muted)}
-.pos{color:var(--gain)} .neg{color:var(--loss)}
-.curve{margin:20px 0 6px; background:var(--bg); border-radius:10px; padding:10px}
-.curve svg{display:block; width:100%; height:150px}
-.grid4{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:14px}
-@media (min-width:560px){.grid4{grid-template-columns:repeat(4,1fr)}}
-.stat{background:var(--soft); border-radius:10px; padding:10px 12px}
-.stat b{display:block; font-stretch:115%; font-weight:780; font-size:1.25rem; font-variant-numeric:tabular-nums}
-.stat span{font-size:.8rem; color:var(--muted)}
-.insight{margin:16px 0 0; padding:10px 0 10px 12px; border-left:3px solid var(--amber); font-size:.95rem}
-h3.sub{font-size:1rem; margin:22px 0 8px}
-.bars{display:grid; gap:6px}
-.bar{display:grid; grid-template-columns:44px 1fr 64px; gap:8px; align-items:center; font-size:.88rem; font-variant-numeric:tabular-nums}
-.bar .track{height:12px; background:var(--soft); border-radius:3px; position:relative; overflow:hidden}
-.bar .fill{position:absolute; top:0; bottom:0; border-radius:3px}
-.bar .val{text-align:right; font-weight:600}
-.tablewrap{overflow-x:auto; margin-top:8px}
-table{width:100%; border-collapse:collapse; font-size:.9rem; font-variant-numeric:tabular-nums; min-width:560px}
-th{text-align:left; font-size:.8rem; color:var(--muted); font-weight:600; padding:6px 8px}
-td{padding:9px 8px; border-top:1px solid var(--line); vertical-align:top}
-td.r{font-weight:700; text-align:right}
-th.r{text-align:right}
-td .note{display:block; color:var(--muted); font-size:.82rem; max-width:260px}
-.del{font:inherit; font-size:.82rem; background:none; border:0; color:var(--muted); text-decoration:underline; cursor:pointer; padding:4px}
-.empty{padding:28px 0; color:var(--muted)}
-.backup{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px}
-.warnbox{font-size:.86rem; color:var(--muted); margin-top:10px}
-
-/* bxtrades site theme */
-:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
-  --bg:#0A1426; --surface:#10203B; --ink:#EEF2F8; --muted:#94A3BF; --line:#1E3256;
-  --soft:#16294A; --amber:#D4AF37; --loss:#E0524B; --gain:#22C55E; --accent:#D4AF37; --focus:#D4AF37;
-  color-scheme:dark;
-}
-body{font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-h1,h2,h3,.brand{font-stretch:normal}
-h1{font-weight:800; letter-spacing:-0.025em}
-h2{font-weight:750; letter-spacing:-0.015em}
-.mono,.big,.count,.stat b,.headline .big,.headline .unit,td,th,.bar,.val,.input input,.n{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-stretch:normal}
-.brand{font-family:"JetBrains Mono",ui-monospace,monospace; font-weight:700; letter-spacing:.06em; font-size:1.3rem; text-transform:uppercase; color:var(--ink)}
-.brand span{color:var(--accent); font-weight:700}
-.nav{border-bottom:1px solid var(--line); margin-bottom:28px; padding-bottom:16px}
-.links a{color:var(--muted); font-weight:500}
-.links a:hover{color:var(--ink); background:transparent}
-.links a[aria-current="page"]{background:transparent; color:var(--ink)}
-.eyebrow{font-family:"JetBrains Mono",ui-monospace,monospace; color:var(--accent); font-size:.85rem; letter-spacing:.18em; text-transform:uppercase; margin:0 0 14px}
-.seg button[aria-pressed="true"],.filter button[aria-pressed="true"]{background:var(--accent); color:#0A1426}
-.btn.primary{background:var(--accent); border-color:var(--accent); color:#0A1426}
-.btn.ghost{border-color:var(--line); color:var(--ink)}
-.panel{border-radius:10px; background:var(--surface)}
-select,.input,input[type=date],input[type=time],input[type=number],input[type=text],textarea{background:var(--bg)}
-tr.pick td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
-details.custom{background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin-bottom:16px}
-details.custom summary{cursor:pointer; font-weight:600; font-size:.95rem}
-details.custom[open] summary{margin-bottom:12px}
-details.custom .fields{grid-template-columns:1fr}
-details.custom textarea{background:var(--surface)}
-details.custom textarea,details.custom input{box-sizing:border-box; max-width:100%; min-width:0}
-details.custom .fields > *{min-width:0}
-details.custom input[type=text]{background:var(--surface)}
-.legendrow{display:flex; justify-content:space-between; align-items:baseline; gap:8px}
-.chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px}
-.chips button{flex:1 1 56px; font:inherit; font-weight:700; font-size:.95rem; min-height:44px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--ink); cursor:pointer; font-variant-numeric:tabular-nums}
-.chips button.l{color:var(--loss)} .chips button.w{color:var(--gain)}
-.chips button[aria-pressed="true"]{background:color-mix(in srgb, var(--hi, #f6d64a) 30%, var(--card, var(--surface, #fbf9f4))); color:var(--ink); border-color:var(--soft-line-strong, rgba(29,28,26,.28));box-shadow:var(--shadow-sm)}
-details.calc{margin-top:8px; font-size:.9rem}
-details.calc summary{cursor:pointer; color:var(--muted); font-weight:600}
-details.calc .fields{grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:8px}
-.fields > *{min-width:0}
-details.calc output{display:block; margin-top:8px; font-weight:700}
-.tip{background:var(--soft); border-radius:8px; padding:10px 12px; font-size:.92rem; margin:0 0 14px}
-.editing{border:2px solid var(--amber); border-radius:8px; padding:8px 12px; margin:0 0 14px; font-weight:600; font-size:.92rem; display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap}
-.editing[hidden]{display:none}
-.toast{position:fixed; left:50%; bottom:18px; transform:translateX(-50%); background:var(--solid, #34312d); color:var(--surface); padding:10px 14px; border-radius:10px; display:flex; gap:14px; align-items:center; font-size:.95rem; font-weight:600; z-index:50; box-shadow:0 6px 20px rgba(0,0,0,.25); max-width:calc(100vw - 24px)}
-.toast[hidden]{display:none}
-.toast button{font:inherit; font-weight:700; background:none; border:0; color:inherit; text-decoration:underline; cursor:pointer; padding:4px}
-table.mini{min-width:0; margin-top:4px}
-table.mini td,table.mini th{padding:6px 8px}
-tr.pick td{background:var(--soft)}
-.logtools{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:6px}
-.logtools input{max-width:280px}
-.drop{border:2px dashed var(--line); border-radius:10px; padding:12px; text-align:center; font-size:.9rem; color:var(--muted); background:var(--bg)}
-.drop.over{border-color:var(--accent); color:var(--ink)}
-.drop .btn{margin-top:6px}
-.thumbs{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
-.thumbs:empty{display:none}
-.thumb{position:relative; width:84px; height:62px; border-radius:6px; overflow:hidden; border:1px solid var(--line); background:var(--soft); padding:0; cursor:zoom-in}
-.thumb img{width:100%; height:100%; object-fit:cover; display:block}
-.thumb .x{position:absolute; top:2px; right:2px; width:24px; height:24px; border-radius:50%; border:0; background:rgba(0,0,0,.65); color:#fff; font:700 14px/24px sans-serif; cursor:pointer; padding:0}
-td .thumbs{margin-top:6px} td .thumb{width:64px; height:46px}
-.lightbox{position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:60; display:flex; align-items:center; justify-content:center; padding:48px 12px 12px}
-.lightbox[hidden]{display:none}
-.lightbox img{max-width:100%; max-height:100%; border-radius:6px; background:#fff}
-.lightbox button{position:absolute; border:0; background:rgba(255,255,255,.15); color:#fff; font:700 1.1rem sans-serif; border-radius:8px; min-width:44px; min-height:44px; cursor:pointer}
-.lightbox .close{top:8px; right:8px} .lightbox .prev{left:8px; top:50%} .lightbox .next{right:8px; top:50%}
-.lightbox .cap{position:absolute; top:14px; left:14px; color:#fff; font-size:.9rem}
-.selbar{display:flex; gap:10px; align-items:center; flex-wrap:wrap; padding:8px 10px; margin-bottom:8px; border-radius:8px; background:var(--soft); font-weight:600; font-size:.92rem}
-.selbar[hidden]{display:none}
-.selbar .btn{min-height:38px}
-.btn.danger{background:var(--loss); border-color:var(--loss); color:#fff}
-td.pickcell,th.pickcell{width:34px; padding-right:0}
-td.pickcell input,th.pickcell input{width:20px; height:20px; accent-color:var(--accent); cursor:pointer}
-.rowbtn{font:inherit; font-size:.82rem; font-weight:600; background:var(--soft); color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:5px 9px; cursor:pointer}
-.rowbtn.rm{color:var(--loss)}
-tr.chosen td{background:var(--soft)}
-/* Sections: coloured top edge, numbered header, and a jump bar that follows you down the page */
-.jump{position:sticky; top:var(--tb,60px); z-index:15; display:flex; gap:6px; flex-wrap:wrap; align-items:center; padding:8px 0; margin-top:14px; background:var(--bg); border-bottom:1px solid var(--line)}
-.jump span{font-size:.8rem; color:var(--muted); font-weight:600; margin-right:2px}
-.jump a{display:inline-flex; align-items:center; gap:6px; text-decoration:none; font-weight:600; font-size:.9rem; padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:var(--surface); min-height:38px}
-.jump a b{display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; font-size:.75rem; background:var(--soft)}
-.jump a[aria-current="true"]{background:var(--solid, #34312d); color:var(--surface); border-color:var(--solid, #34312d)}
-.jump a[aria-current="true"] b{background:var(--surface); color:var(--ink)}
-@media (max-width:560px){ .jump{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none} .jump span{display:none} .jump a{flex:1 0 auto; justify-content:center; font-size:.85rem; padding:6px 10px} }
-.sec{--sec:var(--ink); border-top:6px solid var(--sec) !important; scroll-margin-top:calc(var(--tb,60px) + 64px)}
-.sec.c1{--sec:var(--gain)} .sec.c2{--sec:#2f6fde} .sec.c3{--sec:var(--amber, #d4af37)}
-.sechead{display:flex; gap:12px; align-items:flex-start; margin:-20px -20px 16px; padding:14px 20px; background:var(--soft); border-bottom:1px solid var(--line)}
-.sechead .num{flex:none; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:var(--sec); color:#fff; font-weight:800; font-size:1rem}
-.sechead h2{margin:0 !important; font-size:1.3rem}
-.sechead p{margin:2px 0 0; font-size:.88rem; color:var(--muted)}
-.grp{grid-column:1 / -1; display:flex; align-items:center; gap:10px; margin:10px 0 0; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
-.grp::after{content:""; flex:1; height:1px; background:var(--line)}
-.grp:first-child{margin-top:0}
-.emos{display:flex; gap:6px; flex-wrap:wrap}
-.emos button{font:inherit; font-size:.9rem; font-weight:600; background:var(--soft); color:var(--ink); border:1px solid transparent; border-radius:999px; padding:7px 12px; min-height:40px; cursor:pointer}
-.emos button[aria-pressed="true"]{background:var(--accent); color:#0A1426}
-.tags{display:flex; gap:4px; flex-wrap:wrap; margin-top:4px}
-.tg{font-size:.72rem; font-weight:700; padding:2px 7px; border-radius:999px; background:var(--soft); color:var(--muted)}
-.tg.gA{color:var(--gain)} .tg.gC{color:var(--loss)}
-.calhead{display:flex; justify-content:space-between; align-items:center; gap:8px; margin:22px 0 8px}
-.calhead h3{margin:0}
-.calhead .nav2{display:flex; gap:6px; align-items:center; font-weight:600; font-size:.92rem}
-.calhead button{font:inherit; background:var(--soft); color:var(--ink); border:0; border-radius:8px; min-width:38px; min-height:38px; cursor:pointer}
-.calgrid{display:grid; grid-template-columns:repeat(7,1fr); gap:4px}
-.calgrid .dn{font-size:.72rem; color:var(--muted); text-align:center; font-weight:600}
-.calgrid .d{min-height:54px; border-radius:8px; background:var(--bg); padding:4px 5px; font-size:.72rem; display:flex; flex-direction:column; justify-content:space-between; font-family:"JetBrains Mono",ui-monospace,monospace}
-.calgrid .d.o{visibility:hidden}
-.calgrid .d .r{font-weight:700; font-size:.8rem; text-align:right}
-.calgrid .d .c{color:var(--muted); font-size:.66rem; text-align:right}
-.calgrid .d.w{background:color-mix(in srgb, var(--gain) 22%, var(--bg))}
-.calgrid .d.l{background:color-mix(in srgb, var(--loss) 22%, var(--bg))}
-.calgrid .d.t{outline:2px solid var(--accent); outline-offset:-2px}
-.calsum{font-size:.88rem; color:var(--muted); margin:8px 0 0}
-@media (max-width:420px){ .calgrid .d{min-height:44px; padding:3px} .calgrid .d .c{display:none} }
-.linkbtn{font:inherit; font-size:.85rem; background:none; border:0; color:var(--accent); cursor:pointer; padding:0; text-decoration:underline}
-</style>
-<link rel="stylesheet" href="tools.css?v=6">
+<link rel="stylesheet" href="/style.css?v=43">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
   <meta name="theme-color" content="#f6f6f3">
@@ -269,11 +37,13 @@ tr.chosen td{background:var(--soft)}
   <script src="/site-extras.js?v=99" defer></script>
   <script src="/site-fx.js?v=5" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://bxtrades.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Backtest journal", "item": "https://bxtrades.com/journal"}]}</script>
-  <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Backtest journal", "url": "https://bxtrades.com/journal", "description": "A free backtesting and paper trading journal. Log trades, tick your setup checklist and see your win rate, average R and equity curve.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://bxtrades.com/#boris"}}</script>
+  <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Backtest journal", "url": "https://bxtrades.com/journal", "description": "A free backtesting journal for any market. Link FX Replay sessions, save screenshots, and see your win rate, average R, best session and mistakes.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://bxtrades.com/#boris"}}</script>
+  <link rel="stylesheet" href="/pages.css?v=37">
   <link rel="stylesheet" href="/tool-kit.css?v=2">
   <link rel="stylesheet" href="/finish.css?v=8">
 <link rel="stylesheet" href="/pro.css?v=6">
 <link rel="stylesheet" href="/desk.css?v=4">
+<link rel="stylesheet" href="/journal.css?v=1">
 </head>
 <body>
 <div class="topbar">
@@ -292,180 +62,132 @@ tr.chosen td{background:var(--soft)}
       <button class="menu-btn" aria-label="Open menu" onclick="document.body.classList.toggle('menu-open')">Menu</button>
     </header>
   </div>
-<div class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">Backtest journal</li></ol></nav>
-  <nav class="nav" aria-label="Main">
-    <a class="brand" href="/">BX<span>TRADES</span></a>
-    <div class="links">
-      <a href="/prop-calculator">Prop calculator</a>
-      <a href="/journal" aria-current="page">Backtest journal</a>
-      <a href="/">Back to site</a>
+<main class="page jx" id="journal">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">Backtesting journal</li></ol></nav>
+    <h1 class="page-title">Backtesting journal</h1>
+    <p class="lead">Log your trades, link your FX Replay sessions, and find out what really makes you money. Works for any market.</p>
+    <nav class="jump" aria-label="Journal sections">
+      <a href="#log" data-tab="log">Log <span class="jx-w">a trade</span></a>
+      <a href="#stats" data-tab="stats">Dashboard</a>
+      <a href="#trades" data-tab="trades">Trades <span class="cnt" id="logCnt"></span></a>
+      <a href="#tests" data-tab="tests">Tests</a>
+    </nav>
+
+    <div class="jx-demo" id="jxDemo" hidden><p><b>These are example trades,</b> made up to show you around. Nothing here is saved.</p><button type="button" class="jx-btn go" id="jxDemoX">Start my own</button></div>
+    <div class="jx-ctl" id="jxCtl" hidden>
+      <div id="jxFilters"></div>
+      <div class="jx-seg" id="jxUnit" role="group" aria-label="Show results in"><button type="button" data-v="R">R</button><button type="button" data-v="$">$</button></div>
     </div>
-  </nav>
 
-  <header class="top">
-    <p class="eyebrow">Free tool · by Boris</p>
-    <h1>Backtesting journal</h1>
-    <p class="lead">Log each trade. Your stats build themselves, so you can see what works. Works for any market.</p>
-  </header>
+    <section id="p-log" aria-label="Log a trade">
+      <div class="jx-two">
+        <form class="jx-form" id="jxForm" autocomplete="off" novalidate>
+          <div class="jx-edit" id="jxEditing" hidden><b>Editing a saved trade</b><button type="button" class="jx-link" id="jxCancel">Cancel</button></div>
+          <div class="jx-wait" id="jxWait" hidden></div>
 
-  <nav class="jump" aria-label="Journal sections">
-    <a href="#add-trade" data-sec="add-trade"><b>1</b>Add a trade</a>
-    <a href="#stats" data-sec="stats"><b>2</b>Your stats</a>
-    <a href="#trade-log" data-sec="trade-log"><b>3</b>Trade log <span class="cnt" id="logCnt"></span></a>
-  </nav>
+          <p class="jx-tipl" id="jxTip" hidden>First time here? <button type="button" class="jx-link" data-demo>See it full of example trades</button></p>
+          <div class="jx-row"><label class="grow"><span>Which test is this for?</span><select id="fTest"></select></label><a class="jx-btn" id="fTestLink" target="_blank" rel="noopener noreferrer" hidden></a><button type="button" class="jx-btn" data-newtest>New test</button></div>
 
-  <div class="layout">
-    <aside class="jr-live" id="jrLive" aria-label="Your journal so far"></aside>
-    <section class="panel sec c1" id="add-trade" aria-labelledby="h-add">
-      <div class="sechead"><span class="num">1</span><div><h2 id="h-add">Add a trade</h2><p>Pick a direction, tap the result, save. That's it.</p></div></div>
-      <p class="tip" id="tip" hidden><strong>Quick start:</strong> pick Long or Short, tap your result, press Save. Everything else is optional and you can fill it in later with Edit.</p>
-      <div class="jr-wait" id="jrWait" hidden></div>
-      <div class="editing" id="editing" hidden><span>Editing a saved trade</span><button class="linkbtn" id="cancelEdit" type="button">Cancel</button></div>
-      <div class="fields">
-        <h3 class="grp">The trade</h3>
-        <div class="f full"><span style="font-size:.88rem;font-weight:600">Direction</span>
-          <div class="seg" id="dir" role="group" aria-label="Direction"><button type="button" data-v="Long">Long</button><button type="button" data-v="Short">Short</button></div>
-        </div>
-        <div class="f full">
-          <label for="r" style="font-size:.88rem;font-weight:600">Result in R <span class="hint" style="display:inline;margin:0;font-weight:400">(1R = the amount you risked)</span></label>
-          <input type="text" id="r" inputmode="decimal" autocomplete="off" placeholder="Tap a button below, or type e.g. 1.5">
-          <div class="chips" id="chips" role="group" aria-label="Quick result">
-            <button type="button" class="l" data-r="-1" title="Full stop loss">−1R</button><button type="button" data-r="0" title="Breakeven">0</button>
-            <button type="button" class="w" data-r="1">+1R</button><button type="button" class="w" data-r="2">+2R</button><button type="button" class="w" data-r="3">+3R</button>
+          <div class="jx-dir" id="fDir" role="group" aria-label="Direction">
+            <button type="button" data-v="Long"><svg viewBox="0 0 16 40" aria-hidden="true"><path d="M8 1v9M8 30v9" stroke="currentColor" stroke-width="2.4"/><rect x="2" y="10" width="12" height="20" fill="currentColor"/></svg>Long</button>
+            <button type="button" data-v="Short"><svg viewBox="0 0 16 40" aria-hidden="true"><path d="M8 1v9M8 30v9" stroke="currentColor" stroke-width="2.4"/><rect x="2" y="10" width="12" height="20" fill="currentColor"/></svg>Short</button>
           </div>
-          <details class="calc" id="calc">
-            <summary>Not sure? Work it out from your prices</summary>
-            <div class="fields">
-              <label class="f">Entry<input type="number" id="cEntry" step="any" inputmode="decimal"></label>
-              <label class="f">Stop loss<input type="number" id="cStop" step="any" inputmode="decimal"></label>
-              <label class="f">Exit<input type="number" id="cExit" step="any" inputmode="decimal"></label>
+
+          <div class="jx-res">
+            <label for="fR">Result in R <small>1R is what you risked</small></label>
+            <input type="text" id="fR" inputmode="text" placeholder="e.g. 2 or -1">
+            <div class="jx-rc" id="fChips" role="group" aria-label="Quick result"><button type="button" class="dn" data-r="-1">−1R</button><button type="button" data-r="0">0</button><button type="button" class="up" data-r="1">+1R</button><button type="button" class="up" data-r="2">+2R</button><button type="button" class="up" data-r="3">+3R</button></div>
+            <details class="jx-plain" id="fPrices"><summary>Work it out from prices</summary>
+              <div class="jx-g4"><label><span>Entry</span><input id="fEntry" inputmode="decimal"></label><label><span>Stop</span><input id="fStop" inputmode="decimal"></label><label><span>Target</span><input id="fTarget" inputmode="decimal"></label><label><span>Exit</span><input id="fExitP" inputmode="decimal"></label></div>
+              <p class="jx-out" id="fOut" aria-live="polite"></p>
+            </details>
+          </div>
+
+          <div class="jx-g3">
+            <label><span>Market</span><input id="fInst" list="dlInst" maxlength="24"><datalist id="dlInst"></datalist></label>
+            <label><span>Setup</span><input id="fSetup" list="dlSetup" maxlength="40" placeholder="e.g. Sweep and retest"><datalist id="dlSetup"></datalist></label>
+            <label><span>Type</span><select id="fMode"><option value="backtest">Backtest</option><option value="paper">Paper</option><option value="live">Live / eval</option></select></label>
+            <label><span>Date on the chart</span><input type="date" id="fDate"></label>
+            <label><span>Entry time</span><input type="time" id="fTime"></label>
+            <label><span>Your chart's clock</span><select id="fZone"></select></label>
+          </div>
+          <div class="jx-q"><span id="lSess">Session <small id="fSessNote"></small></span><div class="jx-chips" id="fSess" role="group" aria-labelledby="lSess"></div></div>
+          <div class="jx-q"><span id="lTf">Timeframe</span><div class="jx-chips" id="fTf" role="group" aria-labelledby="lTf"></div></div>
+
+          <div class="jx-q"><span>Screenshots <small>up to 6</small></span>
+            <div class="jx-drop" id="fDrop"><button type="button" class="jx-btn" id="fPick">Add a screenshot</button><p class="jx-w">or paste one with Ctrl+V, or drop it here</p><input type="file" id="fFile" accept="image/*" multiple hidden></div>
+            <div class="jx-ths" id="fThumbs"></div>
+          </div>
+          <div class="jx-g2">
+            <label><span>FX Replay link</span><input id="fFxr" inputmode="url" placeholder="Paste your session link"><small id="fFxrOk"></small></label>
+            <label><span>TradingView or chart link</span><input id="fLink" inputmode="url" placeholder="e.g. tradingview.com/x/..."><small id="fPicOk"></small></label>
+          </div>
+
+          <details class="jx-fold"><summary><b>How price moved</b><span id="cMove">Optional</span></summary><div>
+            <div class="jx-g3"><label><span>Furthest it went your way</span><input id="fMfe" inputmode="decimal" placeholder="in R, e.g. 3.2"></label><label><span>Furthest it went against you</span><input id="fMae" inputmode="decimal" placeholder="in R, e.g. 0.4"></label><label><span>Minutes in the trade</span><input id="fDur" inputmode="numeric" placeholder="e.g. 25"></label></div>
+            <p class="jx-hint">For the first one, look at how far price got before it would have hit your first stop, even if you'd already closed. These two find your best target and stop.</p>
+            <div class="jx-q"><span id="lCond">The market was</span><div class="jx-chips" id="fCond" role="group" aria-labelledby="lCond"></div></div>
+          </div></details>
+          <details class="jx-fold"><summary><b>Why you took it</b><span id="cWhy">Optional</span></summary><div>
+            <div class="jx-q"><span id="lTags">Your reasons</span><div class="jx-chips" id="fTags" role="group" aria-labelledby="lTags"></div></div>
+            <div class="jx-q"><span>Checklist <button type="button" class="jx-link" id="fTickAll">Tick all</button></span><div class="jx-steps" id="fSteps"></div></div>
+          </div></details>
+          <details class="jx-fold"><summary><b>How you traded it</b><span id="cRev">Optional</span></summary><div>
+            <div class="jx-q"><span id="lMist">Any mistakes?</span><div class="jx-chips" id="fMist" role="group" aria-labelledby="lMist"></div></div>
+            <div class="jx-g2">
+              <div class="jx-q"><span id="fQ"></span><div class="jx-chips" id="fPlan" role="group" aria-labelledby="fQ"><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button></div></div>
+              <div class="jx-q"><span id="lGr">Grade <small>how well you took it, not how it ended</small></span><div class="jx-chips" id="fGrade" role="group" aria-labelledby="lGr"><button type="button" data-v="A">A</button><button type="button" data-v="B">B</button><button type="button" data-v="C">C</button></div></div>
+              <div class="jx-q"><span id="lRk">What you risked</span><div class="jx-chips" id="fRisk" role="group" aria-labelledby="lRk"><button type="button" data-v="plan">As planned</button><button type="button" data-v="more">More</button><button type="button" data-v="less">Less</button></div></div>
+              <label><span>How it ended</span><select id="fExit"><option value="">Choose one</option><option>Target hit</option><option>Stop hit</option><option>Moved to breakeven</option><option>Trailed out</option><option>Closed early</option><option>End of session</option></select></label>
             </div>
-            <output id="cOut" aria-live="polite"></output>
-          </details>
-        </div>
-        <details class="f full jr-more" id="jrMore"><summary><b>Add more detail</b><span id="jrSum"></span></summary><div class="fields">
-        <h3 class="grp">Details</h3>
-        <label class="f">Date<input type="date" id="date"></label>
-        <label class="f">Instrument
-          <select id="inst"></select>
-        </label>
-        <label class="f">Type
-          <select id="mode"><option value="backtest">Backtest</option><option value="paper">Paper</option><option value="live">Live / eval</option></select>
-        </label>
-        <label class="f">Setup name
-          <input type="text" id="setup" list="setupList" autocomplete="off" maxlength="40" placeholder="Optional, e.g. NY open"><datalist id="setupList"></datalist>
-        </label>
-        <label class="f full" id="usdWrap">Result in $ <span class="hint" style="display:inline;margin:0">(optional: also adds it to your <a href="/tracker">eval tracker</a>)</span>
-          <input type="number" id="usd" step="1" inputmode="decimal" placeholder="e.g. 400 or -200">
-        </label>
-        <h3 class="grp">How it went</h3>
-        <div class="f full"><span id="qLabel" style="font-size:.88rem;font-weight:600">Did you follow your plan?</span>
-          <div class="seg" id="aligned" role="group" aria-labelledby="qLabel"><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button><button type="button" data-v="">Skip</button></div>
-        </div>
-        <div class="f full"><span id="gLabel" style="font-size:.88rem;font-weight:600">Grade the trade <span class="hint" style="display:inline;margin:0;font-weight:400">(how well you took it, not how it ended)</span></span>
-          <div class="seg" id="grade" role="group" aria-labelledby="gLabel"><button type="button" data-v="A" title="Textbook: everything to plan">A</button><button type="button" data-v="B" title="Decent, one small slip">B</button><button type="button" data-v="C" title="Sloppy or forced">C</button><button type="button" data-v="">Skip</button></div>
-        </div>
-        <div class="f full"><span id="eLabel" style="font-size:.88rem;font-weight:600">How did you feel?</span>
-          <div class="emos" id="emo" role="group" aria-labelledby="eLabel"></div>
-        </div>
-        <label class="f">Why did you exit?
-          <select id="exit"><option value="">Skip</option><option>Target hit</option><option>Stop hit</option><option>Moved to breakeven</option><option>Trailed out</option><option>Closed early</option><option>End of session</option></select>
-        </label>
-        <label class="f">Time you entered <span class="hint" style="display:inline;margin:0;font-weight:400">(optional)</span>
-          <input type="time" id="time">
-        </label>
-        <div class="f full"><span id="rkLabel" style="font-size:.88rem;font-weight:600">Did you risk what you planned?</span>
-          <div class="seg" id="riskp" role="group" aria-labelledby="rkLabel"><button type="button" data-v="plan">Yes</button><button type="button" data-v="more" title="Moved your stop further, or sized up">More</button><button type="button" data-v="less">Less</button><button type="button" data-v="">Skip</button></div>
-        </div>
-        <label class="f full">One lesson from this trade
-          <input type="text" id="lesson" maxlength="140" autocomplete="off" placeholder="e.g. Entered before the candle closed">
-        </label>
-        <fieldset class="full">
-          <legend class="legendrow"><span>Setup checklist</span><button class="linkbtn" id="tickAll" type="button">Tick all</button></legend>
-          <div class="checks" id="checks"></div>
-        </fieldset>
-        <label class="f full">Notes<textarea id="notes" placeholder="What did you see? What would you do differently?"></textarea></label>
-        <h3 class="grp">Screenshots and links</h3>
-        <div class="f full">
-          <span style="font-size:.88rem;font-weight:600">Screenshots <span class="hint" style="display:inline;margin:0;font-weight:400">(optional, up to 6)</span></span>
-          <div class="drop" id="drop">
-            Paste a screenshot (Ctrl+V / ⌘V), drop images here, or
-            <div><button class="btn ghost small" type="button" id="pickImg">Choose images</button></div>
-            <input type="file" id="imgFile" accept="image/*" multiple hidden>
-          </div>
-          <div class="thumbs" id="formThumbs"></div>
-        </div>
-        <label class="f full">Chart screenshot link <span class="hint" style="display:inline;margin:0;font-weight:400">(optional)</span>
-          <input type="text" id="link" inputmode="url" autocomplete="off" placeholder="Paste a TradingView snapshot link">
-        </label>
-        </div></details>
+            <div class="jx-q"><span id="lEmo">How did you feel?</span><div class="jx-chips" id="fEmo" role="group" aria-labelledby="lEmo"></div></div>
+            <label><span>One lesson</span><input id="fLesson" maxlength="140" placeholder="e.g. Wait for the candle to close"></label>
+            <label><span>Notes</span><textarea id="fNotes" rows="3" placeholder="What did you see?"></textarea></label>
+          </div></details>
+
+          <label id="fUsdBox" hidden><span>Result in $ <small>also adds it to your <a href="/tracker">eval tracker</a></small></span><input id="fUsd" inputmode="text" placeholder="e.g. 400 or -200"></label>
+          <button type="submit" class="jx-save" id="fSave">Save trade</button>
+          <p class="jx-msg" id="fMsg" role="status"></p>
+        </form>
+        <div class="jx-side"><aside class="jr-live" id="jrLive" aria-label="Your journal so far"></aside>
+          <div class="jx-aside"><button type="button" class="jx-btn" data-demo>See it with example trades</button><span id="jxImport"></span><button type="button" class="jx-btn" data-settings>Settings</button></div></div>
       </div>
-      <div class="formfoot">
-        <button class="btn primary" id="add" type="button">Save trade</button>
-        <span class="msg" id="msg" role="status"></span>
-      </div>
-      <p class="nextstep" style="margin-top:6px"><a href="#stats" data-tab="stats">See your stats →</a></p>
-      <p class="hint">−1R is a full stop-out, 0 is breakeven, +2R means you made twice what you risked. Press Enter in the result box to save quickly.</p>
-      <details class="custom" id="custom">
-        <summary>Settings: your checklist, question and markets</summary>
-        <div class="fields">
-          <label class="f">Your setup checklist (one step per line)
-            <textarea id="cSteps" rows="6" placeholder="e.g. Higher timeframe bias is clear"></textarea>
-          </label>
-          <label class="f">Yes / no question to track
-            <input type="text" id="cQuestion" placeholder="e.g. Did you follow your plan?">
-          </label>
-          <label class="f">Instruments you trade (one per line)
-            <textarea id="cInst" rows="4" placeholder="e.g. NQ"></textarea>
-          </label>
-        </div>
-        <div class="formfoot">
-          <button class="btn primary small" id="cSave">Save</button>
-          <button class="btn ghost small" id="cReset">Reset to defaults</button>
-          <span class="msg" id="cMsg" role="status"></span>
-        </div>
-        <p class="hint">Changing your checklist won't change trades you've already saved. Each trade keeps the checklist it was logged with.</p>
-      </details>
     </section>
 
-    <section class="panel sec c2" id="stats" aria-labelledby="h-stats">
-      <div class="sechead"><span class="num">2</span><div><h2 id="h-stats">Your stats</h2><p>Builds itself from your trades. Pick which trades to include.</p></div></div>
-      <div class="filter" id="filter" role="group" aria-label="Show trades">
-        <button data-v="all">All trades</button><button data-v="backtest">Backtest</button><button data-v="paper">Paper</button><button data-v="live">Live / eval</button>
+    <section id="p-stats" aria-label="Dashboard" hidden><div class="jx-dash" id="jxDash"></div>
+      <div id="jxShareRow" hidden><div id="jxShareAt"></div><p><button type="button" class="jx-btn" id="jxWeek">Share my latest week as a picture</button></p></div></section>
+
+    <section id="p-trades" aria-label="Trades" hidden>
+      <div class="jx-tools" id="jxTools" hidden>
+        <div class="jx-seg" id="jxView" role="group" aria-label="View"><button type="button" data-v="list">List</button><button type="button" data-v="pics">Screenshots</button><button type="button" data-v="cal">Calendar</button></div>
+        <input type="search" id="jxFind" placeholder="Search notes, setups, mistakes" aria-label="Search your trades">
+        <select id="jxSort" aria-label="Sort by"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="best">Best first</option><option value="worst">Worst first</option></select>
+        <p id="jxCount" aria-live="polite"></p>
       </div>
-      <div id="statsArea"></div>
-      <p style="margin:14px 0 0"><button class="btn ghost small" type="button" id="weekCard">Share my latest week as a picture</button></p>
-      <p class="nextstep"><a href="#trade-log" data-tab="trade-log">See every trade in your log →</a></p>
+      <div class="jx-selbar" id="jxSel" hidden><b id="jxSelN"></b><select id="jxMoveSel" aria-label="Move selected trades to a test"></select><button type="button" class="jx-btn dn" id="jxDelSel">Delete</button><button type="button" class="jx-link" id="jxClrSel">Cancel</button></div>
+      <div id="jxList"></div>
+      <section class="jx-back"><h2>Back up and move</h2><p>Trades are saved on this device. Sign in and they follow you to your other devices too. Uploaded screenshots stay on the device you added them on, so download a backup now and then.</p>
+        <p class="jx-btns"><button type="button" class="jx-btn" id="xJson">Download backup</button><button type="button" class="jx-btn" id="xIn">Restore backup</button><button type="button" class="jx-btn" id="xCsv">Export to spreadsheet</button><span id="jxImport2"></span><input type="file" id="xFile" accept=".json,application/json" hidden></p></section>
     </section>
 
-  <section class="panel sec c3" id="trade-log" aria-labelledby="h-log">
-    <div class="sechead"><span class="num">3</span><div><h2 id="h-log">Trade log</h2><p>Every trade you’ve saved. Edit, delete, view screenshots and back up.</p></div></div>
-    <div class="logtools" id="logtools" hidden><input type="text" id="find" placeholder="Search notes, setup or market" aria-label="Search your trades"><span class="muted" id="count" style="font-size:.88rem"></span></div>
-    <div class="selbar" id="selbar" hidden><span id="selCount"></span><button class="btn danger small" type="button" id="delSel">Delete selected</button><button class="btn ghost small" type="button" id="clearSel">Cancel</button></div>
-    <div id="log"></div>
-    <div class="backup">
-      <button class="btn ghost small" id="exportJson">Download backup</button>
-      <button class="btn ghost small" id="importBtn">Restore backup</button>
-      <button class="btn ghost small" id="exportCsv">Export to spreadsheet (CSV)</button>
-      <input type="file" id="importFile" accept=".json,application/json" hidden>
-    </div>
-    <p class="warnbox">Your trades are saved in this browser on this device only. Download a backup now and then so you don’t lose them if you clear your browser or switch devices.</p>
-  </section>
-  </div>
+    <section id="p-tests" aria-label="Tests" hidden><div id="jxTests"></div></section>
 
-  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot">
-    <span class="cap" id="lbCap"></span>
-    <img id="lbImg" alt="Trade screenshot">
-    <button class="close" type="button" id="lbClose" aria-label="Close">✕</button>
-    <button class="prev" type="button" id="lbPrev" aria-label="Previous screenshot">‹</button>
-    <button class="next" type="button" id="lbNext" aria-label="Next screenshot">›</button>
-  </div>
-  <div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button type="button" id="toastUndo">Undo</button></div>
-  <section class="tool-notes">
-    <p class="small-note">Made by bxtrades. A journal for learning and review, not financial advice.</p>
-  </section>
-</div>
+    <dialog class="jx-dlg" id="jxTrade" aria-label="Trade"><button type="button" class="jx-x" data-close aria-label="Close">✕</button><div id="jxTradeB"></div></dialog>
+    <dialog class="jx-zoom" id="jxZoom" aria-label="Screenshot"><img id="jxZoomI" alt="Chart screenshot"><button type="button" class="jx-x" aria-label="Close">✕</button><button type="button" data-z="-1" aria-label="Previous">‹</button><button type="button" data-z="1" aria-label="Next">›</button></dialog>
+    <dialog class="jx-dlg" id="jxTestD" aria-labelledby="tTitle"><button type="button" class="jx-x" data-close aria-label="Close">✕</button><form id="tForm" novalidate autocomplete="off"><h2 id="tTitle">New test</h2>
+      <label><span>Name</span><input id="tName" maxlength="60" placeholder="e.g. NY open sweep"></label>
+      <div class="jx-g3"><label><span>Market</span><input id="tInst" list="dlInst" maxlength="24" placeholder="e.g. NQ"></label><label><span>Timeframe</span><select id="tTf"></select></label><label><span>Trades to log</span><input id="tGoal" inputmode="numeric"></label></div>
+      <label><span>FX Replay session link</span><input id="tLink" inputmode="url" placeholder="Copy it from your browser's address bar"><small>Gives you a button that jumps straight back into the session.</small></label>
+      <label><span>The rules</span><textarea id="tRules" rows="5" placeholder="Entry, stop, target. Write them before you start, and don't change them halfway."></textarea></label>
+      <p class="jx-msg dn" id="tMsg" role="alert"></p><p class="jx-btns"><button class="jx-btn go">Save test</button><button type="button" class="jx-link dn" id="tDel" hidden>Delete test</button></p></form></dialog>
+    <dialog class="jx-dlg" id="jxSet" aria-labelledby="sTitle"><button type="button" class="jx-x" data-close aria-label="Close">✕</button><form id="sForm" novalidate autocomplete="off"><h2 id="sTitle">Settings</h2>
+      <div class="jx-g2"><label><span>What is 1R worth? ($)</span><input id="sRisk" inputmode="decimal" placeholder="e.g. 200"><small>Lets you see everything in dollars.</small></label><label><span>Your chart's clock</span><select id="sZone"></select><small>The time zone your charts are set to.</small></label></div>
+      <label><span>Yes or no question to track</span><input id="sQ" maxlength="80"></label>
+      <div class="jx-g2"><label><span>Checklist, one per line</span><textarea id="sSteps" rows="6"></textarea></label><label><span>Markets, one per line</span><textarea id="sInst" rows="6"></textarea></label><label><span>Reasons, one per line</span><textarea id="sTags" rows="6"></textarea></label><label><span>Mistakes, one per line</span><textarea id="sMist" rows="6"></textarea></label></div>
+      <p class="jx-hint">Changing these won't touch trades you've already saved.</p><p class="jx-btns"><button class="jx-btn go">Save settings</button></p></form></dialog>
+    <div class="jx-toast" id="jxToast" role="status" hidden><span id="jxToastT"></span><button type="button" id="jxUndo">Undo</button></div>
+    <p class="jx-disc">Made by BX. A journal for learning and review, not financial advice. BXTrades isn't connected to FX Replay or TradingView.</p>
+  </main>
   <aside class="dc-cta" aria-label="Join the Discord">
     <p><strong>Backtesting a strategy?</strong> Ask questions and share your progress in BX Trading Floor, my free Discord. There's a Nasdaq recap every weekday, a questions channel, and plenty of chart chat.</p>
     <a class="dc-cta-btn" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener" data-goatcounter-click="cta-discord-journal" data-goatcounter-title="Tool page: Discord (Backtest journal)">Join the Discord</a>
@@ -496,680 +218,12 @@ tr.chosen td{background:var(--soft)}
     </div>
   </footer>
 
+<!-- journal scripts -->
+<script src="/script.js?v=41"></script>
 <script src="/pro-ink.js?v=1"></script><script src="/journal-pro.js?v=2"></script><script src="/journal-live.js?v=1"></script>
-<script>
-(function(){
-  var KEY = "bxt-journal-v1";
-  var SKEY = "bxt-journal-settings-v1";
-  var DEFAULTS = {
-    steps:["Higher timeframe bias is clear","Price is at a key level","Entry signal confirmed","Stop loss and target set before entry","Risk is within my plan"],
-    question:"Did you follow your plan?",
-    instruments:["EUR/USD","GBP/USD","Gold","NAS100","US500","BTC","NQ","ES"]
-  };
-  var cfg;
-  try{ cfg = JSON.parse(localStorage.getItem(SKEY) || "null"); }catch(e){ cfg = null; }
-  if(!cfg || !Array.isArray(cfg.steps) || !Array.isArray(cfg.instruments)) cfg = JSON.parse(JSON.stringify(DEFAULTS));
-  if(typeof cfg.question !== "string" || !cfg.question) cfg.question = DEFAULTS.question;
-  var STEPS = cfg.steps;
-  function saveCfg(){ try{ localStorage.setItem(SKEY, JSON.stringify(cfg)); }catch(e){} }
-  var LKEY = "bxt-journal-last-v1";
-  var trades = [], filter = "all", dir = "Long", aligned = "", grade = "", emo = "", riskp = "", editId = null, find = "", calM = null;
-  var EMOS = ["Calm","Confident","Patient","Rushed","Anxious","FOMO","Revenge","Bored"];
-  try{ trades = JSON.parse(localStorage.getItem(KEY) || "[]"); if(!Array.isArray(trades)) trades = []; }catch(e){ trades = []; }
-  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(trades)); }catch(e){} }
-  function $(id){ return document.getElementById(id); }
-
-  /* Screenshots live in IndexedDB (the browser's bigger storage), keyed by id. Each trade keeps a list of ids.
-     localStorage only holds a few MB, which a handful of screenshots would fill. */
-  var IMG = (function(){
-    var dbp = null;
-    function db(){
-      if(!dbp) dbp = new Promise(function(res, rej){
-        if(!window.indexedDB) return rej(new Error("no IndexedDB"));
-        var r = indexedDB.open("bxt-journal", 1);
-        r.onupgradeneeded = function(){ r.result.createObjectStore("images"); };
-        r.onsuccess = function(){ res(r.result); }; r.onerror = function(){ rej(r.error); };
-      });
-      return dbp;
-    }
-    function run(mode, fn){
-      return db().then(function(d){ return new Promise(function(res, rej){
-        var t = d.transaction("images", mode), req = fn(t.objectStore("images"));
-        t.oncomplete = function(){ res(req ? req.result : undefined); }; t.onerror = t.onabort = function(){ rej(t.error); };
-      }); });
-    }
-    var urls = {};
-    return {
-      put: function(id, blob){ return run("readwrite", function(st){ st.put(blob, id); }); },
-      get: function(id){ return run("readonly", function(st){ return st.get(id); }); },
-      del: function(ids){ ids = [].concat(ids || []); ids.forEach(function(id){ if(urls[id]){ URL.revokeObjectURL(urls[id]); delete urls[id]; } });
-        return ids.length ? run("readwrite", function(st){ ids.forEach(function(id){ st.delete(id); }); }) : Promise.resolve(); },
-      keys: function(){ return run("readonly", function(st){ return st.getAllKeys(); }); },
-      url: function(id){
-        if(urls[id]) return Promise.resolve(urls[id]);
-        return this.get(id).then(function(b){ if(!b) return null; urls[id] = URL.createObjectURL(b); return urls[id]; });
-      }
-    };
-  })();
-  // Shrink big screenshots before saving: longest side 1600px, JPEG. A chart screenshot ends up around 150 to 300 KB.
-  function shrink(file){
-    return new Promise(function(res, rej){
-      var u = URL.createObjectURL(file), im = new Image();
-      im.onload = function(){
-        var k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
-        c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
-        var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
-        URL.revokeObjectURL(u);
-        c.toBlob(function(b){ b ? res(b) : rej(new Error("Could not read that image")); }, "image/jpeg", 0.85);
-      };
-      im.onerror = function(){ URL.revokeObjectURL(u); rej(new Error("That file isn’t an image this browser can open")); };
-      im.src = u;
-    });
-  }
-  function newId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
-  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
-  function fmtR(x){ return (x>0?"+":x<0?"−":"") + Math.abs(Math.round(x*100)/100) + "R"; }
-  function pct(a,b){ return b ? Math.round(a/b*100) + "%" : "–"; }
-
-  // Checklist, question and instruments from the visitor's own settings
-  function applyCfg(){
-    STEPS = cfg.steps;
-    $("checks").innerHTML = STEPS.length ? STEPS.map(function(s,i){
-      return '<label><input type="checkbox" data-i="'+i+'"><span class="n">'+(i+1)+'</span>'+esc(s)+'</label>';
-    }).join("") : '<p class="hint" style="margin:0">No checklist yet. Open “Settings” above to add your setup steps.</p>';
-    $("qLabel").textContent = cfg.question;
-    var cur = $("inst").value;
-    $("inst").innerHTML = cfg.instruments.map(function(x){ return '<option>'+esc(x)+'</option>'; }).join("");
-    if(cfg.instruments.indexOf(cur) >= 0) $("inst").value = cur;
-    $("cSteps").value = cfg.steps.join("\n");
-    $("cQuestion").value = cfg.question;
-    $("cInst").value = cfg.instruments.join("\n");
-  }
-  function lines(v){ return v.split("\n").map(function(x){ return x.trim(); }).filter(Boolean); }
-  $("cSave").addEventListener("click", function(){
-    var inst = lines($("cInst").value);
-    if(!inst.length){ $("cMsg").style.color="var(--loss)"; $("cMsg").textContent="Add at least one instrument."; return; }
-    cfg = { steps: lines($("cSteps").value), question: $("cQuestion").value.trim() || DEFAULTS.question, instruments: inst };
-    saveCfg(); applyCfg(); render();
-    $("cMsg").style.color="var(--gain)"; $("cMsg").textContent="Saved.";
-    setTimeout(function(){ $("cMsg").textContent=""; }, 2500);
-  });
-  $("cReset").addEventListener("click", function(){
-    if(!confirm("Reset your checklist, question and instruments to the defaults?")) return;
-    cfg = JSON.parse(JSON.stringify(DEFAULTS)); saveCfg(); applyCfg(); render();
-  });
-  var firstVisit = true; try{ firstVisit = !localStorage.getItem(SKEY) && !trades.length; }catch(e){}
-  applyCfg();
-  $("tip").hidden = !firstVisit;
-
-  // Defaults
-  function today(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
-  $("date").value = today();
-  // Start from whatever you used last time, so logging a run of trades is quick
-  try{
-    var last = JSON.parse(localStorage.getItem(LKEY) || "null");
-    if(last){
-      if(last.dir==="Long"||last.dir==="Short") dir = last.dir;
-      if(cfg.instruments.indexOf(last.inst)>=0) $("inst").value = last.inst;
-      if(["backtest","paper","live"].indexOf(last.mode)>=0) $("mode").value = last.mode;
-      if(typeof last.setup==="string") $("setup").value = last.setup;
-    }
-  }catch(e){}
-  function parseR(v){ v=String(v).trim().replace("−","-").replace(",",".").replace(/r$/i,"").replace(/^\+/,""); return v===""||!isFinite(Number(v)) ? null : Number(v); }
-  function showChips(){ var v=parseR($("r").value); Array.prototype.forEach.call($("chips").children,function(b){ b.setAttribute("aria-pressed", String(v!==null && Number(b.dataset.r)===v)); }); }
-  $("chips").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; $("r").value=b.dataset.r; showChips(); $("msg").textContent=""; });
-  $("r").addEventListener("input", showChips);
-  $("r").addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); $("add").click(); } });
-  $("notes").addEventListener("keydown",function(e){ if(e.key==="Enter" && (e.ctrlKey||e.metaKey)){ e.preventDefault(); $("add").click(); } });
-  // R from prices: how far it went your way, divided by how far your stop was
-  function calcR(){
-    var en=parseFloat($("cEntry").value), st=parseFloat($("cStop").value), ex=parseFloat($("cExit").value), out=$("cOut");
-    if(!isFinite(en)||!isFinite(st)||!isFinite(ex)){ out.textContent=""; return; }
-    var risk = dir==="Long" ? en-st : st-en;
-    if(!(risk>0)){ out.style.color="var(--loss)"; out.textContent="For a "+dir.toLowerCase()+", the stop loss should be "+(dir==="Long"?"below":"above")+" the entry."; return; }
-    var r = Math.round((dir==="Long" ? ex-en : en-ex)/risk*100)/100;
-    $("r").value = r; showChips();
-    out.style.color=""; out.textContent = "That’s "+fmtR(r)+". It’s filled in above.";
-  }
-  ["cEntry","cStop","cExit"].forEach(function(id){ $(id).addEventListener("input", calcR); });
-  $("aligned").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; aligned=b.dataset.v; setPressed($("aligned"),aligned); });
-  $("emo").innerHTML = EMOS.map(function(x){ return '<button type="button" data-v="'+x+'">'+x+'</button>'; }).join("");
-  $("grade").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; grade=b.dataset.v; setPressed($("grade"),grade||"x"); });
-  $("riskp").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; riskp=b.dataset.v; setPressed($("riskp"),riskp||"x"); });
-  // Tap a feeling again to clear it
-  $("emo").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; emo = emo===b.dataset.v ? "" : b.dataset.v; setPressed($("emo"),emo||"x"); });
-  $("tickAll").addEventListener("click",function(){
-    var boxes=document.querySelectorAll("#checks input"), all=Array.prototype.every.call(boxes,function(c){return c.checked;});
-    Array.prototype.forEach.call(boxes,function(c){ c.checked=!all; });
-  });
-  function cleanLink(v){ v=String(v||"").trim(); if(!v) return ""; if(!/^https?:\/\//i.test(v)) v="https://"+v; try{ var u=new URL(v); return /^https?:$/.test(u.protocol) ? u.href : ""; }catch(e){ return ""; } }
-  /* Images in the form: { id, blob (new only), url, old (already saved) } */
-  var pending = [], dropped = [];
-  var MAXIMG = 6;
-  function showFormThumbs(){
-    $("formThumbs").innerHTML = pending.map(function(p, i){
-      return '<span class="thumb" role="button" tabindex="0" data-i="'+i+'" aria-label="View screenshot '+(i+1)+'"><img src="'+p.url+'" alt=""><button type="button" class="x" data-x="'+i+'" aria-label="Remove screenshot">×</button></span>';
-    }).join("");
-  }
-  function addFiles(files){
-    if($("jrMore")) $("jrMore").open = true;
-    files = Array.prototype.filter.call(files || [], function(f){ return /^image\//.test(f.type); });
-    if(!files.length) return;
-    var room = MAXIMG - pending.length;
-    if(room <= 0){ flash("You can add up to "+MAXIMG+" screenshots to a trade.", true); return; }
-    if(files.length > room) flash("Only the first "+room+" were added (up to "+MAXIMG+" per trade).", true);
-    files.slice(0, room).forEach(function(f){
-      shrink(f).then(function(b){
-        if(pending.length >= MAXIMG) return;
-        pending.push({ id: newId(), blob: b, url: URL.createObjectURL(b) }); showFormThumbs();
-      }).catch(function(e){ flash(e.message, true); });
-    });
-  }
-  function flash(t, bad){ $("msg").style.color = bad ? "var(--loss)" : "var(--gain)"; $("msg").textContent = t; clearTimeout(flash.t); flash.t = setTimeout(function(){ $("msg").textContent=""; }, 4000); }
-  $("pickImg").addEventListener("click", function(){ $("imgFile").click(); });
-  $("imgFile").addEventListener("change", function(){ addFiles(this.files); this.value = ""; });
-  ["dragenter","dragover"].forEach(function(ev){ $("drop").addEventListener(ev, function(e){ e.preventDefault(); $("drop").classList.add("over"); }); });
-  ["dragleave","drop"].forEach(function(ev){ $("drop").addEventListener(ev, function(e){ e.preventDefault(); $("drop").classList.remove("over"); }); });
-  $("drop").addEventListener("drop", function(e){ addFiles(e.dataTransfer && e.dataTransfer.files); });
-  document.addEventListener("paste", function(e){
-    if(!$("lightbox").hidden) return;
-    var files = Array.prototype.map.call((e.clipboardData && e.clipboardData.items) || [], function(it){ return it.kind === "file" ? it.getAsFile() : null; }).filter(Boolean);
-    if(files.some(function(f){ return /^image\//.test(f.type); })){ e.preventDefault(); addFiles(files); }
-  });
-  $("formThumbs").addEventListener("click", function(e){
-    var x = e.target.closest("[data-x]");
-    if(x){ var p = pending.splice(+x.dataset.x, 1)[0]; if(p){ if(p.old) dropped.push(p.id); else URL.revokeObjectURL(p.url); } showFormThumbs(); return; }
-    var t = e.target.closest(".thumb"); if(t) openBox(pending.map(function(p){ return p.url; }), +t.dataset.i, "Screenshot");
-  });
-  function clearPending(){ pending.forEach(function(p){ if(!p.old) URL.revokeObjectURL(p.url); }); pending = []; dropped = []; showFormThumbs(); }
-  // Save the new images, delete the ones removed while editing, and return the final id list
-  function commitImages(){
-    var fresh = pending.filter(function(p){ return !p.old; }), ids = pending.map(function(p){ return p.id; }), gone = dropped.slice();
-    return Promise.all(fresh.map(function(p){ return IMG.put(p.id, p.blob); })).then(function(){ return IMG.del(gone); }).then(function(){ return ids; });
-  }
-
-  var beforeEdit = null;
-  function resetForm(){
-    if(beforeEdit){   // put the form back how it was before you opened a trade to edit
-      dir = beforeEdit.dir; setPressed($("dir"), dir); $("date").value = beforeEdit.date; $("mode").value = beforeEdit.mode; $("setup").value = beforeEdit.setup;
-      if(cfg.instruments.indexOf(beforeEdit.inst)>=0) $("inst").value = beforeEdit.inst;
-      beforeEdit = null;
-    }
-    editId = null; $("editing").hidden = true; $("add").textContent = "Save trade";
-    $("r").value=""; $("usd").value=""; $("notes").value=""; $("link").value=""; aligned=""; setPressed($("aligned"),"x");
-    grade=""; emo=""; riskp=""; setPressed($("grade"),"x"); setPressed($("emo"),"x"); setPressed($("riskp"),"x"); $("exit").value=""; $("time").value=""; $("lesson").value="";
-    ["cEntry","cStop","cExit"].forEach(function(id){ $(id).value=""; }); $("cOut").textContent="";
-    document.querySelectorAll("#checks input").forEach(function(c){ c.checked=false; });
-    clearPending(); showChips(); toggleUsd(); if(typeof sumLine === "function" && $("jrSum")) sumLine();
-  }
-  $("cancelEdit").addEventListener("click",function(){ applyCfg(); resetForm(); $("msg").textContent=""; });
-  function setPressed(el,v){ Array.prototype.forEach.call(el.querySelectorAll("button"),function(b){ b.setAttribute("aria-pressed", String(b.dataset.v===v)); }); }
-  setPressed($("dir"), dir); setPressed($("filter"), filter); setPressed($("aligned"), "x"); setPressed($("grade"), "x"); setPressed($("riskp"), "x");
-  // The $ box only makes sense for paper or eval trades, not backtests
-  function toggleUsd(){ $("usdWrap").hidden = $("mode").value === "backtest" || !!editId; if($("usdWrap").hidden) $("usd").value=""; }
-  $("mode").addEventListener("change", toggleUsd); toggleUsd();
-  $("dir").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; dir=b.dataset.v; setPressed($("dir"),dir); calcR(); });
-  $("filter").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; filter=b.dataset.v; setPressed($("filter"),filter); render(); });
-
-  // One line that shows what the trade will be saved as, so the boxes can stay tucked away
-  function sumLine(){
-    var d = $("date").value, m = $("mode").options[$("mode").selectedIndex];
-    $("jrSum").textContent = [d === today() ? "Today" : d, $("inst").value, m ? m.textContent : "", $("setup").value.trim()].filter(Boolean).join(" · ");
-  }
-  $("jrMore").addEventListener("input", sumLine); $("jrMore").addEventListener("change", sumLine); sumLine();
-
-  // Trades sent from the risk calculator: sized, but not finished yet
-  var WKEY = "bxt-journal-planned-v1", fromWait = null;
-  function waiting(){ try{ var w = JSON.parse(localStorage.getItem(WKEY) || "[]"); return Array.isArray(w) ? w : []; }catch(e){ return []; } }
-  function setWaiting(w){ try{ localStorage.setItem(WKEY, JSON.stringify(w)); }catch(e){} showWaiting(); }
-  function showWaiting(){
-    var w = waiting(); $("jrWait").hidden = !w.length;
-    $("jrWait").innerHTML = w.length ? '<p class="jw-h">Waiting for a result</p>' + w.map(function(t){
-      return '<div class="jw'+(fromWait===t.id?' on':'')+'"><span><b>'+esc(t.inst)+' '+esc(t.dir)+'</b><small>In at '+esc(t.entry)+', stop '+esc(t.stop)+(t.size?' · '+esc(t.size):'')+'</small></span>'+
-        '<button type="button" class="btn small" data-fin="'+esc(t.id)+'">Add result</button><button type="button" class="linkbtn" data-drop="'+esc(t.id)+'" aria-label="Remove '+esc(t.inst)+' '+esc(t.dir)+'">Remove</button></div>';
-    }).join("") : "";
-  }
-  $("jrWait").addEventListener("click", function(e){
-    var b = e.target.closest("button"); if(!b) return;
-    if(b.dataset.drop){ if(fromWait === b.dataset.drop) fromWait = null; setWaiting(waiting().filter(function(t){ return t.id !== b.dataset.drop; })); return; }
-    var t = waiting().filter(function(x){ return x.id === b.dataset.fin; })[0]; if(!t) return;
-    if(editId){ applyCfg(); resetForm(); }
-    fromWait = t.id; dir = t.dir === "Short" ? "Short" : "Long"; setPressed($("dir"), dir);
-    if(Array.prototype.every.call($("inst").options,function(o){ return o.value!==t.inst; })){ var o=document.createElement("option"); o.textContent=t.inst; $("inst").appendChild(o); }
-    $("inst").value = t.inst; $("date").value = t.date || today(); if($("mode").value === "backtest") $("mode").value = "paper"; toggleUsd();
-    $("cEntry").value = t.entry; $("cStop").value = t.stop; $("cExit").value = ""; $("calc").open = true;
-    if(t.size && !$("notes").value) $("notes").value = "Size: " + t.size;
-    sumLine(); showWaiting(); flash("Type your exit price or tap the result, then save."); $("cExit").focus();
-  });
-  showWaiting();
-
-  var saving = false;
-  $("add").addEventListener("click",function(){
-    if(saving) return;
-    var rv = parseR($("r").value);
-    if(rv === null){ $("msg").style.color="var(--loss)"; $("msg").textContent="Tap a result button or type the result in R."; $("r").focus(); return; }
-    var steps = Array.prototype.map.call(document.querySelectorAll("#checks input"),function(c){ return c.checked; });
-    var fields = { date: $("date").value || today(), inst: $("inst").value, dir: dir, mode: $("mode").value, r: rv, aligned: aligned,
-                   steps: steps, notes: $("notes").value.trim(), setup: $("setup").value.trim(), link: cleanLink($("link").value),
-                   grade: grade, emo: emo, exit: $("exit").value, time: $("time").value, riskp: riskp, lesson: $("lesson").value.trim() };
-    if(!editId){ try{ localStorage.setItem(LKEY, JSON.stringify({ dir: dir, inst: fields.inst, mode: fields.mode, setup: fields.setup })); }catch(e){} }
-    $("tip").hidden = true;
-    if(pending.length || dropped.length){
-      saving = true; $("add").disabled = true;
-      commitImages().then(function(ids){ fields.imgs = ids; finish(); }, function(){
-        fields.imgs = pending.filter(function(p){ return p.old; }).map(function(p){ return p.id; });
-        flash("The trade was saved, but this browser wouldn’t store the screenshots.", true); finish(true);
-      }).then(function(){ saving = false; $("add").disabled = false; });
-      return;
-    }
-    fields.imgs = [];
-    finish();
-    function finish(quiet){
-    if(editId){
-      // Editing keeps the checklist and question the trade was first logged with
-      var old = trades.filter(function(t){ return t.id===editId; })[0];
-      if(old){ for(var k in fields) old[k] = fields[k]; }
-      save(); applyCfg(); resetForm();
-      if(!quiet){ $("msg").style.color="var(--gain)"; $("msg").textContent="Trade updated."; setTimeout(function(){ $("msg").textContent=""; }, 2500); }
-      render(); return;
-    }
-    fields.id = Date.now().toString(36)+Math.random().toString(36).slice(2,6); fields.q = cfg.question; fields.stepNames = STEPS.slice();
-    trades.push(fields);
-    save();
-    if(fromWait){ var done = fromWait; fromWait = null; setWaiting(waiting().filter(function(t){ return t.id !== done; })); }
-    // Optional: copy it into the eval tracker as a dollar trade
-    var usd = parseFloat($("usd").value), sentToTracker = false;
-    if(isFinite(usd)){
-      try{
-        var TK = "bxt-eval-tracker-v1", T = JSON.parse(localStorage.getItem(TK) || "null");
-        if(!T || !T.account || !Array.isArray(T.trades)) T = { account:{ start:50000, target:3000, maxLoss:2000 }, rules:[], trades:[] };
-        var t0 = trades[trades.length-1];
-        T.trades.push({ id: t0.id, date: t0.date, market: t0.inst, side: t0.dir, result: usd,
-          note: (t0.notes ? t0.notes + " " : "") + "(from journal, " + fmtR(t0.r) + ")" });
-        localStorage.setItem(TK, JSON.stringify(T)); sentToTracker = true;
-      }catch(e){}
-    }
-    resetForm();
-    if(!quiet){ $("msg").style.color="var(--gain)"; $("msg").innerHTML = (sentToTracker ? "Trade saved, and added to your eval tracker." : "Trade saved.") + ' <a href="#stats" data-tab="stats">View stats →</a>'; clearTimeout(flash.t); flash.t = setTimeout(function(){ $("msg").textContent=""; }, 6000); }
-    render();
-    }
-  });
-  // Load a saved trade back into the form
-  function startEdit(id){
-    var t = trades.filter(function(x){ return x.id===id; })[0]; if(!t) return;
-    if(!beforeEdit) beforeEdit = { dir: dir, date: $("date").value, inst: $("inst").value, mode: $("mode").value, setup: $("setup").value };
-    editId = id; $("editing").hidden = false; $("add").textContent = "Update trade";
-    dir = t.dir==="Short" ? "Short" : "Long"; setPressed($("dir"), dir);
-    $("r").value = t.r; showChips(); $("date").value = t.date;
-    if(Array.prototype.every.call($("inst").options,function(o){ return o.value!==t.inst; })){ var o=document.createElement("option"); o.textContent=t.inst; $("inst").appendChild(o); }
-    $("inst").value = t.inst; $("mode").value = t.mode; $("setup").value = t.setup || ""; $("notes").value = t.notes || ""; $("link").value = t.link || "";
-    aligned = t.aligned || ""; setPressed($("aligned"), aligned || "x");
-    grade = t.grade || ""; emo = t.emo || ""; riskp = t.riskp || ""; setPressed($("grade"), grade || "x"); setPressed($("emo"), emo || "x"); setPressed($("riskp"), riskp || "x");
-    $("exit").value = t.exit || ""; $("time").value = t.time || ""; $("lesson").value = t.lesson || "";
-    $("qLabel").textContent = t.q || cfg.question;
-    var names = t.stepNames && t.stepNames.length ? t.stepNames : STEPS;
-    $("checks").innerHTML = names.length ? names.map(function(n,i){
-      return '<label><input type="checkbox" data-i="'+i+'"'+((t.steps||[])[i]?' checked':'')+'><span class="n">'+(i+1)+'</span>'+esc(n)+'</label>';
-    }).join("") : '<p class="hint" style="margin:0">This trade was saved without a checklist.</p>';
-    clearPending();
-    (t.imgs || []).forEach(function(id){
-      var slot = { id: id, url: "", old: true }; pending.push(slot);
-      IMG.url(id).then(function(u){ if(u){ slot.url = u; showFormThumbs(); } else { pending = pending.filter(function(x){ return x !== slot; }); showFormThumbs(); } }, function(){});
-    });
-    showFormThumbs(); $("jrMore").open = true; sumLine();
-    toggleUsd(); render();
-    showTab("add-trade");
-  }
-
-  function tagsOf(t){
-    var a = [];
-    if(t.grade) a.push('<span class="tg g'+esc(t.grade)+'">'+esc(t.grade)+' grade</span>');
-    if(t.emo) a.push('<span class="tg">'+esc(t.emo)+'</span>');
-    if(t.exit) a.push('<span class="tg">'+esc(t.exit)+'</span>');
-    if(t.time) a.push('<span class="tg">'+esc(t.time)+'</span>');
-    if(t.riskp==="more") a.push('<span class="tg gC">Risked more</span>');
-    return a.length ? '<div class="tags">'+a.join("")+'</div>' : "";
-  }
-  function sorted(list){ return list.slice().sort(function(a,b){ return a.date<b.date?-1:a.date>b.date?1:(a.id<b.id?-1:1); }); }
-
-  // A small table comparing groups of trades, best first. Only shown when there is something to compare.
-  function groupTable(title, list, keyOf, blankName){
-    var g={}, keys=[];
-    list.forEach(function(t){ var k=keyOf(t); if(!g[k]){ g[k]=[]; keys.push(k); } g[k].push(t.r); });
-    if(keys.length<2) return "";
-    var rows = keys.map(function(k){ var a=g[k], tot=a.reduce(function(x,y){return x+y;},0); return { k:k, n:a.length, w:a.filter(function(x){return x>0;}).length, tot:tot }; })
-      .sort(function(a,b){ return b.tot-a.tot; });
-    return '<h3 class="sub">'+title+'</h3><div class="tablewrap"><table class="mini"><thead><tr><th></th><th class="r">Trades</th><th class="r">Win rate</th><th class="r">Average</th><th class="r">Total</th></tr></thead><tbody>'+
-      rows.map(function(x){ return '<tr><td>'+(x.k?esc(x.k):'<span class="muted">'+blankName+'</span>')+'</td><td class="r">'+x.n+'</td><td class="r">'+pct(x.w,x.n)+'</td><td class="r">'+fmtR(x.tot/x.n)+'</td><td class="r '+(x.tot>0?'pos':x.tot<0?'neg':'')+'">'+fmtR(x.tot)+'</td></tr>'; }).join("")+
-      '</tbody></table></div>';
-  }
-  function hourName(t){ var h = parseInt(t, 10); if(!isFinite(h)) return ""; return ("0"+h).slice(-2)+":00 to "+("0"+((h+1)%24)).slice(-2)+":00"; }
-  // Plain-English findings from the review fields, once there are enough trades to say something
-  function reviewInsight(list){
-    var out = [], ga = list.filter(function(t){ return t.grade==="A"; }), gc = list.filter(function(t){ return t.grade==="C"; });
-    function avg(l){ return l.reduce(function(s,t){ return s+t.r; },0)/l.length; }
-    if(ga.length>=3 && gc.length>=3) out.push("Your A-grade trades average <strong>"+fmtR(avg(ga))+"</strong>, your C-grade trades <strong>"+fmtR(avg(gc))+"</strong>.");
-    var rp = list.filter(function(t){ return t.riskp; });
-    if(rp.length>=5){
-      var more = rp.filter(function(t){ return t.riskp==="more"; });
-      out.push("You risked what you planned on <strong>"+pct(rp.length-more.length, rp.length)+"</strong> of trades"+(more.length>=2 ? ", and the "+more.length+" where you risked more averaged <strong>"+fmtR(avg(more))+"</strong>." : "."));
-    }
-    var byE = {}; list.forEach(function(t){ if(t.emo && t.r<0) byE[t.emo]=(byE[t.emo]||0)+1; });
-    var worstE = Object.keys(byE).sort(function(a,b){ return byE[b]-byE[a]; })[0];
-    if(worstE && byE[worstE]>=3) out.push("The feeling that shows up most on your losses is <strong>"+esc(worstE)+"</strong> ("+byE[worstE]+" losing trades).");
-    return out.join(" ");
-  }
-  // Month view: each day green or red by its total R. Arrows step through months.
-  function calendar(list){
-    var days = {}; list.forEach(function(t){ var d = days[t.date] || (days[t.date] = { r:0, n:0 }); d.r += t.r; d.n++; });
-    var last = list[list.length-1].date;
-    if(!calM) calM = last.slice(0,7);
-    var y = +calM.slice(0,4), m = +calM.slice(5,7) - 1, first = new Date(y, m, 1), lead = (first.getDay()+6)%7, dim = new Date(y, m+1, 0).getDate();
-    var name = first.toLocaleDateString("en-GB", { month:"long", year:"numeric" }), cells = "", mr = 0, wd = 0, ld = 0, td = today();
-    ["M","T","W","T","F","S","S"].forEach(function(x){ cells += '<span class="dn">'+x+'</span>'; });
-    for(var i=0;i<lead;i++) cells += '<span class="d o"></span>';
-    for(var d=1; d<=dim; d++){
-      var key = y+"-"+("0"+(m+1)).slice(-2)+"-"+("0"+d).slice(-2), v = days[key];
-      if(v){ mr += v.r; if(v.r>0) wd++; else if(v.r<0) ld++; }
-      cells += '<span class="d'+(v ? (v.r>0?' w':v.r<0?' l':'') : '')+(key===td?' t':'')+'"'+(v?' title="'+v.n+' trade'+(v.n===1?'':'s')+', '+fmtR(v.r)+'"':'')+'><span>'+d+'</span>'+
-        (v ? '<span><span class="r '+(v.r>0?'pos':v.r<0?'neg':'')+'">'+fmtR(v.r)+'</span><span class="c" style="display:block">'+v.n+' trade'+(v.n===1?'':'s')+'</span></span>' : '')+'</span>';
-    }
-    return '<div class="calhead"><h3 class="sub" style="margin:0">Calendar</h3><div class="nav2"><button type="button" data-cal="-1" aria-label="Previous month">‹</button><span>'+name+'</span><button type="button" data-cal="1" aria-label="Next month">›</button></div></div>'+
-      '<div class="calgrid">'+cells+'</div>'+
-      '<p class="calsum">'+(wd||ld ? fmtR(mr)+' this month · '+wd+' green day'+(wd===1?'':'s')+', '+ld+' red' : 'No trades this month.')+'</p>';
-  }
-  $("statsArea").addEventListener("click", function(e){
-    var b = e.target.closest("[data-cal]"); if(!b || !calM) return;
-    var y = +calM.slice(0,4), m = +calM.slice(5,7) - 1 + (+b.dataset.cal), d = new Date(y, m, 1);
-    calM = d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2); render();
-  });
-  function render(){
-    if(window.BXLive) BXLive(trades);
-    var lc = document.getElementById("logCnt"); if(lc) lc.textContent = trades.length ? "(" + trades.length + ")" : "";
-    var names={}; trades.forEach(function(t){ if(t.setup) names[t.setup]=1; });
-    $("setupList").innerHTML = Object.keys(names).sort().map(function(n){ return '<option value="'+esc(n)+'">'; }).join("");
-    var list = sorted(trades.filter(function(t){ return filter==="all" || t.mode===filter; }));
-    var area = $("statsArea");
-    $("weekCard").hidden = !list.length;
-    if(!list.length){
-      area.innerHTML = '<p class="empty">No trades here yet. <a href="#add-trade" data-tab="add-trade">Add your first trade</a> and your stats will appear.</p>';
-    } else {
-      var n=list.length, wins=0, losses=0, sumW=0, sumL=0, total=0, eq=[0], peak=0, maxDD=0, streak=0, worst=0;
-      list.forEach(function(t){
-        total+=t.r; eq.push(total);
-        if(total>peak) peak=total; if(peak-total>maxDD) maxDD=peak-total;
-        if(t.r>0){ wins++; sumW+=t.r; streak=0; } else if(t.r<0){ losses++; sumL+=t.r; streak++; if(streak>worst) worst=streak; }
-      });
-      var avg = total/n, pf = sumL<0 ? (sumW/Math.abs(sumL)) : null;
-      var review = reviewInsight(list);
-      // aligned comparison
-      var ay=list.filter(function(t){return t.aligned==="yes";}), an=list.filter(function(t){return t.aligned==="no";});
-      function wr(l){ return l.length ? Math.round(l.filter(function(t){return t.r>0;}).length/l.length*100) : null; }
-      function avgR(l){ return l.length ? l.reduce(function(s,t){return s+t.r;},0)/l.length : null; }
-      var insight = "";
-      if(ay.length>=3 && an.length>=3){
-        insight = "“"+esc(cfg.question)+"” When you answered yes you won <strong>"+wr(ay)+"%</strong> ("+fmtR(avgR(ay))+" average). When you answered no you won <strong>"+wr(an)+"%</strong> ("+fmtR(avgR(an))+" average).";
-      } else if(ay.length || an.length){
-        insight = "Answer “"+esc(cfg.question)+"” with yes on at least 3 trades and no on at least 3 to compare how they perform.";
-      }
-      // checklist completeness
-      var full = list.filter(function(t){ return t.steps && t.steps.length && t.steps.every(Boolean); });
-      var part = list.filter(function(t){ return t.steps && t.steps.length && !t.steps.every(Boolean); });
-      var check = "";
-      if(full.length>=3 && part.length>=3){
-        check = "With every checklist step ticked you won <strong>"+wr(full)+"%</strong>. With steps missing you won <strong>"+wr(part)+"%</strong>.";
-      }
-      // curve
-      var W=600,H=150,pad=8, min=Math.min.apply(null,eq), max=Math.max.apply(null,eq); if(max===min){max+=1;min-=1;}
-      var pts = eq.map(function(v,i){ var x=pad+(W-2*pad)*(eq.length>1?i/(eq.length-1):0); var y=pad+(H-2*pad)*(1-(v-min)/(max-min)); return x.toFixed(1)+","+y.toFixed(1); }).join(" ");
-      var zeroY = pad+(H-2*pad)*(1-(0-min)/(max-min));
-      // weekday
-      var days=["Mon","Tue","Wed","Thu","Fri"], byDay={};
-      list.forEach(function(t){ var d=new Date(t.date+"T12:00:00").getDay(); if(d>=1&&d<=5){ var k=days[d-1]; (byDay[k]=byDay[k]||[]).push(t.r); } });
-      var maxAbs = 0.001; days.forEach(function(k){ if(byDay[k]){ var a=byDay[k].reduce(function(s,x){return s+x;},0)/byDay[k].length; if(Math.abs(a)>maxAbs) maxAbs=Math.abs(a);} });
-      var bars = days.map(function(k){
-        if(!byDay[k]) return '<div class="bar"><span>'+k+'</span><div class="track"></div><span class="val muted">–</span></div>';
-        var a = byDay[k].reduce(function(s,x){return s+x;},0)/byDay[k].length, w = Math.abs(a)/maxAbs*50;
-        var style = a>=0 ? 'left:50%;width:'+w+'%;background:var(--gain)' : 'right:50%;width:'+w+'%;background:var(--loss)';
-        return '<div class="bar"><span>'+k+'</span><div class="track"><div class="fill" style="'+style+'"></div></div><span class="val '+(a>=0?'pos':'neg')+'">'+fmtR(a)+'</span></div>';
-      }).join("");
-
-      area.innerHTML =
-        '<div class="big"><div><b class="'+(total>=0?'pos':'neg')+'">'+fmtR(total)+'</b><span>total over '+n+' trade'+(n===1?'':'s')+'</span></div>'+
-        '<div><b>'+pct(wins,n)+'</b><span>win rate</span></div></div>'+
-        '<div class="curve" aria-label="Equity curve in R"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Equity curve">'+
-          '<line x1="0" x2="'+W+'" y1="'+zeroY.toFixed(1)+'" y2="'+zeroY.toFixed(1)+'" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>'+
-          '<polyline points="'+pts+'" fill="none" stroke="'+(total>=0?'var(--gain)':'var(--loss)')+'" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div>'+
-        '<div class="grid4">'+
-          '<div class="stat"><b>'+fmtR(avg)+'</b><span>average per trade</span></div>'+
-          '<div class="stat"><b>'+(pf===null?'–':(Math.round(pf*100)/100))+'</b><span>profit factor</span></div>'+
-          '<div class="stat"><b>'+fmtR(-maxDD)+'</b><span>biggest drawdown</span></div>'+
-          '<div class="stat"><b>'+worst+'</b><span>longest losing streak</span></div>'+
-        '</div>'+
-        '<div id="proStats"></div>'+
-        (insight ? '<p class="insight">'+insight+'</p>' : '')+
-        (check ? '<p class="insight">'+check+'</p>' : '')+
-        groupTable("By setup", list, function(t){ return t.setup || ""; }, "No setup name")+
-        groupTable("Long vs short", list, function(t){ return t.dir; }, "")+
-        (review ? '<p class="insight">'+review+'</p>' : '')+
-        groupTable("By grade", list.filter(function(t){ return t.grade; }), function(t){ return t.grade+" trades"; }, "")+
-        groupTable("By feeling", list.filter(function(t){ return t.emo; }), function(t){ return t.emo; }, "")+
-        groupTable("By time of day", list.filter(function(t){ return t.time; }), function(t){ return hourName(t.time); }, "")+
-        groupTable("By exit", list.filter(function(t){ return t.exit; }), function(t){ return t.exit; }, "")+
-        '<h3 class="sub">Average R by weekday</h3><div class="bars">'+bars+'</div>'+
-        calendar(list);
-      if(window.BXJournalPro) BXJournalPro({ host: $("proStats"), list: list, fmtR: fmtR, esc: esc, hourName: hourName });
-    }
-
-    // Log
-    var all = sorted(trades.filter(function(t){ return filter==="all" || t.mode===filter; })).reverse();
-    var needle = find.trim().toLowerCase();
-    var rows = needle ? all.filter(function(t){ return [t.notes,t.setup,t.inst,t.dir,t.date,t.emo,t.exit,t.lesson,t.grade?t.grade+" grade":""].join(" ").toLowerCase().indexOf(needle)>=0; }) : all;
-    $("logtools").hidden = all.length < 6 && !needle;
-    $("count").textContent = needle ? rows.length+" of "+all.length+" trades" : all.length+" trades";
-    if(!all.length){ $("log").innerHTML = '<p class="empty">Your trades will be listed here. <a href="#add-trade" data-tab="add-trade">Add a trade</a></p>'; picked = {}; showSel(); return; }
-    if(!rows.length){ $("log").innerHTML = '<p class="empty">No trades match “'+esc(find.trim())+'”.</p>'; showSel(); return; }
-    var modeName = {backtest:"Backtest", paper:"Paper", live:"Live / eval"};
-    var allPicked = rows.length && rows.every(function(t){ return picked[t.id]; });
-    $("log").innerHTML = '<div class="tablewrap"><table><thead><tr><th class="pickcell"><input type="checkbox" id="pickAll" aria-label="Select all trades shown"'+(allPicked?' checked':'')+'></th><th>Date</th><th>Trade</th><th>Type</th><th>Checklist</th><th>Yes / no</th><th class="r">Result</th><th></th></tr></thead><tbody>'+
-      rows.map(function(t){
-        var ticked = (t.steps||[]).filter(Boolean).length, link = cleanLink(t.link);
-        var ims = (t.imgs||[]).map(function(id, i){ return '<button type="button" class="thumb" data-trade="'+esc(t.id)+'" data-n="'+i+'" aria-label="Open screenshot '+(i+1)+'"><img data-img="'+esc(id)+'" alt=""></button>'; }).join("");
-        var cl = [t.id===editId?'pick':'', picked[t.id]?'chosen':''].join(' ').trim();
-        return '<tr'+(cl?' class="'+cl+'"':'')+'><td class="pickcell"><input type="checkbox" data-pick="'+esc(t.id)+'" aria-label="Select this trade"'+(picked[t.id]?' checked':'')+'></td><td>'+esc(t.date)+'</td><td>'+esc(t.inst)+' '+esc(t.dir)+(t.setup?' · '+esc(t.setup):'')+
-          tagsOf(t)+(t.lesson?'<span class="note">Lesson: '+esc(t.lesson)+'</span>':'')+(t.notes?'<span class="note">'+esc(t.notes)+'</span>':'')+(link?'<span class="note"><a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">View chart</a></span>':'')+(ims?'<div class="thumbs">'+ims+'</div>':'')+'</td><td>'+(modeName[t.mode]||esc(t.mode))+'</td>'+
-          '<td>'+((t.steps||[]).length ? ticked+' of '+t.steps.length : '–')+'</td><td>'+(t.aligned==="yes"?"Yes":t.aligned==="no"?"No":"–")+'</td>'+
-          '<td class="r '+(t.r>0?'pos':t.r<0?'neg':'')+'">'+fmtR(t.r)+'</td><td style="white-space:nowrap"><button type="button" class="rowbtn sharet" data-id="'+esc(t.id)+'">Share</button> <button type="button" class="rowbtn edit" data-id="'+esc(t.id)+'">Edit</button> <button type="button" class="rowbtn rm" data-id="'+esc(t.id)+'">Delete</button></td></tr>';
-      }).join("")+'</tbody></table></div>';
-    showSel();
-    Array.prototype.forEach.call($("log").querySelectorAll("img[data-img]"), function(im){
-      IMG.url(im.dataset.img).then(function(u){ if(u) im.src = u; else im.parentNode.remove(); }, function(){});
-    });
-  }
-  $("find").addEventListener("input",function(){ find=this.value; render(); });
-  $("weekCard").addEventListener("click",function(){ var l = trades.filter(function(t){ return filter==="all" || t.mode===filter; }); if(window.BXCard && l.length) BXCard.week(l); });
-
-  // Delete straight away, with a few seconds to change your mind. Screenshots are removed once Undo has gone.
-  var undoTimer = null, undoTrades = [], picked = {};
-  function finalise(){ var ids = []; undoTrades.forEach(function(t){ ids = ids.concat(t.imgs || []); }); undoTrades = []; IMG.del(ids).catch(function(){}); }
-  function removeTrades(ids){
-    if(!ids.length) return;
-    finalise(); clearTimeout(undoTimer);
-    var set = {}; ids.forEach(function(id){ set[id] = 1; delete picked[id]; });
-    undoTrades = trades.filter(function(t){ return set[t.id]; });
-    if(editId && set[editId]){ applyCfg(); resetForm(); }
-    trades = trades.filter(function(t){ return !set[t.id]; }); save(); render();
-    $("toastText").textContent = undoTrades.length === 1 ? "Trade deleted." : undoTrades.length + " trades deleted.";
-    $("toast").hidden = false;
-    undoTimer = setTimeout(function(){ $("toast").hidden = true; finalise(); }, 8000);
-  }
-  $("toastUndo").addEventListener("click",function(){
-    clearTimeout(undoTimer);
-    if(undoTrades.length){ trades = trades.concat(undoTrades); undoTrades = []; save(); render(); }
-    $("toast").hidden = true;
-  });
-  window.addEventListener("pagehide", finalise);
-  function showSel(){
-    var n = Object.keys(picked).length;
-    $("selbar").hidden = !n;
-    $("selCount").textContent = n === 1 ? "1 trade selected" : n + " trades selected";
-  }
-  $("delSel").addEventListener("click", function(){ removeTrades(Object.keys(picked)); });
-  $("clearSel").addEventListener("click", function(){ picked = {}; render(); });
-  $("log").addEventListener("change", function(e){
-    var c = e.target;
-    if(c.id === "pickAll"){
-      Array.prototype.forEach.call($("log").querySelectorAll("[data-pick]"), function(x){ if(c.checked) picked[x.dataset.pick] = 1; else delete picked[x.dataset.pick]; });
-      render(); return;
-    }
-    if(c.dataset.pick){ if(c.checked) picked[c.dataset.pick] = 1; else delete picked[c.dataset.pick]; render(); }
-  });
-  $("log").addEventListener("click",function(e){
-    var th = e.target.closest(".thumb[data-trade]");
-    if(th){
-      var t = trades.filter(function(x){ return x.id === th.dataset.trade; })[0]; if(!t) return;
-      Promise.all((t.imgs || []).map(function(id){ return IMG.url(id).catch(function(){ return null; }); })).then(function(list){
-        openBox(list.filter(Boolean), +th.dataset.n, t.inst + " " + t.dir + " · " + t.date);
-      });
-      return;
-    }
-    var b=e.target.closest(".rowbtn"); if(!b) return;
-    if(b.classList.contains("edit")){ startEdit(b.dataset.id); return; }
-    if(b.classList.contains("sharet")){ var st = trades.filter(function(x){ return x.id===b.dataset.id; })[0]; if(st && window.BXCard) BXCard.trade(st, IMG); return; }
-    removeTrades([b.dataset.id]);
-  });
-
-  // Full-size screenshot viewer
-  var box = { list: [], i: 0, cap: "" };
-  function openBox(list, i, cap){ if(!list.length) return; box = { list: list, i: Math.max(0, Math.min(i, list.length - 1)), cap: cap }; showBox(); $("lightbox").hidden = false; $("lbClose").focus(); }
-  function showBox(){
-    $("lbImg").src = box.list[box.i];
-    $("lbCap").textContent = box.cap + (box.list.length > 1 ? "  (" + (box.i + 1) + " of " + box.list.length + ")" : "");
-    $("lbPrev").hidden = $("lbNext").hidden = box.list.length < 2;
-  }
-  function step(n){ box.i = (box.i + n + box.list.length) % box.list.length; showBox(); }
-  $("lbClose").addEventListener("click", function(){ $("lightbox").hidden = true; });
-  $("lbPrev").addEventListener("click", function(){ step(-1); });
-  $("lbNext").addEventListener("click", function(){ step(1); });
-  $("lightbox").addEventListener("click", function(e){ if(e.target.id === "lightbox") $("lightbox").hidden = true; });
-  document.addEventListener("keydown", function(e){
-    if($("lightbox").hidden) return;
-    if(e.key === "Escape") $("lightbox").hidden = true; else if(e.key === "ArrowLeft") step(-1); else if(e.key === "ArrowRight") step(1);
-  });
-
-  function download(name, text, type){
-    var blob = new Blob([text],{type:type}); var a=document.createElement("a");
-    a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click();
-    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
-  }
-  var stamp = function(){ return new Date().toISOString().slice(0,10); };
-  function blobToData(b){ return new Promise(function(res){ var r = new FileReader(); r.onload = function(){ res(r.result); }; r.onerror = function(){ res(null); }; r.readAsDataURL(b); }); }
-  $("exportJson").addEventListener("click",function(){
-    var ids = []; trades.forEach(function(t){ ids = ids.concat(t.imgs || []); });
-    Promise.all(ids.map(function(id){ return IMG.get(id).then(function(b){ return b ? blobToData(b) : null; }, function(){ return null; }); })).then(function(data){
-      var images = {}; ids.forEach(function(id, i){ if(data[i]) images[id] = data[i]; });
-      download("bxtrades-journal-backup-"+stamp()+".json", JSON.stringify({ app:"bxtrades-journal", version:2, trades:trades, images:images }), "application/json");
-    });
-  });
-  $("exportCsv").addEventListener("click",function(){
-    var head=["date","instrument","direction","type","setup","result_R","question","answer","steps_ticked","steps_total","steps_missed","notes","chart_link","screenshots","grade","feeling","exit","time","risk_vs_plan","lesson"];
-    var q=function(v){ v=String(v==null?"":v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
-    var lines=[head.map(q).join(",")].concat(sorted(trades).map(function(t){
-      var st=t.steps||[], names=t.stepNames||[];
-      var missed=st.map(function(v,i){ return v ? null : (names[i] || ("Step "+(i+1))); }).filter(Boolean).join("; ");
-      return [t.date,t.inst,t.dir,t.mode,t.setup||"",t.r,t.q||"",t.aligned,st.filter(Boolean).length,st.length,missed,t.notes,t.link||"",(t.imgs||[]).length,t.grade||"",t.emo||"",t.exit||"",t.time||"",t.riskp||"",t.lesson||""].map(q).join(",");
-    }));
-    download("bxtrades-journal-"+stamp()+".csv", lines.join("\n"), "text/csv");
-  });
-  $("importBtn").addEventListener("click",function(){ $("importFile").click(); });
-  $("importFile").addEventListener("change",function(){
-    var f=this.files[0]; if(!f) return; var rd=new FileReader();
-    rd.onload=function(){
-      try{
-        var raw=JSON.parse(rd.result), data = Array.isArray(raw) ? raw : raw && Array.isArray(raw.trades) ? raw.trades : null; if(!data) throw 0;
-        var images = (raw && raw.images) || {};
-        var ids={}; trades.forEach(function(t){ids[t.id]=1;});
-        var added=[]; data.forEach(function(t){ if(t && t.id && typeof t.r==="number" && !ids[t.id]){ trades.push(t); added.push(t); } });
-        save(); render();
-        var jobs = [];
-        added.forEach(function(t){ (t.imgs||[]).forEach(function(id){ if(typeof images[id]==="string") jobs.push(fetch(images[id]).then(function(r){ return r.blob(); }).then(function(b){ return IMG.put(id, b); })); }); });
-        Promise.all(jobs).then(function(){ render(); alert(added.length+" trade"+(added.length===1?"":"s")+" restored."); }, function(){ render(); alert(added.length+" trade"+(added.length===1?"":"s")+" restored, but some screenshots couldn’t be.");});
-      }catch(e){ alert("That file isn’t a bxtrades journal backup. Choose the .json file you downloaded with “Download backup”."); }
-      $("importFile").value="";
-    };
-    rd.readAsText(f);
-  });
-
-  // Used by import.js
-  window.BXJournal = {
-    all: function(){ return trades; },
-    add: function(list){ trades = trades.concat(list); save(); render(); },
-    remove: function(ids){ trades = trades.filter(function(t){ return ids.indexOf(t.id) < 0; }); save(); render(); }
-  };
-  render();
-  // Keep the jump bar just under the site's top bar, and light up the section you're looking at
-  function topbarHeight(){ var tb = document.querySelector(".topbar"); document.documentElement.style.setProperty("--tb", (tb ? tb.offsetHeight : 0) + "px"); }
-  topbarHeight(); window.addEventListener("resize", topbarHeight);
-  // The three buttons are tabs: show one section at a time, full width, and remember it in the address (#stats etc.)
-  var TABS = ["add-trade", "stats", "trade-log"];
-  function showTab(id, noScroll){
-    if(TABS.indexOf(id) < 0) id = "add-trade";
-    TABS.forEach(function(t){ $(t).hidden = (t !== id); }); $("jrLive").hidden = id !== "add-trade";
-    Array.prototype.forEach.call(document.querySelectorAll(".jump a"), function(a){ a.setAttribute("aria-current", String(a.dataset.sec === id)); });
-    try{ history.replaceState(null, "", id === "add-trade" ? location.pathname + location.search : "#" + id); }catch(e){}
-    if(!noScroll){
-      var bar = document.querySelector(".jump"), top = bar.getBoundingClientRect().top;
-      var stick = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--tb")) || 0;
-      if(top <= stick + 1) window.scrollTo({ top: window.pageYOffset + $(id).getBoundingClientRect().top - stick - bar.offsetHeight - 10, behavior: "smooth" });
-    }
-  }
-  window.showTab = showTab;
-  document.addEventListener("click", function(e){
-    var a = e.target.closest(".jump a, a[data-tab]"); if(!a) return;
-    e.preventDefault(); showTab(a.dataset.sec || a.dataset.tab);
-  });
-  window.addEventListener("hashchange", function(){ showTab(location.hash.slice(1), true); });
-  showTab(location.hash.slice(1), true);
-  // Remove screenshots no trade uses any more (e.g. the tab closed before Undo ran out)
-  setTimeout(function(){
-    IMG.keys().then(function(keys){
-      var used = {}; trades.forEach(function(t){ (t.imgs || []).forEach(function(id){ used[id] = 1; }); });
-      var spare = (keys || []).filter(function(k){ return !used[k]; });
-      if(spare.length) IMG.del(spare);
-    }).catch(function(){});
-  }, 1500);
-})();
-</script>
-<script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});</script>
-<script src="/share-card.js?v=4" defer></script>
-<script src="/share.js"></script>
-<script>
-(function () {
-  if (!window.BXShare) return;
-  var NAMES = { all: "backtest journal", backtest: "backtests", paper: "paper trades", live: "live / eval trades" };
-  function fmtR(x) { return (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(Math.round(x * 100) / 100) + "R"; }
-  BXShare.mount({
-    name: "journal",
-    after: document.getElementById("statsArea"),
-    label: "Share my stats",
-    text: function () {
-      var all = JSON.parse(localStorage.getItem("bxt-journal-v1") || "[]");
-      var f = document.querySelector("#filter button[aria-pressed='true']"), fv = f ? f.dataset.v : "all";
-      var list = all.filter(function (t) { return typeof t.r === "number" && (fv === "all" || t.mode === fv); })
-        .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
-      if (!list.length) return null;
-      var total = 0, peak = 0, dd = 0, wins = 0;
-      list.forEach(function (t) { total += t.r; if (total > peak) peak = total; if (peak - total > dd) dd = peak - total; if (t.r > 0) wins++; });
-      return "📓 My " + NAMES[fv] + "\n" +
-        list.length + " trade" + (list.length === 1 ? "" : "s") + " · " + Math.round(wins / list.length * 100) + "% wins · " + fmtR(total) + "\n" +
-        "Last " + Math.min(10, list.length) + ": " + BXShare.dots(list.slice(-10).map(function (t) { return t.r; })) + "\n" +
-        "Average " + fmtR(total / list.length) + " a trade · biggest drawdown " + fmtR(-dd) + "\n" +
-        "Journal yours free 👉 bxtrades.com/journal";
-    }
-  });
-})();
-</script>
-<script src="/import.js?v=1"></script>
+<script src="/share-card.js?v=4" defer></script><script src="/share.js"></script>
 <script src="/desk.js?v=4"></script>
+<script src="/journal-calc.js?v=1"></script><script src="/journal-app.js?v=1"></script>
+<script src="/import.js?v=2"></script>
 </body>
 </html>

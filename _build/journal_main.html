@@ -1,0 +1,126 @@
+<main class="page jx" id="journal">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">Backtesting journal</li></ol></nav>
+    <h1 class="page-title">Backtesting journal</h1>
+    <p class="lead">Log your trades, link your FX Replay sessions, and find out what really makes you money. Works for any market.</p>
+    <nav class="jump" aria-label="Journal sections">
+      <a href="#log" data-tab="log">Log <span class="jx-w">a trade</span></a>
+      <a href="#stats" data-tab="stats">Dashboard</a>
+      <a href="#trades" data-tab="trades">Trades <span class="cnt" id="logCnt"></span></a>
+      <a href="#tests" data-tab="tests">Tests</a>
+    </nav>
+
+    <div class="jx-demo" id="jxDemo" hidden><p><b>These are example trades,</b> made up to show you around. Nothing here is saved.</p><button type="button" class="jx-btn go" id="jxDemoX">Start my own</button></div>
+    <div class="jx-ctl" id="jxCtl" hidden>
+      <div id="jxFilters"></div>
+      <div class="jx-seg" id="jxUnit" role="group" aria-label="Show results in"><button type="button" data-v="R">R</button><button type="button" data-v="$">$</button></div>
+    </div>
+
+    <section id="p-log" aria-label="Log a trade">
+      <div class="jx-two">
+        <form class="jx-form" id="jxForm" autocomplete="off" novalidate>
+          <div class="jx-edit" id="jxEditing" hidden><b>Editing a saved trade</b><button type="button" class="jx-link" id="jxCancel">Cancel</button></div>
+          <div class="jx-wait" id="jxWait" hidden></div>
+
+          <p class="jx-tipl" id="jxTip" hidden>First time here? <button type="button" class="jx-link" data-demo>See it full of example trades</button></p>
+          <div class="jx-row"><label class="grow"><span>Which test is this for?</span><select id="fTest"></select></label><a class="jx-btn" id="fTestLink" target="_blank" rel="noopener noreferrer" hidden></a><button type="button" class="jx-btn" data-newtest>New test</button></div>
+
+          <div class="jx-dir" id="fDir" role="group" aria-label="Direction">
+            <button type="button" data-v="Long"><svg viewBox="0 0 16 40" aria-hidden="true"><path d="M8 1v9M8 30v9" stroke="currentColor" stroke-width="2.4"/><rect x="2" y="10" width="12" height="20" fill="currentColor"/></svg>Long</button>
+            <button type="button" data-v="Short"><svg viewBox="0 0 16 40" aria-hidden="true"><path d="M8 1v9M8 30v9" stroke="currentColor" stroke-width="2.4"/><rect x="2" y="10" width="12" height="20" fill="currentColor"/></svg>Short</button>
+          </div>
+
+          <div class="jx-res">
+            <label for="fR">Result in R <small>1R is what you risked</small></label>
+            <input type="text" id="fR" inputmode="text" placeholder="e.g. 2 or -1">
+            <div class="jx-rc" id="fChips" role="group" aria-label="Quick result"><button type="button" class="dn" data-r="-1">−1R</button><button type="button" data-r="0">0</button><button type="button" class="up" data-r="1">+1R</button><button type="button" class="up" data-r="2">+2R</button><button type="button" class="up" data-r="3">+3R</button></div>
+            <details class="jx-plain" id="fPrices"><summary>Work it out from prices</summary>
+              <div class="jx-g4"><label><span>Entry</span><input id="fEntry" inputmode="decimal"></label><label><span>Stop</span><input id="fStop" inputmode="decimal"></label><label><span>Target</span><input id="fTarget" inputmode="decimal"></label><label><span>Exit</span><input id="fExitP" inputmode="decimal"></label></div>
+              <p class="jx-out" id="fOut" aria-live="polite"></p>
+            </details>
+          </div>
+
+          <div class="jx-g3">
+            <label><span>Market</span><input id="fInst" list="dlInst" maxlength="24"><datalist id="dlInst"></datalist></label>
+            <label><span>Setup</span><input id="fSetup" list="dlSetup" maxlength="40" placeholder="e.g. Sweep and retest"><datalist id="dlSetup"></datalist></label>
+            <label><span>Type</span><select id="fMode"><option value="backtest">Backtest</option><option value="paper">Paper</option><option value="live">Live / eval</option></select></label>
+            <label><span>Date on the chart</span><input type="date" id="fDate"></label>
+            <label><span>Entry time</span><input type="time" id="fTime"></label>
+            <label><span>Your chart's clock</span><select id="fZone"></select></label>
+          </div>
+          <div class="jx-q"><span id="lSess">Session <small id="fSessNote"></small></span><div class="jx-chips" id="fSess" role="group" aria-labelledby="lSess"></div></div>
+          <div class="jx-q"><span id="lTf">Timeframe</span><div class="jx-chips" id="fTf" role="group" aria-labelledby="lTf"></div></div>
+
+          <div class="jx-q"><span>Screenshots <small>up to 6</small></span>
+            <div class="jx-drop" id="fDrop"><button type="button" class="jx-btn" id="fPick">Add a screenshot</button><p class="jx-w">or paste one with Ctrl+V, or drop it here</p><input type="file" id="fFile" accept="image/*" multiple hidden></div>
+            <div class="jx-ths" id="fThumbs"></div>
+          </div>
+          <div class="jx-g2">
+            <label><span>FX Replay link</span><input id="fFxr" inputmode="url" placeholder="Paste your session link"><small id="fFxrOk"></small></label>
+            <label><span>TradingView or chart link</span><input id="fLink" inputmode="url" placeholder="e.g. tradingview.com/x/..."><small id="fPicOk"></small></label>
+          </div>
+
+          <details class="jx-fold"><summary><b>How price moved</b><span id="cMove">Optional</span></summary><div>
+            <div class="jx-g3"><label><span>Furthest it went your way</span><input id="fMfe" inputmode="decimal" placeholder="in R, e.g. 3.2"></label><label><span>Furthest it went against you</span><input id="fMae" inputmode="decimal" placeholder="in R, e.g. 0.4"></label><label><span>Minutes in the trade</span><input id="fDur" inputmode="numeric" placeholder="e.g. 25"></label></div>
+            <p class="jx-hint">For the first one, look at how far price got before it would have hit your first stop, even if you'd already closed. These two find your best target and stop.</p>
+            <div class="jx-q"><span id="lCond">The market was</span><div class="jx-chips" id="fCond" role="group" aria-labelledby="lCond"></div></div>
+          </div></details>
+          <details class="jx-fold"><summary><b>Why you took it</b><span id="cWhy">Optional</span></summary><div>
+            <div class="jx-q"><span id="lTags">Your reasons</span><div class="jx-chips" id="fTags" role="group" aria-labelledby="lTags"></div></div>
+            <div class="jx-q"><span>Checklist <button type="button" class="jx-link" id="fTickAll">Tick all</button></span><div class="jx-steps" id="fSteps"></div></div>
+          </div></details>
+          <details class="jx-fold"><summary><b>How you traded it</b><span id="cRev">Optional</span></summary><div>
+            <div class="jx-q"><span id="lMist">Any mistakes?</span><div class="jx-chips" id="fMist" role="group" aria-labelledby="lMist"></div></div>
+            <div class="jx-g2">
+              <div class="jx-q"><span id="fQ"></span><div class="jx-chips" id="fPlan" role="group" aria-labelledby="fQ"><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button></div></div>
+              <div class="jx-q"><span id="lGr">Grade <small>how well you took it, not how it ended</small></span><div class="jx-chips" id="fGrade" role="group" aria-labelledby="lGr"><button type="button" data-v="A">A</button><button type="button" data-v="B">B</button><button type="button" data-v="C">C</button></div></div>
+              <div class="jx-q"><span id="lRk">What you risked</span><div class="jx-chips" id="fRisk" role="group" aria-labelledby="lRk"><button type="button" data-v="plan">As planned</button><button type="button" data-v="more">More</button><button type="button" data-v="less">Less</button></div></div>
+              <label><span>How it ended</span><select id="fExit"><option value="">Choose one</option><option>Target hit</option><option>Stop hit</option><option>Moved to breakeven</option><option>Trailed out</option><option>Closed early</option><option>End of session</option></select></label>
+            </div>
+            <div class="jx-q"><span id="lEmo">How did you feel?</span><div class="jx-chips" id="fEmo" role="group" aria-labelledby="lEmo"></div></div>
+            <label><span>One lesson</span><input id="fLesson" maxlength="140" placeholder="e.g. Wait for the candle to close"></label>
+            <label><span>Notes</span><textarea id="fNotes" rows="3" placeholder="What did you see?"></textarea></label>
+          </div></details>
+
+          <label id="fUsdBox" hidden><span>Result in $ <small>also adds it to your <a href="/tracker">eval tracker</a></small></span><input id="fUsd" inputmode="text" placeholder="e.g. 400 or -200"></label>
+          <button type="submit" class="jx-save" id="fSave">Save trade</button>
+          <p class="jx-msg" id="fMsg" role="status"></p>
+        </form>
+        <div class="jx-side"><aside class="jr-live" id="jrLive" aria-label="Your journal so far"></aside>
+          <div class="jx-aside"><button type="button" class="jx-btn" data-demo>See it with example trades</button><span id="jxImport"></span><button type="button" class="jx-btn" data-settings>Settings</button></div></div>
+      </div>
+    </section>
+
+    <section id="p-stats" aria-label="Dashboard" hidden><div class="jx-dash" id="jxDash"></div>
+      <div id="jxShareRow" hidden><div id="jxShareAt"></div><p><button type="button" class="jx-btn" id="jxWeek">Share my latest week as a picture</button></p></div></section>
+
+    <section id="p-trades" aria-label="Trades" hidden>
+      <div class="jx-tools" id="jxTools" hidden>
+        <div class="jx-seg" id="jxView" role="group" aria-label="View"><button type="button" data-v="list">List</button><button type="button" data-v="pics">Screenshots</button><button type="button" data-v="cal">Calendar</button></div>
+        <input type="search" id="jxFind" placeholder="Search notes, setups, mistakes" aria-label="Search your trades">
+        <select id="jxSort" aria-label="Sort by"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="best">Best first</option><option value="worst">Worst first</option></select>
+        <p id="jxCount" aria-live="polite"></p>
+      </div>
+      <div class="jx-selbar" id="jxSel" hidden><b id="jxSelN"></b><select id="jxMoveSel" aria-label="Move selected trades to a test"></select><button type="button" class="jx-btn dn" id="jxDelSel">Delete</button><button type="button" class="jx-link" id="jxClrSel">Cancel</button></div>
+      <div id="jxList"></div>
+      <section class="jx-back"><h2>Back up and move</h2><p>Trades are saved on this device. Sign in and they follow you to your other devices too. Uploaded screenshots stay on the device you added them on, so download a backup now and then.</p>
+        <p class="jx-btns"><button type="button" class="jx-btn" id="xJson">Download backup</button><button type="button" class="jx-btn" id="xIn">Restore backup</button><button type="button" class="jx-btn" id="xCsv">Export to spreadsheet</button><span id="jxImport2"></span><input type="file" id="xFile" accept=".json,application/json" hidden></p></section>
+    </section>
+
+    <section id="p-tests" aria-label="Tests" hidden><div id="jxTests"></div></section>
+
+    <dialog class="jx-dlg" id="jxTrade" aria-label="Trade"><button type="button" class="jx-x" data-close aria-label="Close">✕</button><div id="jxTradeB"></div></dialog>
+    <dialog class="jx-zoom" id="jxZoom" aria-label="Screenshot"><img id="jxZoomI" alt="Chart screenshot"><button type="button" class="jx-x" aria-label="Close">✕</button><button type="button" data-z="-1" aria-label="Previous">‹</button><button type="button" data-z="1" aria-label="Next">›</button></dialog>
+    <dialog class="jx-dlg" id="jxTestD" aria-labelledby="tTitle"><button type="button" class="jx-x" data-close aria-label="Close">✕</button><form id="tForm" novalidate autocomplete="off"><h2 id="tTitle">New test</h2>
+      <label><span>Name</span><input id="tName" maxlength="60" placeholder="e.g. NY open sweep"></label>
+      <div class="jx-g3"><label><span>Market</span><input id="tInst" list="dlInst" maxlength="24" placeholder="e.g. NQ"></label><label><span>Timeframe</span><select id="tTf"></select></label><label><span>Trades to log</span><input id="tGoal" inputmode="numeric"></label></div>
+      <label><span>FX Replay session link</span><input id="tLink" inputmode="url" placeholder="Copy it from your browser's address bar"><small>Gives you a button that jumps straight back into the session.</small></label>
+      <label><span>The rules</span><textarea id="tRules" rows="5" placeholder="Entry, stop, target. Write them before you start, and don't change them halfway."></textarea></label>
+      <p class="jx-msg dn" id="tMsg" role="alert"></p><p class="jx-btns"><button class="jx-btn go">Save test</button><button type="button" class="jx-link dn" id="tDel" hidden>Delete test</button></p></form></dialog>
+    <dialog class="jx-dlg" id="jxSet" aria-labelledby="sTitle"><button type="button" class="jx-x" data-close aria-label="Close">✕</button><form id="sForm" novalidate autocomplete="off"><h2 id="sTitle">Settings</h2>
+      <div class="jx-g2"><label><span>What is 1R worth? ($)</span><input id="sRisk" inputmode="decimal" placeholder="e.g. 200"><small>Lets you see everything in dollars.</small></label><label><span>Your chart's clock</span><select id="sZone"></select><small>The time zone your charts are set to.</small></label></div>
+      <label><span>Yes or no question to track</span><input id="sQ" maxlength="80"></label>
+      <div class="jx-g2"><label><span>Checklist, one per line</span><textarea id="sSteps" rows="6"></textarea></label><label><span>Markets, one per line</span><textarea id="sInst" rows="6"></textarea></label><label><span>Reasons, one per line</span><textarea id="sTags" rows="6"></textarea></label><label><span>Mistakes, one per line</span><textarea id="sMist" rows="6"></textarea></label></div>
+      <p class="jx-hint">Changing these won't touch trades you've already saved.</p><p class="jx-btns"><button class="jx-btn go">Save settings</button></p></form></dialog>
+    <div class="jx-toast" id="jxToast" role="status" hidden><span id="jxToastT"></span><button type="button" id="jxUndo">Undo</button></div>
+    <p class="jx-disc">Made by BX. A journal for learning and review, not financial advice. BXTrades isn't connected to FX Replay or TradingView.</p>
+  </main>

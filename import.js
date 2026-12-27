@@ -258,7 +258,7 @@
     dlg.querySelector("#im-b").innerHTML = (err ? '<p class="im-err" role="alert">' + err + "</p>" : "") + '<p>Export your trades from your platform and choose the file here. No typing them in one by one.</p>' +
       '<label class="im-drop"><b>Choose a file</b><span>or drop it here: CSV, Excel or a MetaTrader report</span><input type="file" id="im-f" accept=".csv,.txt,.tsv,.xlsx,.htm,.html,text/csv"></label>' +
       '<details class="im-help"><summary>Where do I find my file?</summary><ul><li><b>TopstepX:</b> open the Trades tab at the bottom, then Export.</li><li><b>Tradovate:</b> download the Performance report as CSV.</li><li><b>NinjaTrader:</b> Trade Performance, Trades, then right-click the list and export.</li>' +
-      '<li><b>MetaTrader 5:</b> History, right-click, Report, then Excel or HTML.</li><li><b>TradingView:</b> click your broker or Paper Trading name, Export data, then History. Strategy reports work too.</li></ul></details>' +
+      '<li><b>MetaTrader 5:</b> History, right-click, Report, then Excel or HTML.</li><li><b>TradingView:</b> click your broker or Paper Trading name, Export data, then History. Strategy reports work too.</li><li><b>FX Replay:</b> export your session\'s trades as a CSV if your plan includes exports, then pick Backtest on the next step.</li></ul></details>' +
       '<p class="im-s">The file is read on your device. It isn\'t uploaded anywhere.</p>';
   }
   async function take(file) {
@@ -346,5 +346,5 @@
   API.open = open; API.take = function (f) { if (!dlg) build(); if (!dlg.open) dlg.showModal(); return take(f); };
   function button(text) { var b = document.createElement("button"); b.type = "button"; b.className = "im-btn"; b.innerHTML = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M3.5 13v3.5h13V13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' + text; b.addEventListener("click", open); return b; }
   if (app === "tracker") document.querySelector(".add-trade").appendChild(button("Import trades from a file"));
-  else { document.querySelector("#add-trade .formfoot").after(button("Import trades from my broker")); document.querySelector("#trade-log .backup").prepend(button("Import from my broker")); }
+  else { document.getElementById("jxImport").replaceWith(button("Import trades from a file")); document.getElementById("jxImport2").replaceWith(button("Import from a file")); }
 })();
