@@ -101,267 +101,261 @@
   function press(box, v) { all("button[data-v]", box).forEach(function (b) { b.setAttribute("aria-pressed", String(Array.isArray(v) ? v.indexOf(b.dataset.v) > -1 : b.dataset.v === v)); }); }
   all("dialog.jx-dlg").forEach(function (d) { d.addEventListener("click", function (e) { if (e.target === d || e.target.closest("[data-close]")) d.close(); }); });
 
-  // ======================= LOG A TRADE =======================
-  var backTo = "", F = {}, pending = [], dropped = [], editId = null, fromWait = null, saving = false, before = null;
+  // ======================= LOG =======================
+  // One place for everything. Pick a strategy and a first day, and every day after it is listed.
+  // Tapping a result saves a trade and opens it right there: direction, description, pictures, link, and the rest under "More detail".
+  // There's one editor (#jxEd). It's moved to whichever trade is open, here or in the trade pop-up, and it saves by itself.
+  // Days with no trade are kept on the strategy (x.none), so it knows which days have been tested.
+  var curS = "", F = {}, pending = [], editId = null, dFrom = 0, dTo = 0, dAdd = "", dSetOpen = false;
   var CONDS = ["Trending", "Ranging", "Choppy", "News"], TFS = ["1m", "2m", "3m", "5m", "15m", "30m", "1h", "4h", "1D"], EMOS = ["Calm", "Confident", "Patient", "Rushed", "Anxious", "FOMO", "Revenge", "Bored"];
-  function blank() { return { test: "", dir: "Long", sess: "", autoSess: true, tf: "", cond: "", tags: [], mist: [], grade: "", emo: "", aligned: "", riskp: "", rr: null }; }
-  function btns(id, list, names) { $(id).innerHTML = list.map(function (x, i) { return '<button type="button" data-v="' + esc(x) + '" aria-pressed="false">' + esc(names ? names[i] : x) + "</button>"; }).join(""); }
+  var OPTS = [["-1", "−1R", "dn"], ["0", "0", ""], ["1", "+1R", "up"], ["2", "+2R", "up"], ["3", "+3R", "up"]];
+  function btns(id, list) { $(id).innerHTML = list.map(function (x) { return '<button type="button" data-v="' + esc(x) + '" aria-pressed="false">' + esc(x) + "</button>"; }).join(""); }
   btns("fTf", TFS); btns("fCond", CONDS); btns("fEmo", EMOS); btns("fSess", J.SESSIONS);
+  $("dSess").innerHTML = '<option value="">Not set</option>' + J.SESSIONS.map(function (v) { return "<option>" + v + "</option>"; }).join("");
+  function tradeBy(id) { return trades.filter(function (t) { return t.id === id; })[0]; }
+  function stratNow() { return tests.filter(function (y) { return y.id === curS; })[0]; }
+  function lists() {
+    var m = {}; cfg.instruments.forEach(function (x) { m[x] = 1; }); trades.forEach(function (t) { if (t.inst) m[t.inst] = 1; });
+    $("dlInst").innerHTML = Object.keys(m).map(function (x) { return '<option value="' + esc(x) + '">'; }).join("");
+  }
+  // "NQ and ES" or "NQ, ES" is two markets, so each trade gets to pick one
+  function marketsOf(x) { return x && x.inst ? x.inst.split(/\s*(?:,|&|\+|\band\b)\s*/i).map(function (q) { return q.trim(); }).filter(Boolean) : []; }
+  function rulesOf(x) { return x && x.rules ? String(x.rules).split("\n").map(function (l) { return l.trim().slice(0, 100); }).filter(Boolean).slice(0, 12) : []; }
+  function parseR(v) { v = String(v).trim().replace("−", "-").replace(",", ".").replace(/r$/i, "").replace(/^\+/, ""); return v === "" || !isFinite(+v) ? null : +v; }
+  function n(id) { var v = String($(id).value).trim().replace(",", "."); return v === "" || !isFinite(+v) ? null : +v; }
+  var ZONES = [["America/New_York", "New York time"], ["Europe/London", "UK time"], ["UTC", "UTC"]];
+  function zoneName(z) { var f = ZONES.filter(function (x) { return x[0] === z; })[0]; return f ? f[1] : z.split("/").pop().replace(/_/g, " ") + " time"; }
+  function zoneSel(id) { var l = ZONES.slice(); [J.here(), cfg.tz].forEach(function (z) { if (!l.some(function (x) { return x[0] === z; })) l.push([z, zoneName(z)]); }); $(id).innerHTML = l.map(function (x) { return '<option value="' + x[0] + '">' + esc(x[1]) + "</option>"; }).join(""); $(id).value = cfg.tz; }
+
+  // ---------- strategies ----------
+  var allStrat = false;
+  function testSelect() {   // most recently used first, the rest behind "All"
+    if (curS && !stratNow()) curS = "";
+    var seen = {}, i; for (i = trades.length - 1; i >= 0; i--) if (trades[i].test && !seen[trades[i].test]) seen[trades[i].test] = trades.length - i;
+    var l = tests.slice().sort(function (a, b) { return (seen[a.id] || 0) - (seen[b.id] || 0); }), max = 6, cut = !allStrat && l.length > max + 1, show = cut ? l.slice(0, max) : l;
+    if (cut && curS && show.indexOf(stratNow()) < 0) show.push(stratNow());
+    $("fStrat").innerHTML = show.map(function (x) { return '<button type="button" data-s="' + esc(x.id) + '" aria-pressed="' + (x.id === curS) + '">' + esc(x.name) + "</button>"; }).join("") + (cut ? '<button type="button" class="jx-add" data-allstrat>All ' + l.length + "</button>" : "") + (tests.length ? '<button type="button" class="jx-add" data-newstrat>+ New strategy</button>' : "");
+    if (!tests.length) $("fNewBox").hidden = false; stratLine();
+    $("eTest").innerHTML = '<option value="">No strategy</option>' + tests.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + "</option>"; }).join("");
+  }
+  function stratLine() {
+    var x = stratNow(), p = $("fStratLine"); p.hidden = !x; if (!x) return; var s = J.stats(trades.filter(function (t) { return t.test === x.id && t.mode !== "missed"; })), l = J.link(x.link);
+    p.innerHTML = "<span>" + (s.n ? many(s.n, "trade") + " so far, " + pc(s.wr) + " won" : "No trades yet") + "</span>" + (l ? '<a class="jx-link" id="fTestLink" href="' + esc(l) + '" target="_blank" rel="noopener noreferrer">' + (J.isFxr(l) ? "Open in FX Replay" : "Open session") + " ↗</a>" : "") + '<button type="button" class="jx-link" data-edittest="' + esc(x.id) + '">' + (x.rules || l ? "Edit strategy" : "Add rules or an FX Replay link") + "</button>";
+  }
+  function addStrat() {
+    var nm = $("fNew").value.trim(); if (!nm) { $("fNew").focus(); return; }
+    var x = tests.filter(function (y) { return y.name.toLowerCase() === nm.toLowerCase(); })[0]; if (!x) { x = { id: "s-" + encodeURIComponent(nm.toLowerCase()), name: nm, made: iso(new Date()) }; if (testOf(x.id)) x.id = newId(); tests.push(x); write(TKEY, tests); }
+    $("fNew").value = ""; pickStrat(x.id);
+  }
+  function pickStrat(id) { shut(); curS = id; $("fNewBox").hidden = tests.length > 0; write(LKEY, { test: id }); testSelect(); dayOpen(); live(); }
+  function useTest(id) { pickStrat(id); }
+  $("jxStratBox").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.s) { pickStrat(b.dataset.s); var k = all("#fStrat [data-s]").filter(function (x) { return x.dataset.s === b.dataset.s; })[0]; if (k) k.focus({ preventScroll: true }); }
+    else if (b.dataset.allstrat != null) { allStrat = true; testSelect(); } else if (b.dataset.newstrat != null) { $("fNewBox").hidden = false; $("fNew").focus(); } else if (b.id === "fNewGo") addStrat();
+  });
+  $("fNew").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); addStrat(); } });
+
+  // ---------- the list of days ----------
+  function onDay(x, d) { return trades.filter(function (t) { return t.test === x.id && t.date === d; }); }
+  function doneDays(x) { var o = {}; (x.none || []).forEach(function (d) { o[d] = 1; }); trades.forEach(function (t) { if (t.test === x.id) o[t.date] = 1; }); return o; }
+  function dayList(x) {   // the first day up to today (ten years at most), plus any other day that already has something on it
+    var o = doneDays(x), d = new Date(x.start + "T12:00:00"), end = iso(new Date()), k; for (var i = 0; i < 3660; i++) { k = iso(d); if (k > end) break; if (x.week === 7 || d.getDay() % 6 || k === x.start) o[k] = 1; d.setDate(d.getDate() + 1); } return Object.keys(o).sort();
+  }
+  function dayOpen() {
+    var x = stratNow(); dAdd = ""; dSetOpen = false; if (x) {
+      if (!x.start) { var first = trades.filter(function (t) { return t.test === x.id; }).map(function (t) { return t.date; }).sort()[0]; if (first) { x.start = first; write(TKEY, tests); } }
+      if (!x.inst && !x.start) x.inst = cfg.instruments[0] || "";
+      $("dStart").value = x.start || ""; $("dWeek").value = x.week === 7 ? "7" : "5"; $("dInst").value = x.inst || ""; $("dSess").value = x.sess || "";
+    }
+    dayWindow(); days();
+  }
+  // Opens around the day you logged last (x.at), or the latest one with something on it
+  function dayWindow() { var x = stratNow(), l, o, last = -1; if (!x || !x.start) return; l = dayList(x); o = doneDays(x); l.forEach(function (d, i) { if (o[d]) last = i; }); if (x.at && l.indexOf(x.at) > -1) last = l.indexOf(x.at); dFrom = last > 14 ? last - 4 : 0; dTo = last + 11; }
+  function ask(d) { return '<div class="jx-dc"><button type="button" class="no" data-none="' + d + '">No trade</button>' + OPTS.map(function (q) { return '<button type="button" class="' + q[2] + '" data-dr="' + q[0] + '" data-d="' + d + '">' + q[1] + "</button>"; }).join("") + '<input type="text" inputmode="text" data-di="' + d + '" placeholder="Other" aria-label="Other result in R for ' + nice(d) + '"></div>'; }
+  function rowOf(t) {   // a saved trade: closed it's one line, open it holds the editor
+    var on = t.id === editId, k = (t.imgs || []).length + (J.picture(t.link) ? 1 : 0);
+    return '<div class="jx-tr' + (on ? " on" : "") + '" data-tr="' + esc(t.id) + '"><div class="jx-trh"><button type="button" class="op" data-op="' + esc(t.id) + '" aria-expanded="' + on + '"><em class="' + cls(t.r) + '">' + R(t.r) + "</em><span>" + sumOf(t, k) + '</span></button><button type="button" class="jx-rm" data-rm="' + esc(t.id) + '" aria-label="Delete this trade">✕</button></div><div class="slot"></div></div>';
+  }
+  function sumOf(t, k) { return "<b>" + esc([t.mode === "missed" ? "Missed" : "", t.inst, (t.dir || "").toLowerCase()].filter(Boolean).join(" ")) + "</b>" + (t.notes ? "<i>" + esc(t.notes.slice(0, 120)) + "</i>" : "") + (k ? "<small>" + many(k, "picture") + "</small>" : ""); }
+  function days() {
+    var x = stratNow(), h = $("dList"), set = $("dSet"), act = document.activeElement, inEd = $("jxEd").contains(act), here = h.contains($("jxEd"));
+    $("dBox").hidden = !x; if (!x) { return; } if (here) $("edHome").appendChild($("jxEd"));
+    var ready = !!x.start; set.hidden = ready && !dSetOpen; $("dLine").hidden = !ready || dSetOpen; $("dDone").hidden = !ready;
+    $("dLine").innerHTML = ready ? "<span>" + esc([x.inst, x.sess, x.week === 7 ? "every day" : "Mon to Fri", "from " + nice(x.start)].filter(Boolean).join(", ")) + '</span><button type="button" class="jx-link" data-set>Change</button>' : "";
+    if (!ready) { h.innerHTML = ""; $("dNote").textContent = ""; return; }
+    var l = dayList(x), o = doneDays(x), k = l.filter(function (d) { return o[d]; }).length, tr = l.filter(function (d) { return onDay(x, d).some(function (t) { return t.mode !== "missed"; }); }).length;
+    if (!l.length) { $("dNote").textContent = "That date hasn't happened yet. Pick today or earlier."; h.innerHTML = ""; return; }
+    $("dNote").innerHTML = k ? "<b>" + many(k, "day") + " done.</b> You took a trade on " + tr + "." : "Tap what happened. It saves by itself, then you can add the details.";
+    var from = Math.min(dFrom, l.length - 1), to = Math.min(dTo, l.length);
+    h.innerHTML = (from > 0 ? '<button type="button" class="jx-link" data-early>Show the ' + many(from, "earlier day") + "</button>" : "") + '<ol class="jx-dl">' + l.slice(from, to).map(function (d) {
+      var ts = onDay(x, d), none = !ts.length && (x.none || []).indexOf(d) > -1;
+      return '<li id="day-' + d + '"' + (ts.length || none ? ' class="done"' : "") + '><b class="dt">' + J.dim("day")[2]({ date: d }).slice(0, 3) + " " + nice(d) + "</b>" + (none ? '<span class="dv"><em>No trade</em><button type="button" class="jx-link" data-unnone="' + d + '">Change</button></span>' : ts.length ? '<div class="dts">' + ts.map(rowOf).join("") + (dAdd === d ? ask(d) : '<button type="button" class="jx-link more" data-more-d="' + d + '">+ Another trade that day</button>') + "</div>" : ask(d)) + "</li>";
+    }).join("") + "</ol>" + (to < l.length ? '<button type="button" class="jx-btn" data-later>Show more days</button>' : '<p class="jx-hint">That\'s every day up to today.</p>');
+    if (editId && here) { var s = h.querySelector(".jx-tr.on .slot"); if (s) { s.appendChild($("jxEd")); if (inEd && act.isConnected) act.focus({ preventScroll: true }); } else editId = null; }
+  }
+  function count() { $("logCnt").textContent = trades.length ? "(" + trades.length + ")" : ""; stratLine(); live(); }
+  function calm() { return matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"; }
+  function low() { return innerHeight - (matchMedia("(max-width:899px)").matches ? 90 : 20); }
+  // Redraw without the day you just tapped jumping about, then bring all of it into view
+  function redraw(d, show) {
+    var a = $("day-" + d), was = a ? a.getBoundingClientRect().top : null; show(); var b = $("day-" + d); if (!b) return; if (was !== null) scrollBy({ top: b.getBoundingClientRect().top - was, behavior: "instant" });
+    var q = b.getBoundingClientRect(), over = q.bottom + 60 - low(), room = q.top - 90; if (over > 0 && room > 0) scrollBy({ top: Math.min(over, room), behavior: calm() });
+  }
+  function grow(d) { var l = dayList(stratNow()); dTo = Math.max(dTo, l.indexOf(d) + 11); }
+  function daySet(d, r) {
+    var x = stratNow(); if (!x) return; var m = marketsOf(x), last = trades.filter(function (t) { return t.test === x.id && m.indexOf(t.inst) > -1; }).pop(), old = trades.filter(function (t) { return t.test === x.id; }).pop();
+    if (x.none) x.none = x.none.filter(function (q) { return q !== d; });
+    var t = { id: newId(), date: d, tz: cfg.tz, sess: x.sess || "", inst: m.length > 1 ? (last ? last.inst : "") : x.inst || "", dir: "", mode: old && old.mode !== "missed" ? old.mode : "backtest", test: x.id, setup: x.name, tf: x.tf || "", r: r, tags: [], mist: [], aligned: "", grade: "", emo: "", riskp: "", exit: "", lesson: "", notes: "", fxr: "", link: "", steps: [], stepNames: [], q: cfg.question, imgs: [] };
+    redraw(d, function () { shut(true); trades.push(t); dAdd = ""; x.at = d; write(TKEY, tests); save(); grow(d); days(); open(t.id, $("dList").querySelector('[data-tr="' + t.id + '"] .slot')); }); count();
+  }
+  function dayNone(d) {
+    var x = stratNow(); shut(true); x.none = (x.none || []).filter(function (q) { return q !== d; }).concat(d); x.at = d; write(TKEY, tests); dAdd = ""; grow(d); redraw(d, days); count();
+    var l = dayList(x), o = doneDays(x), nx = l.slice(l.indexOf(d) + 1).filter(function (q) { return !o[q]; })[0], el = nx && $("day-" + nx), b = el && el.querySelector("button"); if (!b) return; b.focus({ preventScroll: true });
+    var q = el.getBoundingClientRect(); if (q.bottom > low()) scrollBy({ top: q.bottom - low() + q.height, behavior: calm() });
+  }
+  $("dBox").addEventListener("click", function (e) {
+    var b = e.target.closest("button"), x = stratNow(); if (!b || !x || $("jxEd").contains(b)) return; var v = b.dataset;
+    if (v.none) dayNone(v.none); else if (v.dr != null) daySet(v.d, +v.dr);
+    else if (v.unnone) { x.none = x.none.filter(function (q) { return q !== v.unnone; }); write(TKEY, tests); redraw(v.unnone, days); count(); }
+    else if (v.op) { var t = tradeBy(v.op), same = editId === v.op; redraw(t.date, function () { shut(true); days(); if (!same) open(v.op, $("dList").querySelector('[data-tr="' + v.op + '"] .slot')); }); var k = $("dList").querySelector('[data-op="' + v.op + '"]'); if (k) k.focus({ preventScroll: true }); }
+    else if (v.rm) remove([v.rm]); else if (v.moreD) { redraw(v.moreD, function () { shut(true); dAdd = v.moreD; days(); }); var c = $("day-" + v.moreD).querySelector(".jx-dc button"); if (c) c.focus({ preventScroll: true }); }
+    else if (v.early != null) { dFrom = Math.max(0, dFrom - 40); days(); } else if (v.later != null) { dTo += 20; days(); }
+    else if (v.set != null) { dSetOpen = true; days(); $("dStart").focus(); } else if (b.id === "dDone") { dSetOpen = false; days(); }
+    else if (b.id === "dToday") { x.start = $("dStart").value = iso(new Date()); setDays(x); }
+  });
+  function setDays(x) { write(TKEY, tests); dayWindow(); dSetOpen = false; days(); }
+  $("dBox").addEventListener("change", function (e) {
+    var x = stratNow(), t = e.target; if (!x || $("jxEd").contains(t)) return;
+    if (t.dataset.di) {
+      var r = parseR(t.value), dy = t.dataset.di, extra = dAdd === dy; if (r === null || Math.abs(r) > 1000) { if (t.value.trim()) toast("Type the result in R, like 1.5 or -0.5."); return; }
+      // wait a moment, so a tap on another day (which is what ended the typing) lands before the list redraws
+      setTimeout(function () { if (stratNow() === x && (extra || !doneDays(x)[dy])) daySet(dy, r); }, 220); return;
+    }
+    if (t.id === "dStart") { if (!t.value || t.value < "1970-01-01") return; x.start = t.value; var had = dSetOpen; write(TKEY, tests); dayWindow(); dSetOpen = had; days(); return; }
+    if (t.id === "dWeek") x.week = +t.value; if (t.id === "dInst") x.inst = t.value.trim(); if (t.id === "dSess") x.sess = t.value; write(TKEY, tests); if (x.start) { if (t.id === "dWeek") dayWindow(); days(); }
+  });
+  $("dBox").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT" && !$("jxEd").contains(e.target)) { e.preventDefault(); e.target.blur(); } });
+  $("jxForm").addEventListener("submit", function (e) { e.preventDefault(); });
+
+  // ---------- the editor ----------
+  function open(id, slot) {
+    var t = tradeBy(id); if (!t || !slot) return; editId = id; slot.appendChild($("jxEd")); var box = slot.closest(".jx-tr"); if (box) { box.classList.add("on"); box.querySelector(".op").setAttribute("aria-expanded", "true"); }
+    F = { dir: t.dir || "", sess: J.sessOf(t), tf: t.tf || "", cond: t.cond || "", tags: (t.tags || []).slice(), mist: (t.mist || []).slice(), grade: t.grade || "", emo: t.emo || "", aligned: t.aligned || "", riskp: t.riskp || "", rr: t.rr || null, two: !!(t.fxr && t.link) };
+    var m = { fR: "r", fEntry: "entry", fStop: "stop", fTarget: "target", fExitP: "exitp", fTime: "time", fMfe: "mfe", fMae: "mae", fDur: "dur", fLesson: "lesson", fNotes: "notes", fDate: "date", fInst: "inst", fMode: "mode", fExit: "exit", eTest: "test" };
+    Object.keys(m).forEach(function (k) { $(k).value = t[m[k]] == null ? "" : t[m[k]]; }); $("fFxr").value = t.fxr || t.link || ""; $("fLink").value = t.fxr && t.link ? t.link : ""; $("fUsd").value = ""; $("fOut").textContent = ""; $("eSaved").textContent = "";
+    if (t.tz && t.tz !== cfg.tz && t.time) { var c = J.clock(t.date, t.time, t.tz, cfg.tz); if (c) $("fTime").value = J.two(c.h) + ":" + J.two(c.m); }
+    showRules(t); $("fMore").open = false; $("fPrices").open = t.entry != null; paintEd();
+    pending = (t.imgs || []).map(function (i) { return { id: i, url: "" }; }); var mine = pending; thumbs(); mine.forEach(function (p) { IMG.url(p.id).then(function (u) { p.url = u || ""; if (pending === mine) thumbs(); }, function () {}); });
+  }
+  function shut(quiet) {   // close whatever is open, with everything typed so far saved
+    if (!editId) return; clearTimeout(keep.t); commit(); editId = null; pending = []; $("edHome").appendChild($("jxEd")); if (!quiet && tab === "log") days();
+  }
+  function showRules(t) {
+    var own = rulesOf(testOf(t.test)), nm = (t.steps || []).some(Boolean) && (t.stepNames || []).length ? t.stepNames : own.length ? own : cfg.steps, b = $("fRules"), top = own.length > 0;
+    $("fSteps").innerHTML = nm.length ? nm.map(function (s, i) { return '<label><input type="checkbox"' + ((t.steps || [])[i] ? " checked" : "") + "><span>" + esc(s) + "</span></label>"; }).join("") : '<p class="jx-hint">No checklist yet. Add your steps in Settings.</p>';
+    b.firstChild.firstChild.textContent = top ? "Which of your rules did it meet? " : "Checklist "; $(top ? "fRulesA" : "fRulesB").appendChild(b);
+  }
   function tagBtns(k) {
     var id = k === "tags" ? "fTags" : "fMist", list = cfg[k].concat(F[k].filter(function (x) { return cfg[k].indexOf(x) < 0; }));
     btns(id, list); $(id).insertAdjacentHTML("beforeend", '<button type="button" class="jx-add" data-new="' + k + '">+ Add your own</button>'); press($(id), F[k]);
   }
-  function lists() {
-    var m = {}; cfg.instruments.forEach(function (x) { m[x] = 1; }); trades.forEach(function (t) { if (t.inst) m[t.inst] = 1; });
-    var o = function (g) { return Object.keys(g).map(function (x) { return '<option value="' + esc(x) + '">'; }).join(""); }; $("dlInst").innerHTML = o(m);
+  function paintEd() {
+    var t = tradeBy(editId), mk = marketsOf(testOf(t.test)); press($("fDir"), F.dir); press($("fTf"), F.tf); press($("fCond"), F.cond); press($("fEmo"), F.emo); press($("fGrade"), F.grade || "x"); press($("fPlan"), F.aligned || "x"); press($("fRisk"), F.riskp || "x"); press($("fSess"), F.sess);
+    $("fMkBox").hidden = mk.length < 2; if (mk.length > 1) { btns("fMk", mk); press($("fMk"), $("fInst").value); }
+    tagBtns("tags"); tagBtns("mist"); showR(); links(); $("fQ").textContent = t.q || cfg.question; $("fSessNote").innerHTML = "Times are in " + esc(zoneName(cfg.tz)) + '. <button type="button" class="jx-link" data-settings>Change</button>'; usd();
   }
-  // Strategy buttons: the ones used most recently first, the rest behind "All"
-  var allStrat = false;
-  function testSelect() {
-    if (F.test && !tests.some(function (x) { return x.id === F.test; })) F.test = "";
-    var seen = {}, i; for (i = trades.length - 1; i >= 0; i--) if (trades[i].test && !seen[trades[i].test]) seen[trades[i].test] = trades.length - i;
-    var l = tests.slice().sort(function (a, b) { return (seen[a.id] || 0) - (seen[b.id] || 0); }), max = 6, cut = !allStrat && l.length > max + 1, show = cut ? l.slice(0, max) : l;
-    if (cut && F.test && !show.some(function (x) { return x.id === F.test; })) show.push(testOf(F.test));
-    $("fStrat").innerHTML = show.map(function (x) { return '<button type="button" data-s="' + esc(x.id) + '" aria-pressed="' + (x.id === F.test) + '">' + esc(x.name) + "</button>"; }).join("") + (cut ? '<button type="button" class="jx-add" data-allstrat>All ' + l.length + "</button>" : "") + (tests.length ? '<button type="button" class="jx-add" data-newstrat>+ New strategy</button>' : "");
-    if (!tests.length) $("fNewBox").hidden = false; stratLine();
-  }
-  function stratLine() {
-    var x = tests.filter(function (y) { return y.id === F.test; })[0], p = $("fStratLine"); p.hidden = !x; if (!x) return; var s = J.stats(trades.filter(function (t) { return t.test === x.id && t.mode !== "missed"; })), l = J.link(x.link);
-    p.innerHTML = "<span>" + (s.n ? many(s.n, "trade") + " so far, " + pc(s.wr) + " won" : "No trades yet") + "</span>" + (l ? '<a class="jx-link" id="fTestLink" href="' + esc(l) + '" target="_blank" rel="noopener noreferrer">' + (J.isFxr(l) ? "Open in FX Replay" : "Open session") + " ↗</a>" : "") + '<button type="button" class="jx-link" data-edittest="' + esc(x.id) + '">' + (x.rules || l ? "Edit" : "Add rules or an FX Replay link") + "</button>";
-  }
-  function addStrat() {
-    var nm = $("fNew").value.trim(); if (!nm) { $("fNew").focus(); return null; }
-    var x = tests.filter(function (y) { return y.name.toLowerCase() === nm.toLowerCase(); })[0]; if (!x) { x = { id: "s-" + encodeURIComponent(nm.toLowerCase()), name: nm, made: iso(new Date()) }; if (tests.some(function (y) { return y.id === x.id; })) x.id = newId(); tests.push(x); write(TKEY, tests); }
-    $("fNew").value = ""; $("fNewBox").hidden = true; pickStrat(x.id); return x;
-  }
-  function rulesOf(x) { return x && x.rules ? String(x.rules).split("\n").map(function (l) { return l.trim().slice(0, 100); }).filter(Boolean).slice(0, 12) : []; }
-  // The strategy's own rules sit under its name. Without any, the general checklist from Settings waits in More detail.
-  function showRules() { var l = rulesOf(testOf(F.test)), own = l.length > 0; checklist(own ? l : cfg.steps); placeRules(own); }
-  function placeRules(own) { var b = $("fRules"); b.hidden = false; b.firstChild.firstChild.textContent = own ? "Which of your rules did it meet? " : "Checklist "; if (own) $("fStratLine").after(b); else $("fRulesB").appendChild(b); }
-  function stepNames() { return all("#fSteps label span").map(function (x) { return x.textContent; }); }
-  function pickStrat(id) { F.test = id; var x = testOf(id); if (x && !editId) { if (x.inst) $("fInst").value = x.inst; if (x.tf) F.tf = x.tf; press($("fTf"), F.tf); } if (!editId) showRules(); testSelect(); fxrState(); live(); if (how === "days") dayOpen(); }
-  function checklist(names, on) {
-    $("fSteps").innerHTML = names.length ? names.map(function (s, i) { return '<label><input type="checkbox"' + (on && on[i] ? " checked" : "") + "><span>" + esc(s) + "</span></label>"; }).join("") : '<p class="jx-hint">No checklist yet. Add your steps in Settings.</p>';
-  }
-  function parseR(v) { v = String(v).trim().replace("−", "-").replace(",", ".").replace(/r$/i, "").replace(/^\+/, ""); return v === "" || !isFinite(+v) ? null : +v; }
-  function n(id) { var v = String($(id).value).trim().replace(",", "."); return v === "" || !isFinite(+v) ? null : +v; }
-  function showR() {
-    var v = parseR($("fR").value); all("#fChips button").forEach(function (b) { b.setAttribute("aria-pressed", String(v !== null && +b.dataset.r === v)); });
-    $("fSave").textContent = editId ? "Update trade" : v === null ? "Save trade" : "Save " + R(v) + " " + F.dir.toLowerCase();
-  }
+  function usd() { var t = tradeBy(editId); $("fUsdBox").hidden = /backtest|missed/.test($("fMode").value) || !t || !!t.sent; }
+  function showR() { var v = parseR($("fR").value); all("#fChips button").forEach(function (b) { b.setAttribute("aria-pressed", String(v !== null && +b.dataset.r === v)); }); }
   // Fill in R from the prices, if there are enough of them
   function fromPrices() {
-    var en = n("fEntry"), st = n("fStop"), tg = n("fTarget"), ex = n("fExitP"), out = $("fOut"), bits = []; F.rr = null; out.className = "jx-out";
+    var en = n("fEntry"), st = n("fStop"), tg = n("fTarget"), ex = n("fExitP"), out = $("fOut"), bits = [], dir = F.dir || (en !== null && st !== null ? (st < en ? "Long" : "Short") : ""); F.rr = null; out.className = "jx-out";
     if (en === null || st === null) { out.textContent = ""; return; }
-    if (J.risk(F.dir, en, st) === null) { out.className = "jx-out dn"; out.textContent = "For a " + F.dir.toLowerCase() + ", your stop should be " + (F.dir === "Long" ? "below" : "above") + " your entry."; return; }
-    if (tg !== null) { F.rr = J.rFrom(F.dir, en, st, tg); if (F.rr > 0) bits.push("Your target was " + R(F.rr, true) + "."); else { F.rr = null; bits.push("Your target is on the wrong side of your entry."); } }
-    if (ex !== null) { var r = J.rFrom(F.dir, en, st, ex); $("fR").value = r; bits.push("You made " + R(r) + ". It's filled in above."); showR(); }
+    if (!F.dir) { F.dir = dir; press($("fDir"), dir); }
+    if (J.risk(dir, en, st) === null) { out.className = "jx-out dn"; out.textContent = "For a " + dir.toLowerCase() + ", your stop should be " + (dir === "Long" ? "below" : "above") + " your entry."; return; }
+    if (tg !== null) { F.rr = J.rFrom(dir, en, st, tg); if (F.rr > 0) bits.push("Your target was " + R(F.rr, true) + "."); else { F.rr = null; bits.push("Your target is on the wrong side of your entry."); } }
+    if (ex !== null) { var r = J.rFrom(dir, en, st, ex); $("fR").value = r; bits.push("You made " + R(r) + "."); showR(); }
     out.textContent = bits.join(" ");
   }
-  function autoSess() {
-    if (F.autoSess) F.sess = J.sessionAt($("fDate").value, $("fTime").value, cfg.tz);
-    press($("fSess"), F.sess); $("fSessNote").innerHTML = "Times are in " + esc(zoneName(cfg.tz)) + '. <button type="button" class="jx-link" data-settings>Change</button>';
-  }
-  var ZONES = [["America/New_York", "New York time"], ["Europe/London", "UK time"], ["UTC", "UTC"]];
-  function zoneName(z) { var f = ZONES.filter(function (x) { return x[0] === z; })[0]; return f ? f[1] : z.split("/").pop().replace(/_/g, " ") + " time"; }
-  function zoneSel(id) { var l = ZONES.slice(); [J.here(), cfg.tz].forEach(function (z) { if (!l.some(function (x) { return x[0] === z; })) l.push([z, zoneName(z)]); }); $(id).innerHTML = l.map(function (x) { return '<option value="' + x[0] + '">' + esc(x[1]) + "</option>"; }).join(""); $(id).value = cfg.tz; }
   function linkNote(v) { v = v.trim(); return !v ? "" : !J.link(v) ? "That doesn't look like a link." : J.isFxr(v) ? "FX Replay link. You'll get a button that opens it." : J.picture(v) ? "Nice, that picture will show with your trade." : "Link saved with this trade."; }
-  function fxrState() {
-    var t = tests.filter(function (x) { return x.id === F.test; })[0], l = t && J.link(t.link), v = $("fFxr").value;
-    $("fFxrOk").textContent = linkNote(v) || (l ? "Leave it empty to use the one saved on " + t.name + "." : ""); $("fPicOk").textContent = linkNote($("fLink").value);
-    var two = !!$("fLink").value || fxrState.two; $("fLinkBox").hidden = !two; $("fLinkMore").hidden = two || !v.trim();
+  function links() { var v = $("fFxr").value; $("fFxrOk").textContent = linkNote(v); $("fPicOk").textContent = linkNote($("fLink").value); $("fLinkBox").hidden = !F.two; $("fLinkMore").hidden = F.two || !v.trim(); }
+
+  function commit() {   // copy the editor into the trade
+    var t = tradeBy(editId); if (!t) return; var r = parseR($("fR").value), st = testOf($("eTest").value), ls = [$("fFxr").value, $("fLink").value].map(J.link).filter(Boolean), fx = ls.filter(J.isFxr)[0] || (ls.length > 1 ? ls[1] : ""), ln = ls.filter(function (x) { return x !== fx; })[0] || "";
+    if (r !== null && Math.abs(r) <= 1000) t.r = r; var mfe = n("fMfe"), mae = n("fMae"), bx = all("#fSteps input").map(function (x) { return x.checked; });
+    var o = { time: $("fTime").value, tz: cfg.tz, sess: F.sess, inst: $("fInst").value.trim(), dir: F.dir, mode: $("fMode").value || "backtest", test: st ? st.id : "", setup: st ? st.name : "", tf: F.tf, entry: n("fEntry"), stop: n("fStop"), target: n("fTarget"), exitp: n("fExitP"), rr: F.rr, mfe: mfe === null ? null : Math.max(Math.abs(mfe), t.r, 0), mae: mae === null ? null : Math.abs(mae), dur: n("fDur"),
+      cond: F.cond, tags: F.tags.slice(), mist: F.mist.slice(), aligned: F.aligned, grade: F.grade, emo: F.emo, riskp: F.riskp, exit: $("fExit").value, lesson: $("fLesson").value.trim(), notes: $("fNotes").value.trim(), fxr: fx, link: ln, steps: bx.some(Boolean) ? bx : [], stepNames: all("#fSteps label span").map(function (x) { return x.textContent; }) };   // an untouched checklist is "skipped", not "missed"
+    if (/^\d{4}-\d\d-\d\d$/.test($("fDate").value)) t.date = $("fDate").value;
+    Object.keys(o).forEach(function (k) { if (o[k] === null) delete t[k]; else t[k] = o[k]; }); save();
+    var h = document.querySelector(".jx-tr.on .op"); if (h) { h.firstChild.className = cls(t.r); h.firstChild.textContent = R(t.r); h.lastChild.innerHTML = sumOf(t, (t.imgs || []).length + (J.picture(t.link) ? 1 : 0)); }
   }
-  $("fLinkMore").onclick = function () { fxrState.two = true; fxrState(); $("fLink").focus(); };
-  function counts() {
-    var k = [n("fMfe"), n("fMae"), n("fDur")].filter(function (x) { return x !== null; }).length + (F.cond ? 1 : 0) + (F.tf ? 1 : 0) + F.tags.length + (all("#fSteps input:checked").length ? 1 : 0) + F.mist.length + [F.grade, F.emo, F.aligned, F.riskp, $("fExit").value, $("fLesson").value.trim(), $("fNotes").value.trim()].filter(Boolean).length;
-    var m = $("fMode"); $("cMore").textContent = m.options[m.selectedIndex].text + (k ? ", " + k + " filled in" : "");
-  }
-  function paintForm() {
-    press($("fDir"), F.dir); press($("fTf"), F.tf); press($("fCond"), F.cond); press($("fEmo"), F.emo); press($("fGrade"), F.grade || "x"); press($("fPlan"), F.aligned || "x"); press($("fRisk"), F.riskp || "x");
-    tagBtns("tags"); tagBtns("mist"); testSelect(); showR(); autoSess(); fxrState(); counts(); $("fUsdBox").hidden = /backtest|missed/.test($("fMode").value) || !!editId; $("fQ").textContent = cfg.question;
-  }
-  var TEXT = ["fR", "fEntry", "fStop", "fTarget", "fExitP", "fTime", "fMfe", "fMae", "fDur", "fLesson", "fNotes", "fFxr", "fLink", "fUsd"];
-  function clearForm(keep) {
-    var old = F; F = blank(); if (keep) { F.dir = old.dir; F.tf = old.tf; F.test = old.test; if ($("fMode").value === "missed") $("fMode").value = "backtest"; } fxrState.two = false;
-    TEXT.forEach(function (x) { $(x).value = ""; }); $("fExit").value = ""; $("fOut").textContent = ""; editId = null; $("jxEditing").hidden = true;
-    pending.forEach(function (p) { if (!p.old) URL.revokeObjectURL(p.url); }); pending = []; dropped = []; thumbs(); showRules(); paintForm();
-  }
-  function sticky(l) {   // start from what was used last, so a run of trades is quick to log
-    $("fDate").value = l && l.mode !== "live" && l.mode !== "paper" && l.date || iso(new Date()); $("fMode").value = l && l.mode || "backtest"; $("fInst").value = l && l.inst || cfg.instruments[0] || "";
-    F.test = l && l.test && tests.some(function (x) { return x.id === l.test; }) ? l.test : ""; F.dir = l && l.dir === "Short" ? "Short" : "Long"; F.tf = l && l.tf || "";
-  }
-  $("jxForm").addEventListener("click", function (e) {
+  function keep(now) { clearTimeout(keep.t); keep.t = setTimeout(function () { if (!editId) return; commit(); $("eSaved").textContent = "Saved"; count(); }, now ? 0 : 350); }
+  addEventListener("pagehide", function () { if (editId) commit(); });
+  $("jxEd").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return; var box = b.parentNode, v = b.dataset.v;
-    if (b.dataset.s) { $("fNewBox").hidden = true; pickStrat(F.test === b.dataset.s ? "" : b.dataset.s); var again = all("#fStrat [data-s]").filter(function (x) { return x.dataset.s === b.dataset.s; })[0]; if (again) again.focus({ preventScroll: true }); return; }
-    if (b.dataset.allstrat != null) { allStrat = true; testSelect(); return; }
-    if (b.dataset.newstrat != null) { $("fNewBox").hidden = false; $("fNew").focus(); return; }
-    if (b.id === "fNewGo") { addStrat(); return; }
+    if (b.id === "eDone") { if ($("jxTrade").contains(b)) endEdit(); else { var d = tradeBy(editId).date; redraw(d, function () { shut(); }); } return; }
+    if (b.id === "fLinkMore") { F.two = true; links(); $("fLink").focus(); return; }
+    if (b.id === "fUsdGo") { sendUsd(); return; } if (b.id === "fTickAll") { var bx = all("#fSteps input"), on = bx.every(function (x) { return x.checked; }); bx.forEach(function (x) { x.checked = !on; }); keep(1); return; }
     if (b.dataset.new) {
       var k = b.dataset.new, inp = document.createElement("input"); inp.type = "text"; inp.maxLength = 30; inp.className = "jx-newtag"; inp.placeholder = "Type it, press Enter"; inp.setAttribute("aria-label", "New " + (k === "tags" ? "reason" : "mistake")); b.replaceWith(inp); inp.focus();
-      var done = false, add = function () { if (done) return; done = true; var x = inp.value.trim(); if (x) { if (cfg[k].indexOf(x) < 0) { cfg[k].push(x); saveCfg(); } if (F[k].indexOf(x) < 0) F[k].push(x); } tagBtns(k); counts(); };
+      var done = false, add = function () { if (done) return; done = true; var x = inp.value.trim(); if (x) { if (cfg[k].indexOf(x) < 0) { cfg[k].push(x); saveCfg(); } if (F[k].indexOf(x) < 0) F[k].push(x); } tagBtns(k); keep(1); };
       inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); add(); } }); inp.addEventListener("blur", add); return;
     }
-    if (b.dataset.r != null) { $("fR").value = b.dataset.r; showR(); return; }
-    if (v == null) return;
-    if (box.id === "fDir") { F.dir = v; press(box, v); showR(); fromPrices(); return; }
-    if (box.id === "fSess") { F.autoSess = false; F.sess = F.sess === v ? "" : v; if (!F.sess) F.autoSess = true; press(box, F.sess); return; }
-    if (box.id === "fTags" || box.id === "fMist") { var a = F[box.id === "fTags" ? "tags" : "mist"], i = a.indexOf(v); if (i < 0) a.push(v); else a.splice(i, 1); press(box, a); counts(); return; }
-    var f = { fTf: "tf", fCond: "cond", fEmo: "emo", fGrade: "grade", fPlan: "aligned", fRisk: "riskp" }[box.id]; if (!f) return;
-    F[f] = F[f] === v ? "" : v; press(box, F[f] || "x"); counts();
+    if (b.dataset.r != null) { $("fR").value = b.dataset.r; showR(); keep(1); return; } if (v == null) return;
+    if (box.id === "fMk") { $("fInst").value = v; press(box, v); keep(1); return; }
+    if (box.id === "fTags" || box.id === "fMist") { var a = F[box.id === "fTags" ? "tags" : "mist"], i = a.indexOf(v); if (i < 0) a.push(v); else a.splice(i, 1); press(box, a); keep(1); return; }
+    var f = { fDir: "dir", fSess: "sess", fTf: "tf", fCond: "cond", fEmo: "emo", fGrade: "grade", fPlan: "aligned", fRisk: "riskp" }[box.id]; if (!f) return;
+    F[f] = F[f] === v ? "" : v; press(box, F[f] || "x"); if (f === "dir") fromPrices(); keep(1);
   });
-  $("jxForm").addEventListener("input", function (e) {
-    var id = e.target.id; if (id === "fR") showR(); if (/^f(Entry|Stop|Target|ExitP)$/.test(id)) fromPrices(); if (id === "fDate" || id === "fTime") autoSess(); if (id === "fFxr" || id === "fLink") fxrState(); counts();
+  $("jxEd").addEventListener("input", function (e) {
+    var id = e.target.id; if (id === "fDate" || id === "eTest" || id === "fFile" || id === "fUsd" || e.target.className === "jx-newtag") return; $("eSaved").textContent = "";
+    if (id === "fR") showR(); if (/^f(Entry|Stop|Target|ExitP)$/.test(id)) fromPrices(); if (id === "fTime" && e.target.value) { F.sess = J.sessionAt($("fDate").value, e.target.value, cfg.tz); press($("fSess"), F.sess); } if (id === "fFxr" || id === "fLink") links(); if (id === "fMode") usd(); if (id === "fInst") press($("fMk"), e.target.value); keep();
   });
-  $("jxForm").addEventListener("change", function (e) {
-    var id = e.target.id; if (id === "fMode") $("fUsdBox").hidden = /backtest|missed/.test(e.target.value) || !!editId;
-counts();
+  $("jxEd").addEventListener("change", function (e) {   // a new date or strategy can move the trade somewhere else on the list
+    var id = e.target.id, t = tradeBy(editId); if (!t || (id !== "fDate" && id !== "eTest")) return; if (id === "fDate" && !e.target.value) { e.target.value = t.date; return; } commit(); if (id === "eTest") { showRules(t); paintEd(); }
+    if (tab === "log" && !$("jxTrade").open) { days(); if (!editId) toast("Moved to " + (t.test !== curS ? (t.setup || "no strategy") : nice(t.date)) + "."); } $("eSaved").textContent = "Saved"; count();
   });
-  $("jxForm").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.id === "fNew") { e.preventDefault(); addStrat(); return; } if (e.key === "Enter" && !e.defaultPrevented && (e.ctrlKey || e.metaKey || e.target.id === "fR")) { e.preventDefault(); submit(); } });
-  $("jxForm").addEventListener("submit", function (e) { e.preventDefault(); if (how === "one") submit(); });
-  $("fTickAll").onclick = function () { var b = all("#fSteps input"), on = b.every(function (x) { return x.checked; }); b.forEach(function (x) { x.checked = !on; }); counts(); };
+  $("jxEd").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT" && !e.defaultPrevented && e.target.type !== "checkbox") e.preventDefault(); });
+  function sendUsd() {   // paper and live results can go to the eval tracker as money
+    var v = n("fUsd"), t = tradeBy(editId); if (v === null || !t) { $("fUsd").focus(); return; } commit();
+    try { var K = "bxt-eval-tracker-v1", E = JSON.parse(localStorage.getItem(K) || "null"); if (!E || !E.account || !Array.isArray(E.trades)) E = { account: { start: 50000, target: 3000, maxLoss: 2000 }, rules: [], trades: [] };
+      E.trades.push({ id: t.id, date: t.date, market: t.inst, side: t.dir || "Long", result: v, note: (t.notes ? t.notes + " " : "") + "(from journal, " + R(t.r) + ")" }); localStorage.setItem(K, JSON.stringify(E)); t.sent = true; save(); usd(); toast("Added to your eval tracker."); } catch (e) {}
+  }
 
-  // pictures
+  // ---------- pictures: saved the moment they're added ----------
   var MAX = 6;
-  function thumbs() { $("fThumbs").innerHTML = pending.map(function (p, i) { return '<span class="jx-th"><button type="button" data-see="' + i + '" aria-label="Open screenshot ' + (i + 1) + '"><img src="' + p.url + '" alt=""></button><button type="button" class="x" data-x="' + i + '" aria-label="Remove screenshot ' + (i + 1) + '">×</button></span>'; }).join(""); }
+  function thumbs() { $("fThumbs").innerHTML = pending.map(function (p, i) { return '<span class="jx-th"><button type="button" data-see="' + i + '" aria-label="Open screenshot ' + (i + 1) + '">' + (p.url ? '<img src="' + p.url + '" alt="">' : "") + '</button><button type="button" class="x" data-x="' + i + '" aria-label="Remove screenshot ' + (i + 1) + '">×</button></span>'; }).join(""); }
   function addFiles(files) {
-    files = Array.prototype.filter.call(files || [], function (f) { return f && /^image\//.test(f.type); }); if (!files.length) return;
-    var room = MAX - pending.length; if (files.length > room) toast("You can add up to " + MAX + " screenshots to a trade.");
-    files.slice(0, Math.max(0, room)).forEach(function (f) { shrink(f).then(function (b) { if (pending.length < MAX) { pending.push({ id: newId(), blob: b, url: URL.createObjectURL(b) }); thumbs(); } }, function (e) { toast(e.message); }); });
+    var t = tradeBy(editId); files = Array.prototype.filter.call(files || [], function (f) { return f && /^image\//.test(f.type); }); if (!files.length || !t) return; if (!t.imgs) t.imgs = [];
+    var room = MAX - t.imgs.length; if (files.length > room) toast("You can add up to " + MAX + " screenshots to a trade.");
+    files.slice(0, Math.max(0, room)).forEach(function (f) {
+      shrink(f).then(function (b) { var id = newId(); return IMG.put(id, b).then(function () { if (!tradeBy(t.id) || t.imgs.length >= MAX) return IMG.del(id); t.imgs.push(id); save(); return IMG.url(id).then(function (u) { if (editId === t.id) { pending.push({ id: id, url: u }); thumbs(); keep(1); } }); }, function () { toast("This browser wouldn't store that screenshot. Try a TradingView link instead."); }); }, function (e) { toast(e.message); });
+    });
   }
   $("fPick").onclick = function () { $("fFile").click(); }; $("fFile").onchange = function () { addFiles(this.files); this.value = ""; };
   ["dragenter", "dragover", "dragleave", "drop"].forEach(function (v) { $("fDrop").addEventListener(v, function (e) { e.preventDefault(); $("fDrop").classList.toggle("over", v === "dragenter" || v === "dragover"); if (v === "drop") addFiles(e.dataTransfer && e.dataTransfer.files); }); });
   document.addEventListener("paste", function (e) {
-    if (tab !== "log" || document.querySelector("dialog[open]")) return; var f = Array.prototype.map.call(e.clipboardData && e.clipboardData.items || [], function (x) { return x.kind === "file" ? x.getAsFile() : null; }).filter(function (x) { return x && /^image\//.test(x.type); });
-    if (f.length) { e.preventDefault(); addFiles(f); }
+    var f = Array.prototype.map.call(e.clipboardData && e.clipboardData.items || [], function (x) { return x.kind === "file" ? x.getAsFile() : null; }).filter(function (x) { return x && /^image\//.test(x.type); }); if (!f.length) return;
+    if (editId) { e.preventDefault(); addFiles(f); } else if (tab === "log" && !document.querySelector("dialog[open]")) toast("Tap a trade first, then paste its screenshot.");
   });
   $("fThumbs").onclick = function (e) {
-    var b = e.target.closest("button"); if (!b) return; if (b.dataset.see != null) { zoom(pending.map(function (p) { return p.url; }), +b.dataset.see); return; }
-    var p = pending.splice(+b.dataset.x, 1)[0]; if (p.old) dropped.push(p.id); else URL.revokeObjectURL(p.url); thumbs();
+    var b = e.target.closest("button"), t = tradeBy(editId); if (!b || !t) return; if (b.dataset.see != null) { var l = pending.filter(function (p) { return p.url; }); if (l.length) zoom(l.map(function (p) { return p.url; }), Math.max(0, l.indexOf(pending[+b.dataset.see]))); return; }
+    var p = pending.splice(+b.dataset.x, 1)[0]; t.imgs = t.imgs.filter(function (i) { return i !== p.id; }); IMG.del(p.id).catch(function () {}); thumbs(); keep(1);
   };
-
-  function submit() {
-    if (saving) return; var r = parseR($("fR").value), msg = $("fMsg"); msg.className = "jx-msg dn";
-    if (r === null) { msg.textContent = "Tap a result, or type it in R."; $("fR").focus(); return; }
-    if (Math.abs(r) > 1000) { msg.textContent = "That result looks too big. It should be in R, not money."; $("fR").focus(); return; }
-    if ($("fNew").value.trim() && !$("fNewBox").hidden) addStrat();   // typed a name but never pressed Add
-    var st = testOf(F.test), ls = [$("fFxr").value, $("fLink").value].map(J.link).filter(Boolean), fx = ls.filter(J.isFxr)[0] || (ls.length > 1 ? ls[1] : ""), ln = ls.filter(function (x) { return x !== fx; })[0] || "";
-    var mfe = n("fMfe"), mae = n("fMae"), steps = all("#fSteps input").map(function (x) { return x.checked; }), names = stepNames();
-    var t = { date: $("fDate").value || iso(new Date()), time: $("fTime").value, tz: cfg.tz, sess: F.sess, inst: $("fInst").value.trim(), dir: F.dir, mode: $("fMode").value, test: F.test, tf: F.tf, setup: st ? st.name : "", r: r,
-      entry: n("fEntry"), stop: n("fStop"), target: n("fTarget"), exitp: n("fExitP"), rr: F.rr, mfe: mfe === null ? null : Math.max(Math.abs(mfe), r, 0), mae: mae === null ? null : Math.abs(mae), dur: n("fDur"), cond: F.cond, tags: F.tags.slice(), mist: F.mist.slice(),
-      aligned: F.aligned, grade: F.grade, emo: F.emo, riskp: F.riskp, exit: $("fExit").value, lesson: $("fLesson").value.trim(), notes: $("fNotes").value.trim(), fxr: fx, link: ln, steps: steps.some(Boolean) ? steps : [] };   // an untouched checklist is "skipped", not "missed"
-    Object.keys(t).forEach(function (k) { if (t[k] === null) delete t[k]; });
-    if (!editId) write(LKEY, { dir: t.dir, inst: t.inst, mode: t.mode === "missed" ? "backtest" : t.mode, setup: t.setup, test: t.test, tf: t.tf, date: t.date });
-    saving = true; $("fSave").disabled = true; var fresh = pending.filter(function (p) { return !p.old; }), gone = dropped.slice(), bad = false;
-    t.imgs = pending.map(function (p) { return p.id; });
-    Promise.all(fresh.map(function (p) { return IMG.put(p.id, p.blob); })).then(function () { return IMG.del(gone); }).catch(function () { bad = true; t.imgs = pending.filter(function (p) { return p.old; }).map(function (p) { return p.id; }); }).then(function () {
-      saving = false; $("fSave").disabled = false; var ed = editId, more = "";
-      if (ed) {
-        trades = trades.map(function (x) { if (x.id !== ed) return x; var y = {}; Object.keys(x).forEach(function (k) { y[k] = x[k]; }); ["entry", "stop", "target", "exitp", "rr", "mfe", "mae", "dur"].forEach(function (k) { delete y[k]; }); y.stepNames = names; Object.keys(t).forEach(function (k) { y[k] = t[k]; }); return y; });
-      } else {
-        t.id = newId(); t.q = cfg.question; t.stepNames = names; trades.push(t);
-        if (fromWait) { var w = fromWait; fromWait = null; setWaiting(waiting().filter(function (x) { return x.id !== w; })); }
-        var usd = n("fUsd"); if (usd !== null && !/backtest|missed/.test(t.mode)) try {
-          var K = "bxt-eval-tracker-v1", E = JSON.parse(localStorage.getItem(K) || "null"); if (!E || !E.account || !Array.isArray(E.trades)) E = { account: { start: 50000, target: 3000, maxLoss: 2000 }, rules: [], trades: [] };
-          E.trades.push({ id: t.id, date: t.date, market: t.inst, side: t.dir, result: usd, note: (t.notes ? t.notes + " " : "") + "(from journal, " + R(t.r) + ")" }); localStorage.setItem(K, JSON.stringify(E)); more = " It's in your eval tracker too.";
-        } catch (e) {}
-      }
-      save(); clearForm(true); if (ed && before) { sticky(before); before = null; showRules(); paintForm(); } lists(); render();
-      msg.className = "jx-msg " + (bad ? "dn" : "up"); msg.innerHTML = bad ? "Trade saved, but this browser wouldn't store the screenshots." : (ed ? "Trade updated." : "Saved. That's trade " + trades.length + "." + more) + ' <a href="#stats" data-tab="stats">See your dashboard</a>';
-      clearTimeout(submit.t); submit.t = setTimeout(function () { msg.textContent = ""; }, 7000);
-      if (ed && backTo) { backTo = ""; F.test = t.test; paintForm(); setHow("days"); } else if (ed) showTab("trades"); else if (matchMedia("(max-width:899px)").matches) $("p-log").scrollIntoView({ block: "start", behavior: "smooth" });
-    });
-  }
-  function edit(id) {
-    var t = trades.filter(function (x) { return x.id === id; })[0]; if (!t) return; before = before || read(LKEY, null) || {}; backTo = tab === "log" && how === "days" ? "days" : ""; setHow("one"); clearForm(); editId = id; $("jxEditing").hidden = false;
-    var s = J.sessOf(t); F = { test: t.test || "", dir: t.dir === "Short" ? "Short" : t.dir === "Long" ? "Long" : "", sess: s, autoSess: !t.sess, tf: t.tf || "", cond: t.cond || "", tags: (t.tags || []).slice(), mist: (t.mist || []).slice(), grade: t.grade || "", emo: t.emo || "", aligned: t.aligned || "", riskp: t.riskp || "", rr: t.rr || null };
-    if (t.time) { F.autoSess = false; F.sess = s; }
-    var m = { fR: "r", fEntry: "entry", fStop: "stop", fTarget: "target", fExitP: "exitp", fTime: "time", fMfe: "mfe", fMae: "mae", fDur: "dur", fLesson: "lesson", fNotes: "notes", fDate: "date", fInst: "inst", fMode: "mode", fExit: "exit" };
-    Object.keys(m).forEach(function (k) { $(k).value = t[m[k]] == null ? "" : t[m[k]]; }); $("fFxr").value = t.fxr || t.link || ""; $("fLink").value = t.fxr && t.link ? t.link : "";
-    if (t.tz && t.tz !== cfg.tz && t.time) { var c = J.clock(t.date, t.time, t.tz, cfg.tz); if (c) $("fTime").value = J.two(c.h) + ":" + J.two(c.m); }
-    var own = rulesOf(testOf(t.test)), nm = t.stepNames && t.stepNames.length ? t.stepNames : own.length ? own : cfg.steps; checklist(nm, t.steps || []); placeRules(own.length > 0 && nm[0] === own[0]); paintForm(); $("fQ").textContent = t.q || cfg.question; $("fMore").open = /filled/.test($("cMore").textContent);
-    (t.imgs || []).forEach(function (i) { var s = { id: i, url: "", old: true }; pending.push(s); IMG.url(i).then(function (u) { if (u) s.url = u; else pending = pending.filter(function (x) { return x !== s; }); thumbs(); }, function () {}); });
-    showTab("log");
-  }
-  $("jxCancel").onclick = function () { clearForm(); if (before) { sticky(before); before = null; } showRules(); paintForm(); if (backTo) { backTo = ""; setHow("days"); } else showTab("trades"); };
-
-  // ======================= DAY BY DAY =======================
-  // Pick a start date and every day after it is listed, ready for one tap: no trade, or the result.
-  // Days with no trade are kept on the strategy (x.none), so it knows which days have been tested.
-  var how = "one", dFrom = 0, dTo = 0, dAdd = "";
-  function dayNow() { return tests.filter(function (y) { return y.id === F.test; })[0]; }
-  function dayList(x) {   // every date from the start up to today, at most ten years
-    var o = [], d = new Date(x.start + "T12:00:00"), end = iso(new Date()), k; for (var i = 0; i < 3660; i++) { k = iso(d); if (k > end) break; if (x.week === 7 || d.getDay() % 6) o.push(k); d.setDate(d.getDate() + 1); } return o;
-  }
-  function onDay(x, d) { return trades.filter(function (t) { return t.test === x.id && t.date === d && t.mode !== "missed"; }); }
-  function doneDays(x) { var o = {}; (x.none || []).forEach(function (d) { o[d] = 1; }); trades.forEach(function (t) { if (t.test === x.id && t.mode !== "missed") o[t.date] = 1; }); return o; }
-  function dayOpen() {   // fill the boxes in and start the list where they left off
-    var x = dayNow(); dAdd = ""; $("dSess").innerHTML = '<option value="">Not set</option>' + J.SESSIONS.map(function (v) { return "<option>" + v + "</option>"; }).join("");
-    if (x) { $("dStart").value = x.start || ""; $("dWeek").value = x.week === 7 ? "7" : "5"; $("dInst").value = x.inst || $("fInst").value; $("dSess").value = x.sess || ""; }
-    dayWindow(); days();
-  }
-  function dayWindow() { var x = dayNow(), l, o, last = -1; if (!x || !x.start) return; l = dayList(x); o = doneDays(x); l.forEach(function (d, i) { if (o[d]) last = i; }); dFrom = last > 14 ? last - 4 : 0; dTo = last + 11; }
-  function days() {
-    if (how !== "days") return; var x = dayNow(), h = $("dList"), nt = $("dNote"); $("dBox").classList.toggle("off", !x); nt.textContent = "";
-    if (!x) { nt.textContent = tests.length ? "Pick a strategy above first." : "Name your strategy above first."; h.innerHTML = ""; return; }
-    if (!x.start) { nt.textContent = "Put in the first day you're testing and I'll list the rest."; h.innerHTML = ""; return; }
-    var l = dayList(x), o = doneDays(x), n = l.filter(function (d) { return o[d]; }).length, tr = l.filter(function (d) { return onDay(x, d).length; }).length;
-    if (!l.length) { nt.textContent = x.start > iso(new Date()) ? "That date hasn't happened yet." : "No days to list from there yet."; h.innerHTML = ""; return; }
-    nt.innerHTML = n ? "<b>" + many(n, "day") + " done.</b> You took a trade on " + tr + " of them." : "Tap what happened on each day. It saves as you go.";
-    var opts = [["-1", "−1R", "dn"], ["0", "0", ""], ["1", "+1R", "up"], ["2", "+2R", "up"], ["3", "+3R", "up"]];
-    function ask(d) { return '<div class="jx-dc"><button type="button" class="no" data-none="' + d + '">No trade</button>' + opts.map(function (q) { return '<button type="button" class="' + q[2] + '" data-dr="' + q[0] + '" data-d="' + d + '">' + q[1] + "</button>"; }).join("") + '<input type="text" inputmode="text" data-di="' + d + '" placeholder="Other" aria-label="Other result in R for ' + nice(d) + '"></div>'; }
-    var from = Math.min(dFrom, l.length - 1), to = Math.min(dTo, l.length);
-    h.innerHTML = (from > 0 ? '<button type="button" class="jx-link" data-early>Show the ' + many(from, "earlier day") + "</button>" : "") + '<ol class="jx-dl">' + l.slice(from, to).map(function (d) {
-      var ts = onDay(x, d), none = !ts.length && (x.none || []).indexOf(d) > -1, nm = J.dim("day")[2]({ date: d }).slice(0, 3) + " " + nice(d);
-      return '<li id="day-' + d + '"' + (ts.length || none ? ' class="done"' : "") + '><b class="dt">' + nm + "</b>" + (none ? '<span class="dv"><em>No trade</em><button type="button" class="jx-link" data-unnone="' + d + '">Change</button></span>' : ts.length ? '<div class="dts">' + ts.map(function (t) {
-        return '<div class="dv"><em class="' + cls(t.r) + '">' + R(t.r) + '</em><span class="ls2" role="group" aria-label="Direction">' + ["Long", "Short"].map(function (v) { return '<button type="button" data-dd="' + v + '" data-id="' + esc(t.id) + '" aria-pressed="' + (t.dir === v) + '">' + v + "</button>"; }).join("") + '</span><button type="button" class="jx-link" data-det="' + esc(t.id) + '">Details</button><button type="button" class="jx-rm" data-rm="' + esc(t.id) + '" aria-label="Remove this result">✕</button></div>';
-      }).join("") + (dAdd === d ? ask(d) : '<button type="button" class="jx-link" data-more-d="' + d + '">+ Another trade</button>') + "</div>" : ask(d)) + "</li>";
-    }).join("") + "</ol>" + (to < l.length ? '<button type="button" class="jx-btn" data-later>Show more days</button>' : '<p class="jx-hint">That\'s every day up to today.</p>');
-  }
-  function daySet(d, r) {
-    var x = dayNow(); if (!x) return; if (x.none) x.none = x.none.filter(function (q) { return q !== d; });
-    trades.push({ id: newId(), date: d, tz: cfg.tz, sess: $("dSess").value, inst: $("dInst").value.trim(), dir: "", mode: "backtest", test: x.id, setup: x.name, tf: x.tf || "", r: r, tags: [], mist: [], aligned: "", grade: "", emo: "", riskp: "", exit: "", lesson: "", notes: "", fxr: "", link: "", steps: [], stepNames: [], q: cfg.question, imgs: [] });
-    dAdd = ""; write(TKEY, tests); save(); dayDone(d);
-  }
-  function dayDone(d) {   // keep about two weeks of empty days in view, then move on to the next one
-    var x = dayNow(), l = dayList(x), i = l.indexOf(d); dTo = Math.max(dTo, i + 11); days(); stratLine(); live(); $("logCnt").textContent = trades.length ? "(" + trades.length + ")" : "";
-    var o = doneDays(x), nx = l.slice(i + 1).filter(function (q) { return !o[q]; })[0], el = nx && $("day-" + nx), b = el && el.querySelector("button"); if (!b) return; b.focus({ preventScroll: true });
-    var box = el.getBoundingClientRect(), low = innerHeight - (matchMedia("(max-width:899px)").matches ? 90 : 20); if (box.bottom > low) scrollBy({ top: box.bottom - low + box.height, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
-  }
-  $("dBox").addEventListener("click", function (e) {
-    var b = e.target.closest("button"), x = dayNow(); if (!b || !x) return; var v = b.dataset; e.stopPropagation();
-    if (v.none) { x.none = (x.none || []).filter(function (q) { return q !== v.none; }).concat(v.none); write(TKEY, tests); dAdd = ""; dayDone(v.none); }
-    else if (v.dr != null) daySet(v.d, +v.dr);
-    else if (v.unnone) { x.none = x.none.filter(function (q) { return q !== v.unnone; }); write(TKEY, tests); days(); stratLine(); }
-    else if (v.dd) { trades.forEach(function (t) { if (t.id === v.id) t.dir = t.dir === v.dd ? "" : v.dd; }); save(); days(); var k = all("#dList [data-id]").filter(function (q) { return q.dataset.id === v.id && q.dataset.dd === v.dd; })[0]; if (k) k.focus({ preventScroll: true }); }
-    else if (v.det) edit(v.det); else if (v.rm) remove([v.rm]); else if (v.moreD) { dAdd = v.moreD; days(); }
-    else if (v.early != null) { dFrom = Math.max(0, dFrom - 40); days(); } else if (v.later != null) { dTo += 20; days(); }
-  });
-  $("dBox").addEventListener("change", function (e) {
-    var x = dayNow(), t = e.target; if (!x) return; e.stopPropagation();
-    if (t.dataset.di) { var r = parseR(t.value); if (r === null || Math.abs(r) > 1000) { if (t.value.trim()) toast("Type the result in R, like 1.5 or -0.5."); return; } var dy = t.dataset.di, extra = dAdd === dy;
-      // wait a moment, so a tap on another day (which is what ended the typing) lands before the list redraws
-      setTimeout(function () { if (dayNow() === x && (extra || !doneDays(x)[dy])) daySet(dy, r); }, 220); return; }
-    if (t.id === "dStart") { if (t.value && (t.value < "1970-01-01" || !/^\d{4}-/.test(t.value))) return; x.start = t.value; } if (t.id === "dWeek") x.week = +t.value; if (t.id === "dInst") x.inst = t.value.trim(); if (t.id === "dSess") x.sess = t.value;
-    write(TKEY, tests); if (t.id === "dStart" || t.id === "dWeek") { dayWindow(); days(); }
-  });
-  $("dBox").addEventListener("input", function (e) { e.stopPropagation(); });
-  $("dBox").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); e.stopPropagation(); e.target.blur(); } });
-  function setHow(v) { how = v; $("jxForm").classList.toggle("days", v === "days"); all("#fHow button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.how === v)); }); $("hStrat").textContent = v === "days" ? "Which strategy are you testing?" : "Which strategy was it?"; if (v === "days") dayOpen(); }
-  $("fHow").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; e.stopPropagation(); if (editId) { clearForm(); if (before) { sticky(before); before = null; } showRules(); paintForm(); } setHow(b.dataset.how); };
 
   // Trades sized on the risk calculator, waiting for a result
   function waiting() { var w = read(WKEY, []); return Array.isArray(w) ? w : []; }
   function setWaiting(w) { write(WKEY, w); showWaiting(); }
   function showWaiting() {
     var w = waiting(); $("jxWait").hidden = !w.length;
-    $("jxWait").innerHTML = w.length ? "<h3>Waiting for a result</h3>" + w.map(function (t) { return '<div><span><b>' + esc(t.inst) + " " + esc(t.dir) + "</b><small>In at " + esc(t.entry) + ", stop " + esc(t.stop) + (t.size ? " · " + esc(t.size) : "") + '</small></span><button type="button" class="jx-btn" data-fin="' + esc(t.id) + '">Add result</button><button type="button" class="jx-link" data-drop="' + esc(t.id) + '">Remove</button></div>'; }).join("") : "";
+    $("jxWait").innerHTML = w.length ? "<h3>Waiting for a result</h3>" + w.map(function (t) { return '<div><span><b>' + esc(t.inst) + " " + esc(t.dir) + "</b><small>In at " + esc(t.entry) + ", stop " + esc(t.stop) + (t.size ? " · " + esc(t.size) : "") + '</small></span><button type="button" class="jx-link" data-drop="' + esc(t.id) + '">Remove</button><div class="jx-dc five">' + OPTS.map(function (q) { return '<button type="button" class="' + q[2] + '" data-wr="' + q[0] + '" data-w="' + esc(t.id) + '">' + q[1] + "</button>"; }).join("") + "</div></div>"; }).join("") : "";
   }
   $("jxWait").onclick = function (e) {
-    var b = e.target.closest("button"); if (!b) return; if (b.dataset.drop) { setWaiting(waiting().filter(function (t) { return t.id !== b.dataset.drop; })); return; }
-    var t = waiting().filter(function (x) { return x.id === b.dataset.fin; })[0]; if (!t) return; clearForm(true); fromWait = t.id; F.dir = t.dir === "Short" ? "Short" : "Long"; $("fInst").value = t.inst; $("fDate").value = t.date || iso(new Date()); if ($("fMode").value === "backtest") $("fMode").value = "paper";
-    $("fEntry").value = t.entry; $("fStop").value = t.stop; if (t.size) $("fNotes").value = "Size: " + t.size; $("fPrices").open = true; paintForm(); $("fExitP").focus();
+    var b = e.target.closest("button"); if (!b) return; var id = b.dataset.drop || b.dataset.w, w = waiting().filter(function (x) { return x.id === id; })[0]; setWaiting(waiting().filter(function (t) { return t.id !== id; })); if (b.dataset.drop || !w) return;
+    var x = stratNow(), t = { id: newId(), date: /^\d{4}-\d\d-\d\d$/.test(w.date) ? w.date : iso(new Date()), tz: cfg.tz, sess: "", inst: w.inst || "", dir: w.dir === "Short" ? "Short" : "Long", mode: "paper", test: x ? x.id : "", setup: x ? x.name : "", tf: "", r: +b.dataset.wr, tags: [], mist: [], steps: [], stepNames: [], q: cfg.question, imgs: [], notes: w.size ? "Size: " + w.size : "" };
+    ["entry", "stop"].forEach(function (k) { if (isFinite(parseFloat(w[k]))) t[k] = parseFloat(w[k]); }); shut(); trades.push(t); save(); render(); openTrade(t.id, [t]); startEdit(t.id);
   };
-  function live() { if (window.BXLive) { var id = F.test, l = J.order(trades.filter(function (t) { return t.mode !== "missed" && (!id || t.test === id); })); BXLive(l); var x = testOf(id), h = $("jrLive").querySelector("h2"); if (x && l.length) h.textContent = x.name; } }
+  function live() { if (window.BXLive) { var l = J.order(trades.filter(function (t) { return t.mode !== "missed" && (!curS || t.test === curS); })); BXLive(l); var x = stratNow(), h = $("jrLive").querySelector("h2"); if (x && l.length) h.textContent = x.name; } }
 
   // ======================= FILTERS =======================
   var flt = { test: "", mode: "", inst: "", sess: "", dir: "", from: "", to: "" }, drill = null, find = "", sort = "new", view = "list";
@@ -513,7 +507,7 @@ counts();
   });
   $("jxPart").onclick = function (e) { var b = e.target.closest("button"); if (b) { part = b.dataset.v; dash(); } };
   $("jxDash").addEventListener("input", function (e) { if (e.target.id !== "jxPct") return; var p = parseFloat(e.target.value.replace(",", ".")); if (!(p > 0)) return; simPct = p; $("jxPctA").textContent = (futureView.f.dd * p).toFixed(1) + "%"; $("jxPctB").textContent = (futureView.f.dd95 * p).toFixed(1) + "%"; });
-  function empty(h, p) { return '<div class="jx-empty"><h2>' + h + "</h2><p>" + p + '</p><p><button type="button" class="jx-btn go" data-tab="log">Log a trade</button> <button type="button" class="jx-btn" data-demo>See it with example trades</button></p></div>'; }
+  function empty(h, p) { return '<div class="jx-empty"><h2>' + h + "</h2><p>" + p + '</p><p><button type="button" class="jx-btn go" data-tab="log">Go to the Log</button> <button type="button" class="jx-btn" data-demo>See it with example trades</button></p></div>'; }
 
   // ======================= TRADES =======================
   var chosen = {}, shown = 60;
@@ -524,11 +518,11 @@ counts();
   function log() {
     var l = rows(), h = $("jxList"), took = real(l), s = J.stats(took), miss = l.length - took.length; all("#jxView button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === view)); }); $("jxTools").hidden = !T().length;
     $("jxCount").textContent = l.length ? many(took.length, "trade") + ", " + pc(s.wr) + " won, " + val(s.total) + (miss ? ", plus " + miss + " missed" : "") : "";
-    if (!T().length) { h.innerHTML = empty("Every trade you log lands here", "Search them, flick through the screenshots, or look at them on a calendar."); sel(); return; }
+    if (!T().length) { h.innerHTML = empty("Nothing to look back on yet", "Trades you add in the Log tab show up here, so you can search them, flick through your screenshots and see them on a calendar."); sel(); return; }
     if (!l.length) { h.innerHTML = '<div class="jx-empty"><h2>No trades match</h2><p>Try a different search, or clear your filters.</p></div>'; sel(); return; }
     if (view === "cal" && took.length) { h.innerHTML = calendar(J.order(took)); sel(); return; }
     if (view === "pics") {
-      var p = l.filter(hasPic); h.innerHTML = p.length ? '<div class="jx-gal">' + p.slice(0, shown).map(function (t) { return '<button type="button" data-open="' + esc(t.id) + '"><span class="j-im"><img data-pic="' + esc(t.id) + '" alt="" loading="lazy"></span><b class="' + cls(t.r) + '">' + val(t.r) + "</b><span>" + esc(t.inst) + " " + (t.dir || "").toLowerCase() + "</span><small>" + esc([nice(t.date), t.setup].filter(Boolean).join(", ")) + "</small></button>"; }).join("") + "</div>" + moreBtn(p.length) : '<div class="jx-empty"><h2>No screenshots yet</h2><p>Paste a chart when you log a trade and it shows up here. Looking back through your A-grade setups is the quickest way to learn what they look like.</p></div>';
+      var p = l.filter(hasPic); h.innerHTML = p.length ? '<div class="jx-gal">' + p.slice(0, shown).map(function (t) { return '<button type="button" data-open="' + esc(t.id) + '"><span class="j-im"><img data-pic="' + esc(t.id) + '" alt="" loading="lazy"></span><b class="' + cls(t.r) + '">' + val(t.r) + "</b><span>" + esc(t.inst) + " " + (t.dir || "").toLowerCase() + "</span><small>" + esc([nice(t.date), t.setup].filter(Boolean).join(", ")) + "</small></button>"; }).join("") + "</div>" + moreBtn(p.length) : '<div class="jx-empty"><h2>No screenshots yet</h2><p>Add one to a trade in the Log and it shows up here. Looking back through your A-grade setups is the quickest way to learn what they look like.</p></div>';
       fillPics(h); sel(); return;
     }
     h.innerHTML = '<ul class="jx-log">' + l.slice(0, shown).map(function (t) {
@@ -546,7 +540,7 @@ counts();
   $("jxMoveSel").onchange = function () { var to = this.value; if (!to || demo) { this.value = ""; return; } var k = 0; trades.forEach(function (t) { if (chosen[t.id]) { t.test = to; t.setup = testOf(to).name; k++; } }); this.value = ""; chosen = {}; save(); render(); toast(many(k, "trade") + " moved to " + testOf(to).name + "."); };
   function remove(ids) {
     if (demo) { toast("These are example trades. Close the example first."); return; } var set = {}; ids.forEach(function (i) { set[i] = 1; delete chosen[i]; }); finish(); var gone = trades.filter(function (t) { return set[t.id]; }), was = trades.slice(); if (!gone.length) return;
-    if (editId && set[editId]) { clearForm(); before = null; } trades = trades.filter(function (t) { return !set[t.id]; }); save(); render();
+    if (editId && set[editId]) { editId = null; $("edHome").appendChild($("jxEd")); } trades = trades.filter(function (t) { return !set[t.id]; }); save(); render();
     toast(many(gone.length, "trade") + " deleted.", function () { trades = was.concat(trades.filter(function (t) { return was.indexOf(t) < 0; })); save(); render(); }, function () { var im = []; gone.forEach(function (t) { im = im.concat(t.imgs || []); }); IMG.del(im).catch(function () {}); });
   }
 
@@ -561,13 +555,17 @@ counts();
       '<dl class="jx-facts">' + fact("Strategy", x ? x.name : t.setup) + fact("Session", J.sessOf(t)) + fact("Timeframe", t.tf) + fact("Type", J.dim("mode")[2](t)) + fact("Market", t.cond) + fact("Entry", t.entry) + fact("Stop", t.stop) + fact("Target", t.target == null ? "" : t.target + (t.rr ? " (" + R(t.rr, true) + ")" : "")) + fact("Exit", t.exitp) + fact("Went your way", t.mfe == null ? "" : R(t.mfe)) + fact("Went against you", t.mae == null ? "" : R(-t.mae)) + fact("Time in trade", t.dur == null ? "" : t.dur + " min") + fact("How it ended", t.exit) + fact("Grade", t.grade) + fact("Feeling", t.emo) + fact(t.q || "Followed plan", t.aligned === "yes" ? "Yes" : t.aligned === "no" ? "No" : "") + fact("Risked", { more: "More than planned", less: "Less than planned", plan: "What you planned" }[t.riskp]) + fact("Checklist", st.length ? st.filter(Boolean).length + " of " + st.length : "") + "</dl>" +
       ((t.tags || []).length ? '<p class="jx-tl"><b>Reasons</b> ' + t.tags.map(function (k) { return "<i>" + esc(k) + "</i>"; }).join(" ") + "</p>" : "") + ((t.mist || []).length ? '<p class="jx-tl"><b>Mistakes</b> ' + t.mist.map(function (k) { return '<i class="m">' + esc(k) + "</i>"; }).join(" ") + "</p>" : "") + (miss.length && st.some(Boolean) ? '<p class="jx-note"><b>Checklist missed:</b> ' + esc(miss.join(", ")) + "</p>" : "") + (t.lesson ? '<p class="jx-note"><b>Lesson:</b> ' + esc(t.lesson) + "</p>" : "") + (t.notes ? '<p class="jx-note">' + esc(t.notes) + "</p>" : "") +
       '<div class="jx-da"><button type="button" class="jx-btn" data-go="-1"' + (i < 1 ? " disabled" : "") + '>‹ Previous</button><button type="button" class="jx-btn" data-go="1"' + (i >= curList.length - 1 ? " disabled" : "") + ">Next ›</button>" + (demo ? "" : '<span></span><button type="button" class="jx-btn" data-act="edit">Edit</button><button type="button" class="jx-btn" data-act="share">Share</button><button type="button" class="jx-link dn" data-act="del">Delete</button>') + "</div>";
-    shots = []; pics(t).then(function (l) { if (cur !== t) return; shots = l; $("jxShots").innerHTML = l.map(function (u, k) { return '<button type="button" data-zoom="' + k + '" aria-label="Open screenshot ' + (k + 1) + ' full size"><img src="' + esc(u) + '" alt="Chart screenshot ' + (k + 1) + '"></button>'; }).join(""); all("img", $("jxShots")).forEach(function (im) { im.onerror = function () { im.parentNode.remove(); }; }); });
+    shots = []; pics(t).then(function (l) { if (cur !== t || !$("jxShots")) return; shots = l; $("jxShots").innerHTML = l.map(function (u, k) { return '<button type="button" data-zoom="' + k + '" aria-label="Open screenshot ' + (k + 1) + ' full size"><img src="' + esc(u) + '" alt="Chart screenshot ' + (k + 1) + '"></button>'; }).join(""); all("img", $("jxShots")).forEach(function (im) { im.onerror = function () { im.parentNode.remove(); }; }); });
   }
+  // Editing from here uses the same editor as the Log tab, inside this pop-up
+  function startEdit(id) { var t = tradeBy(id); if (!t) return; shut(true); $("jxTradeB").innerHTML = '<div class="jx-dh"><h2>Edit trade</h2><p>' + nice(t.date) + '</p></div><div class="slot"></div>'; open(id, $("jxTradeB").querySelector(".slot")); $("jxTrade").scrollTop = 0; }
+  function endEdit() { var id = editId; shut(true); curList = curList.map(function (t) { return tradeBy(t.id) || t; }); render(); paintTrade(id); $("jxTrade").scrollTop = 0; }
+  $("jxTrade").addEventListener("close", function () { if (editId && $("jxTrade").contains($("jxEd"))) { shut(true); render(); } });
   $("jxTrade").addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b || !cur) return; if (b.dataset.go) { paintTrade(curList[curList.indexOf(cur) + +b.dataset.go].id); $("jxTrade").scrollTop = 0; } if (b.dataset.zoom) zoom(shots, +b.dataset.zoom);
-    var a = b.dataset.act, id = cur.id; if (!a) return; $("jxTrade").close(); if (a === "edit") edit(id); if (a === "del") remove([id]); if (a === "share" && window.BXCard) BXCard.trade(cur, IMG);
+    var b = e.target.closest("button"); if (!b || !cur || $("jxEd").contains(b)) return; if (b.dataset.go) { paintTrade(curList[curList.indexOf(cur) + +b.dataset.go].id); $("jxTrade").scrollTop = 0; } if (b.dataset.zoom) zoom(shots, +b.dataset.zoom);
+    var a = b.dataset.act, id = cur.id; if (!a) return; if (a === "edit") { startEdit(id); return; } $("jxTrade").close();  if (a === "del") remove([id]); if (a === "share" && window.BXCard) BXCard.trade(cur, IMG);
   });
-  $("jxTrade").addEventListener("keydown", function (e) { var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0, x = d && curList[curList.indexOf(cur) + d]; if (x) paintTrade(x.id); });
+  $("jxTrade").addEventListener("keydown", function (e) { if (editId) return; var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0, x = d && curList[curList.indexOf(cur) + d]; if (x) paintTrade(x.id); });
   var zl = [], zi = 0;
   function zoom(l, i) { zl = l; zi = i; pz(); $("jxZoom").showModal(); }
   function pz() { $("jxZoomI").src = zl[zi]; all("#jxZoom [data-z]").forEach(function (b) { b.hidden = zl.length < 2; }); }
@@ -596,15 +594,14 @@ counts();
     e.preventDefault(); var nm = $("tName").value.trim(), lk = $("tLink").value.trim(); if (!nm) { $("tMsg").textContent = "Give your strategy a name."; return; } if (lk && !J.link(lk)) { $("tMsg").textContent = "That doesn't look like a link."; return; }
     var x = tests.filter(function (y) { return y.id === testId; })[0], isNew = !x; if (isNew) { x = { id: newId(), made: iso(new Date()) }; tests.push(x); }
     if (!isNew && x.name !== nm) { trades.forEach(function (t) { if (t.test === x.id) t.setup = nm; }); save(); }   // a rename carries over to its trades
-    x.name = nm; x.inst = $("tInst").value.trim(); x.tf = $("tTf").value; x.goal = Math.max(10, Math.min(5000, parseInt($("tGoal").value, 10) || 100)); x.link = J.link(lk); x.rules = $("tRules").value.trim(); write(TKEY, tests); $("jxTestD").close(); testSelect(); if (isNew) useTest(x.id); else if (F.test === x.id && !editId) pickStrat(x.id); else testSelect(); render();
+    x.name = nm; x.inst = $("tInst").value.trim(); x.tf = $("tTf").value; x.goal = Math.max(10, Math.min(5000, parseInt($("tGoal").value, 10) || 100)); x.link = J.link(lk); x.rules = $("tRules").value.trim(); write(TKEY, tests); $("jxTestD").close(); if (isNew || curS === x.id) pickStrat(x.id); else testSelect(); render();
   });
-  $("tDel").onclick = function () { var id = testId, x = testOf(id), k = trades.filter(function (t) { return t.test === id; }); if (!x) return; var was = tests.slice(); tests = tests.filter(function (y) { return y !== x; }); var names = k.map(function (t) { return t.setup; }); k.forEach(function (t) { t.test = t.setup = ""; }); write(TKEY, tests); save(); if (flt.test === id) flt.test = ""; testSelect(); fxrState(); $("jxTestD").close(); render(); toast("Strategy deleted. Its " + many(k.length, "trade") + (k.length === 1 ? " is" : " are") + " still in your journal.", function () { tests = was; k.forEach(function (t, i) { t.test = id; t.setup = names[i]; }); write(TKEY, tests); save(); testSelect(); render(); }); };
-  function useTest(id) { if (editId) return; $("fMode").value = "backtest"; $("fNewBox").hidden = true; pickStrat(id); paintForm(); }
+  $("tDel").onclick = function () { var id = testId, x = testOf(id), k = trades.filter(function (t) { return t.test === id; }); if (!x) return; shut(); var was = tests.slice(); tests = tests.filter(function (y) { return y !== x; }); var names = k.map(function (t) { return t.setup; }); k.forEach(function (t) { t.test = t.setup = ""; }); write(TKEY, tests); save(); if (flt.test === id) flt.test = ""; testSelect(); $("jxTestD").close(); render(); toast("Strategy deleted. Its " + many(k.length, "trade") + (k.length === 1 ? " is" : " are") + " still in your journal.", function () { tests = was; k.forEach(function (t, i) { t.test = id; t.setup = names[i]; }); write(TKEY, tests); save(); testSelect(); render(); }); };
 
   // ======================= SETTINGS, BACKUP =======================
   function lines(id) { return $(id).value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean); }
   function openSet() { zoneSel("sZone"); $("sRisk").value = cfg.risk || ""; $("sInst").value = cfg.instruments.join("\n"); $("sSteps").value = cfg.steps.join("\n"); $("sTags").value = cfg.tags.join("\n"); $("sMist").value = cfg.mist.join("\n"); $("sQ").value = cfg.question; $("jxSet").showModal(); }
-  $("sForm").addEventListener("submit", function (e) { e.preventDefault(); cfg.tz = $("sZone").value; var r = parseFloat($("sRisk").value.replace(/[$,£\s]/g, "")); if (r > 0) cfg.risk = r; else { delete cfg.risk; unit = "R"; } cfg.instruments = lines("sInst"); if (!cfg.instruments.length) cfg.instruments = BASE.instruments.slice(); cfg.steps = lines("sSteps"); cfg.tags = lines("sTags"); cfg.mist = lines("sMist"); cfg.question = $("sQ").value.trim() || BASE.question; saveCfg(); $("jxSet").close(); if (!editId) showRules(); paintForm(); lists(); render(); toast("Settings saved."); });
+  $("sForm").addEventListener("submit", function (e) { e.preventDefault(); cfg.tz = $("sZone").value; var r = parseFloat($("sRisk").value.replace(/[$,£\s]/g, "")); if (r > 0) cfg.risk = r; else { delete cfg.risk; unit = "R"; } cfg.instruments = lines("sInst"); if (!cfg.instruments.length) cfg.instruments = BASE.instruments.slice(); cfg.steps = lines("sSteps"); cfg.tags = lines("sTags"); cfg.mist = lines("sMist"); cfg.question = $("sQ").value.trim() || BASE.question; saveCfg(); $("jxSet").close(); if (editId) paintEd(); lists(); render(); toast("Settings saved."); });
   $("jxUnit").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; if (b.dataset.v === "$" && !(cfg.risk > 0)) { toast("Set what 1R is worth to you first."); openSet(); $("sRisk").focus(); return; } unit = b.dataset.v; render(); };
   function download(name, text, type) { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
   function toData(b) { return new Promise(function (ok) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.onerror = function () { ok(null); }; r.readAsDataURL(b); }); }
@@ -651,25 +648,25 @@ counts();
   var TABS = ["log", "stats", "trades", "strategies"], OLD = { "add-trade": "log", "trade-log": "trades", tests: "strategies" }, tab = "log";
   function render() {
     $("logCnt").textContent = trades.length ? "(" + trades.length + ")" : ""; $("jxDemo").hidden = !demo;  press($("jxUnit"), unit); var data = tab === "stats" || tab === "trades"; $("jxCtl").hidden = !data || !T().length; if (data) filterBar();
-    if (tab === "stats") dash(); if (tab === "trades") { testView(); log(); } if (tab === "strategies") testView(); if (tab === "log") { live(); stratLine(); days(); } $("jxShareRow").hidden = tab !== "stats" || !trades.length || !!demo; if (tab === "trades" && demo) $("jxSel").hidden = true;
+    if (tab === "stats") dash(); if (tab === "trades") { testView(); log(); } if (tab === "strategies") testView(); if (tab === "log") { testSelect(); live(); days(); } $("jxShareRow").hidden = tab !== "stats" || !trades.length || !!demo; if (tab === "trades" && demo) $("jxSel").hidden = true;
   }
   function showTab(id, quiet) {
-    id = OLD[id] || id; if (TABS.indexOf(id) < 0) id = "log"; tab = id; TABS.forEach(function (t) { $("p-" + t).hidden = t !== id; }); all(".jump a").forEach(function (a) { a.setAttribute("aria-current", String(a.dataset.tab === id)); });
+    id = OLD[id] || id; if (editId && !$("jxTrade").open) shut(true); if (TABS.indexOf(id) < 0) id = "log"; tab = id; TABS.forEach(function (t) { $("p-" + t).hidden = t !== id; }); all(".jump a").forEach(function (a) { a.setAttribute("aria-current", String(a.dataset.tab === id)); });
     try { history.replaceState(null, "", id === "log" ? location.pathname + location.search : "#" + id); } catch (e) {} render();
     if (!quiet) { var j = document.querySelector(".jump"), top = j.getBoundingClientRect().bottom + scrollY - ((document.querySelector(".topbar") || {}).offsetHeight || 0) - j.offsetHeight; if (scrollY > top) scrollTo({ top: Math.max(0, top) }); }
   }
   window.showTab = showTab;
   document.addEventListener("click", function (e) {
     var a = e.target.closest("[data-tab],[data-demo],[data-newtest],[data-edittest],[data-logto],[data-dash],[data-settings]"); if (!a || !a.closest("main")) return; var d = a.dataset; e.preventDefault();
-    if (d.tab) { if (d.tab !== "trades") drill = null; showTab(d.tab); } else if (d.demo != null) startDemo(); else if (d.newtest != null) openTest(); else if (d.edittest) openTest(d.edittest); else if (d.settings != null) openSet(); else if (d.logto) { useTest(d.logto); showTab("log"); } else if (d.dash) { flt.test = d.dash; drill = null; showTab("stats"); }
+    if (d.tab) { if (d.tab !== "trades") drill = null; showTab(d.tab); } else if (d.demo != null) startDemo(); else if (d.newtest != null) openTest(); else if (d.edittest) openTest(d.edittest); else if (d.settings != null) openSet(); else if (d.logto) { pickStrat(d.logto); showTab("log"); } else if (d.dash) { flt.test = d.dash; drill = null; showTab("stats"); }
   });
   addEventListener("hashchange", function () { showTab(location.hash.slice(1), true); });
   var rz = null, rw = innerWidth; addEventListener("resize", function () { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rz); rz = setTimeout(function () { if (tab === "stats") dash(); }, 200); });
 
   // Used by import.js
   window.BXJournal = { all: function () { return trades; }, add: function (l) { if (demo) endDemo(); trades = trades.concat(l); adopt(); save(); lists(); render(); }, remove: function (ids) { trades = trades.filter(function (t) { return ids.indexOf(t.id) < 0; }); save(); render(); } };
-  F = blank(); lists(); sticky(read(LKEY, null)); showRules(); paintForm(); showWaiting(); showTab(location.hash.slice(1), true);
-  setTimeout(function () { IMG.keys().then(function (ks) { var u = {}; (read(KEY, []) || []).concat(trades).forEach(function (t) { (t.imgs || []).forEach(function (i) { u[i] = 1; }); }); pending.forEach(function (p) { u[p.id] = 1; }); var x = (ks || []).filter(function (k) { return !u[k]; }); if (x.length && !undo) IMG.del(x); }).catch(function () {}); }, 1500);
+  lists(); curS = (read(LKEY, null) || {}).test || (tests.length === 1 ? tests[0].id : ""); testSelect(); dayOpen(); showWaiting(); showTab(location.hash.slice(1), true);
+  setTimeout(function () { IMG.keys().then(function (ks) { var u = {}; (read(KEY, []) || []).concat(trades).forEach(function (t) { (t.imgs || []).forEach(function (i) { u[i] = 1; }); }); var x = (ks || []).filter(function (k) { return !u[k]; }); if (x.length && !undo) IMG.del(x); }).catch(function () {}); }, 1500);
   addEventListener("load", function () {
     if (window.BXShare) BXShare.mount({ name: "journal", after: $("jxShareAt"), label: "Share my stats", text: function () { var l = real(picked()); if (!l.length || demo) return null; var s = J.stats(l); return "📓 My backtesting journal\n" + many(s.n, "trade") + " · " + pc(s.wr) + " wins · " + R(s.total) + "\nLast " + Math.min(10, s.n) + ": " + BXShare.dots(l.slice(-10).map(function (t) { return t.r; })) + "\nAverage " + R(s.avg) + " a trade · biggest drop " + R(s.dd, true) + "\nJournal yours free 👉 bxtrades.com/journal"; } });
   });
