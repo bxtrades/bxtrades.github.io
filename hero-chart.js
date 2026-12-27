@@ -1,4 +1,4 @@
-// A soft live chart behind the top of the homepage: candles in the right half (art.css fades them out before the words).
+// A soft live chart behind the top of the homepage: candles either side of the headline (art.css fades them out behind the words).
 // (Hidden on phones by index.html. Volume bars only show if a #bx-desk picture is on the page.) Decoration only: the prices and volumes are made up.
 // It moves like a real chart: the newest candle ticks up and down, leaves wicks, closes, then the chart steps
 // along one place and the next candle opens. The price has quiet spells, trends, pullbacks and bursts.

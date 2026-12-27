@@ -36,15 +36,15 @@ html body .tools-art .tl li>a>.art{display:block;width:100%;height:auto;border:0
 
 /* ---------- Homepage: the live chart, then three ways in ---------- */
 .ah-hero{position:relative}
-.ah-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:center;gap:0 2rem;text-align:left}
-html body .ah-hero h1{font-size:clamp(3rem,6.1vw,5.35rem);line-height:1;margin:0;max-width:11.5ch;text-wrap:initial}
+.ah-in{max-width:980px;margin:0 auto;text-align:center}
+html body .ah-hero h1{font-size:clamp(3rem,6.1vw,5.35rem);line-height:1;margin:0;max-width:11em;margin-inline:auto;text-wrap:balance}.ah-hero h1 .nb{white-space:nowrap}.ah-hero .lead{text-wrap:balance}
 html body .ah-hero .hl{white-space:nowrap}
-.ah-hero .lead{margin:1.3rem 0 0;font-size:clamp(1.1rem,1.6vw,1.35rem)}
-.ah-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.7rem;margin-top:2rem}
+.ah-hero .lead{margin:1.3rem auto 0;font-size:clamp(1.1rem,1.6vw,1.35rem)}
+.ah-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.9rem 1.7rem;margin-top:2rem}
 html body .ah-cta .pill{padding:.95rem 1.7rem;font-size:1.08rem}
 .ah-cta .more{font-size:1.02rem}
-html body .ah-hero .ah-proof{margin:1.7rem 0 0;justify-content:flex-start;max-width:none;display:flex;flex-wrap:wrap;gap:.3rem 1.4rem}
-html body .ah-hero .ah-recap{max-width:34rem;margin:2rem 0 0;justify-content:flex-start;border-top:1px solid var(--soft-line);border-bottom:0;padding:1.1rem 0 0}
+html body .ah-hero .ah-proof{margin:1.7rem 0 0;justify-content:center;max-width:none;display:flex;flex-wrap:wrap;gap:.3rem 1.4rem}
+html body .ah-hero .ah-recap{max-width:34rem;margin:2rem auto 0;justify-content:center;border-top:1px solid var(--soft-line);border-bottom:0;padding:1.1rem 0 0}
 @media(max-width:860px){.ah-in{grid-template-columns:minmax(0,1fr);text-align:center}html body .ah-hero h1{margin:0 auto;font-size:clamp(2.7rem,12.4vw,4rem)}.ah-hero .lead{margin:.9rem auto 0}.ah-cta,html body .ah-hero .ah-proof,html body .ah-hero .ah-recap{justify-content:center;margin-inline:auto}.ah-cta{margin-top:1.4rem;flex-direction:column}html body .ah-cta .pill{width:min(100%,21rem);text-align:center}}
 .sig-pic.is-art{display:grid;place-items:center;margin:auto 0 0;padding:1.2rem clamp(1.2rem,3vw,2rem);background:var(--stage)}
 .sig-card:not(.sig-main) .sig-pic{margin-top:1.8rem;border-top:1px solid var(--soft-line)}
@@ -64,11 +64,11 @@ html body .hd .hd-t,html body .hd .hd-t a{color:var(--ink)}html body .hd-t b{fon
 html body .hd-c{background:var(--paper);color:var(--ink);border:1px dashed color-mix(in srgb,var(--brass) 70%,transparent)}html body .hd-c small{color:var(--ink)}html body .hd-c b{font-size:1.4rem;font-weight:600}
 html body .wb-t{background:var(--card);border:1px solid var(--soft-line);border-radius:var(--ink-r)}html body .wb-t :is(small,span){color:var(--body-ink)}
 .sig-pic.is-art svg.art{width:min(76%,22rem)}
-html body .ah-hero h1{line-height:1.09}
+html body .ah-hero h1{line-height:1.17}
 .sig-card:not(.sig-main) .sig-pic.is-art{flex:1;margin-bottom:0}
 html body .tools-art .tl li>a>img.art{aspect-ratio:1.6;padding:6px 16px}
-/* the live chart and the graph paper behind the hero: it fills the right half, and clears before the words */
-.hero-chart{position:absolute;z-index:0;top:0;left:50%;width:100vw;height:100%;transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity 1.6s ease;-webkit-mask-image:linear-gradient(90deg,transparent 43%,#000 57%);mask-image:linear-gradient(90deg,transparent 43%,#000 57%)}
+/* the live chart and the graph paper behind the hero: it runs across both sides and clears behind the words */
+.hero-chart{position:absolute;z-index:0;top:0;left:50%;width:100vw;height:100%;transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity 1.6s ease;-webkit-mask-image:linear-gradient(90deg,#000 calc(50% - 620px),transparent calc(50% - 350px),transparent calc(50% + 350px),#000 calc(50% + 620px));mask-image:linear-gradient(90deg,#000 calc(50% - 620px),transparent calc(50% - 350px),transparent calc(50% + 350px),#000 calc(50% + 620px))}
 .hero-chart.is-on{opacity:1}
 .ah-in{position:relative;z-index:1}
 html body:has(>main.ah)::before{height:min(100vh,860px)!important;bottom:auto!important;-webkit-mask-image:linear-gradient(#000 45%,transparent)!important;mask-image:linear-gradient(#000 45%,transparent)!important}
