@@ -13,7 +13,7 @@ html.dk.dk.dk body .dk-top .crumbs li+li::before{color:inherit}
 html.dk.dk.dk body .dk-top .crumbs{margin:0 0 .7rem;padding:0}
 html.dk.dk.dk body .dk-top :is(.kicker,.eyebrow){display:none}
 html.dk.dk.dk body .dk-top :is(h1,.page-title){font:500 clamp(2.1rem,4.4vw,3.2rem)/1.06 var(--serif);letter-spacing:-.02em;color:var(--dk-on);margin:0 0 .45rem;max-width:none}
-html.dk.dk.dk body .dk-top h1 .hl{background:none;color:inherit}
+html.dk.dk.dk body .dk-top h1 .hl{background:none;color:inherit!important}
 html.dk.dk.dk body .dk-top :is(.lead,header p){color:var(--dk-on);font-size:1.05rem;line-height:1.5;max-width:52rem;margin:0 0 1.4rem;padding-right:3rem}
 html.dk.dk.dk body .dk-top a{color:inherit}
 html.dk.dk.dk body .dk-top>header{margin:0;padding:0;position:static!important;max-width:none}

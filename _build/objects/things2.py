@@ -42,12 +42,12 @@ def backtests():
     group(f,(-.15,.1,.85),(-.12,0,0)); tor((.72,-.35,.85),.3,.06,'gold',(math.pi/2,0,0)); cyl((.72,-.35,.85),.28,.02,'mint',.005,(math.pi/2,0,0)); cyl((.98,-.35,.42),.06,.5,'green',.02,(0,-.55,0))
 @t
 def blitz(): ext([(.1,1.0),(-.55,-.08),(-.06,-.08),(-.2,-1.0),(.55,.2),(.06,.2),(.34,1.0)],.42,'gold',(0,0,1.05),b=.06)
-def coat(hexc,p,s,yaw=-.55):
-    old=X.M; m=mat('c'+hexc,hexc,.27,1,0); X.M=lambda k:m if k=='bronze' else old(k); bull(s,p,yaw); X.M=old
+def coat(hexc,p,s,yaw=-.55,fn=None):
+    old=X.M; m=mat('c'+hexc,hexc,.27,1,0); X.M=lambda k:m if k=='bronze' else old(k); bull(s,p,yaw,fn=fn); X.M=old
 @t
 def stampede(): bull(.8,(.55,-.75,.02),-.55); coat('#2c4a6e',(-.75,.35,.02),.74); coat('#7a1f16',(.95,1.0,.02),.7)
 @t
-def duel(): bull(.72,(-1.15,0,.02),-.25); bull(.74,(1.2,0,.02),math.pi+.25,fn=beasts.bear)
+def duel(): bull(.72,(-1.15,0,.02),-.25); coat('#3a3740',(1.2,0,.02),.74,math.pi+.25,beasts.bear)
 @t
 def hero():
     cyl((0,0,.23),1.72,.24,'cream',.04,n=160); tor((0,0,.345),1.69,.026,'gold'); cyl((0,0,.06),1.92,.12,'green',.03,n=160)

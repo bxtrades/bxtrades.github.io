@@ -753,3 +753,6 @@ body.br-app .topbar,body.br-app .tabbar,body.br-app footer,body.br-app .site-ft,
 .br .br-tile .ti img{display:block;height:100%;width:auto;max-width:none}.br .br-tile b{font-weight:500;font-size:1.28rem}
 [data-theme="dark"] .br .br-tile .ti,[data-theme="dark"] .br .m-bvb .ti,[data-theme="dark"] .br .m-blitz .ti,[data-theme="dark"] .br .m-stamp .ti{background:radial-gradient(120% 100% at 50% 10%,#33433c,#19211d)}
 @media(max-width:760px){.br .m-daily .mi{width:128px;bottom:8px}.br .br-tile .ti{height:84px}.br .br-tile b{font-size:1.02rem}}
+html body .br-over h1.br-logo{font-weight:800!important;letter-spacing:-.065em!important}
+.br .br-field input:focus,.br .br-field input:focus-visible{outline:0!important}.br .br-field{border-radius:16px}.br .br-field:focus-within{outline:3px solid var(--hi);outline-offset:2px}
+@media(max-width:760px){.br .dl-t{top:64px!important;bottom:auto!important;margin-top:0!important}}

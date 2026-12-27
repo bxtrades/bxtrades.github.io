@@ -138,7 +138,7 @@ html{--soft-line:rgba(62,50,24,.13);--soft-line-strong:rgba(62,50,24,.24)}html[d
 /* headlines: lighter, tighter, larger letterforms; the marked words turn italic green instead of highlighter */
 html body :is(h1,h2){font-weight:500!important;font-optical-sizing:auto}
 html body h1{letter-spacing:-.028em!important}html body h2{letter-spacing:-.018em!important}
-html body main h1 .hl,html body h1 .hl,html body main h1.page-title .hl{background:none!important;box-shadow:none!important;animation:none!important;padding:0;font-style:italic;font-weight:400;color:var(--deep)}html body h1 .hl::before,html body h1 .hl::after{display:none!important}
+html body main h1 .hl,html body h1 .hl,html body main h1.page-title .hl{background:none!important;box-shadow:none!important;animation:none!important;padding:0;font-style:italic;font-weight:400;color:var(--deep)!important}html body h1 .hl::before,html body h1 .hl::after{display:none!important}
 html body main :is(p,li,h2,h3) .hl{background:linear-gradient(transparent 88%,color-mix(in srgb,var(--hi) 85%,transparent) 88%)!important;padding:0}
 /* small label above a title */
 html body main :is(.page-kicker,.kicker,.eyebrow,.ah .k,.sig-txt .k){color:var(--brass);letter-spacing:.01em;text-transform:none}
