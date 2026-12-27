@@ -5,15 +5,15 @@ The house style for bxtrades.com. Read this before changing or adding anything, 
 ## The mix (27 Dec 2026): Boris's preferred direction, overrides "Premium look" where they differ
 Premium layout with hand-drawn pictures inside. Doodles (`_build/art.py`, `images/art`) on tools, menus, cards and page titles; rendered
 3D only for the bronze bull and inside Bull Run. Cooler off-white paper, flat gold buttons, a gold pen stroke (`pen.svg`) under the marked
-headline words instead of green italics. The live chart (`hero-chart.js`) and graph paper sit behind the homepage hero only, faded out
-behind the words; the chart is hidden on phones. Keep both: he asked for them back.
+headline words instead of green italics. The live chart (`hero-chart.js`) and graph paper sit behind the homepage hero only, filling the right half and faded
+out before the words; Boris asked for no bull on the homepage; the chart is hidden on phones. Keep both: he asked for them back.
 
 ## Premium look (27 Dec 2026): read this first, it overrides older notes below about notebooks, ink outlines and drawings
 Boris asked for the whole site to feel "more premium and classy and expensive". The idea is a gallery, not a notebook.
 - **Pictures are rendered 3D objects** (`images/obj/*.webp`, made in `_build/objects`, see its README). One family: cream, deep green,
   brass, a little oxblood, soft shadow. They stand on `--stage` (a soft light patch), never on a flat colour. No new line doodles.
   `BXArt()` in site-extras.js fills any empty `data-art="name"` spot. Raise `V` there and `?v=` in the HTML when a picture changes.
-- **Bronze is only for the bull and the bear.** The homepage hero is the bull on its plinth (`hero.webp`, phone copy `hero-m.webp`).
+- **Bronze is only for the bull and the bear.** Not on the homepage hero (removed at his request).
 - **Headlines** are Source Serif 4 at weight 500, tight. The marked words (`.hl`) turn italic deep green (`--deep`); the marker swipe
   is only for key sentences inside lessons. Big answers in tools get a fine gold rule under the number.
 - **Cards**: 1px `--soft-line`, 18px corners, `--lift` (hover `--lift-2`). No dark outlines, no offset "sticker" shadows, no wobbly corners.

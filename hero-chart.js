@@ -1,4 +1,4 @@
-// A very faint live chart behind the top of the homepage: candles rising behind the bull (art.css fades them out behind the words).
+// A soft live chart behind the top of the homepage: candles in the right half (art.css fades them out before the words).
 // (Hidden on phones by index.html. Volume bars only show if a #bx-desk picture is on the page.) Decoration only: the prices and volumes are made up.
 // It moves like a real chart: the newest candle ticks up and down, leaves wicks, closes, then the chart steps
 // along one place and the next candle opens. The price has quiet spells, trends, pullbacks and bursts.
@@ -37,8 +37,8 @@
     if (!h || (w === W && h === H)) return; W = w; H = h; cv.width = Math.round(W * d); cv.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0);
     top = Math.min(600, innerHeight * .78, H);                                  // the candles live in here
     base = desk ? desk.getBoundingClientRect().bottom - cv.getBoundingClientRect().top - 18 : H; // the bars stand on this line
-    wide = W > 700; tall = Math.min(wide ? 250 : 130, (base - top) * .62); step = wide ? 26 : 20;
-    edge = W * (wide ? .87 : .88);                                              // where the newest candle sits
+    wide = W > 700; tall = Math.min(wide ? 250 : 130, (base - top) * .62); step = wide ? 34 : 20;
+    edge = W * (wide ? .9 : .88);                                              // where the newest candle sits
     if (!live) { while (bars.length < 150) bars.push(full()); live = open(); while (live.n < 9) tick(live); shown = px; }
     range(1);
   }
@@ -52,7 +52,7 @@
 
   function sketch(b, x, a, w, h) {
     var j = b.j || (b.j = [bell(), bell(), bell(), bell(), bell(), bell()]), r = x + w, z = a + h, m = x + w / 2, t = y(Math.max(b.h, b === live ? shown : b.c)), u = y(Math.min(b.l, b === live ? shown : b.c));
-    g.strokeStyle = pen; g.lineWidth = 1.5; g.lineJoin = g.lineCap = "round"; g.beginPath();
+    g.strokeStyle = pen; g.lineWidth = 1.7; g.lineJoin = g.lineCap = "round"; g.beginPath();
     g.moveTo(x + j[0], a + j[1] * .6); g.quadraticCurveTo(m, a + j[2], r + j[3] * .7, a); g.quadraticCurveTo(r + j[4], (a + z) / 2, r, z + j[5] * .6);
     g.quadraticCurveTo(m, z + j[1], x, z); g.quadraticCurveTo(x + j[2], (a + z) / 2, x + j[0], a + j[1] * .6);
     if (a - t > 1.5) { g.moveTo(m + j[3] * .7, t); g.lineTo(m, a); } if (u - z > 1.5) { g.moveTo(m, z); g.lineTo(m + j[4] * .7, u); }
@@ -61,7 +61,7 @@
     if (cx < -step || cx > W + step) return;
     // fainter in the middle, where the words are; the newest candle is a touch stronger
     var mid = wide ? 0 : Math.max(0, 1 - Math.abs(cx - W / 2) / (W * .7)), bw = step * .56, a = y(Math.max(b.o, c)), z = y(Math.min(b.o, c));
-    g.fillStyle = c >= b.o ? up : dn; g.globalAlpha = (wide ? .2 : .13) * (1 - .68 * mid) * (now ? 1.7 : 1);
+    g.fillStyle = c >= b.o ? up : dn; g.globalAlpha = (wide ? .5 : .13) * (1 - .68 * mid) * (now ? 1.5 : 1);
     var al = g.globalAlpha; rect(cx - bw / 2 + 2, a + 2, bw, Math.max(2, z - a), 2);
     // the ink: a wobbly outline over the colour, like the drawings on the cards
     g.globalAlpha = Math.min(1, al * 1.25); sketch(b, cx - bw / 2, a, bw, Math.max(3, z - a)); g.stroke();
@@ -75,7 +75,7 @@
     for (var i = Math.max(0, n - Math.ceil(edge / step) - 2); i < n; i++) one(bars[i], edge + slide - (n - i) * step, bars[i].c);
     one(live, edge + slide, shown, true);
     // the dashed "price now" line, as on a real chart, from the newest candle to the side
-    g.globalAlpha = wide ? .3 : .2; g.strokeStyle = shown >= live.o ? up : dn; g.lineWidth = 1; g.setLineDash([3, 5]);
+    g.globalAlpha = wide ? .6 : .2; g.strokeStyle = shown >= live.o ? up : dn; g.lineWidth = 1; g.setLineDash([3, 5]);
     g.beginPath(); g.moveTo(edge + slide + step * .7, y(shown)); g.lineTo(W, y(shown)); g.stroke(); g.setLineDash([]);
   }
   function frame(t) {

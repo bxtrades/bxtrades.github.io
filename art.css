@@ -34,7 +34,7 @@ html body .tools-art .tl li>a>.art{display:block;width:100%;height:auto;border:0
 /* no yellow glow following the mouse on coloured cards: it muddies the colour */
 .tools-art .sfx-glow,.sig-card>.sfx-glow{display:none}
 
-/* ---------- Homepage: the sculpture, then three ways in ---------- */
+/* ---------- Homepage: the live chart, then three ways in ---------- */
 .ah-hero{position:relative}
 .ah-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:center;gap:0 2rem;text-align:left}
 html body .ah-hero h1{font-size:clamp(3rem,6.1vw,5.35rem);line-height:1;margin:0;max-width:11.5ch;text-wrap:initial}
@@ -45,12 +45,7 @@ html body .ah-cta .pill{padding:.95rem 1.7rem;font-size:1.08rem}
 .ah-cta .more{font-size:1.02rem}
 html body .ah-hero .ah-proof{margin:1.7rem 0 0;justify-content:flex-start;max-width:none;display:flex;flex-wrap:wrap;gap:.3rem 1.4rem}
 html body .ah-hero .ah-recap{max-width:34rem;margin:2rem 0 0;justify-content:flex-start;border-top:1px solid var(--soft-line);border-bottom:0;padding:1.1rem 0 0}
-.ah-sculpt{position:relative;margin:-1rem -2.5rem -1rem -1rem}
-.ah-sculpt::before{content:"";position:absolute;inset:4% 2% 10%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--card) 95%,transparent),transparent)}
-:root[data-theme="dark"] .ah-sculpt::before{background:radial-gradient(closest-side,rgba(150,190,165,.2),transparent)}
-.ah-sculpt img{position:relative;display:block;width:100%;height:auto;animation:sculpt 1.1s .1s var(--ease) both}@keyframes sculpt{from{opacity:0;transform:translateY(18px)}}
-@media(max-width:860px){.ah-in{grid-template-columns:minmax(0,1fr);text-align:center}.ah-sculpt{order:-1;width:min(88%,23rem);margin:-1.6rem auto -.6rem}html body .ah-hero h1{margin:0 auto;font-size:clamp(2.7rem,12.4vw,4rem)}.ah-hero .lead{margin:.9rem auto 0}.ah-cta,html body .ah-hero .ah-proof,html body .ah-hero .ah-recap{justify-content:center;margin-inline:auto}.ah-cta{margin-top:1.4rem;flex-direction:column}html body .ah-cta .pill{width:min(100%,21rem);text-align:center}}
-@media(prefers-reduced-motion:reduce){.ah-sculpt img{animation:none}}
+@media(max-width:860px){.ah-in{grid-template-columns:minmax(0,1fr);text-align:center}html body .ah-hero h1{margin:0 auto;font-size:clamp(2.7rem,12.4vw,4rem)}.ah-hero .lead{margin:.9rem auto 0}.ah-cta,html body .ah-hero .ah-proof,html body .ah-hero .ah-recap{justify-content:center;margin-inline:auto}.ah-cta{margin-top:1.4rem;flex-direction:column}html body .ah-cta .pill{width:min(100%,21rem);text-align:center}}
 .sig-pic.is-art{display:grid;place-items:center;margin:auto 0 0;padding:1.2rem clamp(1.2rem,3vw,2rem);background:var(--stage)}
 .sig-card:not(.sig-main) .sig-pic{margin-top:1.8rem;border-top:1px solid var(--soft-line)}
 .sig-main .sig-pic.is-art{margin:0;border-left:1px solid var(--soft-line)}
@@ -72,13 +67,10 @@ html body .wb-t{background:var(--card);border:1px solid var(--soft-line);border-
 html body .ah-hero h1{line-height:1.09}
 .sig-card:not(.sig-main) .sig-pic.is-art{flex:1;margin-bottom:0}
 html body .tools-art .tl li>a>img.art{aspect-ratio:1.6;padding:6px 16px}
-/* the live chart and the graph paper behind the hero: strongest round the bull, clear behind the words */
+/* the live chart and the graph paper behind the hero: it fills the right half, and clears before the words */
 .hero-chart{position:absolute;z-index:0;top:0;left:50%;width:100vw;height:100%;transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity 1.6s ease;-webkit-mask-image:linear-gradient(90deg,transparent 43%,#000 57%);mask-image:linear-gradient(90deg,transparent 43%,#000 57%)}
 .hero-chart.is-on{opacity:1}
 .ah-in{position:relative;z-index:1}
 html body:has(>main.ah)::before{height:min(100vh,860px)!important;bottom:auto!important;-webkit-mask-image:linear-gradient(#000 45%,transparent)!important;mask-image:linear-gradient(#000 45%,transparent)!important}
-.ah-sculpt::before{opacity:.75}
 @media(max-width:860px){.hero-chart{display:none}}
 @media(prefers-reduced-motion:reduce){.hero-chart{transition:none}}
-@media(max-width:1240px){.ah-sculpt{margin-inline:0}}
-@media(max-width:860px){.ah-sculpt{margin:-1.6rem auto -.6rem}}
