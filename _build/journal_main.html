@@ -24,15 +24,16 @@
             <div class="jx-new" id="fNewBox" hidden><label for="fNew">Name your strategy</label><div class="jx-row"><input id="fNew" maxlength="40" placeholder="e.g. NY open sweep"><button type="button" class="jx-btn go" id="fNewGo">Add</button></div></div>
             <p class="jx-sline" id="fStratLine" hidden></p>
           </section>
-          <section class="jx-s jx-days" id="dBox" hidden><h2>What happened each day?</h2>
+          <section class="jx-s jx-days" id="dBox" hidden><h2 id="dH">Set up your days</h2>
             <div id="dSet"><div class="jx-g2">
               <label><span>First day to log</span><input type="date" id="dStart"></label><label><span>Days to list</span><select id="dWeek"><option value="5">Mon to Fri</option><option value="7">Every day</option></select></label>
               <label><span>Market</span><input id="dInst" list="dlInst" maxlength="40" placeholder="e.g. NQ, or NQ and ES"></label><label><span>Session</span><select id="dSess"></select></label></div>
               <p class="jx-hint">Going through old charts? Start from the first date you're testing. Logging as you trade? <button type="button" class="jx-link" id="dToday">Start from today</button></p>
               <button type="button" class="jx-btn" id="dDone">Done</button></div>
-            <p class="jx-sline" id="dLine" hidden></p>
-            <p id="dNote"></p>
             <div id="dList"></div>
+            <p id="dNote"></p>
+            <label class="jx-jump" id="dJumpBox" hidden><span>Go to a date</span><input type="date" id="dJump"></label>
+            <p class="jx-sline" id="dLine" hidden></p>
           </section>
         </form>
         <div class="jx-side"><aside class="jr-live" id="jrLive" aria-label="Your journal so far"></aside>
