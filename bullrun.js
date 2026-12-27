@@ -158,7 +158,7 @@
     function size() {
       vw = bw.clientWidth || window.innerWidth; vh = bw.clientHeight || window.innerHeight; th = vw >= 900 && !!opts.theatre; side = vw >= 900 && !opts.full && !th && !opts.mid ? 470 : 0; uw = vw - side; bw.style.setProperty("--side", side + "px");
       Hw = mode === "climb" ? Math.max(vh * 2.6, 1500) * (hi > HI ? 1 + Math.log(hi / HI) / Math.LN2 * .7 : 1) : vh;
-      cam.style.height = Hw + "px"; skyEl.style.backgroundSize = "100% " + Hw + "px"; if (mode !== "climb") skyEl.style.backgroundPosition = "0 0";
+      cam.style.height = Hw + "px"; skyEl.style.height = Hw + "px";
       if (mode === "climb") { drawMtn(); drawFlags(); redrawCandles(); } else if (mode === "pen") drawRange(); else drawMtn();
       Object.keys(bulls).forEach(function (id) { place(id, true); });
       if (mode === "climb") aim(true);
@@ -211,7 +211,7 @@
       var climb = Hw - vh - cy;
       [cam, skyEl].concat(layers).forEach(function (x) { if (instant) x.style.transition = "none"; });
       cam.style.transform = "translateY(" + (-cy) + "px)";
-      skyEl.style.backgroundPosition = "0 " + (-cy) + "px";
+      skyEl.style.transform = "translate3d(0," + (-cy) + "px,0)"; // slid, never repainted
       layers.forEach(function (l) { l.style.transform = "translate3d(0," + (climb * l.dataset.d).toFixed(1) + "px,0)"; });
       if (instant) { void cam.offsetWidth; [cam, skyEl].concat(layers).forEach(function (x) { x.style.transition = ""; }); }
     }
@@ -658,7 +658,8 @@
         if (!bd.rows.length) { L.innerHTML = '<li class="muted">' + (nick() ? "No scores yet today. You could be first." : "Add a nickname above to put your score on the board.") + "</li>"; return; }
         L.innerHTML = boardHtml(bd.rows);
         var below = bd.all.filter(function (r) { return r.bal < bal; }).length;
-        if (bd.all.length > 1 && $("#brRankT")) $("#brRankT").textContent += " Better than " + Math.round(below / (bd.all.length - 1) * 100) + "% of traders today.";
+        // set, never added to: the board can load twice (saving your name reloads it)
+        var rt = $("#brRankT"), pc = Math.round(below / (bd.all.length - 1) * 100); if (bd.all.length > 1 && rt) { if (!rt.dataset.t) rt.dataset.t = rt.textContent; rt.textContent = rt.dataset.t + (pc >= 100 ? " The best run today so far." : " Better than " + pc + "% of traders today."); }
       }).catch(function () { L.innerHTML = '<li class="muted">Couldn\'t load the leaderboard.</li>'; });
     }
   }
@@ -1450,8 +1451,13 @@
   // The 3D world (bullrun-3d.js, about 170 KB) loads once the page is up. No WebGL, data saver or a slow device: the drawn world stays.
   (function () {
     var c = navigator.connection || {}; if (c.saveData || /2g/.test(c.effectiveType || "") || /[?&]3d=0/.test(location.search)) return;
-    try { if (!document.createElement("canvas").getContext("webgl2")) return; } catch (e) { return; }
-    var go = function () { var s = document.createElement("script"); s.src = "/bullrun-3d.js?v=1"; s.async = true; document.head.appendChild(s); };
+    if (!/[?&]3d=1/.test(location.search)) try {
+      var was = localStorage.getItem("bxt-3d-level") || ""; if (/^off/.test(was) && Date.now() - was.slice(3) < 6048e5) return; // too slow here last time: try again in a week
+      var gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true }); if (!gl) return;
+      var info = gl.getExtension("WEBGL_debug_renderer_info"), who = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)), lose = gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext();
+      if (/swiftshader|llvmpipe|software|basic render/i.test(who)) return; // no graphics card in use
+    } catch (e) { return; }
+    var go = function () { var s = document.createElement("script"); s.src = "/bullrun-3d.js?v=2"; s.async = true; document.head.appendChild(s); };
     if (document.readyState === "complete") go(); else window.addEventListener("load", go);
   })();
 })();

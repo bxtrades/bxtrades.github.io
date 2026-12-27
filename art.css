@@ -68,7 +68,7 @@ html body .ah-hero h1{line-height:1.17}
 .sig-card:not(.sig-main) .sig-pic.is-art{flex:1;margin-bottom:0}
 html body .tools-art .tl li>a>img.art{aspect-ratio:1.6;padding:6px 16px}
 /* the live chart and the graph paper behind the hero: it runs across both sides and clears behind the words */
-.hero-chart{position:absolute;z-index:0;top:0;left:50%;width:100vw;height:100%;transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity 1.6s ease;-webkit-mask-image:linear-gradient(90deg,#000 calc(50% - 620px),transparent calc(50% - 350px),transparent calc(50% + 350px),#000 calc(50% + 620px));mask-image:linear-gradient(90deg,#000 calc(50% - 620px),transparent calc(50% - 350px),transparent calc(50% + 350px),#000 calc(50% + 620px))}
+.hero-chart{position:absolute;z-index:0;top:0;left:50%;width:100vw;height:min(100%,620px);transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity 1.6s ease}
 .hero-chart.is-on{opacity:1}
 .ah-in{position:relative;z-index:1}
 html body:has(>main.ah)::before{height:min(100vh,860px)!important;bottom:auto!important;-webkit-mask-image:linear-gradient(#000 45%,transparent)!important;mask-image:linear-gradient(#000 45%,transparent)!important}

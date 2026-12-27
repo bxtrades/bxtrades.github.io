@@ -626,3 +626,11 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 What Discord, WhatsApp and TikTok show for a link. `python3 _build/og.py` draws all of them into `images/og` and sets every page's tag;
 `pick()` decides which page gets which. White paper with a doodle for reading pages, the tool's own band colour for tools, the 3D world for
 Bull Run. Short title with a gold pen stroke, one line, the address. No fake buttons, no emoji. Raise `V` when a picture changes.
+
+## Keeping it fast (27 Dec 2026, Boris found the game and site laggy)
+- No `backdrop-filter` on bars that stay on screen, no CSS mask over anything that moves, no animated `background-position` on big areas.
+  Slide ready-painted layers with `transform` instead. No looping animation inside a full-screen SVG.
+- Bull Run 3D: matt surfaces are Lambert (no reflections), at most 2.3M pixels, half the frames when nothing moves. It checks its speed every
+  second, lowers sharpness step by step, then hands back to the drawn world and stays off for a week (`bxt-3d-level` in localStorage).
+  No graphics card in use = the 3D file isn't even downloaded.
+- A flex child with `overflow:hidden` shrinks instead of scrolling: give it `flex:none` (that's what cut off the end screen).

@@ -1,12 +1,13 @@
 // Bull Run in 3D. Bundled with three.js into /bullrun-3d.js (see _build/objects/README.md).
 // The game itself still runs in the page: this layer reads where the bulls, bear and candles are on every frame and draws
 // real models in the same place. If WebGL is missing or too slow it steps aside and the drawn version shows instead.
-import { WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, BufferGeometry, BufferAttribute, PlaneGeometry, ConeGeometry, CylinderGeometry, BoxGeometry, IcosahedronGeometry, CircleGeometry, MeshStandardMaterial, MeshBasicMaterial, DirectionalLight, HemisphereLight, Fog, Color, Object3D, CanvasTexture, PMREMGenerator, SphereGeometry, BackSide, ACESFilmicToneMapping, SRGBColorSpace, PCFSoftShadowMap, Vector3, DoubleSide } from "three";
+import { WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, BufferGeometry, BufferAttribute, PlaneGeometry, ConeGeometry, CylinderGeometry, BoxGeometry, IcosahedronGeometry, CircleGeometry, MeshStandardMaterial, MeshLambertMaterial, MeshBasicMaterial, DirectionalLight, HemisphereLight, Fog, Color, Object3D, CanvasTexture, PMREMGenerator, SphereGeometry, BackSide, ACESFilmicToneMapping, SRGBColorSpace, PCFShadowMap, Vector3, DoubleSide } from "three";
 import MODELS from "./models.json";
 
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches, FORCE = /[?&]3d=1/.test(location.search);
 const FOV = 30, TAN = Math.tan(FOV * Math.PI / 360);
-let R, scene, cam, land, bw = null, mode = "", W = 0, H = 0, D = 0, env, sun, coins, raf = 0, last = 0, slow = 0, frames = 0, dpr = 1, off = false, mx = 0, key = "";
+let R, scene, cam, land, bw = null, mode = "", W = 0, H = 0, D = 0, env, sun, coins, raf = 0, last = 0, n = 0, t0 = 0, t1 = 0, dpr = 1, off = false, mx = 0, key = "", lvl = 0, tk = 0;
+const QUAL = [1.5, 1.2, 1, .8], PIX = 2.3e6; // sharpness steps, and the most pixels it may ever draw
 const actors = new Map(), bars = new Map(), $ = (s, e) => (e || document).querySelector(s);
 
 /* ---------- small helpers ---------- */
@@ -25,10 +26,10 @@ const pal = () => PAL[dark() ? "night" : "day"];
 /* ---------- renderer ---------- */
 function boot() {
   const c = document.createElement("canvas"); c.className = "bw-3d"; c.setAttribute("aria-hidden", "true");
-  try { R = new WebGLRenderer({ canvas: c, alpha: true, antialias: true, powerPreference: "high-performance" }); } catch (e) { return false; }
-  R.outputColorSpace = SRGBColorSpace; R.toneMapping = ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = PCFSoftShadowMap;
+  try { R = new WebGLRenderer({ canvas: c, alpha: true, antialias: true, powerPreference: "high-performance", failIfMajorPerformanceCaveat: !FORCE }); } catch (e) { return false; }
+  R.outputColorSpace = SRGBColorSpace; R.toneMapping = ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = PCFShadowMap;
   c.addEventListener("webglcontextlost", e => { e.preventDefault(); stop(true); });
-  scene = new Scene(); cam = new PerspectiveCamera(FOV, 1, 10, 30000); dpr = Math.min(devicePixelRatio || 1, innerWidth < 900 ? 1.6 : 1.75);
+  scene = new Scene(); cam = new PerspectiveCamera(FOV, 1, 10, 30000); try { lvl = Math.min(3, parseInt(localStorage.getItem("bxt-3d-level")) || 0); } catch (e) {}
   // a soft studio around the models, so the metal has something to reflect
   const pm = new PMREMGenerator(R), rs = new Scene(), room = new Mesh(new SphereGeometry(10, 24, 16), new MeshBasicMaterial({ side: BackSide, vertexColors: true })), p = room.geometry.attributes.position, col = [];
   for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 10, k = Math.max(0, Math.min(1, y * .5 + .5)), s = .25 + k * k * 1.15; col.push(s * (1.02 - k * .06), s * .98, s * (.86 + k * .2)); }
@@ -70,6 +71,8 @@ function beast(kind, coat) {
 let blobT; function blob() { if (blobT) return blobT; const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"), g = x.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, "rgba(6,16,26,1)"); g.addColorStop(.55, "rgba(6,16,26,.5)"); g.addColorStop(1, "rgba(6,16,26,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return blobT = new CanvasTexture(c); }
 
 /* ---------- the land ---------- */
+// a matt surface with a little soft light of its own, standing in for the studio reflections (which cost far more to draw)
+function matt(o) { const m = new MeshLambertMaterial(o); m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * " + (dark() ? "vec3(.40,.44,.52)" : "vec3(.27,.28,.29)") + ";"); }; m.customProgramCacheKey = () => "matt" + dark(); return m; }
 function coat(o) { o.castShadow = o.receiveShadow = true; return o; }
 function build() {
   if (land) { scene.remove(land); land.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material.dispose) o.material.dispose(); }); }
@@ -93,27 +96,28 @@ function build() {
     const rk = Math.max(0, Math.min(1, (k - .17) / .13 + (up < .72 && k > .1 ? .5 : 0))); if (!pen || z < -S * 4.6) { const fz = Math.max(0, Math.min(1, (-z / S - 4.3) / 1.2)); c.lerp(ro.clone().lerp(r2, Math.max(0, Math.min(1, .5 + fbm(x / S * 3.2, y / S * 6, 2) * 1.9 + (up < .6 ? .25 : 0)))), rk); if (fz) c.lerp(fa, fz * .8); const line = .66 + noise(x / S * 5, z / S * 5) * .13 + (up < .5 ? .09 : 0) + fz * .22; if (k > line) c.copy(sn).multiplyScalar(.97 + j * .03); }
     c.offsetHSL(0, 0, (j - .5) * .022); for (let a = 0; a < 3; a++) c.toArray(cols, (i + a) * 3);
   }
-  f.setAttribute("color", new BufferAttribute(cols, 3)); land.add(coat(new Mesh(f, new MeshStandardMaterial({ vertexColors: true, roughness: .92, metalness: 0, envMapIntensity: .22 }))));
+  f.setAttribute("color", new BufferAttribute(cols, 3)); land.add(coat(new Mesh(f, matt({ vertexColors: true }))));
   // pines
-  const tiers = [[.30, .5, .33], [.24, .45, .60], [.17, .42, .86]], N = innerWidth < 900 ? 230 : 420, o = new Object3D(), tree = p.tree.map(k => new MeshStandardMaterial({ color: k, roughness: .9, flatShading: true, envMapIntensity: .3 })), spots = [];
+  const tiers = [[.30, .5, .33], [.24, .45, .60], [.17, .42, .86]], N = innerWidth < 900 ? 230 : 420, o = new Object3D(), tree = p.tree.map(k => matt({ color: k, flatShading: true })), spots = [];
   for (let i = 0; i < N * 6 && spots.length < N; i++) {
     const z = pen ? -S * (2.55 + r() * 1.9) : -S * (.25 + Math.pow(r(), .75) * 3.6), x = (r() - .5) * tw * .92; if (!pen && fbm(x / S * 1.3 + 20, z / S * 1.3, 2) < -.07) continue;
     const y = hgt(x, z); if ((y - base) / S > (pen ? .9 : .25)) continue; if (!pen && z > -S * .6 && Math.abs(x) < W * .28) continue; spots.push([x, y, z, S * (.1 + r() * .1) * (z > -S * .9 ? 1.25 : 1), r() * 6]);
   }
   tiers.forEach(([rad, hh, yy]) => { const cg = new ConeGeometry(rad, hh, 7); cg.translate(0, yy, 0); tree.forEach((m, t) => { const L = spots.filter((_, i) => i % 3 === t), im = new InstancedMesh(cg, m, L.length); L.forEach(([x, y, z, s, a], i) => { o.position.set(x, y - s * .05, z); o.scale.set(s * 1.25, s * 1.5, s * 1.25); o.rotation.set(0, a, 0); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }); land.add(coat(im)); }); });
   if (pen) { // the paddock fence, following the ground
-    const wood = new MeshStandardMaterial({ color: dark() ? "#4d3d36" : "#b98a5c", roughness: .8, flatShading: true }), zf = -S * 2.35, gap = S * .3, n = Math.ceil(tw / gap), y = hgt(0, zf), post = new InstancedMesh(new BoxGeometry(S * .032, S * .26, S * .032), wood, n);
+    const wood = matt({ color: dark() ? "#4d3d36" : "#b98a5c", flatShading: true }), zf = -S * 2.35, gap = S * .3, n = Math.ceil(tw / gap), y = hgt(0, zf), post = new InstancedMesh(new BoxGeometry(S * .032, S * .26, S * .032), wood, n);
     for (let i = 0; i < n; i++) { o.scale.set(1, 1, 1); o.rotation.set(0, 0, (r() - .5) * .04); o.position.set((i - n / 2) * gap, y + S * .11, zf); o.updateMatrix(); post.setMatrixAt(i, o.matrix); } land.add(coat(post));
     for (const k of [.075, .165]) { const b = coat(new Mesh(new BoxGeometry(tw, S * .024, S * .016), wood)); b.position.set(0, y + S * k, zf + S * .02); land.add(b); }
   }
   // clouds: soft clusters that drift
-  const cm = new MeshStandardMaterial({ color: p.cloud, roughness: 1, flatShading: true, envMapIntensity: .5, emissive: p.cloud, emissiveIntensity: dark() ? .06 : .22 }), clouds = new Group(); clouds.name = "clouds"; land.add(clouds);
+  const cm = new MeshLambertMaterial({ color: p.cloud, flatShading: true, emissive: p.cloud, emissiveIntensity: dark() ? .12 : .4 }), clouds = new Group(); clouds.name = "clouds"; land.add(clouds);
   for (let i = 0; i < (innerWidth < 900 ? 9 : 14); i++) {
-    const cl = new Group(), s = S * (.07 + r() * .06); for (let k = 0; k < 6; k++) { const b = new Mesh(new IcosahedronGeometry(1, 1), cm), t = k / 5 - .5; b.position.set(t * 3.4 * s, (r() * .3 - Math.abs(t) * .5) * s, (r() - .5) * s); b.scale.set(s * (1 - Math.abs(t) * .75), s * (.62 - Math.abs(t) * .4), s * .7); b.rotation.set(r() * 3, r() * 3, r() * 3); cl.add(b); }
+    const s = S * (.07 + r() * .06), pt = []; for (let k = 0; k < 6; k++) { const b = new Object3D(), t = k / 5 - .5; b.position.set(t * 3.4 * s, (r() * .3 - Math.abs(t) * .5) * s, (r() - .5) * s); b.scale.set(s * (1 - Math.abs(t) * .75), s * (.62 - Math.abs(t) * .4), s * .7); b.rotation.set(r() * 3, r() * 3, r() * 3); b.updateMatrix(); const ig = new IcosahedronGeometry(1, 1); ig.applyMatrix4(b.matrix); pt.push(...ig.attributes.position.array); ig.dispose(); }
+    const cg = new BufferGeometry(); cg.setAttribute("position", new BufferAttribute(new Float32Array(pt), 3)); cg.computeVertexNormals(); const cl = new Mesh(cg, cm);
     cl.position.set((r() - .5) * tw * .9, S * (pen ? .75 + r() * .4 : .75 + i * .24 + r() * .2), -S * (i % 3 ? 4.4 + r() * 2 : 1.8 + r())); cl.userData.v = (.4 + r()) * S * .006; cl.userData.w = tw * .5; clouds.add(cl);
   }
   // sunlight, with real shadows worked out once
-  const lx = -S * 2.6, ly = S * 2.3, lz = S * 1.1; sun.position.set(lx, ly + base, lz - S * 2); sun.target.position.set(0, base, -S * 2.4); sun.castShadow = true; const sc = sun.shadow.camera; sc.left = -S * 4; sc.right = S * 4; sc.top = S * 3.4; sc.bottom = -S * 3; sc.near = S * .1; sc.far = S * 9; sc.updateProjectionMatrix(); sun.shadow.mapSize.set(2048, 2048); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } sun.shadow.bias = -.0008; sun.shadow.normalBias = S * .004; R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = true;
+  const lx = -S * 2.6, ly = S * 2.3, lz = S * 1.1; sun.position.set(lx, ly + base, lz - S * 2); sun.target.position.set(0, base, -S * 2.4); sun.castShadow = true; const sc = sun.shadow.camera; sc.left = -S * 4; sc.right = S * 4; sc.top = S * 3.4; sc.bottom = -S * 3; sc.near = S * .1; sc.far = S * 9; sc.updateProjectionMatrix(); sun.shadow.mapSize.set(innerWidth < 900 ? 1024 : 2048, innerWidth < 900 ? 1024 : 2048); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } sun.shadow.bias = -.0008; sun.shadow.normalBias = S * .004; R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = true;
   const disc = new Mesh(new CircleGeometry(S * .3, 48), new MeshBasicMaterial({ color: dark() ? "#eef3ff" : "#fff8e0", fog: false, toneMapped: false })); disc.position.set(-tw * .3, S * (wide > 1 ? 1.35 : 1.05), -S * 9); const glow = new Mesh(new CircleGeometry(S * 1.7, 48), new MeshBasicMaterial({ map: halo(), transparent: true, depthWrite: false, fog: false, toneMapped: false, opacity: dark() ? .5 : .85 })); glow.position.copy(disc.position); glow.position.z -= 20; land.add(glow, disc); disc.name = "sun";
   if (!coins) { coins = new InstancedMesh(new CylinderGeometry(1, 1, .22, 18).rotateX(Math.PI / 2), new MeshStandardMaterial({ color: "#ffca45", metalness: 1, roughness: .2 }), 60); coins.count = 0; coins.frustumCulled = false; coins.userData.L = []; scene.add(coins); }
 }
@@ -153,19 +157,30 @@ function sync(dt, t) {
   const L = coins.userData.L, o = new Object3D(); coins.count = 0; for (let i = L.length - 1; i >= 0; i--) { const c = L[i]; c.t += dt; if (c.t > 1.5) { L.splice(i, 1); continue; } c.vy -= 760 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.z += c.vz * dt; o.position.set(c.x, c.y, c.z); o.rotation.set(c.r + c.t * c.w, c.t * c.w * .7, 0); o.scale.setScalar(c.s * Math.min(1, (1.5 - c.t) * 3)); o.updateMatrix(); coins.setMatrixAt(coins.count++, o.matrix); } coins.instanceMatrix.needsUpdate = true;
 }
 const $c = (g, n) => g.children.find(x => x.name === n);
-function size() { W = bw.clientWidth; H = bw.clientHeight; D = H / 2 / TAN; R.setPixelRatio(dpr); R.setSize(W, H, false); cam.aspect = W / H; cam.near = D * .2; cam.far = D + H * 14; cam.updateProjectionMatrix(); }
+function size() { W = bw.clientWidth; H = bw.clientHeight; D = H / 2 / TAN; dpr = Math.min(devicePixelRatio || 1, QUAL[lvl], Math.sqrt(PIX / (W * H))); R.setPixelRatio(dpr); R.setSize(W, H, false); cam.aspect = W / H; cam.near = D * .2; cam.far = D + H * 14; cam.updateProjectionMatrix(); }
+// Is anything really moving? If not, half the frames are enough: clouds drift just as nicely and the computer stays cool.
+function keep(v) { try { localStorage.setItem("bxt-3d-level", v); } catch (e) {} }
+function busy() { if (coins && coins.userData.L.length) return true; for (const a of actors.values()) if (a.userData.g.userData.run > .2) return true; const c = $(".bw-cam", bw), y = c ? c.getBoundingClientRect().top : 0, m = Math.abs(y - tick.y) > .3; tick.y = y; if (m) tick.m = 20; return --tick.m > 0; }
+tick.y = 0; tick.m = 0;
 function tick(now) {
-  raf = 0; if (off || !bw || !bw.isConnected || document.hidden) return; const dt = Math.min(.05, (now - last) / 1000 || .016), real = now - last; last = now;
-  const k = mode + bw.clientWidth + "x" + bw.clientHeight + dark(); if (k !== key) { key = k; size(); build(); }
+  raf = 0; if (off || !bw || !bw.isConnected || document.hidden) return; go();
+  const gap = now - tk; tk = now;
+  // Keep it smooth. Once a second: too slow, lower the sharpness a step and remember it; hopeless, hand back to the drawn version.
+  if (!FORCE) {
+    if (gap > 600) { t0 = now + 300; n = 0; } else if (now > t0) {
+      if (++n === 1) t1 = now; const el = now - t1;
+      if (el > 1000) { const ms = el / (n - 1); n = 0; if (ms > 23) { if (lvl < 3 && ms < 70) { lvl++; size(); t0 = now + 200; keep(lvl); } else if (ms > 34) { keep("off" + Date.now()); return stop(true); } } }
+    }
+  }
+  if (now - last < 30 && !busy()) return;
+  const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
+  const k = mode + bw.clientWidth + "x" + bw.clientHeight + dark(); if (k !== key) { key = k; size(); build(); t0 = performance.now() + 700; n = 0; }
   sync(dt, now / 1000); R.render(scene, cam); if (!bw.classList.contains("is3d")) bw.classList.add("is3d");
-  // keep it smooth: drop the resolution first, then hand back to the drawn version
-  if (!FORCE && real < 400 && ++frames > 12) { slow = slow * .95 + real * .05; if (frames > 70 && slow > 30) { if (dpr > 1) { dpr = 1; R.setPixelRatio(1); size(); frames = 0; slow = 0; } else if (slow > 48) return stop(true); } }
-  go();
 }
 function go() { if (!raf && bw && !off) raf = requestAnimationFrame(tick); }
 function stop(final) { off = !!final; cancelAnimationFrame(raf); raf = 0; if (bw) bw.classList.remove("is3d"); if (R && R.domElement.parentNode) R.domElement.remove(); }
 window.BR3D = {
-  attach(el, m) { if (off) return; if (!R && !boot()) { off = true; return; } actors.forEach(a => scene.remove(a)); actors.clear(); bars.forEach(b => scene.remove(b)); bars.clear(); if (coins) coins.userData.L.length = 0; bw = el; mode = m; el.insertBefore(R.domElement, el.querySelector(".bw-cam")); last = performance.now(); frames = 0; if (land) el.classList.add("is3d"); go(); },
+  attach(el, m) { if (off) return; if (!R && !boot()) { off = true; return; } actors.forEach(a => scene.remove(a)); actors.clear(); bars.forEach(b => scene.remove(b)); bars.clear(); if (coins) coins.userData.L.length = 0; bw = el; mode = m; el.insertBefore(R.domElement, el.querySelector(".bw-cam")); last = tk = performance.now(); t0 = last + 700; n = 0; if (land) el.classList.add("is3d"); go(); },
   get on() { return !!R && !off; }
 };
 const cur = document.querySelector("#brWorld .bw"); if (cur) window.BR3D.attach(cur, (cur.className.match(/bw-(climb|pen|duel)/) || [])[1]);

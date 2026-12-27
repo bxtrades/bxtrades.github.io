@@ -162,7 +162,7 @@ html body .nx-card b{font:500 1.3rem/1.25 var(--serif);letter-spacing:-.01em}htm
 html body :is(.btn.primary,.pill,.lpath-go,.tst-go,.qz-go,.savebtn,.gl-next,.g-go,.lv-go){background-image:none}
 html body :is(.btn.primary,.pill,.g-go){box-shadow:none!important}
 /* top bar and footer */
-html body .topbar{background:color-mix(in srgb,var(--paper) 94%,transparent);border-bottom:1px solid var(--soft-line)}
+html body .topbar{background:var(--paper);border-bottom:1px solid var(--soft-line)}
 html body .topbar .links a[aria-current="page"],html body .topbar .links .nav-explore[aria-current]{color:var(--deep)}
 html body .nx-row{gap:20px}
 

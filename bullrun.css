@@ -10,7 +10,7 @@ body.br-app .topbar,body.br-app .tabbar,body.br-app footer,body.br-app .site-ft,
 .br-world,.bw{position:absolute;inset:0;overflow:hidden}
 .bw{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .bw-cam{position:absolute;left:0;top:0;width:100%;transition:transform 1.1s cubic-bezier(.25,.9,.3,1);will-change:transform}
-.bw-sky{position:absolute;inset:0;transition:background-position 1.1s cubic-bezier(.25,.9,.3,1);background:linear-gradient(to bottom,var(--sky-top) 0%,var(--sky-hi) 13%,var(--sky-mid) 30%,var(--sky-lo) 48%,var(--sky-haze) 66%,var(--sky-ground) 84%,var(--sky-ground) 100%);background-repeat:no-repeat}
+.bw-sky{position:absolute;left:0;right:0;top:0;height:100%;transition:transform 1.1s cubic-bezier(.25,.9,.3,1);will-change:transform;background:linear-gradient(to bottom,var(--sky-top) 0%,var(--sky-hi) 13%,var(--sky-mid) 30%,var(--sky-lo) 48%,var(--sky-haze) 66%,var(--sky-ground) 84%,var(--sky-ground) 100%);background-repeat:no-repeat}
 .bw-stars{position:absolute;left:0;right:0;top:0;height:26%;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 33% 42%,#fff 60%,transparent),radial-gradient(1.4px 1.4px at 57% 12%,#fff 60%,transparent),radial-gradient(1px 1px at 78% 36%,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 91% 8%,#fff 60%,transparent),radial-gradient(1px 1px at 22% 70%,#fff 60%,transparent),radial-gradient(1px 1px at 66% 64%,#fff 60%,transparent);background-size:240px 240px;opacity:.85;animation:bwTw 4s ease-in-out infinite alternate}
 @keyframes bwTw{to{opacity:.45}}
 .bw-pen .bw-stars,.bw-duel .bw-stars{display:none}
@@ -756,3 +756,12 @@ body.br-app .topbar,body.br-app .tabbar,body.br-app footer,body.br-app .site-ft,
 html body .br-over h1.br-logo{font-weight:800!important;letter-spacing:-.065em!important}
 .br .br-field input:focus,.br .br-field input:focus-visible{outline:0!important}.br .br-field{border-radius:16px}.br .br-field:focus-within{outline:3px solid var(--hi);outline-offset:2px}
 @media(max-width:760px){.br .dl-t{top:64px!important;bottom:auto!important;margin-top:0!important}}
+
+/* the end card keeps its full height, so the screen behind it can scroll (it used to squash and cut off the bottom) */
+.br .br-deck.end .br-deck-in{flex:none}
+@media (min-width:900px){.br .br-deck.end{pointer-events:auto;padding:4px 0 28px;box-sizing:border-box;scrollbar-width:thin}}
+/* while the 3D world is showing, the drawn one underneath stands still and costs nothing */
+.is3d :is(.bw-e,.bw-bear,.dl-e,.bw-c,.dl-c) *{animation:none!important}
+.is3d :is(.bw-bull .bw-e,.bw-bear,.dl-e){filter:none!important}
+/* drawn world: the clouds sit still. Moving a shape inside a full-screen drawing makes the browser repaint all of it, every frame */
+.sc-l .cl,.bw-back .clouds{animation:none!important}

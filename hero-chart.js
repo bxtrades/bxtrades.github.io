@@ -1,4 +1,4 @@
-// A soft live chart behind the top of the homepage: candles either side of the headline (art.css fades them out behind the words).
+// A soft live chart behind the top of the homepage: candles either side of the headline (they fade out behind the words).
 // (Hidden on phones by index.html. Volume bars only show if a #bx-desk picture is on the page.) Decoration only: the prices and volumes are made up.
 // It moves like a real chart: the newest candle ticks up and down, leaves wicks, closes, then the chart steps
 // along one place and the next candle opens. The price has quiet spells, trends, pullbacks and bursts.
@@ -60,8 +60,9 @@
   function one(b, cx, c, now) {
     if (cx < -step || cx > W + step) return;
     // fainter in the middle, where the words are; the newest candle is a touch stronger
+    var off = Math.min(1, Math.max(0, (Math.abs(cx - W / 2) - 350) / 270)); if (wide && !off) return; // clear behind the words
     var mid = wide ? 0 : Math.max(0, 1 - Math.abs(cx - W / 2) / (W * .7)), bw = step * .56, a = y(Math.max(b.o, c)), z = y(Math.min(b.o, c));
-    g.fillStyle = c >= b.o ? up : dn; g.globalAlpha = (wide ? .5 : .13) * (1 - .68 * mid) * (now ? 1.5 : 1);
+    g.fillStyle = c >= b.o ? up : dn; g.globalAlpha = (wide ? .5 * off : .13) * (1 - .68 * mid) * (now ? 1.5 : 1);
     var al = g.globalAlpha; rect(cx - bw / 2 + 2, a + 2, bw, Math.max(2, z - a), 2);
     // the ink: a wobbly outline over the colour, like the drawings on the cards
     g.globalAlpha = Math.min(1, al * 1.25); sketch(b, cx - bw / 2, a, bw, Math.max(3, z - a)); g.stroke();
