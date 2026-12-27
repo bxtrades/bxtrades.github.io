@@ -72,3 +72,13 @@ html body .wb-t{background:var(--card);border:1px solid var(--soft-line);border-
 html body .ah-hero h1{line-height:1.09}
 .sig-card:not(.sig-main) .sig-pic.is-art{flex:1;margin-bottom:0}
 html body .tools-art .tl li>a>img.art{aspect-ratio:1.6;padding:6px 16px}
+/* the live chart and the graph paper behind the hero: strongest round the bull, clear behind the words */
+.hero-chart{position:absolute;z-index:0;top:0;left:50%;width:100vw;height:100%;transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity 1.6s ease;-webkit-mask-image:linear-gradient(90deg,transparent 43%,#000 57%);mask-image:linear-gradient(90deg,transparent 43%,#000 57%)}
+.hero-chart.is-on{opacity:1}
+.ah-in{position:relative;z-index:1}
+html body:has(>main.ah)::before{height:min(100vh,860px)!important;bottom:auto!important;-webkit-mask-image:linear-gradient(#000 45%,transparent)!important;mask-image:linear-gradient(#000 45%,transparent)!important}
+.ah-sculpt::before{opacity:.75}
+@media(max-width:860px){.hero-chart{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-chart{transition:none}}
+@media(max-width:1240px){.ah-sculpt{margin-inline:0}}
+@media(max-width:860px){.ah-sculpt{margin:-1.6rem auto -.6rem}}

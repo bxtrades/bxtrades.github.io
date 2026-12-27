@@ -2,6 +2,12 @@
 
 The house style for bxtrades.com. Read this before changing or adding anything, whether you're a person or an AI, so the site keeps looking like one thing made by one person.
 
+## The mix (27 Dec 2026): Boris's preferred direction, overrides "Premium look" where they differ
+Premium layout with hand-drawn pictures inside. Doodles (`_build/art.py`, `images/art`) on tools, menus, cards and page titles; rendered
+3D only for the bronze bull and inside Bull Run. Cooler off-white paper, flat gold buttons, a gold pen stroke (`pen.svg`) under the marked
+headline words instead of green italics. The live chart (`hero-chart.js`) and graph paper sit behind the homepage hero only, faded out
+behind the words; the chart is hidden on phones. Keep both: he asked for them back.
+
 ## Premium look (27 Dec 2026): read this first, it overrides older notes below about notebooks, ink outlines and drawings
 Boris asked for the whole site to feel "more premium and classy and expensive". The idea is a gallery, not a notebook.
 - **Pictures are rendered 3D objects** (`images/obj/*.webp`, made in `_build/objects`, see its README). One family: cream, deep green,
