@@ -149,6 +149,7 @@ Lessons can have extra click-the-chart exercises in a `drills` list in `data/cou
 - Edit `_build/journal_main.html` (page), `journal-app.js` (behaviour), `journal-calc.js` (all the maths), `journal.css`. Then run `node _build/journal_test.js` and `python3 _build/journal.py`. Raise the numbers in `V` in journal.py and in `sw.js` when a file changes.
 - Saved keys: `bxt-journal-v1` (trades), `bxt-journal-tests-v1` (tests), `bxt-journal-settings-v1`. All sync with accounts. Uploaded pictures are in IndexedDB and stay on the device. Every trade field except `id`, `date`, `inst`, `dir`, `mode` and `r` is optional, so old trades and ones from /replay keep working.
 - `mfe` = best R before the first stop would have hit, `mae` = worst R against you, `fxr` = FX Replay link, `tz` = the clock `time` was typed in. Sessions come from each city's own clock, so summer time looks after itself.
+- **Strategies** are the `tests` list in the code (`t.test` = strategy id, `t.setup` = its name). They're picked first on the form. Old trades with only a setup name get a strategy made for them (`adopt()`). The form shows only what's needed; anything optional goes in "More detail". The dashboard has three parts: Overview, What works, What if.
 - FX Replay is linked, not connected: there's no sync, only links and CSV import.
 
 ### Journal review fields, mastery and the weekly league

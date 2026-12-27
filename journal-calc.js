@@ -81,7 +81,7 @@
 
   // ---------- breakdowns ----------
   var DIMS = [
-    ["setup", "Setup", function (t) { return t.setup; }], ["sess", "Session", sessOf, SESSIONS],
+    ["setup", "Strategy", function (t) { return t.setup; }], ["sess", "Session", sessOf, SESSIONS],
     ["day", "Day", function (t) { return DAYS[new Date(t.date + "T12:00:00").getDay()]; }, DAYS.slice(1).concat(DAYS[0])],
     ["hour", "Hour", function (t, o) { if (!t.time) return ""; var c = clock(t.date, t.time, t.tz || here(), o.tz || here()); return c ? two(c.h) + ":00" : ""; }, "az"],
     ["inst", "Market", function (t) { return t.inst; }], ["dir", "Long or short", function (t) { return t.dir; }],

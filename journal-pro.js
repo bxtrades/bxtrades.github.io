@@ -20,7 +20,7 @@
     function put(k, label, t) { var o = g[k] || (g[k] = { k: k, label: label, ids: {}, l: [] }); o.ids[t.id] = 1; o.l.push(t); }
     list.forEach(function (t) {
       if (prev && prev.date === t.date) inDay++; else inDay = 1;
-      if (t.setup) put("s:" + t.setup, "Setup: " + t.setup, t);
+      if (t.setup) put("s:" + t.setup, "Strategy: " + t.setup, t);
       if (t.dir) put("d:" + t.dir, t.dir + "s", t);
       if (t.inst) put("i:" + t.inst, t.inst, t);
       var wd = new Date(t.date + "T12:00:00").getDay(); if (isFinite(wd)) put("w:" + wd, DAYS[wd], t);
