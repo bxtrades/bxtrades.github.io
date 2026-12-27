@@ -135,7 +135,7 @@ if __name__ == "__main__":
     out = page("/learn/real-days", "Real trading days, candle by candle: 5 interactive Nasdaq charts | BXTrades",
                "Play through five real Nasdaq days: a trend day, a choppy day, a fakeout, a Fed day and an inflation day. The chart stops and asks what you'd do. Free.",
                MAIN, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), ("Real days", "/learn/real-days")],
-               head_extra='<script>document.documentElement.classList.add("dk");document.documentElement.style.setProperty("--dk","#2f5f86")</script><link rel="stylesheet" href="/desk.css?v=3"><link rel="stylesheet" href="/real-days.css?v=1">',
+               head_extra='<script>document.documentElement.classList.add("dk");document.documentElement.style.setProperty("--dk","#2f5f86")</script><link rel="stylesheet" href="/desk.css?v=4"><link rel="stylesheet" href="/real-days.css?v=2">',
                scripts='<script src="/real-days.js?v=1"></script>')
     open(os.path.join(ROOT, "learn/real-days.html"), "w", encoding="utf-8").write(out)
     print("Built learn/real-days.html:", len(DAYS), "days,", sum(len(d["stops"]) for d in DAYS), "questions,", len(out) // 1024, "KB")

@@ -26,7 +26,7 @@ def font_css():
 
 def chart_css():
     """The chart rules from pages.css, with the light-mode colours filled in."""
-    V = {"--card": "#fbf9f4", "--paper": "#f3efe6", "--ink": "#1d1c1a", "--muted": "#6a645a", "--rule": "#cfc7b6", "--hi": "#f6d64a",
+    V = {"--card": "#fbf9f4", "--paper": "#f7f4ed", "--ink": "#1d1c1a", "--muted": "#6a645a", "--rule": "#cfc7b6", "--hi": "#f6d64a",
          "--green": "#1f7a4d", "--red": "#b5392b", "--mono": "'IBM Plex Mono',monospace", "--sans": "'IBM Plex Sans',sans-serif", "--paper-2": "#ece7dc", "--body-ink": "#3b3832"}
     rules = [ln for ln in open(os.path.join(ROOT, "pages.css"), encoding="utf-8").read().splitlines() if ln.startswith(".chs") or ln.startswith(".chs ")]
     css = "\n".join(rules)
@@ -65,7 +65,7 @@ CSS = font_css() + """
 body{margin:0;font:400 10.5pt/1.55 'IBM Plex Sans',sans-serif;color:#1d1c1a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;font-weight:700;line-height:1.15;margin:0}
 .mono{font-family:'IBM Plex Mono',monospace}
-.cover{height:257mm;display:flex;flex-direction:column;page-break-after:always;background:#f3efe6;border-radius:6mm;padding:16mm;
+.cover{height:257mm;display:flex;flex-direction:column;page-break-after:always;background:#f7f4ed;border-radius:6mm;padding:16mm;
   background-image:linear-gradient(rgba(29,28,26,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(29,28,26,.05) 1px,transparent 1px);background-size:7mm 7mm}
 .cover .top{display:flex;align-items:center;gap:4mm;font:700 15pt 'Source Serif 4',serif}
 .cover .top img{width:12mm;height:12mm;border-radius:50%}
@@ -91,7 +91,7 @@ h2{font-size:14pt;margin:5mm 0 2mm}
 p{margin:0 0 2.5mm}
 figure{margin:2mm 0 4mm;border:1px solid rgba(29,28,26,.16);border-radius:3mm;overflow:hidden;break-inside:avoid;background:#fbf9f4}
 figure svg{display:block;width:100%;height:auto;max-height:78mm}
-figcaption{font-size:9pt;color:#3b3832;padding:2mm 3mm;border-top:1px solid #cfc7b6;background:#f3efe6}
+figcaption{font-size:9pt;color:#3b3832;padding:2mm 3mm;border-top:1px solid #cfc7b6;background:#f7f4ed}
 .chp{display:grid;grid-template-columns:repeat(var(--n,2),1fr);gap:1px;background:#cfc7b6}
 table{width:100%;border-collapse:collapse;margin:1mm 0 3mm;font-size:9.5pt;break-inside:avoid}
 th{font:600 7.5pt 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.05em;text-align:left;background:#ece7dc;padding:1.6mm 2mm}
@@ -133,7 +133,7 @@ ol.steps li{margin:0 0 1mm}
 .chs .series{fill:none;stroke:#1d1c1a;stroke-width:2.5;stroke-linejoin:round}
 .chs .dot,.chs .bar{stroke:none}.chs .bar.k{fill:#1d1c1a}
 .chs .grid,.chs .gl{stroke:#e2ddd2;stroke-width:1}
-.chs .subbg{fill:#f3efe6;stroke:#cfc7b6}
+.chs .subbg{fill:#f7f4ed;stroke:#cfc7b6}
 .chs .hist.g{fill:#1f7a4d}.chs .hist.r{fill:#b5392b}
 """
 

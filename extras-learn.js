@@ -180,7 +180,7 @@
   }
   var passed = Object.keys(t).filter(function (k) { return t[k] >= 80; }).length, total = document.querySelectorAll(".lv-test").length || 9;
   var c = document.createElement("a"); c.className = "lv-review lv-cert"; c.href = "/certificate";
-  c.innerHTML = passed >= total ? "🎓 Your certificate is ready <span>· download and share it ›</span>" : "🎓 Course certificate <span>· pass all " + total + " level tests to unlock it (" + passed + " of " + total + " so far) ›</span>";
+  c.innerHTML = passed >= total ? "Your certificate is ready <span>· download and share it ›</span>" : "Course certificate <span>· pass all " + total + " level tests to unlock it (" + passed + " of " + total + " so far) ›</span>";
   var note = main.querySelector(".c-note"); main.insertBefore(c, note || null);
 })();
 

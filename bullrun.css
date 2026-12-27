@@ -743,3 +743,13 @@ body.br-app .topbar,body.br-app .tabbar,body.br-app footer,body.br-app .site-ft,
 /* the 3D layer: draws in place of these, which stay underneath to say where things are */
 .bw-3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;animation:brFade .5s}@keyframes brFade{from{opacity:0}}
 .is3d .bw-back,.is3d .bw-sh,.is3d .bw-stars{display:none}.is3d :is(.bw-e,.bw-bear,.dl-e) svg,.is3d .bw-c,.is3d :is(.dl-c,.dl-wick){visibility:hidden}.is3d .bw-spark,.is3d .bw-ring{display:none}
+
+/* ----- Home cards with rendered figures (27 Dec 2026): bronze on soft stages, one deep green card for today's run ----- */
+.br .br-deck.home .br-mode.m-daily{background:radial-gradient(70% 160% at 14% 20%,#24684e,#0f3d2c 58%,#0a2d20);color:#f6efdd;box-shadow:0 24px 46px -22px rgba(4,24,16,.85),inset 0 0 0 1px rgba(236,199,110,.28)}
+.br .m-daily .mi{left:0;bottom:0;width:196px}.br .m-daily .mi img{display:block;width:100%;height:auto}
+.m-daily .mt em{color:#e6c778}.m-daily .mt .fl{color:#ffc978}.br .m-daily .mt b{font-weight:500;color:#fbf5e6}.br .br-deck.home .m-daily .mt small{color:#d2dccd}
+.br .br-deck.home .m-daily .go{background:linear-gradient(#f8dc80,#ecc453);color:#2a1e06}
+.br .br-tile .ti,.br .m-bvb .ti,.br .m-blitz .ti,.br .m-stamp .ti{align-items:center;height:112px;background:radial-gradient(120% 100% at 50% 10%,#fffdf8,#efe6d4)}.br .br-tile .ti::after{content:none}
+.br .br-tile .ti img{display:block;height:100%;width:auto;max-width:none}.br .br-tile b{font-weight:500;font-size:1.28rem}
+[data-theme="dark"] .br .br-tile .ti,[data-theme="dark"] .br .m-bvb .ti,[data-theme="dark"] .br .m-blitz .ti,[data-theme="dark"] .br .m-stamp .ti{background:radial-gradient(120% 100% at 50% 10%,#33433c,#19211d)}
+@media(max-width:760px){.br .m-daily .mi{width:128px;bottom:8px}.br .br-tile .ti{height:84px}.br .br-tile b{font-size:1.02rem}}

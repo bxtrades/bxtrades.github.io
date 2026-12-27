@@ -1,33 +1,39 @@
 /* ===== COLOURS & FONTS: change these to restyle the whole site =====
-   Look: "trader's notebook" — paper, ink, highlighter, red/green pen. */
+   Look: "gallery": ivory paper, deep green, brass, quiet lines. See DESIGN.md, "Premium look". */
 :root {
-  --paper: #f3efe6;      /* page background */
-  --paper-2: #ebe5d8;    /* slightly darker paper for blocks */
+  --paper: #f7f4ed;      /* page background */
+  --paper-2: #efe9dc;    /* slightly darker paper for blocks */
   --ink: #1d1c1a;        /* main text */
   --muted: #6a645a;
-  --rule: #cfc7b6;       /* hairlines */
-  --hi: #f6d64a;         /* highlighter */
-  --green: #1f7a4d;      /* gains / up */
-  --red: #b5392b;        /* losses / down */
-  --card: #fbf9f4;       /* boxes and cards */
+  --rule: #dcd4c4;       /* hairlines */
+  --hi: #f0ca4d;         /* warm gold: the main action */
+  --green: #17694a;      /* gains / up */
+  --red: #a8362a;        /* losses / down */
+  --card: #fffdf9;       /* boxes and cards */
   --body-ink: #3b3832;   /* paragraph text */
   --on-hi: #1d1c1a;      /* text sitting on yellow */
+  --deep: #0f3d2c;       /* deep green: headline accents and the one feature panel */
+  --brass: #a67c2e;      /* small accents only */
+  --stage: radial-gradient(120% 90% at 50% 18%,#fffdf8 0,#f6f0e4 48%,#ebe2d0 100%);  /* behind the 3D objects */
   --serif: "Source Serif 4", Georgia, serif;
   --sans: "IBM Plex Sans", system-ui, sans-serif;
   --mono: "IBM Plex Sans", ui-monospace, monospace;
 }
 
-/* ===== DARK MODE ("night notebook") ===== */
+/* ===== DARK MODE ===== */
 :root[data-theme="dark"] {
-  --paper: #161719;
-  --paper-2: #1f2023;
-  --card: #1c1d20;
+  --paper: #111513;
+  --paper-2: #1a201d;
+  --card: #181e1b;
   --ink: #ece6d8;
   --body-ink: #cfc8b9;
   --muted: #9d978a;
-  --rule: #34332f;
-  --hi: #e3c23a;
-  --on-hi: #161719;
+  --rule: #2c3430;
+  --hi: #e2bb48;
+  --on-hi: #111513;
+  --deep: #8fcfae;
+  --brass: #d1a95a;
+  --stage: radial-gradient(120% 90% at 50% 18%,#2d3a34 0,#212b26 50%,#181f1b 100%);
   --green: #4fbf8a;
   --red: #e2675a;
   color-scheme: dark;

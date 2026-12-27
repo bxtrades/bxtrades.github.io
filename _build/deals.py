@@ -36,9 +36,9 @@ CSS = """<style>
 .dl-lead{font-size:1.1rem;line-height:1.55;max-width:38rem;margin:0;color:var(--body-ink)}
 .dl-ad{margin:1.1rem 0 0;font-size:.95rem;line-height:1.5;max-width:42rem;color:var(--body-ink)}
 .dl-ad b{background:var(--hi);color:#1d1c1a;padding:.05em .45em;border-radius:5px;margin-right:.35em}
-.dl-top{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;margin:1.6rem 0 .9rem;padding:1.3rem 1.6rem 1.35rem;background:var(--hi);color:#1d1c1a;border:2px solid #1d1c1a;border-radius:16px 20px 17px 21px/20px 16px 21px 17px}
+.dl-top{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;margin:1.6rem 0 .9rem;padding:1.3rem 1.6rem 1.35rem;background:var(--hi);color:#1d1c1a;border:1px solid var(--soft-line-strong);border-radius:16px}
 .dl-top p{margin:0}.dl-k{font-weight:600;font-size:1.02rem}.dl-c{font:700 clamp(2.5rem,9vw,4.2rem)/1.05 var(--mono);letter-spacing:.04em}.dl-both{font-size:1rem}
-.dl-copy{font:600 1.1rem var(--sans);min-height:54px;padding:0 1.6rem;background:#fbf9f4;color:#1d1c1a;border:2px solid #1d1c1a;border-radius:12px;cursor:pointer}.dl-copy:hover{background:#fff}
+.dl-copy{font:600 1.1rem var(--sans);min-height:54px;padding:0 1.6rem;background:#fbf9f4;color:#1d1c1a;border:1px solid var(--soft-line-strong);border-radius:12px;cursor:pointer}.dl-copy:hover{background:#fff}
 .dl-mini{display:flex;align-items:center;gap:.5rem;margin:.8rem 0 0;padding:.5rem .8rem;min-height:44px;font:500 .95rem var(--sans);color:var(--ink);background:color-mix(in srgb,var(--hi) 30%,var(--card));border:1.5px dashed color-mix(in srgb,var(--ink) 55%,transparent);border-radius:10px;cursor:pointer}
 .dl-mini b{font-weight:700;letter-spacing:.05em}.dl-mini em{font-style:normal;text-decoration:underline;text-underline-offset:3px;margin-left:auto}
 .dl-date{margin:0 0 1.8rem;font-size:.95rem;color:var(--muted)}.dl-date b{color:var(--ink)}

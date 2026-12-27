@@ -2,12 +2,12 @@
 // Pages: try the network first (so updates show straight away), fall back to the saved copy.
 // Files like CSS, JS and images: show the saved copy instantly, refresh it in the background.
 // Change VERSION whenever you want every visitor to drop their old saved copies.
-const VERSION = "bxt-v183";
+const VERSION = "bxt-v184";
 const CORE = [
   "/", "/tracker", "/prop-calculator", "/journal",
-  "/sessions", "/calendar", "/calendar.css?v=32", "/calendar.js?v=30", "/data/us-calendar.json", "/glossary", "/cheatsheet", "/candlestick-patterns-cheat-sheet", "/risk-management-cheat-sheet", "/trading-sessions-cheat-sheet", "/market-correlation-cheat-sheet", "/chart-patterns-cheat-sheet", "/smart-money-cheat-sheet", "/order-types-cheat-sheet", "/indicators-cheat-sheet", "/trading-setups-cheat-sheet", "/news-cheat-sheet", "/volume-profile-cheat-sheet", "/futures-contracts-cheat-sheet", "/prop-firm-eval-cheat-sheet", "/trading-psychology-cheat-sheet", "/trading-slang-cheat-sheet", "/win-rate-cheat-sheet", "/uk-trading-cheat-sheet", "/cheatsheets.css?v=5", "/links", "/privacy", "/terms", "/404.html",
-  "/videos", "/backtests", "/today", "/learn/", "/risk", "/pages.css?v=37", "/learn.js?v=21", "/course-fx.css?v=5", "/finish.css?v=6", "/art.css?v=5", "/notebook.css?v=8", "/hero-chart.js?v=5", "/chart-play.js?v=2", "/nl.js?v=6", "/lesson.css?v=6", "/course-fx.js?v=5", "/today.js?v=5", "/risk.js?v=7", "/data/course-menu.json", "/tools", "/community", "/replay",
-  "/style.css?v=42", "/site-extras.css?v=59", "/site-extras.js?v=98", "/site-fx.css?v=5", "/site-fx.js?v=5", "/extras-learn.js?v=3", "/tools.css?v=5", "/tool-kit.css?v=2", "/script.js?v=41", "/share.js", "/firms.js?v=1", "/desk.css?v=3", "/desk.js?v=3", "/import.js?v=1", "/journal-live.js?v=1", "/manifest.webmanifest",
+  "/sessions", "/calendar", "/calendar.css?v=32", "/calendar.js?v=30", "/data/us-calendar.json", "/glossary", "/cheatsheet", "/candlestick-patterns-cheat-sheet", "/risk-management-cheat-sheet", "/trading-sessions-cheat-sheet", "/market-correlation-cheat-sheet", "/chart-patterns-cheat-sheet", "/smart-money-cheat-sheet", "/order-types-cheat-sheet", "/indicators-cheat-sheet", "/trading-setups-cheat-sheet", "/news-cheat-sheet", "/volume-profile-cheat-sheet", "/futures-contracts-cheat-sheet", "/prop-firm-eval-cheat-sheet", "/trading-psychology-cheat-sheet", "/trading-slang-cheat-sheet", "/win-rate-cheat-sheet", "/uk-trading-cheat-sheet", "/cheatsheets.css?v=6", "/links", "/privacy", "/terms", "/404.html",
+  "/videos", "/backtests", "/today", "/learn/", "/risk", "/pages.css?v=37", "/learn.js?v=21", "/course-fx.css?v=5", "/finish.css?v=7", "/art.css?v=6", "/notebook.css?v=9", "/chart-play.js?v=2", "/nl.js?v=7", "/lesson.css?v=6", "/course-fx.js?v=5", "/today.js?v=5", "/risk.js?v=7", "/data/course-menu.json", "/tools", "/community", "/replay",
+  "/style.css?v=43", "/site-extras.css?v=60", "/site-extras.js?v=99", "/site-fx.css?v=5", "/site-fx.js?v=5", "/extras-learn.js?v=4", "/tools.css?v=5", "/tool-kit.css?v=2", "/script.js?v=41", "/share.js", "/firms.js?v=1", "/desk.css?v=4", "/desk.js?v=4", "/import.js?v=1", "/journal-live.js?v=1", "/manifest.webmanifest",
   "/images/icon-192.png", "/images/apple-touch-icon.png"
 ];
 

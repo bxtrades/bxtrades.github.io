@@ -348,7 +348,7 @@ open(os.path.join(ROOT, "learn/index.html"), "w", encoding="utf-8").write(page(
     "/learn/", "Free trading course: Trading Made Simple | BXTrades",
     f"A free trading course for complete beginners: {TOTAL} short lessons in order, from what trading is to your first practice trade, risk, strategy and prop firm evals.",
     hub_main, current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/")],
-    head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/notebook.css?v=8">', scripts='<script src="/learn.js?v=21"></script><script src="/lesson-find.js?v=2"></script><script src="/level-check.js?v=3"></script>' + FX_JS))
+    head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/notebook.css?v=9">', scripts='<script src="/learn.js?v=21"></script><script src="/lesson-find.js?v=2"></script><script src="/level-check.js?v=3"></script>' + FX_JS))
 
 # ---------- lesson search (lesson-find.js): title, idea, headings and key words of every lesson. Raise data-v on #lf when it changes ----------
 FIND = []
@@ -391,7 +391,7 @@ open(os.path.join(ROOT, "learn/find-your-level.html"), "w", encoding="utf-8").wr
     <script type="application/json" id="fl-data">{CHK_DATA}</script>
   </main>''',
     current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), ("Find your level", "/learn/find-your-level")],
-    head_extra='<link rel="stylesheet" href="/notebook.css?v=8">\n  <link rel="stylesheet" href="/pro.css?v=5">',
+    head_extra='<link rel="stylesheet" href="/notebook.css?v=9">\n  <link rel="stylesheet" href="/pro.css?v=6">',
     scripts='<script src="/pro-ink.js?v=1"></script><script src="/level-check.js?v=3"></script>'))
 
 # ---------- lesson pages ----------
@@ -584,7 +584,7 @@ for i, le in enumerate(flat):
     open(os.path.join(ROOT, f'learn/{le["id"]}.html'), "w", encoding="utf-8").write(page(
         f'/learn/{le["id"]}', seo_title(le["title"]), le["idea"], main,
         current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), (le["title"], f'/learn/{le["id"]}')],
-        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=6">', scripts='<script src="/learn.js?v=21"></script>' + FX_JS + '<script src="/nl.js?v=6" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
+        head_extra=FX_CSS + '\n  <link rel="stylesheet" href="/lesson.css?v=6">', scripts='<script src="/learn.js?v=21"></script>' + FX_JS + '<script src="/nl.js?v=7" defer></script>' + ('<script src="/playground.js?v=5" defer></script>' if le.get("play") else "")))
 
 lost = [(k, m) for k, v in MARKS.items() for m in v if (k, m) not in USED]
 assert not lost, f"Highlights that don't match the lesson text any more: {lost}"

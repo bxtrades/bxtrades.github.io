@@ -117,12 +117,12 @@ def join(xs):
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
 
 PICKS = [
-    ("💷", "Lowest list price", f'{cheapest["name"]}: {money(cheapest["allin"])} all-in, one-time, no activation fee.'),
-    ("📉", "End-of-day drawdown even when funded", join(eod_funded) + "."),
-    ("🚫", "No daily loss limit", join(no_dll) + " (Lucid and Topstep make it optional)."),
-    ("⚡", "Fewest days to pass", f'{fastest["name"]}: 1 day, with no best-day rule in the evaluation.'),
-    ("💰", "Biggest split", f'{best_split["name"]}: 100% of each payout, but only 6 payouts per account.'),
-    ("🔓", "No activation fee", join(no_act) + "."),
+    ('<svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 12.5V5h7.5L20 13.5 13.5 20 4 12.5M8.5 9h.01"/></svg>', "Lowest list price", f'{cheapest["name"]}: {money(cheapest["allin"])} all-in, one-time, no activation fee.'),
+    ('<svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 5v15h16M8 9l4 4 3-3 4 5"/></svg>', "End-of-day drawdown even when funded", join(eod_funded) + "."),
+    ('<svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17M6 6l12 12"/></svg>', "No daily loss limit", join(no_dll) + " (Lucid and Topstep make it optional)."),
+    ('<svg viewBox="0 0 24 24" width="24" height="24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3"/></svg>', "Fewest days to pass", f'{fastest["name"]}: 1 day, with no best-day rule in the evaluation.'),
+    ('<svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17M12 3.5V12l6 6"/></svg>', "Biggest split", f'{best_split["name"]}: 100% of each payout, but only 6 payouts per account.'),
+    ('<svg viewBox="0 0 24 24" width="24" height="24"><path d="M5.5 11h13v9h-13zM8 11V8a4 4 0 0 1 7.6-1.7"/></svg>', "No activation fee", join(no_act) + "."),
 ]
 picks = "".join(f'<li><span class="pf-pi" aria-hidden="true">{e}</span><b>{esc(t)}</b><span>{esc(d)}</span></li>' for e, t, d in PICKS)
 
@@ -158,8 +158,8 @@ CSS = '''<style>
 .pf-sec .pf-picks{padding-left:0}
 .pf-picks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
 .pf-picks li{display:grid;grid-template-columns:auto 1fr;column-gap:.7rem;row-gap:.15rem;align-content:start;padding:.9rem 1rem;background:var(--card);border:1px solid var(--soft-line);border-radius:calc(var(--radius) + 2px);box-shadow:var(--shadow-sm)}
-.pf-pi{grid-row:1/span 2;font-size:1.3rem;line-height:1.2}
-.pf-picks b{font:700 1rem/1.25 var(--serif)}
+.pf-pi{grid-row:1/span 2;line-height:0;padding-top:.1rem}.pf-pi svg{fill:none;stroke:var(--brass);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pf-picks b{font:500 1.12rem/1.25 var(--serif)}
 .pf-picks span:not(.pf-pi){font-size:.88rem;color:var(--body-ink)}
 .pf-bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;margin:0 0 .6rem}
 .pf-bar h2{margin:0;font-family:var(--serif);font-size:1.6rem}

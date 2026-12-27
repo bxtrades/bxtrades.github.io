@@ -665,7 +665,7 @@ def web():
     <div data-nl="sheet-{k}"></div>
     <p class="small muted">Education only, not financial advice. Trading is risky and most people who try it lose money.</p>
   </main>'''
-        h = page(x["path"], x["h1"] + ", free PDF | BXTrades", x["seo"], main, current="/cheatsheet", crumbs=[("Home", "/"), ("Cheat sheets", "/cheatsheet"), (x["title"], x["path"])], head_extra='<link rel="stylesheet" href="/cheatsheets.css?v=5">', scripts='<script src="/nl.js?v=6" defer></script>')
+        h = page(x["path"], x["h1"] + ", free PDF | BXTrades", x["seo"], main, current="/cheatsheet", crumbs=[("Home", "/"), ("Cheat sheets", "/cheatsheet"), (x["title"], x["path"])], head_extra='<link rel="stylesheet" href="/cheatsheets.css?v=6">', scripts='<script src="/nl.js?v=7" defer></script>')
         open(os.path.join(ROOT, x["path"].strip("/") + ".html"), "w", encoding="utf-8").write(h)
     print("cards and pages written")
 

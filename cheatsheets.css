@@ -1,9 +1,10 @@
 /* Cheat sheets: the three cards on /cheatsheet and the two pattern pages (_build/cheatsheets.py) */
 .cs-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.3rem 1.1rem;margin:1.8rem 0 3rem}
-html body .cs-card{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--ink);border-radius:var(--ink-r);box-shadow:5px 6px 0 color-mix(in srgb,#c39a2c 38%,var(--paper));overflow:hidden}
+html body .cs-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--soft-line-strong);border-radius:var(--ink-r);box-shadow:var(--lift);overflow:hidden}
 .cs-pre{display:block;background:#fff;border-bottom:1px solid var(--rule)}.cs-pre img{display:block;width:100%;height:auto}
 .cs-card>div{display:flex;flex-direction:column;flex:1;padding:1rem 1.1rem 1.1rem}
 html body .cs-card h3{font:600 1.3rem/1.2 var(--serif);margin:0 0 .3rem}.cs-card p{margin:0 0 .9rem;color:var(--body-ink);font-size:.95rem}
+html body .cs-card .btn.primary{background:none;color:var(--ink);border:1px solid var(--soft-line-strong);box-shadow:none!important}html body .cs-card .btn.primary:hover{background:color-mix(in srgb,var(--hi) 22%,var(--card));border-color:var(--brass)}
 .cs-go{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:auto}
 .cs-sec{font:600 1.7rem/1.2 var(--serif);margin:0;scroll-margin-top:90px}
 .ps-h{font:600 1.2rem/1.3 var(--serif);margin:2rem 0 .5rem}

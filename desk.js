@@ -3,19 +3,19 @@
 // what they've already built (so nothing inside the tools has to change). Look: desk.css. See DESIGN.md, "The tool desk".
 (function () {
   var path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "");
-  var RISK = { c: "#9a5712", tabs: [["size", "Your trade size", [".rk-mk", ".rk-grid"]], ["exit", "Exit plan and losing streaks", [".px-exit"]], ["how", "How it works", [".rk-how", ".mkp", ".mkp-more"]]] };
+  var RISK = { c: "#6b4216", tabs: [["size", "Your trade size", [".rk-mk", ".rk-grid"]], ["exit", "Exit plan and losing streaks", [".px-exit"]], ["how", "How it works", [".rk-how", ".mkp", ".mkp-more"]]] };
   var T = {
-    "/journal": { c: "#2b6d4c" },
+    "/journal": { c: "#17513b" },
     "/risk": RISK,
-    "/tracker": { c: "#1c6870", tabs: [["today", "Today", { l: [".add-trade", ".rules"], r: ["#daily-alert", ".px-eval", "#stats", ".bx-share"] }], ["progress", "Your progress", [".chart-box", "section.px:not(.px-eval)"]],
+    "/tracker": { c: "#12474e", tabs: [["today", "Today", { l: [".add-trade", ".rules"], r: ["#daily-alert", ".px-eval", "#stats", ".bx-share"] }], ["progress", "Your progress", [".chart-box", "section.px:not(.px-eval)"]],
       ["trades", "Every trade", [".table-wrap", ".tracker-actions"]], ["accounts", "All accounts and fees", [".ta-all"]], ["account", "Account and rules", ["#setup"]]] },
-    "/plan": { c: "#963f56" },
-    "/simulator": { c: "#2c649c", side: ".sim-grid > .box", tabs: [["odds", "Your odds", ["#simHero", ".sm-say"]], ["better", "How to improve them", ["#helpBox", ".sm-risk"]], ["how", "How it works", [".how"]]] },
-    "/prop-calculator": { c: "#a33f2d", side: [".pc-basic", "#pcMore"], tabs: [["size", "Your size", ["#pcHero"]], ["run", "Losing runs", [".pc-runbox"]], ["converter", "Points to money", ["#converter"]], ["notes", "Notes", [".tool-notes"]]] },
-    "/backtester": { c: "#56661f", side: ".bt-side", tabs: [["result", "Result", [".bt-head", "#bt-verdict", "#bt-kpis", ".bt-eqbox"]], ["trust", "Can you trust it?", [".px-trust"]], ["when", "When it works", [".bt-when"]],
+    "/plan": { c: "#6a2536" },
+    "/simulator": { c: "#1f3f66", side: ".sim-grid > .box", tabs: [["odds", "Your odds", ["#simHero", ".sm-say"]], ["better", "How to improve them", ["#helpBox", ".sm-risk"]], ["how", "How it works", [".how"]]] },
+    "/prop-calculator": { c: "#6e2a1c", side: [".pc-basic", "#pcMore"], tabs: [["size", "Your size", ["#pcHero"]], ["run", "Losing runs", [".pc-runbox"]], ["converter", "Points to money", ["#converter"]], ["notes", "Notes", [".tool-notes"]]] },
+    "/backtester": { c: "#3d4a1c", side: ".bt-side", tabs: [["result", "Result", [".bt-head", "#bt-verdict", "#bt-kpis", ".bt-eqbox"]], ["trust", "Can you trust it?", [".px-trust"]], ["when", "When it works", [".bt-when"]],
       ["trades", "Every trade", [".bt-tc", ".bt-all"]], ["how", "How it works", [".bt-how"]]] },
-    "/sessions": { c: "#29496c", tabs: [["now", "Right now", [".sc-hero", ".sc-day", "#sessions", ".sc-remind", ".sc-clocks", ".bx-share"]], ["busy", "When it moves", [".sc-move"]], ["news", "This week's news", ["#news-alert, .gloss-group, #tv-news, :scope > p"]]] },
-    "/replay": { c: "#3d5a68", slim: true }
+    "/sessions": { c: "#1d3450", tabs: [["now", "Right now", [".sc-hero", ".sc-day", "#sessions", ".sc-remind", ".sc-clocks", ".bx-share"]], ["busy", "When it moves", [".sc-move"]], ["news", "This week's news", ["#news-alert, .gloss-group, #tv-news, :scope > p"]]] },
+    "/replay": { c: "#2c434e", slim: true }
   };
   if (/-(position|lot)-size-calculator$/.test(path)) T[path] = RISK;
   var C = T[path], host = document.querySelector("main.page, body > .wrap");

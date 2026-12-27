@@ -115,7 +115,7 @@
     var phone = document.createElement("div"); phone.className = "links-all"; phone.innerHTML = allHtml; links.appendChild(phone);
   }
 
-  // a card in a menu: link, drawing (images/art), its colour, name, one short line
+  // a card in a menu: link, picture (images/obj), a colour (unused by the look since Dec 2026), name, one short line
   function tile(t) { return '<a class="mm" href="' + t[0] + '" style="--c:' + t[2] + '"' + (t[0].split("#")[0] === here ? ' aria-current="page"' : "") + '><i data-art="' + t[1] + '" aria-hidden="true"></i><span><b>' + t[3] + "</b><small>" + t[4] + "</small></span></a>"; }
   function art(panel) { if (panel.dataset.art || !window.BXArt) return; panel.dataset.art = 1; BXArt(panel); }
 
@@ -164,8 +164,8 @@
     };
     caretFor(brLink);
     makeMenu(brLink, "mega-bull", '<div class="bm">' +
-      '<a class="bm-day" href="/bullrun?play=daily"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#a9bbdc" d="M0 92 50 58 96 88 150 50 210 96 262 66 330 94 400 60V150H0Z"/><path fill="#8d8f9a" d="M170 150 262 34 286 20 316 36 400 142V150Z"/><path fill="#fff" d="M250 49 286 20 326 48 304 43 286 52 268 43Z"/><path fill="#7fae74" d="M0 120Q90 98 190 116T400 108V150H0Z"/></svg><span class="bm-t"><b>Daily Charge</b><span data-br-day></span></span><span class="bm-go" data-br-go></span></a>' +
-      '<div class="bm-m"><a href="/bullrun?play=blitz" style="--c:#c9693f"><i aria-hidden="true">⚡</i><span><b>Blitz</b><small data-br-blitz></small></span></a><a href="/bullrun?play=bvb" style="--c:#3f8f63"><i aria-hidden="true">🐂</i><span><b>Bulls vs Bears</b><small>Live, one against one</small></span></a><a href="/bullrun?play=stampede" style="--c:#6d63a8"><i aria-hidden="true">🏁</i><span><b>Stampede</b><small>Group race, 2 to 20 players</small></span></a></div></div>' +
+      '<a class="bm-day" href="/bullrun?play=daily"><img src="/images/obj/bullrun.webp?v=1" alt="" width="640" height="480" decoding="async" loading="lazy"><span class="bm-t"><b>Daily Charge</b><span data-br-day></span></span><span class="bm-go" data-br-go></span></a>' +
+      '<div class="bm-m"><a href="/bullrun?play=blitz" style="--c:#c9693f"><i aria-hidden="true"><img src="/images/obj/blitz.webp?v=1" alt="" loading="lazy" decoding="async"></i><span><b>Blitz</b><small data-br-blitz></small></span></a><a href="/bullrun?play=bvb" style="--c:#3f8f63"><i aria-hidden="true"><img src="/images/obj/duel.webp?v=1" alt="" loading="lazy" decoding="async"></i><span><b>Bulls vs Bears</b><small>Live, one against one</small></span></a><a href="/bullrun?play=stampede" style="--c:#6d63a8"><i aria-hidden="true"><img src="/images/obj/stampede.webp?v=1" alt="" loading="lazy" decoding="async"></i><span><b>Stampede</b><small>Group race, 2 to 20 players</small></span></a></div></div>' +
       '<div class="mega-foot"><span>Right answers climb the mountain. Wrong ones meet the bear.</span><a href="/bullrun">Open Bull Run →</a></div>',
       { desktopOnly: true, cls: "mega-bull", onOpen: drawBull });
   }
@@ -419,22 +419,22 @@
   foot.parentNode.insertBefore(sec, foot);
 })();
 
-// ----- Drawings: one hand-drawn picture beside each page title, and on the "What's next?" cards -----
-// The files come from _build/art.py. A page not listed here has none (lessons and Bull Run on purpose).
+// ----- Pictures: one rendered object beside each page title, on the "What's next?" cards and in the menus -----
+// The files come from _build/objects (Blender). A page not listed here has none (lessons and Bull Run on purpose).
 (function () {
-  var V = "1", cache = {};
-  function load(k) { return cache[k] || (cache[k] = fetch("/images/art/" + k + ".svg?v=" + V).then(function (r) { if (!r.ok) throw 0; return r.text(); })); }
-  // fills every empty data-art spot with its drawing, and hands the drawing's colour to the card around it
-  window.BXArt = function (root) { root.querySelectorAll("[data-art]").forEach(function (el) { load(el.dataset.art).then(function (t) { el.innerHTML = t; var c = el.firstChild.style.getPropertyValue("--c"); var card = el.closest(".nx-card, .wb-t"); if (card) card.style.setProperty("--c", c); }).catch(function () {}); }); };
+  var V = "1";
+  function pic(k) { return '<img class="art" src="/images/obj/' + k + '.webp?v=' + V + '" alt="" width="640" height="480" decoding="async">'; }
+  // fills every empty data-art spot with its picture
+  window.BXArt = function (root) { root.querySelectorAll("[data-art]").forEach(function (el) { if (!el.firstChild) el.innerHTML = pic(el.dataset.art); }); };
   BXArt(document);
   var P = { "/progress": "progress", "/community": "discord", "/league": "league", "/quiz": "quiz", "/about": "about", "/videos": "videos", "/playground": "playground", "/today": "today", "/cheatsheet": "cheatsheet", "/candlestick-patterns-cheat-sheet": "sheet-candles", "/chart-patterns-cheat-sheet": "sheet-charts", "/smart-money-cheat-sheet": "sheet-smc", "/order-types-cheat-sheet": "sheet-orders", "/indicators-cheat-sheet": "sheet-indicators", "/trading-setups-cheat-sheet": "sheet-setups", "/news-cheat-sheet": "sheet-news", "/risk-management-cheat-sheet": "sheet-risk", "/trading-sessions-cheat-sheet": "sheet-sessions", "/market-correlation-cheat-sheet": "sheet-markets", "/volume-profile-cheat-sheet": "sheet-volume", "/futures-contracts-cheat-sheet": "sheet-contracts", "/prop-firm-eval-cheat-sheet": "sheet-evals", "/trading-psychology-cheat-sheet": "sheet-moment", "/trading-slang-cheat-sheet": "sheet-slang", "/win-rate-cheat-sheet": "sheet-win", "/uk-trading-cheat-sheet": "sheet-uk",
     "/glossary": "glossary", "/journal": "journal", "/plan": "plan", "/risk": "risk", "/prop-firms": "prop-firms", "/prop-calculator": "prop-calculator", "/simulator": "simulator", "/tracker": "tracker", "/sessions": "sessions",
     "/calendar": "calendar", "/templates": "templates", "/vote": "vote", "/media": "media", "/backtester": "backtester", "/backtests": "backtests", "/week-ahead": "week-ahead" };
   var path = location.pathname.replace(/\.html$/, "").replace(/\/$/, ""), k = document.querySelector("main.notfound") ? "lost" : P[path], h1 = document.querySelector("main h1, .wrap > header h1, h1");
   if (!k || !h1) return;
-  load(k).then(function (t) {
+  (function () {
     var box = document.createElement("span"), host = h1.parentNode, prev = h1.previousElementSibling, first = prev && /kicker|eyebrow|qz-k/.test(prev.className) ? prev : h1;
-    box.className = "pg-art"; box.setAttribute("aria-hidden", "true"); box.innerHTML = t;
+    box.className = "pg-art"; box.setAttribute("aria-hidden", "true"); box.innerHTML = pic(k);
     if (getComputedStyle(host).position === "static") host.style.position = "relative";
     host.insertBefore(box, first);
     // sits to the right of the title; steps outside a narrow page, and gives way if it would touch any words
@@ -454,7 +454,7 @@
       if (hits()) { box.classList.remove("is-sm"); box.classList.add("is-out"); if (box.getBoundingClientRect().right > document.documentElement.clientWidth - 12) box.classList.add("is-off"); }
     }
     place(); addEventListener("resize", place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-  }).catch(function () {});
+  })();
 })();
 
 // ----- XP and levels: worked out from progress the site already saves, so it's right from day one
@@ -646,7 +646,7 @@ window.BX_PATHS = {
 
 // ----- Lesson, course and glossary extras live in /extras-learn.js, loaded only on those pages (saves every other page the download) -----
 if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-toc")) {
-  var xs = document.createElement("script"); xs.src = "/extras-learn.js?v=3"; xs.defer = true; document.body.appendChild(xs);
+  var xs = document.createElement("script"); xs.src = "/extras-learn.js?v=4"; xs.defer = true; document.body.appendChild(xs);
 }
 
 // ----- Mastery per lesson (the Khan Academy idea) -----

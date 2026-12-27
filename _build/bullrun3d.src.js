@@ -1,4 +1,4 @@
-// Bull Run in 3D. Bundled with three.js into /bullrun-3d.js (see _build/bullrun3d.md).
+// Bull Run in 3D. Bundled with three.js into /bullrun-3d.js (see _build/objects/README.md).
 // The game itself still runs in the page: this layer reads where the bulls, bear and candles are on every frame and draws
 // real models in the same place. If WebGL is missing or too slow it steps aside and the drawn version shows instead.
 import { WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, BufferGeometry, BufferAttribute, PlaneGeometry, ConeGeometry, CylinderGeometry, BoxGeometry, IcosahedronGeometry, CircleGeometry, MeshStandardMaterial, MeshBasicMaterial, DirectionalLight, HemisphereLight, Fog, Color, Object3D, CanvasTexture, PMREMGenerator, SphereGeometry, BackSide, ACESFilmicToneMapping, SRGBColorSpace, PCFSoftShadowMap, Vector3, DoubleSide } from "three";

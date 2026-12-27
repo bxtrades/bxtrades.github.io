@@ -2,7 +2,22 @@
 
 The house style for bxtrades.com. Read this before changing or adding anything, whether you're a person or an AI, so the site keeps looking like one thing made by one person.
 
-## The idea: a trader's notebook
+## Premium look (27 Dec 2026): read this first, it overrides older notes below about notebooks, ink outlines and drawings
+Boris asked for the whole site to feel "more premium and classy and expensive". The idea is a gallery, not a notebook.
+- **Pictures are rendered 3D objects** (`images/obj/*.webp`, made in `_build/objects`, see its README). One family: cream, deep green,
+  brass, a little oxblood, soft shadow. They stand on `--stage` (a soft light patch), never on a flat colour. No new line doodles.
+  `BXArt()` in site-extras.js fills any empty `data-art="name"` spot. Raise `V` there and `?v=` in the HTML when a picture changes.
+- **Bronze is only for the bull and the bear.** The homepage hero is the bull on its plinth (`hero.webp`, phone copy `hero-m.webp`).
+- **Headlines** are Source Serif 4 at weight 500, tight. The marked words (`.hl`) turn italic deep green (`--deep`); the marker swipe
+  is only for key sentences inside lessons. Big answers in tools get a fine gold rule under the number.
+- **Cards**: 1px `--soft-line`, 18px corners, `--lift` (hover `--lift-2`). No dark outlines, no offset "sticker" shadows, no wobbly corners.
+- **Colour**: `--deep` green for accents and the one dark panel on the homepage (Discord); `--brass` for small labels and selected edges;
+  `--hi` (warm gold) only for the main action. Rows of downloads are quiet outline buttons.
+- **Tool pages**: a jewel-toned band per tool (`c:` in desk.js) with the object standing on it, page and panels in ivory.
+- **Dark mode** is a green-black (`#111513`), not grey. Check every change in both.
+- No emoji in headings or cards: use a thin brass line icon (see "At a glance" on /prop-firms) or a rendered object.
+
+## The old idea: a trader's notebook (replaced, see above)
 
 Cream paper, black ink, a yellow highlighter, and a red and a green pen. Everything should look like it could be drawn in that notebook, with flat colour and printed type, but kept soft and calm: thin light lines, gentle shadows and rounded corners (changed Dec 2026, because the old hard black edges felt harsh). It should never look like a glossy app template.
 
@@ -593,3 +608,10 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - `bullrun-art.js` (`window.BRArt`, loaded before bullrun.js) draws everything as SVG: `bull(coat)`, `bear()`, `scene()` (layered mountains, `data-d` = how fast a layer slides as you climb), `meadow()` (lobby), `icon()`, `mark()` (how an answer went), `crest()` (finish badge). Colours are the `--ra1` to `--fn` variables at the end of bullrun.css, with a night set.
 - Interface text has no emoji. They stay only in shared results, the live-room messages (`EMO`, matched by `BRArt.grid`) and chat emotes. Icons are HTML, so never put one through `textContent` or `esc()`.
 - Panels are solid cream cards, not dark glass. On phones, the wrong options you didn't pick disappear after an answer so nothing is cut off.
+
+## Bull Run in 3D (27 Dec 2026)
+- `/bullrun-3d.js` (three.js, about 170 KB zipped) loads after the page. It hides the drawn world and draws a real 3D one that follows
+  the same page elements every frame, so the game code, labels and hit areas are untouched. Source and build: `_build/objects/README.md`.
+- It is skipped with data saver, on 2g, without WebGL2 and with `?3d=0`; `?3d=1` forces it. If frames are slow it lowers its resolution,
+  then hands back to the drawn world. So `bullrun-art.js` must keep working on its own: test both.
+- The home cards use `duel`, `stampede`, `blitz` and `bullrun` from images/obj. Small bulls in lists and chat stay drawn (each has a coat colour).

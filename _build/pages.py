@@ -32,7 +32,7 @@ TODAY = '''  <main class="page td" id="today">
 open(os.path.join(ROOT, "today.html"), "w", encoding="utf-8").write(page(
     "/today", "Today's market brief | BXTrades",
     "Your daily market brief: today's news in your time zone, which markets are open, a 2-minute lesson and the daily Bull Run game.",
-    TODAY, current="/today", crumbs=[("Home", "/"), ("Today", "/today")], scripts='<script src="/today.js?v=5"></script><script src="/nl.js?v=6" defer></script>'))
+    TODAY, current="/today", crumbs=[("Home", "/"), ("Today", "/today")], scripts='<script src="/today.js?v=5"></script><script src="/nl.js?v=7" defer></script>'))
 
 if os.path.exists(os.path.join(os.path.dirname(__file__), "risk_main.html")):
     open(os.path.join(ROOT, "risk.html"), "w", encoding="utf-8").write(page(
@@ -41,7 +41,7 @@ if os.path.exists(os.path.join(os.path.dirname(__file__), "risk_main.html")):
         open(os.path.join(os.path.dirname(__file__), "risk_main.html"), encoding="utf-8").read().replace("</main>",
             '<p class="mkp-more">Guides for each market: <a href="/forex-position-size-calculator">Forex lot size</a> · <a href="/gold-lot-size-calculator">Gold lot size</a> · <a href="/futures-position-size-calculator">NQ and ES contracts</a> · <a href="/crypto-position-size-calculator">Crypto</a> · <a href="/stock-position-size-calculator">Stocks</a></p>\n  </main>', 1),
         current="/tools", og="og-calc.jpg", crumbs=[("Home", "/"), ("Tools", "/tools"), ("Risk calculator", "/risk")],
-        head_extra='<link rel="stylesheet" href="/pro.css?v=5">', scripts='<script src="/pro-ink.js?v=1"></script><script src="/risk-pro.js?v=2"></script><script src="/risk.js?v=7"></script>'))
+        head_extra='<link rel="stylesheet" href="/pro.css?v=6">', scripts='<script src="/pro-ink.js?v=1"></script><script src="/risk-pro.js?v=2"></script><script src="/risk.js?v=7"></script>'))
 print("Built today.html" + (" and risk.html" if os.path.exists(os.path.join(ROOT, "risk.html")) else ""))
 
 # ---------- Market calculator pages (for people searching "gold lot size calculator" etc.) ----------
@@ -132,5 +132,5 @@ if _RM:
         open(os.path.join(ROOT, mk["slug"] + ".html"), "w", encoding="utf-8").write(page(
             "/" + mk["slug"], mk["title"], mk["desc"], body, current="/tools", og="og-calc.jpg",
             crumbs=[("Home", "/"), ("Tools", "/tools"), ("Risk calculator", "/risk"), (mk["short"], "/" + mk["slug"])],
-            head_extra='<link rel="stylesheet" href="/pro.css?v=5">', scripts='<script src="/pro-ink.js?v=1"></script><script src="/risk-pro.js?v=2"></script><script src="/risk.js?v=7"></script>'))
+            head_extra='<link rel="stylesheet" href="/pro.css?v=6">', scripts='<script src="/pro-ink.js?v=1"></script><script src="/risk-pro.js?v=2"></script><script src="/risk.js?v=7"></script>'))
     print("Built", len(MKT), "market calculator pages")

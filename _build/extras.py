@@ -34,7 +34,7 @@ open(os.path.join(ROOT, "certificate.html"), "w", encoding="utf-8").write(page(
     <div id="cert" aria-live="polite"></div>'''),
     current="/learn/", og="og-certificate.jpg", crumbs=[("Home", "/"), ("Free course", "/learn/"), ("Certificate", "/certificate")],
     scripts=f'<script>window.BX_CERT = {json.dumps(cert, ensure_ascii=False)};</script>\n<script src="/certificate.js?v={V["certificate"]}"></script>',
-    head_extra='<link rel="stylesheet" href="/notebook.css?v=8">'))
+    head_extra='<link rel="stylesheet" href="/notebook.css?v=9">'))
 
 # Trading plan builder
 open(os.path.join(ROOT, "plan.html"), "w", encoding="utf-8").write(page(
@@ -47,7 +47,7 @@ open(os.path.join(ROOT, "plan.html"), "w", encoding="utf-8").write(page(
     <div id="plan"></div>''', cls="pl"),
     current="/tools", og="og-plan.jpg", crumbs=[("Home", "/"), ("Tools", "/tools"), ("Trading plan", "/plan")],
     scripts=f'<script src="/plan.js?v={V["plan"]}"></script>',
-    head_extra='<link rel="stylesheet" href="/pro.css?v=5">\n  <link rel="stylesheet" href="/plan.css?v=1">'))
+    head_extra='<link rel="stylesheet" href="/pro.css?v=6">\n  <link rel="stylesheet" href="/plan.css?v=2">'))
 # Weekly league
 open(os.path.join(ROOT, "league.html"), "w", encoding="utf-8").write(page(
     "/league", "Weekly XP league | BXTrades",

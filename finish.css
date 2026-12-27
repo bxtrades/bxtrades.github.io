@@ -130,23 +130,38 @@ html body .ah-deal .code,html body .ah-deal .code .mono{color:var(--ink)}html bo
 @media(max-width:600px){.bdg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tst-res~.tst-acts,.sk-done+.tst-acts{margin-top:1.1rem}
 
-/* ---------- Doodles across the site (23 Dec 2026). See DESIGN.md, "Drawings" ----------
-   Ink outline = a card you can open. Calculators, charts, tables and reading text stay clean. */
-.art{display:block;width:100%;height:auto;fill:none;overflow:visible}
-.art-c{fill:var(--c);opacity:.8;transform:translate(3.5px,3.5px)}
-.art-l{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-:root[data-theme="dark"] .art-c{opacity:.62}
-.pg-art{position:absolute;right:0;width:168px;pointer-events:none}
-.pg-art.is-top{position:static;display:block;margin:0 auto .6rem}.pg-art.is-sm{width:104px}
-.pg-art.is-out{right:auto;left:calc(100% + 28px);width:150px}.pg-art.is-off{display:none}
-@media(max-width:759px){.pg-art:not(.is-top){width:84px;right:0}}
+/* ---------- The premium look (27 Dec 2026). See DESIGN.md, "Premium look" ----------
+   Rendered objects on soft stages, hairline cards, one deep green, brass for small accents. */
+html{--ink-r:18px;--lift:0 1px 2px rgba(40,32,16,.04),0 14px 34px -22px rgba(60,46,18,.34);--lift-2:0 2px 4px rgba(40,32,16,.04),0 26px 54px -28px rgba(60,46,18,.42)}
+html[data-theme="dark"]{--lift:0 1px 2px rgba(0,0,0,.3),0 14px 34px -20px rgba(0,0,0,.7);--lift-2:0 2px 4px rgba(0,0,0,.3),0 26px 54px -26px rgba(0,0,0,.8)}
+html{--soft-line:rgba(62,50,24,.13);--soft-line-strong:rgba(62,50,24,.24)}html[data-theme="dark"]{--soft-line:rgba(236,230,216,.1);--soft-line-strong:rgba(236,230,216,.2)}
+/* headlines: lighter, tighter, larger letterforms; the marked words turn italic green instead of highlighter */
+html body :is(h1,h2){font-weight:500!important;font-optical-sizing:auto}
+html body h1{letter-spacing:-.028em!important}html body h2{letter-spacing:-.018em!important}
+html body main h1 .hl,html body h1 .hl,html body main h1.page-title .hl{background:none!important;box-shadow:none!important;animation:none!important;padding:0;font-style:italic;font-weight:400;color:var(--deep)}html body h1 .hl::before,html body h1 .hl::after{display:none!important}
+html body main :is(p,li,h2,h3) .hl{background:linear-gradient(transparent 88%,color-mix(in srgb,var(--hi) 85%,transparent) 88%)!important;padding:0}
+/* small label above a title */
+html body main :is(.page-kicker,.kicker,.eyebrow,.ah .k,.sig-txt .k){color:var(--brass);letter-spacing:.01em;text-transform:none}
+/* pictures */
+.art{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+[data-art]:not(:empty)>.art{animation:artIn .5s var(--ease) both}@keyframes artIn{from{opacity:0}}
+.pg-art{position:absolute;right:0;width:236px;pointer-events:none}
+.pg-art.is-top{position:static;display:block;margin:0 auto .2rem;width:200px}.pg-art.is-sm{width:148px}
+.pg-art.is-out{right:auto;left:calc(100% + 14px);width:200px}.pg-art.is-off{display:none}
+@media(max-width:759px){.pg-art:not(.is-top){width:112px;right:0}}
 @media print{.pg-art{display:none}}
-html{--ink-r:16px 22px 15px 24px/22px 15px 24px 16px}
-html body :is(.nx-card,.sig-grid .sig-card,.tools-art .tl li>a,.lk-card,.c-play,.course .lv-review,.course .lv-cert,.tmpl){border:2px solid var(--ink);border-radius:var(--ink-r);box-shadow:5px 6px 0 color-mix(in srgb,var(--c,#c39a2c) 38%,var(--paper))}
-@media(hover:hover){html body :is(.nx-card,.sig-grid .sig-card,.tools-art .tl li>a,.lk-card,.c-play,.course .lv-review,.tmpl):hover{box-shadow:7px 9px 0 color-mix(in srgb,var(--c,#c39a2c) 48%,var(--paper));transform:translate(-1px,-3px)}}
-html body .nx-card{background:color-mix(in srgb,var(--c,#c39a2c) 15%,var(--card))}
-.nx-card .nx-art{display:block;padding:14px 18px 0!important;min-height:6rem}.nx-card .nx-art .art{max-width:210px;margin:0 auto}.nx-card>.sfx-glow{display:none}
-html body .nx-card b{font:600 1.15rem/1.25 var(--serif)}html body .nx-card small{color:var(--body-ink)}
+/* cards you can open */
+html body :is(.nx-card,.sig-grid .sig-card,.tools-art .tl li>a,.lk-card,.c-play,.course .lv-review,.course .lv-cert,.tmpl,.cs-card){background:var(--card);border:1px solid var(--soft-line);border-radius:var(--ink-r);box-shadow:var(--lift);transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+@media(hover:hover){html body :is(.nx-card,.sig-grid .sig-card,.tools-art .tl li>a,.lk-card,.c-play,.course .lv-review,.tmpl,.cs-card):hover{box-shadow:var(--lift-2);border-color:color-mix(in srgb,var(--brass) 45%,transparent);transform:translateY(-4px)}}
+.nx-card .nx-art{display:block;padding:14px 18px 10px!important;min-height:9rem;background:var(--stage);border-bottom:1px solid var(--soft-line)}html body .nx-card .nx-art .art{max-width:250px;margin:0 auto;aspect-ratio:4/3;object-fit:contain;border:0}.nx-card>.sfx-glow{display:none}
+html body .nx-card b{font:500 1.3rem/1.25 var(--serif);letter-spacing:-.01em}html body .nx-card small{color:var(--body-ink)}
+@media(prefers-reduced-motion:reduce){html body :is(.nx-card,.sig-card,.tl li>a,.lk-card){transition:none!important}[data-art]>.art{animation:none!important}}
+/* primary button: warm gold, fine edge, no outline */
+html body :is(.btn.primary,.pill,.lpath-go,.tst-go,.qz-go,.savebtn,.gl-next,.g-go,.lv-go){background-image:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 60%)}
+html body :is(.btn.primary,.pill,.g-go){box-shadow:inset 0 0 0 1px rgba(130,92,10,.2),0 1px 2px rgba(90,64,6,.14),0 10px 20px -14px rgba(140,100,10,.75)!important}
+/* top bar and footer */
+html body .topbar{background:color-mix(in srgb,var(--paper) 94%,transparent);border-bottom:1px solid var(--soft-line)}
+html body .topbar .links a[aria-current="page"],html body .topbar .links .nav-explore[aria-current]{color:var(--deep)}
 html body .nx-row{gap:20px}
 
 /* Top bar: fits on small laptops and tablets on their side (it ran off the edge at 1020-1050px and 1130-1190px) */
@@ -155,21 +170,21 @@ html body .nx-row{gap:20px}
 @media(min-width:601px) and (max-width:900px){html body main.course{overflow-x:clip}}
 
 /* Menus under the top bar (computers): the same ink as the cards. Built in site-extras.js */
-html body .mega-in{border:2px solid var(--ink);border-radius:var(--ink-r);box-shadow:6px 7px 0 color-mix(in srgb,var(--ink) 16%,var(--paper));padding:1.3rem 1.4rem 0}
+html body .mega-in{border:1px solid var(--soft-line-strong);border-radius:var(--ink-r);box-shadow:var(--lift-2);padding:1.3rem 1.4rem 0}
 html body .mega-foot{margin-top:1.1rem;color:var(--body-ink);font-size:.9rem}html body .mega-foot a{font-size:.95rem}
 .mm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
-html body .mega .mm{display:flex;align-items:center;gap:.8rem;min-width:0;padding:.6rem .8rem;color:var(--ink);background:color-mix(in srgb,var(--c) 15%,var(--card));border:1.5px solid var(--ink);border-radius:var(--ink-r);text-decoration:none!important;transition:transform .15s,box-shadow .15s}
-.mm i{flex:none;display:block;width:5rem;aspect-ratio:1.6}.mm span{min-width:0}
+html body .mega .mm{display:flex;align-items:center;gap:.8rem;min-width:0;padding:.5rem .8rem .5rem .5rem;color:var(--ink);background:none;border:1px solid transparent;border-radius:14px;text-decoration:none!important;transition:transform .15s,box-shadow .15s}
+.mm i{flex:none;display:block;width:5.6rem;padding:.15rem;border-radius:12px;background:var(--stage)}.mm span{min-width:0}
 .mm b{display:block;font:600 1.08rem/1.25 var(--serif)}.mm small{display:block;margin-top:.1rem;font:400 .86rem/1.35 var(--sans);color:var(--body-ink)}
 .mm-tall{grid-template-columns:repeat(5,minmax(0,1fr))}html body .mega .mm-tall .mm{flex-direction:column;align-items:stretch;gap:.5rem;padding:.9rem .9rem 1rem}.mm-tall .mm i{width:min(100%,8.4rem);margin:0 auto}
 .mm-one{grid-template-columns:1fr;gap:.6rem;margin-bottom:1rem}.mm-one .mm i{width:3.8rem}
-html body .mega :is(.mm,.ml-next):is(:hover,:focus-visible){transform:translate(-1px,-2px);box-shadow:4px 5px 0 color-mix(in srgb,var(--c,#c39a2c) 45%,var(--paper));border-color:var(--ink)}
+html body .mega .mm:is(:hover,:focus-visible){background:color-mix(in srgb,var(--paper-2) 55%,var(--card));border-color:var(--soft-line)}
 html body .mega .mm[aria-current]{box-shadow:inset 0 -4px 0 var(--hi)}
 html body .mega-sheets .mega-in{max-width:1060px}html body .mega-tools .mega-in{max-width:980px}html body .mega-learn .mega-in{max-width:1100px}
 .mn-grid{grid-template-columns:minmax(0,1fr) 16rem}
 html body .ml-grid{grid-template-columns:13.5rem minmax(0,1fr)}html body .ml-go{border-right:0;padding-right:0}
-html body .ml-bar{height:10px;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--card)}
-html body .mega .ml-next{background:var(--hi);color:#1d1c1a!important;border:1.5px solid #1d1c1a;border-radius:var(--ink-r);transition:transform .15s,box-shadow .15s}html body .mega .ml-next small{color:#3b3832}
+html body .ml-bar{height:10px;border:1px solid var(--soft-line-strong);border-radius:8px;overflow:hidden;background:var(--card)}
+html body .mega .ml-next{background:var(--hi);color:#1d1c1a!important;border:1px solid transparent;border-radius:var(--ink-r);transition:transform .15s,box-shadow .15s}html body .mega .ml-next small{color:#3b3832}
 .mega .ml-links{margin-top:.7rem}.mega .ml-links li{margin:0}.mega .ml-links a{display:block;padding:.4rem 0;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule)}
 html body .mega .ml-x u{width:10px;height:10px;border:1.3px solid color-mix(in srgb,var(--ink) 60%,transparent);border-radius:3px;background:var(--card)}html body .mega .ml-x u.on{background:var(--l);border-color:var(--ink)}
 @media(prefers-reduced-motion:reduce){html body .mega :is(.mm,.ml-next){transition:none}}
@@ -178,7 +193,7 @@ body.mega-open .ac-hint-pop{visibility:hidden}
 
 /* Free course menu: four stages, four levels each; the ring round a level's number fills as you go */
 html body .ml-lvls{gap:.8rem;grid-template-columns:repeat(2,minmax(0,1fr))}
-.ml-st{padding:.7rem .7rem .6rem;background:color-mix(in srgb,var(--c) 13%,var(--card));border:1.5px solid var(--ink);border-radius:var(--ink-r)}
+.ml-st{padding:.7rem .7rem .6rem;background:color-mix(in srgb,var(--paper) 55%,var(--card));border:1px solid var(--soft-line);border-radius:var(--ink-r)}
 .ml-st header{display:flex;align-items:center;gap:.7rem;margin:0 .3rem .35rem}.ml-st header>span{flex:none;width:4.4rem;aspect-ratio:1.6}
 .ml-st h3{margin:0;font:600 1.15rem/1.2 var(--serif);color:var(--ink)}.ml-st header p{margin:.1rem 0 0;font:400 .86rem/1.3 var(--sans);color:var(--body-ink)}
 html body .mega .ml-lv{display:grid;grid-template-columns:1.75rem minmax(0,1fr) auto;align-items:center;gap:.65rem;padding:.34rem .4rem;border:0;border-radius:10px;color:var(--ink);text-decoration:none!important}
@@ -188,3 +203,11 @@ html body .mega .ml-lv u{display:grid;place-items:center;width:1.36rem;height:1.
 html body .mega .ml-lv.is-done i,html body .mega .ml-lv.is-done u{background:var(--ink);color:var(--card)}
 html body .mega .ml-lv b{font:500 .95rem/1.3 var(--sans)}html body .mega .ml-lv em{font:400 .82rem/1.3 var(--sans);color:var(--body-ink);white-space:nowrap}
 html body .mega .ml-lv.is-next{background:color-mix(in srgb,var(--hi) 45%,var(--card))}html body .mega .ml-lv.is-next :is(b,em){color:var(--ink);font-weight:600}
+/* no graph paper behind pages, and a quieter discount code */
+html body::before{background-image:none!important}
+html body .code{background:color-mix(in srgb,var(--hi) 14%,var(--card));color:var(--ink);border:1px dashed color-mix(in srgb,var(--brass) 75%,transparent);border-radius:var(--r-btn);box-shadow:none}
+html body main :is(.lv-test,.c-play){border-style:solid}
+html body .course .fx-tape{display:none}
+/* big answers: a fine gold rule under the number instead of a marker swipe */
+html body :is(.rk-big,.px-big:not(.bad)>span){background:linear-gradient(var(--hi),var(--hi)) 0 100%/100% 3px no-repeat!important;padding:0 .02em .06em}
+html body .px-big.bad>span{background:linear-gradient(var(--red),var(--red)) 0 100%/100% 3px no-repeat!important;padding:0 .02em .06em}
