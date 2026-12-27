@@ -3,7 +3,7 @@
 // Older trades keep working: every field added later is optional.
 (function () {
   "use strict";
-  var J = window.BXJ, KEY = "bxt-journal-v1", SKEY = "bxt-journal-settings-v1", LKEY = "bxt-journal-last-v1", WKEY = "bxt-journal-planned-v1", TKEY = "bxt-journal-tests-v1";
+  var J = window.BXJ, KEY = "bxt-journal-v1", SKEY = "bxt-journal-settings-v1", LKEY = "bxt-journal-last-v1", WKEY = "bxt-journal-planned-v1", TKEY = "bxt-journal-tests-v1", DKEY = "bxt-journal-drafts-v1";
   function $(id) { return document.getElementById(id); }
   function all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -103,16 +103,17 @@
 
   // ======================= LOG =======================
   // One place for everything. Pick a strategy and a first day, and every day after it is listed.
-  // Tapping a result saves a trade and opens it right there: direction, description, pictures, link, and the rest under "More detail".
+  // The day you're on is always open with every box showing. Picking a result is what saves it as a trade; until then it's a draft.
+  // A draft with something in it is kept (drafts, on this device only), so nothing typed is lost by moving to another day.
   // There's one editor (#jxEd). It's moved to whichever trade is open, here or in the trade pop-up, and it saves by itself.
   // Days with no trade are kept on the strategy (x.none), so it knows which days have been tested.
-  var curS = "", F = {}, pending = [], editId = null, dFrom = 0, dTo = 0, dAdd = "", dAddM = "", dSetOpen = false;
+  var curS = "", F = {}, pending = [], editId = null, dFrom = 0, dTo = 0, dSetOpen = false, draft = null, drafts = read(DKEY, {}) || {};
   var CONDS = ["Trending", "Ranging", "Choppy", "News"], TFS = ["1m", "2m", "3m", "5m", "15m", "30m", "1h", "4h", "1D"], EMOS = ["Calm", "Confident", "Patient", "Rushed", "Anxious", "FOMO", "Revenge", "Bored"];
   var OPTS = [["-1", "−1R", "dn"], ["0", "0", ""], ["1", "+1R", "up"], ["2", "+2R", "up"], ["3", "+3R", "up"]];
   function btns(id, list) { $(id).innerHTML = list.map(function (x) { return '<button type="button" data-v="' + esc(x) + '" aria-pressed="false">' + esc(x) + "</button>"; }).join(""); }
   btns("fTf", TFS); btns("fCond", CONDS); btns("fEmo", EMOS); btns("fSess", J.SESSIONS);
   $("dSess").innerHTML = '<option value="">Not set</option>' + J.SESSIONS.map(function (v) { return "<option>" + v + "</option>"; }).join("");
-  function tradeBy(id) { return trades.filter(function (t) { return t.id === id; })[0]; }
+  function tradeBy(id) { if (draft && draft.id === id) return draft; return trades.filter(function (t) { return t.id === id; })[0]; }
   function stratNow() { return tests.filter(function (y) { return y.id === curS; })[0]; }
   function lists() {
     var m = {}; cfg.instruments.forEach(function (x) { m[x] = 1; }); trades.forEach(function (t) { if (t.inst) m[t.inst] = 1; });
@@ -139,7 +140,7 @@
     if (cut && curS && show.indexOf(stratNow()) < 0) show.push(stratNow());
     $("fStrat").innerHTML = show.map(function (x) { return '<button type="button" data-s="' + esc(x.id) + '" aria-pressed="' + (x.id === curS) + '">' + esc(x.name) + "</button>"; }).join("") + (cut ? '<button type="button" class="jx-add" data-allstrat>All ' + l.length + "</button>" : "") + (tests.length ? '<button type="button" class="jx-add" data-newstrat>+ New strategy</button>' : "");
     if (!tests.length) $("fNewBox").hidden = false; stratLine();
-    $("eTest").innerHTML = '<option value="">No strategy</option>' + tests.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + "</option>"; }).join("");
+    var was = $("eTest").value; $("eTest").innerHTML = '<option value="">No strategy</option>' + tests.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + "</option>"; }).join(""); $("eTest").value = testOf(was) ? was : "";   // the editor may be open
   }
   function stratLine() {
     var x = stratNow(), p = $("fStratLine"); p.hidden = !x; if (!x) return; var s = J.stats(trades.filter(function (t) { return t.test === x.id && t.mode !== "missed"; })), l = J.link(x.link);
@@ -166,7 +167,7 @@
     var o = doneDays(x), d = new Date(x.start + "T12:00:00"), end = iso(new Date()), k; for (var i = 0; i < 3660; i++) { k = iso(d); if (k > end) break; if (x.week === 7 || d.getDay() % 6 || k === x.start) o[k] = 1; d.setDate(d.getDate() + 1); } return Object.keys(o).sort();
   }
   function dayOpen() {
-    var x = stratNow(); dAdd = ""; dSetOpen = false; if (x) {
+    var x = stratNow(); dSetOpen = false; if (x) {
       if (!x.start) { var first = trades.filter(function (t) { return t.test === x.id; }).map(function (t) { return t.date; }).sort()[0]; if (first) { x.start = first; write(TKEY, tests); } }
       if (!x.inst && !x.start) x.inst = cfg.instruments[0] || "";
       $("dStart").value = x.start || ""; $("dWeek").value = x.week === 7 ? "7" : "5"; $("dInst").value = x.inst || ""; $("dSess").value = x.sess || "";
@@ -174,21 +175,17 @@
     dayWindow(); days();
   }
   // Opens around the day you logged last (x.at), or the latest one with something on it
-  function dayWindow() { var x = stratNow(), l, o, last = -1; if (!x || !x.start) return; l = dayList(x); o = doneDays(x); l.forEach(function (d, i) { if (o[d]) last = i; }); if (x.at && l.indexOf(x.at) > -1) last = l.indexOf(x.at); dFrom = last > 14 ? last - 4 : 0; dTo = last + 11; }
-  // The buttons for an empty day. With more than one market each gets its own line, so one tap says which market and what happened.
-  function ask(d, more) {
-    var ms = marketsOf(stratNow()), many2 = ms.length > 1; if (more && dAddM) ms = [dAddM];
-    function line(m) { return OPTS.map(function (q) { return '<button type="button" class="' + q[2] + '" data-dr="' + q[0] + '" data-d="' + d + '" data-m="' + esc(m) + '"' + (many2 ? ' aria-label="' + esc(m) + " " + q[1] + '"' : "") + ">" + q[1] + "</button>"; }).join("") + '<input type="text" inputmode="text" data-di="' + d + '" data-m="' + esc(m) + '" placeholder="Other" aria-label="Other result in R' + (many2 ? " for " + esc(m) : "") + ", " + nice(d) + '">'; }
-    var no = more ? "" : '<button type="button" class="no" data-none="' + d + '">No trade</button>';
-    return many2 ? '<div class="jx-mm">' + ms.map(function (m) { return '<div class="jx-dc jx-mk"><b>' + esc(m) + "</b>" + line(m) + "</div>"; }).join("") + (no ? '<div class="jx-dc jx-nt">' + no + "</div>" : "") + "</div>" : '<div class="jx-dc' + (more ? " mo" : "") + '">' + no + line("") + "</div>";
+  function dayWindow() { var x = stratNow(), l, o, last = -1; if (!x || !x.start) return; l = dayList(x); o = doneDays(x); l.forEach(function (d, i) { if (o[d]) last = i; }); if (x.at && l.indexOf(x.at) > -1) last = l.indexOf(x.at); dFrom = last > 9 ? last - 2 : 0; dTo = last + 8; }
+  function rowOf(t) {   // a saved trade: one line when closed, the editor when open
+    if (t.id === editId) return '<div class="jx-tr on" data-tr="' + esc(t.id) + '"><div class="slot"></div></div>'; var k = (t.imgs || []).length + (J.picture(t.link) ? 1 : 0);
+    return '<div class="jx-tr" data-tr="' + esc(t.id) + '"><button type="button" class="op" data-op="' + esc(t.id) + '"><em class="' + cls(t.r) + '">' + R(t.r) + "</em><span>" + sumOf(t, k) + '</span><u>Open</u></button></div>';
   }
-  function moreOn(d, ts) {   // under a logged day: one button for each market not traded yet, then a plain "another"
-    var ms = marketsOf(stratNow()), left = ms.length > 1 ? ms.filter(function (m) { return !ts.some(function (t) { return t.inst === m; }); }) : [];
-    return '<p class="jx-mo">' + left.map(function (m) { return '<button type="button" class="jx-link more" data-more-d="' + d + '" data-m="' + esc(m) + '">+ ' + esc(m) + " trade</button>"; }).join("") + (left.length ? "" : '<button type="button" class="jx-link more" data-more-d="' + d + '">+ Another trade that day</button>') + "</p>";
-  }
-  function rowOf(t) {   // a saved trade: closed it's one line, open it holds the editor
-    var on = t.id === editId, k = (t.imgs || []).length + (J.picture(t.link) ? 1 : 0);
-    return '<div class="jx-tr' + (on ? " on" : "") + '" data-tr="' + esc(t.id) + '"><div class="jx-trh"><button type="button" class="op" data-op="' + esc(t.id) + '" aria-expanded="' + on + '"><em class="' + cls(t.r) + '">' + R(t.r) + "</em><span>" + sumOf(t, k) + '</span></button><button type="button" class="jx-rm" data-rm="' + esc(t.id) + '" aria-label="Delete this trade">✕</button></div><div class="slot"></div></div>';
+  function full(t) { return !!(t.notes || t.dir || t.fxr || t.link || t.lesson || t.time || t.entry != null || (t.imgs || []).length || (t.tags || []).length || (t.mist || []).length); }
+  function nextDay(x, l) { var o = doneDays(x), at = l.indexOf(x.at), i; if (at < 0) l.forEach(function (d, k) { if (o[d]) at = k; }); for (i = at + 1; i < l.length; i++) if (!o[l[i]]) return l[i]; return ""; }
+  function begin(x, d, mk) {   // a fresh page for a day, or the one left half finished
+    var m = marketsOf(x), mine = trades.filter(function (t) { return t.test === x.id; }), last = mine.filter(function (t) { return m.indexOf(t.inst) > -1; }).pop(), old = mine[mine.length - 1], k = x.id + "|" + d;
+    draft = drafts[k] || { id: newId(), date: d, tz: cfg.tz, sess: x.sess || "", inst: mk || (m.length > 1 ? (last ? last.inst : "") : x.inst || ""), dir: "", mode: old && old.mode !== "missed" ? old.mode : "backtest", test: x.id, setup: x.name, tf: x.tf || "", tags: [], mist: [], aligned: "", grade: "", emo: "", riskp: "", exit: "", lesson: "", notes: "", fxr: "", link: "", steps: [], stepNames: [], q: cfg.question, imgs: [] };
+    if (mk) draft.inst = mk; editId = draft.id; dTo = Math.max(dTo, dayList(x).indexOf(d) + 7);
   }
   function sumOf(t, k) { return "<b>" + esc([t.mode === "missed" ? "Missed" : "", t.inst, (t.dir || "").toLowerCase()].filter(Boolean).join(" ") + ((t.tags || []).indexOf(SMT) > -1 ? ", SMT" : "")) + "</b>" + (t.notes ? "<i>" + esc(t.notes.slice(0, 120)) + "</i>" : "") + (k ? "<small>" + many(k, "picture") + "</small>" : ""); }
   function days() {
@@ -199,13 +196,17 @@
     if (!ready) { h.innerHTML = ""; $("dNote").textContent = ""; return; }
     var l = dayList(x), o = doneDays(x), k = l.filter(function (d) { return o[d]; }).length, tr = l.filter(function (d) { return onDay(x, d).some(function (t) { return t.mode !== "missed"; }); }).length;
     if (!l.length) { $("dNote").textContent = "That date hasn't happened yet. Pick today or earlier."; h.innerHTML = ""; return; }
-    $("dNote").innerHTML = k ? "<b>" + many(k, "day") + " done.</b> " + (tr ? "You took a trade on " + tr + "." : "No trades yet.") : "Tap what happened. It saves by itself, then you can add the details.";
-    var from = Math.min(dFrom, l.length - 1), to = Math.min(dTo, l.length);
+    $("dNote").innerHTML = k ? "<b>" + many(k, "day") + " done.</b> " + (tr ? "You took a trade on " + tr + "." : "No trades yet.") : "Fill in the first day, then go to the next. It saves as you go.";
+    if (!editId) { var nd = nextDay(x, l); if (nd) begin(x, nd); }
+    var from = Math.min(dFrom, l.length - 1), to = Math.min(dTo, l.length), od = editId && tradeBy(editId) ? tradeBy(editId).date : "";
     h.innerHTML = (from > 0 ? '<button type="button" class="jx-link" data-early>Show the ' + many(from, "earlier day") + "</button>" : "") + '<ol class="jx-dl">' + l.slice(from, to).map(function (d) {
-      var ts = onDay(x, d), none = !ts.length && (x.none || []).indexOf(d) > -1;
-      return '<li id="day-' + d + '"' + (ts.length || none ? ' class="done"' : "") + '><b class="dt">' + J.dim("day")[2]({ date: d }).slice(0, 3) + " " + nice(d) + "</b>" + (none ? '<span class="dv"><em>No trade</em><button type="button" class="jx-link" data-unnone="' + d + '">Change</button></span>' : ts.length ? '<div class="dts">' + ts.map(rowOf).join("") + (dAdd === d ? ask(d, true) : moreOn(d, ts)) + "</div>" : ask(d)) + "</li>";
+      var ts = onDay(x, d), none = !ts.length && (x.none || []).indexOf(d) > -1, on = od === d, dr = draft && draft.date === d, half = drafts[x.id + "|" + d];
+      return '<li id="day-' + d + '" class="' + (on ? "act" : ts.length || none ? "done" : "") + '"><div class="dh"><b class="dt">' + J.dim("day")[2]({ date: d }).slice(0, on ? 9 : 3) + " " + nice(d) + "</b>" + (on && dr && !ts.length ? '<button type="button" class="jx-btn" data-none="' + d + '">No trade</button>' : "") + "</div>" +
+        (none && !on ? '<span class="dv"><em>No trade</em><button type="button" class="jx-link" data-unnone="' + d + '">Change</button></span>' : ts.length || on ? '<div class="dts">' + ts.map(rowOf).join("") + (dr ? '<div class="jx-tr on" data-tr="' + esc(draft.id) + '"><div class="slot"></div></div>' : on ? "" : '<button type="button" class="jx-link more" data-add="' + d + '">+ Another trade</button>') + "</div>" :
+          '<span class="dv"><button type="button" class="jx-btn" data-add="' + d + '">' + (half ? "Finish this one" : "Add trade") + '</button><button type="button" class="jx-btn" data-none="' + d + '">No trade</button></span>') + "</li>";
     }).join("") + "</ol>" + (to < l.length ? '<button type="button" class="jx-btn" data-later>Show more days</button>' : '<p class="jx-hint">That\'s every day up to today.</p>');
-    if (editId && here) { var s = h.querySelector(".jx-tr.on .slot"); if (s) { s.appendChild($("jxEd")); if (inEd && act.isConnected) act.focus({ preventScroll: true }); } else editId = null; }
+    var s = h.querySelector(".jx-tr.on .slot"); if (!s) { if (here) editId = draft = null; return; }
+    if (here && $("jxEd").dataset.id === editId) { s.appendChild($("jxEd")); if (inEd && act.isConnected) act.focus({ preventScroll: true }); } else open(editId, s);
   }
   function count() { $("logCnt").textContent = trades.length ? "(" + trades.length + ")" : ""; stratLine(); live(); }
   function calm() { return matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"; }
@@ -215,24 +216,20 @@
     var a = $("day-" + d), was = a ? a.getBoundingClientRect().top : null; show(); var b = $("day-" + d); if (!b) return; if (was !== null) scrollBy({ top: b.getBoundingClientRect().top - was, behavior: "instant" });
     var q = b.getBoundingClientRect(), over = q.bottom + 60 - low(), room = q.top - 90; if (over > 0 && room > 0) scrollBy({ top: Math.min(over, room), behavior: calm() });
   }
-  function grow(d) { var l = dayList(stratNow()); dTo = Math.max(dTo, l.indexOf(d) + 11); }
-  function daySet(d, r, mk) {
-    var x = stratNow(); if (!x) return; var m = marketsOf(x), last = trades.filter(function (t) { return t.test === x.id && m.indexOf(t.inst) > -1; }).pop(), old = trades.filter(function (t) { return t.test === x.id; }).pop();
-    if (x.none) x.none = x.none.filter(function (q) { return q !== d; });
-    var t = { id: newId(), date: d, tz: cfg.tz, sess: x.sess || "", inst: mk || (m.length > 1 ? (last ? last.inst : "") : x.inst || ""), dir: "", mode: old && old.mode !== "missed" ? old.mode : "backtest", test: x.id, setup: x.name, tf: x.tf || "", r: r, tags: [], mist: [], aligned: "", grade: "", emo: "", riskp: "", exit: "", lesson: "", notes: "", fxr: "", link: "", steps: [], stepNames: [], q: cfg.question, imgs: [] };
-    redraw(d, function () { shut(true); trades.push(t); dAdd = ""; x.at = d; write(TKEY, tests); save(); grow(d); days(); open(t.id, $("dList").querySelector('[data-tr="' + t.id + '"] .slot')); }); count();
+  function toDay() {   // bring the open day to the top of the screen, ready to fill in
+    var a = $("dList").querySelector("li.act"); if (!a) return; var y = a.getBoundingClientRect().top - ((document.querySelector(".topbar") || {}).offsetHeight || 60) - 14; scrollBy({ top: y, behavior: calm() });
   }
   function dayNone(d) {
-    var x = stratNow(); shut(true); x.none = (x.none || []).filter(function (q) { return q !== d; }).concat(d); x.at = d; write(TKEY, tests); dAdd = ""; grow(d); redraw(d, days); count();
-    var l = dayList(x), o = doneDays(x), nx = l.slice(l.indexOf(d) + 1).filter(function (q) { return !o[q]; })[0], el = nx && $("day-" + nx), b = el && el.querySelector("button"); if (!b) return; b.focus({ preventScroll: true });
-    var q = el.getBoundingClientRect(); if (q.bottom > low()) scrollBy({ top: q.bottom - low() + q.height, behavior: calm() });
+    var x = stratNow(); shut(true);   // anything half written stays, in case they change it back
+   
+    x.none = (x.none || []).filter(function (q) { return q !== d; }).concat(d); x.at = d; write(TKEY, tests); days(); count(); toDay();
   }
+  function goDay(d, mk) { shut(true); begin(stratNow(), d, mk); days(); toDay(); }
   $("dBox").addEventListener("click", function (e) {
     var b = e.target.closest("button"), x = stratNow(); if (!b || !x || $("jxEd").contains(b)) return; var v = b.dataset;
-    if (v.none) dayNone(v.none); else if (v.dr != null) daySet(v.d, +v.dr, v.m);
-    else if (v.unnone) { x.none = x.none.filter(function (q) { return q !== v.unnone; }); write(TKEY, tests); redraw(v.unnone, days); count(); }
-    else if (v.op) { var t = tradeBy(v.op), same = editId === v.op; redraw(t.date, function () { shut(true); days(); if (!same) open(v.op, $("dList").querySelector('[data-tr="' + v.op + '"] .slot')); }); var k = $("dList").querySelector('[data-op="' + v.op + '"]'); if (k) k.focus({ preventScroll: true }); }
-    else if (v.rm) remove([v.rm]); else if (v.moreD) { redraw(v.moreD, function () { shut(true); dAdd = v.moreD; dAddM = v.m || ""; days(); }); var c = $("day-" + v.moreD).querySelector(".jx-dc button"); if (c) c.focus({ preventScroll: true }); }
+    if (v.none) dayNone(v.none); else if (v.add) goDay(v.add);
+    else if (v.unnone) { x.none = x.none.filter(function (q) { return q !== v.unnone; }); write(TKEY, tests); goDay(v.unnone); count(); }
+    else if (v.op) { shut(true); editId = v.op; days(); toDay(); }
     else if (v.early != null) { dFrom = Math.max(0, dFrom - 40); days(); } else if (v.later != null) { dTo += 20; days(); }
     else if (v.set != null) { dSetOpen = true; days(); $("dStart").focus(); } else if (b.id === "dDone") { dSetOpen = false; days(); }
     else if (b.id === "dToday") { x.start = $("dStart").value = iso(new Date()); setDays(x); }
@@ -240,20 +237,16 @@
   function setDays(x) { write(TKEY, tests); dayWindow(); dSetOpen = false; days(); }
   $("dBox").addEventListener("change", function (e) {
     var x = stratNow(), t = e.target; if (!x || $("jxEd").contains(t)) return;
-    if (t.dataset.di) {
-      var r = parseR(t.value), dy = t.dataset.di, extra = dAdd === dy, mk = t.dataset.m; if (r === null || Math.abs(r) > 1000) { if (t.value.trim()) toast("Type the result in R, like 1.5 or -0.5."); return; }
-      // wait a moment, so a tap on another day (which is what ended the typing) lands before the list redraws
-      setTimeout(function () { if (stratNow() === x && (extra || !doneDays(x)[dy])) daySet(dy, r, mk); }, 220); return;
-    }
-    if (t.id === "dStart") { if (!t.value || t.value < "1970-01-01") return; x.start = t.value; var had = dSetOpen; write(TKEY, tests); dayWindow(); dSetOpen = had; days(); return; }
-    if (t.id === "dWeek") x.week = +t.value; if (t.id === "dInst") x.inst = t.value.trim(); if (t.id === "dSess") x.sess = t.value; write(TKEY, tests); if (x.start) { if (t.id === "dWeek") dayWindow(); days(); }
+    if (t.id === "dStart") { if (!t.value || t.value < "1970-01-01") return; x.start = t.value; var had = dSetOpen; shut(true); write(TKEY, tests); dayWindow(); dSetOpen = had; days(); return; }
+    if (t.id === "dWeek") x.week = +t.value; if (t.id === "dInst") x.inst = t.value.trim(); if (t.id === "dSess") x.sess = t.value; write(TKEY, tests); if (x.start) { if (draft && !full(draft)) { draft = null; editId = null; $("edHome").appendChild($("jxEd")); } else shut(true); if (t.id === "dWeek") dayWindow(); days(); }
   });
   $("dBox").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT" && !$("jxEd").contains(e.target)) { e.preventDefault(); e.target.blur(); } });
   $("jxForm").addEventListener("submit", function (e) { e.preventDefault(); });
 
   // ---------- the editor ----------
+  var fresh = false;   // opened as a new day, so Done moves on to the next one
   function open(id, slot) {
-    var t = tradeBy(id); if (!t || !slot) return; editId = id; slot.appendChild($("jxEd")); var box = slot.closest(".jx-tr"); if (box) { box.classList.add("on"); box.querySelector(".op").setAttribute("aria-expanded", "true"); }
+    var t = tradeBy(id), pop = !!slot && $("jxTrade").contains(slot); if (!t || !slot) return; editId = id; $("jxEd").dataset.id = id; slot.appendChild($("jxEd")); fresh = t === draft; $("eMove").hidden = $("eDel").hidden = t === draft; if (pop) $("eDel").hidden = true; $("eDone").textContent = pop || !fresh ? "Done" : "Save and next day"; $("eMore").hidden = pop; $("eSaved").className = "";
     F = { dir: t.dir || "", sess: J.sessOf(t), tf: t.tf || "", cond: t.cond || "", tags: (t.tags || []).slice(), mist: (t.mist || []).slice(), grade: t.grade || "", emo: t.emo || "", aligned: t.aligned || "", riskp: t.riskp || "", rr: t.rr || null, two: !!(t.fxr && t.link) };
     var m = { fR: "r", fEntry: "entry", fStop: "stop", fTarget: "target", fExitP: "exitp", fTime: "time", fMfe: "mfe", fMae: "mae", fDur: "dur", fLesson: "lesson", fNotes: "notes", fDate: "date", fInst: "inst", fMode: "mode", fExit: "exit", eTest: "test" };
     Object.keys(m).forEach(function (k) { $(k).value = t[m[k]] == null ? "" : t[m[k]]; }); $("fFxr").value = t.fxr || t.link || ""; $("fLink").value = t.fxr && t.link ? t.link : ""; $("fUsd").value = ""; $("fOut").textContent = ""; $("eSaved").textContent = "";
@@ -262,7 +255,7 @@
     pending = (t.imgs || []).map(function (i) { return { id: i, url: "" }; }); var mine = pending; thumbs(); mine.forEach(function (p) { IMG.url(p.id).then(function (u) { p.url = u || ""; if (pending === mine) thumbs(); }, function () {}); });
   }
   function shut(quiet) {   // close whatever is open, with everything typed so far saved
-    if (!editId) return; clearTimeout(keep.t); commit(); editId = null; pending = []; $("edHome").appendChild($("jxEd")); if (!quiet && tab === "log") days();
+    if (!editId) return; clearTimeout(keep.t); commit(); editId = draft = null; pending = []; $("edHome").appendChild($("jxEd")); if (!quiet && tab === "log") days();
   }
   function showRules(t) {
     var own = rulesOf(testOf(t.test)), nm = (t.steps || []).some(Boolean) && (t.stepNames || []).length ? t.stepNames : own.length ? own : cfg.steps, b = $("fRules"), top = own.length > 0;
@@ -295,18 +288,26 @@
 
   function commit() {   // copy the editor into the trade
     var t = tradeBy(editId); if (!t) return; var r = parseR($("fR").value), st = testOf($("eTest").value), ls = [$("fFxr").value, $("fLink").value].map(J.link).filter(Boolean), fx = ls.filter(J.isFxr)[0] || (ls.length > 1 ? ls[1] : ""), ln = ls.filter(function (x) { return x !== fx; })[0] || "";
-    if (r !== null && Math.abs(r) <= 1000) t.r = r; var mfe = n("fMfe"), mae = n("fMae"), bx = all("#fSteps input").map(function (x) { return x.checked; });
-    var o = { time: $("fTime").value, tz: cfg.tz, sess: F.sess, inst: $("fInst").value.trim(), dir: F.dir, mode: $("fMode").value || "backtest", test: st ? st.id : "", setup: st ? st.name : "", tf: F.tf, entry: n("fEntry"), stop: n("fStop"), target: n("fTarget"), exitp: n("fExitP"), rr: F.rr, mfe: mfe === null ? null : Math.max(Math.abs(mfe), t.r, 0), mae: mae === null ? null : Math.abs(mae), dur: n("fDur"),
+    if (r !== null && Math.abs(r) <= 1000) t.r = r; else if (t === draft) delete t.r; var mfe = n("fMfe"), mae = n("fMae"), bx = all("#fSteps input").map(function (x) { return x.checked; });
+    var o = { time: $("fTime").value, tz: cfg.tz, sess: F.sess, inst: $("fInst").value.trim(), dir: F.dir, mode: $("fMode").value || "backtest", test: st ? st.id : "", setup: st ? st.name : "", tf: F.tf, entry: n("fEntry"), stop: n("fStop"), target: n("fTarget"), exitp: n("fExitP"), rr: F.rr, mfe: mfe === null ? null : Math.max(Math.abs(mfe), t.r || 0, 0), mae: mae === null ? null : Math.abs(mae), dur: n("fDur"),
       cond: F.cond, tags: F.tags.slice(), mist: F.mist.slice(), aligned: F.aligned, grade: F.grade, emo: F.emo, riskp: F.riskp, exit: $("fExit").value, lesson: $("fLesson").value.trim(), notes: $("fNotes").value.trim(), fxr: fx, link: ln, steps: bx.some(Boolean) ? bx : [], stepNames: all("#fSteps label span").map(function (x) { return x.textContent; }) };   // an untouched checklist is "skipped", not "missed"
     if (/^\d{4}-\d\d-\d\d$/.test($("fDate").value)) t.date = $("fDate").value;
-    Object.keys(o).forEach(function (k) { if (o[k] === null) delete t[k]; else t[k] = o[k]; }); save();
-    var h = document.querySelector(".jx-tr.on .op"); if (h) { h.firstChild.className = cls(t.r); h.firstChild.textContent = R(t.r); h.lastChild.innerHTML = sumOf(t, (t.imgs || []).length + (J.picture(t.link) ? 1 : 0)); }
+    Object.keys(o).forEach(function (k) { if (o[k] === null) delete t[k]; else t[k] = o[k]; });
+    if (t === draft) {   // a result turns the draft into a trade
+      var k = t.test + "|" + t.date, x = testOf(t.test); if (!J.num(t.r)) { if (full(t)) drafts[k] = t; else delete drafts[k]; write(DKEY, drafts); return; }
+      delete drafts[k]; write(DKEY, drafts); trades.push(t); draft = null; if (x) { x.none = (x.none || []).filter(function (q) { return q !== t.date; }); x.at = t.date; write(TKEY, tests); } $("eDel").hidden = !!$("jxTrade").contains($("jxEd")); $("eMove").hidden = false; var nb = $("dList").querySelector("li.act .dh .jx-btn"); if (nb) nb.remove();
+    }
+    save();
   }
-  function keep(now) { clearTimeout(keep.t); keep.t = setTimeout(function () { if (!editId) return; commit(); $("eSaved").textContent = "Saved"; count(); }, now ? 0 : 350); }
+  function say() { var t = tradeBy(editId), two = t && marketsOf(testOf(t.test)).length > 1 && !t.inst; $("eSaved").className = ""; $("eSaved").textContent = !t ? "" : t === draft ? (full(t) ? "Kept. Pick a result to save the trade." : "") : two ? "Saved. Tap which market it was too." : "Saved"; }
+  function needR() { commit(); if (tradeBy(editId) !== draft) return false; $("eSaved").className = "dn"; $("eSaved").textContent = "Pick a result first, or tap No trade."; $("fChips").querySelector("button").focus(); return true; }
+  function keep(now) { clearTimeout(keep.t); keep.t = setTimeout(function () { if (!editId) return; commit(); say(); count(); }, now ? 0 : 350); }
   addEventListener("pagehide", function () { if (editId) commit(); });
   $("jxEd").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return; var box = b.parentNode, v = b.dataset.v;
-    if (b.id === "eDone") { if ($("jxTrade").contains(b)) endEdit(); else { var d = tradeBy(editId).date; redraw(d, function () { shut(); }); } return; }
+    if (b.id === "eDone") { if ($("jxTrade").contains(b)) { endEdit(); return; } clearTimeout(keep.t); if (needR()) return; var go = fresh, d = tradeBy(editId).date; if (go) { shut(true); days(); count(); toDay(); } else redraw(d, function () { shut(true); days(); }); return; }
+    if (b.id === "eMore") { clearTimeout(keep.t); if (needR()) return; var c = tradeBy(editId), ms = marketsOf(testOf(c.test)), had = onDay(stratNow(), c.date).map(function (t) { return t.inst; }), left = ms.filter(function (m) { return had.indexOf(m) < 0; })[0]; goDay(c.date, left); count(); return; }
+    if (b.id === "eDel") { remove([editId]); return; }
     if (b.id === "fLinkMore") { F.two = true; links(); $("fLink").focus(); return; }
     if (b.id === "fSmt") { var sm = F.tags.indexOf(SMT); if (sm < 0) F.tags.push(SMT); else F.tags.splice(sm, 1); b.setAttribute("aria-pressed", String(sm < 0)); tagBtns("tags"); keep(1); return; }
     if (b.id === "fUsdGo") { sendUsd(); return; } if (b.id === "fTickAll") { var bx = all("#fSteps input"), on = bx.every(function (x) { return x.checked; }); bx.forEach(function (x) { x.checked = !on; }); keep(1); return; }
@@ -327,7 +328,7 @@
   });
   $("jxEd").addEventListener("change", function (e) {   // a new date or strategy can move the trade somewhere else on the list
     var id = e.target.id, t = tradeBy(editId); if (!t || (id !== "fDate" && id !== "eTest")) return; if (id === "fDate" && !e.target.value) { e.target.value = t.date; return; } commit(); if (id === "eTest") { showRules(t); paintEd(); }
-    if (tab === "log" && !$("jxTrade").open) { days(); if (!editId) toast("Moved to " + (t.test !== curS ? (t.setup || "no strategy") : nice(t.date)) + "."); } $("eSaved").textContent = "Saved"; count();
+    if (tab === "log" && !$("jxTrade").open) { var was = editId; days(); if (editId !== was) toast("Moved to " + (t.test !== curS ? (t.setup || "no strategy") : nice(t.date)) + "."); } say(); count();
   });
   $("jxEd").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT" && !e.defaultPrevented && e.target.type !== "checkbox") e.preventDefault(); });
   function sendUsd() {   // paper and live results can go to the eval tracker as money
@@ -343,14 +344,14 @@
     var t = tradeBy(editId); files = Array.prototype.filter.call(files || [], function (f) { return f && /^image\//.test(f.type); }); if (!files.length || !t) return; if (!t.imgs) t.imgs = [];
     var room = MAX - t.imgs.length; if (files.length > room) toast("You can add up to " + MAX + " screenshots to a trade.");
     files.slice(0, Math.max(0, room)).forEach(function (f) {
-      shrink(f).then(function (b) { var id = newId(); return IMG.put(id, b).then(function () { if (!tradeBy(t.id) || t.imgs.length >= MAX) return IMG.del(id); t.imgs.push(id); save(); return IMG.url(id).then(function (u) { if (editId === t.id) { pending.push({ id: id, url: u }); thumbs(); keep(1); } }); }, function () { toast("This browser wouldn't store that screenshot. Try a TradingView link instead."); }); }, function (e) { toast(e.message); });
+      shrink(f).then(function (b) { var id = newId(); return IMG.put(id, b).then(function () { if (!tradeBy(t.id) || t.imgs.length >= MAX) return IMG.del(id); t.imgs.push(id); if (t === draft) commit(); else save(); return IMG.url(id).then(function (u) { if (editId === t.id) { pending.push({ id: id, url: u }); thumbs(); keep(1); } }); }, function () { toast("This browser wouldn't store that screenshot. Try a TradingView link instead."); }); }, function (e) { toast(e.message); });
     });
   }
   $("fPick").onclick = function () { $("fFile").click(); }; $("fFile").onchange = function () { addFiles(this.files); this.value = ""; };
   ["dragenter", "dragover", "dragleave", "drop"].forEach(function (v) { $("fDrop").addEventListener(v, function (e) { e.preventDefault(); $("fDrop").classList.toggle("over", v === "dragenter" || v === "dragover"); if (v === "drop") addFiles(e.dataTransfer && e.dataTransfer.files); }); });
   document.addEventListener("paste", function (e) {
     var f = Array.prototype.map.call(e.clipboardData && e.clipboardData.items || [], function (x) { return x.kind === "file" ? x.getAsFile() : null; }).filter(function (x) { return x && /^image\//.test(x.type); }); if (!f.length) return;
-    if (editId) { e.preventDefault(); addFiles(f); } else if (tab === "log" && !document.querySelector("dialog[open]")) toast("Tap a trade first, then paste its screenshot.");
+    if (editId) { e.preventDefault(); addFiles(f); } 
   });
   $("fThumbs").onclick = function (e) {
     var b = e.target.closest("button"), t = tradeBy(editId); if (!b || !t) return; if (b.dataset.see != null) { var l = pending.filter(function (p) { return p.url; }); if (l.length) zoom(l.map(function (p) { return p.url; }), Math.max(0, l.indexOf(pending[+b.dataset.see]))); return; }
@@ -554,7 +555,7 @@
   $("jxMoveSel").onchange = function () { var to = this.value; if (!to || demo) { this.value = ""; return; } var k = 0; trades.forEach(function (t) { if (chosen[t.id]) { t.test = to; t.setup = testOf(to).name; k++; } }); this.value = ""; chosen = {}; save(); render(); toast(many(k, "trade") + " moved to " + testOf(to).name + "."); };
   function remove(ids) {
     if (demo) { toast("These are example trades. Close the example first."); return; } var set = {}; ids.forEach(function (i) { set[i] = 1; delete chosen[i]; }); finish(); var gone = trades.filter(function (t) { return set[t.id]; }), was = trades.slice(); if (!gone.length) return;
-    if (editId && set[editId]) { editId = null; $("edHome").appendChild($("jxEd")); } trades = trades.filter(function (t) { return !set[t.id]; }); save(); render();
+    if (editId && set[editId]) { editId = draft = null; $("edHome").appendChild($("jxEd")); } trades = trades.filter(function (t) { return !set[t.id]; }); save(); render();
     toast(many(gone.length, "trade") + " deleted.", function () { trades = was.concat(trades.filter(function (t) { return was.indexOf(t) < 0; })); save(); render(); }, function () { var im = []; gone.forEach(function (t) { im = im.concat(t.imgs || []); }); IMG.del(im).catch(function () {}); });
   }
 
@@ -680,7 +681,7 @@
   // Used by import.js
   window.BXJournal = { all: function () { return trades; }, add: function (l) { if (demo) endDemo(); trades = trades.concat(l); adopt(); save(); lists(); render(); }, remove: function (ids) { trades = trades.filter(function (t) { return ids.indexOf(t.id) < 0; }); save(); render(); } };
   lists(); curS = (read(LKEY, null) || {}).test || (tests.length === 1 ? tests[0].id : ""); testSelect(); dayOpen(); showWaiting(); showTab(location.hash.slice(1), true);
-  setTimeout(function () { IMG.keys().then(function (ks) { var u = {}; (read(KEY, []) || []).concat(trades).forEach(function (t) { (t.imgs || []).forEach(function (i) { u[i] = 1; }); }); var x = (ks || []).filter(function (k) { return !u[k]; }); if (x.length && !undo) IMG.del(x); }).catch(function () {}); }, 1500);
+  setTimeout(function () { IMG.keys().then(function (ks) { var u = {}; Object.keys(drafts).forEach(function (k) { (drafts[k].imgs || []).forEach(function (i) { u[i] = 1; }); }); if (draft) draft.imgs.forEach(function (i) { u[i] = 1; }); (read(KEY, []) || []).concat(trades).forEach(function (t) { (t.imgs || []).forEach(function (i) { u[i] = 1; }); }); var x = (ks || []).filter(function (k) { return !u[k]; }); if (x.length && !undo) IMG.del(x); }).catch(function () {}); }, 1500);
   addEventListener("load", function () {
     if (window.BXShare) BXShare.mount({ name: "journal", after: $("jxShareAt"), label: "Share my stats", text: function () { var l = real(picked()); if (!l.length || demo) return null; var s = J.stats(l); return "📓 My backtesting journal\n" + many(s.n, "trade") + " · " + pc(s.wr) + " wins · " + R(s.total) + "\nLast " + Math.min(10, s.n) + ": " + BXShare.dots(l.slice(-10).map(function (t) { return t.r; })) + "\nAverage " + R(s.avg) + " a trade · biggest drop " + R(s.dd, true) + "\nJournal yours free 👉 bxtrades.com/journal"; } });
   });

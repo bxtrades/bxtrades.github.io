@@ -43,7 +43,7 @@
   <link rel="stylesheet" href="/finish.css?v=8">
 <link rel="stylesheet" href="/pro.css?v=6">
 <link rel="stylesheet" href="/desk.css?v=4">
-<link rel="stylesheet" href="/journal.css?v=3">
+<link rel="stylesheet" href="/journal.css?v=4">
 </head>
 <body>
 <div class="topbar">
@@ -125,6 +125,7 @@
     <datalist id="dlInst"></datalist>
     <div id="edHome" hidden><div class="jx-ed" id="jxEd">
       <div class="jx-q" id="fMkBox" hidden><span id="lMk">Which market?</span><div class="jx-mkr"><div class="jx-chips" id="fMk" role="group" aria-labelledby="lMk"></div><div class="jx-chips"><button type="button" id="fSmt" aria-pressed="false">Used SMT</button></div></div></div>
+      <div class="jx-q"><span>Result <small>1R is what you risked</small></span><div class="jx-res2"><div class="jx-rc" id="fChips" role="group" aria-label="Result"><button type="button" class="dn" data-r="-1">−1R</button><button type="button" data-r="0">0</button><button type="button" class="up" data-r="1">+1R</button><button type="button" class="up" data-r="2">+2R</button><button type="button" class="up" data-r="3">+3R</button></div><input type="text" id="fR" inputmode="text" placeholder="Other" aria-label="Other result in R"></div></div>
       <div class="jx-q"><span id="lDir">Long or short?</span><div class="jx-chips" id="fDir" role="group" aria-labelledby="lDir"><button type="button" data-v="Long">Long</button><button type="button" data-v="Short">Short</button></div></div>
       <div id="fRulesA"><div class="jx-q" id="fRules"><span>Which of your rules did it meet? <button type="button" class="jx-link" id="fTickAll">Tick all</button></span><div class="jx-steps" id="fSteps"></div></div></div>
       <label><span>Description</span><textarea id="fNotes" rows="3" placeholder="What did you see, and why did you take it?"></textarea></label>
@@ -135,9 +136,8 @@
         <button type="button" class="jx-link jx-l" id="fLinkMore" hidden>Add another link</button></div>
       <label id="fLinkBox" hidden><span>Second link</span><input id="fLink" inputmode="url" placeholder="Paste the link here"><small id="fPicOk"></small></label>
       <details class="jx-fold" id="fMore"><summary><b>More detail</b><span>Time, prices, grade</span></summary><div>
-            <h3>Result</h3>
-            <div class="jx-rc" id="fChips" role="group" aria-label="Result"><button type="button" class="dn" data-r="-1">−1R</button><button type="button" data-r="0">0</button><button type="button" class="up" data-r="1">+1R</button><button type="button" class="up" data-r="2">+2R</button><button type="button" class="up" data-r="3">+3R</button></div>
-            <div class="jx-g3"><label><span>Result in R</span><input type="text" id="fR" inputmode="text"></label><label><span>How it ended</span><select id="fExit"><option value="">Choose one</option><option>Target hit</option><option>Stop hit</option><option>Moved to breakeven</option><option>Trailed out</option><option>Closed early</option><option>End of session</option></select></label><label><span>Type</span><select id="fMode"><option value="backtest">Backtest</option><option value="paper">Paper</option><option value="live">Live / eval</option><option value="missed">Missed (I didn't take it)</option></select></label></div>
+            <h3>How it ended</h3>
+            <div class="jx-g3"><label><span>How it ended</span><select id="fExit"><option value="">Choose one</option><option>Target hit</option><option>Stop hit</option><option>Moved to breakeven</option><option>Trailed out</option><option>Closed early</option><option>End of session</option></select></label><label><span>Type</span><select id="fMode"><option value="backtest">Backtest</option><option value="paper">Paper</option><option value="live">Live / eval</option><option value="missed">Missed (I didn't take it)</option></select></label></div>
             <div id="fUsdBox" hidden><label for="fUsd">Result in $ <small>to add it to your <a href="/tracker">eval tracker</a></small></label><div class="jx-row"><input id="fUsd" inputmode="text" placeholder="e.g. 400 or -200"><button type="button" class="jx-btn" id="fUsdGo">Add</button></div></div>
             <details class="jx-plain" id="fPrices"><summary>Work it out from prices</summary>
               <div class="jx-g4"><label><span>Entry</span><input id="fEntry" inputmode="decimal"></label><label><span>Stop</span><input id="fStop" inputmode="decimal"></label><label><span>Target</span><input id="fTarget" inputmode="decimal"></label><label><span>Exit</span><input id="fExitP" inputmode="decimal"></label></div>
@@ -147,7 +147,7 @@
             <div class="jx-g3"><label><span>Entry time</span><input type="time" id="fTime"></label><label><span>Minutes in the trade</span><input id="fDur" inputmode="numeric" placeholder="e.g. 25"></label><label><span>Market</span><input id="fInst" list="dlInst" maxlength="24"></label></div>
             <div class="jx-q"><span id="lSess">Session</span><div class="jx-chips" id="fSess" role="group" aria-labelledby="lSess"></div><p class="jx-hint" id="fSessNote"></p></div>
             <div class="jx-q"><span id="lTf">Timeframe</span><div class="jx-chips" id="fTf" role="group" aria-labelledby="lTf"></div></div>
-            <div class="jx-g2"><label><span>Date</span><input type="date" id="fDate"></label><label><span>Strategy</span><select id="eTest"></select></label></div>
+            <div class="jx-g2" id="eMove"><label><span>Date</span><input type="date" id="fDate"></label><label><span>Strategy</span><select id="eTest"></select></label></div>
             <h3>How price moved</h3>
             <div class="jx-g2"><label><span>Furthest it went your way</span><input id="fMfe" inputmode="decimal" placeholder="in R, e.g. 3.2"><small>Before it would have hit your first stop, even if you'd closed.</small></label><label><span>Furthest it went against you</span><input id="fMae" inputmode="decimal" placeholder="in R, e.g. 0.4"><small>These two find your best target and stop.</small></label></div>
             <div class="jx-q"><span id="lCond">The market was</span><div class="jx-chips" id="fCond" role="group" aria-labelledby="lCond"></div></div>
@@ -164,7 +164,8 @@
             <div class="jx-q"><span id="lEmo">How did you feel?</span><div class="jx-chips" id="fEmo" role="group" aria-labelledby="lEmo"></div></div>
             <label><span>One lesson</span><input id="fLesson" maxlength="140" placeholder="e.g. Wait for the candle to close"></label>
       </div></details>
-      <p class="jx-edf"><button type="button" class="jx-btn go" id="eDone">Done</button><span id="eSaved" role="status"></span></p>
+      <p class="jx-edf"><button type="button" class="jx-btn go" id="eDone">Save and next day</button><button type="button" class="jx-btn" id="eMore">Add another trade this day</button><button type="button" class="jx-link dn" id="eDel">Delete trade</button></p>
+      <p id="eSaved" role="status"></p>
     </div></div>
 
     <dialog class="jx-dlg" id="jxTrade" aria-label="Trade"><button type="button" class="jx-x" data-close aria-label="Close">✕</button><div id="jxTradeB"></div></dialog>
@@ -218,7 +219,7 @@
 <script src="/pro-ink.js?v=1"></script><script src="/journal-pro.js?v=3"></script><script src="/journal-live.js?v=1"></script>
 <script src="/share-card.js?v=4" defer></script><script src="/share.js"></script>
 <script src="/desk.js?v=4"></script>
-<script src="/journal-calc.js?v=2"></script><script src="/journal-app.js?v=3"></script>
+<script src="/journal-calc.js?v=2"></script><script src="/journal-app.js?v=4"></script>
 <script src="/import.js?v=2"></script>
 </body>
 </html>
