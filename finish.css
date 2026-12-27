@@ -216,6 +216,6 @@ html body .px-big.bad>span{background:linear-gradient(var(--red),var(--red)) 0 1
 /* doodles on the coloured tool bands: cream ink */
 html.dk.dk.dk body .dk-top .pg-art{--ink:#fbf5e6;width:10.5rem;top:1.5rem!important}html.dk.dk.dk body .dk-top .pg-art .art{filter:none}
 html.dk.dk.dk body .dk-top .art-c{fill:#fbf5e6;opacity:.2}
-html body .nx-card .nx-art{padding:20px 18px 16px!important}html body .nx-card .nx-art svg.art{max-width:190px;aspect-ratio:1.6}
+html body .nx-card .nx-art{padding:20px 18px 16px!important}html body .nx-card .nx-art .art{max-width:190px;aspect-ratio:1.6}
 /* the pen stroke sits behind the words, in gold */
 html body h1 .hl{z-index:0}html body h1 .hl::after{z-index:-1;background:var(--hi)!important;bottom:-.1em!important;height:.22em!important}

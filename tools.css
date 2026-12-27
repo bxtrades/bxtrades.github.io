@@ -3,12 +3,12 @@
    so light and dark mode match the rest of the site. The page's own variable names
    (--bg, --surface, --line...) are pointed at the site's colours here. */
 :root:not([data-theme="dark"]) {
-  --paper: #f3efe6; --paper-2: #ebe5d8; --card: #fbf9f4; --ink: #1d1c1a; --body-ink: #3b3832; --muted: #6a645a;
+  --paper: #f6f6f3; --paper-2: #ecece6; --card: #ffffff; --ink: #1d1c1a; --body-ink: #3b3832; --muted: #6a645a;
   --rule: #cfc7b6; --hi: #f6d64a; --on-hi: #1d1c1a; --green: #1f7a4d; --red: #b5392b;
   --amber: #b5741c; color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --paper: #161719; --paper-2: #1f2023; --card: #1c1d20; --ink: #ece6d8; --body-ink: #cfc8b9; --muted: #9d978a;
+  --paper: #111513; --paper-2: #1a201d; --card: #181e1b; --ink: #ece6d8; --body-ink: #cfc8b9; --muted: #9d978a;
   --rule: #34332f; --hi: #e3c23a; --on-hi: #161719; --green: #4fbf8a; --red: #e2675a;
   --amber: #e0a24a; color-scheme: dark;
 }

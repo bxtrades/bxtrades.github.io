@@ -9,8 +9,8 @@ html=f"""<html><body style="margin:0;background:#fff;font:13px Arial"><div style
 <table style="border-collapse:collapse;width:100%">
 <tr>{''.join(f'<th style="background:#1d1c1a;color:#fff;padding:7px 6px;font-size:11px;text-align:left">{h}</th>' for h in ['Date','Market','Long / Short','Setup','Result','Grade','Feeling','Plan?'])}</tr>
 {H}</table>
-<div style="display:flex;gap:10px;margin-top:12px">{''.join(f'<div style="flex:1;border:1px solid #ddd;border-radius:8px;padding:8px 10px;background:#f7f4ed"><div style="font-size:11px;color:#6a645a">{k}</div><div style="font-size:20px;font-weight:bold">{v}</div></div>' for k,v in [('Win rate','60%'),('Total','+2.30R'),('Profit factor','2.15'),('A trades avg','+1.75R')])}</div>
-</div><style>td{{border:1px solid #ddd6c7;padding:6px;background:#fbf6e3;white-space:nowrap}} td.g{{color:#1f7a4d;font-weight:bold;background:#f7f4ed}} td.r{{color:#b5392b;font-weight:bold;background:#f7f4ed}}</style></body></html>"""
+<div style="display:flex;gap:10px;margin-top:12px">{''.join(f'<div style="flex:1;border:1px solid #ddd;border-radius:8px;padding:8px 10px;background:#f6f6f3"><div style="font-size:11px;color:#6a645a">{k}</div><div style="font-size:20px;font-weight:bold">{v}</div></div>' for k,v in [('Win rate','60%'),('Total','+2.30R'),('Profit factor','2.15'),('A trades avg','+1.75R')])}</div>
+</div><style>td{{border:1px solid #ddd6c7;padding:6px;background:#fbf6e3;white-space:nowrap}} td.g{{color:#1f7a4d;font-weight:bold;background:#f6f6f3}} td.r{{color:#b5392b;font-weight:bold;background:#f6f6f3}}</style></body></html>"""
 async def m():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"]); pg=await b.new_page(viewport={"width":648,"height":400},device_scale_factor=1)
