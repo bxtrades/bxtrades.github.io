@@ -152,7 +152,7 @@
     var x = tests.filter(function (y) { return y.name.toLowerCase() === nm.toLowerCase(); })[0]; if (!x) { x = { id: "s-" + encodeURIComponent(nm.toLowerCase()), name: nm, made: iso(new Date()) }; if (testOf(x.id)) x.id = newId(); tests.push(x); write(TKEY, tests); }
     $("fNew").value = ""; pickStrat(x.id);
   }
-  function pickStrat(id) { shut(); curS = id; $("fNewBox").hidden = tests.length > 0; write(LKEY, { test: id }); testSelect(); dayOpen(); live(); }
+  function pickStrat(id) { var was = stratNow(), d = cD; shut(); curS = id; $("fNewBox").hidden = tests.length > 0; write(LKEY, { test: id }); testSelect(); dayOpen(was, d); live(); }
   function useTest(id) { pickStrat(id); }
   $("jxStratBox").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
@@ -167,13 +167,26 @@
   function dayList(x) {   // the first day up to today (ten years at most), plus any other day that already has something on it
     var o = doneDays(x), d = new Date(x.start + "T12:00:00"), end = iso(new Date()), k; for (var i = 0; i < 3660; i++) { k = iso(d); if (k > end) break; if (x.week === 7 || d.getDay() % 6 || k === x.start) o[k] = 1; d.setDate(d.getDate() + 1); } return Object.keys(o).sort();
   }
-  function dayOpen() {
-    var x = stratNow(); dSetOpen = false; if (x) {
+  // Strategies are often tested on the same run of charts. A new one borrows the days of the one you were on (or used last),
+  // and changing strategy keeps you on the same day.
+  function lender(x, was) {
+    if (was && was !== x && was.start) return was; for (var i = trades.length - 1; i >= 0; i--) { var y = testOf(trades[i].test); if (y && y !== x && y.start) return y; }
+    return tests.filter(function (y) { return y !== x && y.start; })[0];
+  }
+  function dayOpen(was, d) {
+    var x = stratNow(), at = ""; dSetOpen = false; if (x) {
       if (!x.start) { var first = trades.filter(function (t) { return t.test === x.id; }).map(function (t) { return t.date; }).sort()[0]; if (first) { x.start = first; write(TKEY, tests); } }
+      var y = x.start ? null : lender(x, was); if (y) {
+        x.start = y.start; if (y.week) x.week = y.week; if (y.inst && (!x.inst || x.inst === cfg.instruments[0])) x.inst = y.inst; if (!x.sess) x.sess = y.sess || ""; write(TKEY, tests);
+        at = nextDay(y, dayList(x)); toast("Using the same days as " + y.name + ". Tap Change to pick different ones.");
+      }
       if (!x.inst && !x.start) x.inst = cfg.instruments[0] || "";
       $("dStart").value = x.start || ""; $("dWeek").value = x.week === 7 ? "7" : "5"; $("dInst").value = x.inst || ""; $("dSess").value = x.sess || "";
     }
-    cD = ""; days();
+    cD = x && x.start && d && dayList(x).indexOf(d) > -1 ? d : at; days();
+  }
+  function also(x, d) {   // what your other strategies did on this day
+    var l = trades.filter(function (t) { return t.date === d && t.test !== x.id && testOf(t.test); }); return l.length ? '<p class="jx-hint">Also logged this day: ' + l.map(function (t) { return esc(testOf(t.test).name) + " " + (t.mode === "missed" ? "(missed)" : R(t.r)); }).join(", ") + "</p>" : "";
   }
   function rowOf(t) {   // a saved trade: one line when closed, the editor when open
     if (t.id === editId) return '<div class="jx-tr on" data-tr="' + esc(t.id) + '"><div class="slot"></div></div>'; var k = (t.imgs || []).length + (J.picture(t.link) ? 1 : 0);
@@ -210,7 +223,7 @@
     if (!editId) { if (!ts.length) begin(x, cD); else if (ts.length === 1) editId = ts[0].id; }
     var i = l.indexOf(cD), dr = draft && draft.date === cD, nt = dr && draft.nt; $("dJump").min = l[0]; $("dJump").max = l[l.length - 1]; $("dJump").value = cD;
     h.innerHTML = '<div class="jx-day" id="day-' + cD + '"><div class="jx-nav"><button type="button" class="jx-btn" data-go="' + (l[i - 1] || "") + '"' + (i ? "" : " disabled") + '><i aria-hidden="true">‹</i> Back</button><h2 class="dt" aria-live="polite">' + J.dim("day")[2]({ date: cD }) + " <span>" + nice(cD) + '</span></h2><button type="button" class="jx-btn" data-go="' + (l[i + 1] || "") + '"' + (i < l.length - 1 ? "" : " disabled") + '>Next <i aria-hidden="true">›</i></button></div>' +
-      '<div class="jx-wk" id="dWk" role="group" aria-label="This week"></div>' +
+      '<div class="jx-wk" id="dWk" role="group" aria-label="This week"></div>' + also(x, cD) +
       (dr && !ts.length ? '<div class="jx-q took"><span id="lTook">Did you take a trade?</span><div class="jx-chips" role="group" aria-labelledby="lTook"><button type="button" data-unnone="' + cD + '" aria-pressed="' + !nt + '">Yes</button><button type="button" data-none="' + cD + '" aria-pressed="' + !!nt + '">No trade</button></div></div>' : "") +
       '<div class="dts">' + ts.map(rowOf).join("") + (dr ? '<div class="jx-tr on" data-tr="' + esc(draft.id) + '"><div class="slot"></div></div>' : editId ? "" : '<button type="button" class="jx-btn" data-more="' + cD + '">' + (drafts[x.id + "|" + cD] ? "Finish the other trade" : "Add another trade") + "</button>") + "</div></div>";
     week();
