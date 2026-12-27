@@ -21,11 +21,19 @@
           <div class="jx-edit" id="jxEditing" hidden><b>Editing a saved trade</b><button type="button" class="jx-link" id="jxCancel">Cancel</button></div>
           <div class="jx-wait" id="jxWait" hidden></div>
 
-          <section class="jx-s"><h2>Which strategy was it?</h2>
+          <div class="jx-how jx-both"><div class="jx-seg" id="fHow" role="group" aria-label="How to log"><button type="button" data-how="one" aria-pressed="true">One trade</button><button type="button" data-how="days" aria-pressed="false">Day by day</button></div></div>
+          <section class="jx-s jx-both"><h2 id="hStrat">Which strategy was it?</h2>
             <div class="jx-strat" id="fStrat" role="group" aria-label="Strategy"></div>
             <div class="jx-new" id="fNewBox" hidden><label for="fNew">Name your strategy</label><div class="jx-row"><input id="fNew" maxlength="40" placeholder="e.g. NY open sweep"><button type="button" class="jx-btn go" id="fNewGo">Add</button></div></div>
             <p class="jx-sline" id="fStratLine" hidden></p>
             <div class="jx-q" id="fRules" hidden><span>Which of your rules did it meet? <button type="button" class="jx-link" id="fTickAll">Tick all</button></span><div class="jx-steps" id="fSteps"></div></div>
+          </section>
+
+          <section class="jx-s jx-days" id="dBox"><h2>Where did you start?</h2>
+            <div class="jx-g2"><label><span>Start date</span><input type="date" id="dStart"></label><label><span>Days to list</span><select id="dWeek"><option value="5">Mon to Fri</option><option value="7">Every day</option></select></label>
+            <label><span>Market</span><input id="dInst" list="dlInst" maxlength="24"></label><label><span>Session</span><select id="dSess"></select></label></div>
+            <p class="jx-hint" id="dNote"></p>
+            <div id="dList"></div>
           </section>
 
           <section class="jx-s"><h2>How did it go?</h2>

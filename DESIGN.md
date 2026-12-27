@@ -151,6 +151,7 @@ Lessons can have extra click-the-chart exercises in a `drills` list in `data/cou
 - `mfe` = best R before the first stop would have hit, `mae` = worst R against you, `fxr` = FX Replay link, `tz` = the clock `time` was typed in. Sessions come from each city's own clock, so summer time looks after itself.
 - **Strategies** are the `tests` list in the code (`t.test` = strategy id, `t.setup` = its name). They're picked first on the form. Old trades with only a setup name get a strategy made for them (`adopt()`). The form shows only what's needed; anything optional goes in "More detail". The dashboard has three parts: Overview, What works, What if.
 - **Rules** are one per line on a strategy (`rules`) and become the tick list on the form (`t.steps` / `t.stepNames`). `BXJ.broke()` says kept, broken or not recorded. `BXJ.score()` averages up to five parts and leaves out any with no data. `BXJ.findings()` only speaks up when a gap is bigger than normal noise. Trades with mode `missed` never count in the stats.
+- **Day by day** lists every day from a strategy's `start` (`week` 5 or 7). Days with no trade are kept in the strategy's `none` list. A result saves a normal trade with `dir` empty until someone taps Long or Short.
 - FX Replay is linked, not connected: there's no sync, only links and CSV import.
 
 ### Journal review fields, mastery and the weekly league
