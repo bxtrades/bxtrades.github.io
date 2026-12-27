@@ -587,3 +587,9 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - **Replay:** Go to London or New York open stops one candle before it. With nothing traded, it opens another chart that has one.
 - **Round clock** (`dial()` in sessions.html, `.dl-*` in desk.css): 24 hours, midnight at the top, one ring per session, spikes for how far NQ usually moves. A session with nothing today shows its next one faintly.
 - **All accounts and fees:** one coloured card per account (`INKS` by firm), a track from fail level to target, a running total line and a statement by month.
+
+## Bull Run artwork (27 Dec 2026)
+
+- `bullrun-art.js` (`window.BRArt`, loaded before bullrun.js) draws everything as SVG: `bull(coat)`, `bear()`, `scene()` (layered mountains, `data-d` = how fast a layer slides as you climb), `meadow()` (lobby), `icon()`, `mark()` (how an answer went), `crest()` (finish badge). Colours are the `--ra1` to `--fn` variables at the end of bullrun.css, with a night set.
+- Interface text has no emoji. They stay only in shared results, the live-room messages (`EMO`, matched by `BRArt.grid`) and chat emotes. Icons are HTML, so never put one through `textContent` or `esc()`.
+- Panels are solid cream cards, not dark glass. On phones, the wrong options you didn't pick disappear after an answer so nothing is cut off.
