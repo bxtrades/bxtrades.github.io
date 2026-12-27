@@ -334,7 +334,7 @@ function renderTracker() {
   }
   if (room ? room.failed >= 0 : A.start + pnl <= A.start - A.maxLoss) {
     alertEl.hidden = false; alertEl.className = "alert bad";
-    alertEl.textContent = `Max drawdown reached. On a real evaluation this account would have failed. Clear your trades to start a new attempt.`;
+    alertEl.textContent = `Max drawdown reached. On a real evaluation this account would have failed. Press Start a new attempt above: this one stays saved.`;
   }
 
   $("target-label").textContent = `TARGET ${money(A.start + A.target)} · FAIL LEVEL ${money(room ? room.floor : A.start - A.maxLoss)}`;
@@ -374,12 +374,15 @@ function renderTracker() {
     ${points.length > 1 ? `<path d="${area}" fill="url(#fill)"/>
     <path d="${line}" fill="none" stroke="${INK}" stroke-width="2" vector-effect="non-scaling-stroke"/>` : ""}
     ${points.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${CARD}" stroke="${INK}" stroke-width="2" vector-effect="non-scaling-stroke"/>`).join("")}`;
+  dispatchEvent(new Event("bxt-tracker")); // tracker-accounts.js keeps its copy of this account up to date
 }
 
 fillSetup();
-// Used by import.js
+// Used by import.js and tracker-accounts.js
 window.BXTracker = {
   all: () => T.trades,
+  get: () => T,
+  load: next => { T = next; if (!Array.isArray(T.rules)) T.rules = []; saveT(); fillSetup(); renderTracker(); },   // switch to another account
   add: list => { T.trades = T.trades.concat(list); saveT(); renderTracker(); },
   remove: ids => { T.trades = T.trades.filter(t => !ids.includes(t.id)); saveT(); renderTracker(); }
 };

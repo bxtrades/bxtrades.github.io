@@ -579,3 +579,9 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 - **`data/course-menu.json`** (27 KB) is for menus and /today. Never fetch course.json (1 MB) in the browser.
 - `shell.py` `fit()` trims Google descriptions to a full sentence under 160 characters. Titles: aim for 65 or fewer.
 - The builders for /risk, the market calculators and /backtester now include pro.css, pro-ink and the -pro scripts. They used to drop them. Compare script lists before committing a rebuild.
+
+## Tools round 5 (27 Dec 2026)
+
+- **Several eval accounts** (`tracker-accounts.js`, `.ta-*` in pro.css): the open account stays in `bxt-eval-tracker-v1` with an `acc` id, and `bxt-eval-accounts-v1` keeps a copy of every account plus fees and payouts. Nothing is written until a second account or a payment is added. `merge()` in account.js never mixes trades from two different accounts; deleted ids go in `gone`.
+- **Session clock:** "When it moves" reads `data/nq-hours.json`, made by `_build/nq_hours.py` from the 5-minute candles. Run it after those are updated. Reminders repeat on weekdays in the market's own time zone.
+- **Replay:** Go to London or New York open stops one candle before it. With nothing traded, it opens another chart that has one.

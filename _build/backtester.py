@@ -144,6 +144,6 @@ open(os.path.join(ROOT, "backtester.html"), "w", encoding="utf-8").write(page(
     "/backtester", "Free NQ strategy backtester on real data | BXTrades",
     "Build a trading strategy from simple blocks and backtest it on real Nasdaq futures (NQ) candles. Opening range breakouts, liquidity sweeps, fair value gaps, EMA and RSI. Free, no sign-up.",
     main, current="/tools", crumbs=[("Home", "/"), ("Tools", "/tools"), ("Strategy backtester", "/backtester")],
-    head_extra=f'<link rel="stylesheet" href="/pro.css?v=3"><link rel="stylesheet" href="/backtester.css?v={V["css"]}">',
+    head_extra=f'<link rel="stylesheet" href="/pro.css?v=5"><link rel="stylesheet" href="/backtester.css?v={V["css"]}">',
     scripts=f'<script src="/engine/backtest.js?v={V["engine"]}"></script><script src="/pro-ink.js?v=1"></script><script src="/backtester-pro.js?v=2"></script><script src="/backtester.js?v={V["js"]}"></script>'))
 print("Built backtester.html")

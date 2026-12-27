@@ -391,7 +391,7 @@ open(os.path.join(ROOT, "learn/find-your-level.html"), "w", encoding="utf-8").wr
     <script type="application/json" id="fl-data">{CHK_DATA}</script>
   </main>''',
     current="/learn/", crumbs=[("Home", "/"), ("Free course", "/learn/"), ("Find your level", "/learn/find-your-level")],
-    head_extra='<link rel="stylesheet" href="/notebook.css?v=8">\n  <link rel="stylesheet" href="/pro.css?v=3">',
+    head_extra='<link rel="stylesheet" href="/notebook.css?v=8">\n  <link rel="stylesheet" href="/pro.css?v=5">',
     scripts='<script src="/pro-ink.js?v=1"></script><script src="/level-check.js?v=3"></script>'))
 
 # ---------- lesson pages ----------

@@ -25,7 +25,7 @@
   // Everything a visitor's progress lives in. Add a key here to sync a new tool.
   var KEYS = [
     "bxt-journal-v1", "bxt-journal-settings-v1", "bxt-journal-last-v1",
-    "bxt-eval-tracker-v1",
+    "bxt-eval-tracker-v1", "bxt-eval-accounts-v1", // in this order: the list is joined after the open account
     "bxt-risk-calc-v2", "bxt-risk-presets-v1", "bxt-risk-any-v1", "bxt-course-v1",
     "bxt-sim-v1", "bxt-converter-v1", "bxt-bt-v1",
     "bxt-cal",
@@ -33,7 +33,7 @@
     "bxt-theme", "bxt-trader-type", "bxt-tests-v1", "bxt-review-v1", "bxt-plan-v1", "bxt-cert-name", "bxt-mastery-v1", "bxt-saved-v1", "bxt-market", "bxt-streak-v1", "bxt-realdays-v1"
   ];
   var LABELS = {
-    "bxt-journal-v1": "Backtesting journal", "bxt-eval-tracker-v1": "Eval tracker",
+    "bxt-journal-v1": "Backtesting journal", "bxt-eval-tracker-v1": "Eval tracker", "bxt-eval-accounts-v1": "Prop firm accounts",
     "bxt-risk-calc-v2": "Risk calculator", "bxt-sim-v1": "Eval pass simulator", "bxt-bt-v1": "Strategy backtester",
     "daily-direction-v1": "Candle Clash", "bxt-cal": "News calendar filters", "bxt-plan-v1": "Trading plan", "bxt-review-v1": "Review pile", "bxt-tests-v1": "Level tests", "bxt-mastery-v1": "Lesson mastery", "bxt-saved-v1": "Saved for later", "bxt-market": "Your market", "bxt-streak-v1": "Daily streak"
   };
@@ -147,9 +147,25 @@
       if (k === "bxt-journal-v1" && Array.isArray(L) && Array.isArray(S)) return JSON.stringify(byId(L, S));
       if (k === "bxt-streak-v1" && L && S && L.d && S.d) { var u = {}; [L.d, S.d].forEach(function (d) { Object.keys(d).forEach(function (x) { u[x] = 1; }); }); return JSON.stringify({ d: u }); }  // a day done on either device counts
       if (k === "bxt-eval-tracker-v1" && L && S && typeof L === "object" && typeof S === "object") {
+        // A different account was open on each device: never mix their trades. Keep this one open, file the other in the list.
+        if (L.acc && S.acc && L.acc !== S.acc) {
+          var A = JSON.parse(lsGet("bxt-eval-accounts-v1") || "null"), e = A && (A.list || []).filter(function (x) { return x.id === S.acc; })[0];
+          if (e) { e.T.trades = byId(e.T.trades || [], S.trades || []); lsSet("bxt-eval-accounts-v1", JSON.stringify(A)); }
+          return local;
+        }
         var out = JSON.parse(JSON.stringify(L.account ? L : S));
+        if (!out.acc && (L.acc || S.acc)) out.acc = L.acc || S.acc;
         out.trades = byId(L.trades || [], S.trades || []);
         return JSON.stringify(out);
+      }
+      if (k === "bxt-eval-accounts-v1" && L && S && Array.isArray(L.list) && Array.isArray(S.list)) {
+        var J = { on: L.on, list: byId(L.list, S.list), money: byId(L.money || [], S.money || []), gone: Object.assign({}, S.gone, L.gone) };
+        J.list.forEach(function (x) { var o = S.list.filter(function (y) { return y.id === x.id; })[0]; if (o && o !== x && x.T && o.T) x.T.trades = byId(x.T.trades || [], o.T.trades || []); });
+        J.list = J.list.filter(function (x) { return !J.gone[x.id]; }); J.money = J.money.filter(function (x) { return !J.gone[x.id] && !J.gone[x.acc]; });
+        // the open account may have gained trades from the other device too
+        var O = JSON.parse(lsGet("bxt-eval-tracker-v1") || "null"), mine = O && J.list.filter(function (x) { return x.id === O.acc; })[0];
+        if (mine) { O.trades = byId(O.trades || [], mine.T.trades || []); mine.T = JSON.parse(JSON.stringify(O)); lsSet("bxt-eval-tracker-v1", JSON.stringify(O)); }
+        return JSON.stringify(J);
       }
     } catch (e) {}
     return null;

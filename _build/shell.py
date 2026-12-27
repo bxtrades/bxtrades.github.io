@@ -87,7 +87,7 @@ def page(path, title, desc, main, current="", og="og-home.jpg", crumbs=None, hea
   {ld}
   {head_extra}
   {TOOLKIT if path in TOOL_PAGES else ""}
-  <link rel="stylesheet" href="/finish.css?v={V['finish']}">{chr(10) + '  <link rel="stylesheet" href="/desk.css?v=1">' if path in DESK_PAGES else ""}
+  <link rel="stylesheet" href="/finish.css?v={V['finish']}">{chr(10) + '  <link rel="stylesheet" href="/desk.css?v=3">' if path in DESK_PAGES else ""}
 </head>
 <body id="top" class="{body_class}">
   <!-- ===== TOP BAR (same on every page) ===== -->
@@ -126,7 +126,7 @@ def page(path, title, desc, main, current="", og="og-home.jpg", crumbs=None, hea
   </footer>
 
   <script src="/script.js?v={V['script']}"></script>
-  {scripts}{chr(10) + '  <script src="/desk.js?v=1"></script>' if path in DESK_PAGES else ""}
+  {scripts}{chr(10) + '  <script src="/desk.js?v=3"></script>' if path in DESK_PAGES else ""}
 </body>
 </html>
 """

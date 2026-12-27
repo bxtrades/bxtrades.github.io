@@ -169,3 +169,26 @@ html body .px-hero.px-exit{margin-top:2rem}
 .im-act{position:sticky;bottom:0;background:var(--card);margin:1rem -1.3rem -1.4rem;padding:.8rem 1.3rem 1.1rem;border-top:1px solid var(--soft-line,rgba(29,28,26,.14))}
 @media(max-width:480px){.im .im-t{padding:.3rem .7rem}.im .im-t :is(th,td){font-size:.82rem;padding-right:.35rem}.im-act{gap:.45rem}}
 .im-act .btn{justify-content:center;text-align:center}
+
+/* ---- eval tracker: several accounts (tracker-accounts.js) ---- */
+.ta-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin:0 0 1.3rem}
+.ta-chips{display:flex;gap:.6rem;overflow-x:auto;max-width:100%;scrollbar-width:none;padding:2px}
+.ta-chip{flex:none;text-align:left;font:500 .95rem var(--sans);color:var(--ink);background:var(--card);border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:10px 14px 11px 13px;padding:.45rem .9rem;min-height:52px;cursor:pointer}
+.ta-chip b{display:block;font-weight:600}.ta-chip small{color:var(--muted);font-size:.82rem;font-variant-numeric:tabular-nums}
+.ta-chip[aria-pressed="true"]{border:2.4px solid var(--ink)}
+.ta-add{font:600 .95rem var(--sans);color:var(--ink);background:none;border:1.5px dashed color-mix(in srgb,var(--ink) 45%,transparent);border-radius:10px;padding:.45rem 1rem;min-height:52px;cursor:pointer}
+.ta-add:hover,.ta-chip:hover{background:var(--paper-2)}
+.ta-chip:focus-visible,.ta-add:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.add-trade h3 small{font:500 .9rem var(--sans);color:var(--muted);margin-left:.5rem}
+.ta-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:1.1rem;margin:0 0 1.5rem}
+.ta-card{margin:0;display:flex;flex-direction:column}.ta-card.done{background:transparent;box-shadow:none}
+.ta-top{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem}.ta-top b{font:600 1.25rem/1.25 var(--serif);overflow-wrap:anywhere}
+.ta-st{flex:none;font-size:.82rem;font-weight:600;border-radius:99px;padding:.15rem .65rem;background:var(--paper-2);color:var(--ink)}
+.ta-st.s-failed{background:color-mix(in srgb,var(--red) 16%,var(--card))}.ta-st:is(.s-target,.s-passed,.s-funded){background:color-mix(in srgb,var(--green) 20%,var(--card))}
+.px .ta-room{font-weight:600;margin:0 0 .3rem}
+.ta-btns{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:auto;padding-top:.9rem}.ta-btns .px-btn{min-height:44px}.ta-on{font-weight:600;font-size:.9rem;margin-right:.3rem}
+.ta-pay .px-tw{margin-top:1rem}.ta-pay .px-btn{min-height:40px}
+.ta-dlg{margin:auto;width:min(94vw,560px);box-sizing:border-box;border:2px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);padding:1.4rem 1.5rem}
+.ta-dlg::backdrop{background:rgba(29,28,26,.45)}.ta-dlg h2{font:600 1.5rem/1.2 var(--serif);margin:0 0 .3rem}.ta-dlg .form-grid{grid-template-columns:1fr 1fr}.ta-dlg .ta-tip:empty{display:none}
+@media(min-width:761px){.ta-sum .px-rows{display:grid;grid-template-columns:1fr 1fr;gap:0 2.6rem}}
+@media(max-width:760px){.ta-pay .form-grid,.ta-dlg .form-grid{grid-template-columns:1fr 1fr}.ta-bar{gap:.5rem}.ta-add{min-height:44px}.ta-dlg{padding:1.1rem 1rem}}

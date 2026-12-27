@@ -47,7 +47,7 @@ open(os.path.join(ROOT, "plan.html"), "w", encoding="utf-8").write(page(
     <div id="plan"></div>''', cls="pl"),
     current="/tools", og="og-plan.jpg", crumbs=[("Home", "/"), ("Tools", "/tools"), ("Trading plan", "/plan")],
     scripts=f'<script src="/plan.js?v={V["plan"]}"></script>',
-    head_extra='<link rel="stylesheet" href="/pro.css?v=3">\n  <link rel="stylesheet" href="/plan.css?v=1">'))
+    head_extra='<link rel="stylesheet" href="/pro.css?v=5">\n  <link rel="stylesheet" href="/plan.css?v=1">'))
 # Weekly league
 open(os.path.join(ROOT, "league.html"), "w", encoding="utf-8").write(page(
     "/league", "Weekly XP league | BXTrades",

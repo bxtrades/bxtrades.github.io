@@ -130,7 +130,7 @@
     var rows = "", note = "", head, big, sub, cls = "";
     if (c.failed >= 0) {
       head = "This attempt hit the drawdown"; big = money(c.bal); cls = "bad";
-      sub = "Your balance touched the fail level on " + c.trades[c.failed].date + ". Read back through the days below to see where it slipped, then clear your trades to start fresh.";
+      sub = "Your balance touched the fail level on " + new Date(c.trades[c.failed].date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" }) + ". Your day by day list shows where it slipped. When you're ready, start a new attempt: this one stays saved.";
     } else if (c.dayRoom != null && c.dayRoom <= 0) {
       head = "You're done for today"; big = "$0"; cls = "bad";
       sub = "You've reached your daily loss limit." + (A.soft ? " Your firm pauses the day, but the account is still alive." : " Stop here.");

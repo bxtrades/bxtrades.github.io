@@ -8,13 +8,13 @@
     "/journal": { c: "#2b6d4c" },
     "/risk": RISK,
     "/tracker": { c: "#1c6870", tabs: [["today", "Today", { l: [".add-trade", ".rules"], r: ["#daily-alert", ".px-eval", "#stats", ".bx-share"] }], ["progress", "Your progress", [".chart-box", "section.px:not(.px-eval)"]],
-      ["trades", "Every trade", [".table-wrap", ".tracker-actions"]], ["account", "Account and rules", ["#setup"]]] },
+      ["trades", "Every trade", [".table-wrap", ".tracker-actions"]], ["accounts", "All accounts and fees", [".ta-all"]], ["account", "Account and rules", ["#setup"]]] },
     "/plan": { c: "#963f56" },
     "/simulator": { c: "#2c649c", side: ".sim-grid > .box", tabs: [["odds", "Your odds", ["#simHero", ".sm-say"]], ["better", "How to improve them", ["#helpBox", ".sm-risk"]], ["how", "How it works", [".how"]]] },
     "/prop-calculator": { c: "#a33f2d", side: [".pc-basic", "#pcMore"], tabs: [["size", "Your size", ["#pcHero"]], ["run", "Losing runs", [".pc-runbox"]], ["converter", "Points to money", ["#converter"]], ["notes", "Notes", [".tool-notes"]]] },
     "/backtester": { c: "#56661f", side: ".bt-side", tabs: [["result", "Result", [".bt-head", "#bt-verdict", "#bt-kpis", ".bt-eqbox"]], ["trust", "Can you trust it?", [".px-trust"]], ["when", "When it works", [".bt-when"]],
       ["trades", "Every trade", [".bt-tc", ".bt-all"]], ["how", "How it works", [".bt-how"]]] },
-    "/sessions": { c: "#29496c", tabs: [["now", "Right now", ["#sc-now", ".sc-day", "#sessions", ".sc-clocks", ".bx-share"]], ["news", "This week's news", ["#news-alert, .gloss-group, #tv-news, :scope > p"]]] },
+    "/sessions": { c: "#29496c", tabs: [["now", "Right now", ["#sc-now", ".sc-day", "#sessions", ".sc-remind", ".sc-clocks", ".bx-share"]], ["busy", "When it moves", [".sc-move"]], ["news", "This week's news", ["#news-alert, .gloss-group, #tv-news, :scope > p"]]] },
     "/replay": { c: "#3d5a68", slim: true }
   };
   if (/-(position|lot)-size-calculator$/.test(path)) T[path] = RISK;
@@ -55,7 +55,7 @@
   var tabs = [], nav;
   function show(id, focus) {
     if (!tabs.some(function (t) { return t.id === id; })) return false;
-    tabs.forEach(function (t) { var on = t.id === id; t.pane.hidden = !on; t.b.setAttribute("aria-selected", on); t.b.tabIndex = on ? 0 : -1; if (on && focus) t.b.focus(); });
+    tabs.forEach(function (t) { var on = t.id === id; t.pane.hidden = !on; t.b.setAttribute("aria-selected", on); t.b.tabIndex = on ? 0 : -1; if (on && focus) t.b.focus(); if (on && nav) nav.scrollLeft = t.b.offsetLeft - (nav.clientWidth - t.b.offsetWidth) / 2; });
     doc.dataset.dkTab = id;
     dispatchEvent(new Event("resize")); // charts drawn while hidden have no width: ask them to draw again
     return true;

@@ -34,13 +34,13 @@
   <link rel="canonical" href="https://bxtrades.com/sessions">
   <link rel="stylesheet" href="/site-extras.css?v=59">
   <link rel="stylesheet" href="/site-fx.css?v=5">
-  <script src="/site-extras.js?v=96" defer></script>
+  <script src="/site-extras.js?v=98" defer></script>
   <script src="/site-fx.js?v=5" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://bxtrades.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Session clock", "item": "https://bxtrades.com/sessions"}]}</script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Session clock", "url": "https://bxtrades.com/sessions", "description": "Free market session clock: see which trading sessions (Asia, London, New York) are open now and the countdown to the New York open, in your own time zone.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://bxtrades.com/#boris"}}</script>
   <link rel="stylesheet" href="/tool-kit.css?v=2">
   <link rel="stylesheet" href="/finish.css?v=6">
-<link rel="stylesheet" href="/desk.css?v=1">
+<link rel="stylesheet" href="/desk.css?v=3">
 </head>
 <body>
   <!-- ===== TOP BAR (same on every page) ===== -->
@@ -82,6 +82,23 @@
       <div class="timeline" id="timeline" aria-hidden="true"><div class="tl-now" id="tl-now"></div></div>
       <div class="tl-hours small" id="tl-hours"></div>
     </div>
+
+    <!-- Reminders for the opens: repeat every weekday in the market's own time zone, so clock changes are handled -->
+    <div class="sc-remind">
+      <h2>Get a reminder before the open</h2>
+      <p>Goes in your phone's calendar and repeats every weekday. It moves by itself when the clocks change.</p>
+      <div class="sc-r" id="sc-r"></div>
+      <p class="small">The calendar file alerts you 15 minutes before. Google Calendar uses your own alert setting. Neither knows about market holidays.</p>
+    </div>
+
+    <!-- How far NQ usually moves in each half hour (data/nq-hours.json) -->
+    <section class="sc-move" id="sc-move" hidden>
+      <h2 id="sch-h"></h2>
+      <p class="sch-p" id="sch-p"></p>
+      <div class="sch-w"><div class="sch-c" id="sch-c" role="img"></div><div class="sch-x" id="sch-x" aria-hidden="true"></div></div>
+      <p class="sch-one" id="sch-one" aria-live="polite"></p>
+      <p class="small" id="sch-n"></p>
+    </section>
 
     <!-- 4. Small print: clocks + news -->
     <div class="clock-now sc-clocks">
@@ -322,7 +339,7 @@
   }
   newsTick(); setInterval(newsTick, 1000);
   </script>
-  <script src="script.js?v=40"></script>
+  <script src="script.js?v=41"></script>
 <script src="/share.js"></script>
 <script>
 (function () {
@@ -349,6 +366,62 @@
   setInterval(m.refresh, 30000);
 })();
 </script>
-<script src="/desk.js?v=1"></script>
+<script>
+// Reminders and the "When it moves" chart
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var O = [["ny", "New York open", "America/New_York", "0930"], ["ldn", "London open", "Europe/London", "0800"], ["asia", "Asia open (Tokyo)", "Asia/Tokyo", "0900"]];
+  var RULE = "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR";
+  var ZONE = { "America/New_York": ["-0500", "-0400", "0200", "0200", "BYMONTH=3;BYDAY=2SU", "BYMONTH=11;BYDAY=1SU"], "Europe/London": ["+0000", "+0100", "0100", "0200", "BYMONTH=3;BYDAY=-1SU", "BYMONTH=10;BYDAY=-1SU"], "Asia/Tokyo": ["+0900"] };
+  function next(tz) { // the next weekday there, as yyyymmdd
+    for (var k = 1; k < 5; k++) { var p = {}; new Intl.DateTimeFormat("en-GB", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", weekday: "short" }).formatToParts(new Date(Date.now() + k * 864e5)).forEach(function (x) { p[x.type] = x.value; }); if (!/^S/.test(p.weekday)) return p.year + p.month + p.day; }
+  }
+  function zone(tz) {
+    var z = ZONE[tz], L = ["BEGIN:VTIMEZONE", "TZID:" + tz];
+    if (z.length > 1) L.push("BEGIN:DAYLIGHT", "TZOFFSETFROM:" + z[0], "TZOFFSETTO:" + z[1], "DTSTART:20070101T" + z[2] + "00", "RRULE:FREQ=YEARLY;" + z[4], "END:DAYLIGHT");
+    L.push("BEGIN:STANDARD", "TZOFFSETFROM:" + (z[1] || z[0]), "TZOFFSETTO:" + z[0], "DTSTART:20070101T" + (z[3] || "0000") + "00"); if (z.length > 1) L.push("RRULE:FREQ=YEARLY;" + z[5]);
+    return L.concat("END:STANDARD", "END:VTIMEZONE");
+  }
+  window.BXOpenIcs = function (o) {
+    var d = next(o[2]);
+    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BXTrades//Session clock//EN"].concat(zone(o[2]), ["BEGIN:VEVENT", "UID:open-" + o[0] + "@bxtrades.com", "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d+/g, ""),
+      "DTSTART;TZID=" + o[2] + ":" + d + "T" + o[3] + "00", "DURATION:PT15M", "RRULE:" + RULE, "SUMMARY:" + o[1], "DESCRIPTION:Check the news first: bxtrades.com/calendar", "BEGIN:VALARM", "TRIGGER:-PT15M", "ACTION:DISPLAY", "DESCRIPTION:" + o[1] + " in 15 minutes", "END:VALARM", "END:VEVENT", "END:VCALENDAR"]).join("\r\n") + "\r\n";
+  };
+  function google(o) { var d = next(o[2]), end = o[3] === "0930" ? "0945" : o[3].slice(0, 2) + "15"; return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(o[1]) + "&dates=" + d + "T" + o[3] + "00/" + d + "T" + end + "00&ctz=" + encodeURIComponent(o[2]) + "&recur=" + encodeURIComponent("RRULE:" + RULE); }
+  $("sc-r").innerHTML = O.map(function (o, i) { return "<div><b>" + o[1] + '</b><button type="button" class="btn small-btn" data-i="' + i + '" aria-label="' + o[1] + ': calendar file">Calendar file</button><a class="btn small-btn" target="_blank" rel="noopener" href="' + google(o).replace(/&/g, "&amp;") + '" aria-label="' + o[1] + ': Google Calendar">Google Calendar</a></div>'; }).join("");
+  $("sc-r").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-i],a"); if (!b) return; var o = b.dataset.i ? O[b.dataset.i] : null;
+    try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "open-reminder", title: "Session clock: open reminder", event: true }); } catch (x) {}
+    if (!o) return; var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([BXOpenIcs(o)], { type: "text/calendar" })); a.download = "bxtrades-" + o[0] + "-open.ics"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  // ----- when it moves -----
+  fetch("/data/nq-hours.json").then(function (r) { return r.json(); }).then(function (D) {
+    function ny(ms) { var p = {}; new Intl.DateTimeFormat("en-GB", { timeZone: "America/New_York", hourCycle: "h23", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; }); return +p.hour * 2 + (+p.minute >= 30 ? 1 : 0); }
+    var fmt = function (ms) { return new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" }).format(new Date(ms)); }, HALF = 18e5, day = new Date(); day.setHours(0, 0, 0, 0);
+    // 48 half hours of the visitor's own day, each matched to the New York half hour it is
+    var B = []; for (var i = 0; i < 48; i++) { var t = +day + i * HALF; B.push({ t: t, v: D.slots[ny(t)] }); }
+    var V = D.slots.filter(Boolean), max = Math.max.apply(null, V), mid = V.slice().sort(function (a, b) { return a - b; })[V.length >> 1], pick = null;
+    var top = B.reduce(function (a, b) { return (b.v || 0) > (a.v || 0) ? b : a; }), low = B.reduce(function (a, b) { return b.v && b.v < (a.v || 1e9) ? b : a; }), pts = function (v) { return Math.round(v) + " points"; };
+    $("sch-h").textContent = "NQ moves most from " + fmt(top.t) + " to " + fmt(top.t + HALF) + " your time";
+    $("sch-p").textContent = "It usually covers about " + pts(top.v) + " from high to low in that half hour. The quietest is " + fmt(low.t) + " to " + fmt(low.t + HALF) + ", at about " + pts(low.v) + ". A stop that's fine in a quiet hour can be far too tight at the open.";
+    $("sch-c").setAttribute("aria-label", "How far NQ usually moves in each half hour of your day. Highest at " + fmt(top.t) + ", lowest at " + fmt(low.t) + ".");
+    $("sch-x").innerHTML = [0, 6, 12, 18, 24].map(function (h) { return '<span style="left:' + h / 24 * 100 + '%">' + ("0" + h).slice(-2) + ":00</span>"; }).join("");
+    function paint() {
+      var now = Math.floor((Date.now() - day) / HALF); if (now > 47) now = 47;
+      $("sch-c").innerHTML = B.map(function (b, i) { return '<i data-b="' + i + '" class="' + (i === now ? "now " : "") + (i === pick ? "pick " : "") + (b.v ? b.v > mid * 1.5 ? "hot" : "" : "shut") + '" style="height:' + (b.v ? Math.max(4, b.v / max * 100) : 3) + '%"></i>'; }).join("");
+      var k = pick == null ? now : pick, b = B[k];
+      if (pick == null && !globexOpen(new Date())) { $("sch-one").innerHTML = "<b>Futures are shut right now.</b> The bars show a normal trading day."; return; }
+      $("sch-one").innerHTML = "<b>" + (pick == null ? "Right now, " : "") + fmt(b.t) + " to " + fmt(b.t + HALF) + ":</b> " + (b.v ? "usually about " + pts(b.v) + ", " + (b.v > mid * 1.5 ? Math.round(b.v / mid * 10) / 10 + " times a normal half hour." : b.v < mid * .8 ? "quieter than normal." : "about normal.") : "futures are shut for the daily break.");
+    }
+    $("sch-c").addEventListener("pointerdown", go); $("sch-c").addEventListener("pointermove", go); $("sch-c").addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { pick = null; paint(); } });
+    function go(e) { var r = $("sch-c").getBoundingClientRect(), i = Math.max(0, Math.min(47, Math.floor((e.clientX - r.left) / r.width * 48))); if (i !== pick) { pick = i; paint(); } }
+    var dt = function (s) { return new Date(s + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); };
+    $("sch-n").textContent = "The middle result for each half hour on trading days from " + dt(D.from) + " to " + dt(D.to) + ". Half of days moved more and half less, and big news days can move far more. Touch or hover over a bar to see that half hour.";
+    $("sc-move").hidden = false; paint(); setInterval(paint, 6e4);
+  }).catch(function () {});
+})();
+</script>
+<script src="/desk.js?v=3"></script>
 </body>
 </html>
