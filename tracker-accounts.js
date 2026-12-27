@@ -46,7 +46,7 @@
   var bar = document.createElement("div"); bar.className = "ta-bar";
   function paintBar() {
     var T = B.get(), list = A ? A.list : [{ id: "", name: autoName(T.account), stage: "eval", T: T }], on = A ? A.on : "", me = null;
-    var html = list.map(function (x) { var i = info(x); if (x.id === on) me = i; if (!i.live && x.id !== on) return ""; return '<button type="button" class="ta-chip" data-open="' + x.id + '" aria-pressed="' + (x.id === on) + '"><b>' + esc(x.name) + "</b><small>" + (i.live ? money(i.c.can) + " to lose today" : i.st) + "</small></button>"; }).join("");
+    var html = list.map(function (x) { var i = info(x); if (x.id === on) me = i; if (!i.live && x.id !== on) return ""; return '<button type="button" class="ta-chip" data-open="' + x.id + '" aria-pressed="' + (x.id === on) + '"><i style="--p:' + Math.round((i.live ? Math.min(1, i.left) : 0) * 100) + "%;--k:" + (i.left > .5 ? "#3f8f63" : i.left > .25 ? "#e08a2c" : "var(--red)") + '"></i><span><b>' + esc(x.name) + "</b><small>" + (i.live ? money(i.c.can) + " to lose today" : i.st) + "</small></span></button>"; }).join("");
     bar.innerHTML = '<div class="ta-chips" role="group" aria-label="Your accounts">' + html + "</div>" + (me && me.st === "Failed" ? '<button type="button" class="btn primary small-btn" data-do="again">Start a new attempt</button>' : "") + '<button type="button" class="ta-add" data-do="add">+ Add an account</button>';
     var row = bar.firstChild, cur = row.querySelector("[aria-pressed=true]"); if (cur) row.scrollLeft = cur.offsetLeft - row.offsetLeft - 20;
     var h = document.querySelector(".add-trade h3"); if (h) h.innerHTML = "Log a trade" + (A && A.list.length > 1 ? "<small>to " + esc((one(on) || {}).name || "") + "</small>" : "");
@@ -54,35 +54,54 @@
 
   // ----- the All accounts tab -----
   var sec = document.createElement("div"); sec.className = "ta-all"; document.querySelector(".table-wrap").before(sec);
-  sec.innerHTML = '<div class="px px-hero ta-sum" style="--c:#3f8f63"></div><div class="ta-cards"></div><div class="px ta-pay"><h2>Fees and payouts</h2><form class="form-grid"><label>What was it?<select name="k">' +
-    Object.keys(KINDS).map(function (k) { return '<option value="' + k + '">' + KINDS[k] + "</option>"; }).join("") + '</select></label><label>Amount ($)<input name="amt" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 49"></label><label>Account<select name="acc"></select></label><label>Date<input name="d" type="date"></label></form>' +
-    '<button type="button" class="btn primary small-btn" data-do="pay">Add it</button> <span class="small" role="status"></span><div class="px-tw"></div></div>';
-  var sum = sec.querySelector(".ta-sum"), cards = sec.querySelector(".ta-cards"), form = sec.querySelector("form"), log = sec.querySelector(".px-tw"), note = sec.querySelector("[role=status]");
+  sec.innerHTML = '<div class="px px-hero ta-sum" style="--c:#3f8f63"></div><div class="ta-cards"></div><div class="ta-money"><div class="ta-form"><h2>Add a fee or payout</h2><form class="form-grid"><label class="wide">What was it?<select name="k">' +
+    Object.keys(KINDS).map(function (k) { return '<option value="' + k + '">' + KINDS[k] + "</option>"; }).join("") + '</select></label><label>Amount ($)<input name="amt" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 49"></label><label>Date<input name="d" type="date"></label><label class="wide">Account<select name="acc"></select></label></form>' +
+    '<button type="button" class="btn primary" data-do="pay">Add it</button><p class="small" role="status"></p></div><div class="px ta-pay"><h2>Statement</h2><div class="ta-log"></div></div></div>';
+  var sum = sec.querySelector(".ta-sum"), cards = sec.querySelector(".ta-cards"), form = sec.querySelector("form"), log = sec.querySelector(".ta-log"), note = sec.querySelector("[role=status]");
   form.d.value = today(); form.addEventListener("submit", function (e) { e.preventDefault(); addPay(); });
-  function row(k, v, s, c) { return "<li><span>" + k + (s ? "<small>" + s + "</small>" : "") + '</span><b class="' + (c || "") + '">' + v + "</b></li>"; }
   function totals(rows) { var o = { out: 0, back: 0 }; rows.forEach(function (m) { if (m.k === "pay") o.back += +m.amt; else o.out += +m.amt; }); o.net = o.back - o.out; return o; }
+  var INKS = ["#1c6870", "#29496c", "#8a4b24", "#2b6d4c", "#8f3d53", "#56661f", "#3d5a68", "#6a4a3a"];
+  function ink(x) { var i = Object.keys(EV.FIRMS).indexOf(x.T.account.firm); return INKS[i < 0 ? 6 : i % INKS.length]; }
+  function nice(d, o) { return new Date(d + "T12:00:00").toLocaleDateString("en-GB", o); }
+  function byDay(a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; }
+  // Running total of payouts minus fees, as a stepped line
+  function curve(M) {
+    var v = [0], n = 0; M.slice().sort(byDay).forEach(function (m) { n += m.k === "pay" ? +m.amt : -m.amt; v.push(n); });
+    if (v.length < 4) return "";
+    var hi = Math.max.apply(null, v), lo = Math.min.apply(null, v), W = 520, H = 190, x = function (i) { return 8 + i / (v.length - 1) * (W - 24); }, y = function (z) { return 14 + (hi - z) / (hi - lo || 1) * (H - 28); };
+    var p = v.map(function (z, i) { return i ? "H" + x(i).toFixed(1) + "V" + y(z).toFixed(1) : "M" + x(0) + " " + y(z).toFixed(1); }).join("");
+    return '<figure class="ta-curve"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Your running total after fees, from the first payment to now: ' + money(n) + '"><clipPath id="ta-u"><path d="M0 0H' + W + "V" + y(0).toFixed(1) + 'H0Z"/></clipPath><clipPath id="ta-d"><path d="M0 ' + y(0).toFixed(1) + "H" + W + "V" + H + 'H0Z"/></clipPath>' + ["u", "d"].map(function (k) { return '<path class="ar ' + k + '" clip-path="url(#ta-' + k + ')" d="' + p + "V" + y(0).toFixed(1) + "H" + x(0) + 'Z"/>'; }).join("") + '<path class="zr" d="M8 ' + y(0).toFixed(1) + "H" + (W - 8) + '"/><path class="ln" d="' + p + '"/><circle cx="' + x(v.length - 1).toFixed(1) + '" cy="' + y(n).toFixed(1) + '" r="6"/></svg><figcaption>Running total since your first payment. The dashed line is break even.</figcaption></figure>';
+  }
+  // Where the balance sits between failing and passing
+  function track(c, T) {
+    var lo = c.floor, hi = T.start + T.target, f = function (z) { return Math.max(0, Math.min(100, (z - lo) / (hi - lo || 1) * 100)); };
+    return '<div class="ta-track" role="img" aria-label="Balance ' + money(c.bal) + ", fails at " + money(lo) + ", target " + money(hi) + '"><i style="width:' + f(c.bal) + '%"></i><u style="left:' + f(T.start) + '%"></u><b style="left:' + f(c.bal) + '%"></b></div><p class="ta-ends"><span>Fails<b>' + money(lo) + "</b></span><span>Target<b>" + money(hi) + "</b></span></p>";
+  }
   function paintAll() {
     var T = B.get(), list = A ? A.list : [{ id: "", name: autoName(T.account), stage: "eval", T: T }], L = list.map(function (x) { return { x: x, i: info(x) }; }), M = A ? A.money : [], t = totals(M);
-    var live = L.filter(function (l) { return l.i.live; }), passed = list.filter(function (x) { return x.stage === "passed"; }).length, lost = L.filter(function (l) { return l.i.st === "Failed" && l.x.stage !== "funded"; }).length, tried = passed + lost;
-    sum.innerHTML = "<h2>" + (M.length ? t.net >= 0 ? "You're up this much with prop firms" : "Prop firms have cost you this much" : "Are prop firms paying you?") + '</h2><p class="px-big ' + (t.net < 0 ? "bad" : "") + '"><span>' + (M.length ? money(Math.abs(t.net)) : "$0") + '</span></p><p class="px-sub">' +
-      (M.length ? "Payouts minus every fee you've paid. Trading profit inside an evaluation isn't counted, because it isn't money you can take out." : "Add what you paid for each account below, and any payouts. You'll see your real total after fees.") + '</p><ul class="px-rows">' +
-      row("Fees paid", money(t.out)) + row("Paid out to you", money(t.back), "", t.back ? "px-up" : "") + row("Accounts running", live.length) +
-      row("Evaluations passed", tried ? passed + " of " + tried : "–", tried ? "Finished ones only" : "Shows once one has passed or failed") + (passed && t.out ? row("Fees for each pass", money(t.out / passed), "All your fees, shared across the ones you passed") : "") + "</ul>";
+    var live = L.filter(function (l) { return l.i.live; }), passed = list.filter(function (x) { return x.stage === "passed"; }).length, lost = L.filter(function (l) { return l.i.st === "Failed" && l.x.stage !== "funded"; }).length, tried = passed + lost, cv = curve(M);
+    var cell = function (k, v, c) { return "<div><span>" + k + '</span><b class="' + (c || "") + '">' + v + "</b></div>"; };
+    sum.className = "px px-hero ta-sum" + (cv ? " has-c" : "");
+    sum.innerHTML = '<div class="ta-net"><h2>' + (M.length ? t.net >= 0 ? "You're up this much with prop firms" : "Prop firms have cost you this much" : "Are prop firms paying you?") + '</h2><p class="px-big ' + (t.net < 0 ? "bad" : "") + '"><span>' + (M.length ? money(Math.abs(t.net)) : "$0") + '</span></p><p class="px-sub">' +
+      (M.length ? "Payouts minus every fee. Profit inside an evaluation isn't counted, because you can't take it out." : "Add what you paid for each account below, and any payouts. You'll see your real total after fees.") + "</p></div>" + cv +
+      '<div class="ta-cells">' + cell("Fees paid", money(t.out)) + cell("Paid out to you", money(t.back), t.back ? "px-up" : "") + cell("Accounts running", live.length) + cell("Evaluations passed", tried ? passed + " of " + tried : "None finished") + (passed && t.out ? cell("Fees for each pass", money(t.out / passed)) : "") + "</div>";
     var rank = function (l) { return l.i.live ? l.i.left : 9; };
     cards.innerHTML = L.sort(function (a, b) { return rank(a) - rank(b); }).map(function (l) {
-      var x = l.x, i = l.i, c = i.c, on = !A || x.id === A.on, w = Math.min(1, i.left), tt = totals(M.filter(function (m) { return m.acc === x.id; })), goal = x.T.account.target - c.pnl;
-      return '<div class="px ta-card' + (i.live ? "" : " done") + '"><p class="ta-top"><b>' + esc(x.name) + '</b><span class="ta-st s-' + i.st.split(" ")[0].toLowerCase() + '">' + i.st + "</span></p>" +
-        (i.live ? '<div class="px-meter" role="img" aria-label="' + Math.round(w * 100) + '% of the drawdown left"><i class="' + (w > .5 ? "" : w > .25 ? "mid" : "low") + '" style="width:' + Math.round(w * 100) + '%"></i></div><p class="ta-room">' + money(Math.max(0, c.room)) + " before it fails</p>" : "") +
-        '<ul class="px-rows">' + row("Balance", money(c.bal), c.trades.length + (c.trades.length === 1 ? " trade" : " trades")) + (i.live ? row(goal > 0 ? "Still to make" : "Profit target", goal > 0 ? money(goal) : "Hit", "", goal > 0 ? "" : "px-up") : "") + (tt.out || tt.back ? row("After fees", (tt.net > 0 ? "+" : "") + money(tt.net), money(tt.out) + " paid, " + money(tt.back) + " back", tt.net >= 0 ? "px-up" : "px-dn") : "") + "</ul>" +
-        '<div class="ta-btns">' + (on ? '<span class="ta-on">Open now</span>' : '<button type="button" class="px-btn" data-open="' + x.id + '">Open</button>') +
-        (x.stage === "eval" && i.live && goal <= 0 ? '<button type="button" class="px-btn" data-pass="' + x.id + '">I passed this one</button>' : "") + '<button type="button" class="px-btn" data-name="' + x.id + '">Rename</button>' +
-        (i.live ? '<button type="button" class="px-btn" data-close="' + x.id + '">Close</button>' : x.stage === "closed" ? '<button type="button" class="px-btn" data-back="' + x.id + '">Reopen</button>' : "") + (list.length > 1 ? '<button type="button" class="px-btn" data-del="' + x.id + '">Delete</button>' : "") + "</div></div>";
+      var x = l.x, i = l.i, c = i.c, on = !A || x.id === A.on, tt = totals(M.filter(function (m) { return m.acc === x.id; })), goal = x.T.account.target - c.pnl, tight = i.live && i.left <= .25;
+      return '<article class="ta-card' + (i.live ? "" : " done") + (on ? " on" : "") + '" style="--f:' + ink(x) + '"><header><p class="ta-top"><b>' + esc(x.name) + '</b><span class="ta-st">' + i.st + '</span></p><p class="ta-bal">' + money(c.bal) + '</p><p class="ta-pl">' + (c.pnl > 0 ? "+" : "") + money(c.pnl) + " from " + c.trades.length + (c.trades.length === 1 ? " trade" : " trades") + "</p></header><div class=\"ta-in\">" +
+        (i.live ? track(c, x.T.account) + '<p class="ta-room' + (tight ? " tight" : "") + '">' + money(Math.max(0, c.room)) + " before it fails" + (goal > 0 ? ", " + money(goal) + " to go" : ". Target hit") + "</p>" : '<p class="ta-room">' + (i.st === "Passed" ? "You passed this one." : i.st === "Failed" ? "Hit the drawdown on " + nice(c.trades[c.failed].date, { day: "numeric", month: "long" }) + "." : "Closed.") + "</p>") +
+        '<p class="ta-fee">' + (tt.out || tt.back ? money(tt.out) + " in fees, " + money(tt.back) + " paid out" : "No fees or payouts added") + "</p>" +
+        '<div class="ta-btns">' + (on ? '<span class="ta-on">Open now</span>' : '<button type="button" class="btn small-btn" data-open="' + x.id + '">Open</button>') + (x.stage === "eval" && i.live && goal <= 0 ? '<button type="button" class="btn primary small-btn" data-pass="' + x.id + '">I passed</button>' : "") +
+        '<details class="ta-more"><summary aria-label="More for ' + esc(x.name) + '">More</summary><div><button type="button" data-name="' + x.id + '">Rename</button>' + (i.live ? '<button type="button" data-close="' + x.id + '">Close account</button>' : x.stage === "closed" ? '<button type="button" data-back="' + x.id + '">Reopen</button>' : "") + (list.length > 1 ? '<button type="button" data-del="' + x.id + '">Delete</button>' : "") + "</div></details></div></div></article>";
     }).join("");
     var was = form.acc.value; form.acc.innerHTML = list.map(function (x) { return '<option value="' + x.id + '">' + esc(x.name) + "</option>"; }).join("");
     if (list.some(function (x) { return x.id === was; })) form.acc.value = was; else if (A) form.acc.value = A.on;
-    log.innerHTML = M.length ? "<table><thead><tr><th>Date</th><th>What</th><th>Account</th><th class=\"r\">Amount</th><th></th></tr></thead><tbody>" + M.slice().sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; }).map(function (m) {
-      return "<tr><td>" + esc(m.d) + "</td><td>" + KINDS[m.k] + "</td><td>" + esc((one(m.acc) || { name: "–" }).name) + '</td><td class="r ' + (m.k === "pay" ? "px-up" : "") + '">' + (m.k === "pay" ? "+" : "−") + money(+m.amt) + '</td><td class="r"><button type="button" class="px-btn" data-unpay="' + m.id + '" aria-label="Delete this ' + KINDS[m.k].toLowerCase() + '">Delete</button></td></tr>'; }).join("") + "</tbody></table>" : "";
+    var mo = "";
+    log.innerHTML = M.length ? M.map(function (m, i) { return [m, i]; }).sort(function (a, b) { return byDay(b[0], a[0]) || b[1] - a[1]; }).map(function (z) {
+      var m = z[0], k = m.d.slice(0, 7), up = m.k === "pay", h = k === mo ? "" : '<h3>' + nice(m.d, { month: "long", year: "numeric" }) + "</h3>"; mo = k;
+      return h + '<div class="ta-row"><i class="' + (up ? "in" : "") + '" aria-hidden="true">' + (up ? "↓" : "↑") + "</i><span><b>" + KINDS[m.k] + "</b><small>" + esc((one(m.acc) || { name: "–" }).name) + " · " + nice(m.d, { day: "numeric", month: "short" }) + '</small></span><strong class="' + (up ? "px-up" : "") + '">' + (up ? "+" : "−") + money(+m.amt) + '</strong><button type="button" data-unpay="' + m.id + '" aria-label="Delete this ' + KINDS[m.k].toLowerCase() + '">×</button></div>'; }).join("") : '<p class="ta-none">Nothing here yet. Your fees and payouts will list here by month, like a bank statement.</p>';
   }
+  document.addEventListener("click", function (e) { sec.querySelectorAll(".ta-more[open]").forEach(function (d) { if (!d.contains(e.target)) d.open = false; }); });
   function paint() { pull(); paintBar(); paintAll(); }
   function addPay() {
     var v = parseFloat(form.amt.value); if (!(v > 0)) { note.textContent = "Type how much it was first."; form.amt.focus(); return; }

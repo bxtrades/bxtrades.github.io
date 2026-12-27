@@ -68,9 +68,15 @@
     <p class="lead">Which markets are open right now. Every time is in <strong>your</strong> time zone (<span id="tz-name"></span>). In the UK? Here's <a href="/new-york-open-uk-time">what time the New York open is</a>, including the clock-change weeks.</p>
 
     <!-- 1. The answer, in one sentence -->
-    <div class="sc-now" id="sc-now" role="status" aria-live="polite">
-      <p class="sc-head" id="countdown"><span class="sc-dot"></span><b>Loading…</b></p>
-      <p class="sc-sub" id="sc-sub"></p>
+    <div class="sc-hero">
+      <div class="sc-dial" id="sc-dial" role="img" aria-label="24-hour clock of the market sessions in your time"></div>
+      <div class="sc-side">
+        <div class="sc-now" id="sc-now" role="status" aria-live="polite">
+          <p class="sc-head" id="countdown"><span class="sc-dot"></span><b>Loading…</b></p>
+          <p class="sc-sub" id="sc-sub"></p>
+        </div>
+        <ul class="sc-key" id="sc-key"></ul>
+      </div>
     </div>
 
     <!-- 2. The three sessions -->
@@ -395,6 +401,40 @@
     if (!o) return; var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([BXOpenIcs(o)], { type: "text/calendar" })); a.download = "bxtrades-" + o[0] + "-open.ics"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   });
 
+  // ----- the round clock: one full turn is 24 hours, midnight at the top, in the visitor's own time -----
+  var C = 230, moves = null, dialKey = "";
+  function pt(r, deg) { var a = (deg - 90) * Math.PI / 180; return (C + r * Math.cos(a)).toFixed(2) + " " + (C + r * Math.sin(a)).toFixed(2); }
+  function arc(r, a, b) { return "M" + pt(r, a) + "A" + r + " " + r + " 0 " + (b - a > 180 ? 1 : 0) + " 1 " + pt(r, b); }
+  function face(now, day) {
+    var h = "", R = [146, 124, 102];
+    for (var i = 0; i < 48; i++) { // spikes round the edge: how far NQ usually moves then
+      if (!moves || !moves.v[i]) continue; var a = i * 7.5 + 3.75, hot = moves.v[i] > moves.mid * 1.5;
+      h += '<path d="M' + pt(168, a) + "L" + pt(168 + 5 + moves.v[i] / moves.max * 29, a) + '" class="dl-mv' + (hot ? " hot" : "") + '"/>';
+    }
+    for (i = 0; i < 24; i++) h += '<path d="M' + pt(160, i * 15) + "L" + pt(i % 3 ? 163 : 165, i * 15) + '" class="dl-tk"/>';
+    for (i = 0; i < 24; i += 3) { var p = pt(217, i * 15).split(" "); h += '<text x="' + p[0] + '" y="' + p[1] + '" class="dl-h" dy=".36em">' + ("0" + i).slice(-2) + "</text>"; }
+    SESSIONS.forEach(function (s, k) {
+      h += '<circle cx="' + C + '" cy="' + C + '" r="' + R[k] + '" class="dl-rg"/>';
+      var end = +day + 864e5, W = windows(s, now), mine = W.filter(function (w) { return +w[1] > +day && +w[0] < end; }), dim = !mine.length;
+      if (dim) mine = W.filter(function (w) { return w[0] > now; }).slice(0, 1); // nothing today: show the next one faintly
+      mine.forEach(function (w) {
+        var a, b; if (dim) { var d = new Date(w[0]); d.setHours(0, 0, 0, 0); a = (w[0] - d) / 24e4; b = (w[1] - d) / 24e4; } else { a = (Math.max(w[0], day) - day) / 24e4; b = (Math.min(w[1], end) - day) / 24e4; }
+        h += '<path d="' + arc(R[k], a, b) + '" stroke="' + s.colour + '" class="dl-s' + (dim ? " dim" : now >= w[0] && now < w[1] ? " on" : "") + '"/>';
+      });
+    });
+    return h;
+  }
+  function dial() {
+    var now = new Date(), day = new Date(now); day.setHours(0, 0, 0, 0);
+    var deg = (now - day) / 24e4, key = now.getHours() + ":" + now.getMinutes() + !!moves, box = $("sc-dial");
+    if (key === dialKey) return; dialKey = key;
+    box.innerHTML = '<svg viewBox="0 0 460 460" aria-hidden="true">' + face(now, day) + '<g class="dl-hand" style="transform:rotate(' + deg.toFixed(2) + 'deg)"><path d="M230 142V58"/><circle cx="230" cy="58" r="6"/></g><circle cx="230" cy="230" r="84" class="dl-hub"/><text x="230" y="226" class="dl-t">' + ("0" + now.getHours()).slice(-2) + ":" + ("0" + now.getMinutes()).slice(-2) + '</text><text x="230" y="256" class="dl-w">' + now.toLocaleDateString("en-GB", { weekday: "long" }) + "</text></svg>";
+    var on = SESSIONS.filter(function (s) { return windows(s, now).some(function (w) { return now >= w[0] && now < w[1]; }); }).map(function (s) { return s.name; });
+    box.setAttribute("aria-label", "24-hour clock in your time. " + (on.length ? "Open now: " + on.join(" and ") + "." : "No session is open now."));
+  }
+  $("sc-key").innerHTML = SESSIONS.map(function (s) { return '<li><i style="background:' + s.colour + '"></i>' + s.name + "</li>"; }).join("") + '<li><i class="spk"></i>How much NQ usually moves</li>';
+  dial(); setInterval(dial, 1000);
+
   // ----- when it moves -----
   fetch("/data/nq-hours.json").then(function (r) { return r.json(); }).then(function (D) {
     function ny(ms) { var p = {}; new Intl.DateTimeFormat("en-GB", { timeZone: "America/New_York", hourCycle: "h23", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; }); return +p.hour * 2 + (+p.minute >= 30 ? 1 : 0); }
@@ -403,6 +443,7 @@
     var B = []; for (var i = 0; i < 48; i++) { var t = +day + i * HALF; B.push({ t: t, v: D.slots[ny(t)] }); }
     var V = D.slots.filter(Boolean), max = Math.max.apply(null, V), mid = V.slice().sort(function (a, b) { return a - b; })[V.length >> 1], pick = null;
     var top = B.reduce(function (a, b) { return (b.v || 0) > (a.v || 0) ? b : a; }), low = B.reduce(function (a, b) { return b.v && b.v < (a.v || 1e9) ? b : a; }), pts = function (v) { return Math.round(v) + " points"; };
+    moves = { v: B.map(function (b) { return b.v; }), max: max, mid: mid }; dial();
     $("sch-h").textContent = "NQ moves most from " + fmt(top.t) + " to " + fmt(top.t + HALF) + " your time";
     $("sch-p").textContent = "It usually covers about " + pts(top.v) + " from high to low in that half hour. The quietest is " + fmt(low.t) + " to " + fmt(low.t + HALF) + ", at about " + pts(low.v) + ". A stop that's fine in a quiet hour can be far too tight at the open.";
     $("sch-c").setAttribute("aria-label", "How far NQ usually moves in each half hour of your day. Highest at " + fmt(top.t) + ", lowest at " + fmt(low.t) + ".");

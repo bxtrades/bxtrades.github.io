@@ -14,7 +14,7 @@
     "/prop-calculator": { c: "#a33f2d", side: [".pc-basic", "#pcMore"], tabs: [["size", "Your size", ["#pcHero"]], ["run", "Losing runs", [".pc-runbox"]], ["converter", "Points to money", ["#converter"]], ["notes", "Notes", [".tool-notes"]]] },
     "/backtester": { c: "#56661f", side: ".bt-side", tabs: [["result", "Result", [".bt-head", "#bt-verdict", "#bt-kpis", ".bt-eqbox"]], ["trust", "Can you trust it?", [".px-trust"]], ["when", "When it works", [".bt-when"]],
       ["trades", "Every trade", [".bt-tc", ".bt-all"]], ["how", "How it works", [".bt-how"]]] },
-    "/sessions": { c: "#29496c", tabs: [["now", "Right now", ["#sc-now", ".sc-day", "#sessions", ".sc-remind", ".sc-clocks", ".bx-share"]], ["busy", "When it moves", [".sc-move"]], ["news", "This week's news", ["#news-alert, .gloss-group, #tv-news, :scope > p"]]] },
+    "/sessions": { c: "#29496c", tabs: [["now", "Right now", [".sc-hero", ".sc-day", "#sessions", ".sc-remind", ".sc-clocks", ".bx-share"]], ["busy", "When it moves", [".sc-move"]], ["news", "This week's news", ["#news-alert, .gloss-group, #tv-news, :scope > p"]]] },
     "/replay": { c: "#3d5a68", slim: true }
   };
   if (/-(position|lot)-size-calculator$/.test(path)) T[path] = RISK;
