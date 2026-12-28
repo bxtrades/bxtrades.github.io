@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-24T21:24:50Z",
-  "date": "2026-12-24",
-  "day": "Thu 24 Dec",
-  "close": 28277,
-  "chg_pts": 134,
-  "chg_pct": 0.5,
-  "range": 204,
-  "move": "+129 pts in 30 mins from 2:30pm UK",
-  "move_note": "the first half hour after the open",
+  "updated": "2026-12-28T21:24:41Z",
+  "date": "2026-12-28",
+  "day": "Mon 28 Dec",
+  "close": 28187,
+  "chg_pts": -90,
+  "chg_pct": -0.3,
+  "range": 299,
+  "move": "+75 pts in 30 mins from 4:30pm UK",
+  "move_note": "two hours after the open",
   "why": [
-    "Stocks rose in a half-day session after the US and China extended their trade truce.",
-    "Big tech names helped, with Anthropic up 2.7% and Nvidia up 0.7%."
+    "Stocks slipped after US airstrikes on Cuba made investors more cautious.",
+    "A bill limiting China's access to advanced AI chips also weighed on tech stocks."
   ],
   "source": "Reuters",
   "news": [],
-  "next_label": "Monday",
+  "next_label": "Tomorrow",
   "next": []
 }
