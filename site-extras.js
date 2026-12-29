@@ -649,7 +649,7 @@ window.BX_PATHS = {
 
 // ----- Lesson, course and glossary extras live in /extras-learn.js, loaded only on those pages (saves every other page the download) -----
 if (document.querySelector("main.lesson, main.course, .gl-tabs, [data-test], .l-toc")) {
-  var xs = document.createElement("script"); xs.src = "/extras-learn.js?v=4"; xs.defer = true; document.body.appendChild(xs);
+  var xs = document.createElement("script"); xs.src = "/extras-learn.js?v=5"; xs.defer = true; document.body.appendChild(xs);
 }
 
 // ----- Mastery per lesson (the Khan Academy idea) -----
@@ -943,6 +943,9 @@ window.BXBadge = function (b) {
     return lessons().then(function (all) {
       var tt = (get("bxt-trader-type", {}) || {}).t, path = window.BX_PATHS && BX_PATHS[tt], T = {};
       all.forEach(function (x) { T[x[0]] = x[1]; });
+      // A lesson you're part way through comes first (saved by learn.js)
+      var last = null; try { last = localStorage.getItem("bxt-last-lesson"); } catch (e) {}
+      if (last && T[last] && !sum.course[last]) return [last, T[last], false];
       // Your market's lesson comes first once you've done the basics
       var mk = window.BXMarket && BXMarket.get(), ml = mk && BXMarket.all[mk].l;
       if (ml && !sum.course[ml] && sum.done >= 3 && T[ml]) return [ml, T[ml], true];
@@ -978,6 +981,15 @@ window.BXBadge = function (b) {
   var hero = document.querySelector("main.ah .ah-hero");
   if (hero) {
     var sum = summary();
+    // The main button: new people go straight to lesson 1, everyone else to the lesson they're on
+    var hb = hero.querySelector(".ah-cta .pill"), part = null; try { part = localStorage.getItem("bxt-last-lesson"); } catch (e) {}
+    if (hb && (sum.done || part)) Promise.all([nextLesson(sum), fetch("/data/course-menu.json").then(function (r) { return r.json(); })]).then(function (r) {
+      var l = r[0], n = "";
+      if (l) r[1].levels.forEach(function (lv, i) { lv.lessons.forEach(function (x, k) { if (x.id === l[0]) n = i ? "Level " + (i + 1) + ", lesson " + (k + 1) : "Lesson " + (k + 1); }); });
+      if (l && !n) return;
+      if (n) { hb.textContent = "Carry on: " + n; hb.href = "/learn/" + l[0]; hb.setAttribute("data-goatcounter-click", "nh-hero-carry-on"); }
+      else { hb.textContent = "Look back over the course"; hb.href = "/learn/"; }
+    }).catch(function () {});
     if (sum.any) {
       var box = document.createElement("section");
       box.className = "wb"; box.setAttribute("aria-label", "Pick up where you left off");

@@ -81,8 +81,26 @@
     }
     // Lesson page: the little step dots
     document.querySelectorAll(".cdots .st").forEach(function (a) { a.classList.toggle("ok", !!d.done[a.dataset.id]); });
+    // ...and what's left before this level's badge (earned by passing the level test)
+    var goal = document.querySelector(".l-goal");
+    if (goal) {
+      var st = document.querySelectorAll(".cdots .st"), left = [].filter.call(st, function (a) { return !d.done[a.dataset.id]; }).length, b = "Level " + goal.dataset.n + " badge", tests = {};
+      try { tests = JSON.parse(localStorage.getItem("bxt-tests-v1")) || {}; } catch (e) {}
+      var got = tests[goal.dataset.lv] >= 80;
+      goal.parentNode.classList.toggle("got", got);
+      if (got) goal.textContent = b + " earned \u2713";
+      else if (!left) goal.textContent = "All " + st.length + " done. Take the test to earn your " + b;
+      else if (left < st.length) goal.textContent = left + " to go, then the test for your " + b;
+    }
   }
   paint();
+  // Remember the lesson you're part way through, so the homepage can say "Carry on: Lesson 4" even if you skipped the quiz.
+  // Only once you've read 40% of it or pressed play, so a quick look from Google doesn't count.
+  if (main.classList.contains("lesson")) {
+    var kept = false, keep = function () { if (kept) return; kept = true; try { localStorage.setItem("bxt-last-lesson", main.dataset.id); } catch (e) {} };
+    window.addEventListener("scroll", function () { if (!kept && window.scrollY > 200 && -main.getBoundingClientRect().top > main.offsetHeight * 0.4) keep(); }, { passive: true });
+    var lv0 = document.querySelector("video[data-clip]"); if (lv0) lv0.addEventListener("play", keep);
+  }
   window.addEventListener("storage", paint);
 
   // Course page: level tiles work as tabs (one level's lessons at a time)
@@ -170,7 +188,7 @@
   // "Lesson done. 3 left in this level."
   function leftMsg(d) {
     var lv = [].slice.call(document.querySelectorAll(".cdots .st")), left = lv.filter(function (a) { return !d.done[a.dataset.id]; }).length;
-    return "\u2713 Lesson done. " + (left ? left + (left === 1 ? " lesson" : " lessons") + " left in this level." : "That's the whole level finished. The level test is next.");
+    return "\u2713 Lesson done. " + (left ? left + " to go for your " + "Level " + ((document.querySelector(".l-goal") || { dataset: {} }).dataset.n || "") + " badge." : "That's the whole level finished. The level test is next.");
   }
   function check() {
     var answered = qz.querySelectorAll(".qz-q.answered").length, right = qz.querySelectorAll(".qz-q.right").length;

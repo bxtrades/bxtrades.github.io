@@ -318,3 +318,45 @@ main.lesson .cp .cp-bar:last-child{padding-bottom:.55rem}
 .lclip figcaption b{color:var(--ink);margin-right:.3rem}
 @media(max-width:700px){.lclip-b span{width:64px;height:64px}.lclip-b svg{width:26px;height:26px}}
 @media print{.lclip{display:none}}
+
+/* ===== VIDEO FIRST, ONE STEP AT THE END (29 Dec 2026) =====
+   Title, video, then the reading. After the quiz there is one yellow button. See DESIGN.md, "Lesson layout". */
+main.lesson .cv .l-hero{margin-bottom:1.2rem}
+main.lesson .cv .page-title{margin-bottom:.7rem}
+main.lesson .cv+.lclip{margin:0 0 1.5rem}
+main.lesson .l-body>.l-lead{margin:0 0 1.2rem;font-size:1.25rem}
+.l-goal{flex-basis:100%;margin:0!important;font:500 .92rem/1.4 var(--sans);color:var(--body-ink)}
+.l-goal-b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--lvi) 55%,transparent);background:var(--card);overflow:hidden}
+.l-goal-b .lt-g{width:24px!important;height:auto;background:none!important;border:0!important;padding:0!important;margin:0!important}
+.l-hero.got .l-goal-b{border-style:solid;border-color:var(--lvi);background:var(--hi)}
+.l-hero.got .l-goal{color:var(--green);font-weight:600}
+main.lesson .qz{margin-top:3.4rem}
+main.lesson .l-nav{margin-top:1.3rem}
+main.lesson .l-edu{margin-top:1.6rem;font-size:.88rem}
+main.lesson a.l-test{background:var(--hi);border-color:transparent;color:var(--on-hi)}
+main.lesson a.l-test :is(span,small){color:var(--on-hi);opacity:.85}
+main.lesson .after-test .l-next.btn.primary{background:var(--card);color:var(--ink);border:1px solid var(--line-2)}
+main.lesson .after-test .l-next.btn.primary .l-next-k{color:var(--muted);opacity:1}
+main.lesson .after-test .l-next .lt-g .g-ln{stroke:currentColor}
+main.lesson .l-after{margin-top:1.8rem}
+main.lesson .l-after .hp{padding:.9rem 0;font-size:.95rem}
+.la{border-top:1px solid var(--line)}
+.la>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:48px;font:500 .98rem/1.4 var(--sans);color:var(--ink)}
+.la>summary::-webkit-details-marker{display:none}
+.la>summary::after{content:"";flex:none;width:.45rem;height:.45rem;margin-right:.3rem;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.la[open]>summary::after{transform:rotate(225deg)}
+.la>summary:focus-visible{outline:3px solid var(--hi);outline-offset:2px;border-radius:8px}
+main.lesson .la .ask{border:0;margin:0;padding:.2rem 0 1.2rem}
+main.lesson .l-after .la [data-nl]{border:0;padding:1.1rem 1.2rem 1.2rem;margin:0 0 1.2rem}
+.la-links{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1.5rem;border-top:1px solid var(--line);padding:.6rem 0 0}
+main.lesson .la-links :is(a,button){display:inline-flex;align-items:center;gap:.4rem;min-height:44px;margin:0;padding:0;border:0;background:none;box-shadow:none;font:500 .92rem/1.35 var(--sans);color:var(--muted);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+main.lesson .la-links .l-pdf small{display:none}
+main.lesson .la-links .l-share{margin:0;padding:0}
+@media(max-width:700px){
+  main.lesson .cv .l-hero{margin-bottom:.9rem;gap:.55rem 1rem}
+  main.lesson .cv+.lclip{margin-bottom:1.2rem}
+  main.lesson .l-body>.l-lead{font-size:1.12rem;margin-bottom:1rem}
+  main.lesson .qz{margin-top:2.4rem}
+  .l-goal{font-size:.87rem}
+}
+@media print{.l-goal,.l-goal-b{display:none}}

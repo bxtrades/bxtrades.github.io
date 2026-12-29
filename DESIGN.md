@@ -379,7 +379,10 @@ Boris asked for the whole site to feel more professional and premium, with more 
 - Figures quoted in lessons: UK fraud reports go to Report Fraud (it replaced Action Fraud in Dec 2025); about 80% of CFD customers lose money (FCA); Topstep's 2025 disclosure, 16.8% of Combines passed and 33.3% of funded traders paid out. Refresh the Topstep ones when it publishes 2026.
 
 ## Lesson layout (lesson.css)
-- Order: level and progress, title, the big idea as plain large text, quiet buttons (60-second version, video on phones, save), then the lesson, practice, quiz, **Next lesson**, and only then the optional bits (`.l-after`: helpful, share, ask, email).
+- Order (29 Dec 2026): level and progress, title, **the video**, the big idea as plain large text, quiet buttons (60-second version, save), the guess, the lesson, practice, quiz, **Next lesson**, and only then the optional bits, small and folded (`.l-after`: helpful, ask, email, try it, PDF, share).
+- The cover counts towards the level's badge ("Lesson 2 of 7", `.l-goal`), never "of 123". Lesson numbers restart in each level everywhere on the course ("Level 2, lesson 1"). The badge comes from passing the level test, so the words say so.
+- One yellow step after the quiz: Next lesson, or the level test on the last lesson of a level (`.after-test` makes Next quiet there).
+- `bxt-last-lesson` is the lesson someone is part way through (40% read or video played). The homepage button uses it for "Carry on: Lesson 4". New visitors go straight to lesson 1.
 - One reading column. Text, charts, boxes, practice and quiz all share the same left and right edge. Nothing in it sets its own max-width.
 - One box style. A small coloured dot and label says what kind it is (grey = picture it, red = watch out, green = remember). No side stripes, tints or gradients.
 - Yellow is for Next lesson, the progress bar and an explainer's Play button only.
