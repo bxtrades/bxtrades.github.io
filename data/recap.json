@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-28T21:24:41Z",
-  "date": "2026-12-28",
-  "day": "Mon 28 Dec",
-  "close": 28187,
-  "chg_pts": -90,
-  "chg_pct": -0.3,
-  "range": 299,
-  "move": "+75 pts in 30 mins from 4:30pm UK",
-  "move_note": "two hours after the open",
+  "updated": "2026-12-29T21:24:59Z",
+  "date": "2026-12-29",
+  "day": "Tue 29 Dec",
+  "close": 28021,
+  "chg_pts": -166,
+  "chg_pct": -0.6,
+  "range": 249,
+  "move": "+81 pts in 30 mins from 2:30pm UK",
+  "move_note": "the first half hour after the open",
   "why": [
-    "Stocks slipped after US airstrikes on Cuba made investors more cautious.",
-    "A bill limiting China's access to advanced AI chips also weighed on tech stocks."
+    "Big tech shares pulled back again, with Alphabet down 1.6% and Nvidia down 1.2%.",
+    "Chip stocks fell ahead of Friday's start of a US law limiting chip sales to China."
   ],
-  "source": "Reuters",
+  "source": "AP",
   "news": [],
   "next_label": "Tomorrow",
   "next": []
