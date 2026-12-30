@@ -58,9 +58,9 @@ header img{width:34px;height:34px;border-radius:50%}
   <button class="tool" id="full" type="button">Full screen</button>
 </header>
 <nav id="jump" aria-label="Sections">
-  <a href="#ask-bx"><i style="--c:#0f3d2c"></i>Your day</a><a href="#accounts"><i style="--c:#17694a"></i>Accounts</a><a href="#finish"><i style="--c:#f0ca4d"></i>Trades to finish</a><a href="#news-today"><i style="--c:#a9cfba"></i>News</a><a href="#nasdaq"><i style="--c:#a8362a"></i>Nasdaq</a><a href="#best-hours"><i style="--c:#8a6420"></i>Best hours</a><a href="#results"><i style="--c:#1d1c1a"></i>Results</a>
+  <a href="#ask-bx"><i style="--c:#0f3d2c"></i>Your day</a><a href="#accounts"><i style="--c:#17694a"></i>Accounts</a><a href="#finish"><i style="--c:#f0ca4d"></i>Trades to finish</a><a href="#news-today"><i style="--c:#a9cfba"></i>News</a><a href="#nasdaq"><i style="--c:#a8362a"></i>Nasdaq</a><a href="#learning"><i style="--c:#c7a23a"></i>Learning</a><a href="#plan-card"><i style="--c:#e3b3ac"></i>Your plan</a><a href="#best-hours"><i style="--c:#8a6420"></i>Best hours</a><a href="#results"><i style="--c:#1d1c1a"></i>Results</a>
 </nav>
-<p id="sample" hidden>These trades and accounts are examples. <a href="/journal">Log a trade</a> or <a href="/tracker">add an account</a> and yours show here instead.</p>
+<p id="sample" hidden>These <span id="what-eg">trades and accounts</span> are examples. <a href="/journal">Log a trade</a> or <a href="/tracker">add an account</a> and yours show here instead.</p>
 
 <style>
 main{background:radial-gradient(760px 640px at 50% 330px,#1d6a4d 0,#14503a 45%,var(--deep) 100%);display:grid;grid-template-columns:minmax(230px,1fr) minmax(420px,1.55fr) minmax(230px,1fr);grid-template-areas:"l c r";gap:20px 28px;padding:24px max(3vw,calc(50vw - 780px),16px) 36px}
@@ -139,12 +139,27 @@ main{background:radial-gradient(760px 640px at 50% 330px,#1d6a4d 0,#14503a 45%,v
 .h{display:grid;align-content:center;padding:12px 2px;border-radius:10px;text-align:center;font-size:14px;line-height:1.35}.h b{display:block;font:500 20px/1.35 var(--serif)}.h.top{box-shadow:0 0 0 3px #1d1c1a}
 /* Results: a pencil line on chart paper */
 #results{border:1px solid var(--line);background:linear-gradient(#e3ebe5 1px,transparent 1px) 0 0/100% 24px,linear-gradient(90deg,#e3ebe5 1px,transparent 1px) 0 0/24px 100%,#fff}
+/* Learning: a course book with this week's stamps */
+#learning{padding-left:54px;background:linear-gradient(90deg,#0a2b1f 0 26px,#c7a23a 26px 29px,#0f3d2c 29px);--ink:#fbfaf5;--soft:#cfdfd6;--link:#f0ca4d}
+#week{display:flex;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+#week li{flex:1;max-width:46px;text-align:center;font-size:13px;color:var(--soft)}
+#week i{display:grid;place-items:center;aspect-ratio:1;margin-bottom:4px;border:2px dashed #7fa593;border-radius:50%;font:600 16px "IBM Plex Sans",sans-serif;color:#1d1c1a}
+#week .ok i{border:2px solid var(--gold);background:var(--gold)}#week .rest i{border-style:solid;color:#fbfaf5}#week .now i{border:2px solid #fbfaf5}
+#go{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:12px;background:#fbfaf5;color:#1d1c1a;text-decoration:none}
+#go small{display:block;color:#5a554c;font-size:14px}#go b{font:500 20px/1.25 var(--serif)}#go span:last-child{flex:none;padding:9px 16px;border-radius:10px;background:var(--gold);font-weight:600}
+#far{height:6px;margin:18px 0 6px;background:#2c5b48;border-radius:3px}#far i{display:block;height:6px;border-radius:3px;background:var(--gold)}
+/* Your plan: a ruled index card with a red margin */
+#plan-card{padding-left:58px;border:1px solid var(--line);background:linear-gradient(90deg,transparent 40px,#d98d84 40px 42px,transparent 42px),#fffef9}
+#plan-card h3{margin-bottom:14px}
+#pl ol{margin:0 0 18px;padding-left:1.3em}#pl li{padding:7px 0;border-bottom:1px solid #c3d4e6}#pl dl{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0}#pl dt{font-size:14px;color:var(--soft)}#pl dd{margin:0;font:500 24px/1.2 var(--serif)}
 #curve{display:block;width:100%;height:184px}
 footer{padding:0 max(3vw,16px) 32px;color:var(--soft);font-size:14px}
 .foot{margin:14px 0 0;color:var(--soft);font-size:15px}
 @media(max-width:760px){#edge>div{grid-template-columns:1fr}}
 </style>
 <section id="edge"><div>
+  <section class="p" id="learning" data-p="learn"><h2>Carry on learning</h2><p class="sub">Your streak this week and your next free lesson</p><h3 id="lh"></h3><ul id="week"></ul><a id="go" href="/learn/"><span><small id="gs"></small><b id="gt"></b></span><span id="gb">Start</span></a><div id="far"><i></i></div><p class="foot" id="fn" style="margin-top:0"></p></section>
+  <section class="p" id="plan-card" data-p="plan"><h2>Your trading plan</h2><p class="sub">The rules you wrote for yourself</p><div id="pl"></div><a class="more" id="pe" href="/plan"></a></section>
   <section class="p" id="best-hours" data-p="edge"><h2>Best hours</h2><p class="sub">Your average result by the hour you entered</p><h3 id="eh"></h3><div id="hours"></div><p class="foot" id="en"></p></section>
   <section class="p" id="results" data-p="curve"><h2>Your results</h2><p class="sub">Every trade added up, in R (1R is what you risk on a trade)</p><h3 id="ch"></h3><svg id="curve" preserveAspectRatio="none" role="img" aria-label="Running total of your results in R"></svg><p class="foot" id="cn"></p></section>
 </div></section>
@@ -195,6 +210,43 @@ function accounts() {
     return { name: x.name, c, a, live: c.failed < 0 && !['closed', 'passed'].includes(x.stage), room: Math.max(0, c.room), can: c.can, left: Math.min(1, Math.max(0, c.room) / a.maxLoss), goal: a.target - c.pnl, stage: x.stage,
       risk: +a.risk || (loss.length > 2 ? -loss.reduce((s, t) => s + +t.result, 0) / loss.length : 0) };
   }).filter(x => x.live).sort((p, q) => p.left - q.left);
+}
+
+/* ---------- learning and plan ---------- */
+const HOME = /(^|\.)bxtrades\.com$/.test(location.hostname);
+let lessons = [];
+// Same rules as the streak in site-extras.js: one rest day to start, another every 5 days, 2 at most
+function streak() {
+  const o = {}, saved = read('bxt-streak-v1')?.d || {}, done = read('bxt-course-v1')?.done || {}, noon = k => new Date(k + 'T12:00:00'), now = new Date(), today = iso(now);
+  for (const k in saved) if (/^\d{4}-\d\d-\d\d$/.test(k)) o[k] = 1;
+  for (const id in done) if (done[id] > 1e12) o[iso(new Date(done[id]))] = 1;
+  const eg = !HOME && !Object.keys(o).length; if (eg) for (const n of [0, 1, 2, 4, 5]) { const d = new Date(); d.setDate(d.getDate() - n); o[iso(d)] = 1 }
+  const all = Object.keys(o).filter(k => k <= today).sort(), rested = {}; let run = 0, rest = 0;
+  if (all.length) for (const d = noon(all[0]); iso(d) <= today; d.setDate(d.getDate() + 1)) { const k = iso(d); if (o[k]) { if (!run) rest = 1; run++; if (run % 5 === 0) rest = Math.min(2, rest + 1) } else if (k === today) break; else if (run && rest) { rest--; rested[k] = 1 } else run = rest = 0 }
+  return { o, run, rested, today, eg };
+}
+function lesson() {
+  const k = streak(), done = k.eg ? Object.fromEntries(lessons.slice(0, 11).map(l => [l[0], 1])) : read('bxt-course-v1')?.done || {}; let last = null; try { last = localStorage.getItem('bxt-last-lesson') } catch (e) {}
+  const n = lessons.filter(l => done[l[0]]).length, part = lessons.find(l => l[0] === last && !done[l[0]]), next = part || lessons.find(l => !done[l[0]]);
+  return { ...k, n, part: !!part, next };
+}
+function plan() {
+  const p = read('bxt-plan-v1'); if (p && p.setup && p.markets?.length) return p;
+  if (p && (p.setup || p.markets?.length)) return { half: true };
+  return D.demo ? { eg: true, markets: ['Index futures (NQ, ES)'], sessions: ['London open'], name: 'Break and retest', rules: ['The level held at least twice before', 'A candle closed past it, not just a wick', 'Price came back and touched it', 'The target is at least twice my risk'], risk: 1, maxTrades: 3, dailyLoss: 2 } : null;
+}
+function study() {
+  const l = lesson(), p = plan(), mon = new Date(); mon.setDate(mon.getDate() - (mon.getDay() + 6) % 7);
+  $('lh').textContent = l.run ? `${many(l.run, 'day')} in a row` : l.n ? 'Start a new streak today' : 'Start your first streak';
+  $('week').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(i => { const d = new Date(mon); d.setDate(d.getDate() + i); const k = iso(d), c = l.o[k] ? 'ok' : l.rested[k] ? 'rest' : k === l.today ? 'now' : ''; return `<li class="${c}"><i aria-hidden="true">${c === 'ok' ? '✓' : c === 'rest' ? '–' : ''}</i><span aria-hidden="true">${'MTWTFSS'[i]}</span><span class="sr">${d.toLocaleDateString('en-GB', { weekday: 'long' })}: ${c === 'ok' ? 'done' : c === 'rest' ? 'rest day' : k < l.today ? 'missed' : 'not yet'}</span></li>` }).join('');
+  if (lessons.length) {
+    $('go').href = '/learn/' + (l.next ? l.next[0] : ''); $('gs').textContent = l.next ? l.part ? 'You were halfway through' : 'Next lesson' : 'Course finished'; $('gt').textContent = l.next ? l.next[1] : 'Go back over anything'; $('gb').textContent = l.n || l.part ? 'Carry on' : 'Start';
+    $('far').firstChild.style.width = l.n / lessons.length * 100 + '%'; $('fn').textContent = `${l.n} of ${lessons.length} lessons done`;
+  } else { $('gt').textContent = 'Open the free course'; $('fn').textContent = '' }
+  const rules = (p?.rules || []).filter(x => String(x).trim());
+  $('pl').innerHTML = !p || p.half ? `<h3>${p ? 'Your plan is half written' : 'No plan yet'}</h3><p class="none">${p ? 'Finish it and your rules show here every day.' : 'Write one in about 5 minutes and your rules show here every day.'}</p>` : `<h3>${esc(p.name?.trim() || p.markets.join(', '))}</h3><ol>${rules.slice(0, 5).map(x => `<li>${esc(x)}</li>`).join('')}</ol><dl><div><dt>Risk a trade</dt><dd>${esc(p.risk)}%</dd></div><div><dt>Most trades a day</dt><dd>${esc(p.maxTrades)}</dd></div><div><dt>Stop for the day at</dt><dd>−${esc(p.dailyLoss)}%</dd></div></dl>`;
+  $('pe').textContent = !p ? 'Write your plan' : p.half ? 'Finish your plan' : 'See or change your full plan';
+  $('what-eg').textContent = D.demo ? 'trades and accounts' + (l.eg ? ', and the learning and plan further down,' : p?.eg ? ', and the plan further down,' : '') : 'things';
 }
 
 /* ---------- sessions and news ---------- */
@@ -265,6 +317,8 @@ function news() { const e = ahead()[0]; return e ? `Next up is ${e.n}, ${day(e.m
 function sess() { const o = openNow().map(w => w.s.n), n = nextOpen(); return (o.length ? `${o.join(' and ')} ${o.length > 1 ? 'are' : 'is'} open. ` : 'The main sessions are closed. ') + (n ? `${n.s.n} opens in ${spoken(n.a - Date.now())}.` : '') }
 function accs() { const a = accounts(), t = a[0]; if (!t) return "You don't have any open accounts here yet."; const k = t.risk ? Math.ceil(t.room / t.risk) : 0; return t.left <= .25 ? `${t.name} needs care. It has ${usd(t.room)} left${k ? `, so ${k === 1 ? 'one normal loss' : k + ' normal losses'} would end it` : ''}.` : `All good. ${t.name} is the tightest, with ${usd(t.room)} left.` }
 const RULES = [
+  [/lesson|learn|course|study|streak/, () => { const l = lesson(); return [`${l.run ? `You're on a ${l.run} day streak${l.o[l.today] ? ', and today is done' : ", and today still needs a lesson"}. ` : ''}${l.next ? `Your next lesson is ${l.next[1].replace(/[.?]$/, '')}.` : lessons.length ? "You've finished every lesson." : 'The lessons have not loaded.'}`, 'learn'] }],
+  [/\bplan\b|my rules|checklist/, () => { const p = plan(); return [!p ? "You haven't written a trading plan yet. It takes about 5 minutes." : p.half ? 'Your trading plan is half written.' : `Your plan says ${p.risk}% risk a trade, ${many(+p.maxTrades, 'trade')} a day at most, and stop at ${p.dailyLoss}% down.`, 'plan'] }],
   [/should i|\bbuy\b|\bsell\b|predict|signal|go (up|down|long|short)/, () => ["I won't call trades. I can show you your numbers, your limits and what's coming up.", '']],
   [/what if|lose|loss(es)? in a row|losing/, q => { const n = Math.min(9, +(q.match(/\d+/) || [])[0] || WORD[(q.match(/one|two|three|four|five|six/) || [])[0]] || 1), a = accounts(), known = a.filter(x => x.risk), dead = known.filter(x => x.room - n * x.risk <= 0); paint(n); return [!a.length ? "Add an account in the tracker and I can work that out." : !known.length ? 'Set your usual risk per trade in the tracker first.' : `Lose ${n} in a row and ${dead.length ? dead.map(x => x.name).join(' and ') + (dead.length > 1 ? ' fail' : ' fails') : 'every account survives'}.${dead.length && dead.length < known.length ? ' The rest survive.' : ''}`, 'accounts'] }],
   [/account|room|drawdown|prop|eval/, () => [accs(), 'accounts']],
@@ -284,7 +338,7 @@ let voice = false, energy = 0, talking = false, typer = 0, calm = 0;
 function say(text, panel) {
   clearInterval(typer); clearTimeout(calm); $('live').textContent = text;
   $('main').parentElement.classList.toggle('asking', !!panel); document.querySelectorAll('.p').forEach(p => p.classList.toggle('on', p.dataset.p === panel));
-  if (panel) { const el = document.querySelector(`[data-p=${panel}]`), b = el.getBoundingClientRect(); if ((panel === 'edge' || panel === 'curve') && b.top > innerHeight - 160) el.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' }); calm = setTimeout(() => document.body.classList.remove('asking'), 9000) }
+  if (panel) { const el = document.querySelector(`[data-p=${panel}]`), b = el.getBoundingClientRect(); if (['edge', 'curve', 'learn', 'plan'].includes(panel) && b.top > innerHeight - 160) el.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' }); calm = setTimeout(() => document.body.classList.remove('asking'), 9000) }
   if (still.matches) $('say').textContent = text; else { let i = 0; talking = true; typer = setInterval(() => { i += 2; $('say').textContent = text.slice(0, i); if (i >= text.length) { clearInterval(typer); if (!voice) talking = false } }, 28) }
   if (voice && window.speechSynthesis) {
     speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/−/g, 'minus ').replace(/#/g, 'number ')), v = speechSynthesis.getVoices();
@@ -295,7 +349,7 @@ function say(text, panel) {
 $('voice').onclick = () => { voice = !voice; $('voice').textContent = voice ? 'Voice on' : 'Voice off'; $('voice').setAttribute('aria-pressed', voice); if (!window.speechSynthesis) { voice = false; $('voice').textContent = 'No voice here'; return } voice ? say(brief()) : (speechSynthesis.cancel(), talking = false) };
 $('full').onclick = () => { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); p?.catch(() => { $('full').hidden = true }) };
 $('ask').addEventListener('submit', e => { e.preventDefault(); const q = $('q').value.trim(); if (q) { ask(q); $('q').value = '' } });
-$('tips').innerHTML = ['Brief me', 'My accounts', 'What if I lose 3?', 'My best hour', 'Market recap'].map(t => `<button type="button">${t}</button>`).join('');
+$('tips').innerHTML = ['Brief me', 'My accounts', 'What if I lose 3?', 'My best hour', 'Next lesson'].map(t => `<button type="button">${t}</button>`).join('');
 $('tips').onclick = e => e.target.closest('button') && ask(e.target.textContent);
 
 /* ---------- the dial ---------- */
@@ -339,7 +393,7 @@ function tick() {
   if (d.getMinutes() !== mins) { if (mins >= 0 && !document.body.classList.contains('asking')) paint(); mins = d.getMinutes(); if (still.matches) draw(0) }
 }
 const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
-windows(); paint(); charts(); tick(); setInterval(tick, 1000);
+windows(); paint(); charts(); study(); tick(); setInterval(tick, 1000);
 // light up the section you're looking at
 const links = [...document.querySelectorAll('#jump a')], seen = new Map(), io = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target.id, e.intersectionRatio)); mark() }, { threshold: [0, .25, .5, .75, 1] });
 let chosen = ''; function mark() { const top = scrollY < 40 && !chosen ? 'ask-bx' : chosen || [...seen].sort((a, b) => b[1] - a[1])[0]?.[0]; links.forEach(a => a.hash === '#' + top ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')) }
@@ -347,8 +401,8 @@ links.forEach(a => { io.observe(document.querySelector(a.hash)); a.onclick = e =
 addEventListener('scroll', mark, { passive: true });
 const ro = new ResizeObserver(fit); ro.observe(cv); document.fonts?.ready.then(fit); requestAnimationFrame(loop);
 // Trades logged in another tab show up here too
-addEventListener('storage', e => { if (/^bxt-(journal|eval)/.test(e.key || '')) { D = load(); paint(); charts() } });
-Promise.all([get('/data/us-calendar.json'), get('/data/recap.json')]).then(([c, r]) => { if (c?.events) setEvents(c.events); recap = r; paint(); tick(); draw(performance.now()); say(brief()) });
+addEventListener('storage', e => { if (/^bxt-(journal|eval|course|streak|plan|last)/.test(e.key || '')) { D = load(); paint(); charts(); study() } });
+Promise.all([get('/data/us-calendar.json'), get('/data/recap.json'), get('/data/lessons.json?v=5')]).then(([c, r, l]) => { if (Array.isArray(l)) lessons = l; study(); if (c?.events) setEvents(c.events); recap = r; paint(); tick(); draw(performance.now()); say(brief()) });
 }
 </script>
 </body>
