@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-29T21:24:59Z",
-  "date": "2026-12-29",
-  "day": "Tue 29 Dec",
-  "close": 28021,
-  "chg_pts": -166,
-  "chg_pct": -0.6,
-  "range": 249,
-  "move": "+81 pts in 30 mins from 2:30pm UK",
-  "move_note": "the first half hour after the open",
+  "updated": "2026-12-30T21:25:20Z",
+  "date": "2026-12-30",
+  "day": "Wed 30 Dec",
+  "close": 27799,
+  "chg_pts": -222,
+  "chg_pct": -0.8,
+  "range": 519,
+  "move": "-120 pts in 30 mins from 3:30pm UK",
+  "move_note": "an hour after the open",
   "why": [
-    "Big tech shares pulled back again, with Alphabet down 1.6% and Nvidia down 1.2%.",
-    "Chip stocks fell ahead of Friday's start of a US law limiting chip sales to China."
+    "An early rise faded as doubts about the AI boom weighed on tech stocks.",
+    "Stocks stayed down after Fed minutes showed most officials see more rate rises in 2027."
   ],
-  "source": "AP",
+  "source": "Reuters",
   "news": [],
   "next_label": "Tomorrow",
   "next": []
