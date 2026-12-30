@@ -60,7 +60,7 @@ header img{width:34px;height:34px;border-radius:50%}
 <nav id="jump" aria-label="Sections">
   <a href="#ask-bx"><i style="--c:#0f3d2c"></i>Your day</a><a href="#accounts"><i style="--c:#17694a"></i>Accounts</a><a href="#finish"><i style="--c:#f0ca4d"></i>Trades to finish</a><a href="#news-today"><i style="--c:#a9cfba"></i>News</a><a href="#nasdaq"><i style="--c:#a8362a"></i>Nasdaq</a><a href="#learning"><i style="--c:#c7a23a"></i>Learning</a><a href="#plan-card"><i style="--c:#e3b3ac"></i>Your plan</a><a href="#best-hours"><i style="--c:#8a6420"></i>Best hours</a><a href="#results"><i style="--c:#1d1c1a"></i>Results</a>
 </nav>
-<p id="sample" hidden>These <span id="what-eg">trades and accounts</span> are examples. <a href="/journal">Log a trade</a> or <a href="/tracker">add an account</a> and yours show here instead.</p>
+<p id="sample" hidden>These <span id="what-eg">trades and accounts</span> are examples. Press <b>Update my accounts</b> or <a href="/journal">log a trade</a> and yours show here instead.</p>
 
 <style>
 main{background:radial-gradient(760px 640px at 50% 330px,#1d6a4d 0,#14503a 45%,var(--deep) 100%);display:grid;grid-template-columns:minmax(230px,1fr) minmax(420px,1.55fr) minmax(230px,1fr);grid-template-areas:"l c r";gap:20px 28px;padding:24px max(3vw,calc(50vw - 780px),16px) 36px}
@@ -124,7 +124,7 @@ main{background:radial-gradient(760px 640px at 50% 330px,#1d6a4d 0,#14503a 45%,v
     <section class="p" id="nasdaq" data-p="market"><h2>Nasdaq</h2><p class="sub">Where the last session closed</p><div id="mk"></div><a class="more" href="/today">Read the full recap</a></section>
   </div>
   <div class="side r">
-    <section class="p" id="accounts" data-p="accounts"><h2>Your accounts</h2><p class="sub">How much each can lose before it fails</p><div id="acc"></div><a class="more" href="/tracker">Open the eval tracker</a></section>
+    <section class="p" id="accounts" data-p="accounts"><h2>Your accounts</h2><p class="sub">How much each can lose before it fails</p><div id="acc"></div><button type="button" id="upd">Update my accounts</button><a class="more" href="/tracker">Open the eval tracker</a></section>
     <section class="p" id="finish" data-p="todo"><h2>Trades to finish</h2><p class="sub">Pick the strategy you used</p><div id="todo"></div><a class="more" href="/journal">Open your journal</a></section>
   </div>
 </main>
@@ -165,8 +165,28 @@ footer{padding:0 max(3vw,16px) 32px;color:var(--soft);font-size:14px}
 </div></section>
 <footer>For education only, not financial advice. Your trades and accounts stay in your browser unless you sign in on BXTrades. <a href="/">Back to BXTrades</a></footer>
 
+<style>
+#upd{width:100%;min-height:48px;margin-top:16px;border:0;border-radius:10px;background:var(--gold);color:#1d1c1a;font-weight:600;cursor:pointer}#upd:hover{background:#e6bd38}
+#up{width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:18px;background:#fffef9;color:var(--ink);overflow:auto}
+#up::backdrop{background:rgba(8,32,23,.72)}
+#up header{position:sticky;top:0;z-index:1;flex-wrap:nowrap;justify-content:space-between;padding:16px 16px 16px 24px;background:var(--deep);color:#fbfaf5}
+#ux{width:44px;height:44px;border:0;border-radius:10px;background:none;font-size:20px;cursor:pointer}#ux:hover{background:#1d5a43}
+#ub{padding:22px 24px 24px}#ub h3{margin:0 0 6px;font:500 26px/1.2 var(--serif)}#ub p{margin:0 0 14px}#ub .safe{font-size:14px;color:var(--soft)}#ub .bad{padding:12px 14px;border-radius:10px;background:#f7e1de;color:#7d231a}
+#ub label{display:block;margin-bottom:14px;font-size:15px;font-weight:500}#ub label small{display:block;margin-top:4px;font-size:14px;font-weight:400;color:var(--soft)}
+#ub select,#ub input[type=number]{display:block;width:100%;min-height:46px;margin-top:6px;padding:0 12px;border:1px solid #8f8a7e;border-radius:10px;background:#fff;font-weight:400}
+#ub .drop{padding:34px 20px;border:2px dashed #17694a;border-radius:14px;background:#edf4ef;text-align:center;cursor:pointer}.drop b{display:block;font:500 22px var(--serif)}.drop span{font-weight:400;color:var(--soft)}#ub .drop:hover,#ub .drop:focus-within{background:#dfece4}
+#ub details{margin:6px 0 14px}#ub summary{padding:10px 0;font-weight:500;cursor:pointer}#ub ul{margin:0;padding-left:1.2em}#ub li{margin-bottom:6px}
+#ub fieldset{margin:0 0 14px;padding:0;border:0}#ub legend{margin-bottom:8px;font-size:15px;font-weight:500}
+#ub .pick,#ub .tick{display:flex;align-items:center;gap:12px;min-height:46px;font-weight:400}#ub .pick{margin-bottom:8px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--soft);cursor:pointer}.pick b{display:block;color:var(--ink);font-weight:600}.pick:has(:checked){border-color:#17694a;box-shadow:inset 0 0 0 1px #17694a;background:#edf4ef!important}
+#ub input[type=radio],#ub input[type=checkbox]{flex:none;width:20px;height:20px;accent-color:#17694a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}.act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px}
+.main,.plain{min-height:48px;padding:0 20px;border:0;border-radius:10px;cursor:pointer}.main{background:var(--gold);color:#1d1c1a;font-weight:600}.main:disabled{background:#e4e2da;color:#6a645a;cursor:default}.plain{padding:0 6px;background:none;color:var(--deep);text-decoration:underline;text-underline-offset:3px}
+</style>
+<dialog id="up" aria-labelledby="uh"><header><h2 id="uh">Update my accounts</h2><button type="button" id="ux" aria-label="Close">✕</button></header><div id="ub"></div></dialog>
+
 <script src="/firms.js?v=1"></script>
 <script src="/tracker-pro.js?v=5"></script>
+<script src="/import.js?v=2"></script>
 <script>
 {
 const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -283,7 +303,7 @@ function paint(lose = 0) {
   $('mk').innerHTML = recap ? `<strong>${(+recap.close).toLocaleString('en-US')}</strong><span>${recap.chg_pts < 0 ? '−' : '+'}${Math.abs(recap.chg_pts)} points (${recap.chg_pct < 0 ? '−' : '+'}${Math.abs(recap.chg_pct)}%)</span><p>${esc(recap.day)}. It moved across ${esc(recap.range)} points.</p>` : '<p class="none">No recap yet.</p>';
   $('acc').innerHTML = accounts().map(x => {
     const room = x.room - lose * x.risk, f = Math.max(0, Math.min(1, room / x.a.maxLoss)), dead = room <= 0;
-    return `<div class="ac ${dead || f <= .25 ? 'warn' : ''}"><b>${dead ? 'Fails' : usd(room)}</b><span>${esc(x.name)}</span><i><u style="height:${f * 100}%"></u></i><small>${lose ? 'after ' + many(lose, 'loss').replace('losss', 'losses') + ' of ' + usd(x.risk) : x.goal > 0 ? usd(x.goal) + ' still to make' : 'Target reached'}</small></div>`;
+    return `<div class="ac ${dead || f <= .25 ? 'warn' : ''}"><b>${dead ? 'Fails' : usd(room)}</b><span>${esc(x.name)}</span><i><u style="height:${f * 100}%"></u></i><small>${lose ? 'after ' + many(lose, 'loss').replace('losss', 'losses') + ' of ' + usd(x.risk) : x.stage === 'funded' ? 'Funded' : x.goal > 0 ? usd(x.goal) + ' still to make' : 'Target reached'}</small></div>`;
   }).join('') || '<p class="none">No open accounts. <a href="/tracker">Add one in the tracker</a>.</p>';
   const u = undone(), names = [...new Set([...D.strats.map(s => s.name), ...D.trades.map(t => t.setup).filter(Boolean)])];
   $('finish').classList.toggle('done', !u.length);
@@ -317,12 +337,13 @@ function news() { const e = ahead()[0]; return e ? `Next up is ${e.n}, ${day(e.m
 function sess() { const o = openNow().map(w => w.s.n), n = nextOpen(); return (o.length ? `${o.join(' and ')} ${o.length > 1 ? 'are' : 'is'} open. ` : 'The main sessions are closed. ') + (n ? `${n.s.n} opens in ${spoken(n.a - Date.now())}.` : '') }
 function accs() { const a = accounts(), t = a[0]; if (!t) return "You don't have any open accounts here yet."; const k = t.risk ? Math.ceil(t.room / t.risk) : 0; return t.left <= .25 ? `${t.name} needs care. It has ${usd(t.room)} left${k ? `, so ${k === 1 ? 'one normal loss' : k + ' normal losses'} would end it` : ''}.` : `All good. ${t.name} is the tightest, with ${usd(t.room)} left.` }
 const RULES = [
+  [/\bupdate\b|connect|sync|import|upload|add .*account/, () => { upOpen(); return ["Choose your trade file and I'll fill in the right account.", 'accounts'] }],
   [/lesson|learn|course|study|streak/, () => { const l = lesson(); return [`${l.run ? `You're on a ${l.run} day streak${l.o[l.today] ? ', and today is done' : ", and today still needs a lesson"}. ` : ''}${l.next ? `Your next lesson is ${l.next[1].replace(/[.?]$/, '')}.` : lessons.length ? "You've finished every lesson." : 'The lessons have not loaded.'}`, 'learn'] }],
   [/\bplan\b|my rules|checklist/, () => { const p = plan(); return [!p ? "You haven't written a trading plan yet. It takes about 5 minutes." : p.half ? 'Your trading plan is half written.' : `Your plan says ${p.risk}% risk a trade, ${many(+p.maxTrades, 'trade')} a day at most, and stop at ${p.dailyLoss}% down.`, 'plan'] }],
   [/should i|\bbuy\b|\bsell\b|predict|signal|go (up|down|long|short)/, () => ["I won't call trades. I can show you your numbers, your limits and what's coming up.", '']],
   [/what if|lose|loss(es)? in a row|losing/, q => { const n = Math.min(9, +(q.match(/\d+/) || [])[0] || WORD[(q.match(/one|two|three|four|five|six/) || [])[0]] || 1), a = accounts(), known = a.filter(x => x.risk), dead = known.filter(x => x.room - n * x.risk <= 0); paint(n); return [!a.length ? "Add an account in the tracker and I can work that out." : !known.length ? 'Set your usual risk per trade in the tracker first.' : `Lose ${n} in a row and ${dead.length ? dead.map(x => x.name).join(' and ') + (dead.length > 1 ? ' fail' : ' fails') : 'every account survives'}.${dead.length && dead.length < known.length ? ' The rest survive.' : ''}`, 'accounts'] }],
   [/account|room|drawdown|prop|eval/, () => [accs(), 'accounts']],
-  [/finish|todo|to do|unfinished|import/, () => { const n = undone().length; return [n ? `${many(n, 'trade')} still ${n === 1 ? 'needs' : 'need'} a strategy. Pick one and I'll save it.` : 'Nothing to finish. Every trade has a strategy.', 'todo'] }],
+  [/finish|todo|to do|unfinished/, () => { const n = undone().length; return [n ? `${many(n, 'trade')} still ${n === 1 ? 'needs' : 'need'} a strategy. Pick one and I'll save it.` : 'Nothing to finish. Every trade has a strategy.', 'todo'] }],
   [/best|worst|hour|time.*(trade|day)|when do i|edge|strong/, () => { const b = best(); return [b ? `Your strongest hour is ${hh(b.top.h)}, averaging ${sayR(b.top.avg)} over ${b.top.n} trades. Your weakest is ${hh(b.low.h)}, at ${sayR(b.low.avg)}.${Math.min(b.top.n, b.low.n) < 30 ? " It's a small sample, so treat it as a clue." : ''}` : 'I need at least two hours with five trades each before I can say.', 'edge'] }],
   [/how am i|doing|result|win rate|total|curve|performance/, () => { const l = taken(), s = l.reduce((a, t) => a + t.r, 0); return [l.length ? `You're at ${sayR(s)} over ${many(l.length, 'trade')}, winning ${Math.round(l.filter(t => t.r > 0).length / l.length * 100)} percent of them.` : 'No trades logged yet.', 'curve'] }],
   [/recap|nasdaq|nq|market|yesterday|happened/, () => [recap ? `${recap.day}: Nasdaq closed at ${(+recap.close).toLocaleString('en-US')}, ${recap.chg_pts < 0 ? 'down' : 'up'} ${Math.abs(recap.chg_pts)} points. ${recap.why?.[0] || ''}` : 'The recap has not loaded.', 'market']],
@@ -384,6 +405,104 @@ function draw(t) {
 }
 let last = 0; function loop(t) { if (!document.hidden && t - last > 30) { last = t; draw(t) } if (!still.matches) requestAnimationFrame(loop) }
 const st = $('stage'); st.addEventListener('pointermove', e => { if (still.matches || e.pointerType === 'touch') return; const b = st.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5; $('tilt').style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg)` }); st.addEventListener('pointerleave', () => $('tilt').style.transform = '');
+
+/* ---------- update my accounts: a file goes in, the right account fills up ---------- */
+const KT = 'bxt-eval-tracker-v1', KA = 'bxt-eval-accounts-v1', KJ = 'bxt-journal-v1', dlg = $('up'), FIRMS = BXFirms.list;
+let P = null, U = {}, undo = null;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7), copy = o => JSON.parse(JSON.stringify(o));
+const firm = k => FIRMS[k].name.split(/ [–-] /)[0], open = () => D.demo ? [] : D.accounts.filter(x => !['closed', 'passed'].includes(x.stage));
+const net = t => t.usd - (U.fees ? t.fee : 0), key = x => x.id || 'only';
+const target = () => open().find(x => key(x) === U.acc);
+const fresh = () => { const have = new Set((target()?.T.trades || []).map(t => t.imp).filter(Boolean)); return P.trades.filter(t => t.usd != null && !have.has(t.imp)) };
+function upStart(err) {
+  P = null; undo = null;
+  $('ub').innerHTML = `${err ? `<p class="bad" role="alert">${err}</p>` : ''}<p>Download your trade history from your trading platform, then choose the file here.</p>
+  <label class="drop"><b>Choose a file</b><span>or drop it here. CSV, Excel or a MetaTrader report.</span><input type="file" id="uf" class="sr" accept=".csv,.txt,.tsv,.xlsx,.htm,.html,text/csv"></label>${HOME ? '' : '<button type="button" class="plain" data-u="sample">Try it with a sample file</button>'}
+  <details><summary>Where do I find my file?</summary><ul><li><b>MetaTrader 5 on a computer:</b> History, right-click, Report.</li><li><b>Tradovate:</b> the Performance report, as CSV.</li><li><b>TopstepX:</b> the Trades tab, then Export.</li><li><b>NinjaTrader:</b> Trade Performance, Trades, right-click, Export.</li><li><b>TradingView:</b> click your broker's name, then Export data, then History.</li><li><b>Anything else:</b> look for Export or Download near your trade or order history.</li></ul></details>
+  <p class="safe">Your file is read on this device and never uploaded. No passwords needed.</p>`;
+}
+async function upTake(file) {
+  if (file.size > 2e7) return upStart('That file is over 20MB. Export a shorter date range and try again.');
+  try { P = BXImport.best(await BXImport.load(file)) } catch (e) { return upStart("I couldn't open that file. Try exporting it as a CSV instead.") }
+  if (!P || !P.rows.length) return upStart('That file looks empty.');
+  if (P.need && (P.rows.length < 2 || Math.max(...P.rows.map(r => r.length)) < 2)) return upStart("That doesn't look like a list of trades. Export your trade history as a CSV and try that.");
+  U = { all: P.rows, acc: '', firm: 'lucid', stage: 'eval', fees: P.kind !== 'NinjaTrader trades', journal: true, part: '' };
+  if (P.need || !P.trades.some(t => t.usd != null)) return upPick();
+  split(); guess(); upShow();
+}
+// One file can hold several accounts: find the column that says which
+function split() {
+  const h = (P.rows[P.head] || []).map(x => String(x).toLowerCase().replace(/[^a-z]/g, '')), i = h.findIndex(x => /^(account|accountname|accountid|accountnumber|accountno|acct)$/.test(x)); U.parts = [];
+  if (i < 0) return; const v = [...new Set(P.rows.slice(P.head + 1).map(r => r.length > h.length / 2 ? String(r[i] || '').trim() : '').filter(Boolean))];
+  if (v.length > 1 && v.length < 40) { U.col = i; U.head = P.head; U.parts = v; part(v[0]) }
+}
+function part(v) { U.part = v; const o = { head: U.head, map: P.map }; if (U.day != null) o.dayFirst = U.day; P = BXImport.parse(U.all.filter((r, i) => i <= U.head || String(r[U.col] || '').trim() === v), o) }
+function guess() {
+  const l = open(), same = l.find(x => x.T.trades.some(t => t.imp && P.trades.some(p => p.imp === t.imp)));
+  U.acc = same ? key(same) : l.length === 1 ? key(l[0]) : l.length ? '' : 'new'; if (U.size == null) sizes(); risk();
+}
+function risk() { const l = P.trades.filter(t => t.usd < 0).map(t => -t.usd).sort((a, b) => a - b); U.risk = +target()?.T.account.risk || (l.length ? Math.round(l[l.length >> 1]) : 0) }
+function sizes(s) { const f = FIRMS[U.firm]; if (!f) { U.size = 50000; U.max = 2000; U.goal = 3000; return } const k = Object.keys(f.sizes); U.size = +(s && f.sizes[s] ? s : f.sizes[50000] ? 50000 : k[0]); U.goal = f.sizes[U.size][0]; U.max = f.sizes[U.size][1] }
+function upPick() {
+  const h = P.rows[P.head] || [], m = P.map || {};
+  $('ub').innerHTML = `<h3>Which column is which?</h3><p>I don't know this file yet. I need at least the date and the profit or loss.</p><div class="grid">${[['when', 'Date'], ['pnl', 'Profit or loss ($)'], ['sym', 'Market'], ['dir', 'Buy or sell'], ['qty', 'Size']].map(([f, n]) => `<label>${n}<select data-map="${f}"><option value="">Not in my file</option>${h.map((x, i) => `<option value="${i}" ${m[f] === i ? 'selected' : ''}>${esc(x || 'Column ' + (i + 1))}</option>`).join('')}</select></label>`).join('')}</div><p class="bad" id="ue" role="alert" hidden></p><div class="act"><button type="button" class="main" data-u="mapped">Read my trades</button><button type="button" class="plain" data-u="again">Different file</button></div>`;
+}
+function upShow() {
+  const l = open(), nw = fresh(), old = P.trades.filter(t => t.usd != null).length - nw.length, sum = nw.reduce((s, t) => s + net(t), 0), isNew = U.acc === 'new', f = FIRMS[U.firm];
+  const needR = U.journal && !(U.risk > 0), ok = nw.length && U.acc && !needR && (!isNew || (U.size > 0 && U.max > 0 && U.goal > 0));
+  const num = (id, n, v, note = '') => `<label>${n}<input type="number" inputmode="decimal" min="0" step="any" id="${id}" data-n value="${v || ''}">${note ? `<small>${note}</small>` : ''}</label>`;
+  $('ub').innerHTML = `<h3>${many(nw.length, 'new trade')}${nw.length ? `, <span class="${sum < 0 ? 'down' : 'up'}">${Math.round(sum) > 0 ? '+' : ''}${usd(sum)}</span>` : ''}</h3>
+  <p class="safe">${nw.length ? `${day(+new Date(nw[0].date + 'T12:00')).replace('Today', 'today')} to ${day(+new Date(nw[nw.length - 1].closed + 'T12:00')).replace('Today', 'today')}. ` : ''}Read as: ${esc(P.kind || 'trade list')}.${old ? ` ${many(old, 'trade')} already added, so skipped.` : ''}${P.still ? ' Open positions were left out.' : ''}${P.worked ? ' Your file has no profit column, so I worked it out from the prices. Check the total looks right.' : ''}</p>
+  ${U.parts.length ? `<label>This file has ${U.parts.length} accounts in it. Which one first?<select id="u-part">${U.parts.map(v => `<option ${v === U.part ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>` : ''}
+  ${P.askDate ? `<label>How are the dates written?<select id="u-day"><option value="0">Month first (US)</option><option value="1" ${P.dayFirst ? 'selected' : ''}>Day first (UK)</option></select></label>` : ''}
+  <fieldset><legend>Which account are these from?</legend>${l.map(x => `<label class="pick"><input type="radio" name="u-acc" value="${esc(key(x))}" ${U.acc === key(x) ? 'checked' : ''}><span><b>${esc(x.name)}</b>${x.stage === 'funded' ? 'Funded' : 'Evaluation'}, ${many(x.T.trades.length, 'trade')} so far</span></label>`).join('')}<label class="pick"><input type="radio" name="u-acc" value="new" ${isNew ? 'checked' : ''}><span><b>A new account</b>Set it up below</span></label></fieldset>
+  ${isNew ? `<div class="grid"><label>Prop firm<select id="u-firm">${Object.keys(FIRMS).filter(k => !FIRMS[k].old).map(k => `<option value="${k}" ${k === U.firm ? 'selected' : ''}>${esc(FIRMS[k].name)}</option>`).join('')}<option value="" ${f ? '' : 'selected'}>Another firm or my own</option></select></label>${f ? `<label>Size<select id="u-size">${Object.keys(f.sizes).map(s => `<option value="${s}" ${+s === U.size ? 'selected' : ''}>${s / 1000}K</option>`).join('')}</select></label>` : num('u-start', 'Starting balance ($)', U.size)}<label>Stage<select id="u-stage"><option value="eval">Evaluation</option><option value="funded" ${U.stage === 'funded' ? 'selected' : ''}>Funded</option></select></label>${num('u-max', 'Most it can lose ($)', U.max, U.stage === 'funded' ? 'Check this one. Funded limits are often different.' : '')}${U.stage === 'funded' ? '' : num('u-goal', 'Profit target ($)', U.goal)}</div>` : ''}
+  <label class="tick"><input type="checkbox" id="u-j" ${U.journal ? 'checked' : ''}><span>Add them to my journal too, for my best hours and results</span></label>${U.journal ? num('u-risk', 'What you usually risk on a trade ($)', U.risk, 'This is what 1R means for you.') : ''}
+  ${P.fees > .005 ? `<label class="tick"><input type="checkbox" id="u-fees" ${U.fees ? 'checked' : ''}><span>Take off the ${usd(P.fees)} of fees in the file</span></label>` : ''}
+  <div class="act"><button type="button" class="main" data-u="add" ${ok ? '' : 'disabled'}>Add ${many(nw.length, 'trade')}</button><button type="button" class="plain" data-u="again">Different file</button></div><p class="safe" id="why">${!nw.length ? 'Nothing new to add from this one.' : !U.acc ? 'Pick an account first.' : needR ? 'Type what you usually risk, or untick the journal.' : ''}</p>`;
+}
+function upAdd() {
+  const nw = fresh(), was = [KT, KA, KJ].map(k => [k, localStorage.getItem(k)]), rows = nw.map(t => ({ id: uid(), date: t.closed, market: t.inst || '–', side: t.dir || 'Long', result: Math.round(net(t) * 100) / 100, note: [t.entry && t.exit ? `In at ${t.entry}, out at ${t.exit}` : '', t.qty ? 'size ' + t.qty : ''].filter(Boolean).join(', '), imp: t.imp }));
+  let T = read(KT), A = read(KA), name; if (!T?.account || !Array.isArray(T.trades)) T = null; if (!A || !Array.isArray(A.list)) A = null;
+  // the saved list has its own copy of the open account, so bring that up to date before changing anything
+  const pull = () => { const x = A && T && A.list.find(y => y.id === T.acc); if (x) x.T = copy(T) }; pull();
+  if (U.acc === 'new') {
+    const f = FIRMS[U.firm], id = uid(), base = (f ? firm(U.firm) + ' ' : 'My ') + (U.size >= 1000 ? U.size / 1000 + 'K' : '$' + U.size) + (U.stage === 'funded' ? ' funded' : ''); name = base;
+    if (!A) { A = { on: '', list: [], money: [], gone: {} }; if (T && (T.trades.length || T.account.firm)) { T.acc ||= uid(); A.list.push({ id: T.acc, name: D.accounts[0]?.name && !D.demo ? D.accounts[0].name : 'My account', stage: 'eval', T: copy(T) }) } }
+    for (let i = 2; A.list.some(x => x.name === name); i++) name = base + ' #' + i;
+    const a = { start: U.size, target: +U.goal, maxLoss: +U.max, daily: f ? f.sizes[U.size]?.[2] || 0 : 0, firm: U.firm, dd: f ? f.dd : 'static', soft: !!f?.soft, lock: f ? !!f.lock : true, risk: +U.risk || 0, cons: 0 };
+    T = { account: a, rules: T?.rules || [], trades: rows, acc: id }; A.list.push({ id, name, stage: U.stage, T: copy(T) }); A.on = id;
+  } else {
+    const x = target(); name = x.name; const y = A?.list.find(z => z.id === x.id);
+    if (T && (!A || T.acc === x.id)) { T.trades.push(...rows); pull() } else if (y) y.T.trades.push(...rows); else return upStart("I couldn't find that account any more. Reload the page and try again.");
+  }
+  try {
+    if (T) localStorage.setItem(KT, JSON.stringify(T)); if (A) localStorage.setItem(KA, JSON.stringify(A));
+    if (U.journal) { const j = Array.isArray(read(KJ)) ? read(KJ) : [], have = new Set(j.map(t => t.imp).filter(Boolean)); for (const t of nw) if (!have.has(t.imp)) j.push({ id: uid(), date: t.date, inst: t.inst || 'Other', dir: t.dir || 'Long', mode: 'live', r: Math.round(net(t) / U.risk * 100) / 100, aligned: '', steps: [], stepNames: [], notes: `Imported: ${usd(net(t))}`, setup: t.setup || '', link: '', grade: '', emo: '', exit: '', time: t.time, riskp: '', lesson: '', imgs: [], imp: t.imp }); localStorage.setItem(KJ, JSON.stringify(j)) }
+  } catch (e) { back(was); return upStart("Your browser wouldn't save that, so nothing was changed. Its storage may be full.") }
+  undo = was; renew(); const live = accounts().find(x => x.name === name), msg = live ? `${name} has ${usd(live.room)} left.` : `Going by these trades, ${name} has hit its loss limit. If that's wrong, check the limit in the eval tracker.`;
+  $('ub').innerHTML = `<h3>${many(rows.length, 'trade')} added</h3><p>${esc(msg)}</p>${undone().length ? '<p>Next: pick a strategy for each new trade under Trades to finish.</p>' : ''}<div class="act"><button type="button" class="main" data-u="done">See my accounts</button><button type="button" class="plain" data-u="undo">Undo</button>${U.parts.length ? '<button type="button" class="plain" data-u="nextpart">Add the next account</button>' : ''}</div>`; U.msg = `${many(rows.length, 'trade')} added. ${msg}`;
+}
+const back = l => l.forEach(([k, v]) => v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v));
+const renew = () => { D = load(); paint(); charts(); study() };
+const upOpen = () => { upStart(); dlg.showModal() };
+$('upd').onclick = upOpen; $('ux').onclick = () => dlg.close();
+dlg.onclick = async e => {
+  if (e.target === dlg) return dlg.close(); const d = e.target.closest('[data-u]')?.dataset.u; if (!d) return;
+  if (d === 'again') upStart(); if (d === 'add') upAdd(); if (d === 'done') { dlg.close(); say(U.msg, 'accounts') }
+  if (d === 'undo') { back(undo); renew(); upStart(); $('ub').insertAdjacentHTML('afterbegin', '<p role="status"><b>Undone.</b> Everything is back as it was.</p>') }
+  if (d === 'nextpart') { part(U.parts[(U.parts.indexOf(U.part) + 1) % U.parts.length]); U.acc = 'new'; guess(); if (open().length === 1) U.acc = ''; upShow() }
+  if (d === 'mapped') { const m = {}; dlg.querySelectorAll('[data-map]').forEach(s => { if (s.value !== '') m[s.dataset.map] = +s.value }); const no = t => { $('ue').hidden = false; $('ue').textContent = t }; if (m.when == null || m.pnl == null) return no('Pick the date and the profit or loss column first.'); const q = BXImport.parse(P.rows, { head: P.head, map: m }); if (!q.trades.length) return no('No finished trades came out of those columns. Check the date and profit ones.'); P = q; split(); guess(); upShow() }
+  if (d === 'sample') { let t = 'Account,Symbol,Side,Quantity,Entry time,Exit time,Entry price,Exit price,Profit\n'; for (let i = 0; i < 24; i++) { const x = new Date(), v = [180, -125, 240, -125, -125, 90][i % 6]; x.setDate(x.getDate() - 12 + (i >> 1)); t += `${i % 3 ? 'FUNDED-01' : 'EVAL-02'},NQ,${i % 2 ? 'Sell' : 'Buy'},1,${iso(x)} 0${8 + i % 2}:${10 + i}:00,${iso(x)} 0${8 + i % 2}:${20 + i}:00,28000,${28000 + (i % 2 ? -v : v) / 20},${v}\n` } upTake(new File([t], 'sample.csv')) }
+};
+dlg.onchange = e => {
+  const x = e.target, v = x.value; if (x.id === 'uf') return x.files[0] && upTake(x.files[0]); if (!P || x.dataset.map) return;
+  if (x.name === 'u-acc') { U.acc = v; risk() } if (x.id === 'u-firm') { U.firm = v; sizes() } if (x.id === 'u-size') sizes(v); if (x.id === 'u-stage') U.stage = v; if (x.id === 'u-j') U.journal = x.checked; if (x.id === 'u-fees') U.fees = x.checked;
+  if (x.id === 'u-part') { part(v); guess() } if (x.id === 'u-day') { U.day = v === '1'; if (U.parts.length) part(U.part); else P = BXImport.parse(P.rows, { head: P.head, map: P.map, dayFirst: U.day }) }
+  const n = { 'u-start': 'size', 'u-max': 'max', 'u-goal': 'goal', 'u-risk': 'risk' }[x.id]; if (n) U[n] = parseFloat(v) || 0;
+  const id = x.id, name = x.name; upShow(); (id ? $(id) : dlg.querySelector(`[name="${name}"]:checked`))?.focus();
+};
+dlg.ondragover = e => e.preventDefault(); dlg.ondrop = e => { e.preventDefault(); if (e.dataTransfer.files[0]) upTake(e.dataTransfer.files[0]) };
 
 /* ---------- clock and start ---------- */
 let mins = -1;
