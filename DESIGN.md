@@ -657,3 +657,9 @@ Bull Run. Short title with a gold pen stroke, one line, the address. No fake but
 - BX answers from `RULES` (word matching, no AI) and never calls trades. If the journal's or tracker's saved shape changes, or `firms.js`/`tracker-pro.js` get a new `?v=`, update this page too. Market holidays are in `NYX` and `LDX`: add next year's each December.
 - Learning reads `bxt-streak-v1`, `bxt-course-v1`, `bxt-last-lesson` and `/data/lessons.json`, with the streak rules copied from site-extras.js (change both together). Plan reads `bxt-plan-v1` and only shows it: Boris said no to a pre-trade check tool, so don't add ticks here. Course XP and Bull Run stay on /progress.
 - "Update my accounts" on /terminal reads a file with `import.js` (`window.BXImport`), splits it if it has an account column, and saves to `bxt-eval-tracker-v1` (the open account), `bxt-eval-accounts-v1` (all of them) and, if ticked, `bxt-journal-v1`. Same trade shapes and `imp` keys as the tracker and journal imports, so nothing is added twice. No trading passwords, ever: Boris's site should never ask for one.
+
+### Terminal: day, week, reminders and MT5 (30 Dec 2026)
+- **End of day** saves to `bxt-days-v1` (`{d: {date: {plan, feel, learnt, at}}}`, synced by account.js). Before 4am counts as the day before.
+- **Your week** leaves out backtests, because their dates are in the past. The advice picks the first rule that fits in `advice()`: too many trades, trades straight after a loss, a tagged mistake, a broken plan. The share picture shows R only, never money.
+- **Reminders** (`bxt-remind-v1`) only work while the page is open.
+- **MT5**: `mt5/BXTerminalSync.mq5` sends finished trades to `mt5_push` in Supabase (`_build/mt5.sql`, run once), and the page collects them every minute. It has no order code: keep it that way. The key is only stored as a hash. If the same trade comes from a file and from MT5, `fresh()` matches them by market, side, result and date.

@@ -58,7 +58,7 @@ header img{width:34px;height:34px;border-radius:50%}
   <button class="tool" id="full" type="button">Full screen</button>
 </header>
 <nav id="jump" aria-label="Sections">
-  <a href="#ask-bx"><i style="--c:#0f3d2c"></i>Your day</a><a href="#accounts"><i style="--c:#17694a"></i>Accounts</a><a href="#finish"><i style="--c:#f0ca4d"></i>Trades to finish</a><a href="#news-today"><i style="--c:#a9cfba"></i>News</a><a href="#nasdaq"><i style="--c:#a8362a"></i>Nasdaq</a><a href="#learning"><i style="--c:#c7a23a"></i>Learning</a><a href="#plan-card"><i style="--c:#e3b3ac"></i>Your plan</a><a href="#best-hours"><i style="--c:#8a6420"></i>Best hours</a><a href="#results"><i style="--c:#1d1c1a"></i>Results</a>
+  <a href="#ask-bx"><i style="--c:#0f3d2c"></i>Your day</a><a href="#accounts"><i style="--c:#17694a"></i>Accounts</a><a href="#finish"><i style="--c:#f0ca4d"></i>Trades to finish</a><a href="#news-today"><i style="--c:#a9cfba"></i>News</a><a href="#nasdaq"><i style="--c:#a8362a"></i>Nasdaq</a><a href="#learning"><i style="--c:#c7a23a"></i>Learning</a><a href="#plan-card"><i style="--c:#e3b3ac"></i>Your plan</a><a href="#wrap"><i style="--c:#a8362a"></i>End of day</a><a href="#weekly"><i style="--c:#8f8a7e"></i>Your week</a><a href="#best-hours"><i style="--c:#8a6420"></i>Best hours</a><a href="#results"><i style="--c:#1d1c1a"></i>Results</a>
 </nav>
 <p id="sample" hidden>These <span id="what-eg">trades and accounts</span> are examples. Press <b>Update my accounts</b> or <a href="/journal">log a trade</a> and yours show here instead.</p>
 
@@ -120,11 +120,11 @@ main{background:radial-gradient(760px 640px at 50% 330px,#1d6a4d 0,#14503a 45%,v
     <div id="tips" aria-label="Things you can ask"></div>
   </section>
   <div class="side l">
-    <section class="p" id="news-today" data-p="news"><h2>News</h2><p class="sub">The next US releases, in your time</p><div id="news"></div><a class="more" href="/calendar">Open the news calendar</a></section>
+    <section class="p" id="news-today" data-p="news"><h2>News</h2><p class="sub">The next US releases, in your time</p><div id="news"></div><div id="rem"><label><input type="checkbox" id="ron">Remind me 10 minutes before</label><label hidden><input type="checkbox" id="rall">Medium news too</label><p id="rn"></p></div><a class="more" href="/calendar">Open the news calendar</a></section>
     <section class="p" id="nasdaq" data-p="market"><h2>Nasdaq</h2><p class="sub">Where the last session closed</p><div id="mk"></div><a class="more" href="/today">Read the full recap</a></section>
   </div>
   <div class="side r">
-    <section class="p" id="accounts" data-p="accounts"><h2>Your accounts</h2><p class="sub">How much each can lose before it fails</p><div id="acc"></div><button type="button" id="upd">Update my accounts</button><a class="more" href="/tracker">Open the eval tracker</a></section>
+    <section class="p" id="accounts" data-p="accounts"><h2>Your accounts</h2><p class="sub">How much each can lose before it fails</p><div id="acc"></div><button type="button" id="upd">Update my accounts</button><p id="mts" class="foot" style="font-size:14px" hidden></p><a class="more" href="/tracker">Open the eval tracker</a></section>
     <section class="p" id="finish" data-p="todo"><h2>Trades to finish</h2><p class="sub">Pick the strategy you used</p><div id="todo"></div><a class="more" href="/journal">Open your journal</a></section>
   </div>
 </main>
@@ -152,6 +152,28 @@ main{background:radial-gradient(760px 640px at 50% 330px,#1d6a4d 0,#14503a 45%,v
 #plan-card{padding-left:58px;border:1px solid var(--line);background:linear-gradient(90deg,transparent 40px,#d98d84 40px 42px,transparent 42px),#fffef9}
 #plan-card h3{margin-bottom:14px}
 #pl ol{margin:0 0 18px;padding-left:1.3em}#pl li{padding:7px 0;border-bottom:1px solid #c3d4e6}#pl dl{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0}#pl dt{font-size:14px;color:var(--soft)}#pl dd{margin:0;font:500 24px/1.2 var(--serif)}
+/* End of day: a clock-out card you stamp */
+#wrap{background:#f4dcd6;--soft:#6b4039}
+#wrap .q{margin:0 0 16px;padding:0;border:0}#wrap legend{margin-bottom:8px;font-weight:500}
+.taps{display:flex;flex-wrap:wrap;gap:8px}.taps button{min-height:44px;padding:0 14px;border:1px solid #c99a90;border-radius:10px;background:#fffaf8;cursor:pointer}.taps button[aria-pressed=true]{border-color:#a8362a;background:#a8362a;color:#fff}
+#own{width:100%;min-height:46px;margin-top:8px;padding:0 12px;border:1px solid #a37a72;border-radius:10px;background:#fff}
+#stamp{display:none;margin:6px 0 0;padding:8px 16px;width:max-content;border:3px solid #a8362a;border-radius:8px;color:#a8362a;font:600 19px var(--serif);transform:rotate(-3deg)}.full #stamp{display:block}
+/* Your week: the front page of a newspaper */
+#weekly{background:#f3f1ea;border:1px solid #cfcabb}
+#weekly .mast{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px;padding:6px 0;border-block:3px double #1d1c1a}
+.mast button{width:44px;height:44px;border:0;border-radius:10px;background:none;font-size:20px;cursor:pointer}.mast button:hover:not(:disabled){background:#e2dfd3}.mast button:disabled{opacity:.3;cursor:default}
+#wd{text-align:center;font-weight:500}#weekly h3{margin-bottom:6px!important;font-size:clamp(28px,3vw,40px)!important}
+#wn{margin:0 0 16px;color:var(--soft)}#cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 24px}
+#cols div{padding:10px 0;border-top:1px solid #1d1c1a}#cols h4{margin:0;font:500 14px "IBM Plex Sans",sans-serif;color:var(--soft)}#cols p{margin:2px 0 0;font:500 18px/1.35 var(--serif)}
+#fix{margin:12px 0 0;padding:14px 16px;border-radius:10px;background:var(--deep);color:#fbfaf5}#fix[hidden]{display:none}#fix b{display:block;color:var(--gold);font-size:14px;font-weight:500}#fix span{font:500 20px/1.35 var(--serif)}
+#ws{min-height:44px;margin-top:14px;padding:0 18px;border:1px solid #1d1c1a;border-radius:10px;background:none;font-weight:600;cursor:pointer}
+#pic{max-width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:16px;border:0;border-radius:18px;background:#fffef9;color:var(--ink);text-align:center;overflow:auto}#pic::backdrop{background:rgba(8,32,23,.72)}#pic img{display:block;width:100%;border-radius:8px}#pic p{margin:10px 0;font-size:14px;color:var(--soft)}
+/* News reminders */
+#rem{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:14px;padding-top:14px;border-top:1px solid #a9cfba}#rem label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}#rem label[hidden]{display:none}#rem input{width:20px;height:20px;accent-color:#17694a}#rem p{flex-basis:100%;margin:0;font-size:14px;color:var(--soft)}
+#toast{position:fixed;left:50%;bottom:24px;z-index:20;transform:translateX(-50%);display:flex;align-items:center;gap:16px;width:max-content;max-width:calc(100vw - 32px);padding:14px 14px 14px 22px;border-radius:14px;background:#a8362a;color:#fff;box-shadow:0 18px 50px -12px rgba(0,0,0,.55);font-size:17px}#toast[hidden]{display:none}#toast button{min-width:44px;min-height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.18);cursor:pointer}
+/* MT5 */
+#ub ol{margin:0 0 16px;padding-left:1.3em}#ub ol li{margin-bottom:12px}#ub code{display:block;margin:6px 0;padding:10px 12px;border-radius:8px;background:#edf4ef;font:15px/1.4 ui-monospace,monospace;overflow-wrap:anywhere}
+.mt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin-bottom:14px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}.mt b{display:block}.mt span{font-size:14px;color:var(--soft)}
 #curve{display:block;width:100%;height:184px}
 footer{padding:0 max(3vw,16px) 32px;color:var(--soft);font-size:14px}
 .foot{margin:14px 0 0;color:var(--soft);font-size:15px}
@@ -160,6 +182,8 @@ footer{padding:0 max(3vw,16px) 32px;color:var(--soft);font-size:14px}
 <section id="edge"><div>
   <section class="p" id="learning" data-p="learn"><h2>Carry on learning</h2><p class="sub">Your streak this week and your next free lesson</p><h3 id="lh"></h3><ul id="week"></ul><a id="go" href="/learn/"><span><small id="gs"></small><b id="gt"></b></span><span id="gb">Start</span></a><div id="far"><i></i></div><p class="foot" id="fn" style="margin-top:0"></p></section>
   <section class="p" id="plan-card" data-p="plan"><h2>Your trading plan</h2><p class="sub">The rules you wrote for yourself</p><div id="pl"></div><a class="more" id="pe" href="/plan"></a></section>
+  <section class="p" id="wrap" data-p="wrap"><h2>End of day</h2><p class="sub">Three taps when you finish trading. It saves as you go.</p><div id="wq"></div><p id="stamp">Day closed</p></section>
+  <section class="p" id="weekly" data-p="week"><h2>Your week</h2><p class="sub">Your live and paper trades, summed up like a front page</p><div class="mast"><button type="button" id="wp" aria-label="Week before">‹</button><span id="wd"></span><button type="button" id="wx" aria-label="Week after">›</button></div><h3 id="wh"></h3><p id="wn"></p><div id="cols"></div><p id="fix"><b>One thing to work on</b><span></span></p><button type="button" id="ws">Make a picture to share</button></section>
   <section class="p" id="best-hours" data-p="edge"><h2>Best hours</h2><p class="sub">Your average result by the hour you entered</p><h3 id="eh"></h3><div id="hours"></div><p class="foot" id="en"></p></section>
   <section class="p" id="results" data-p="curve"><h2>Your results</h2><p class="sub">Every trade added up, in R (1R is what you risk on a trade)</p><h3 id="ch"></h3><svg id="curve" preserveAspectRatio="none" role="img" aria-label="Running total of your results in R"></svg><p class="foot" id="cn"></p></section>
 </div></section>
@@ -182,6 +206,8 @@ footer{padding:0 max(3vw,16px) 32px;color:var(--soft);font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}.act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px}
 .main,.plain{min-height:48px;padding:0 20px;border:0;border-radius:10px;cursor:pointer}.main{background:var(--gold);color:#1d1c1a;font-weight:600}.main:disabled{background:#e4e2da;color:#6a645a;cursor:default}.plain{padding:0 6px;background:none;color:var(--deep);text-decoration:underline;text-underline-offset:3px}
 </style>
+<dialog id="pic" aria-label="Your week as a picture"><img id="pim" alt="Your week as a newspaper front page"><p>Hold or right-click the picture to save it. It shows R, never money.</p><div class="act" style="justify-content:center"><a class="main" id="pdl" download="my-bx-week.png" style="display:inline-flex;align-items:center;text-decoration:none">Download</a><button type="button" class="plain" id="pcl">Close</button></div></dialog>
+<div id="toast" role="alert" hidden><span id="tt"></span><button type="button" id="tx" aria-label="Close reminder">OK</button></div>
 <dialog id="up" aria-labelledby="uh"><header><h2 id="uh">Update my accounts</h2><button type="button" id="ux" aria-label="Close">✕</button></header><div id="ub"></div></dialog>
 
 <script src="/firms.js?v=1"></script>
@@ -205,7 +231,7 @@ function example() {
   // Fixed pattern, so the example always shows the same thing
   const t = [], hrs = ['08:12', '08:41', '09:05', '09:33', '10:20', '11:04', '08:27', '09:48', '14:36', '15:02'];
   const res = [2, -1, 2, -1, -1, -1, 1.5, 2, -1, 2, -1, 2, -1, 2, -1, .5, 2, -1, -1, -1, 2, 1.5, -1, -1, 2, -1, -1, 2, 1, -1, 2, -1];
-  for (let i = 0; i < 64; i++) { const d = new Date(); d.setDate(d.getDate() - 1 - Math.floor((63 - i) / 3) - Math.floor((63 - i) / 15) * 2); t.push({ id: 'x' + i, date: iso(d), time: hrs[i % 10], inst: i % 3 ? 'NQ' : 'ES', dir: i % 4 ? 'Long' : 'Short', r: res[i % 32], mode: 'live', setup: i > 61 ? '' : i % 3 ? 'EXPO' : 'EXPO Continuation' }) }
+  for (let i = 0; i < 64; i++) { const d = new Date(); let n = Math.floor((63 - i) / 3) + 1; while (n) { d.setDate(d.getDate() - 1); if (d.getDay() % 6) n-- } t.push({ id: 'x' + i, mist: res[i % 32] < 0 && i % 4 === 1 ? ['Entered early'] : [], date: iso(d), time: hrs[i % 10], inst: i % 3 ? 'NQ' : 'ES', dir: i % 4 ? 'Long' : 'Short', r: res[i % 32], mode: 'live', setup: i > 61 ? '' : i % 3 ? 'EXPO' : 'EXPO Continuation' }) }
   const day = n => { const d = new Date(); d.setDate(d.getDate() - n); return iso(d) }, tr = a => a.map((r, i) => ({ date: day(a.length - i), result: r }));
   const L = { start: 25000, target: 1250, maxLoss: 1000, dd: 'eod', lock: true, soft: true, risk: 125, cons: 50 };
   return { demo: true, trades: t, strats: [{ id: '', name: 'EXPO' }, { id: '', name: 'EXPO Continuation' }], accounts: [
@@ -266,7 +292,7 @@ function study() {
   const rules = (p?.rules || []).filter(x => String(x).trim());
   $('pl').innerHTML = !p || p.half ? `<h3>${p ? 'Your plan is half written' : 'No plan yet'}</h3><p class="none">${p ? 'Finish it and your rules show here every day.' : 'Write one in about 5 minutes and your rules show here every day.'}</p>` : `<h3>${esc(p.name?.trim() || p.markets.join(', '))}</h3><ol>${rules.slice(0, 5).map(x => `<li>${esc(x)}</li>`).join('')}</ol><dl><div><dt>Risk a trade</dt><dd>${esc(p.risk)}%</dd></div><div><dt>Most trades a day</dt><dd>${esc(p.maxTrades)}</dd></div><div><dt>Stop for the day at</dt><dd>−${esc(p.dailyLoss)}%</dd></div></dl>`;
   $('pe').textContent = !p ? 'Write your plan' : p.half ? 'Finish your plan' : 'See or change your full plan';
-  $('what-eg').textContent = D.demo ? 'trades and accounts' + (l.eg ? ', and the learning and plan further down,' : p?.eg ? ', and the plan further down,' : '') : 'things';
+  $('what-eg').textContent = D.demo ? 'trades and accounts' + ' and what\'s built from them, like your week' + (p?.eg ? ' and plan,' : ',') : 'things';
 }
 
 /* ---------- sessions and news ---------- */
@@ -338,6 +364,9 @@ function sess() { const o = openNow().map(w => w.s.n), n = nextOpen(); return (o
 function accs() { const a = accounts(), t = a[0]; if (!t) return "You don't have any open accounts here yet."; const k = t.risk ? Math.ceil(t.room / t.risk) : 0; return t.left <= .25 ? `${t.name} needs care. It has ${usd(t.room)} left${k ? `, so ${k === 1 ? 'one normal loss' : k + ' normal losses'} would end it` : ''}.` : `All good. ${t.name} is the tightest, with ${usd(t.room)} left.` }
 const RULES = [
   [/\bupdate\b|connect|sync|import|upload|add .*account/, () => { upOpen(); return ["Choose your trade file and I'll fill in the right account.", 'accounts'] }],
+  [/remind|alert/, () => { $('ron').checked || $('ron').click(); return ['Reminders are on. I\'ll tell you 10 minutes before big news, as long as this page is open.', 'news'] }],
+  [/end of day|wrap|finished trading|done for (the|to)/, () => ['Three taps: your plan, how you felt, and what today taught you.', 'wrap']],
+  [/^(?!.*news).*(my week|weekly|review|(this|last) week\b)/, q => { back7 = /last/.test(q) ? 1 : /this/.test(q) ? 0 : back7; week(); const s = sums(back7); return [`${headline(s)}. ${s.l.length || s.asked ? advice(s) : ''}`, 'week'] }],
   [/lesson|learn|course|study|streak/, () => { const l = lesson(); return [`${l.run ? `You're on a ${l.run} day streak${l.o[l.today] ? ', and today is done' : ", and today still needs a lesson"}. ` : ''}${l.next ? `Your next lesson is ${l.next[1].replace(/[.?]$/, '')}.` : lessons.length ? "You've finished every lesson." : 'The lessons have not loaded.'}`, 'learn'] }],
   [/\bplan\b|my rules|checklist/, () => { const p = plan(); return [!p ? "You haven't written a trading plan yet. It takes about 5 minutes." : p.half ? 'Your trading plan is half written.' : `Your plan says ${p.risk}% risk a trade, ${many(+p.maxTrades, 'trade')} a day at most, and stop at ${p.dailyLoss}% down.`, 'plan'] }],
   [/should i|\bbuy\b|\bsell\b|predict|signal|go (up|down|long|short)/, () => ["I won't call trades. I can show you your numbers, your limits and what's coming up.", '']],
@@ -359,7 +388,7 @@ let voice = false, energy = 0, talking = false, typer = 0, calm = 0;
 function say(text, panel) {
   clearInterval(typer); clearTimeout(calm); $('live').textContent = text;
   $('main').parentElement.classList.toggle('asking', !!panel); document.querySelectorAll('.p').forEach(p => p.classList.toggle('on', p.dataset.p === panel));
-  if (panel) { const el = document.querySelector(`[data-p=${panel}]`), b = el.getBoundingClientRect(); if (['edge', 'curve', 'learn', 'plan'].includes(panel) && b.top > innerHeight - 160) el.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' }); calm = setTimeout(() => document.body.classList.remove('asking'), 9000) }
+  if (panel) { const el = document.querySelector(`[data-p=${panel}]`), b = el.getBoundingClientRect(); if (['edge', 'curve', 'learn', 'plan', 'wrap', 'week'].includes(panel) && b.top > innerHeight - 160) el.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' }); calm = setTimeout(() => document.body.classList.remove('asking'), 9000) }
   if (still.matches) $('say').textContent = text; else { let i = 0; talking = true; typer = setInterval(() => { i += 2; $('say').textContent = text.slice(0, i); if (i >= text.length) { clearInterval(typer); if (!voice) talking = false } }, 28) }
   if (voice && window.speechSynthesis) {
     speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/−/g, 'minus ').replace(/#/g, 'number ')), v = speechSynthesis.getVoices();
@@ -370,7 +399,7 @@ function say(text, panel) {
 $('voice').onclick = () => { voice = !voice; $('voice').textContent = voice ? 'Voice on' : 'Voice off'; $('voice').setAttribute('aria-pressed', voice); if (!window.speechSynthesis) { voice = false; $('voice').textContent = 'No voice here'; return } voice ? say(brief()) : (speechSynthesis.cancel(), talking = false) };
 $('full').onclick = () => { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); p?.catch(() => { $('full').hidden = true }) };
 $('ask').addEventListener('submit', e => { e.preventDefault(); const q = $('q').value.trim(); if (q) { ask(q); $('q').value = '' } });
-$('tips').innerHTML = ['Brief me', 'My accounts', 'What if I lose 3?', 'My best hour', 'Next lesson'].map(t => `<button type="button">${t}</button>`).join('');
+$('tips').innerHTML = ['Brief me', 'My accounts', 'What if I lose 3?', 'My best hour', 'My week'].map(t => `<button type="button">${t}</button>`).join('');
 $('tips').onclick = e => e.target.closest('button') && ask(e.target.textContent);
 
 /* ---------- the dial ---------- */
@@ -413,11 +442,12 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const firm = k => FIRMS[k].name.split(/ [–-] /)[0], open = () => D.demo ? [] : D.accounts.filter(x => !['closed', 'passed'].includes(x.stage));
 const net = t => t.usd - (U.fees ? t.fee : 0), key = x => x.id || 'only';
 const target = () => open().find(x => key(x) === U.acc);
-const fresh = () => { const have = new Set((target()?.T.trades || []).map(t => t.imp).filter(Boolean)); return P.trades.filter(t => t.usd != null && !have.has(t.imp)) };
+const fresh = () => { const old = target()?.T.trades || [], have = new Set(old.map(t => t.imp).filter(Boolean)), mt5 = t => /^mt5\|/.test(t.imp || ''), left = [...old], near = (a, b) => Math.abs(new Date(a) - new Date(b)) < 9e7; return P.trades.filter(t => { if (t.usd == null || have.has(t.imp)) return false; const i = left.findIndex(o => mt5(o) !== mt5(t) && o.imp && o.market === (t.inst || '–') && o.side === (t.dir || 'Long') && Math.abs(o.result - net(t)) < .011 && near(o.date, t.closed)); if (i < 0) return true; left.splice(i, 1); return false }) };
 function upStart(err) {
   P = null; undo = null;
   $('ub').innerHTML = `${err ? `<p class="bad" role="alert">${err}</p>` : ''}<p>Download your trade history from your trading platform, then choose the file here.</p>
   <label class="drop"><b>Choose a file</b><span>or drop it here. CSV, Excel or a MetaTrader report.</span><input type="file" id="uf" class="sr" accept=".csv,.txt,.tsv,.xlsx,.htm,.html,text/csv"></label>${HOME ? '' : '<button type="button" class="plain" data-u="sample">Try it with a sample file</button>'}
+  <div class="mt"><p style="margin:0"><b>Use MetaTrader 5?</b><span>${mt() ? 'Connected. See your accounts and key.' : 'Trades can arrive by themselves.'}</span></p><button type="button" class="plain" data-u="mt">${mt() ? 'Open' : 'Connect MT5'}</button></div>
   <details><summary>Where do I find my file?</summary><ul><li><b>MetaTrader 5 on a computer:</b> History, right-click, Report.</li><li><b>Tradovate:</b> the Performance report, as CSV.</li><li><b>TopstepX:</b> the Trades tab, then Export.</li><li><b>NinjaTrader:</b> Trade Performance, Trades, right-click, Export.</li><li><b>TradingView:</b> click your broker's name, then Export data, then History.</li><li><b>Anything else:</b> look for Export or Download near your trade or order history.</li></ul></details>
   <p class="safe">Your file is read on this device and never uploaded. No passwords needed.</p>`;
 }
@@ -461,8 +491,8 @@ function upShow() {
   ${P.fees > .005 ? `<label class="tick"><input type="checkbox" id="u-fees" ${U.fees ? 'checked' : ''}><span>Take off the ${usd(P.fees)} of fees in the file</span></label>` : ''}
   <div class="act"><button type="button" class="main" data-u="add" ${ok ? '' : 'disabled'}>Add ${many(nw.length, 'trade')}</button><button type="button" class="plain" data-u="again">Different file</button></div><p class="safe" id="why">${!nw.length ? 'Nothing new to add from this one.' : !U.acc ? 'Pick an account first.' : needR ? 'Type what you usually risk, or untick the journal.' : ''}</p>`;
 }
-function upAdd() {
-  const nw = fresh(), was = [KT, KA, KJ].map(k => [k, localStorage.getItem(k)]), rows = nw.map(t => ({ id: uid(), date: t.closed, market: t.inst || '–', side: t.dir || 'Long', result: Math.round(net(t) * 100) / 100, note: [t.entry && t.exit ? `In at ${t.entry}, out at ${t.exit}` : '', t.qty ? 'size ' + t.qty : ''].filter(Boolean).join(', '), imp: t.imp }));
+function commit(nw) {
+  const was = [KT, KA, KJ].map(k => [k, localStorage.getItem(k)]), rows = nw.map(t => ({ id: uid(), date: t.closed, market: t.inst || '–', side: t.dir || 'Long', result: Math.round(net(t) * 100) / 100, note: [t.entry && t.exit ? `In at ${t.entry}, out at ${t.exit}` : '', t.qty ? 'size ' + t.qty : ''].filter(Boolean).join(', '), imp: t.imp }));
   let T = read(KT), A = read(KA), name; if (!T?.account || !Array.isArray(T.trades)) T = null; if (!A || !Array.isArray(A.list)) A = null;
   // the saved list has its own copy of the open account, so bring that up to date before changing anything
   const pull = () => { const x = A && T && A.list.find(y => y.id === T.acc); if (x) x.T = copy(T) }; pull();
@@ -474,23 +504,28 @@ function upAdd() {
     T = { account: a, rules: T?.rules || [], trades: rows, acc: id }; A.list.push({ id, name, stage: U.stage, T: copy(T) }); A.on = id;
   } else {
     const x = target(); name = x.name; const y = A?.list.find(z => z.id === x.id);
-    if (T && (!A || T.acc === x.id)) { T.trades.push(...rows); pull() } else if (y) y.T.trades.push(...rows); else return upStart("I couldn't find that account any more. Reload the page and try again.");
+    if (T && (!A || T.acc === x.id)) { T.trades.push(...rows); pull() } else if (y) y.T.trades.push(...rows); else throw Error('gone');
   }
   try {
     if (T) localStorage.setItem(KT, JSON.stringify(T)); if (A) localStorage.setItem(KA, JSON.stringify(A));
     if (U.journal) { const j = Array.isArray(read(KJ)) ? read(KJ) : [], have = new Set(j.map(t => t.imp).filter(Boolean)); for (const t of nw) if (!have.has(t.imp)) j.push({ id: uid(), date: t.date, inst: t.inst || 'Other', dir: t.dir || 'Long', mode: 'live', r: Math.round(net(t) / U.risk * 100) / 100, aligned: '', steps: [], stepNames: [], notes: `Imported: ${usd(net(t))}`, setup: t.setup || '', link: '', grade: '', emo: '', exit: '', time: t.time, riskp: '', lesson: '', imgs: [], imp: t.imp }); localStorage.setItem(KJ, JSON.stringify(j)) }
-  } catch (e) { back(was); return upStart("Your browser wouldn't save that, so nothing was changed. Its storage may be full.") }
-  undo = was; renew(); const live = accounts().find(x => x.name === name), msg = live ? `${name} has ${usd(live.room)} left.` : `Going by these trades, ${name} has hit its loss limit. If that's wrong, check the limit in the eval tracker.`;
-  $('ub').innerHTML = `<h3>${many(rows.length, 'trade')} added</h3><p>${esc(msg)}</p>${undone().length ? '<p>Next: pick a strategy for each new trade under Trades to finish.</p>' : ''}<div class="act"><button type="button" class="main" data-u="done">See my accounts</button><button type="button" class="plain" data-u="undo">Undo</button>${U.parts.length ? '<button type="button" class="plain" data-u="nextpart">Add the next account</button>' : ''}</div>`; U.msg = `${many(rows.length, 'trade')} added. ${msg}`;
+  } catch (e) { back(was); throw Error('full') }
+  renew(); return { was, name, id: U.acc === 'new' ? T.acc : U.acc, n: rows.length };
+}
+function upAdd() {
+  let c; try { c = commit(fresh()) } catch (e) { return upStart(e.message === 'gone' ? "I couldn't find that account any more. Reload the page and try again." : "Your browser wouldn't save that, so nothing was changed. Its storage may be full.") }
+  const { was, name } = c; undo = was; if (U.mt) { const m = mt(); undo = [...was, [KM, JSON.stringify(m)]]; m.links[U.mt.acct] = { acc: c.id, after: U.mt.after, risk: U.risk, journal: U.journal }; keep(m); mtNew = mtNew.filter(x => x !== U.mt); paintMt() }
+  const live = accounts().find(x => x.name === name), msg = live ? `${name} has ${usd(live.room)} left.` : `Going by these trades, ${name} has hit its loss limit. If that's wrong, check the limit in the eval tracker.`;
+  $('ub').innerHTML = `<h3>${many(c.n, 'trade')} added</h3><p>${esc(msg)}</p>${undone().length ? '<p>Next: pick a strategy for each new trade under Trades to finish.</p>' : ''}<div class="act"><button type="button" class="main" data-u="done">See my accounts</button><button type="button" class="plain" data-u="undo">Undo</button>${U.parts.length ? '<button type="button" class="plain" data-u="nextpart">Add the next account</button>' : ''}</div>`; U.msg = `${many(c.n, 'trade')} added. ${msg}`;
 }
 const back = l => l.forEach(([k, v]) => v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v));
-const renew = () => { D = load(); paint(); charts(); study() };
-const upOpen = () => { upStart(); dlg.showModal() };
+const renew = () => { D = load(); paint(); charts(); study(); wrapUp(); week() };
+const upOpen = () => { upStart(); if (mtNew.length) mtShow(); dlg.showModal() };
 $('upd').onclick = upOpen; $('ux').onclick = () => dlg.close();
 dlg.onclick = async e => {
-  if (e.target === dlg) return dlg.close(); const d = e.target.closest('[data-u]')?.dataset.u; if (!d) return;
+  if (e.target === dlg) return dlg.close(); const btn = e.target.closest('[data-u]'), d = btn?.dataset.u; if (!d) return; if (d.startsWith('mt')) return mtDo(d, btn);
   if (d === 'again') upStart(); if (d === 'add') upAdd(); if (d === 'done') { dlg.close(); say(U.msg, 'accounts') }
-  if (d === 'undo') { back(undo); renew(); upStart(); $('ub').insertAdjacentHTML('afterbegin', '<p role="status"><b>Undone.</b> Everything is back as it was.</p>') }
+  if (d === 'undo') { back(undo); renew(); paintMt(); upStart(); $('ub').insertAdjacentHTML('afterbegin', '<p role="status"><b>Undone.</b> Everything is back as it was.</p>') }
   if (d === 'nextpart') { part(U.parts[(U.parts.indexOf(U.part) + 1) % U.parts.length]); U.acc = 'new'; guess(); if (open().length === 1) U.acc = ''; upShow() }
   if (d === 'mapped') { const m = {}; dlg.querySelectorAll('[data-map]').forEach(s => { if (s.value !== '') m[s.dataset.map] = +s.value }); const no = t => { $('ue').hidden = false; $('ue').textContent = t }; if (m.when == null || m.pnl == null) return no('Pick the date and the profit or loss column first.'); const q = BXImport.parse(P.rows, { head: P.head, map: m }); if (!q.trades.length) return no('No finished trades came out of those columns. Check the date and profit ones.'); P = q; split(); guess(); upShow() }
   if (d === 'sample') { let t = 'Account,Symbol,Side,Quantity,Entry time,Exit time,Entry price,Exit price,Profit\n'; for (let i = 0; i < 24; i++) { const x = new Date(), v = [180, -125, 240, -125, -125, 90][i % 6]; x.setDate(x.getDate() - 12 + (i >> 1)); t += `${i % 3 ? 'FUNDED-01' : 'EVAL-02'},NQ,${i % 2 ? 'Sell' : 'Buy'},1,${iso(x)} 0${8 + i % 2}:${10 + i}:00,${iso(x)} 0${8 + i % 2}:${20 + i}:00,28000,${28000 + (i % 2 ? -v : v) / 20},${v}\n` } upTake(new File([t], 'sample.csv')) }
@@ -504,6 +539,135 @@ dlg.onchange = e => {
 };
 dlg.ondragover = e => e.preventDefault(); dlg.ondrop = e => { e.preventDefault(); if (e.dataTransfer.files[0]) upTake(e.dataTransfer.files[0]) };
 
+/* ---------- end of day: three taps ---------- */
+const KD = 'bxt-days-v1', FEEL = ['Calm', 'Focused', 'Nervous', 'Rushed', 'Frustrated', 'Tired'], LEARNT = ['Waited for my setup', 'Took my loss well', 'Rushed an entry', 'Moved my stop', 'Traded too much', 'Nothing new'];
+const today = () => { const d = new Date(); d.setHours(d.getHours() - 4); return iso(d) }; // up to 4am still counts as the day before
+function days() {
+  const s = read(KD)?.d; if (s && Object.keys(s).length || !D.demo) return s || {};
+  const o = {}, a = [['yes', 'Calm', 'Waited for my setup'], ['no', 'Rushed', 'Traded too much'], ['yes', 'Focused', 'Took my loss well']]; for (let i = 1, k = 0; k < 3; i++) { const d = new Date(); d.setDate(d.getDate() - i); if (d.getDay() % 6) o[iso(d)] = { plan: a[k][0], feel: a[k][1], learnt: a[k++][2], eg: 1 } } return o;
+}
+function wrapUp() {
+  const w = read(KD)?.d?.[today()] || {}, set = (id, q, l, v) => `<fieldset class="q"><legend>${q}</legend><div class="taps" data-q="${id}">${l.map(([k, n]) => `<button type="button" data-v="${esc(k)}" aria-pressed="${v === k}">${esc(n)}</button>`).join('')}</div></fieldset>`, same = l => l.map(x => [x, x]);
+  $('wq').innerHTML = set('plan', 'Did you follow your plan?', [['yes', 'Yes'], ['mostly', 'Mostly'], ['no', 'No'], ['none', "I didn't trade"]], w.plan) + set('feel', 'How did you feel?', same(FEEL), w.feel) + set('learnt', 'What did today teach you?', same(LEARNT), w.learnt).replace('</fieldset>', `<input id="own" maxlength="120" aria-label="Or write your own" placeholder="Or write your own" value="${esc(w.learnt && !LEARNT.includes(w.learnt) ? w.learnt : '')}"></fieldset>`);
+  $('wrap').classList.toggle('full', !!(w.plan && (w.plan === 'none' || w.feel && w.learnt)));
+}
+function setDay(k, v) {
+  const s = read(KD) || {}, d = s.d || {}, t = today(), w = d[t] || {}, was = $('wrap').classList.contains('full'); if (w[k] === v && k !== 'learnt') delete w[k]; else if (v) w[k] = v; else delete w[k]; w.at = Date.now(); d[t] = w;
+  try { localStorage.setItem(KD, JSON.stringify({ d })) } catch (e) { return say("Your browser wouldn't save that.") }
+  wrapUp(); week(); if (!was && $('wrap').classList.contains('full')) say(w.plan === 'none' ? 'Day closed. Not trading is a decision too.' : w.plan === 'no' ? "Day closed. Thanks for being honest, that's how it gets fixed." : 'Day closed. Nice work.');
+}
+$('wq').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; const q = b.parentNode.dataset.q, v = b.dataset.v; setDay(q, v); $('wq').querySelector(`[data-q=${q}] [data-v="${CSS.escape(v)}"]`)?.focus() };
+$('wq').onchange = e => { if (e.target.id === 'own') setDay('learnt', e.target.value.trim()) };
+
+/* ---------- your week ---------- */
+let back7 = null;
+const monday = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7 - 7 * n); return d };
+const named = k => new Date(k + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long' });
+function sums(n) {
+  const a = monday(n), b = new Date(a); b.setDate(b.getDate() + 6); const A = iso(a), B = iso(b), l = taken().filter(t => t.mode !== 'backtest' && t.date >= A && t.date <= B), tot = x => x.reduce((s, t) => s + t.r, 0), by = {};
+  l.forEach(t => (by[t.date] ||= []).push(t)); const w = Object.entries(days()).filter(([k]) => k >= A && k <= B), p = plan(), over = p && !p.half && p.maxTrades > 0 ? Object.keys(by).filter(k => by[k].length > p.maxTrades) : [];
+  const after = []; for (const d of Object.values(by)) d.forEach((t, i) => i && d[i - 1].r < 0 && after.push(t));
+  const mist = {}; l.forEach(t => (t.mist || []).forEach(m => { const o = mist[m] ||= { m, n: 0, r: 0 }; o.n++; o.r += t.r }));
+  return { a, b, l, r: tot(l), win: l.filter(t => t.r > 0).length, top: [...l].sort((x, y) => y.r - x.r)[0], low: [...l].sort((x, y) => x.r - y.r)[0], mist: Object.values(mist).filter(m => m.r < 0).sort((x, y) => x.r - y.r)[0], over, max: p?.maxTrades, after, afterR: tot(after), w, ok: w.filter(([, x]) => x.plan === 'yes').length, asked: w.filter(([, x]) => x.plan && x.plan !== 'none').length, broke: w.filter(([, x]) => x.plan === 'no').map(([k]) => named(k)) };
+}
+function advice(s) {
+  if (s.over.length) return `Stop at ${s.max} trades. You went over on ${s.over.map(named).join(' and ')}.`;
+  if (s.after.length > 1 && s.afterR < 0) return `Take a break after a loss. Trades straight after one cost you ${Math.abs(s.afterR).toFixed(1)}R.`;
+  if (s.mist) return `Watch for "${s.mist.m.toLowerCase()}". It cost you ${Math.abs(s.mist.r).toFixed(1)}R.`;
+  if (s.broke.length) return `Go back over ${s.broke.join(' and ')}, when you said you broke your plan.`;
+  if (!s.asked) return 'Do the three End of day taps, so I can see how you traded and not just the score.';
+  return 'Nothing stands out, so do the same again.';
+}
+const span = s => `${s.a.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} to ${s.b.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+const headline = s => !s.l.length ? 'A quiet week' : Math.abs(s.r) < .05 ? `Level after ${many(s.l.length, 'trade')}` : `${s.r > 0 ? 'Up' : 'Down'} ${Math.abs(s.r).toFixed(1)}R after ${many(s.l.length, 'trade')}`;
+function week() {
+  // Early in the week there's nothing to read yet, so open on last week
+  if (back7 === null) back7 = !sums(0).l.length && sums(1).l.length ? 1 : 0;
+  const s = sums(back7), prev = sums(back7 + 1), one = t => `${esc(t.inst || 'Trade')} ${esc((t.dir || '').toLowerCase())}, ${R(t.r)}`, learnt = s.w.map(([, x]) => x.learnt).filter(x => x && x !== 'Nothing new').pop(), box = (h, p) => `<div><h4>${h}</h4><p>${p}</p></div>`;
+  $('wd').textContent = (back7 === 0 ? 'This week, ' : back7 === 1 ? 'Last week, ' : '') + span(s); $('wx').disabled = back7 === 0; $('wp').disabled = back7 > 51; $('wh').textContent = headline(s);
+  $('wn').textContent = !s.l.length ? taken().some(t => t.mode === 'backtest') ? "No live or paper trades this week. Backtests aren't counted here." : 'No trades logged for this week.' : !prev.l.length ? '' : back7 === 0 && new Date().getDay() % 6 ? `So far. Last week finished ${headline(prev).toLowerCase().replace(/r after/, 'R after')}.` : `That's ${Math.abs(s.r - prev.r).toFixed(1)}R ${s.r >= prev.r ? 'better' : 'worse'} than the week before.`;
+  $('cols').innerHTML = (s.l.length ? box('Trades won', `${s.win} of ${s.l.length}`) + (s.top.r > 0 ? box('Best trade', `${one(s.top)} on ${named(s.top.date)}`) : '') + (s.mist ? box('Costliest mistake', `${esc(s.mist.m)}, ${R(s.mist.r)}`) : s.low.r < 0 ? box('Biggest loss', `${one(s.low)} on ${named(s.low.date)}`) : '') : '') + (s.asked ? box('Followed your plan', `${s.ok} of ${many(s.asked, 'day')}`) : '') + (learnt ? box('You learned', esc(learnt)) : '');
+  $('fix').hidden = !s.l.length && !s.asked; $('fix').lastElementChild.textContent = advice(s); $('ws').hidden = !s.l.length;
+}
+$('wp').onclick = () => { back7++; week() }; $('wx').onclick = () => { back7--; week() };
+// A picture with R only, never money
+async function picture() {
+  const s = sums(back7), c = document.createElement('canvas'), g = c.getContext('2d'), W = 1080, S = '"Source Serif 4",Georgia,serif', P = '"IBM Plex Sans",system-ui,sans-serif'; c.width = W; c.height = 1350; try { await Promise.all([document.fonts.load('500 90px ' + S), document.fonts.load('500 30px ' + P)]) } catch (e) {}
+  const text = (t, x, y, f, col = '#1d1c1a', al = 'left', w = 0, lh = 0) => { g.font = f; g.fillStyle = col; g.textAlign = al; if (!w) { g.fillText(t, x, y); return y } let row = ''; for (const k of t.split(' ')) { if (row && g.measureText(row + ' ' + k).width > w) { g.fillText(row, x, y); y += lh; row = k } else row = row ? row + ' ' + k : k } g.fillText(row, x, y); return y }, line = (y, h = 2) => { g.fillStyle = '#1d1c1a'; g.fillRect(80, y, W - 160, h) };
+  g.fillStyle = '#f3f1ea'; g.fillRect(0, 0, W, 1350); line(90, 6); text('The BX Weekly', W / 2, 195, '500 96px ' + S, '#0f3d2c', 'center'); line(236); text(span(s), W / 2, 284, '500 30px ' + P, '#5a554c', 'center'); line(308, 6);
+  let y = text(headline(s), 80, 430, '500 100px ' + S, s.r < 0 ? '#a8362a' : '#17694a', 'left', W - 160, 104) + 70;
+  let v = 0; const pts = [0, ...s.l.map(t => v += t.r)], lo = Math.min(...pts), hi = Math.max(...pts, lo + 1), H = 400; g.strokeStyle = '#0f3d2c'; g.lineWidth = 7; g.lineJoin = 'round'; g.beginPath(); pts.forEach((p, i) => g.lineTo(84 + i / (pts.length - 1) * (W - 168), y + (hi - p) / (hi - lo) * H)); g.stroke(); y += H + 50; line(y); y += 56;
+  [['Trades won', `${s.win} of ${s.l.length}`], ['Best trade', R(s.top.r)], s.asked ? ['Followed my plan', `${s.ok} of ${many(s.asked, 'day')}`] : ['Worst trade', R(s.low.r)]].forEach(([h, p], i) => { text(h, 80 + i * 320, y, '500 28px ' + P, '#5a554c'); text(p, 80 + i * 320, y + 56, '500 48px ' + S) });
+  g.fillStyle = '#0f3d2c'; g.fillRect(0, 1190, W, 160); text(D.demo ? 'bxtrades.com/terminal (example)' : 'bxtrades.com/terminal', 80, 1264, '500 42px ' + S, '#f0ca4d'); text('Free tools for traders. Not financial advice.', 80, 1310, '500 26px ' + P, '#dfe9e3');
+  $('pim').src = c.toDataURL('image/png'); $('pdl').href = $('pim').src; $('pic').showModal();
+}
+$('ws').onclick = picture; $('pcl').onclick = () => $('pic').close(); $('pic').onclick = e => e.target === $('pic') && $('pic').close();
+
+/* ---------- news reminders, while this page is open ---------- */
+const KR = 'bxt-remind-v1'; let sound = null, title = document.title;
+const remind = () => read(KR) || {};
+function rung(text) {
+  $('tt').textContent = text; $('toast').hidden = false; document.title = text; clearTimeout(rung.t); rung.t = setTimeout(hush, 60000);
+  try { sound ||= new AudioContext(); sound.resume(); [660, 880].forEach((f, i) => { const o = sound.createOscillator(), v = sound.createGain(), t = sound.currentTime + i * .22; o.frequency.value = f; v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(.16, t + .03); v.gain.exponentialRampToValueAtTime(.0001, t + .5); o.connect(v).connect(sound.destination); o.start(t); o.stop(t + .55) }) } catch (e) {}
+  if (window.Notification?.permission === 'granted' && document.hidden) try { new Notification('BX Terminal', { body: text, icon: 'images/bx-icon-32.png' }) } catch (e) {}
+  if (voice && !document.hidden) say(text);
+}
+function hush() { $('toast').hidden = true; document.title = title }
+$('tx').onclick = hush;
+function due() { const r = remind(); if (!r.on) return; const now = Date.now(), e = events.find(e => (e.hi || r.all) && e.ms > now && e.ms - now <= 6e5 && !(r.done || []).includes(e.n + e.ms)); if (!e) return; localStorage.setItem(KR, JSON.stringify({ ...r, done: [...(r.done || []).slice(-20), e.n + e.ms] })); rung(`${e.n} in ${spoken(e.ms - now)}${e.hi ? '. High impact.' : '.'}`) }
+function paintRem() { const r = remind(); $('ron').checked = !!r.on; $('rall').checked = !!r.all; $('rall').parentNode.hidden = !r.on; $('rn').textContent = r.on ? 'Keep this page open in a tab. Reminders stop if you close it.' : '' }
+$('ron').onchange = async e => { const on = e.target.checked; try { localStorage.setItem(KR, JSON.stringify({ ...remind(), on })) } catch (x) {} paintRem(); if (!on) return hush(); rung('Reminders are on. This is what one looks like.'); if (window.Notification?.permission === 'default') try { await Notification.requestPermission() } catch (x) {} };
+$('rall').onchange = e => { try { localStorage.setItem(KR, JSON.stringify({ ...remind(), all: e.target.checked })) } catch (x) {} };
+
+/* ---------- MetaTrader 5, automatically ---------- */
+const KM = 'bxt-mt5-v1', mt = () => read(KM), keep = m => localStorage.setItem(KM, JSON.stringify(m));
+let mtNew = [], mtBusy = false, mtErr = '';
+async function rpc(name, args) {
+  if (!HOME) return pretend(name, args);
+  const r = await fetch('https://slodbtbaxiibgvtggasj.supabase.co/rest/v1/rpc/' + name, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_Uh1EFWACwfNcZf9eVfhkZA_umjcXy_r' }, body: JSON.stringify(args) });
+  if (!r.ok) throw Error((await r.json().catch(() => ({}))).message || r.status); return r.status === 204 ? null : r.json();
+}
+// The preview has no database, so it plays the part of an MT5 account with six trades
+function pretend(name) {
+  const m = mt(), at = (d, h) => { const x = new Date(); x.setDate(x.getDate() - d); x.setHours(h, 15, 0, 0); return x.toISOString() };
+  if (name === 'mt5_accounts') return m && Date.now() - m.made > 6000 ? [{ acct: 'Example Broker 4821 USD', trades: 6, latest: 6 }] : [];
+  if (name === 'mt5_pull') return [220, -110, -110, 260, 140, -110].map((net, i) => ({ seq: i + 1, ticket: 900 + i, sym: 'NAS100', side: i % 2 ? 'Short' : 'Long', lots: 1, opened: at(6 - i, 8), closed: at(6 - i, 9), px_in: 28000, px_out: 28000 + net, net }));
+  return null;
+}
+const mtTrades = (acct, l) => l.map(x => { const o = new Date(x.opened), c = new Date(x.closed); return { date: iso(o), time: hm(+o), closed: iso(c), inst: BXImport.symbol(x.sym), dir: x.side, usd: +x.net, r: null, fee: 0, entry: x.px_in == null ? null : +(+x.px_in).toFixed(5), exit: x.px_out == null ? null : +(+x.px_out).toFixed(5), qty: +x.lots, setup: '', imp: ['mt5', acct, x.ticket].join('|') } });
+async function mtLook(byHand) {
+  const m = mt(); if (!m?.key || mtBusy || dlg.open && !byHand) return; mtBusy = true; mtErr = '';
+  try {
+    mtNew = []; let added = 0;
+    for (const a of await rpc('mt5_accounts', { p_key: m.key })) {
+      const k = m.links[a.acct], from = k ? k.after : 0; if (a.latest <= from) continue;
+      let rows = [], after = from, got; do { got = await rpc('mt5_pull', { p_key: m.key, p_acct: a.acct, p_after: after }); rows.push(...got); if (got.length) after = got[got.length - 1].seq } while (got.length === 500);
+      const trades = mtTrades(a.acct, rows).sort((x, y) => x.date + x.time < y.date + y.time ? -1 : 1);
+      if (!k || !D.accounts.some(x => !D.demo && key(x) === k.acc)) { mtNew.push({ acct: a.acct, trades, after }); continue }
+      P = { trades, rows: [], fees: 0, kind: 'MetaTrader 5' }; U = { acc: k.acc, risk: k.risk, journal: k.journal, fees: false, parts: [] }; const nw = fresh(); if (nw.length) { commit(nw); added += nw.length } k.after = after; keep(m);
+    }
+    m.ok = Date.now(); keep(m); if (added && !dlg.open) say(`${many(added, 'new trade')} came in from MetaTrader 5. ${accs()}`, 'accounts'); else if (mtNew.length && !dlg.open) say('A new MetaTrader 5 account is connected. Press Update my accounts to choose where it goes.', 'accounts');
+  } catch (e) { mtErr = /bad key|too many/.test(e.message) ? 'The site said no: ' + e.message + '.' : "I couldn't reach the server. I'll try again in a minute." }
+  mtBusy = false; paintMt(); if (byHand || dlg.open && $('mtl')) mtShow();
+}
+function paintMt() { const m = mt(); $('mts').hidden = !m; $('mts').textContent = !m ? '' : mtNew.length ? 'MetaTrader 5: a new account is waiting' : Object.keys(m.links).length ? `MetaTrader 5 connected${m.ok ? ', checked at ' + hm(m.ok) : ''}` : 'MetaTrader 5: waiting for your first trades' }
+function mtShow() {
+  const m = mt(), l = m ? Object.entries(m.links) : [];
+  $('ub').innerHTML = !m ? `<h3>Connect MetaTrader 5</h3><p>Your finished trades arrive by themselves, a minute or so after they close. It works like a read-only bank feed.</p><p>You need MetaTrader 5 <b>on a computer</b>. The phone app can't run add-ons, but trades you take on your phone still come through while MT5 is open on the computer.</p>
+  <p class="safe"><b>What gets sent:</b> finished trades, your broker's name, the account currency and the last 4 digits of the account number. Never your password, and the add-on has no way to place a trade. Your trades wait on the site's server until you disconnect.</p><div class="act"><button type="button" class="main" data-u="mtkey">Make my key</button><button type="button" class="plain" data-u="again">Back</button></div>`
+  : `<h3 id="mtl">MetaTrader 5</h3>${HOME ? '' : '<p class="safe">This preview plays the part of an MT5 account, so you can see how it feels.</p>'}${mtErr ? `<p class="bad">${esc(mtErr)}</p>` : ''}${mtNew.map((x, i) => `<div class="mt"><p style="margin:0"><b>${esc(x.acct)}</b><span>New, with ${many(x.trades.length, 'trade')}</span></p><button type="button" class="main" data-u="mtuse" data-i="${i}">Choose its account</button></div>`).join('')}${l.map(([a, k]) => `<div class="mt"><p style="margin:0"><b>${esc(a)}</b><span>Goes to ${esc(D.accounts.find(x => key(x) === k.acc)?.name || 'an account you removed')}</span></p></div>`).join('')}
+  ${!l.length && !mtNew.length ? '<p role="status"><b>Waiting for MetaTrader.</b> This page checks every minute.</p>' : ''}<details ${l.length || mtNew.length ? '' : 'open'}><summary>Setup steps and my key</summary><ol><li>${HOME ? '<a href="/mt5/BXTerminalSync.mq5" download>Download the add-on</a>' : 'Download the add-on (on the live site)'}. In MT5, open <b>File, Open Data Folder</b>, then put it in <b>MQL5, Experts</b>.</li><li>Double-click it there. MetaEditor opens. Press <b>Compile</b>, then go back to MT5.</li><li>In <b>Tools, Options, Expert Advisors</b>, tick <b>Allow WebRequest</b> and add:<code>https://slodbtbaxiibgvtggasj.supabase.co</code></li><li>Drag <b>BXTerminalSync</b> from the Navigator onto any chart and paste your key in <b>Inputs</b>:<code id="mk">${esc(m.key)}</code><button type="button" class="plain" data-u="mtcopy">Copy my key</button></li><li>You can leave <b>Allow Algo Trading</b> off. It never trades.</li></ol><p class="safe">Treat the key like a password. Anyone who has it could see these trades.</p></details>
+  <div class="act"><button type="button" class="main" data-u="mtnow">Check now</button><button type="button" class="plain" data-u="mtstop">Disconnect</button><button type="button" class="plain" data-u="again">Back</button></div>`;
+}
+async function mtDo(d, b) {
+  if (d === 'mt') { mtShow(); if (mt()) mtLook(true) }
+  if (d === 'mtkey') { const c = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz', r = []; while (r.length < 32) for (const n of crypto.getRandomValues(new Uint8Array(48))) if (n < 248 && r.length < 32) r.push(c[n % 62]); const k = 'BX-' + r.join(''); b.disabled = true; try { await rpc('mt5_start', { p_key: k }); keep({ key: k, links: {}, made: Date.now() }); mtErr = '' } catch (e) { b.disabled = false; return upStart("I couldn't make a key just now. Try again in a few minutes, or use a file instead.") } mtShow(); paintMt(); if (!HOME) setTimeout(() => mtLook(dlg.open), 7000) }
+  if (d === 'mtcopy') { try { await navigator.clipboard.writeText(mt().key); b.textContent = 'Copied' } catch (e) { getSelection().selectAllChildren($('mk')); b.textContent = 'Selected. Press Ctrl and C' } }
+  if (d === 'mtnow') { b.disabled = true; b.textContent = 'Checking'; await mtLook(true) }
+  if (d === 'mtuse') { const x = mtNew[+b.dataset.i]; P = { trades: x.trades, rows: [], fees: 0, kind: 'MetaTrader 5' }; U = { acc: '', firm: 'ts2', stage: 'eval', fees: false, journal: true, parts: [], mt: x }; guess(); upShow() }
+  if (d === 'mtstop') { if (b.dataset.sure) { try { await rpc('mt5_stop', { p_key: mt().key }) } catch (e) { mtErr = "I couldn't reach the server, so nothing changed. Try again soon."; return mtShow() } localStorage.removeItem(KM); mtNew = []; paintMt(); upStart(); $('ub').insertAdjacentHTML('afterbegin', '<p role="status"><b>Disconnected.</b> The key and the copy on the server are deleted. Trades already in your accounts stay.</p>') } else { b.dataset.sure = 1; b.textContent = 'Yes, disconnect and delete the key' } }
+}
+
 /* ---------- clock and start ---------- */
 let mins = -1;
 function tick() {
@@ -512,7 +676,7 @@ function tick() {
   if (d.getMinutes() !== mins) { if (mins >= 0 && !document.body.classList.contains('asking')) paint(); mins = d.getMinutes(); if (still.matches) draw(0) }
 }
 const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
-windows(); paint(); charts(); study(); tick(); setInterval(tick, 1000);
+windows(); paint(); charts(); study(); wrapUp(); week(); paintRem(); paintMt(); tick(); setInterval(tick, 1000); setInterval(due, 5000); setInterval(mtLook, 60000); setTimeout(mtLook, 3000);
 // light up the section you're looking at
 const links = [...document.querySelectorAll('#jump a')], seen = new Map(), io = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target.id, e.intersectionRatio)); mark() }, { threshold: [0, .25, .5, .75, 1] });
 let chosen = ''; function mark() { const top = scrollY < 40 && !chosen ? 'ask-bx' : chosen || [...seen].sort((a, b) => b[1] - a[1])[0]?.[0]; links.forEach(a => a.hash === '#' + top ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')) }
@@ -520,7 +684,7 @@ links.forEach(a => { io.observe(document.querySelector(a.hash)); a.onclick = e =
 addEventListener('scroll', mark, { passive: true });
 const ro = new ResizeObserver(fit); ro.observe(cv); document.fonts?.ready.then(fit); requestAnimationFrame(loop);
 // Trades logged in another tab show up here too
-addEventListener('storage', e => { if (/^bxt-(journal|eval|course|streak|plan|last)/.test(e.key || '')) { D = load(); paint(); charts(); study() } });
+addEventListener('storage', e => { if (/^bxt-(journal|eval|course|streak|plan|last|days)/.test(e.key || '')) renew() });
 Promise.all([get('/data/us-calendar.json'), get('/data/recap.json'), get('/data/lessons.json?v=5')]).then(([c, r, l]) => { if (Array.isArray(l)) lessons = l; study(); if (c?.events) setEvents(c.events); recap = r; paint(); tick(); draw(performance.now()); say(brief()) });
 }
 </script>
