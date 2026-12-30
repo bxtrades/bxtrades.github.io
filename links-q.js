@@ -11,6 +11,8 @@
     b: "<b>Yes, B.</b> Buyers stepped in at those lows twice. If price breaks below them, your idea is wrong, so that's where you get out.",
     c: "<b>It survives, but it's not B.</b> You'd risk nearly twice as much as you need to for the same win. Just under the lows does the job."
   };
+  // The button after the answer: opens the lesson at its video, which shows this same mistake
+  var GO = { a: "See why A got hit", b: "See why B works", c: "See why B is better" };
   function y(p) { return (8 + (hi - p) / (hi - lo) * (H - 16)).toFixed(1); }
   function count(p) { try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: p, title: "Links: question", event: true }); } catch (e) {} }
   function draw(n, pick, done) {
@@ -34,8 +36,10 @@
     all.forEach(function (x) { x.disabled = true; }); b.classList.add("on");
     function end() {
       draw(C.length, k, true); all[1].classList.add("right");
-      out.innerHTML = "<p>" + WHY[k] + '</p><a class="lq-go" href="/learn/stop-loss-placement">Learn more, free ›</a>';
+      out.innerHTML = "<p>" + WHY[k] + '</p><a class="lq-go" href="/learn/stop-loss-placement#watch"><span class="lq-th"><img src="/clips/stop-loss-placement.jpg" alt="" width="1280" height="720"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.8 7.6v8.8l7-4.4z"/></svg></span><span><b>' + GO[k] + ' ›</b><small>1 minute video, free</small></span></a>';
       out.querySelector("a").addEventListener("click", function () { count("links-q-lesson"); });
+      // On a small phone the answer can land below the screen, so bring it into view
+      if (out.getBoundingClientRect().bottom > innerHeight) out.scrollIntoView({ block: "end", behavior: window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return end();
     (function next() { n++; if (n > C.length) return end(); draw(n, k); setTimeout(next, n < SHOW + 4 ? 260 : 170); })();

@@ -72,7 +72,11 @@
     .lq-o button.right { opacity: 1; color: var(--ink); background: color-mix(in srgb, var(--green) 20%, var(--card)); border-color: var(--green); }
     .lq :is(button, a):focus-visible { outline: 3px solid var(--hi); outline-offset: 2px; }
     .lq-r:empty { display: none; } .lq-r { margin-top: .8rem; } .lq-r p { margin: 0 0 .75rem; line-height: 1.5; font-size: .98rem; color: var(--body-ink); } .lq-r p b { color: var(--ink); }
-    .lq-go { display: block; text-align: center; padding: .75rem 1rem; border-radius: 12px; font: 600 1.02rem var(--sans); text-decoration: none; background: var(--hi); color: var(--on-hi); }
+    .lq-go { display: flex; align-items: center; gap: .8rem; padding: .55rem .9rem .55rem .55rem; border-radius: 12px; font: 400 1rem/1.25 var(--sans); text-decoration: none; background: var(--hi); color: var(--on-hi); }
+    .lq-go b { display: block; font-weight: 600; font-size: 1.1rem; } .lq-go small { display: block; margin-top: .15rem; font-size: .88rem; opacity: 1; color: inherit; }
+    .lq-th { position: relative; flex: none; width: 104px; } .lq-th img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 8px; }
+    .lq .lq-th svg { position: absolute; inset: 0; margin: auto; width: 30px; height: 30px; } .lq-th circle { fill: var(--hi); } .lq-th path { fill: var(--on-hi); }
+    .lq-r { scroll-margin-bottom: 16px; }
     .lk-foot { margin-top: 2rem; font-size: .78rem; color: var(--muted); }
     .lk-foot a { color: var(--muted); }
     .lk-theme { position: absolute; top: 14px; right: 14px; }
@@ -184,7 +188,7 @@
     })();
   </script>
 <script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});</script>
-<script src="/links-q.js?v=1" defer></script>
+<script src="/links-q.js?v=2" defer></script>
 <script src="/nl.js?v=7" defer></script>
 </body>
 </html>

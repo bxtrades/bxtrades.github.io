@@ -535,6 +535,7 @@ Boris found the lessons "all just black text" and asked for highlights, a more d
 ## Question on the bio page (24 Dec 2026)
 - /links order (26 Dec 2026): course card with one full-width button straight to lesson 1, Discord, then the question. The question used to sit on top and pushed the course button off the first screen.
 - `links-q.js` on /links: one made-up chart, three stops, then the reason and a lesson. GoatCounter: `links-q-a`, `-b`, `-c` and `links-q-lesson`. Compare `links-website` plus `links-q-lesson` with the week before (12 taps from 343 visits), and make sure `links-discord` (296) hasn't dropped.
+- The button after an answer (30 Dec 2026) matches the answer they picked, shows the lesson's video still and opens `/learn/stop-loss-placement#watch`. Before the change, 4 of 27 answers led to a tap (24 to 30 Dec 2026).
 
 ## More cheat sheets (24 Dec 2026)
 - Twelve sheets. The new group "Trading for real" has futures contracts (figures checked against CME specs on 24 Dec 2026), prop firm evals and in the moment (what to do when a trade goes wrong).
