@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BX Terminal | BXTrades</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b100e">
+<meta name="description" content="Your trading day on one screen: open sessions, news, account limits, trades to finish and your best hours, with an assistant you can ask. Free.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BXTrades">
+<meta property="og:title" content="BX Terminal | BXTrades">
+<meta property="og:description" content="Your trading day on one screen: open sessions, news, account limits, trades to finish and your best hours, with an assistant you can ask. Free.">
+<meta property="og:image" content="https://bxtrades.com/images/og/tools.jpg?v=1">
+<meta property="og:url" content="https://bxtrades.com/terminal">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://bxtrades.com/terminal">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+<link rel="icon" href="/images/bx-icon-32.png?v=2">
+<script>window.goatcounter={referrer:function(){var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}</script>
+<script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b100e;--ink:#f1ecdf;--soft:#b9b8ac;--dim:#8f958d;--line:#28312d;--gold:#e8c25a;--up:#5cc795;--down:#f0776a;--serif:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:radial-gradient(900px 760px at 50% 370px,#24352d 0,#131c18 52%,var(--bg) 100%) no-repeat var(--bg);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+a{color:var(--gold);text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h2{margin:0;font:500 23px/1.2 var(--serif)}
+.p,.c{scroll-margin-top:76px}
+.p{padding:20px 22px;background:#131c18;border:1px solid var(--line);border-radius:18px}
+.sub{margin:4px 0 16px;color:var(--soft);font-size:15px}
+.more{display:inline-block;margin-top:8px;padding:10px 0;font-size:15px;font-weight:500}
+.up{color:var(--up)}.down{color:var(--down)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:14px max(3vw,16px)}
+header .me{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600;margin-right:auto}
+header img{width:34px;height:34px;border-radius:50%}
+.tool{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:#141c18;cursor:pointer;transition:border-color .2s}
+.tool:hover,.tool[aria-pressed=true]{border-color:var(--gold)}
+#clock{font-weight:500;color:var(--soft)}
+#jump{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:6px max(3vw,16px);background:#0e1512;border-block:1px solid var(--line);scrollbar-width:none}
+#jump a{flex:none;padding:10px 14px;border-radius:22px;color:var(--soft);font-weight:500;text-decoration:none}
+#jump a:hover{color:var(--ink)}#jump a[aria-current]{background:#24302a;color:var(--ink)}
+#sample{margin:0;padding:14px max(3vw,16px);color:var(--soft);font-size:14px}
+</style>
+<header>
+  <a class="me" href="/"><img src="/images/logo-bx.png" alt="">BX Terminal</a>
+  <span id="clock"></span>
+  <button class="tool" id="voice" type="button" aria-pressed="false">Voice off</button>
+  <button class="tool" id="full" type="button">Full screen</button>
+</header>
+<nav id="jump" aria-label="Sections">
+  <a href="#ask-bx">Your day</a><a href="#accounts">Accounts</a><a href="#finish">Trades to finish</a><a href="#news-today">News</a><a href="#nasdaq">Nasdaq</a><a href="#best-hours">Best hours</a><a href="#results">Results</a>
+</nav>
+<p id="sample" hidden>These trades and accounts are examples. <a href="/journal">Log a trade</a> or <a href="/tracker">add an account</a> and yours show here instead.</p>
+
+<style>
+main{display:grid;grid-template-columns:minmax(230px,1fr) minmax(420px,1.55fr) minmax(230px,1fr);grid-template-areas:"l c r";gap:20px 28px;padding:20px max(3vw,16px) 28px;max-width:1560px;margin:auto}
+.c{grid-area:c;text-align:center}.l{grid-area:l}.r{grid-area:r}
+.side{display:flex;flex-direction:column;gap:20px}
+.p{transition:opacity .5s,border-color .5s}
+.asking .p{opacity:.35}.asking .p.on{opacity:1;border-color:var(--gold)}
+#stage{position:relative;width:min(100%,58vh,620px);min-width:300px;aspect-ratio:1;margin:0 auto;perspective:900px;container-type:inline-size}
+#tilt{position:absolute;inset:0;transition:transform .35s ease-out}
+#dial{width:100%;height:100%;display:block}
+#core{position:absolute;inset:0;display:grid;place-content:center;pointer-events:none}
+#big{font-size:8.2cqw;font-weight:300;line-height:1.05;letter-spacing:-.02em}
+#what{color:var(--soft);font-size:max(13px,2.6cqw);line-height:1.3;max-width:9em;margin:4px auto 0}
+#say{display:grid;place-content:center;min-height:5.6em;margin:4px auto 10px;max-width:29em;font:400 clamp(19px,1.6vw,23px)/1.4 var(--serif)}
+#ask{display:flex;gap:8px;max-width:560px;margin:0 auto;padding:6px;border:1px solid #3a4640;border-radius:30px;background:#121a16}
+#ask:focus-within{border-color:var(--gold)}
+#ask input{flex:1;min-height:44px;padding:0 16px;border:0;background:none;outline:0;font-size:17px}
+#ask input::placeholder{color:var(--dim)}
+#ask button{min-height:44px;padding:0 22px;border:0;border-radius:22px;background:var(--gold);color:#17150d;font-weight:600;cursor:pointer}
+#tips{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2px;margin-top:6px}
+#tips button{min-height:44px;padding:0 9px;font-size:15px;border:0;background:none;color:var(--soft);cursor:pointer;border-radius:22px}
+#tips button:hover{color:var(--gold)}
+.ev{display:grid;grid-template-columns:1fr auto;gap:0 14px;padding:11px 0;border-top:1px solid var(--line)}
+.ev b{font-weight:500}.ev small{font-size:14px;color:var(--dim)}.ev span{text-align:right;color:var(--soft)}
+.ev.hi b{color:var(--gold)}
+#mk strong{display:block;font-size:38px;font-weight:300;line-height:1.1;letter-spacing:-.02em}
+#mk p{margin:8px 0 0;color:var(--soft);font-size:15px}
+.ac{padding:12px 0;border-top:1px solid var(--line)}
+.ac div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ac b{font-size:21px;font-weight:500}.ac small{font-size:14px;color:var(--dim)}
+.ac i{display:block;height:3px;margin:9px 0 6px;background:var(--line)}.ac i u{display:block;height:3px;background:var(--up);transition:width .7s,background .4s}
+.ac.warn b{color:var(--down)}.ac.warn i u{background:var(--down)}
+.todo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.todo select{min-height:44px;max-width:100%;padding:0 10px;border:1px solid #3a4640;border-radius:10px;background:#141c18}
+.none{margin:0;color:var(--soft)}
+@media(max-width:1080px){main{grid-template-columns:1fr 1fr;grid-template-areas:"c c" "l r";gap:20px}#stage{width:min(100%,460px)}}
+@media(max-width:600px){main{grid-template-columns:1fr;grid-template-areas:"c" "r" "l"}#say{min-height:8.4em}#full{display:none}}
+</style>
+<main id="main">
+  <section class="c" id="ask-bx" aria-labelledby="h-ask">
+    <h2 id="h-ask">Your day at a glance</h2><p class="sub">The gold hand is now. Coloured arcs show when each market is open. Diamonds are news.</p>
+    <div id="stage"><div id="tilt"><canvas id="dial" role="img" aria-label="24 hour dial showing when Asia, London and New York are open, and today's news"></canvas></div>
+      <div id="core"><div id="big">--:--</div><div id="what"></div></div></div>
+    <p id="say" aria-hidden="true"></p><p id="live" class="sr" aria-live="polite"></p>
+    <form id="ask"><label class="sr" for="q">Ask BX</label><input id="q" autocomplete="off" placeholder="Ask BX anything about your day"><button>Ask</button></form>
+    <div id="tips" aria-label="Things you can ask"></div>
+  </section>
+  <div class="side l">
+    <section class="p" id="news-today" data-p="news"><h2>News</h2><p class="sub">The next US releases, in your time</p><div id="news"></div><a class="more" href="/calendar">Open the news calendar</a></section>
+    <section class="p" id="nasdaq" data-p="market"><h2>Nasdaq</h2><p class="sub">Where the last session closed</p><div id="mk"></div><a class="more" href="/today">Read the full recap</a></section>
+  </div>
+  <div class="side r">
+    <section class="p" id="accounts" data-p="accounts"><h2>Your accounts</h2><p class="sub">How much each can lose before it fails</p><div id="acc"></div><a class="more" href="/tracker">Open the eval tracker</a></section>
+    <section class="p" id="finish" data-p="todo"><h2>Trades to finish</h2><p class="sub">Pick the strategy you used</p><div id="todo"></div><a class="more" href="/journal">Open your journal</a></section>
+  </div>
+</main>
+
+<style>
+#edge>div{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1560px;margin:auto;padding:0 max(3vw,16px) 40px}
+#edge h3{margin:0 0 24px;font:500 19px/1.3 "IBM Plex Sans",sans-serif;color:var(--gold)}
+#hours{display:flex;gap:6px;height:210px}
+.h{flex:1;display:flex;flex-direction:column;text-align:center;font-size:13px;color:var(--soft)}
+.h div{flex:1;position:relative}.h i{position:absolute;left:12%;right:12%;background:var(--up)}.h i.n{background:var(--down)}
+.h em{position:absolute;left:-6px;right:-6px;font-style:normal;color:var(--ink)}
+#curve{display:block;width:100%;height:184px}
+footer{padding:0 max(3vw,16px) 32px;color:var(--soft);font-size:14px}
+.foot{margin:14px 0 0;color:var(--soft);font-size:15px}
+@media(max-width:760px){#edge>div{grid-template-columns:1fr}}
+</style>
+<section id="edge"><div>
+  <section class="p" id="best-hours" data-p="edge"><h2>Best hours</h2><p class="sub">Your average result by the hour you entered</p><h3 id="eh"></h3><div id="hours"></div><p class="foot" id="en"></p></section>
+  <section class="p" id="results" data-p="curve"><h2>Your results</h2><p class="sub">Every trade added up, in R (1R is what you risk on a trade)</p><h3 id="ch"></h3><svg id="curve" preserveAspectRatio="none" role="img" aria-label="Running total of your results in R"></svg><p class="foot" id="cn"></p></section>
+</div></section>
+<footer>For education only, not financial advice. Your trades and accounts stay in your browser unless you sign in on BXTrades. <a href="/">Back to BXTrades</a></footer>
+
+<script src="/firms.js?v=1"></script>
+<script src="/tracker-pro.js?v=5"></script>
+<script>
+{
+const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion: reduce)');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const usd = n => (n < 0 ? '−$' : '$') + Math.round(Math.abs(n)).toLocaleString('en-US');
+const R = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(Math.abs(n) >= 10 ? 1 : 2) + 'R';
+const sayR = n => (n < 0 ? 'minus ' : 'plus ') + Math.abs(n).toFixed(2) + ' R';
+const many = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const read = k => { try { return JSON.parse(localStorage.getItem(k)) } catch (e) { return null } };
+const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/London';
+const iso = d => d.toLocaleDateString('en-CA');
+const hm = ms => new Date(ms).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+/* ---------- your data, or an example ---------- */
+function example() {
+  // Fixed pattern, so the example always shows the same thing
+  const t = [], hrs = ['08:12', '08:41', '09:05', '09:33', '10:20', '11:04', '08:27', '09:48', '14:36', '15:02'];
+  const res = [2, -1, 2, -1, -1, -1, 1.5, 2, -1, 2, -1, 2, -1, 2, -1, .5, 2, -1, -1, -1, 2, 1.5, -1, -1, 2, -1, -1, 2, 1, -1, 2, -1];
+  for (let i = 0; i < 64; i++) { const d = new Date(); d.setDate(d.getDate() - 1 - Math.floor((63 - i) / 3) - Math.floor((63 - i) / 15) * 2); t.push({ id: 'x' + i, date: iso(d), time: hrs[i % 10], inst: i % 3 ? 'NQ' : 'ES', dir: i % 4 ? 'Long' : 'Short', r: res[i % 32], mode: 'live', setup: i > 61 ? '' : i % 3 ? 'EXPO' : 'EXPO Continuation' }) }
+  const day = n => { const d = new Date(); d.setDate(d.getDate() - n); return iso(d) }, tr = a => a.map((r, i) => ({ date: day(a.length - i), result: r }));
+  const L = { start: 25000, target: 1250, maxLoss: 1000, dd: 'eod', lock: true, soft: true, risk: 125, cons: 50 };
+  return { demo: true, trades: t, strats: [{ id: '', name: 'EXPO' }, { id: '', name: 'EXPO Continuation' }], accounts: [
+    { name: 'Lucid 25K #2', stage: 'eval', T: { account: L, trades: tr([-250, -290, 125, -375]) } },
+    { name: 'Lucid 25K', stage: 'eval', T: { account: L, trades: tr([250, 390, -120, 430, -130]) } },
+    { name: 'TradersScale 50K', stage: 'eval', T: { account: { start: 50000, target: 4000, maxLoss: 5000, daily: 2500, dd: 'static', risk: 250 }, trades: tr([900, -250, 990]) } }] };
+}
+function load() {
+  const trades = read('bxt-journal-v1'), T = read('bxt-eval-tracker-v1'), A = read('bxt-eval-accounts-v1');
+  let accounts = A && Array.isArray(A.list) ? A.list.map(x => T && T.acc === x.id ? { ...x, T } : x) : T && T.account && T.trades?.length ? [{ name: window.BXFirms?.list[T.account.firm] ? BXFirms.list[T.account.firm].name.split(/ [–-] /)[0] + ' ' + T.account.start / 1000 + 'K' : 'My account', stage: 'eval', T }] : [];
+  accounts = accounts.filter(x => x?.T?.account && Array.isArray(x.T.trades));
+  if (!(Array.isArray(trades) && trades.length) && !accounts.length) return example();
+  const s = read('bxt-journal-tests-v1'), strats = Array.isArray(s) ? s.filter(x => x && x.name) : [];
+  return { trades: Array.isArray(trades) ? trades : [], accounts, strats };
+}
+let D = load();
+const taken = () => D.trades.filter(t => t.mode !== 'missed' && isFinite(t.r) && t.r !== null && t.r !== '').map(t => ({ ...t, r: +t.r })).sort((a, b) => (a.date + (a.time || '')) < (b.date + (b.time || '')) ? -1 : 1);
+const undone = () => D.trades.filter(t => t.mode !== 'missed' && !t.setup).slice(-3).reverse();
+function accounts() {
+  return D.accounts.map(x => {
+    const c = BXEval.compute(x.T), a = x.T.account, loss = c.trades.filter(t => t.result < 0);
+    return { name: x.name, c, a, live: c.failed < 0 && !['closed', 'passed'].includes(x.stage), room: Math.max(0, c.room), can: c.can, left: Math.min(1, Math.max(0, c.room) / a.maxLoss), goal: a.target - c.pnl, stage: x.stage,
+      risk: +a.risk || (loss.length > 2 ? -loss.reduce((s, t) => s + +t.result, 0) / loss.length : 0) };
+  }).filter(x => x.live).sort((p, q) => p.left - q.left);
+}
+
+/* ---------- sessions and news ---------- */
+const NYX = '2026-12-25 2027-01-01 2027-01-18 2027-02-15 2027-03-26 2027-05-31 2027-06-18 2027-07-05 2027-09-06 2027-11-25 2027-12-24', LDX = '2026-12-25 2026-12-28 2027-01-01 2027-03-26 2027-03-29 2027-05-03 2027-05-31 2027-08-30 2027-12-27 2027-12-28';
+const SESS = [{ n: 'Asia', tz: 'Asia/Tokyo', o: [9, 0], c: [18, 0], col: '#9aa7c7', x: '' }, { n: 'London', tz: 'Europe/London', o: [8, 0], c: [16, 30], col: '#5cc795', x: LDX }, { n: 'New York', tz: 'America/New_York', o: [9, 30], c: [16, 0], col: '#e8c25a', x: NYX }];
+function parts(ms, tz) { const o = {}; for (const p of new Intl.DateTimeFormat('en-GB', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(ms)) o[p.type] = p.value; return o }
+function zoned(key, h, m, tz) { const [y, mo, d] = key.split('-').map(Number), want = Date.UTC(y, mo - 1, d, h, m); let g = want; for (let i = 0; i < 3; i++) { const q = parts(g, tz); g += want - Date.UTC(+q.year, q.month - 1, +q.day, +q.hour, +q.minute) } return g }
+let wins = [], winDay = '';
+function windows() {
+  const now = Date.now(), k = iso(new Date()); if (k === winDay) return; winDay = k; wins = [];
+  for (const s of SESS) for (let i = -2; i < 7; i++) { const q = parts(now + i * 864e5, s.tz), key = `${q.year}-${q.month}-${q.day}`, wd = new Date(key + 'T12:00:00Z').getUTCDay(); if (wd % 6 === 0 || s.x.includes(key)) continue; wins.push({ s, a: zoned(key, ...s.o, s.tz), b: zoned(key, ...s.c, s.tz) }) }
+  wins.sort((x, y) => x.a - y.a);
+}
+const NAME = { cpi: 'CPI inflation', nfp: 'Jobs report', fomc: 'Fed rate decision', presser: 'Fed press conference', pce: 'PCE inflation', retail: 'Retail sales', ppi: 'Producer prices', jolts: 'Job openings', gdp: 'GDP', claims: 'Jobless claims', durables: 'Durable goods' }, HIGH = 'cpi nfp fomc presser pce retail';
+let events = [], recap = null;
+function setEvents(list) {
+  const out = list.filter(e => NAME[e.k]).map(e => ({ ms: zoned(e.d, ...e.t.split(':').map(Number), 'America/New_York'), n: NAME[e.k], hi: HIGH.includes(e.k) }));
+  for (let i = 0; i < 28; i++) { const q = parts(Date.now() + i * 864e5, 'America/New_York'), key = `${q.year}-${q.month}-${q.day}`; if (new Date(key + 'T12:00:00Z').getUTCDay() === 4 && !NYX.includes(key)) out.push({ ms: zoned(key, 8, 30, 'America/New_York'), n: NAME.claims }) }
+  events = out.sort((a, b) => a.ms - b.ms);
+}
+const ahead = () => events.filter(e => e.ms > Date.now());
+const openNow = () => { const n = Date.now(); return wins.filter(w => n >= w.a && n < w.b) };
+const nextOpen = () => wins.find(w => w.a > Date.now() && w.s.n !== 'Asia');
+function next() { const e = ahead()[0], w = nextOpen(); return e && (!w || e.ms <= w.a) ? { ms: e.ms, n: e.n } : w ? { ms: w.a, n: w.s.n + ' opens' } : null }
+function left(ms) { const s = Math.max(0, Math.round(ms / 1e3)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return d ? `${d}d ${h}h` : h ? `${h}h ${String(m).padStart(2, '0')}m` : `${m}:${String(s % 60).padStart(2, '0')}` }
+function spoken(ms) { const m = Math.max(1, Math.round(ms / 6e4)), h = Math.floor(m / 60); return h > 47 ? many(Math.round(h / 24), 'day') : h ? many(h, 'hour') + (m % 60 ? ' and ' + many(m % 60, 'minute') : '') : many(m, 'minute') }
+function day(ms) { const a = iso(new Date(ms)), t = new Date(), k = iso(t); t.setDate(t.getDate() + 1); return a === k ? 'Today' : a === iso(t) ? 'Tomorrow' : new Date(ms).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) }
+
+/* ---------- panels ---------- */
+function paint(lose = 0) {
+  $('sample').hidden = !D.demo;
+  $('news').innerHTML = ahead().slice(0, 4).map(e => `<div class="ev ${e.hi ? 'hi' : ''}"><b>${e.n}</b><span>${hm(e.ms)}</span><small>${e.hi ? 'High impact' : 'Medium impact'}</small><small style="text-align:right">${day(e.ms)}</small></div>`).join('') || '<p class="none">The news calendar didn\'t load. Refresh to try again.</p>';
+  $('mk').innerHTML = recap ? `<strong>${(+recap.close).toLocaleString('en-US')}</strong><span class="${recap.chg_pts < 0 ? 'down' : 'up'}">${recap.chg_pts < 0 ? '−' : '+'}${Math.abs(recap.chg_pts)} points (${recap.chg_pct < 0 ? '−' : '+'}${Math.abs(recap.chg_pct)}%)</span><p>${esc(recap.day)}. Range ${esc(recap.range)} points.</p>` : '<p class="none">No recap yet.</p>';
+  $('acc').innerHTML = accounts().map(x => {
+    const room = x.room - lose * x.risk, f = Math.max(0, Math.min(1, room / x.a.maxLoss)), dead = room <= 0;
+    return `<div class="ac ${dead || f <= .25 ? 'warn' : ''}"><div><span>${esc(x.name)}</span><b>${dead ? 'Fails' : usd(room) + ' left'}</b></div><i><u style="width:${f * 100}%"></u></i><small>${lose ? 'after ' + many(lose, 'loss').replace('losss', 'losses') + ' of ' + usd(x.risk) : x.goal > 0 ? usd(x.goal) + ' still to make' : 'Target reached'}</small></div>`;
+  }).join('') || '<p class="none">No open accounts. <a href="/tracker">Add one in the tracker</a>.</p>';
+  const u = undone(), names = [...new Set([...D.strats.map(s => s.name), ...D.trades.map(t => t.setup).filter(Boolean)])];
+  $('todo').innerHTML = u.map(t => `<div class="todo"><span>${esc(t.time || t.date)} ${esc(t.inst)} <b class="${t.r < 0 ? 'down' : 'up'}">${R(+t.r)}</b></span>${names.length ? `<select data-id="${esc(t.id)}" aria-label="Strategy for this trade"><option value="">Pick strategy</option>${names.map(n => `<option>${esc(n)}</option>`).join('')}</select>` : ''}</div>`).join('') || '<p class="none">All done. Every trade has a strategy.</p>';
+}
+$('todo').addEventListener('change', e => {
+  const id = e.target.dataset.id, v = e.target.value; if (!v) return; const s = D.strats.find(x => x.name === v);
+  const put = l => { const t = l.find(x => String(x.id) === id); if (t) { t.setup = v; if (s?.id) t.test = s.id } };
+  if (!D.demo) { const l = read('bxt-journal-v1'); if (!Array.isArray(l)) return; put(l); try { localStorage.setItem('bxt-journal-v1', JSON.stringify(l)) } catch (x) { return say("Your browser wouldn't save that, so nothing changed.") } }
+  put(D.trades); paint(); charts(); say(`Saved as ${v}. ${undone().length ? 'Next one.' : "That's every trade finished."}`);
+});
+function byHour() { const g = {}; for (const t of taken()) if (/^\d/.test(t.time || '')) (g[parseInt(t.time)] ||= []).push(t.r); return Object.entries(g).map(([h, l]) => ({ h: +h, n: l.length, avg: l.reduce((a, b) => a + b, 0) / l.length })).sort((a, b) => a.h - b.h) }
+const hh = h => String(h).padStart(2, '0') + ':00';
+function best() { const g = byHour().filter(x => x.n >= 5).sort((a, b) => b.avg - a.avg); return g.length > 1 ? { top: g[0], low: g[g.length - 1] } : null }
+function charts() {
+  const g = byHour(), b = best(), max = Math.max(.1, ...g.map(x => Math.abs(x.avg))), l = taken();
+  $('eh').textContent = b ? b.top.avg > 0 ? `${hh(b.top.h)} is your strongest hour` : 'No hour is making money yet' : 'Not enough trades with a time yet';
+  $('hours').innerHTML = g.map(x => { const p = Math.abs(x.avg) / max * 38, n = x.avg < 0; return `<div class="h"><div><i class="${n ? 'n' : ''}" style="${n ? 'top' : 'bottom'}:50%;height:${p}%"></i><em style="${n ? 'top' : 'bottom'}:calc(50% + ${p}% + 3px)">${R(x.avg)}</em></div>${hh(x.h)}<br>${x.n}</div>` }).join('');
+  $('en').textContent = g.length ? 'The number under each hour is how many trades it has. Small numbers are only a clue.' : 'Add entry times in your journal and this fills in.';
+  let s = 0; const c = [0, ...l.map(t => s += t.r)], lo = Math.min(...c), hi = Math.max(...c, lo + 1), X = i => i / Math.max(1, c.length - 1) * 600, Y = v => 8 + (hi - v) / (hi - lo) * 168, pts = c.map((v, i) => X(i).toFixed(1) + ' ' + Y(v).toFixed(1));
+  $('ch').textContent = l.length ? `${R(s)} over ${many(l.length, 'trade')}` : 'Your curve starts with your first trade';
+  $('curve').setAttribute('viewBox', '0 0 600 184');
+  $('curve').innerHTML = l.length ? `<path d="M0 ${Y(0)}H600" stroke="#3a4640" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/><path d="M${pts.join('L')}L600 ${Y(0)}L0 ${Y(0)}Z" fill="#e8c25a" opacity=".1"/><path d="M${pts.join('L')}" fill="none" stroke="#e8c25a" stroke-width="2" vector-effect="non-scaling-stroke"/>` : '';
+  let pk = 0, dd = 0; for (const v of c) { pk = Math.max(pk, v); dd = Math.max(dd, pk - v) }
+  $('cn').textContent = l.length ? `Win rate ${Math.round(l.filter(t => t.r > 0).length / l.length * 100)}%. Biggest drop ${dd.toFixed(1)}R. Includes ${[...new Set(l.map(t => t.mode || 'live'))].join(', ')} trades.` : '';
+}
+
+/* ---------- BX: answers from your numbers, no guessing ---------- */
+const WORD = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
+function news() { const e = ahead()[0]; return e ? `Next up is ${e.n}, ${day(e.ms).toLowerCase()} at ${hm(e.ms)}. That's in ${spoken(e.ms - Date.now())}.` : "I can't see any news coming up." }
+function sess() { const o = openNow().map(w => w.s.n), n = nextOpen(); return (o.length ? `${o.join(' and ')} ${o.length > 1 ? 'are' : 'is'} open. ` : 'The main sessions are closed. ') + (n ? `${n.s.n} opens in ${spoken(n.a - Date.now())}.` : '') }
+function accs() { const a = accounts(), t = a[0]; if (!t) return "You don't have any open accounts here yet."; const k = t.risk ? Math.ceil(t.room / t.risk) : 0; return t.left <= .25 ? `${t.name} needs care. It has ${usd(t.room)} left${k ? `, so ${k === 1 ? 'one normal loss' : k + ' normal losses'} would end it` : ''}.` : `All good. ${t.name} is the tightest, with ${usd(t.room)} left.` }
+const RULES = [
+  [/should i|\bbuy\b|\bsell\b|predict|signal|go (up|down|long|short)/, () => ["I won't call trades. I can show you your numbers, your limits and what's coming up.", '']],
+  [/what if|lose|loss(es)? in a row|losing/, q => { const n = Math.min(9, +(q.match(/\d+/) || [])[0] || WORD[(q.match(/one|two|three|four|five|six/) || [])[0]] || 1), a = accounts(), known = a.filter(x => x.risk), dead = known.filter(x => x.room - n * x.risk <= 0); paint(n); return [!a.length ? "Add an account in the tracker and I can work that out." : !known.length ? 'Set your usual risk per trade in the tracker first.' : `Lose ${n} in a row and ${dead.length ? dead.map(x => x.name).join(' and ') + (dead.length > 1 ? ' fail' : ' fails') : 'every account survives'}.${dead.length && dead.length < known.length ? ' The rest survive.' : ''}`, 'accounts'] }],
+  [/account|room|drawdown|prop|eval/, () => [accs(), 'accounts']],
+  [/finish|todo|to do|unfinished|import/, () => { const n = undone().length; return [n ? `${many(n, 'trade')} still ${n === 1 ? 'needs' : 'need'} a strategy. Pick one and I'll save it.` : 'Nothing to finish. Every trade has a strategy.', 'todo'] }],
+  [/best|worst|hour|time.*(trade|day)|when do i|edge|strong/, () => { const b = best(); return [b ? `Your strongest hour is ${hh(b.top.h)}, averaging ${sayR(b.top.avg)} over ${b.top.n} trades. Your weakest is ${hh(b.low.h)}, at ${sayR(b.low.avg)}.${Math.min(b.top.n, b.low.n) < 30 ? " It's a small sample, so treat it as a clue." : ''}` : 'I need at least two hours with five trades each before I can say.', 'edge'] }],
+  [/how am i|doing|result|win rate|total|curve|performance/, () => { const l = taken(), s = l.reduce((a, t) => a + t.r, 0); return [l.length ? `You're at ${sayR(s)} over ${many(l.length, 'trade')}, winning ${Math.round(l.filter(t => t.r > 0).length / l.length * 100)} percent of them.` : 'No trades logged yet.', 'curve'] }],
+  [/recap|nasdaq|nq|market|yesterday|happened/, () => [recap ? `${recap.day}: Nasdaq closed at ${(+recap.close).toLocaleString('en-US')}, ${recap.chg_pts < 0 ? 'down' : 'up'} ${Math.abs(recap.chg_pts)} points. ${recap.why?.[0] || ''}` : 'The recap has not loaded.', 'market']],
+  [/session|open|london|new york|asia/, () => [sess(), '']],
+  [/news|next|cpi|fed|calendar|coming/, () => [news(), 'news']],
+  [/brief|morning|hello|hi\b|hey|evening|today/, () => [brief(), '']]
+];
+function brief() { const h = new Date().getHours(), n = undone().length, e = ahead()[0]; return `${h < 5 || h > 17 ? 'Good evening' : h < 12 ? 'Good morning' : 'Good afternoon'}. ${sess()} ${e ? `${e.n} is ${day(e.ms).toLowerCase()} at ${hm(e.ms)}. ` : ''}${accounts().length ? accs() : ''}${n ? ` ${many(n, 'trade')} to finish.` : ''}` }
+function ask(q) { paint(); for (const [re, f] of RULES) if (re.test(q.toLowerCase())) { const [a, p] = f(q.toLowerCase()); say(a, p); return } say("I don't know that one. Try your accounts, news, results, best hour, or what happens if you lose three.") }
+
+/* ---------- speaking ---------- */
+let voice = false, energy = 0, talking = false, typer = 0, calm = 0;
+function say(text, panel) {
+  clearInterval(typer); clearTimeout(calm); $('live').textContent = text;
+  $('main').parentElement.classList.toggle('asking', !!panel); document.querySelectorAll('.p').forEach(p => p.classList.toggle('on', p.dataset.p === panel));
+  if (panel) { const el = document.querySelector(`[data-p=${panel}]`), b = el.getBoundingClientRect(); if ((panel === 'edge' || panel === 'curve') && b.top > innerHeight - 160) el.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' }); calm = setTimeout(() => document.body.classList.remove('asking'), 9000) }
+  if (still.matches) $('say').textContent = text; else { let i = 0; talking = true; typer = setInterval(() => { i += 2; $('say').textContent = text.slice(0, i); if (i >= text.length) { clearInterval(typer); if (!voice) talking = false } }, 28) }
+  if (voice && window.speechSynthesis) {
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/−/g, 'minus ').replace(/#/g, 'number ')), v = speechSynthesis.getVoices();
+    u.voice = v.find(x => x.lang === 'en-GB' && /natural|premium|enhanced|male|daniel|ryan/i.test(x.name) && !/female/i.test(x.name)) || v.find(x => x.lang === 'en-GB') || v.find(x => /^en/.test(x.lang)) || null;
+    u.lang = 'en-GB'; u.rate = 1.02; u.pitch = .92; u.onboundary = () => energy = 1; u.onend = u.onerror = () => talking = false; talking = true; speechSynthesis.speak(u);
+  }
+}
+$('voice').onclick = () => { voice = !voice; $('voice').textContent = voice ? 'Voice on' : 'Voice off'; $('voice').setAttribute('aria-pressed', voice); if (!window.speechSynthesis) { voice = false; $('voice').textContent = 'No voice here'; return } voice ? say(brief()) : (speechSynthesis.cancel(), talking = false) };
+$('full').onclick = () => { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); p?.catch(() => { $('full').hidden = true }) };
+$('ask').addEventListener('submit', e => { e.preventDefault(); const q = $('q').value.trim(); if (q) { ask(q); $('q').value = '' } });
+$('tips').innerHTML = ['Brief me', 'My accounts', 'What if I lose 3?', 'My best hour', 'Market recap'].map(t => `<button type="button">${t}</button>`).join('');
+$('tips').onclick = e => e.target.closest('button') && ask(e.target.textContent);
+
+/* ---------- the dial ---------- */
+const cv = $('dial'), g = cv.getContext('2d'); let W = 0, born = performance.now();
+const fit = () => { const w = cv.clientWidth, d = Math.min(2, devicePixelRatio || 1); W = w; cv.width = cv.height = w * d; g.setTransform(d, 0, 0, d, 0, 0); draw(performance.now()) };
+const PI = Math.PI, TAU = PI * 2;
+function draw(t) {
+  if (!W) return; const c = W / 2, k = W / 600, d0 = new Date(); d0.setHours(0, 0, 0, 0); const mid = +d0, now = Date.now(), ang = ms => (ms - mid) / 864e5 * TAU + PI / 2, boot = still.matches ? 1 : Math.min(1, (t - born) / 1600), ease = 1 - (1 - boot) ** 3;
+  const ring = (r, a, b, col, w, al = 1) => { g.globalAlpha = al; g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.arc(c, c, r * k, a, b); g.stroke() };
+  g.clearRect(0, 0, W, W); g.lineCap = 'butt';
+  const A = ang(now);
+  // light that trails behind the hand
+  if (g.createConicGradient) { const s = g.createConicGradient(A - 1.1, c, c); s.addColorStop(0, 'rgba(232,194,90,0)'); s.addColorStop(1.1 / TAU, 'rgba(232,194,90,.2)'); s.addColorStop(1.1 / TAU + .001, 'rgba(232,194,90,0)'); g.fillStyle = s; g.globalAlpha = ease; g.beginPath(); g.arc(c, c, 252 * k, 0, TAU); g.arc(c, c, 142 * k, 0, TAU, true); g.fill() }
+  // minute ticks
+  for (let i = 0; i < 288 * ease; i++) { const a = i / 288 * TAU + PI / 2, h = i % 12 === 0, x = Math.cos(a), y = Math.sin(a); g.globalAlpha = h ? .9 : .32; g.strokeStyle = h ? '#f1ecdf' : '#b9b8ac'; g.lineWidth = h ? 1.5 : 1; g.beginPath(); g.moveTo(c + x * (h ? 254 : 260) * k, c + y * (h ? 254 : 260) * k); g.lineTo(c + x * 267 * k, c + y * 267 * k); g.stroke() }
+  g.fillStyle = '#b9b8ac'; g.globalAlpha = ease; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `500 ${Math.max(12, 14 * k)}px "IBM Plex Sans",sans-serif`;
+  for (let h = 0; h < 24; h += 3) { const a = h / 24 * TAU + PI / 2; g.fillText(String(h).padStart(2, '0'), c + Math.cos(a) * 284 * k, c + Math.sin(a) * 284 * k) }
+  // sessions
+  SESS.forEach((s, i) => { const r = 236 - i * 28; ring(r, 0, TAU, '#28312d', 1);
+    for (const w of wins) if (w.s === s && w.b > mid && w.a < mid + 864e5) { const a = ang(Math.max(w.a, mid)), b = ang(Math.min(w.b, mid + 864e5)), on = now >= w.a && now < w.b; ring(r, a, a + (b - a) * ease, s.col, (on ? 9 : 5) * k, on ? 1 : .42);
+      if (b - a > .7) { const m = (a + b) / 2, x = c + Math.cos(m) * r * k, y = c + Math.sin(m) * r * k; g.globalAlpha = ease; g.font = `600 ${Math.max(12, 14 * k)}px "IBM Plex Sans",sans-serif`; const tw = g.measureText(s.n).width + 14; g.fillStyle = '#121a16'; g.fillRect(x - tw / 2, y - 11, tw, 22); g.fillStyle = s.col; g.fillText(s.n, x, y + 1) } } });
+  // today's news
+  for (const e of events) if (e.ms >= mid && e.ms < mid + 864e5) { const a = ang(e.ms), x = c + Math.cos(a) * 260 * k, y = c + Math.sin(a) * 260 * k, z = (e.hi ? 8 : 6) * k; g.globalAlpha = e.ms < now ? .4 : 1; g.fillStyle = e.hi ? '#f0776a' : '#f1ecdf'; g.beginPath(); g.moveTo(x, y - z); g.lineTo(x + z, y); g.lineTo(x, y + z); g.lineTo(x - z, y); g.fill() }
+  // the hand
+  g.globalAlpha = ease; g.strokeStyle = '#e8c25a'; g.lineWidth = 2; g.beginPath(); g.moveTo(c + Math.cos(A) * 142 * k, c + Math.sin(A) * 142 * k); g.lineTo(c + Math.cos(A) * 270 * k, c + Math.sin(A) * 270 * k); g.stroke();
+  // the core: glows and moves when BX talks
+  { const l = g.createRadialGradient(c, c, 0, c, c, 142 * k); l.addColorStop(0, `rgba(232,194,90,${.05 + energy * .13})`); l.addColorStop(.75, `rgba(232,194,90,${.03 + energy * .1})`); l.addColorStop(1, 'rgba(232,194,90,0)'); g.globalAlpha = ease; g.fillStyle = l; g.beginPath(); g.arc(c, c, 142 * k, 0, TAU); g.fill() }
+  energy += ((talking ? .95 : .26) - energy) * .08; const q = still.matches ? 0 : t / 1e3;
+  for (let i = 0; i < 120; i++) { const a = i / 120 * TAU + q * .05, v = Math.abs(Math.sin(i * .37 + q * 2.1) * Math.sin(i * .11 - q * 1.3) + .35 * Math.sin(i * .9 + q * 5)) * energy, r1 = 128, r2 = r1 + 2 + v * 26; g.globalAlpha = (.35 + v * .65) * ease; g.strokeStyle = '#e8c25a'; g.lineWidth = 1.6 * k; g.beginPath(); g.moveTo(c + Math.cos(a) * r1 * k, c + Math.sin(a) * r1 * k); g.lineTo(c + Math.cos(a) * r2 * k, c + Math.sin(a) * r2 * k); g.stroke() }
+  ring(120, q * .22, q * .22 + 1.5 * ease, '#f1ecdf', 1.5, .7); ring(120, q * .22 + PI, q * .22 + PI + .7 * ease, '#f1ecdf', 1.5, .7); ring(113, -q * .14, -q * .14 + 2.4 * ease, '#e8c25a', 1, .5);
+  g.globalAlpha = 1;
+}
+let last = 0; function loop(t) { if (!document.hidden && t - last > 30) { last = t; draw(t) } if (!still.matches) requestAnimationFrame(loop) }
+const st = $('stage'); st.addEventListener('pointermove', e => { if (still.matches || e.pointerType === 'touch') return; const b = st.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5; $('tilt').style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg)` }); st.addEventListener('pointerleave', () => $('tilt').style.transform = '');
+
+/* ---------- clock and start ---------- */
+let mins = -1;
+function tick() {
+  windows(); const n = next(), d = new Date(); $('clock').textContent = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  $('big').textContent = n ? left(n.ms - Date.now()) : hm(d); $('what').textContent = n ? 'until ' + n.n : '';
+  if (d.getMinutes() !== mins) { if (mins >= 0 && !document.body.classList.contains('asking')) paint(); mins = d.getMinutes(); if (still.matches) draw(0) }
+}
+const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+windows(); paint(); charts(); tick(); setInterval(tick, 1000);
+// light up the section you're looking at
+const links = [...document.querySelectorAll('#jump a')], seen = new Map(), io = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target.id, e.intersectionRatio)); mark() }, { threshold: [0, .25, .5, .75, 1] });
+let chosen = ''; function mark() { const top = scrollY < 40 && !chosen ? 'ask-bx' : chosen || [...seen].sort((a, b) => b[1] - a[1])[0]?.[0]; links.forEach(a => a.hash === '#' + top ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')) }
+links.forEach(a => { io.observe(document.querySelector(a.hash)); a.onclick = e => { e.preventDefault(); const el = document.querySelector(a.hash); chosen = el.id; mark(); setTimeout(() => chosen = '', 1300); el.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' }); el.animate?.([{ borderColor: '#e8c25a' }, { borderColor: '#e8c25a', offset: .6 }, {}], 1800) } });
+addEventListener('scroll', mark, { passive: true });
+const ro = new ResizeObserver(fit); ro.observe(cv); document.fonts?.ready.then(fit); requestAnimationFrame(loop);
+// Trades logged in another tab show up here too
+addEventListener('storage', e => { if (/^bxt-(journal|eval)/.test(e.key || '')) { D = load(); paint(); charts() } });
+Promise.all([get('/data/us-calendar.json'), get('/data/recap.json')]).then(([c, r]) => { if (c?.events) setEvents(c.events); recap = r; paint(); tick(); draw(performance.now()); say(brief()) });
+}
+</script>
+</body>
+</html>

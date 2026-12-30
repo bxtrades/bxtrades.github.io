@@ -647,3 +647,9 @@ Bull Run. Short title with a gold pen stroke, one line, the address. No fake but
   second, lowers sharpness step by step, then hands back to the drawn world and stays off for a week (`bxt-3d-level` in localStorage).
   No graphics card in use = the 3D file isn't even downloaded.
 - A flex child with `overflow:hidden` shrinks instead of scrolling: give it `flex:none` (that's what cut off the end screen).
+
+## BX Terminal (30 Dec 2026)
+- `/terminal` is one self-contained dark page (styles and script inside `terminal.html`). It does NOT load the shared styles or site-extras.js on purpose: Boris asked for a cinematic, assistant-style look. Colours are the site's dark mode green-black and gold.
+- It reads the journal (`bxt-journal-v1`, strategies in `bxt-journal-tests-v1`), the eval tracker (`bxt-eval-tracker-v1`, `bxt-eval-accounts-v1`, maths from `BXEval.compute`), `/data/us-calendar.json` and `/data/recap.json`. With no trades or accounts it shows marked examples. The only thing it writes is a trade's strategy.
+- Every section is a titled panel with one plain line under it and a link to the full tool, and is listed in the sticky section menu (`#jump`). Boris asked for the sections to be clear, so keep that for anything new.
+- BX answers from `RULES` (word matching, no AI) and never calls trades. If the journal's or tracker's saved shape changes, or `firms.js`/`tracker-pro.js` get a new `?v=`, update this page too. Market holidays are in `NYX` and `LDX`: add next year's each December.

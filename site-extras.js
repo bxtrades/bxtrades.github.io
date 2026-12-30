@@ -97,7 +97,7 @@
   var ALL = [
     ["Learn", [["/learn/", "Free course"], ["/learn/find-your-level", "Find your level"], ["/quiz", "Which trader are you?"], ["/cheatsheet", "Cheat sheets"], ["/glossary", "Glossary"], ["/videos", "Videos"]]],
     ["Practise", [["/replay", "Replay simulator"], ["/learn/real-days", "Real days"], ["/bullrun", "Bull Run"], ["/playground", "Playgrounds"], ["/backtester", "Strategy backtester"], ["/review", "Review my mistakes"]]],
-    ["Plan and track", [["/risk", "Risk calculator"], ["/plan", "Trading plan"], ["/journal", "Trade journal"], ["/templates", "Free templates"], ["/backtests", "Backtests"], ["/tools", "All tools"]]],
+    ["Plan and track", [["/terminal", "BX Terminal"], ["/risk", "Risk calculator"], ["/plan", "Trading plan"], ["/journal", "Trade journal"], ["/templates", "Free templates"], ["/backtests", "Backtests"], ["/tools", "All tools"]]],
     ["Markets today", [["/today", "Today"], ["/calendar", "News calendar"], ["/week-ahead", "Week ahead"], ["/sessions", "Session clock"]]],
     ["Prop firms", [["/prop-firms", "Compare firms"], ["/deals", "Deals and discounts"], ["/tracker", "Eval tracker"], ["/prop-calculator", "Prop calculator"], ["/simulator", "Pass simulator"]]],
     ["You and BX", [["/progress", "My progress"], ["/league", "Weekly league"], ["/certificate", "Certificate"], ["/about", "About BX"], ["/vote", "Vote on what's next"], ["/media", "Media kit"]]]
@@ -364,7 +364,7 @@
   };
   var TABS = [
     ["home", "Home", "/", function (p) { return p === "/"; }],
-    ["tools", "Tools", "/tools", function (p) { return /^\/(tools|risk|today|calendar|sessions|replay|backtester|journal|tracker|prop-calculator|prop-firms|simulator|backtests|cheatsheet|candlestick-patterns-cheat-sheet|chart-patterns-cheat-sheet|smart-money-cheat-sheet|order-types-cheat-sheet|indicators-cheat-sheet|trading-setups-cheat-sheet|news-cheat-sheet|volume-profile-cheat-sheet|futures-contracts-cheat-sheet|prop-firm-eval-cheat-sheet|trading-psychology-cheat-sheet|trading-slang-cheat-sheet|win-rate-cheat-sheet|uk-trading-cheat-sheet)$/.test(p); }],
+    ["tools", "Tools", "/tools", function (p) { return /^\/(tools|terminal|risk|today|calendar|sessions|replay|backtester|journal|tracker|prop-calculator|prop-firms|simulator|backtests|cheatsheet|candlestick-patterns-cheat-sheet|chart-patterns-cheat-sheet|smart-money-cheat-sheet|order-types-cheat-sheet|indicators-cheat-sheet|trading-setups-cheat-sheet|news-cheat-sheet|volume-profile-cheat-sheet|futures-contracts-cheat-sheet|prop-firm-eval-cheat-sheet|trading-psychology-cheat-sheet|trading-slang-cheat-sheet|win-rate-cheat-sheet|uk-trading-cheat-sheet)$/.test(p); }],
     ["learn", "Learn", "/learn/", function (p) { return p.indexOf("/learn") === 0 || p === "/glossary" || p === "/videos"; }],
     ["bullrun", "Bull Run", "/bullrun", function (p) { return p === "/bullrun"; }],
     ["discord", "Discord", "https://discord.gg/6UCdDEGptX", function (p) { return p === "/community"; }]
