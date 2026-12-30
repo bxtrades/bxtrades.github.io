@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>BX Terminal | BXTrades</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b100e">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Your trading day on one screen: open sessions, news, account limits, trades to finish and your best hours, with an assistant you can ask. Free.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BXTrades">
@@ -21,15 +21,16 @@
 <script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b100e;--ink:#f1ecdf;--soft:#b9b8ac;--dim:#8f958d;--line:#28312d;--gold:#e8c25a;--up:#5cc795;--down:#f0776a;--serif:"Source Serif 4",Georgia,serif}
+/* Brand: deep green, ivory, gold, with the logo's red and green. Each section sets its own ground and ink. */
+:root{--deep:#0f3d2c;--paper:#f6f6f3;--ink:#1d1c1a;--soft:#5a554c;--line:#d9d9d1;--gold:#f0ca4d;--up:#17694a;--down:#a8362a;--link:#0f3d2c;--serif:"Source Serif 4",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color-scheme:dark;background:radial-gradient(900px 760px at 50% 370px,#24352d 0,#131c18 52%,var(--bg) 100%) no-repeat var(--bg);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
-a{color:var(--gold);text-underline-offset:3px}
+body{margin:0;color-scheme:light;background:var(--paper);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px}
 button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-h2{margin:0;font:500 23px/1.2 var(--serif)}
+:focus-visible{outline:3px solid #c99a1e;outline-offset:3px}
+h2{margin:0;font:500 25px/1.2 var(--serif);letter-spacing:-.01em}
 .p,.c{scroll-margin-top:76px}
-.p{padding:20px 22px;background:#131c18;border:1px solid var(--line);border-radius:18px}
+.p{position:relative;padding:22px 24px;color:var(--ink);border-radius:18px}
 .sub{margin:4px 0 16px;color:var(--soft);font-size:15px}
 .more{display:inline-block;margin-top:8px;padding:10px 0;font-size:15px;font-weight:500}
 .up{color:var(--up)}.down{color:var(--down)}
@@ -39,16 +40,16 @@ h2{margin:0;font:500 23px/1.2 var(--serif)}
 </head>
 <body>
 <style>
-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:14px max(3vw,16px)}
-header .me{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600;margin-right:auto}
+header{background:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:14px max(3vw,16px)}
+header .me{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 21px var(--serif);margin-right:auto}
 header img{width:34px;height:34px;border-radius:50%}
-.tool{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:#141c18;cursor:pointer;transition:border-color .2s}
-.tool:hover,.tool[aria-pressed=true]{border-color:var(--gold)}
+.tool{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;transition:background .2s}
+.tool:hover{background:#ecece6}.tool[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
 #clock{font-weight:500;color:var(--soft)}
-#jump{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:6px max(3vw,16px);background:#0e1512;border-block:1px solid var(--line);scrollbar-width:none}
-#jump a{flex:none;padding:10px 14px;border-radius:22px;color:var(--soft);font-weight:500;text-decoration:none}
-#jump a:hover{color:var(--ink)}#jump a[aria-current]{background:#24302a;color:var(--ink)}
-#sample{margin:0;padding:14px max(3vw,16px);color:var(--soft);font-size:14px}
+#jump{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:6px max(3vw,16px);background:#fff;border-block:1px solid var(--line);scrollbar-width:none}
+#jump a{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;color:var(--soft);font-weight:500;text-decoration:none}
+#jump a:hover{color:var(--ink)}#jump a[aria-current]{background:#ecece6;color:var(--ink)}#jump i{width:11px;height:11px;border-radius:3px;background:var(--c)}
+#sample{margin:0;padding:12px max(3vw,16px);background:var(--deep);color:#dfe9e3;font-size:14px}#sample a{color:var(--gold)}
 </style>
 <header>
   <a class="me" href="/"><img src="/images/logo-bx.png" alt="">BX Terminal</a>
@@ -57,16 +58,16 @@ header img{width:34px;height:34px;border-radius:50%}
   <button class="tool" id="full" type="button">Full screen</button>
 </header>
 <nav id="jump" aria-label="Sections">
-  <a href="#ask-bx">Your day</a><a href="#accounts">Accounts</a><a href="#finish">Trades to finish</a><a href="#news-today">News</a><a href="#nasdaq">Nasdaq</a><a href="#best-hours">Best hours</a><a href="#results">Results</a>
+  <a href="#ask-bx"><i style="--c:#0f3d2c"></i>Your day</a><a href="#accounts"><i style="--c:#17694a"></i>Accounts</a><a href="#finish"><i style="--c:#f0ca4d"></i>Trades to finish</a><a href="#news-today"><i style="--c:#a9cfba"></i>News</a><a href="#nasdaq"><i style="--c:#a8362a"></i>Nasdaq</a><a href="#best-hours"><i style="--c:#8a6420"></i>Best hours</a><a href="#results"><i style="--c:#1d1c1a"></i>Results</a>
 </nav>
 <p id="sample" hidden>These trades and accounts are examples. <a href="/journal">Log a trade</a> or <a href="/tracker">add an account</a> and yours show here instead.</p>
 
 <style>
-main{display:grid;grid-template-columns:minmax(230px,1fr) minmax(420px,1.55fr) minmax(230px,1fr);grid-template-areas:"l c r";gap:20px 28px;padding:20px max(3vw,16px) 28px;max-width:1560px;margin:auto}
-.c{grid-area:c;text-align:center}.l{grid-area:l}.r{grid-area:r}
+main{background:radial-gradient(760px 640px at 50% 330px,#1d6a4d 0,#14503a 45%,var(--deep) 100%);display:grid;grid-template-columns:minmax(230px,1fr) minmax(420px,1.55fr) minmax(230px,1fr);grid-template-areas:"l c r";gap:20px 28px;padding:24px max(3vw,calc(50vw - 780px),16px) 36px}
+.c{--ink:#fbfaf5;--soft:#cfdfd6;color:var(--ink);grid-area:c;text-align:center}.l{grid-area:l}.r{grid-area:r}
 .side{display:flex;flex-direction:column;gap:20px}
-.p{transition:opacity .5s,border-color .5s}
-.asking .p{opacity:.35}.asking .p.on{opacity:1;border-color:var(--gold)}
+.p{transition:filter .5s,box-shadow .5s}
+.asking .p{filter:brightness(.62) saturate(.8)}.asking .p.on{filter:none;box-shadow:0 0 0 4px var(--gold)}
 #stage{position:relative;width:min(100%,58vh,620px);min-width:300px;aspect-ratio:1;margin:0 auto;perspective:900px;container-type:inline-size}
 #tilt{position:absolute;inset:0;transition:transform .35s ease-out}
 #dial{width:100%;height:100%;display:block}
@@ -74,27 +75,38 @@ main{display:grid;grid-template-columns:minmax(230px,1fr) minmax(420px,1.55fr) m
 #big{font-size:8.2cqw;font-weight:300;line-height:1.05;letter-spacing:-.02em}
 #what{color:var(--soft);font-size:max(13px,2.6cqw);line-height:1.3;max-width:9em;margin:4px auto 0}
 #say{display:grid;place-content:center;min-height:5.6em;margin:4px auto 10px;max-width:29em;font:400 clamp(19px,1.6vw,23px)/1.4 var(--serif)}
-#ask{display:flex;gap:8px;max-width:560px;margin:0 auto;padding:6px;border:1px solid #3a4640;border-radius:30px;background:#121a16}
-#ask:focus-within{border-color:var(--gold)}
+#ask{display:flex;gap:8px;max-width:560px;margin:0 auto;padding:6px;border-radius:14px;background:#fff;color:#1d1c1a}
+#ask:focus-within{box-shadow:0 0 0 3px var(--gold)}
 #ask input{flex:1;min-height:44px;padding:0 16px;border:0;background:none;outline:0;font-size:17px}
-#ask input::placeholder{color:var(--dim)}
-#ask button{min-height:44px;padding:0 22px;border:0;border-radius:22px;background:var(--gold);color:#17150d;font-weight:600;cursor:pointer}
+#ask input::placeholder{color:#6a645a}
+#ask button{min-height:44px;padding:0 22px;border:0;border-radius:10px;background:var(--gold);color:#1d1c1a;font-weight:600;cursor:pointer}
 #tips{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2px;margin-top:6px}
-#tips button{min-height:44px;padding:0 9px;font-size:15px;border:0;background:none;color:var(--soft);cursor:pointer;border-radius:22px}
+#tips button{min-height:44px;padding:0 9px;font-size:15px;border:0;background:none;color:var(--soft);cursor:pointer;border-radius:10px}
 #tips button:hover{color:var(--gold)}
-.ev{display:grid;grid-template-columns:1fr auto;gap:0 14px;padding:11px 0;border-top:1px solid var(--line)}
-.ev b{font-weight:500}.ev small{font-size:14px;color:var(--dim)}.ev span{text-align:right;color:var(--soft)}
-.ev.hi b{color:var(--gold)}
-#mk strong{display:block;font-size:38px;font-weight:300;line-height:1.1;letter-spacing:-.02em}
-#mk p{margin:8px 0 0;color:var(--soft);font-size:15px}
-.ac{padding:12px 0;border-top:1px solid var(--line)}
-.ac div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.ac b{font-size:21px;font-weight:500}.ac small{font-size:14px;color:var(--dim)}
-.ac i{display:block;height:3px;margin:9px 0 6px;background:var(--line)}.ac i u{display:block;height:3px;background:var(--up);transition:width .7s,background .4s}
-.ac.warn b{color:var(--down)}.ac.warn i u{background:var(--down)}
-.todo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:10px 0;border-top:1px solid var(--line)}
-.todo select{min-height:44px;max-width:100%;padding:0 10px;border:1px solid #3a4640;border-radius:10px;background:#141c18}
-.none{margin:0;color:var(--soft)}
+/* News: tear-off calendar pages on pale green */
+#news-today{background:#d9e9df;--soft:#41564b}
+.ev{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:center;padding:8px 0}
+.ev i{display:block;overflow:hidden;border-radius:8px;background:#fbfaf5;color:#1d1c1a;text-align:center;font:500 23px/34px var(--serif)}
+.ev i u{display:block;background:#0f3d2c;color:#fff;font:600 13px/20px "IBM Plex Sans",sans-serif;text-decoration:none}
+.ev.hi i u{background:#a8362a;color:#fff}.ev b{display:block;font-weight:500;line-height:1.3}.ev small{font-size:14px;color:var(--soft)}
+/* Nasdaq: the whole tile takes the colour of the day */
+#nasdaq{overflow:hidden;background:#17694a;--ink:#fff;--soft:#f3eeea;--link:#fff}#nasdaq.fell{background:#a8362a}
+#nasdaq>*{position:relative}#nasdaq::before{content:"";position:absolute;right:-24px;top:-10px;width:190px;height:230px;background:rgba(255,255,255,.1);clip-path:polygon(50% 0,100% 45%,70% 45%,70% 100%,30% 100%,30% 45%,0 45%)}#nasdaq.fell::before{transform:rotate(180deg)}
+#mk strong{display:block;font:500 50px/1 var(--serif);letter-spacing:-.02em}#mk span{display:block;margin-top:6px;font-weight:600;font-size:18px}
+#mk p{margin:10px 0 0;font-size:15px}
+/* Accounts: fuel tanks that drain */
+#accounts{background:#fbfaf5}
+#acc{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:18px 12px}
+.ac{display:flex;flex-direction:column;text-align:center;line-height:1.25}
+.ac i{position:relative;order:-1;height:128px;width:56px;margin:0 auto 10px;overflow:hidden;border:2px solid #1d1c1a;border-radius:12px;background:repeating-linear-gradient(#ecece6 0 30px,#cfcfc6 30px 31px)}
+.ac i u{position:absolute;inset:auto 0 0;background:#17694a;transition:height .7s,background .4s}
+.ac b{font:500 22px/1.2 var(--serif)}.ac span{font-size:14px;font-weight:500}.ac small{margin-top:4px;font-size:13px;color:var(--soft)}
+.ac.warn b{color:var(--down)}.ac.warn i u{background:#a8362a}
+/* Trades to finish: paper tickets on gold, because this one needs you */
+#finish{background:var(--gold);--soft:#4a4020}#finish.done{background:#e4ece6}
+.todo{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:10px;padding:12px 20px;background:radial-gradient(circle at 0 50%,transparent 8px,#fffdf6 8.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 8px,#fffdf6 8.5px) right/51% 100% no-repeat}
+.todo select{min-height:44px;max-width:100%;padding:0 10px;border:1px solid #8f8a7e;border-radius:8px;background:#fff}
+.none{margin:0;color:var(--soft);grid-column:1/-1}
 @media(max-width:1080px){main{grid-template-columns:1fr 1fr;grid-template-areas:"c c" "l r";gap:20px}#stage{width:min(100%,460px)}}
 @media(max-width:600px){main{grid-template-columns:1fr;grid-template-areas:"c" "r" "l"}#say{min-height:8.4em}#full{display:none}}
 </style>
@@ -118,12 +130,15 @@ main{display:grid;grid-template-columns:minmax(230px,1fr) minmax(420px,1.55fr) m
 </main>
 
 <style>
-#edge>div{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1560px;margin:auto;padding:0 max(3vw,16px) 40px}
-#edge h3{margin:0 0 24px;font:500 19px/1.3 "IBM Plex Sans",sans-serif;color:var(--gold)}
-#hours{display:flex;gap:6px;height:210px}
-.h{flex:1;display:flex;flex-direction:column;text-align:center;font-size:13px;color:var(--soft)}
-.h div{flex:1;position:relative}.h i{position:absolute;left:12%;right:12%;background:var(--up)}.h i.n{background:var(--down)}
-.h em{position:absolute;left:-6px;right:-6px;font-style:normal;color:var(--ink)}
+#edge{padding-top:24px}
+#edge>div{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;max-width:1560px;margin:auto;padding:0 max(3vw,16px) 40px}
+#edge h3{margin:0 0 24px;font:500 clamp(24px,2.6vw,34px)/1.15 var(--serif)}
+/* Best hours: heat tiles */
+#best-hours{background:#f3e7c8;--soft:#594a24}
+#hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));grid-auto-rows:1fr;gap:8px;min-height:190px}
+.h{display:grid;align-content:center;padding:12px 2px;border-radius:10px;text-align:center;font-size:14px;line-height:1.35}.h b{display:block;font:500 20px/1.35 var(--serif)}.h.top{box-shadow:0 0 0 3px #1d1c1a}
+/* Results: a pencil line on chart paper */
+#results{border:1px solid var(--line);background:linear-gradient(#e3ebe5 1px,transparent 1px) 0 0/100% 24px,linear-gradient(90deg,#e3ebe5 1px,transparent 1px) 0 0/24px 100%,#fff}
 #curve{display:block;width:100%;height:184px}
 footer{padding:0 max(3vw,16px) 32px;color:var(--soft);font-size:14px}
 .foot{margin:14px 0 0;color:var(--soft);font-size:15px}
@@ -184,7 +199,7 @@ function accounts() {
 
 /* ---------- sessions and news ---------- */
 const NYX = '2026-12-25 2027-01-01 2027-01-18 2027-02-15 2027-03-26 2027-05-31 2027-06-18 2027-07-05 2027-09-06 2027-11-25 2027-12-24', LDX = '2026-12-25 2026-12-28 2027-01-01 2027-03-26 2027-03-29 2027-05-03 2027-05-31 2027-08-30 2027-12-27 2027-12-28';
-const SESS = [{ n: 'Asia', tz: 'Asia/Tokyo', o: [9, 0], c: [18, 0], col: '#9aa7c7', x: '' }, { n: 'London', tz: 'Europe/London', o: [8, 0], c: [16, 30], col: '#5cc795', x: LDX }, { n: 'New York', tz: 'America/New_York', o: [9, 30], c: [16, 0], col: '#e8c25a', x: NYX }];
+const SESS = [{ n: 'Asia', tz: 'Asia/Tokyo', o: [9, 0], c: [18, 0], col: '#fbfaf5', x: '' }, { n: 'London', tz: 'Europe/London', o: [8, 0], c: [16, 30], col: '#7fdcae', x: LDX }, { n: 'New York', tz: 'America/New_York', o: [9, 30], c: [16, 0], col: '#f0ca4d', x: NYX }];
 function parts(ms, tz) { const o = {}; for (const p of new Intl.DateTimeFormat('en-GB', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(ms)) o[p.type] = p.value; return o }
 function zoned(key, h, m, tz) { const [y, mo, d] = key.split('-').map(Number), want = Date.UTC(y, mo - 1, d, h, m); let g = want; for (let i = 0; i < 3; i++) { const q = parts(g, tz); g += want - Date.UTC(+q.year, q.month - 1, +q.day, +q.hour, +q.minute) } return g }
 let wins = [], winDay = '';
@@ -211,13 +226,15 @@ function day(ms) { const a = iso(new Date(ms)), t = new Date(), k = iso(t); t.se
 /* ---------- panels ---------- */
 function paint(lose = 0) {
   $('sample').hidden = !D.demo;
-  $('news').innerHTML = ahead().slice(0, 4).map(e => `<div class="ev ${e.hi ? 'hi' : ''}"><b>${e.n}</b><span>${hm(e.ms)}</span><small>${e.hi ? 'High impact' : 'Medium impact'}</small><small style="text-align:right">${day(e.ms)}</small></div>`).join('') || '<p class="none">The news calendar didn\'t load. Refresh to try again.</p>';
-  $('mk').innerHTML = recap ? `<strong>${(+recap.close).toLocaleString('en-US')}</strong><span class="${recap.chg_pts < 0 ? 'down' : 'up'}">${recap.chg_pts < 0 ? '−' : '+'}${Math.abs(recap.chg_pts)} points (${recap.chg_pct < 0 ? '−' : '+'}${Math.abs(recap.chg_pct)}%)</span><p>${esc(recap.day)}. Range ${esc(recap.range)} points.</p>` : '<p class="none">No recap yet.</p>';
+  $('news').innerHTML = ahead().slice(0, 4).map(e => `<div class="ev ${e.hi ? 'hi' : ''}"><i><u>${new Date(e.ms).toLocaleDateString('en-GB', { month: 'short' })}</u>${new Date(e.ms).getDate()}</i><div><b>${e.n}</b><small>${day(e.ms).split(',')[0].replace(/ \d.*/, '')} at ${hm(e.ms)}, ${e.hi ? 'high' : 'medium'} impact</small></div></div>`).join('') || '<p class="none">The news calendar didn\'t load. Refresh to try again.</p>';
+  $('nasdaq').classList.toggle('fell', recap?.chg_pts < 0);
+  $('mk').innerHTML = recap ? `<strong>${(+recap.close).toLocaleString('en-US')}</strong><span>${recap.chg_pts < 0 ? '−' : '+'}${Math.abs(recap.chg_pts)} points (${recap.chg_pct < 0 ? '−' : '+'}${Math.abs(recap.chg_pct)}%)</span><p>${esc(recap.day)}. It moved across ${esc(recap.range)} points.</p>` : '<p class="none">No recap yet.</p>';
   $('acc').innerHTML = accounts().map(x => {
     const room = x.room - lose * x.risk, f = Math.max(0, Math.min(1, room / x.a.maxLoss)), dead = room <= 0;
-    return `<div class="ac ${dead || f <= .25 ? 'warn' : ''}"><div><span>${esc(x.name)}</span><b>${dead ? 'Fails' : usd(room) + ' left'}</b></div><i><u style="width:${f * 100}%"></u></i><small>${lose ? 'after ' + many(lose, 'loss').replace('losss', 'losses') + ' of ' + usd(x.risk) : x.goal > 0 ? usd(x.goal) + ' still to make' : 'Target reached'}</small></div>`;
+    return `<div class="ac ${dead || f <= .25 ? 'warn' : ''}"><b>${dead ? 'Fails' : usd(room)}</b><span>${esc(x.name)}</span><i><u style="height:${f * 100}%"></u></i><small>${lose ? 'after ' + many(lose, 'loss').replace('losss', 'losses') + ' of ' + usd(x.risk) : x.goal > 0 ? usd(x.goal) + ' still to make' : 'Target reached'}</small></div>`;
   }).join('') || '<p class="none">No open accounts. <a href="/tracker">Add one in the tracker</a>.</p>';
   const u = undone(), names = [...new Set([...D.strats.map(s => s.name), ...D.trades.map(t => t.setup).filter(Boolean)])];
+  $('finish').classList.toggle('done', !u.length);
   $('todo').innerHTML = u.map(t => `<div class="todo"><span>${esc(t.time || t.date)} ${esc(t.inst)} <b class="${t.r < 0 ? 'down' : 'up'}">${R(+t.r)}</b></span>${names.length ? `<select data-id="${esc(t.id)}" aria-label="Strategy for this trade"><option value="">Pick strategy</option>${names.map(n => `<option>${esc(n)}</option>`).join('')}</select>` : ''}</div>`).join('') || '<p class="none">All done. Every trade has a strategy.</p>';
 }
 $('todo').addEventListener('change', e => {
@@ -232,12 +249,12 @@ function best() { const g = byHour().filter(x => x.n >= 5).sort((a, b) => b.avg 
 function charts() {
   const g = byHour(), b = best(), max = Math.max(.1, ...g.map(x => Math.abs(x.avg))), l = taken();
   $('eh').textContent = b ? b.top.avg > 0 ? `${hh(b.top.h)} is your strongest hour` : 'No hour is making money yet' : 'Not enough trades with a time yet';
-  $('hours').innerHTML = g.map(x => { const p = Math.abs(x.avg) / max * 38, n = x.avg < 0; return `<div class="h"><div><i class="${n ? 'n' : ''}" style="${n ? 'top' : 'bottom'}:50%;height:${p}%"></i><em style="${n ? 'top' : 'bottom'}:calc(50% + ${p}% + 3px)">${R(x.avg)}</em></div>${hh(x.h)}<br>${x.n}</div>` }).join('');
-  $('en').textContent = g.length ? 'The number under each hour is how many trades it has. Small numbers are only a clue.' : 'Add entry times in your journal and this fills in.';
+  $('hours').innerHTML = g.map(x => { const p = Math.round(Math.abs(x.avg) / max * 85 + 15), n = x.avg < 0; return `<div class="h ${b && b.top.h === x.h && b.top.avg > 0 ? 'top' : ''}" style="background:${Math.abs(x.avg) < .005 ? '#fff' : `color-mix(in srgb,${n ? '#a8362a' : '#17694a'} ${p}%,#fff)`};color:${p > 58 ? '#fff' : '#1d1c1a'}">${hh(x.h)}<b>${R(x.avg)}</b>${many(x.n, 'trade')}</div>` }).join('');
+  $('en').textContent = g.length ? 'Darker means a bigger average. Hours with only a few trades are just a clue.' : 'Add entry times in your journal and this fills in.';
   let s = 0; const c = [0, ...l.map(t => s += t.r)], lo = Math.min(...c), hi = Math.max(...c, lo + 1), X = i => i / Math.max(1, c.length - 1) * 600, Y = v => 8 + (hi - v) / (hi - lo) * 168, pts = c.map((v, i) => X(i).toFixed(1) + ' ' + Y(v).toFixed(1));
   $('ch').textContent = l.length ? `${R(s)} over ${many(l.length, 'trade')}` : 'Your curve starts with your first trade';
   $('curve').setAttribute('viewBox', '0 0 600 184');
-  $('curve').innerHTML = l.length ? `<path d="M0 ${Y(0)}H600" stroke="#3a4640" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/><path d="M${pts.join('L')}L600 ${Y(0)}L0 ${Y(0)}Z" fill="#e8c25a" opacity=".1"/><path d="M${pts.join('L')}" fill="none" stroke="#e8c25a" stroke-width="2" vector-effect="non-scaling-stroke"/>` : '';
+  $('curve').innerHTML = l.length ? `<path d="M0 ${Y(0)}H600" stroke="#8f8a7e" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/><path d="M${pts.join('L')}L600 ${Y(0)}L0 ${Y(0)}Z" fill="#17694a" opacity=".12"/><path d="M${pts.join('L')}" fill="none" stroke="#0f3d2c" stroke-width="3" vector-effect="non-scaling-stroke"/>` : '';
   let pk = 0, dd = 0; for (const v of c) { pk = Math.max(pk, v); dd = Math.max(dd, pk - v) }
   $('cn').textContent = l.length ? `Win rate ${Math.round(l.filter(t => t.r > 0).length / l.length * 100)}%. Biggest drop ${dd.toFixed(1)}R. Includes ${[...new Set(l.map(t => t.mode || 'live'))].join(', ')} trades.` : '';
 }
@@ -291,24 +308,24 @@ function draw(t) {
   g.clearRect(0, 0, W, W); g.lineCap = 'butt';
   const A = ang(now);
   // light that trails behind the hand
-  if (g.createConicGradient) { const s = g.createConicGradient(A - 1.1, c, c); s.addColorStop(0, 'rgba(232,194,90,0)'); s.addColorStop(1.1 / TAU, 'rgba(232,194,90,.2)'); s.addColorStop(1.1 / TAU + .001, 'rgba(232,194,90,0)'); g.fillStyle = s; g.globalAlpha = ease; g.beginPath(); g.arc(c, c, 252 * k, 0, TAU); g.arc(c, c, 142 * k, 0, TAU, true); g.fill() }
+  if (g.createConicGradient) { const s = g.createConicGradient(A - 1.1, c, c); s.addColorStop(0, 'rgba(240,202,77,0)'); s.addColorStop(1.1 / TAU, 'rgba(240,202,77,.2)'); s.addColorStop(1.1 / TAU + .001, 'rgba(240,202,77,0)'); g.fillStyle = s; g.globalAlpha = ease; g.beginPath(); g.arc(c, c, 252 * k, 0, TAU); g.arc(c, c, 142 * k, 0, TAU, true); g.fill() }
   // minute ticks
-  for (let i = 0; i < 288 * ease; i++) { const a = i / 288 * TAU + PI / 2, h = i % 12 === 0, x = Math.cos(a), y = Math.sin(a); g.globalAlpha = h ? .9 : .32; g.strokeStyle = h ? '#f1ecdf' : '#b9b8ac'; g.lineWidth = h ? 1.5 : 1; g.beginPath(); g.moveTo(c + x * (h ? 254 : 260) * k, c + y * (h ? 254 : 260) * k); g.lineTo(c + x * 267 * k, c + y * 267 * k); g.stroke() }
-  g.fillStyle = '#b9b8ac'; g.globalAlpha = ease; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `500 ${Math.max(12, 14 * k)}px "IBM Plex Sans",sans-serif`;
+  for (let i = 0; i < 288 * ease; i++) { const a = i / 288 * TAU + PI / 2, h = i % 12 === 0, x = Math.cos(a), y = Math.sin(a); g.globalAlpha = h ? .9 : .32; g.strokeStyle = h ? '#f1ecdf' : '#e3ece6'; g.lineWidth = h ? 1.5 : 1; g.beginPath(); g.moveTo(c + x * (h ? 254 : 260) * k, c + y * (h ? 254 : 260) * k); g.lineTo(c + x * 267 * k, c + y * 267 * k); g.stroke() }
+  g.fillStyle = '#e3ece6'; g.globalAlpha = ease; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `500 ${Math.max(12, 14 * k)}px "IBM Plex Sans",sans-serif`;
   for (let h = 0; h < 24; h += 3) { const a = h / 24 * TAU + PI / 2; g.fillText(String(h).padStart(2, '0'), c + Math.cos(a) * 284 * k, c + Math.sin(a) * 284 * k) }
   // sessions
-  SESS.forEach((s, i) => { const r = 236 - i * 28; ring(r, 0, TAU, '#28312d', 1);
-    for (const w of wins) if (w.s === s && w.b > mid && w.a < mid + 864e5) { const a = ang(Math.max(w.a, mid)), b = ang(Math.min(w.b, mid + 864e5)), on = now >= w.a && now < w.b; ring(r, a, a + (b - a) * ease, s.col, (on ? 9 : 5) * k, on ? 1 : .42);
-      if (b - a > .7) { const m = (a + b) / 2, x = c + Math.cos(m) * r * k, y = c + Math.sin(m) * r * k; g.globalAlpha = ease; g.font = `600 ${Math.max(12, 14 * k)}px "IBM Plex Sans",sans-serif`; const tw = g.measureText(s.n).width + 14; g.fillStyle = '#121a16'; g.fillRect(x - tw / 2, y - 11, tw, 22); g.fillStyle = s.col; g.fillText(s.n, x, y + 1) } } });
+  SESS.forEach((s, i) => { const r = 236 - i * 28; ring(r, 0, TAU, '#3f7a62', 1);
+    for (const w of wins) if (w.s === s && w.b > mid && w.a < mid + 864e5) { const a = ang(Math.max(w.a, mid)), b = ang(Math.min(w.b, mid + 864e5)), on = now >= w.a && now < w.b; ring(r, a, a + (b - a) * ease, s.col, (on ? 9 : 5) * k, on ? 1 : .6);
+      if (b - a > .7) { const m = (a + b) / 2, x = c + Math.cos(m) * r * k, y = c + Math.sin(m) * r * k; g.globalAlpha = ease; g.font = `600 ${Math.max(12, 14 * k)}px "IBM Plex Sans",sans-serif`; const tw = g.measureText(s.n).width + 14; g.fillStyle = '#14503a'; g.fillRect(x - tw / 2, y - 11, tw, 22); g.fillStyle = s.col; g.fillText(s.n, x, y + 1) } } });
   // today's news
-  for (const e of events) if (e.ms >= mid && e.ms < mid + 864e5) { const a = ang(e.ms), x = c + Math.cos(a) * 260 * k, y = c + Math.sin(a) * 260 * k, z = (e.hi ? 8 : 6) * k; g.globalAlpha = e.ms < now ? .4 : 1; g.fillStyle = e.hi ? '#f0776a' : '#f1ecdf'; g.beginPath(); g.moveTo(x, y - z); g.lineTo(x + z, y); g.lineTo(x, y + z); g.lineTo(x - z, y); g.fill() }
+  for (const e of events) if (e.ms >= mid && e.ms < mid + 864e5) { const a = ang(e.ms), x = c + Math.cos(a) * 260 * k, y = c + Math.sin(a) * 260 * k, z = (e.hi ? 8 : 6) * k; g.globalAlpha = e.ms < now ? .4 : 1; g.fillStyle = e.hi ? '#ff9d8e' : '#f1ecdf'; g.beginPath(); g.moveTo(x, y - z); g.lineTo(x + z, y); g.lineTo(x, y + z); g.lineTo(x - z, y); g.fill() }
   // the hand
-  g.globalAlpha = ease; g.strokeStyle = '#e8c25a'; g.lineWidth = 2; g.beginPath(); g.moveTo(c + Math.cos(A) * 142 * k, c + Math.sin(A) * 142 * k); g.lineTo(c + Math.cos(A) * 270 * k, c + Math.sin(A) * 270 * k); g.stroke();
+  g.globalAlpha = ease; g.strokeStyle = '#f0ca4d'; g.lineWidth = 2; g.beginPath(); g.moveTo(c + Math.cos(A) * 142 * k, c + Math.sin(A) * 142 * k); g.lineTo(c + Math.cos(A) * 270 * k, c + Math.sin(A) * 270 * k); g.stroke();
   // the core: glows and moves when BX talks
-  { const l = g.createRadialGradient(c, c, 0, c, c, 142 * k); l.addColorStop(0, `rgba(232,194,90,${.05 + energy * .13})`); l.addColorStop(.75, `rgba(232,194,90,${.03 + energy * .1})`); l.addColorStop(1, 'rgba(232,194,90,0)'); g.globalAlpha = ease; g.fillStyle = l; g.beginPath(); g.arc(c, c, 142 * k, 0, TAU); g.fill() }
+  { const l = g.createRadialGradient(c, c, 0, c, c, 142 * k); l.addColorStop(0, `rgba(240,202,77,${.05 + energy * .13})`); l.addColorStop(.75, `rgba(240,202,77,${.03 + energy * .1})`); l.addColorStop(1, 'rgba(240,202,77,0)'); g.globalAlpha = ease; g.fillStyle = l; g.beginPath(); g.arc(c, c, 142 * k, 0, TAU); g.fill() }
   energy += ((talking ? .95 : .26) - energy) * .08; const q = still.matches ? 0 : t / 1e3;
-  for (let i = 0; i < 120; i++) { const a = i / 120 * TAU + q * .05, v = Math.abs(Math.sin(i * .37 + q * 2.1) * Math.sin(i * .11 - q * 1.3) + .35 * Math.sin(i * .9 + q * 5)) * energy, r1 = 128, r2 = r1 + 2 + v * 26; g.globalAlpha = (.35 + v * .65) * ease; g.strokeStyle = '#e8c25a'; g.lineWidth = 1.6 * k; g.beginPath(); g.moveTo(c + Math.cos(a) * r1 * k, c + Math.sin(a) * r1 * k); g.lineTo(c + Math.cos(a) * r2 * k, c + Math.sin(a) * r2 * k); g.stroke() }
-  ring(120, q * .22, q * .22 + 1.5 * ease, '#f1ecdf', 1.5, .7); ring(120, q * .22 + PI, q * .22 + PI + .7 * ease, '#f1ecdf', 1.5, .7); ring(113, -q * .14, -q * .14 + 2.4 * ease, '#e8c25a', 1, .5);
+  for (let i = 0; i < 120; i++) { const a = i / 120 * TAU + q * .05, v = Math.abs(Math.sin(i * .37 + q * 2.1) * Math.sin(i * .11 - q * 1.3) + .35 * Math.sin(i * .9 + q * 5)) * energy, r1 = 128, r2 = r1 + 2 + v * 26; g.globalAlpha = (.35 + v * .65) * ease; g.strokeStyle = '#f0ca4d'; g.lineWidth = 1.6 * k; g.beginPath(); g.moveTo(c + Math.cos(a) * r1 * k, c + Math.sin(a) * r1 * k); g.lineTo(c + Math.cos(a) * r2 * k, c + Math.sin(a) * r2 * k); g.stroke() }
+  ring(120, q * .22, q * .22 + 1.5 * ease, '#f1ecdf', 1.5, .7); ring(120, q * .22 + PI, q * .22 + PI + .7 * ease, '#f1ecdf', 1.5, .7); ring(113, -q * .14, -q * .14 + 2.4 * ease, '#f0ca4d', 1, .5);
   g.globalAlpha = 1;
 }
 let last = 0; function loop(t) { if (!document.hidden && t - last > 30) { last = t; draw(t) } if (!still.matches) requestAnimationFrame(loop) }
@@ -326,7 +343,7 @@ windows(); paint(); charts(); tick(); setInterval(tick, 1000);
 // light up the section you're looking at
 const links = [...document.querySelectorAll('#jump a')], seen = new Map(), io = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target.id, e.intersectionRatio)); mark() }, { threshold: [0, .25, .5, .75, 1] });
 let chosen = ''; function mark() { const top = scrollY < 40 && !chosen ? 'ask-bx' : chosen || [...seen].sort((a, b) => b[1] - a[1])[0]?.[0]; links.forEach(a => a.hash === '#' + top ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')) }
-links.forEach(a => { io.observe(document.querySelector(a.hash)); a.onclick = e => { e.preventDefault(); const el = document.querySelector(a.hash); chosen = el.id; mark(); setTimeout(() => chosen = '', 1300); el.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' }); el.animate?.([{ borderColor: '#e8c25a' }, { borderColor: '#e8c25a', offset: .6 }, {}], 1800) } });
+links.forEach(a => { io.observe(document.querySelector(a.hash)); a.onclick = e => { e.preventDefault(); const el = document.querySelector(a.hash); chosen = el.id; mark(); setTimeout(() => chosen = '', 1300); el.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' }); el.id !== 'ask-bx' && el.animate?.([{ boxShadow: '0 0 0 4px #c99a1e' }, { boxShadow: '0 0 0 4px #c99a1e', offset: .6 }, {}], 1800) } });
 addEventListener('scroll', mark, { passive: true });
 const ro = new ResizeObserver(fit); ro.observe(cv); document.fonts?.ready.then(fit); requestAnimationFrame(loop);
 // Trades logged in another tab show up here too
