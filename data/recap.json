@@ -1,19 +1,21 @@
 {
-  "updated": "2026-12-30T21:25:20Z",
-  "date": "2026-12-30",
-  "day": "Wed 30 Dec",
-  "close": 27799,
-  "chg_pts": -222,
-  "chg_pct": -0.8,
-  "range": 519,
-  "move": "-120 pts in 30 mins from 3:30pm UK",
-  "move_note": "an hour after the open",
+  "updated": "2026-12-31T21:25:23Z",
+  "date": "2026-12-31",
+  "day": "Thu 31 Dec",
+  "close": 27490,
+  "chg_pts": -309,
+  "chg_pct": -1.1,
+  "range": 521,
+  "move": "-134 pts in 30 mins from 3pm UK",
+  "move_note": "half an hour after the open",
   "why": [
-    "An early rise faded as doubts about the AI boom weighed on tech stocks.",
-    "Stocks stayed down after Fed minutes showed most officials see more rate rises in 2027."
+    "Stocks fell as oil jumped on a report that Trump is considering strikes on Iran.",
+    "AI chip stocks dragged again, and the US 10-year bond yield rose to 5.20%."
   ],
-  "source": "Reuters",
-  "news": [],
-  "next_label": "Tomorrow",
+  "source": "AP",
+  "news": [
+    "1:30pm UK: Jobless claims 188K vs 190K expected"
+  ],
+  "next_label": "Monday",
   "next": []
 }
