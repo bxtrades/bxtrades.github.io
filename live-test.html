@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>BX Live: play against BX (test)</title>
+<meta name="theme-color" content="#1d5a43">
+<link rel="icon" href="/images/bx-icon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/live.css?v=1">
+</head>
+<body>
+<!-- TEST VERSION of BX Live, not linked from anywhere. The phone page: viewers vote here. See live.js. -->
+<main class="lv-play">
+  <header class="p-top"><a href="/"><img class="lv-logo" src="/images/icon-192.png" alt="BXTrades home"></a><b>BX Live</b><span class="me"><strong id="nm"></strong><br><span id="pts"></span></span></header>
+  <div class="p-score" id="sc" hidden><span>BX<b id="nB">0</b></span><span>Chat<b id="nC">0</b></span></div>
+  <div class="p-say" aria-live="polite"><h1 id="say"></h1><p id="sub"></p></div>
+  <div class="bar" id="bar" hidden><i></i></div>
+  <div class="p-chart"><canvas id="cv" role="img" aria-label="Hidden chart from the past, with a line above and below the price"></canvas><div class="s-wait" id="wait"></div></div>
+  <div class="p-btn" id="btn"><button class="b" data-v="b" type="button">Buy<small>Top line first</small></button><button class="s" data-v="s" type="button">Sell<small>Bottom line first</small></button><button class="n" data-v="n" type="button">No trade</button></div>
+  <p class="p-foot">Just for fun and learning. No real money. <a href="https://discord.gg/6UCdDEGptX">Join the Discord</a></p>
+</main>
+<script src="/clash-config.js"></script>
+<script src="/vendor/supabase-2.120.0.js"></script>
+<script src="/engine/chart.js?v=12"></script>
+<script src="/live.js?v=1"></script>
+<script>
+(function () {
+  "use strict";
+  var L = BXLive, $ = function (id) { return document.getElementById(id); }, KEY = "bxt-live-me-v1", WORD = L.WORD, rnd = function (n) { return Math.floor(Math.random() * n); };
+  var me; try { me = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!me || !me.u) me = { u: (Math.random().toString(36) + "00000000").slice(2, 12), a: rnd(L.names[0]), b: rnd(L.names[1]), c: rnd(L.names[2]), s: 0, sid: 0, votes: {} };
+  var code = (new URLSearchParams(location.search).get("r") || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4);
+  var net = null, live = false, X = null, ends = 0, at = 0, timer = null, chart = BXChart.create($("cv")), key = "", late = 0, sending = false, bad = false;
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) {} }
+  function el(tag, text) { var e = document.createElement(tag); if (text != null) e.textContent = text; return e; }
+  function vote() { return X ? me.votes[X.id] : null; }
+
+  function onMsg(m) {
+    if (!m || !m.ph) return;
+    if (m.sid !== me.sid) { me.sid = m.sid; me.s = 0; me.votes = {}; me.done = 0; save(); }                     // a new stream: everyone starts at 0
+    var was = X; X = m; late = 0;
+    var k = m.sid + "-" + m.id;
+    if (m.g && key !== k) { key = k; at = m.g.shown; bad = false; L.paint(chart, m.g, at, true); }
+    if (m.ph === "vote") ends = Date.now() + m.left;
+    if (m.ph === "play" && !(was && was.ph === "play" && was.id === m.id)) { at = Math.max(at, m.at); clearTimeout(timer); run(); }
+    if (m.ph === "done") {
+      clearTimeout(timer); at = m.g.rows.length; L.paint(chart, m.g, at);
+      if (me.done !== m.id && vote()) { me.done = m.id; me.s += L.points(vote(), m.side); save(); }
+    }
+    draw(); if (m.ph === "vote") tick();
+  }
+  function run() { if (!X || X.ph !== "play" || at >= X.g.rows.length) return; at++; L.paint(chart, X.g, at); timer = setTimeout(run, X.ms || 280); }
+  function tick() {
+    clearTimeout(timer); if (!X || X.ph !== "vote") return; var left = ends - Date.now();
+    $("bar").firstElementChild.style.transform = "scaleX(" + Math.max(0, Math.min(1, left / (X.secs * 1000))) + ")"; draw();
+    if (left < -5000 && Date.now() - late > 5000) { late = Date.now(); hi(); }                             // we missed the next message: ask again
+    timer = setTimeout(tick, 200);
+  }
+  function hi() { if (net) net.send({ hi: 1 }); }
+  function send(v) {
+    if (!X || X.ph !== "vote" || Date.now() > ends || sending) return;
+    var id = X.id; sending = true; bad = false; me.votes[id] = v; draw();
+    net.send({ r: id, sid: X.sid, u: me.u, v: v, a: me.a, b: me.b, c: me.c }).then(function (ok) { sending = false; if (!ok) { delete me.votes[id]; bad = true; } save(); draw(); });
+  }
+  function draw() {
+    var v = vote(), ph = X ? X.ph : "", s = Math.max(0, Math.ceil((ends - Date.now()) / 1000)), open = ph === "vote" && s > 0, say, sub = "";
+    $("nm").textContent = L.name(me.a, me.b, me.c); $("pts").textContent = "Your score: " + L.show(me.s);
+    $("sc").hidden = !X; if (X) { $("nB").textContent = String(X.bx).replace("-", "−"); $("nC").textContent = String(X.chat).replace("-", "−"); }
+    if (ph === "vote") { say = v ? "You picked " + WORD[v] : "Which line gets hit first?"; sub = bad ? "Your vote didn't send. Tap again." : open ? s + " seconds left" + (v ? ". You can still change it." : "") : "Voting has closed"; }
+    else if (ph === "lock") { say = "BX says " + WORD[X.pb]; sub = "Chat says " + (X.pc ? WORD[X.pc] : X.t.b + X.t.s + X.t.n ? "it's a split" : "nothing yet") + (v ? ". You said " + WORD[v] + "." : "."); }
+    else if (ph === "play") { say = "Here we go…"; sub = v ? "You picked " + WORD[v] : "Watch this one, then vote on the next"; }
+    else if (ph === "done") { var p = L.points(v, X.side); say = !v ? (X.side === "b" ? "Buyers win" : "Sellers win") : v === "n" ? "You sat this one out" : p > 0 ? "You got it! +1" : "Not this time. −1"; sub = X.market + ", " + X.day; }
+    else { say = "Can you beat BX?"; sub = "Right is +1, wrong is −1, no trade is 0."; }
+    if ($("say").textContent !== say) $("say").textContent = say; if ($("sub").textContent !== sub) $("sub").textContent = sub;
+    $("bar").hidden = ph !== "vote"; $("btn").hidden = !code;
+    $("btn").querySelectorAll("button").forEach(function (b) { b.disabled = !open; b.classList.toggle("on", !!v && ph !== "" && ph !== "idle" && b.dataset.v === v); b.setAttribute("aria-pressed", b.dataset.v === v); });
+    var w = $("wait"), show = !X || ph === "idle"; w.hidden = !show;
+    var want = !code ? "code" : !live ? "conn" : !X ? "noone" : "soon"; if (show && w.dataset.k !== want) {
+      w.dataset.k = want;
+      if (want === "code") {
+        var f = el("form"), i = el("input"), b = el("button", "Join"); f.className = "p-code"; i.maxLength = 4; i.setAttribute("aria-label", "Four letter code"); i.placeholder = "ABCD"; i.autocomplete = "off"; f.append(i, b);
+        f.onsubmit = function (e) { e.preventDefault(); if (/^[a-z]{4}$/i.test(i.value.trim())) location.search = "?r=" + i.value.trim().toUpperCase(); }; w.replaceChildren(el("h2", "Enter the code on BX's screen"), f);
+      } else w.replaceChildren(el("h2", { conn: "Connecting…", noone: "Waiting for BX", soon: "You're in" }[want]), el("p", { conn: "This takes a second.", noone: "The stream screen isn't open yet, or the code is wrong.", soon: "The first chart starts soon. Keep this page open." }[want]));
+    }
+  }
+  $("btn").querySelectorAll("button").forEach(function (b) { b.onclick = function () { send(b.dataset.v); }; });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) hi(); });
+  if (code) { net = L.open(code, false, onMsg, function (ok) { var was = live; live = ok; draw(); if (ok && !was) hi(); }); setInterval(function () { if (!X && live && !document.hidden) hi(); }, 8000); }
+  save(); draw();
+})();
+</script>
+</body>
+</html>

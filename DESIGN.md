@@ -676,3 +676,9 @@ Bull Run. Short title with a gold pen stroke, one line, the address. No fake but
 - **/consistency-rule-calculator** is built by `_build/consistency.py`.
 - **Workspace (31 Dec 2026):** /replay is now laid out like a trading platform: `replay.css` owns everything inside `.sim` (the page no longer uses `.wrap`/`.panel`, so the shared tool styles stay out). Market search (`#mk`), indicators (`engine/indicators.js`, tested), session shading, volume, full screen, and lines you can drag (`onLine` in `engine/chart.js`). Don't put a `<footer>` or an `<h1>` inside `.sim` or its dialogs: site-extras.js attaches things to the first one it finds.
 - More markets go in `ONLINE` in `replay-data.js` plus a profile in `engine/instruments.js`. FXCM's free candle files are personal use only, so they aren't used.
+
+## BX Live (test version, 31 Dec 2026)
+- `/live-test-host` is the stream screen, `/live-test?r=CODE` is what viewers open. Both are noindex and not linked, in the sitemap or in site search. Shared code and the message format are explained at the top of `live.js`; styles are in `live.css` (always light and green, no dark mode, so the stream looks the same every time).
+- Nothing is stored in the database: it uses Supabase Realtime broadcasts. The free plan allows 200 phones at once and 100 messages a second.
+- Phones send numbers for names, never text, so nobody can put words on the stream. The rest of the chart is sent only after voting closes.
+- Before a public launch: only Boris should be able to host (today anyone with the code could send fake game messages to phones), drop the code from the address, add a line to the privacy page, then link it.

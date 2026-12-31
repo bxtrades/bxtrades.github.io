@@ -6,6 +6,7 @@
  *
  *   var chart = BXChart.create(canvas, { onTool: function (name) {} });
  *   chart.setFormat({ decimals: 2, tick: 0.25, pointSize: 1, pointName: "point" });
+ *   setFormat({ timeOnly: true }) hides dates (BX Live keeps the day secret until the end).
  *   chart.setData(candles, mode, seconds);  // [{t,o,h,l,c}], call again as candles are revealed
  *   chart.setMarkers([{ t, price, side: "buy" | "sell" }]);
  *   chart.setLines([{ price, label, kind: "entry" | "stop" | "target" }]);
@@ -234,7 +235,7 @@
       // time labels
       var every = Math.max(1, Math.ceil(84 / st.barW)), times = [], lastDay = null;
       for (k = Math.max(0, Math.ceil(iOf(0) / every) * every); k < n && xOf(k) <= plotW; k += every) {
-        var dt = new Date(st.candles[k].t * 1000), day = fmtDay.format(dt), isNewDay = day !== lastDay;
+        var dt = new Date(st.candles[k].t * 1000), day = fmtDay.format(dt), isNewDay = !st.fmt.timeOnly && day !== lastDay;
         times.push({ x: xOf(k), text: isNewDay ? day + " " + fmtTime.format(dt) : fmtTime.format(dt), bold: isNewDay });
         lastDay = day;
         g.strokeStyle = rule; g.globalAlpha = 0.35; g.beginPath(); g.moveTo(Math.round(xOf(k)) + 0.5, 0); g.lineTo(Math.round(xOf(k)) + 0.5, plotH); g.stroke(); g.globalAlpha = 1;
@@ -350,7 +351,7 @@
         axisTag(snap(pOf(hv.y)), muted, paper);
         var hi = Math.round(iOf(hv.x));
         if (hi >= 0 && hi < n) {
-          var label = fmtFull.format(new Date(st.candles[hi].t * 1000));
+          var label = (st.fmt.timeOnly ? fmtTime : fmtFull).format(new Date(st.candles[hi].t * 1000));
           g.font = "600 12px " + mono;
           var tw = g.measureText(label).width + 12;
           pill(clamp(xOf(hi) - tw / 2, 2, plotW - tw - 2), plotH + TX / 2, label, muted, paper);

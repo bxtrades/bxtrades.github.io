@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>BX Live stream screen (test)</title>
+<meta name="theme-color" content="#1d5a43">
+<link rel="icon" href="/images/bx-icon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/live.css?v=1">
+</head>
+<body class="lv-host tall">
+<!-- TEST VERSION of BX Live, not linked from anywhere. This is what goes on stream; viewers use /live-test. Rules and messages are explained in live.js. -->
+<div class="stage-wrap"><main class="stage" id="stage">
+  <header class="s-top"><img class="lv-logo" src="/images/icon-192.png" alt=""><b>BX Live</b><span class="rd" id="rd"></span><span class="s-join" id="join"></span></header>
+  <section class="s-ask" aria-live="polite"><h1 id="ask"></h1><div class="bar" id="bar"><i></i></div><p id="sub"></p></section>
+  <section class="s-score"><div id="cB"><span>BX</span><b id="nB">0</b></div><i>vs</i><div id="cC"><span>Chat</span><b id="nC">0</b></div></section>
+  <section class="s-chart"><canvas id="cv" role="img" aria-label="Hidden chart from the past, with a line above and below the price"></canvas><div class="s-wait" id="wait"></div></section>
+  <section class="s-picks"><div class="pk">BX <b id="pB"></b></div><div class="pk">Chat <b id="pC"></b></div><div class="votes" id="votes"></div></section>
+  <section class="s-side"><h2>Top players</h2><ol id="top"></ol></section>
+  <span class="fake" id="fake" hidden>Test votes, not real people</span>
+</main></div>
+<div class="ctl" aria-label="Your controls">
+  <button class="go" id="go" type="button"></button><span class="sp"></span>
+  <span>Your pick:</span><button data-p="b" type="button">Buy<kbd>B</kbd></button><button data-p="s" type="button">Sell<kbd>S</kbd></button><button data-p="n" type="button">No trade<kbd>N</kbd></button><span class="sp"></span>
+  <span>Draw:</span><button data-t="cursor" type="button">Move</button><button data-t="line" type="button">Line</button><button data-t="hline" type="button">Level</button><button data-t="zone" type="button">Box</button><button id="clear" type="button">Clear</button><span class="sp"></span>
+  <label>Markets <select id="mkt"><option value="all">Mix of everything</option><option value="NQ">Nasdaq</option><option value="BTCUSD,ETHUSD,SOLUSD,XRPUSD">Crypto</option><option value="XAUUSD">Gold</option><option value="EURUSD">EUR/USD</option></select></label>
+  <label>Voting time <select id="secs"><option value="20">20s</option><option value="30" selected>30s</option><option value="45">45s</option><option value="60">60s</option></select></label>
+  <label>Shape <select id="shape"><option value="tall">Tall (phone)</option><option value="wide">Wide</option></select></label>
+  <button id="snd" type="button" aria-pressed="false">Sound</button><button id="bots" type="button" aria-pressed="false">Test votes</button><button id="qr" type="button">Show QR code</button><button id="reset" type="button">Reset scores</button><button id="hide" type="button">Hide controls<kbd>H</kbd></button>
+  <span class="net" id="net">Connecting…</span>
+</div>
+<script src="/clash-config.js"></script>
+<script src="/vendor/supabase-2.120.0.js"></script>
+<script src="/engine/chart.js?v=12"></script>
+<script src="/vendor/qrcode-1.4.4.js"></script>
+<script src="/engine/instruments.js?v=12"></script>
+<script src="/engine/replay.js?v=11"></script>
+<script src="/replay-data.js?v=3"></script>
+<script src="/live.js?v=1"></script>
+<script>
+(function () {
+  "use strict";
+  var L = BXLive, $ = function (id) { return document.getElementById(id); }, KEY = "bxt-live-host-v1", ALL = "NQ NQ NQ BTCUSD ETHUSD SOLUSD XRPUSD XAUUSD XAUUSD EURUSD".split(" ");
+  function code4() { for (var a = "ABCDEFGHJKMNPQRSTUVWXYZ", s = "", i = 0; i < 4; i++) s += a[crypto.getRandomValues(new Uint32Array(1))[0] % a.length]; return s; }
+  var S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!S || !S.code) S = { code: code4(), sid: Date.now(), n: 0, bx: 0, chat: 0, people: {}, set: {} };
+  var ph = "idle", G = null, votes = {}, mine = "", t = { b: 0, s: 0, n: 0 }, chat = "", ends = 0, at = 0, timer = null, busy = false, qr = false, bots = null, live = false, hiT = null, err = "";
+  var chart = BXChart.create($("cv"), { onTool: tools }), url = location.origin + "/live-test?r=" + S.code, net;
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+
+  /* sound: short soft tones, made in the browser */
+  var ac = null;
+  function beep(f, d, w) { if (!S.set.snd) return; ac = ac || new AudioContext(); ac.resume(); var o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime + (w || 0); o.frequency.value = f; g.gain.setValueAtTime(.12, n); g.gain.exponentialRampToValueAtTime(.001, n + d); o.connect(g); g.connect(ac.destination); o.start(n); o.stop(n + d); }
+
+  function top() { return Object.keys(S.people).map(function (k) { return S.people[k]; }).filter(function (p) { return p.s > 0; }).sort(function (a, b) { return b.s - a.s || b.w - a.w; }).slice(0, 5); }
+  /* Everything a phone needs. The future candles and the answer only leave this page once voting is over. */
+  function state() {
+    var o = { sid: S.sid, id: S.n, ph: ph, bx: S.bx, chat: S.chat, top: top().map(function (p) { return [p.a, p.b, p.c, p.s]; }) };
+    if (G && ph !== "idle") {
+      var over = ph === "play" || ph === "done";
+      o.g = { rows: over ? G.rows : G.rows.slice(0, G.shown), shown: G.shown, up: G.up, dn: G.dn, dec: G.dec, tick: G.tick };
+      if (ph === "vote") o.left = Math.max(0, ends - Date.now()), o.secs = +S.set.secs || 30;
+      if (ph !== "vote") { o.t = t; o.pb = mine || "n"; o.pc = chat; }
+      if (over) { o.at = at; o.side = G.side; o.ms = MS; }
+      if (ph === "done") { o.market = G.market; o.day = G.day; }
+    }
+    return o;
+  }
+  function push() { clearTimeout(hiT); hiT = null; net.send(state()).then(function (ok) { if (!ok) $("net").textContent = "Couldn't reach the phones. Trying again on the next step."; }); }
+
+  var MS = 280;
+  function step() {
+    if (busy) return;
+    if (ph === "idle" || ph === "done") return fresh();
+    if (ph === "vote") return lock();
+    if (ph === "lock") return play();
+    if (ph === "play") { at = G.rows.length; finish(); }
+  }
+  function fresh() {
+    busy = true; qr = false; err = ""; draw();
+    var v = $("mkt").value;
+    L.make(v === "all" ? ALL : v.split(",")).then(function (g) {
+      G = g; votes = {}; mine = ""; chat = ""; t = { b: 0, s: 0, n: 0 }; S.n++; at = G.shown; ph = "vote"; ends = Date.now() + (+S.set.secs || 30) * 1000; busy = false; save();
+      L.paint(chart, G, at, true); chart.setTool("cursor"); tools("cursor"); draw(); push(); tick();
+    }, function (e) { busy = false; err = "The chart didn't load. Press the button to try again."; console.warn(e); draw(); });
+  }
+  var lastS = 0;
+  function tick() {
+    clearTimeout(timer); if (ph !== "vote") return;
+    var left = ends - Date.now(), s = Math.ceil(left / 1000);
+    $("bar").firstElementChild.style.transform = "scaleX(" + Math.max(0, left / ((+S.set.secs || 30) * 1000)) + ")";
+    if (s !== lastS) { lastS = s; draw(); if (s <= 5 && s > 0) beep(660, .09); }
+    if (left <= -1500) return lock();                       // a moment for votes already on their way
+    timer = setTimeout(tick, 100);
+  }
+  function lock() {
+    clearTimeout(timer); ph = "lock"; t = { b: 0, s: 0, n: 0 }; Object.keys(votes).forEach(function (u) { t[votes[u].v]++; }); chat = L.call(t); beep(520, .18); draw(); push();
+  }
+  function play() { ph = "play"; at = G.shown; draw(); push(); run(); }
+  function run() {
+    clearTimeout(timer); if (ph !== "play") return;
+    at++; L.paint(chart, G, at); if (at >= G.rows.length) return finish(); timer = setTimeout(run, MS);
+  }
+  function finish() {
+    clearTimeout(timer); ph = "done"; L.paint(chart, G, G.rows.length);
+    S.bx += L.points(mine, G.side); S.chat += L.points(chat, G.side);
+    Object.keys(votes).forEach(function (u) { var v = votes[u], p = S.people[u] || (S.people[u] = { s: 0, w: 0 }), x = L.points(v.v, G.side); p.a = v.a; p.b = v.b; p.c = v.c; p.s += x; if (x > 0) p.w++; });
+    save(); beep(G.side === "b" ? 784 : 392, .3); beep(G.side === "b" ? 1047 : 294, .45, .16); draw(); push();
+  }
+  function pick(v) { if (ph !== "vote") return; mine = v; draw(); }
+
+  function onMsg(m) {
+    if (m.hi) { if (!hiT) hiT = setTimeout(push, 900); return; }      // someone joined: send the state once for everybody who joined together
+    if (ph !== "vote" || m.r !== S.n || m.sid !== S.sid || !/^[bsn]$/.test(m.v) || !/^[a-z0-9]{6,20}$/.test(m.u)) return;
+    if (!votes[m.u] && Object.keys(votes).length >= 5000) return;
+    votes[m.u] = { v: m.v, a: m.a, b: m.b, c: m.c }; draw();
+  }
+  function fakeVotes() {
+    if (ph === "vote" && ends - Date.now() > 0) { var i = Math.floor(Math.random() * 40); onMsg({ r: S.n, sid: S.sid, u: "testbot" + i, v: "bbbssssn"[(i * 7 + S.n * 3 + Math.floor(Math.random() * 3)) % 8], a: i % 20, b: (i * 7) % 20, c: i }); }
+  }
+  function wipe() { S.bx = S.chat = S.n = 0; S.people = {}; S.sid = Date.now(); clearTimeout(timer); ph = "idle"; G = null; votes = {}; mine = ""; save(); draw(); push(); }
+
+  function tools(n) { document.querySelectorAll("[data-t]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.t === n); }); }
+  function draw() {
+    var n = Object.keys(votes).length, over = ph === "lock" || ph === "play" || ph === "done", s = Math.max(0, Math.ceil((ends - Date.now()) / 1000)), W = L.WORD, won = G && G.side === "b" ? "Buyers win!" : "Sellers win!";
+    $("rd").textContent = S.n ? "Round " + S.n : ""; $("join").textContent = location.host + "/live-test  ·  " + S.code;
+    $("nB").textContent = String(S.bx).replace("-", "−"); $("nC").textContent = String(S.chat).replace("-", "−");
+    $("cB").className = ph === "done" && L.points(mine, G.side) > 0 ? "won" : ""; $("cC").className = ph === "done" && L.points(chat, G.side) > 0 ? "won" : "";
+    $("ask").textContent = ph === "vote" ? "Which line gets hit first?" : ph === "lock" ? (chat && mine && chat !== mine ? "BX and chat disagree" : chat && chat === mine ? "BX and chat agree" : "Votes are in") : ph === "play" ? "Here we go…" : ph === "done" ? won : "Can you beat BX?";
+    $("sub").textContent = ph === "vote" ? (s ? s + " seconds left to vote" : "Last votes coming in…") : ph === "done" ? G.market + ", " + G.day : ph === "lock" ? "Let's see what the market did" : ph === "play" ? "First line touched decides it" : "Real charts from the past. Nothing here is real money.";
+    $("bar").hidden = ph !== "vote";
+    $("pB").textContent = over ? W[mine || "n"] : ph === "vote" ? (mine ? "Locked in" : "Thinking…") : "–";
+    $("pC").textContent = over ? (chat ? W[chat] : n ? "Split" : "No votes") : ph === "vote" ? n + (n === 1 ? " vote" : " votes") : "–";
+    $("votes").replaceChildren.apply($("votes"), ["b", "s", "n"].map(function (k) {
+      var d = el("div", null, "vt " + k), i = el("i"), p = over && n ? Math.round(t[k] / n * 100) : 0; i.style.transform = "scaleX(" + p / 100 + ")"; d.append(i, el("span", W[k]), el("b", over && n ? p + "%" : "")); return d; }));
+    var T = top(); $("top").replaceChildren.apply($("top"), T.length ? T.map(function (p, i) { var li = el("li"); li.append(el("i", i + 1), el("span", L.name(p.a, p.b, p.c)), el("b", L.show(p.s))); return li; }) : [el("li", "Get one right to appear here")]);
+    // waiting screen, also used for the QR code
+    var w = $("wait"); w.hidden = ph !== "idle" && !qr;
+    if (!w.hidden) {
+      var q = qrcode(0, "M"); q.addData(url); q.make(); var img = el("img", null, "qr"); img.src = q.createDataURL(8, 0); img.alt = "QR code to join on your phone";
+      w.replaceChildren(el("h2", "Play from your phone"), img, el("strong", location.host + "/live-test"), el("strong", "Code " + S.code), el("p", err || "You don't need an account. Pick Buy, Sell or No trade before the timer runs out."));
+    }
+    $("go").textContent = busy ? "Finding a chart…" : { idle: "Start round", vote: "Close voting now", lock: "Play the chart", play: "Skip to the end", done: "Next round" }[ph]; $("go").disabled = busy; if (!busy) $("go").append(el("kbd", "Space"));
+    document.querySelectorAll("[data-p]").forEach(function (b) { b.disabled = ph !== "vote"; });     // never lit up: the controls may be on camera
+    $("fake").hidden = !bots; $("bots").setAttribute("aria-pressed", !!bots); $("snd").setAttribute("aria-pressed", !!S.set.snd); $("qr").textContent = qr ? "Hide QR code" : "Show QR code"; $("qr").disabled = ph === "idle";
+    $("net").textContent = live ? "Connected to phones" : "Connecting…";
+  }
+
+  $("go").onclick = step; $("clear").onclick = function () { chart.clearDrawings(); };
+  document.querySelectorAll("[data-p]").forEach(function (b) { b.onclick = function () { pick(b.dataset.p); b.blur(); }; });
+  document.querySelectorAll("[data-t]").forEach(function (b) { b.onclick = function () { chart.setTool(b.dataset.t); tools(b.dataset.t); }; });
+  ["mkt", "secs", "shape"].forEach(function (k) { if (S.set[k]) $(k).value = S.set[k]; $(k).onchange = function () { S.set[k] = $(k).value; save(); shape(); $(k).blur(); }; });
+  function shape() { document.body.classList.toggle("wide", $("shape").value === "wide"); document.body.classList.toggle("tall", $("shape").value !== "wide"); if (G) setTimeout(chart.resetView, 0); }
+  $("snd").onclick = function () { S.set.snd = !S.set.snd; save(); beep(660, .1); draw(); };
+  $("bots").onclick = function () { if (bots) { clearInterval(bots); bots = null; wipe(); } else { bots = setInterval(fakeVotes, 350); draw(); } };
+  $("qr").onclick = function () { qr = !qr; draw(); };
+  $("reset").onclick = function () { wipe(); };
+  $("hide").onclick = hide; function hide() { document.body.classList.toggle("noctl"); setTimeout(chart.resetView, 0); }
+  addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || /SELECT|INPUT/.test(e.target.tagName)) return; var k = e.key.toLowerCase();
+    if (k === " ") { e.preventDefault(); step(); } else if (k === "b" || k === "s" || k === "n") pick(k); else if (k === "h") hide();
+  });
+  addEventListener("keyup", function (e) { if (e.key === " " && e.target.tagName === "BUTTON") e.preventDefault(); });      // Space is "next step", not "press the last button again"
+  net = L.open(S.code, true, onMsg, function (ok) { var was = live; live = ok; draw(); if (ok && !was) push(); });
+  save(); shape(); tools("cursor"); draw();
+})();
+</script>
+</body>
+</html>
