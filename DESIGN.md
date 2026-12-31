@@ -663,3 +663,6 @@ Bull Run. Short title with a gold pen stroke, one line, the address. No fake but
 - **Your week** leaves out backtests, because their dates are in the past. The advice picks the first rule that fits in `advice()`: too many trades, trades straight after a loss, a tagged mistake, a broken plan. The share picture shows R only, never money.
 - **Reminders** (`bxt-remind-v1`) only work while the page is open.
 - **MT5**: `mt5/BXTerminalSync.mq5` sends finished trades to `mt5_push` in Supabase (`_build/mt5.sql`, run once), and the page collects them every minute. It has no order code: keep it that way. The key is only stored as a hash. If the same trade comes from a file and from MT5, `fresh()` matches them by market, side, result and date.
+- **Sign in on /terminal**: the page loads `account.js` itself and has `.topbar .bar` for its button. `window.BXSynced` redraws the page when newer progress arrives, instead of reloading.
+- **Sections** (`bxt-view-v1`): `SEC` lists them, `SETS` holds the first-visit choices (learning, practising, prop, everything). A new section needs an entry in `SEC`, a `data-t` tab for phones and a link in `#jump`.
+- **Phones** (600px and under) show one tab at a time: Today, Market, Trades, Learn. Keep each tab short.

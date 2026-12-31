@@ -30,12 +30,12 @@
     "bxt-sim-v1", "bxt-converter-v1", "bxt-bt-v1",
     "bxt-cal",
     "bxt-candle-clash", "daily-direction-v1", "cc-nick", "cc-player-key",
-    "bxt-theme", "bxt-trader-type", "bxt-tests-v1", "bxt-review-v1", "bxt-plan-v1", "bxt-cert-name", "bxt-mastery-v1", "bxt-saved-v1", "bxt-market", "bxt-streak-v1", "bxt-realdays-v1", "bxt-days-v1"
+    "bxt-theme", "bxt-trader-type", "bxt-tests-v1", "bxt-review-v1", "bxt-plan-v1", "bxt-cert-name", "bxt-mastery-v1", "bxt-saved-v1", "bxt-market", "bxt-streak-v1", "bxt-realdays-v1", "bxt-days-v1", "bxt-view-v1"
   ];
   var LABELS = {
     "bxt-journal-v1": "Backtesting journal", "bxt-eval-tracker-v1": "Eval tracker", "bxt-eval-accounts-v1": "Prop firm accounts",
     "bxt-risk-calc-v2": "Risk calculator", "bxt-sim-v1": "Eval pass simulator", "bxt-bt-v1": "Strategy backtester",
-    "daily-direction-v1": "Candle Clash", "bxt-cal": "News calendar filters", "bxt-plan-v1": "Trading plan", "bxt-review-v1": "Review pile", "bxt-tests-v1": "Level tests", "bxt-mastery-v1": "Lesson mastery", "bxt-saved-v1": "Saved for later", "bxt-market": "Your market", "bxt-streak-v1": "Daily streak", "bxt-days-v1": "End of day notes"
+    "daily-direction-v1": "Candle Clash", "bxt-cal": "News calendar filters", "bxt-plan-v1": "Trading plan", "bxt-review-v1": "Review pile", "bxt-tests-v1": "Level tests", "bxt-mastery-v1": "Lesson mastery", "bxt-saved-v1": "Saved for later", "bxt-market": "Your market", "bxt-streak-v1": "Daily streak", "bxt-days-v1": "End of day notes", "bxt-view-v1": "Terminal layout"
   };
 
   // Sign-in providers, in the order they show. `id` is Supabase's name for it.
@@ -146,6 +146,7 @@
       var L = JSON.parse(local), S = JSON.parse(server);
       if ((k === "bxt-journal-v1" || k === "bxt-journal-tests-v1") && Array.isArray(L) && Array.isArray(S)) return JSON.stringify(byId(L, S));
       if (k === "bxt-streak-v1" && L && S && L.d && S.d) { var u = {}; [L.d, S.d].forEach(function (d) { Object.keys(d).forEach(function (x) { u[x] = 1; }); }); return JSON.stringify({ d: u }); }  // a day done on either device counts
+      if (k === "bxt-days-v1" && L && S && L.d && S.d) { var dd = Object.assign({}, S.d); Object.keys(L.d).forEach(function (x) { if (!dd[x] || (L.d[x].at || 0) >= (dd[x].at || 0)) dd[x] = L.d[x]; }); return JSON.stringify({ d: dd }); }  // the newer answers for each day win
       if (k === "bxt-eval-tracker-v1" && L && S && typeof L === "object" && typeof S === "object") {
         // A different account was open on each device: never mix their trades. Keep this one open, file the other in the list.
         if (L.acc && S.acc && L.acc !== S.acc) {
@@ -215,7 +216,8 @@
     }).then(function () {
       meta.uid = user.id; writeMeta(meta); lastSync = Date.now(); lastErr = ""; setStatus("");
       // Show what came down from the account: tools read their data when the page opens.
-      if (pulled.length) {
+      if (pulled.length && window.BXSynced) window.BXSynced(pulled); // this page can redraw itself
+      else if (pulled.length) {
         var g = 0; try { g = +sessionStorage.getItem("bxt-sync-reload") || 0; } catch (e) {}
         if (Date.now() - g > 15000) { try { sessionStorage.setItem("bxt-sync-reload", Date.now()); } catch (e) {} location.reload(); return; }
       }
@@ -468,7 +470,7 @@
       }, function () {});
     } else if (/^\/(journal|tracker|prop-calculator|simulator|clash|learn\/[a-z-]+)(\.html)?$/.test(location.pathname)) {
       setTimeout(nudge, 4000);
-    } else setTimeout(hint, 1500);
+    } else if (!/^\/terminal/.test(location.pathname)) setTimeout(hint, 1500);
   }
   window.BXAccount = { open: function () { openModal("signin"); }, sync: function () { return sync(false); }, keys: KEYS };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

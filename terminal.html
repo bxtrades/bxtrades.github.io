@@ -51,12 +51,13 @@ header img{width:34px;height:34px;border-radius:50%}
 #jump a:hover{color:var(--ink)}#jump a[aria-current]{background:#ecece6;color:var(--ink)}#jump i{width:11px;height:11px;border-radius:3px;background:var(--c)}
 #sample{margin:0;padding:12px max(3vw,16px);background:var(--deep);color:#dfe9e3;font-size:14px}#sample a{color:var(--gold)}
 </style>
-<header>
+<div class="topbar"><header class="bar">
   <a class="me" href="/"><img src="/images/logo-bx.png" alt="">BX Terminal</a>
   <span id="clock"></span>
+  <button class="tool" id="cust" type="button">Choose sections</button>
   <button class="tool" id="voice" type="button" aria-pressed="false">Voice off</button>
   <button class="tool" id="full" type="button">Full screen</button>
-</header>
+</header></div>
 <nav id="jump" aria-label="Sections">
   <a href="#ask-bx"><i style="--c:#0f3d2c"></i>Your day</a><a href="#accounts"><i style="--c:#17694a"></i>Accounts</a><a href="#finish"><i style="--c:#f0ca4d"></i>Trades to finish</a><a href="#news-today"><i style="--c:#a9cfba"></i>News</a><a href="#nasdaq"><i style="--c:#a8362a"></i>Nasdaq</a><a href="#learning"><i style="--c:#c7a23a"></i>Learning</a><a href="#plan-card"><i style="--c:#e3b3ac"></i>Your plan</a><a href="#wrap"><i style="--c:#a8362a"></i>End of day</a><a href="#weekly"><i style="--c:#8f8a7e"></i>Your week</a><a href="#best-hours"><i style="--c:#8a6420"></i>Best hours</a><a href="#results"><i style="--c:#1d1c1a"></i>Results</a>
 </nav>
@@ -109,23 +110,51 @@ main{background:radial-gradient(760px 640px at 50% 330px,#1d6a4d 0,#14503a 45%,v
 .none{margin:0;color:var(--soft);grid-column:1/-1}
 @media(max-width:1080px){main{grid-template-columns:1fr 1fr;grid-template-areas:"c c" "l r";gap:20px}#stage{width:min(100%,460px)}}
 @media(max-width:600px){main{grid-template-columns:1fr;grid-template-areas:"c" "r" "l"}#say{min-height:8.4em}#full{display:none}}
+
+/* the site's account button (account.js) looks for .topbar .bar */
+.topbar{--hi:#f0ca4d;--card:#fff;--muted:#5a554c;--red:#a8362a;--green:#17694a;position:relative;z-index:8;background:#fff}.bar{position:relative}.bar .ac-btn{height:44px;margin:0;border-radius:10px;font-size:16px}.bar .ac-btn.ac-in{width:44px;border-radius:50%}
+/* first visit: BX asks what you're here for */
+#hello{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:0 auto 16px}#hello[hidden]{display:none}#hello button{min-height:64px;padding:10px 16px;border:0;border-radius:14px;background:#fbfaf5;color:#1d1c1a;text-align:left;cursor:pointer}#hello button:hover{background:var(--gold)}#hello b{display:block;font:500 19px/1.2 var(--serif)}#hello span{font-size:14px;color:#5a554c}#hello button:hover span{color:#1d1c1a}
+#see{min-height:44px;margin:0 auto 10px;padding:0 20px;border:0;border-radius:10px;background:#1d6a4d;color:#fff;font-weight:600;cursor:pointer}#see:not([hidden]){display:block}
+#ask-bx.new{display:flex;flex-direction:column}#ask-bx.new :is(#h-ask,.sub,#ask,#tips){display:none}#ask-bx.new #say{order:-2;font-size:clamp(24px,3vw,34px);min-height:0;margin:0 auto 14px}#ask-bx.new #hello{order:-1;width:100%}#ask-bx.new #stage{align-self:center}#jump a[hidden],#tips button[hidden]{display:none}
+/* choose your sections */
+#vd{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding:24px;border:0;border-radius:18px;background:#fffef9;color:var(--ink);overflow:auto}#vd::backdrop{background:rgba(8,32,23,.72)}#vd p{margin:6px 0 16px;color:var(--soft)}
+#sets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}#sets button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}#sets button[aria-pressed=true]{border-color:var(--deep);background:var(--deep);color:#fff}
+#vl label{display:flex;align-items:center;gap:14px;min-height:54px;padding:6px 0;border-top:1px solid var(--line);cursor:pointer}#vl input{flex:none;width:22px;height:22px;accent-color:#17694a}#vl b{display:block;font-weight:500}#vl span span{font-size:14px;color:var(--soft)}
+main[data-cols=cr]{grid-template-columns:minmax(420px,1.55fr) minmax(230px,1fr);grid-template-areas:"c r"}main[data-cols=lc]{grid-template-columns:minmax(230px,1fr) minmax(420px,1.55fr);grid-template-areas:"l c"}main[data-cols=c]{grid-template-columns:1fr;grid-template-areas:"c"}
+#edge .wide{grid-column:1/-1}
+@media(max-width:1080px){main[data-cols]:not([data-cols=lcr]){grid-template-columns:1fr;grid-template-areas:"c" "r" "l"}main[data-cols=c]{grid-template-areas:"c"}main[data-cols=lc]{grid-template-areas:"c" "l"}main[data-cols=cr]{grid-template-areas:"c" "r"}}
+/* phones: one tab at a time, with the tabs under your thumb */
+#tabs,#cust2{display:none}
+@media(max-width:600px){
+#jump,#clock,#cust,#full{display:none}.bar{flex-wrap:nowrap;padding-block:10px;gap:8px}.bar .me{font-size:18px}.bar .tool{padding:0 12px;font-size:15px}
+body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+#tabs{position:fixed;inset:auto 0 0;z-index:9;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}#tabs button{flex:1;display:grid;justify-items:center;gap:3px;min-height:64px;padding:9px 4px 7px;border:0;background:none;color:#5a554c;font-size:13px;font-weight:500;cursor:pointer}#tabs button[hidden]{display:none}#tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#tabs button[aria-current]{color:var(--deep)}#tabs button[aria-current] svg{fill:var(--gold)}
+body[data-tab=today] [data-t]:not([data-t=today]),body[data-tab=market] [data-t]:not([data-t=market]),body[data-tab=trades] [data-t]:not([data-t=trades]),body[data-tab=learn] [data-t]:not([data-t=learn]){display:none}
+main,main[data-cols]{padding-block:18px;gap:16px}.side:not(:has([data-t]:not([hidden]))){display:none}body[data-tab=learn] main,body[data-tab=market] #edge,body[data-tab=market] #edge+footer{display:none}body[data-tab=market] main{min-height:calc(100dvh - 130px);align-content:start}
+body[data-tab=today] .l,body[data-tab=market] :is(.c,.r),body[data-tab=trades] :is(.c,.l){display:none}
+#stage{width:min(100%,360px);min-width:0}#say{min-height:0;padding:8px 0}#hello{grid-template-columns:1fr}#hello button{min-height:58px}#tips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}#tips button{flex:none}
+#edge{padding-top:16px}#edge>div{gap:16px;padding-bottom:24px}#toast{bottom:calc(78px + env(safe-area-inset-bottom))}#cust2{display:block;min-height:44px;margin:12px 0 0;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+}
 </style>
 <main id="main">
-  <section class="c" id="ask-bx" aria-labelledby="h-ask">
+  <section class="c" id="ask-bx" data-t="today" aria-labelledby="h-ask">
     <h2 id="h-ask">Your day at a glance</h2><p class="sub">The gold hand is now. Coloured arcs show when each market is open. Diamonds are news.</p>
     <div id="stage"><div id="tilt"><canvas id="dial" role="img" aria-label="24 hour dial showing when Asia, London and New York are open, and today's news"></canvas></div>
       <div id="core"><div id="big">--:--</div><div id="what"></div></div></div>
     <p id="say" aria-hidden="true"></p><p id="live" class="sr" aria-live="polite"></p>
+    <button type="button" id="see" hidden>Show me</button>
+    <div id="hello" hidden><button type="button" data-set="learn"><b>I'm learning</b><span>New to trading, or still on the basics</span></button><button type="button" data-set="practise"><b>I'm practising</b><span>Paper trading or backtesting</span></button><button type="button" data-set="prop"><b>I trade prop accounts</b><span>Evaluations or funded</span></button><button type="button" data-set="all"><b>Show me everything</b><span>I'll pick what to keep</span></button></div>
     <form id="ask"><label class="sr" for="q">Ask BX</label><input id="q" autocomplete="off" placeholder="Ask BX anything about your day"><button>Ask</button></form>
     <div id="tips" aria-label="Things you can ask"></div>
   </section>
   <div class="side l">
-    <section class="p" id="news-today" data-p="news"><h2>News</h2><p class="sub">The next US releases, in your time</p><div id="news"></div><div id="rem"><label><input type="checkbox" id="ron">Remind me 10 minutes before</label><label hidden><input type="checkbox" id="rall">Medium news too</label><p id="rn"></p></div><a class="more" href="/calendar">Open the news calendar</a></section>
-    <section class="p" id="nasdaq" data-p="market"><h2>Nasdaq</h2><p class="sub">Where the last session closed</p><div id="mk"></div><a class="more" href="/today">Read the full recap</a></section>
+    <section class="p" id="news-today" data-t="market" data-p="news"><h2>News</h2><p class="sub">The next US releases, in your time</p><div id="news"></div><div id="rem"><label><input type="checkbox" id="ron">Remind me 10 minutes before</label><label hidden><input type="checkbox" id="rall">Medium news too</label><p id="rn"></p></div><a class="more" href="/calendar">Open the news calendar</a></section>
+    <section class="p" id="nasdaq" data-t="market" data-p="market"><h2>Nasdaq</h2><p class="sub">Where the last session closed</p><div id="mk"></div><a class="more" href="/today">Read the full recap</a></section>
   </div>
   <div class="side r">
-    <section class="p" id="accounts" data-p="accounts"><h2>Your accounts</h2><p class="sub">How much each can lose before it fails</p><div id="acc"></div><button type="button" id="upd">Update my accounts</button><p id="mts" class="foot" style="font-size:14px" hidden></p><a class="more" href="/tracker">Open the eval tracker</a></section>
-    <section class="p" id="finish" data-p="todo"><h2>Trades to finish</h2><p class="sub">Pick the strategy you used</p><div id="todo"></div><a class="more" href="/journal">Open your journal</a></section>
+    <section class="p" id="accounts" data-t="today" data-p="accounts"><h2>Your accounts</h2><p class="sub">How much each can lose before it fails</p><div id="acc"></div><button type="button" id="upd">Update my accounts</button><p id="mts" class="foot" style="font-size:14px" hidden></p><a class="more" href="/tracker">Open the eval tracker</a></section>
+    <section class="p" id="finish" data-t="trades" data-p="todo"><h2>Trades to finish</h2><p class="sub">Pick the strategy you used</p><div id="todo"></div><a class="more" href="/journal">Open your journal</a></section>
   </div>
 </main>
 
@@ -180,14 +209,14 @@ footer{padding:0 max(3vw,16px) 32px;color:var(--soft);font-size:14px}
 @media(max-width:760px){#edge>div{grid-template-columns:1fr}}
 </style>
 <section id="edge"><div>
-  <section class="p" id="learning" data-p="learn"><h2>Carry on learning</h2><p class="sub">Your streak this week and your next free lesson</p><h3 id="lh"></h3><ul id="week"></ul><a id="go" href="/learn/"><span><small id="gs"></small><b id="gt"></b></span><span id="gb">Start</span></a><div id="far"><i></i></div><p class="foot" id="fn" style="margin-top:0"></p></section>
-  <section class="p" id="plan-card" data-p="plan"><h2>Your trading plan</h2><p class="sub">The rules you wrote for yourself</p><div id="pl"></div><a class="more" id="pe" href="/plan"></a></section>
-  <section class="p" id="wrap" data-p="wrap"><h2>End of day</h2><p class="sub">Three taps when you finish trading. It saves as you go.</p><div id="wq"></div><p id="stamp">Day closed</p></section>
-  <section class="p" id="weekly" data-p="week"><h2>Your week</h2><p class="sub">Your live and paper trades, summed up like a front page</p><div class="mast"><button type="button" id="wp" aria-label="Week before">‹</button><span id="wd"></span><button type="button" id="wx" aria-label="Week after">›</button></div><h3 id="wh"></h3><p id="wn"></p><div id="cols"></div><p id="fix"><b>One thing to work on</b><span></span></p><button type="button" id="ws">Make a picture to share</button></section>
-  <section class="p" id="best-hours" data-p="edge"><h2>Best hours</h2><p class="sub">Your average result by the hour you entered</p><h3 id="eh"></h3><div id="hours"></div><p class="foot" id="en"></p></section>
-  <section class="p" id="results" data-p="curve"><h2>Your results</h2><p class="sub">Every trade added up, in R (1R is what you risk on a trade)</p><h3 id="ch"></h3><svg id="curve" preserveAspectRatio="none" role="img" aria-label="Running total of your results in R"></svg><p class="foot" id="cn"></p></section>
+  <section class="p" id="learning" data-t="learn" data-p="learn"><h2>Carry on learning</h2><p class="sub">Your streak this week and your next free lesson</p><h3 id="lh"></h3><ul id="week"></ul><a id="go" href="/learn/"><span><small id="gs"></small><b id="gt"></b></span><span id="gb">Start</span></a><div id="far"><i></i></div><p class="foot" id="fn" style="margin-top:0"></p></section>
+  <section class="p" id="plan-card" data-t="learn" data-p="plan"><h2>Your trading plan</h2><p class="sub">The rules you wrote for yourself</p><div id="pl"></div><a class="more" id="pe" href="/plan"></a></section>
+  <section class="p" id="wrap" data-t="today" data-p="wrap"><h2>End of day</h2><p class="sub">Three taps when you finish trading. It saves as you go.</p><div id="wq"></div><p id="stamp">Day closed</p></section>
+  <section class="p" id="weekly" data-t="trades" data-p="week"><h2>Your week</h2><p class="sub">Your live and paper trades, summed up like a front page</p><div class="mast"><button type="button" id="wp" aria-label="Week before">‹</button><span id="wd"></span><button type="button" id="wx" aria-label="Week after">›</button></div><h3 id="wh"></h3><p id="wn"></p><div id="cols"></div><p id="fix"><b>One thing to work on</b><span></span></p><button type="button" id="ws">Make a picture to share</button></section>
+  <section class="p" id="best-hours" data-t="trades" data-p="edge"><h2>Best hours</h2><p class="sub">Your average result by the hour you entered</p><h3 id="eh"></h3><div id="hours"></div><p class="foot" id="en"></p></section>
+  <section class="p" id="results" data-t="trades" data-p="curve"><h2>Your results</h2><p class="sub">Every trade added up, in R (1R is what you risk on a trade)</p><h3 id="ch"></h3><svg id="curve" preserveAspectRatio="none" role="img" aria-label="Running total of your results in R"></svg><p class="foot" id="cn"></p></section>
 </div></section>
-<footer>For education only, not financial advice. Your trades and accounts stay in your browser unless you sign in on BXTrades. <a href="/">Back to BXTrades</a></footer>
+<footer><button type="button" id="cust2">Choose sections</button><br>For education only, not financial advice. Your trades and accounts stay in your browser unless you sign in on BXTrades. <a href="/">Back to BXTrades</a></footer>
 
 <style>
 #upd{width:100%;min-height:48px;margin-top:16px;border:0;border-radius:10px;background:var(--gold);color:#1d1c1a;font-weight:600;cursor:pointer}#upd:hover{background:#e6bd38}
@@ -206,10 +235,13 @@ footer{padding:0 max(3vw,16px) 32px;color:var(--soft);font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}.act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px}
 .main,.plain{min-height:48px;padding:0 20px;border:0;border-radius:10px;cursor:pointer}.main{background:var(--gold);color:#1d1c1a;font-weight:600}.main:disabled{background:#e4e2da;color:#6a645a;cursor:default}.plain{padding:0 6px;background:none;color:var(--deep);text-decoration:underline;text-underline-offset:3px}
 </style>
+<nav id="tabs" aria-label="Terminal sections"><button type="button" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today</button><button type="button" data-tab="market"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Market</button><button type="button" data-tab="trades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M5 15l5-5 4 3 5-7"/></svg>Trades</button><button type="button" data-tab="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-2-5-2-8-2v13c3 0 6 0 8 2 2-2 5-2 8-2V5c-3 0-6 0-8 2zM12 7v13"/></svg>Learn</button></nav>
+<dialog id="vd" aria-labelledby="vh"><h2 id="vh">Choose sections</h2><p>Show what you use and hide the rest. Nothing is deleted.</p><div id="sets" role="group" aria-label="Quick choices"></div><div id="vl"></div><div class="act" style="margin-top:16px"><button type="button" class="main" id="vc">Done</button></div></dialog>
 <dialog id="pic" aria-label="Your week as a picture"><img id="pim" alt="Your week as a newspaper front page"><p>Hold or right-click the picture to save it. It shows R, never money.</p><div class="act" style="justify-content:center"><a class="main" id="pdl" download="my-bx-week.png" style="display:inline-flex;align-items:center;text-decoration:none">Download</a><button type="button" class="plain" id="pcl">Close</button></div></dialog>
 <div id="toast" role="alert" hidden><span id="tt"></span><button type="button" id="tx" aria-label="Close reminder">OK</button></div>
 <dialog id="up" aria-labelledby="uh"><header><h2 id="uh">Update my accounts</h2><button type="button" id="ux" aria-label="Close">✕</button></header><div id="ub"></div></dialog>
 
+<script src="/account.js?v=16" defer></script>
 <script src="/firms.js?v=1"></script>
 <script src="/tracker-pro.js?v=5"></script>
 <script src="/import.js?v=2"></script>
@@ -279,7 +311,7 @@ function lesson() {
 function plan() {
   const p = read('bxt-plan-v1'); if (p && p.setup && p.markets?.length) return p;
   if (p && (p.setup || p.markets?.length)) return { half: true };
-  return D.demo ? { eg: true, markets: ['Index futures (NQ, ES)'], sessions: ['London open'], name: 'Break and retest', rules: ['The level held at least twice before', 'A candle closed past it, not just a wick', 'Price came back and touched it', 'The target is at least twice my risk'], risk: 1, maxTrades: 3, dailyLoss: 2 } : null;
+  return D.demo && view()?.set !== 'learn' ? { eg: true, markets: ['Index futures (NQ, ES)'], sessions: ['London open'], name: 'Break and retest', rules: ['The level held at least twice before', 'A candle closed past it, not just a wick', 'Price came back and touched it', 'The target is at least twice my risk'], risk: 1, maxTrades: 3, dailyLoss: 2 } : null;
 }
 function study() {
   const l = lesson(), p = plan(), mon = new Date(); mon.setDate(mon.getDate() - (mon.getDay() + 6) % 7);
@@ -323,7 +355,7 @@ function day(ms) { const a = iso(new Date(ms)), t = new Date(), k = iso(t); t.se
 
 /* ---------- panels ---------- */
 function paint(lose = 0) {
-  $('sample').hidden = !D.demo;
+  
   $('news').innerHTML = ahead().slice(0, 4).map(e => `<div class="ev ${e.hi ? 'hi' : ''}"><i><u>${new Date(e.ms).toLocaleDateString('en-GB', { month: 'short' })}</u>${new Date(e.ms).getDate()}</i><div><b>${e.n}</b><small>${day(e.ms).split(',')[0].replace(/ \d.*/, '')} at ${hm(e.ms)}, ${e.hi ? 'high' : 'medium'} impact</small></div></div>`).join('') || '<p class="none">The news calendar didn\'t load. Refresh to try again.</p>';
   $('nasdaq').classList.toggle('fell', recap?.chg_pts < 0);
   $('mk').innerHTML = recap ? `<strong>${(+recap.close).toLocaleString('en-US')}</strong><span>${recap.chg_pts < 0 ? '−' : '+'}${Math.abs(recap.chg_pts)} points (${recap.chg_pct < 0 ? '−' : '+'}${Math.abs(recap.chg_pct)}%)</span><p>${esc(recap.day)}. It moved across ${esc(recap.range)} points.</p>` : '<p class="none">No recap yet.</p>';
@@ -364,6 +396,7 @@ function sess() { const o = openNow().map(w => w.s.n), n = nextOpen(); return (o
 function accs() { const a = accounts(), t = a[0]; if (!t) return "You don't have any open accounts here yet."; const k = t.risk ? Math.ceil(t.room / t.risk) : 0; return t.left <= .25 ? `${t.name} needs care. It has ${usd(t.room)} left${k ? `, so ${k === 1 ? 'one normal loss' : k + ' normal losses'} would end it` : ''}.` : `All good. ${t.name} is the tightest, with ${usd(t.room)} left.` }
 const RULES = [
   [/\bupdate\b|connect|sync|import|upload|add .*account/, () => { upOpen(); return ["Choose your trade file and I'll fill in the right account.", 'accounts'] }],
+  [/choose|sections|customi|hide|layout/, () => { $('cust').click(); return ['Tick what you want to see.', ''] }],
   [/remind|alert/, () => { $('ron').checked || $('ron').click(); return ['Reminders are on. I\'ll tell you 10 minutes before big news, as long as this page is open.', 'news'] }],
   [/end of day|wrap|finished trading|done for (the|to)/, () => ['Three taps: your plan, how you felt, and what today taught you.', 'wrap']],
   [/^(?!.*news).*(my week|weekly|review|(this|last) week\b)/, q => { back7 = /last/.test(q) ? 1 : /this/.test(q) ? 0 : back7; week(); const s = sums(back7); return [`${headline(s)}. ${s.l.length || s.asked ? advice(s) : ''}`, 'week'] }],
@@ -380,12 +413,13 @@ const RULES = [
   [/news|next|cpi|fed|calendar|coming/, () => [news(), 'news']],
   [/brief|morning|hello|hi\b|hey|evening|today/, () => [brief(), '']]
 ];
-function brief() { const h = new Date().getHours(), n = undone().length, e = ahead()[0]; return `${h < 5 || h > 17 ? 'Good evening' : h < 12 ? 'Good morning' : 'Good afternoon'}. ${sess()} ${e ? `${e.n} is ${day(e.ms).toLowerCase()} at ${hm(e.ms)}. ` : ''}${accounts().length ? accs() : ''}${n ? ` ${many(n, 'trade')} to finish.` : ''}` }
+function brief() { const h = new Date().getHours(), n = undone().length, e = ahead()[0]; return `${h < 5 || h > 17 ? 'Good evening' : h < 12 ? 'Good morning' : 'Good afternoon'}. ${sess()} ${e ? `${e.n} is ${day(e.ms).toLowerCase()} at ${hm(e.ms)}. ` : ''}${accounts().length && !hidden('accounts') ? accs() : ''}${n && !hidden('finish') ? ` ${many(n, 'trade')} to finish.` : ''}${hidden('accounts') && !hidden('learning') && lesson().next ? `Your next lesson is ${lesson().next[1].replace(/[.?]$/, '')}.` : ''}` }
 function ask(q) { paint(); for (const [re, f] of RULES) if (re.test(q.toLowerCase())) { const [a, p] = f(q.toLowerCase()); say(a, p); return } say("I don't know that one. Try your accounts, news, results, best hour, or what happens if you lose three.") }
 
 /* ---------- speaking ---------- */
 let voice = false, energy = 0, talking = false, typer = 0, calm = 0;
 function say(text, panel) {
+  let el0 = panel && document.querySelector(`[data-p=${panel}]`); if (el0?.hidden) { if (D.demo && !['news-today', 'nasdaq', 'learning'].includes(el0.id)) text = 'This is an example. ' + text; panel = ''; el0 = null } const away = el0 && phone.matches && el0.dataset.t !== 'today'; $('see').hidden = !away; if (away) { $('see').onclick = () => { tab(el0.dataset.t); $('see').hidden = true; el0.scrollIntoView({ block: 'start' }) }; panel = '' }
   clearInterval(typer); clearTimeout(calm); $('live').textContent = text;
   $('main').parentElement.classList.toggle('asking', !!panel); document.querySelectorAll('.p').forEach(p => p.classList.toggle('on', p.dataset.p === panel));
   if (panel) { const el = document.querySelector(`[data-p=${panel}]`), b = el.getBoundingClientRect(); if (['edge', 'curve', 'learn', 'plan', 'wrap', 'week'].includes(panel) && b.top > innerHeight - 160) el.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' }); calm = setTimeout(() => document.body.classList.remove('asking'), 9000) }
@@ -519,7 +553,7 @@ function upAdd() {
   $('ub').innerHTML = `<h3>${many(c.n, 'trade')} added</h3><p>${esc(msg)}</p>${undone().length ? '<p>Next: pick a strategy for each new trade under Trades to finish.</p>' : ''}<div class="act"><button type="button" class="main" data-u="done">See my accounts</button><button type="button" class="plain" data-u="undo">Undo</button>${U.parts.length ? '<button type="button" class="plain" data-u="nextpart">Add the next account</button>' : ''}</div>`; U.msg = `${many(c.n, 'trade')} added. ${msg}`;
 }
 const back = l => l.forEach(([k, v]) => v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v));
-const renew = () => { D = load(); paint(); charts(); study(); wrapUp(); week() };
+const renew = () => { D = load(); paint(); charts(); study(); wrapUp(); week(); applyView() };
 const upOpen = () => { upStart(); if (mtNew.length) mtShow(); dlg.showModal() };
 $('upd').onclick = upOpen; $('ux').onclick = () => dlg.close();
 dlg.onclick = async e => {
@@ -601,7 +635,7 @@ async function picture() {
   g.fillStyle = '#0f3d2c'; g.fillRect(0, 1190, W, 160); text(D.demo ? 'bxtrades.com/terminal (example)' : 'bxtrades.com/terminal', 80, 1264, '500 42px ' + S, '#f0ca4d'); text('Free tools for traders. Not financial advice.', 80, 1310, '500 26px ' + P, '#dfe9e3');
   $('pim').src = c.toDataURL('image/png'); $('pdl').href = $('pim').src; $('pic').showModal();
 }
-$('ws').onclick = picture; $('pcl').onclick = () => $('pic').close(); $('pic').onclick = e => e.target === $('pic') && $('pic').close();
+$('ws').onclick = picture; $('pcl').onclick = () => $('pic').close(); $('pic').onclick = e => { if (e.target === $('pic')) $('pic').close() };
 
 /* ---------- news reminders, while this page is open ---------- */
 const KR = 'bxt-remind-v1'; let sound = null, title = document.title;
@@ -668,6 +702,33 @@ async function mtDo(d, b) {
   if (d === 'mtstop') { if (b.dataset.sure) { try { await rpc('mt5_stop', { p_key: mt().key }) } catch (e) { mtErr = "I couldn't reach the server, so nothing changed. Try again soon."; return mtShow() } localStorage.removeItem(KM); mtNew = []; paintMt(); upStart(); $('ub').insertAdjacentHTML('afterbegin', '<p role="status"><b>Disconnected.</b> The key and the copy on the server are deleted. Trades already in your accounts stay.</p>') } else { b.dataset.sure = 1; b.textContent = 'Yes, disconnect and delete the key' } }
 }
 
+/* ---------- which sections show ---------- */
+const KV = 'bxt-view-v1', SEC = [['accounts', 'Your accounts', 'Room left on each prop account'], ['finish', 'Trades to finish', 'Trades still missing a strategy'], ['news-today', 'News', 'What\'s coming up, and reminders'], ['nasdaq', 'Nasdaq', 'How the last session closed'], ['learning', 'Carry on learning', 'Your streak and next lesson'], ['plan-card', 'Your trading plan', 'The rules you wrote'], ['wrap', 'End of day', 'Three taps when you finish'], ['weekly', 'Your week', 'The front page of your trading'], ['best-hours', 'Best hours', 'When your trades do well'], ['results', 'Your results', 'Every trade added up']];
+const SETS = { learn: { n: 'Learning', hide: ['accounts', 'finish', 'wrap', 'weekly', 'best-hours', 'results'], say: "I've kept it simple: the market clock, the news, your next lesson and a plan to write. You can add more with Choose sections." }, practise: { n: 'Practising', hide: ['accounts'], say: "Good. Log your practice trades in the journal, and I'll show you what works. The numbers are examples until then." }, prop: { n: 'Prop account', hide: ['learning'], say: 'Your accounts come first, then. Press Update my accounts to swap these examples for yours.' }, all: { n: 'Everything', hide: [], say: "Here's the lot. Hide anything you don't need with Choose sections." } };
+const view = () => read(KV), hidden = id => !!view()?.hide?.includes(id), phone = matchMedia('(max-width:600px)');
+function setView(hide, set) { try { localStorage.setItem(KV, JSON.stringify({ hide, set, at: Date.now() })) } catch (e) {} applyView(); study() }
+function applyView() {
+  for (const [id] of SEC) { const h = hidden(id); $(id).hidden = h; document.querySelector(`#jump [href="#${id}"]`).hidden = h }
+  const on = s => !!document.querySelector(s + '>.p:not([hidden])'); $('main').dataset.cols = (on('.l') ? 'l' : '') + 'c' + (on('.r') ? 'r' : '');
+  const e = [...document.querySelectorAll('#edge .p')], v = e.filter(x => !x.hidden); e.forEach(x => x.classList.toggle('wide', v.length % 2 === 1 && x === v[v.length - 1]));
+  document.querySelectorAll('#tabs button').forEach(b => b.hidden = !document.querySelector(`[data-t=${b.dataset.tab}]:not([hidden])`));
+  if (document.querySelector(`#tabs [data-tab=${document.body.dataset.tab}]`)?.hidden) tab('today');
+  $('sample').hidden = !D.demo || ['accounts', 'finish', 'weekly', 'best-hours', 'results'].every(hidden); $('hello').hidden = !fresher(); $('ask-bx').classList.toggle('new', fresher());
+  document.querySelectorAll('#tips button').forEach(b => b.hidden = ({ 'My accounts': ['accounts'], 'What if I lose 3?': ['accounts'], 'My best hour': ['best-hours'], 'My week': ['weekly'] }[b.textContent] || []).some(hidden));
+}
+const fresher = () => !view() && D.demo;
+function tab(t, top = true) { document.body.dataset.tab = t; document.querySelectorAll('#tabs button').forEach(b => b.dataset.tab === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); if (top && phone.matches) scrollTo(0, 0) }
+$('tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) tab(b.dataset.tab) };
+$('hello').onclick = e => { const k = e.target.closest('[data-set]')?.dataset.set; if (!k) return; setView([...SETS[k].hide], k); say(SETS[k].say) };
+function viewSets() { const h = view()?.hide || []; $('sets').innerHTML = Object.entries(SETS).map(([k, s]) => `<button type="button" data-set="${k}" aria-pressed="${s.hide.length === h.length && s.hide.every(x => h.includes(x))}">${s.n}</button>`).join('') }
+function viewList() { const h = view()?.hide || []; viewSets(); $('vl').innerHTML = SEC.map(([id, n, d]) => `<label><input type="checkbox" id="v-${id}" value="${id}" ${h.includes(id) ? '' : 'checked'}><span><b>${n}</b><span>${d}</span></span></label>`).join('') }
+$('cust').onclick = $('cust2').onclick = () => { viewList(); $('vd').showModal() };
+$('sets').onclick = e => { const k = e.target.closest('[data-set]')?.dataset.set; if (k) { setView([...SETS[k].hide], k); viewList(); document.querySelector(`#sets [data-set=${k}]`).focus() } };
+$('vl').onchange = e => { const h = SEC.map(x => x[0]).filter(id => !$('v-' + id).checked); setView(h, view()?.set || 'all'); viewSets() };
+$('vc').onclick = () => $('vd').close(); $('vd').onclick = e => { if (e.target === $('vd')) $('vd').close() };
+// account.js calls this when newer progress arrives from another device, so the page doesn't have to reload
+window.BXSynced = () => { renew(); applyView(); paintRem() };
+
 /* ---------- clock and start ---------- */
 let mins = -1;
 function tick() {
@@ -676,7 +737,7 @@ function tick() {
   if (d.getMinutes() !== mins) { if (mins >= 0 && !document.body.classList.contains('asking')) paint(); mins = d.getMinutes(); if (still.matches) draw(0) }
 }
 const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
-windows(); paint(); charts(); study(); wrapUp(); week(); paintRem(); paintMt(); tick(); setInterval(tick, 1000); setInterval(due, 5000); setInterval(mtLook, 60000); setTimeout(mtLook, 3000);
+windows(); paint(); charts(); study(); wrapUp(); week(); paintRem(); paintMt(); tab('today', false); applyView(); tick(); setInterval(tick, 1000); setInterval(due, 5000); setInterval(mtLook, 60000); setTimeout(mtLook, 3000);
 // light up the section you're looking at
 const links = [...document.querySelectorAll('#jump a')], seen = new Map(), io = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target.id, e.intersectionRatio)); mark() }, { threshold: [0, .25, .5, .75, 1] });
 let chosen = ''; function mark() { const top = scrollY < 40 && !chosen ? 'ask-bx' : chosen || [...seen].sort((a, b) => b[1] - a[1])[0]?.[0]; links.forEach(a => a.hash === '#' + top ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')) }
@@ -684,8 +745,8 @@ links.forEach(a => { io.observe(document.querySelector(a.hash)); a.onclick = e =
 addEventListener('scroll', mark, { passive: true });
 const ro = new ResizeObserver(fit); ro.observe(cv); document.fonts?.ready.then(fit); requestAnimationFrame(loop);
 // Trades logged in another tab show up here too
-addEventListener('storage', e => { if (/^bxt-(journal|eval|course|streak|plan|last|days)/.test(e.key || '')) renew() });
-Promise.all([get('/data/us-calendar.json'), get('/data/recap.json'), get('/data/lessons.json?v=5')]).then(([c, r, l]) => { if (Array.isArray(l)) lessons = l; study(); if (c?.events) setEvents(c.events); recap = r; paint(); tick(); draw(performance.now()); say(brief()) });
+addEventListener('storage', e => { if (/^bxt-(journal|eval|course|streak|plan|last|days|view)/.test(e.key || '')) renew() });
+Promise.all([get('/data/us-calendar.json'), get('/data/recap.json'), get('/data/lessons.json?v=5')]).then(([c, r, l]) => { if (Array.isArray(l)) lessons = l; study(); if (c?.events) setEvents(c.events); recap = r; paint(); tick(); draw(performance.now()); fresher() ? say("Welcome, I'm BX. What are you here for?") : say(brief()) });
 }
 </script>
 </body>
