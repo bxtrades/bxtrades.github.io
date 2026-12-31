@@ -17,9 +17,10 @@
     DOGEUSD: { sym: "DOGEUSDT", base: "1m", from: Date.UTC(2022, 0, 3), name: "Dogecoin" },
     ADAUSD: { sym: "ADAUSDT", base: "1m", from: Date.UTC(2022, 0, 3), name: "Cardano" },
     LINKUSD: { sym: "LINKUSDT", base: "1m", from: Date.UTC(2022, 0, 3), name: "Chainlink" },
-    XAUUSD: { sym: "PAXGUSDT", base: "5m", from: Date.UTC(2023, 0, 2), name: "Gold", note: "PAXG, a token backed by gold", group: "Forex and gold" },
+    XAUUSD: { sym: "PAXGUSDT", base: "5m", from: Date.UTC(2025, 6, 1), name: "Gold", note: "PAXG, a token backed by gold", group: "Forex and gold" },
     EURUSD: { sym: "EURUSDT", base: "5m", from: Date.UTC(2023, 0, 2), name: "Euro / US dollar", note: "EUR against the USDT dollar token", group: "Forex and gold" }
   };
+  // Gold starts in July 2025: before mid-May 2025 PAXG only moved in whole dollars, and June had spikes real gold didn't.
   var API = "https://data-api.binance.vision/api/v3/klines";
   var fmt = {}; [["ny", "America/New_York"], ["ldn", "Europe/London"]].forEach(function (z) { fmt[z[0]] = new Intl.DateTimeFormat("en-GB", { timeZone: z[1], weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }); });
   function isOpen(k, t) { var x = fmt[k].format(new Date(t * 1000)); return x.slice(-5) === (k === "ny" ? "09:30" : "08:00") && !/^S/.test(x); }
@@ -71,13 +72,13 @@
   function pickOnline(id, want) {
     var o = ONLINE[id], sec = E.timeframeSeconds(o.base), k = want || (rnd(2) ? "ny" : "ldn"), last = Date.now() - 8 * 864e5, day, at = null;
     while (at == null) { day = o.from + rnd(Math.floor((last - o.from) / 864e5)) * 864e5; at = openOn(day, k); }
-    var first = at - LEAD * sec, jobs = [klines(o.sym, o.base, first, 1000), klines(o.sym, o.base, first + 1000 * sec, 200), klines(o.sym, "1h", first - 400 * 3600, 400)];
+    var lead = sec < 300 ? LEAD : 400, first = at - lead * sec, jobs = [klines(o.sym, o.base, first, 1000), klines(o.sym, o.base, first + 1000 * sec, sec < 300 ? 200 : 540), klines(o.sym, "1h", first - 400 * 3600, 400)];
     if (sec < 300) jobs.push(klines(o.sym, "5m", first - 400 * 300, 400));
     return Promise.all(jobs).then(function (r) {
       var c = r[0].concat(r[1]); if (c.length < 200) throw new Error("the price feed had no candles for that day");
       var before = function (x) { return wrap(x.filter(function (y) { return y.t < first; })); }, files = {};
       files[o.base] = wrap(c); files["1h"] = before(r[2]); if (r[3]) files["5m"] = before(r[3]);
-      return { files: files, candles: c, start: LEAD };
+      return { files: files, candles: c, start: lead };
     });
   }
 
