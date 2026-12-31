@@ -52,15 +52,15 @@
     }
     return null;
   }
-  function find(c, from, tick) {
+  function find(c, from, tick, r2) {
     for (var i = Math.max(SHOWN, from); i < Math.min(c.length - MIN, from + 90); i += 3) {
       var a = 0, k, gap = false;
       for (k = i - 20; k < i; k++) a += range(c, k) / 20;
       var d = Math.round(a * WIDE / tick) * tick, p = c[i - 1].c;
       if (!(d > tick * 3)) continue;
-      var o = outcome(c, i, p + d, p - d); if (!o) continue;
+      var up = r2(p + d), dn = r2(p - d), o = outcome(c, i, up, dn); if (!o) continue;
       for (k = i - SHOWN + 1; k < i + o.n; k++) if (c[k].t - c[k - 1].t > 7200) gap = true;      // no weekends in the middle
-      if (!gap) return { i: i, up: p + d, dn: p - d, side: o.side, n: o.n };
+      if (!gap) return { i: i, up: up, dn: dn, side: o.side, n: o.n };
     }
     return null;
   }
@@ -74,14 +74,16 @@
     var D = root.BXReplayData, Inst = root.BXEngine.instruments, id = ids[Math.floor(Math.random() * ids.length)];
     tries = tries == null ? 8 : tries;
     return D.pick(id).then(function (p) {
-      var c = series(p), t0 = p.candles[p.start].t, from = c.findIndex(function (x) { return x.t >= t0; }), I = Inst.get(id), r = find(c, from, I.tickSize);
+      var I = Inst.get(id), dec = Inst.decimals(I.tickSize), r2 = function (v) { return +v.toFixed(dec); };
+      // round first, so the answer is worked out from exactly the numbers on screen
+      var c = series(p).map(function (x) { return { t: x.t, o: r2(x.o), h: r2(x.h), l: r2(x.l), c: r2(x.c), v: x.v }; }), t0 = p.candles[p.start].t, from = c.findIndex(function (x) { return x.t >= t0; }), r = find(c, from, I.tickSize, r2);
       if (!r) { if (tries > 0) return make(ids, tries - 1); throw new Error("I couldn't find a good chart. Try again."); }
-      var dec = Inst.decimals(I.tickSize), cut = c.slice(r.i - SHOWN, r.i + r.n), at = c[r.i - 1].t;
+      var cut = c.slice(r.i - SHOWN, r.i + r.n), at = c[r.i - 1].t;
       // keep the time of day but swap the date, so nobody can look the day up
       var add = ((+ldn.format(new Date(at * 1000)) - new Date(at * 1000).getUTCHours() + 24) % 24) * 3600, base = Math.floor((cut[0].t + add) / 86400) * 86400 - Date.UTC(2001, 0, 8) / 1000;
-      var rows = cut.map(function (x) { return [x.t + add - base].concat([x.o, x.h, x.l, x.c].map(function (v) { return +v.toFixed(dec); }), Math.round((x.v || 0) * 100) / 100); });
+      var rows = cut.map(function (x) { return [x.t + add - base].concat([x.o, x.h, x.l, x.c], Math.round((x.v || 0) * 100) / 100); });
       var m = D.markets().filter(function (x) { return x.id === id; })[0];
-      return { rows: rows, shown: SHOWN, up: +r.up.toFixed(dec), dn: +r.dn.toFixed(dec), side: r.side, dec: dec, tick: I.tickSize, market: m.name,
+      return { rows: rows, shown: SHOWN, up: r.up, dn: r.dn, side: r.side, dec: dec, tick: I.tickSize, market: m.name,
         day: new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date(at * 1000)) };
     }, function (e) { if (tries > 0 && ids.length > 1) return make(ids, tries - 1); throw e; });
   }
