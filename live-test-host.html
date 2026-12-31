@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/live.css?v=1">
+<link rel="stylesheet" href="/live.css?v=4">
 </head>
 <body class="lv-host tall">
 <!-- TEST VERSION of BX Live, not linked from anywhere. This is what goes on stream; viewers use /live-test. Rules and messages are explained in live.js. -->
@@ -85,7 +85,7 @@
     busy = true; qr = false; err = ""; draw();
     var v = $("mkt").value;
     L.make(v === "all" ? ALL : v.split(",")).then(function (g) {
-      G = g; votes = {}; mine = ""; chat = ""; t = { b: 0, s: 0, n: 0 }; S.n++; at = G.shown; ph = "vote"; ends = Date.now() + (+S.set.secs || 30) * 1000; busy = false; save();
+      G = g; votes = {}; mine = ""; chat = ""; t = { b: 0, s: 0, n: 0 }; S.n++; at = G.shown; ph = "vote"; ends = Date.now() + (+S.set.secs || 30) * 1000; busy = false; save(); draw();
       L.paint(chart, G, at, true); chart.setTool("cursor"); tools("cursor"); draw(); push(); tick();
     }, function (e) { busy = false; err = "The chart didn't load. Press the button to try again."; console.warn(e); draw(); });
   }
@@ -140,7 +140,7 @@
       var d = el("div", null, "vt " + k), i = el("i"), p = over && n ? Math.round(t[k] / n * 100) : 0; i.style.transform = "scaleX(" + p / 100 + ")"; d.append(i, el("span", W[k]), el("b", over && n ? p + "%" : "")); return d; }));
     var T = top(); $("top").replaceChildren.apply($("top"), T.length ? T.map(function (p, i) { var li = el("li"); li.append(el("i", i + 1), el("span", L.name(p.a, p.b, p.c)), el("b", L.show(p.s))); return li; }) : [el("li", "Get one right to appear here")]);
     // waiting screen, also used for the QR code
-    var w = $("wait"); w.hidden = ph !== "idle" && !qr;
+    var w = $("wait"); w.hidden = ph !== "idle" && !qr; document.body.classList.toggle("idle", !w.hidden);
     if (!w.hidden) {
       var q = qrcode(0, "M"); q.addData(url); q.make(); var img = el("img", null, "qr"); img.src = q.createDataURL(8, 0); img.alt = "QR code to join on your phone";
       w.replaceChildren(el("h2", "Play from your phone"), img, el("strong", location.host + "/live-test"), el("strong", "Code " + S.code), el("p", err || "You don't need an account. Pick Buy, Sell or No trade before the timer runs out."));
@@ -158,7 +158,7 @@
   function shape() { document.body.classList.toggle("wide", $("shape").value === "wide"); document.body.classList.toggle("tall", $("shape").value !== "wide"); if (G) setTimeout(chart.resetView, 0); }
   $("snd").onclick = function () { S.set.snd = !S.set.snd; save(); beep(660, .1); draw(); };
   $("bots").onclick = function () { if (bots) { clearInterval(bots); bots = null; wipe(); } else { bots = setInterval(fakeVotes, 350); draw(); } };
-  $("qr").onclick = function () { qr = !qr; draw(); };
+  $("qr").onclick = function () { qr = !qr; draw(); setTimeout(chart.resetView, 0); };
   $("reset").onclick = function () { wipe(); };
   $("hide").onclick = hide; function hide() { document.body.classList.toggle("noctl"); setTimeout(chart.resetView, 0); }
   addEventListener("keydown", function (e) {
