@@ -60,7 +60,7 @@ def pick(path):
     elif p.endswith("cheat-sheet") or p == "cheatsheet": k = "cheatsheets"
     elif p.endswith("-size-calculator") or p == "risk": k = "risk"
     elif p == "prop-calculator": k = p
-    elif p in ("prop-firms", "deals") or p.endswith("-rules"): k = "propfirms"
+    elif p in ("prop-firms", "deals", "consistency-rule-calculator") or p.endswith("-rules"): k = "propfirms"
     elif p in ("tools", "templates", "playground"): k = "tools"
     elif p in ("community", "league", "vote"): k = "discord"
     elif p in ("certificate", "certified"): k = "certificate"

@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trade replay simulator | BXTrades</title>
-<meta name="description" content="Free trade replay simulator. Step through real NQ futures candles, draw on the chart, place practice trades and track prop firm rules.">
+<title>Free trading simulator: paper trade real charts | BXTrades</title>
+<meta name="description" content="Free trading simulator with no sign-up. Paper trade real NQ, Bitcoin and gold charts candle by candle, with real prop firm rules or your own data.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BXTrades">
-<meta property="og:title" content="Trade replay simulator | BXTrades">
-<meta property="og:description" content="Replay real NQ charts candle by candle, practise trades and see if you'd pass a prop firm evaluation. Free.">
+<meta property="og:title" content="Free trading simulator: paper trade real charts | BXTrades">
+<meta property="og:description" content="Paper trade real charts candle by candle and see if you'd pass a prop firm evaluation. Free, no sign-up.">
 <meta property="og:image" content="https://bxtrades.com/images/og/replay.jpg?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -44,6 +44,15 @@ select, input[type=number] { font: 500 .92rem var(--mono); padding: .4rem .5rem;
 .b { font: 600 .88rem var(--sans); padding: .45rem .8rem; min-height: 38px; border: 1px solid var(--soft-line, rgba(29,28,26,.14)); border-radius: 6px; background: var(--card); color: var(--ink); cursor: pointer; }
 .b:disabled, .rb button:disabled { opacity: .4; cursor: not-allowed; }
 .b.small { font-size: .78rem; padding: .2rem .5rem; min-height: 28px; }
+#evDone { margin: 1rem 0; padding: 1rem 1.1rem; border-radius: 12px; background: color-mix(in srgb, var(--red) 9%, var(--card)); border: 1px solid color-mix(in srgb, var(--red) 35%, var(--card)); }
+#evDone.ok { background: color-mix(in srgb, var(--green) 11%, var(--card)); border-color: color-mix(in srgb, var(--green) 40%, var(--card)); }
+#evDone[hidden] { display: none; } #evDone h2 { font: 600 1.35rem/1.2 var(--serif); margin: 0 0 .3rem; } #evDone p { margin: 0 0 .7rem; font-size: .95rem; }
+#evDone ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .5rem .9rem; list-style: none; padding: 0; margin: 0 0 .9rem; } #evDone li span { display: block; font-size: .8rem; color: var(--muted); } #evDone li b { font-weight: 600; }
+#evDone .b { margin-right: .4rem; } #evDone .b.main { background: var(--hi); border-color: transparent; color: var(--on-hi, #1d1c1a); }
+.ev-past { margin-top: .6rem; font-size: .88rem; } .ev-past summary { cursor: pointer; min-height: 36px; display: flex; align-items: center; color: var(--ink); } .ev-past ol { list-style: none; padding: 0; margin: .2rem 0 0; } .ev-past li { display: flex; justify-content: space-between; gap: .6rem; padding: .4rem 0; border-top: 1px solid var(--rule); } .ev-past li span { color: var(--muted); }
+#own { margin: auto; width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); padding: 1.3rem; border: 1px solid var(--rule); border-radius: 14px; background: var(--card); color: var(--ink); } #own::backdrop { background: rgba(8, 32, 23, .6); } #own h2 { font: 600 1.3rem/1.2 var(--serif); margin: 0 0 .4rem; } #own p, #own li { font-size: .92rem; } #own label { display: block; margin: .8rem 0 0; font-size: .9rem; font-weight: 600; } #own select, #own input { width: 100%; margin-top: .3rem; min-height: 44px; } #own .row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; } #own .b { min-height: 44px; } #own .main { background: var(--hi); border-color: transparent; color: var(--on-hi, #1d1c1a); } #ownMsg { min-height: 1.4em; margin: .8rem 0 0; } #ownMsg.bad { color: var(--red); }
+.sim-seo { max-width: 860px; margin: 2rem auto 1rem; padding: 0 .9rem; } .sim-seo h2 { font: 600 1.4rem/1.25 var(--serif); margin: 1.6rem 0 .5rem; } .sim-seo details { border-top: 1px solid var(--rule); padding: .7rem 0; } .sim-seo summary { cursor: pointer; font-weight: 600; min-height: 32px; } .sim-seo details p { margin: .4rem 0 0; }
+#msg.calm, #ptMsg.calm { color: var(--green); }
 .intro-note { max-width: 1500px; margin: 0 auto 1rem; padding: 0 .9rem; font-size: .88rem; color: var(--muted); }
 .app { display: grid; gap: .8rem; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 1000px) { .app { grid-template-columns: minmax(0, 1fr) 318px; align-items: start; } }
@@ -143,10 +152,10 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
 </style>
   <link rel="stylesheet" href="/site-extras.css?v=60">
   <link rel="stylesheet" href="/site-fx.css?v=6">
-  <script src="/site-extras.js?v=102" defer></script>
+  <script src="/site-extras.js?v=103" defer></script>
   <script src="/site-fx.js?v=5" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://bxtrades.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Replay simulator", "item": "https://bxtrades.com/replay"}]}</script>
-  <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Replay simulator", "url": "https://bxtrades.com/replay", "description": "Free trade replay simulator. Step through real NQ futures candles, draw on the chart, place practice trades and track prop firm rules.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://bxtrades.com/#boris"}}</script>
+  <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Replay simulator", "url": "https://bxtrades.com/replay", "description": "Free trading simulator with no sign-up. Paper trade real NQ, Bitcoin and gold charts candle by candle, with real prop firm rules or your own data.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://bxtrades.com/#boris"}}</script>
   <link rel="stylesheet" href="/tool-kit.css?v=2">
   <link rel="stylesheet" href="/pro.css?v=6">
   <link rel="stylesheet" href="/finish.css?v=8">
@@ -172,14 +181,15 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
 </div>
 <div class="wrap">
   <div class="top">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">Replay simulator</li></ol></nav>
-    <h1>Trade replay simulator</h1>
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">Trading simulator</li></ol></nav>
+    <h1>Trading simulator</h1>
     <button class="b ph-only" id="setBtn" type="button" aria-expanded="false" aria-controls="setBox">Settings</button>
     <div class="seg" id="tfs" role="group" aria-label="Chart timeframe"></div>
     <div class="setbox" id="setBox">
     <select id="market" aria-label="Market"></select>
     <select id="rules" aria-label="Account rules"></select>
     <button class="b" id="newBtn" type="button">New chart</button>
+    <button class="b" id="ownBtn" type="button">Use my own data</button>
     </div>
     <a href="/tools">More free tools</a>
   </div>
@@ -235,6 +245,7 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
         <p class="hint" id="hint"></p>
       </div>
 
+      <section id="evDone" aria-live="polite" hidden></section>
       <section id="trBox" aria-label="Trade review" hidden>
         <div class="tr-h"><h2>Trade review</h2><span id="trSum"></span></div>
         <div class="tr-tabs" id="trTabs" role="group" aria-label="Pick a trade" hidden></div>
@@ -279,7 +290,24 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
   </div>
 </div>
 
-<p class="intro-note">Practise on real NQ futures charts: pick a chart, step through the candles, draw your levels and place trades. Nothing here is real money, and it's for learning only, not financial advice.</p>
+<p class="intro-note">Nothing here is real money, and it's for learning only, not financial advice. Bitcoin, Ether and gold prices come from Binance's public price feed. Gold is PAXG, a token backed by gold, so it can sit slightly away from the gold price you see elsewhere.</p>
+<section class="sim-seo">
+<h2>How the trading simulator works</h2>
+<p>It's like a flight simulator for trading. You get a real chart from the past, the future is hidden, and you press play to see what happened next. Buy, sell, set a stop and a target, and nothing you do costs money.</p>
+<h2>Common questions</h2>
+<details><summary>Is it really free?</summary><p>Yes. There's no sign-up and no paid version.</p></details>
+<details><summary>Can I practise a prop firm evaluation?</summary><p>Yes. Pick a firm under account rules. Your balance, drawdown and best day carry on from chart to chart, and they're still there when you come back tomorrow. Each new chart counts as the next trading day. Firms' time limits aren't counted, and their rules change, so check the firm's own site before you pay.</p></details>
+<details><summary>Which markets can I trade?</summary><p>Nasdaq futures (NQ and MNQ), Bitcoin, Ether and gold are built in. For anything else, such as ES or EUR/USD, press Use my own data and pick a file from MetaTrader, NinjaTrader or TradingView. It stays in your browser and is never uploaded.</p></details>
+<details><summary>Is it the same as live trading?</summary><p>No. Real fills can be worse, and real money feels very different. Rewinding also shows you the future, so an evaluation counts how often you do it.</p></details>
+</section>
+<dialog id="own" aria-labelledby="ownH"><h2 id="ownH">Use my own data</h2>
+<p>Pick a file of candles and replay any market you like. It stays in this browser and is never uploaded.</p>
+<label for="ownFile">Candle file (CSV or TXT)</label><input type="file" id="ownFile" accept=".csv,.txt,text/csv,text/plain">
+<label for="ownInst">What market is it?</label><select id="ownInst"></select>
+<label for="ownZone">What clock does the file use?</label><select id="ownZone"><option value="broker">MetaTrader broker time</option><option value="America/New_York">New York</option><option value="Europe/London">London</option><option value="UTC">UTC</option></select>
+<details class="ev-past"><summary>Where do I get a file?</summary><p><b>MetaTrader 5:</b> View, then Symbols, then the Bars tab. Pick a market and candle size, press Request, then Export Bars.</p><p><b>NinjaTrader:</b> Tools, then Historical Data, then Export.</p><p><b>TradingView:</b> Export chart data, on its paid plans.</p></details>
+<p id="ownMsg" role="status"></p>
+<div class="row"><button type="button" class="b main" id="ownGo">Load it</button><button type="button" class="b" id="ownDel" hidden>Remove my file</button><button type="button" class="b" id="ownX">Close</button></div></dialog>
 <aside class="dc-cta" aria-label="Join the Discord">
     <p><strong>Practising for an eval?</strong> Ask questions and share your progress in BX Trading Floor, my free Discord. There's a Nasdaq recap every weekday, a questions channel, and plenty of chart chat.</p>
     <a class="dc-cta-btn" href="https://discord.gg/6UCdDEGptX" target="_blank" rel="noopener" data-goatcounter-click="cta-discord-replay" data-goatcounter-title="Tool page: Discord (Replay simulator)">Join the Discord</a>
@@ -291,7 +319,7 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
       <div><h2>Plan a trade</h2><ul>
         <li><a href="/plan">Trading plan builder</a></li><li><a href="/risk">Risk calculator</a></li><li><a href="/today">Today</a></li><li><a href="/calendar">News calendar</a></li><li><a href="/sessions">Session clock</a></li></ul></div>
       <div><h2>Practise and review</h2><ul>
-        <li><a href="/replay">Replay simulator</a></li><li><a href="/backtester">Strategy backtester</a></li><li><a href="/bullrun">Bull Run</a></li><li><a href="/playground">Playgrounds</a></li><li><a href="/terminal">BX Terminal</a></li><li><a href="/journal">Trade journal</a></li><li><a href="/templates">Free templates</a></li><li><a href="/backtests">Backtests</a></li></ul></div>
+        <li><a href="/replay">Trading simulator</a></li><li><a href="/backtester">Strategy backtester</a></li><li><a href="/bullrun">Bull Run</a></li><li><a href="/playground">Playgrounds</a></li><li><a href="/terminal">BX Terminal</a></li><li><a href="/journal">Trade journal</a></li><li><a href="/templates">Free templates</a></li><li><a href="/backtests">Backtests</a></li></ul></div>
       <div><h2>Learn</h2><ul>
         <li><a href="/learn/">Free course</a></li><li><a href="/progress">My progress</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/cheatsheet">Cheat sheets</a></li><li><a href="/videos">Videos</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
       <div><h2>Prop firms and more</h2><ul>
@@ -305,8 +333,10 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
       <p class="mono">© <span id="year">2026</span> BXTrades · <span id="updated"></span></p>
     </div>
   </footer>
-<script src="/engine/instruments.js?v=10"></script>
-<script src="/engine/replay.js?v=10"></script>
+<script src="/engine/instruments.js?v=11"></script>
+<script src="/engine/replay.js?v=11"></script>
+<script src="/firms.js?v=2"></script>
+<script src="/replay-data.js?v=1"></script>
 <script src="/engine/chart.js?v=10"></script>
 <script src="/engine/review.js?v=1"></script>
 <script src="/pro-ink.js?v=1"></script>
@@ -314,8 +344,8 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
 <script>
 (function () {
   var E = window.BXEngine, $ = function (id) { return document.getElementById(id); };
-  var loader = E.createDataLoader({ baseUrl: "/engine/data/" });
-  var markets = [], cache = {}, S = null, timer = null;
+  var DATA = window.BXReplayData;
+  var markets = [], S = null, timer = null, loading = 0;
   var tf = null, base = null, baseSec = 300, tab = "pos", otype = "market";
   var SYM = { USD: "$", GBP: "£", EUR: "€" };
   var PLAY = "M7 4v16l13-8z", PAUSE = "M6 4h4v16H6zM14 4h4v16h-4z";
@@ -345,15 +375,13 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
     return parts.join(", ") || "commission, spread and overnight fees";
   }
   function kv(el, rows) { el.innerHTML = rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd class='" + (r[2] || "") + "'>" + r[1] + "</dd>"; }).join(""); }
-  function say(t) { $("msg").textContent = t || ""; $("ptMsg").textContent = t || ""; }
+  function say(t) { var calm = /^(Welcome|Getting|[\d,]+ candles)/.test(t || ""); $("msg").classList.toggle("calm", calm); $("ptMsg").classList.toggle("calm", calm); $("msg").textContent = t || ""; $("ptMsg").textContent = t || ""; }
   var PHONE = window.matchMedia("(max-width: 760px)");
   function tfName(sec) { return sec % 86400 === 0 ? sec / 86400 + "d" : sec % 3600 === 0 ? sec / 3600 + "h" : sec / 60 + "m"; }
   function market() { return markets.find(function (x) { return x.id === $("market").value; }); }
   /* Every timeframe replays the same candles, like TradingView: the replay always runs on the
      smallest timeframe that has its own file, and bigger timeframes are built from it. Candles
      from before the replay starts come from all the files, so 1h and 4h still show history. */
-  function nativeTfs() { var m = market(); return m.timeframes.filter(function (t) { return !m.builtFrom[t]; }); }
-  function baseOf() { return nativeTfs()[0]; }
 
   /* ---------- chart + tools ---------- */
   var toolBtns = Array.prototype.slice.call(document.querySelectorAll(".side [data-tool]"));
@@ -385,23 +413,131 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
   toolBtns.forEach(function (b) { b.onclick = function () { chart.setTool(b.dataset.tool); showTool(b.dataset.tool); }; });
   $("undoBtn").onclick = chart.undo; $("clearBtn").onclick = chart.clearDrawings; $("resetBtn").onclick = chart.resetView;
 
-  /* ---------- set-up ---------- */
-  loader.listMarkets().then(function (list) {
-    markets = list;
-    $("market").innerHTML = list.map(function (m) { return "<option value='" + m.id + "'>" + m.id + " · " + m.name + "</option>"; }).join("");
-    var presets = E.PropRules.presets, names = { futures50k: "Futures 50k (end-of-day trailing)", futures50kIntradayTrail: "Futures 50k (intraday trailing)", futures50kStatic: "Futures 50k (static)", forex100k: "Forex/CFD 100k challenge" };
-    $("rules").innerHTML = "<option value=''>Plain account, no rules</option>" + Object.keys(presets).map(function (k) { return "<option value='" + k + "'>" + (names[k] || k) + "</option>"; }).join("");
-    onMarket();
-  }).catch(function (e) { say("Could not load the market list: " + e.message); });
+  /* ---------- account rules: typical ones, or a real firm's ---------- */
+  var TYPICAL = { futures50k: "Futures 50K, end-of-day drawdown", futures50kIntradayTrail: "Futures 50K, intraday drawdown", futures50kStatic: "Futures 50K, fixed drawdown", forex100k: "Forex/CFD 100K" };
+  var MICRO = { MNQ: 1, MES: 1 };
+  function rulesFor(key, inst) {
+    var p = /^firm:(\w+):(\d+)$/.exec(key), c, I = E.instruments.get(inst);
+    if (p) {
+      var f = BXFirms.list[p[1]], z = f && f.sizes[p[2]]; if (!z) return null;
+      var size = +p[2];
+      c = { style: f.fx ? "forex" : "futures", startBalance: size, profitTarget: z[0],
+            drawdown: { type: { eod: "trailingEOD", intraday: "trailing", "static": "static" }[f.dd], amount: z[1], lockAt: f.lock ? size : null },
+            dailyLoss: z[2] ? { amount: z[2], action: f.soft ? "lockDay" : "fail" } : null, maxSize: z[3] || null, minTradingDays: f.min || 0,
+            consistency: f.cons ? { pct: f.cons } : null };
+    } else { c = E.PropRules.presets[key]; if (!c) return null; c = Object.assign({}, c); }
+    if (I.type !== "future") c.maxSize = null; else if (c.maxSize && MICRO[inst]) c.maxSize *= 10;
+    return c;
+  }
+  function rulesName(key) {
+    var p = /^firm:(\w+):(\d+)$/.exec(key), f = p && BXFirms.list[p[1]];
+    return f ? f.name.replace(/ \(forex\/CFD\)/, "") + " " + p[2] / 1000 + "K" + (f.sizes[p[2]][4] ? " (phase 1)" : "") : TYPICAL[key] || "Plain account";
+  }
+  function fillRules(m) {
+    var fut = m.type === "future", opt = function (v, t) { return "<option value='" + v + "'>" + t + "</option>"; };
+    $("rules").innerHTML = opt("", "Plain account, no rules") + "<optgroup label='Typical rules'>" + Object.keys(TYPICAL).filter(function (k) { return (k === "forex100k") !== fut; }).map(function (k) { return opt(k, TYPICAL[k]); }).join("") + "</optgroup>" +
+      Object.keys(BXFirms.list).filter(function (k) { var f = BXFirms.list[k]; return !f.old && !!f.fx !== fut; }).map(function (k) {
+        var f = BXFirms.list[k]; return "<optgroup label='" + f.name + "'>" + Object.keys(f.sizes).map(function (n) { return opt("firm:" + k + ":" + n, rulesName("firm:" + k + ":" + n)); }).join("") + "</optgroup>"; }).join("");
+  }
 
-  function onMarket() {
-    var m = market();
+  /* ---------- evaluations carry on from chart to chart, and between visits ----------
+     bxt-replay-eval-v1: { open: { <rules key>: account }, past: [finished attempts, newest first] } */
+  var EK = "bxt-replay-eval-v1", PK = "bxt-replay-last-v1", ev = null, evKey = "", chartBase = null;
+  function evAll() { var x; try { x = JSON.parse(localStorage.getItem(EK)); } catch (e) {} return x && typeof x === "object" ? { open: x.open || {}, past: Array.isArray(x.past) ? x.past : [] } : { open: {}, past: [] }; }
+  function evPut(x) { try { localStorage.setItem(EK, JSON.stringify(x)); } catch (e) {} }
+  function evNew(bal) { return { bal: bal, peak: bal, best: 0, days: 0, n: 0, w: 0, rewinds: 0, charts: 0, began: Date.now(), at: Date.now(), status: "active" }; }
+  /* Money in the account right now. An open trade counts at its current price, so closing the tab can't undo a loss. */
+  function evSave() {
+    if (!ev || !S || !S.rules || !chartBase) return;
+    var a = S.account(), r = S.rules, st = S.stats(), x = evAll();
+    if (ev.status !== "active") return;
+    ev.bal = a.equity; ev.peak = Math.max(r.peak, r.ddType === "trailingEOD" ? a.balance : 0); ev.best = r.bestDay(a.equity); ev.days = r.dayCount;
+    ev.n = chartBase.n + st.trades; ev.w = chartBase.w + st.wins; ev.at = Date.now();
+    if (r.status !== "active") {
+      ev.status = r.status; ev.reason = r.reason;
+      x.past.unshift({ key: evKey, status: ev.status, reason: ev.reason, bal: ev.bal, days: ev.days, n: ev.n, w: ev.w, best: ev.best, rewinds: ev.rewinds, began: ev.began, at: ev.at }); x.past = x.past.slice(0, 20);
+    }
+    x.open[evKey] = ev; evPut(x);
+  }
+  /* Before leaving a chart: close what's open, so it can't be escaped by loading another one. */
+  function evLeave() { if (!ev || !S || ev.status !== "active") return; if (S.pos || S.orders.length) S.flatten(); evSave(); }
+  function evDone() {
+    var box = $("evDone"), show = !!(ev && ev.status !== "active"); box.hidden = !show; if (!show) { shown = ""; return; }
+    if (shown === evKey + ev.at) return;                 // already on screen
+    shown = evKey + ev.at; setTimeout(function () { box.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); }, 60);
+    var c = rulesFor(evKey, S.instrument.id), won = ev.status === "passed", profit = ev.bal - c.startBalance;
+    box.className = won ? "ok" : "";
+    box.innerHTML = "<h2>" + (won ? "You passed" : "Account failed") + "</h2><p>" + (won ? "You made the target on " + rulesName(evKey) + (ev.rewinds ? ", but you rewound " + ev.rewinds + (ev.rewinds === 1 ? " time" : " times") + ". Try it without rewinding, because a real evaluation has no back button." : " with no rewinds. That's a proper pass.")
+        : ev.reason === "dailyLoss" ? "You hit the daily loss limit on " + rulesName(evKey) + ". A smaller size gives you more tries in a day." : "You hit the max drawdown on " + rulesName(evKey) + ". It's like running out of fuel: smaller trades get you further on the same tank.") + "</p><ul>" +
+      [["Profit", cash(profit, "USD")], ["Days traded", ev.days], ["Trades", ev.n], ["Won", ev.n ? Math.round(ev.w / ev.n * 100) + "%" : "–"], ["Best day", cash(ev.best, "USD")], ["Rewinds", ev.rewinds]].map(function (x) { return "<li><span>" + x[0] + "</span><b>" + x[1] + "</b></li>"; }).join("") +
+      "</ul><button type='button' class='b main' data-ev='again'>Start a new attempt</button><a href='/simulator' class='b' style='display:inline-flex;align-items:center;text-decoration:none'>Check my odds of passing</a>";
+  }
+  $("evDone").onclick = function (e) { if (e.target.closest("[data-ev=again]")) newChart(); };
+  function evRows(r) {
+    var past = evAll().past.filter(function (x) { return x.key === evKey; }), h = "";
+    if (r.consistencyPct) {
+      var share = r.profit > 0 ? r.bestDay / r.profit * 100 : 0, over = r.bestDay > 0 && r.profit + 0.01 < r.consistencyNeeds;
+      h += row("Best day", "limit is " + r.consistencyPct + "% of your profit" + (over && r.profit >= r.profitTarget ? ". You need " + cash(r.consistencyNeeds, S.currency) + " in total before it counts as a pass" : ""), cash(r.bestDay, S.currency) + (r.profit > 0 ? " (" + Math.round(share) + "%)" : ""), over && r.profit > 0 ? "dn" : "");
+    }
+    h += row("Days traded", r.minTradingDays ? "need at least " + r.minTradingDays : "each new chart is a new day", String(r.tradingDays));
+    if (ev && ev.rewinds) h += row("Rewinds used", "a real evaluation has none", String(ev.rewinds));
+    h = '<div class="ap-rows">' + h + "</div>";
+    if (ev && ev.status === "active" && ev.n) h += "<p style='margin:.6rem 0 0'><button type='button' class='b small' data-ev='quit'>Give up and start again</button></p>";
+    if (past.length) h += "<details class='ev-past'" + (pastOpen ? " open" : "") + "><summary>Your attempts: " + past.filter(function (x) { return x.status === "passed"; }).length + " passed out of " + past.length + "</summary><ol>" + past.slice(0, 8).map(function (x) {
+      return "<li><span>" + new Date(x.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + ", " + x.n + " trades</span><b class='" + (x.status === "passed" ? "up" : "dn") + "'>" + (x.status === "passed" ? "Passed" : x.status === "quit" ? "Gave up" : x.reason === "dailyLoss" ? "Daily limit" : "Max drawdown") + "</b></li>"; }).join("") + "</ol></details>";
+    return h;
+  }
+  var pastOpen = false, shown = "";
+  $("prop").addEventListener("toggle", function (e) { if (e.target.matches(".ev-past")) pastOpen = e.target.open; }, true);
+  $("prop").addEventListener("click", function (e) {
+    if (!e.target.closest("[data-ev=quit]") || !ev) return;
+    var b = e.target.closest("button"); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again to give up"; return; }
+    evLeave(); if (ev.status === "active") { var x = evAll(); ev.status = "quit"; x.past.unshift({ key: evKey, status: "quit", bal: ev.bal, days: ev.days, n: ev.n, w: ev.w, best: ev.best, rewinds: ev.rewinds, began: ev.began, at: Date.now() }); x.past = x.past.slice(0, 20); x.open[evKey] = ev; evPut(x); }
+    newChart();
+  });
+
+  /* ---------- set-up ---------- */
+  function listMarkets(pick) {
+    markets = DATA.markets();
+    $("market").innerHTML = markets.map(function (m) { return "<option value='" + m.id + "'>" + m.label.replace(/[<&]/g, "") + "</option>"; }).join("");
+    if (pick && markets.some(function (m) { return m.id === pick; })) $("market").value = pick;
+    $("ownDel").hidden = !markets.some(function (m) { return m.own; });
+  }
+  var lastSet = {}; try { lastSet = JSON.parse(localStorage.getItem(PK)) || {}; } catch (e) {}
+  DATA.restore().then(function () { listMarkets(lastSet.market); onMarket(lastSet.market ? lastSet.rules : "futures50k"); });
+
+  function onMarket(want) {
+    var m = market(), keep = typeof want === "string" ? want : $("rules").value;
     $("tfs").innerHTML = m.timeframes.map(function (t) { return "<button type='button' data-tf='" + t + "'>" + t + "</button>"; }).join("");
     Array.prototype.forEach.call($("tfs").children, function (b) { b.onclick = function () { setTf(b.dataset.tf); }; });
-    $("rules").value = m.type === "future" ? "futures50k" : "";
-    tf = m.timeframes[0];
+    fillRules(m);
+    $("rules").value = keep; if ($("rules").selectedIndex < 0) $("rules").value = m.type === "future" ? "futures50k" : "";
+    tf = m.tf; base = m.base; baseSec = E.timeframeSeconds(base);
     newChart();
   }
+
+  /* ---------- your own data ---------- */
+  $("ownInst").innerHTML = E.instruments.list().map(function (p) { return "<option value='" + p.id + "'>" + p.name + "</option>"; }).join("");
+  $("ownInst").value = "ES";
+  $("ownBtn").onclick = function () { stop(); $("ownMsg").textContent = ""; $("ownMsg").className = ""; $("own").showModal(); };
+  $("ownX").onclick = function () { $("own").close(); };
+  $("own").onclick = function (e) { if (e.target === $("own")) $("own").close(); };
+  $("ownFile").onchange = function () { // guess the market from the file's name
+    var n = (this.files[0] ? this.files[0].name : "").toUpperCase().replace(/[^A-Z0-9]/g, ""), hit = [["MNQ", "MNQ"], ["MES", "MES"], ["XAU", "XAUUSD"], ["GOLD", "XAUUSD"], ["EURUSD", "EURUSD"], ["GBPUSD", "GBPUSD"], ["BTC", "BTCUSD"], ["ETH", "ETHUSD"], ["US100", "US100"], ["USTEC", "US100"], ["NAS100", "US100"], ["UK100", "UK100"], ["NQ", "NQ"], ["ES", "ES"], ["GC", "GC"]].filter(function (x) { return x[0].length > 2 ? n.indexOf(x[0]) >= 0 : n.indexOf(x[0]) === 0; })[0];
+    if (hit) $("ownInst").value = hit[1];
+  };
+  $("ownGo").onclick = function () {
+    var file = $("ownFile").files[0], msg = $("ownMsg"), bad = function (t) { msg.className = "bad"; msg.textContent = t; };
+    if (!file) return bad("Pick a file first.");
+    if (file.size > 80e6) return bad("That file is over 80 MB. Export a shorter stretch of time.");
+    msg.className = ""; msg.textContent = "Reading your file…";
+    file.text().then(function (t) { evLeave(); return DATA.add(t, file.name.replace(/\.\w+$/, "").slice(0, 40), $("ownInst").value, $("ownZone").value); }).then(function (r) {
+      S = null; listMarkets("OWN"); $("own").close();
+      note = (r.c.length.toLocaleString("en-GB") + " candles loaded" + (r.skipped ? ", " + r.skipped + " unreadable rows skipped" : "") + ".");
+      onMarket();
+    }).catch(function (e) { bad(e.message || "I couldn't read that file."); });
+  };
+  $("ownDel").onclick = function () { evLeave(); DATA.remove().then(function () { S = null; listMarkets("NQ"); $("own").close(); onMarket(); }); };
   function showTf() {
     Array.prototype.forEach.call($("tfs").children, function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.tf === tf));
@@ -419,18 +555,10 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
     else newChart();
   }
   function fillSkip() {
-    var tfSec = E.timeframeSeconds(tf), opts = [1, 2, 3, 4, 6, 12, 24, 48].filter(function (n) { return n * baseSec <= 86400; });
-    $("skip").innerHTML = opts.map(function (n) { return "<option value='" + n + "'>" + tfName(n * baseSec) + "</option>"; }).join("");
+    var tfSec = E.timeframeSeconds(tf), opts = [60, 120, 300, 900, 1800, 3600, 7200, 14400, 86400].filter(function (x) { return x % baseSec === 0 && x >= baseSec; });
+    if (opts.indexOf(tfSec) < 0) opts.push(tfSec);
+    $("skip").innerHTML = opts.sort(function (a, b) { return a - b; }).map(function (x) { return "<option value='" + x / baseSec + "'>" + tfName(x) + "</option>"; }).join("");
     $("skip").value = String(Math.max(1, tfSec / baseSec));
-  }
-  /* All the native files for a market, loaded once. */
-  function loadAll(id) {
-    if (cache[id]) return cache[id];
-    var tfs = nativeTfs();
-    return (cache[id] = Promise.all(tfs.map(function (t) { return loader.load(id, t); })).then(function (list) {
-      var files = {}; tfs.forEach(function (t, k) { files[t] = list[k]; });
-      return { files: files, hist: {} };
-    }).catch(function (e) { delete cache[id]; throw e; }));
   }
   /* Every candle of this size we can build from any file, sorted by time. */
   function history(all, sec) {
@@ -458,37 +586,46 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
     if (gap <= 0) return true;
     if (gap <= 3600) return true;
     var d0 = new Date(t0 * 1000).getUTCDay(), d1 = new Date(t1 * 1000).getUTCDay();
-    return d0 === 5 && (d1 === 0 || d1 === 1) && gap <= 54 * 3600;
+    return gap <= 5400 || (d0 === 5 && (d1 === 0 || d1 === 1) && gap <= 66 * 3600);
   }
   var all = null, sesStart = 0;
   /* want: "ny" or "ldn" picks a chart that has that open in it and starts just before it. */
   function newChart(want) {
     want = want === "ny" || want === "ldn" ? want : null;
-    stop();
-    var id = $("market").value;
-    base = baseOf(); baseSec = E.timeframeSeconds(base);
-    loadAll(id).then(function (a) {
-      all = a;
-      var d = a.files[base], pool = d.sessions, at = null;
-      if (want) pool = pool.filter(function (x) { at = openIn(want, x.candles, 24); return at != null; });
-      if (!pool.length) { pool = d.sessions; want = null; }
-      var ses = pool[Math.floor(Math.random() * pool.length)];
-      at = want ? openIn(want, ses.candles, 24) : null;
-      sesStart = ses.candles[0].t;
-      var I = E.instruments.get(id), rules = E.PropRules.presets[$("rules").value] || null;
-      S = E.createSession({ instrument: id, candles: ses.candles, startIndex: at != null ? at + 1 : Math.max(5, Math.floor(ses.candles.length / 3)),
-                            account: { currency: I.currency, balance: rules ? rules.startBalance : (I.type === "future" ? 50000 : 10000) }, propRules: rules });
-      S.on("*", feed); knownTo = 0; aside = []; review.reset();
-      $("feed").innerHTML = ""; say("");
-      $("size").value = I.minSize; $("size").step = I.sizeStep; $("size").min = I.minSize;
-      $("oprice").step = I.tickSize;
+    stop(); evLeave();
+    var m = market(), id = m.inst, key = $("rules").value, turn = ++loading;
+    try { localStorage.setItem(PK, JSON.stringify({ market: m.id, rules: key })); } catch (e) {}
+    say(m.online ? "Getting a real chart from the past…" : "");
+    $("newBtn").disabled = true;
+    DATA.pick(m.id, want).then(function (a) {
+      if (turn !== loading) return;                      // another chart was asked for while this one loaded
+      all = { files: a.files, hist: {} };
+      sesStart = a.candles[0].t;
+      var I = E.instruments.get(id), rules = rulesFor(key, id), back = false;
+      ev = null; evKey = key; chartBase = null;
+      if (rules) {
+        ev = evAll().open[key]; back = !!(ev && ev.status === "active" && ev.n);
+        if (!ev || ev.status !== "active") ev = evNew(rules.startBalance);
+        rules.carry = { peak: ev.peak, best: ev.best, days: ev.days };
+        ev.charts++; chartBase = { n: ev.n, w: ev.w };
+      }
+      var cur = rules ? "USD" : I.currency;
+      S = E.createSession({ instrument: id, candles: a.candles, startIndex: a.start,
+                            account: { currency: cur, balance: ev ? ev.bal : I.type === "future" ? 50000 : 10000 }, propRules: rules });
+      S.on("*", feed); S.on("rewind", function () { if (ev && ev.status === "active") ev.rewinds++; }); knownTo = 0; aside = []; review.reset();
+      $("feed").innerHTML = ""; say(back && ev.charts > 1 && !greeted ? "Welcome back. Your evaluation carries on from " + cash(ev.bal, cur) + "." : note); note = ""; greeted = true;
+      if (sized !== m.id) { $("size").value = { BTCUSD: 0.1, ETHUSD: 1, XAUUSD: 0.1, STOCK: 10, EURUSD: 0.1, GBPUSD: 0.1 }[id] || I.minSize; $("sl").value = ""; $("tp").value = ""; sized = m.id; }
+      $("size").step = I.sizeStep; $("size").min = I.minSize;
+      $("oprice").step = I.tickSize; $("oprice").value = "";
       $("sizeLbl").textContent = "Size (" + I.sizeUnit + ")";
       $("slLbl").textContent = "Stop loss (" + I.pointName + "s)"; $("tpLbl").textContent = "Take profit (" + I.pointName + "s)";
       chart.setFormat({ decimals: E.instruments.decimals(I.tickSize), tick: I.tickSize, pointSize: I.pointSize, pointName: I.pointName });
       showTool("cursor"); chart.setTool("cursor"); moneyFmt();
       fillSkip(); showTf(); render("reset");
-    }).catch(function (e) { say("Could not load the chart: " + e.message); });
+    }).catch(function (e) { if (turn === loading) say(m.online ? "I couldn't reach the price feed. Try again in a moment, or switch to NQ." : "Could not load the chart: " + e.message); })
+      .then(function () { if (turn === loading) $("newBtn").disabled = false; });
   }
+  var greeted = false, sized = "", note = "";
   /* What the chart shows: history from before the replay, then the replay so far, in the chosen candle size. */
   function candlesFor(tfSec) {
     var cut = Math.floor(sesStart / tfSec) * tfSec, past = history(all, tfSec), k = past.length;
@@ -508,7 +645,8 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
     S.step(skipN()); render();
     if (S.isDone()) { stop(); say("End of this chart. Press New chart for another."); }
   }
-  function back() { if (S && S.stepBack(skipN())) { say(""); render(); } }
+  function finished() { return !!(ev && ev.status !== "active"); }
+  function back() { if (finished()) return say("This attempt is finished, so it can't be rewound."); if (S && S.stepBack(skipN())) { say(""); render(); } }
   function stop() { if (timer) { clearInterval(timer); timer = null; } $("playIcon").firstElementChild.setAttribute("d", PLAY); $("playBtn").setAttribute("aria-label", "Play"); }
   function play() {
     if (timer) return stop();
@@ -520,7 +658,7 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
   $("speed").onchange = function () { if (timer) { stop(); play(); } };
   /* Weekday opens: 9:30 in New York or 8:00 in London, whatever the clocks are doing. */
   function openIn(k, list, from) { // index of the last candle before that open, or null
-    for (var i = from; i < list.length - 12; i++) if (isOpen(k, list[i].t + baseSec)) return i;
+    for (var i = from; i < list.length - 12; i++) if (isOpen(k, list[i + 1].t)) return i;
     return null;
   }
   var openFmt = {}; ["America/New_York", "Europe/London"].forEach(function (z, i) { openFmt[i ? "ldn" : "ny"] = new Intl.DateTimeFormat("en-GB", { timeZone: z, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }); });
@@ -546,8 +684,9 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
     if (S.isDone()) say("End of this chart. Press New chart for another.");
   };
   $("market").onchange = onMarket; $("rules").onchange = newChart; $("newBtn").onclick = newChart;
+  window.addEventListener("pagehide", evSave); document.addEventListener("visibilitychange", function () { if (document.hidden) evSave(); });
   document.addEventListener("keydown", function (e) {
-    if (/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.target.tagName)) return;
+    if (/^(INPUT|SELECT|TEXTAREA|BUTTON|SUMMARY)$/.test(e.target.tagName) || $("own").open) return;
     if (e.code === "Space") { e.preventDefault(); play(); }
     else if (e.key === "ArrowRight") { e.preventDefault(); step(); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); back(); }
@@ -618,6 +757,7 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
       stop();
       var had = S.trades.filter(real), to = S.time;
       had.forEach(function (x) { var g = review.scoreOf(x); x.score = g ? g.score : null; });
+      if (finished()) { say("This attempt is finished, so it can't be tried again. Start a new attempt first."); return false; }
       if (!S.rewindToEntry(t.pos)) return false;
       had.forEach(function (x) { if (S.trades.indexOf(x) < 0) aside.push(x); });
       knownTo = Math.max(knownTo, to);
@@ -637,7 +777,7 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
   }
   $("toJrBtn").onclick = function () {
     var list; try { list = JSON.parse(localStorage.getItem(JK) || "[]"); if (!Array.isArray(list)) list = []; } catch (e) { list = []; }
-    var add = unsaved(), stamp = Date.now().toString(36), sym = $("market").value;
+    var add = unsaved(), stamp = Date.now().toString(36), sym = S.instrument.id;
     add.forEach(function (t, k) {
       var d = new Date(t.entryTime * 1000), two = function (n) { return ("0" + n).slice(-2); };
       var g = review.scoreOf(t), sc = g ? g.score : t.score;
@@ -722,7 +862,7 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
       '<div class="ap-eq"><span>Equity</span><b class="' + cls(a.equity - a.balance) + '">' + cash(a.equity, cur) + '</b></div></div>' +
       '<div class="ap-rows">' +
         row("Open trade", "profit right now if you closed", cash(a.unrealized, cur), cls(a.unrealized)) +
-        row("Closed trades", "total from trades you've finished", cash(a.realized, cur), cls(a.realized)) +
+        row("Closed trades", S.rules ? "from trades finished on this chart" : "total from trades you've finished", cash(a.realized, cur), cls(a.realized)) +
         row("Costs paid", costsText(a.fees, cur), cash(-costs, cur), costs > 0 ? "dn" : "") +
         (isFut ? "" :
           '<div class="ap-sub">Margin</div>' +
@@ -742,11 +882,11 @@ table.t th:first-child, table.t td:first-child { text-align: left; }
         "Fails if equity drops to " + cash(r.drawdownFloor, cur) + (r.drawdownType === "trailingEOD" ? " (moves up with your end-of-day balance)" : r.drawdownType === "trailing" ? " (moves up with your best equity)" : ""));
       if (r.dailyLossLimit != null) html += meter("Daily loss limit", cash(Math.max(0, r.dailyLossRoom), cur) + " left today",
         r.dailyLossRoom / r.dailyLossLimit, room(r.dailyLossRoom / r.dailyLossLimit), "Resets at the start of each trading day");
-      html += '<div class="ap-rows">' +
-        (r.maxSize != null ? row("Biggest position allowed", "", r.maxSize + " " + I.sizeUnit) : "") +
-        row("Days traded", r.minTradingDays ? "need at least " + r.minTradingDays : "", String(r.tradingDays)) + '</div>';
+      if (r.maxSize != null) html += '<div class="ap-rows">' + row("Biggest position allowed", "", r.maxSize + " " + I.sizeUnit) + '</div>';
+      evSave(); html += evRows(r);
       $("prop").innerHTML = html;
     }
+    evDone();
     var lock = S.locked();
     $("buyBtn").disabled = $("sellBtn").disabled = !!lock;
     $("stepBtn").disabled = $("playBtn").disabled = S.isDone(); $("backBtn").disabled = !S.canStepBack();

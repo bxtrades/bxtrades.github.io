@@ -96,10 +96,10 @@
   // New page? Add it here and to the footer (_build/footer.html and shell.py).
   var ALL = [
     ["Learn", [["/learn/", "Free course"], ["/learn/find-your-level", "Find your level"], ["/quiz", "Which trader are you?"], ["/cheatsheet", "Cheat sheets"], ["/glossary", "Glossary"], ["/videos", "Videos"]]],
-    ["Practise", [["/replay", "Replay simulator"], ["/learn/real-days", "Real days"], ["/bullrun", "Bull Run"], ["/playground", "Playgrounds"], ["/backtester", "Strategy backtester"], ["/review", "Review my mistakes"]]],
+    ["Practise", [["/replay", "Trading simulator"], ["/learn/real-days", "Real days"], ["/bullrun", "Bull Run"], ["/playground", "Playgrounds"], ["/backtester", "Strategy backtester"], ["/review", "Review my mistakes"]]],
     ["Plan and track", [["/terminal", "BX Terminal"], ["/risk", "Risk calculator"], ["/plan", "Trading plan"], ["/journal", "Trade journal"], ["/templates", "Free templates"], ["/backtests", "Backtests"], ["/tools", "All tools"]]],
     ["Markets today", [["/today", "Today"], ["/calendar", "News calendar"], ["/week-ahead", "Week ahead"], ["/sessions", "Session clock"]]],
-    ["Prop firms", [["/prop-firms", "Compare firms"], ["/deals", "Deals and discounts"], ["/tracker", "Eval tracker"], ["/prop-calculator", "Prop calculator"], ["/simulator", "Pass simulator"]]],
+    ["Prop firms", [["/prop-firms", "Compare firms"], ["/deals", "Deals and discounts"], ["/tracker", "Eval tracker"], ["/prop-calculator", "Prop calculator"], ["/simulator", "Pass simulator"], ["/consistency-rule-calculator", "Consistency calculator"]]],
     ["You and BX", [["/progress", "My progress"], ["/league", "Weekly league"], ["/certificate", "Certificate"], ["/about", "About BX"], ["/vote", "Vote on what's next"], ["/media", "Media kit"]]]
   ];
   var allHtml = '<div class="all-cols">' + ALL.map(function (g) {
@@ -123,7 +123,7 @@
   var toolsLink = links.querySelector('a[href="/tools"]');
   if (toolsLink) {
     var TL = [["/risk", "risk", "#d0843a", "Risk calculator", "How big to trade"], ["/today", "today", "#e3b02e", "Today", "What's happening now"], ["/calendar", "calendar", "#4f7aa8", "News calendar", "Big news, in your time"],
-      ["/journal", "journal", "#3f8f63", "Trade journal", "See what works"], ["/replay", "replay", "#4a8f6c", "Replay simulator", "Practise on old charts"], ["/sessions", "sessions", "#c9693f", "Session clock", "Which markets are open"],
+      ["/journal", "journal", "#3f8f63", "Trade journal", "See what works"], ["/replay", "replay", "#4a8f6c", "Trading simulator", "Practise on real charts"], ["/sessions", "sessions", "#c9693f", "Session clock", "Which markets are open"],
       ["/plan", "plan", "#3a8a8a", "Trading plan", "Write your rules down"], ["/tracker", "tracker", "#3f8f63", "Eval tracker", "How close you are to passing"], ["/prop-firms", "prop-firms", "#a8506b", "Prop firms", "Six firms side by side"]];
     caretFor(toolsLink);
     makeMenu(toolsLink, "mega-tools", '<div class="mm-grid">' + TL.map(tile).join("") + '</div>' +
@@ -247,7 +247,7 @@
 })();
 
 // Optional accounts (sign in to save progress across devices): see /account.js.
-(function () { var s = document.createElement("script"); s.src = "/account.js?v=16"; s.defer = true; document.head.appendChild(s); })();
+(function () { var s = document.createElement("script"); s.src = "/account.js?v=17"; s.defer = true; document.head.appendChild(s); })();
 
 // Result numbers roll to their new value when you change an input (risk calculator, eval simulator),
 // so you can feel the result change. Always ends on the exact text the tool wrote.
@@ -403,7 +403,7 @@
     "/risk": ["journal", "calendar"], "/plan": ["journal", "risk"], "/journal": ["replay", "risk"], "/replay": ["backtester", "journal"], "/backtester": ["replay", "journal"],
     "/clash": ["replay", "learn"], "/bullrun": ["learn", "replay"], "/today": ["calendar", "risk"], "/calendar": ["today", "sessions"],
     "/sessions": ["calendar", "today"], "/tracker": ["prop-calculator", "simulator"], "/prop-firms": ["prop-calculator", "simulator"],
-    "/prop-calculator": ["simulator", "tracker"], "/simulator": ["tracker", "risk"],
+    "/prop-calculator": ["simulator", "tracker"], "/consistency-rule-calculator": ["tracker", "simulator"], "/simulator": ["tracker", "risk"],
     "/glossary": ["learn", "bullrun"], "/cheatsheet": ["learn", "glossary"], "/candlestick-patterns-cheat-sheet": ["replay", "bullrun"], "/chart-patterns-cheat-sheet": ["replay", "bullrun"], "/smart-money-cheat-sheet": ["replay", "bullrun"], "/order-types-cheat-sheet": ["risk", "replay"], "/indicators-cheat-sheet": ["replay", "bullrun"], "/trading-setups-cheat-sheet": ["replay", "plan"], "/news-cheat-sheet": ["calendar", "today"], "/risk-management-cheat-sheet": ["risk", "plan"], "/trading-sessions-cheat-sheet": ["sessions", "calendar"], "/market-correlation-cheat-sheet": ["today", "replay"], "/volume-profile-cheat-sheet": ["replay", "bullrun"], "/futures-contracts-cheat-sheet": ["risk", "replay"], "/prop-firm-eval-cheat-sheet": ["tracker", "risk"], "/trading-psychology-cheat-sheet": ["journal", "replay"], "/trading-slang-cheat-sheet": ["glossary", "learn"], "/win-rate-cheat-sheet": ["journal", "risk"], "/uk-trading-cheat-sheet": ["sessions", "risk"], "/learn/real-days": ["replay", "learn"], "/backtests": ["journal", "replay"]
   };
   var picks = NEXT[path], foot = document.querySelector("body > footer, footer");
@@ -532,7 +532,7 @@
     if (!s.quiz) return ["/quiz", "Take the trader style quiz", "+20 XP, takes a minute"];
     if (!s.plan && Object.keys(s.course).length >= 5) return ["/plan", "Write your trading plan", "+30 XP, takes 5 minutes"];
     if (s.journal < 100) return ["/journal", "Log a trade in your journal", "+5 XP per trade"];
-    return ["/replay", "Practise in the replay simulator", "Keep your skills sharp"];
+    return ["/replay", "Practise in the trading simulator", "Keep your skills sharp"];
   }
   function paintPanel(s) {
     var next = LEVELS[s.lv + 1], base = LEVELS[s.lv][0], pc = next ? Math.round(100 * (s.xp - base) / (next[0] - base)) : 100, step = nextStep(s);
@@ -1143,7 +1143,7 @@ window.BXBadge = function (b) {
     dt.appendChild(btn({ u: "/glossary#" + id, t: name, k: "Word" }, true));
   });
   // Tools: on each tool's tile, and on the tool's own page next to its title
-  var TOOLS = { "/journal": "Trade journal", "/risk": "Risk calculator", "/calendar": "News calendar", "/bullrun": "Bull Run", "/replay": "Replay simulator", "/backtester": "Strategy backtester",
+  var TOOLS = { "/journal": "Trade journal", "/risk": "Risk calculator", "/calendar": "News calendar", "/bullrun": "Bull Run", "/replay": "Trading simulator", "/backtester": "Strategy backtester",
     "/plan": "Trading plan builder", "/sessions": "Session clock", "/tracker": "Eval tracker", "/prop-calculator": "Prop firm calculator", "/prop-firms": "Prop firm comparison", "/simulator": "Pass simulator",
     "/templates": "Free templates", "/cheatsheet": "Cheat sheets", "/candlestick-patterns-cheat-sheet": "Candlestick patterns", "/chart-patterns-cheat-sheet": "Chart patterns", "/smart-money-cheat-sheet": "Smart money", "/order-types-cheat-sheet": "Order types", "/indicators-cheat-sheet": "Indicators", "/trading-setups-cheat-sheet": "Four setups", "/news-cheat-sheet": "Big news", "/risk-management-cheat-sheet": "Risk and money", "/trading-sessions-cheat-sheet": "The trading day", "/market-correlation-cheat-sheet": "What moves what", "/volume-profile-cheat-sheet": "Volume profile", "/futures-contracts-cheat-sheet": "Futures contracts", "/prop-firm-eval-cheat-sheet": "Prop firm evals", "/trading-psychology-cheat-sheet": "In the moment", "/trading-slang-cheat-sheet": "Trading slang decoder", "/win-rate-cheat-sheet": "Win rate and reward", "/uk-trading-cheat-sheet": "UK trader essentials", "/today": "Today", "/review": "Review my mistakes", "/league": "Weekly league" };
   document.querySelectorAll(".tl li > a[href]").forEach(function (a) {

@@ -2,7 +2,7 @@
 Keeps the head, top bar and footer the same as the rest of the site."""
 import html, json
 
-V = {"style": 43, "extras_css": 60, "extras_js": 100, "script": 41, "pages_css": 37, "site_fx": 6, "site_fx_js": 5, "finish": 8}
+V = {"style": 43, "extras_css": 60, "extras_js": 103, "script": 41, "pages_css": 37, "site_fx": 6, "site_fx_js": 5, "finish": 8}
 
 NAV = [("/", "Home", "nav-home"), ("/learn/", "Free course", ""), ("/cheatsheet", "Cheat sheets", ""),
        ("/bullrun", "Bull Run", ""), ("/calendar", "News", ""), ("/tools", "Tools", ""),
@@ -116,7 +116,7 @@ def page(path, title, desc, main, current="", og="og-home.jpg", crumbs=None, hea
       <div><h2>Plan a trade</h2><ul>
         <li><a href="/plan">Trading plan builder</a></li><li><a href="/risk">Risk calculator</a></li><li><a href="/today">Today</a></li><li><a href="/calendar">News calendar</a></li><li><a href="/sessions">Session clock</a></li></ul></div>
       <div><h2>Practise and review</h2><ul>
-        <li><a href="/replay">Replay simulator</a></li><li><a href="/backtester">Strategy backtester</a></li><li><a href="/bullrun">Bull Run</a></li><li><a href="/playground">Playgrounds</a></li><li><a href="/terminal">BX Terminal</a></li><li><a href="/journal">Trade journal</a></li><li><a href="/templates">Free templates</a></li><li><a href="/backtests">Backtests</a></li></ul></div>
+        <li><a href="/replay">Trading simulator</a></li><li><a href="/backtester">Strategy backtester</a></li><li><a href="/bullrun">Bull Run</a></li><li><a href="/playground">Playgrounds</a></li><li><a href="/terminal">BX Terminal</a></li><li><a href="/journal">Trade journal</a></li><li><a href="/templates">Free templates</a></li><li><a href="/backtests">Backtests</a></li></ul></div>
       <div><h2>Learn</h2><ul>
         <li><a href="/learn/">Free course</a></li><li><a href="/progress">My progress</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/cheatsheet">Cheat sheets</a></li><li><a href="/videos">Videos</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
       <div><h2>Prop firms and more</h2><ul>

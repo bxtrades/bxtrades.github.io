@@ -85,7 +85,17 @@
     { id: "BTCUSD", name: "Bitcoin / US dollar", type: "crypto", currency: "USD", tickSize: 0.5, pointSize: 1, pointName: "point",
       valuePerPoint: 1, sizeUnit: "coins", minSize: 0.0001, sizeStep: 0.0001, spread: 1, slippage: 0,
       commission: { type: "percent", value: 0.1 }, margin: { type: "percent", value: 100 },
-      overnightFinancing: 0, rollover: { tz: "UTC", time: "00:00" }, sessionHours: "24/7" }
+      overnightFinancing: 0, rollover: { tz: "UTC", time: "00:00" }, sessionHours: "24/7" },
+
+    { id: "ETHUSD", name: "Ether / US dollar", type: "crypto", currency: "USD", tickSize: 0.01, pointSize: 1, pointName: "point",
+      valuePerPoint: 1, sizeUnit: "coins", minSize: 0.001, sizeStep: 0.001, spread: 0.1, slippage: 0,
+      commission: { type: "percent", value: 0.1 }, margin: { type: "percent", value: 100 },
+      overnightFinancing: 0, rollover: { tz: "UTC", time: "00:00" }, sessionHours: "24/7" },
+
+    { id: "XAUUSD", name: "Gold / US dollar", type: "cfd", currency: "USD", tickSize: 0.01, pointSize: 1, pointName: "point",
+      valuePerPoint: 100, sizeUnit: "lots", minSize: 0.01, sizeStep: 0.01, spread: 0.3, slippage: 0,
+      commission: { type: "perUnit", value: 0 }, margin: { type: "percent", value: 5 },
+      overnightFinancing: { long: 5.0, short: 0 }, rollover: { tz: NY, time: "17:00" }, sessionHours: "24/7" }
   ];
 
   var TYPES = ["future", "cfd", "forex", "stock", "crypto"];

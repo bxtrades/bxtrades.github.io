@@ -205,7 +205,10 @@
                          lockAt      the floor stops rising here (default: the starting balance)
        dailyLoss       { amount | pct, action: "fail" | "lockDay", basis: "balance" | "equity", of: "initial" | "dayStart" }
        maxSize         biggest position allowed, in the instrument's size unit
-       minTradingDays  days with at least one fill needed before a pass counts            */
+       minTradingDays  days with at least one fill needed before a pass counts
+       consistency     { pct: 40 }  best day can be at most this share of total profit. A pass waits until it fits.
+     carry (2nd argument of createSession's propRules, as propRules.carry) continues an account that was traded on
+     another chart: { peak, best, days }. The new chart counts as the next trading day.                          */
   function PropRules(cfg, session) {
     var self = this;
     this.cfg = cfg; this.s = session;
@@ -230,7 +233,16 @@
     this.minDays = cfg.minTradingDays || 0;
     this.status = "active"; this.reason = null; this.dayLocked = false;
     this._days = {}; this.dayCount = 0;
+    this.cons = cfg.consistency && cfg.consistency.pct > 0 && cfg.consistency.pct < 100 ? cfg.consistency.pct / 100 : null;
+    this.balStart = session.balance; this.best = 0;          // closed balance when the day began, and the best finished day
+    if (cfg.carry) {
+      this.peak = Math.max(cfg.carry.peak || this.start, this.ddType === "static" ? this.start : session.balance);
+      this.best = cfg.carry.best || 0; this.dayCount = cfg.carry.days || 0; this.dayStart = session.balance;
+    }
   }
+  PropRules.prototype.bestDay = function (balance) { return Math.max(this.best, money(balance - this.balStart), 0); };
+  /* Profit needed before the best day fits inside the consistency limit. */
+  PropRules.prototype.consNeed = function (balance) { return this.cons ? this.bestDay(balance) / this.cons : 0; };
   PropRules.prototype.ddFloor = function () {
     if (this.ddAmt == null) return null;
     if (this.ddType === "static") return this.start - this.ddAmt;
@@ -270,7 +282,8 @@
       var g = this.dailyFloor();
       if (g != null && acc.equity <= g + 1e-6) return this.breach("dailyLoss");
     }
-    if (this.target != null && !this.s.pos && acc.balance - this.start >= this.target - 1e-6 && this.dayCount >= this.minDays) {
+    if (this.target != null && !this.s.pos && acc.balance - this.start >= this.target - 1e-6 && this.dayCount >= this.minDays &&
+        acc.balance - this.start >= this.consNeed(acc.balance) - 0.01) {
       this.status = "passed"; this.reason = "profitTarget";
       return "passed";
     }
@@ -284,6 +297,7 @@
     if (this.ddType === "trailingEOD" && acc.balance > this.peak) this.peak = acc.balance;
     this.dayStart = this.daily && this.daily.basis === "equity" ? acc.equity : acc.balance;
     this.dayLocked = false;
+    this.best = this.bestDay(acc.balance); this.balStart = acc.balance;
   };
   PropRules.prototype.lockReason = function () {
     if (this.status === "failed") return "account failed (" + this.reason + ")";
@@ -301,6 +315,7 @@
       drawdownFloor: f != null ? money(f) : null, drawdownRoom: f != null ? money(acc.equity - f) : null,
       dailyLossFloor: g != null ? money(g) : null, dailyLossRoom: g != null ? money(acc.equity - g) : null,
       drawdownLimit: this.ddAmt != null ? money(this.ddAmt) : null, dailyLossLimit: g != null ? money(this.dayStart - g) : null,
+      consistencyPct: this.cons ? this.cons * 100 : null, bestDay: money(this.bestDay(acc.balance)), consistencyNeeds: money(this.consNeed(acc.balance)),
       maxSize: this.maxSize, tradingDays: this.dayCount, minTradingDays: this.minDays
     };
   };
@@ -783,7 +798,7 @@
     return JSON.stringify({ i: this.i, mid: this.mid, time: this.time, balance: this.balance, pos: this.pos, orders: this.orders,
       trades: this.trades.length, log: this.log.length, fees: this.fees, maxDrawdown: this.maxDrawdown, peakEq: this._peakEq,
       marginCalled: this._marginCalled, id: this._id,
-      rules: r ? { peak: r.peak, dayStart: r.dayStart, status: r.status, reason: r.reason, dayLocked: r.dayLocked, days: r._days, dayCount: r.dayCount } : null });
+      rules: r ? { best: r.best, balStart: r.balStart, peak: r.peak, dayStart: r.dayStart, status: r.status, reason: r.reason, dayLocked: r.dayLocked, days: r._days, dayCount: r.dayCount } : null });
   };
   S._restore = function (json) {
     var z = JSON.parse(json), r = this.rules;
@@ -791,12 +806,12 @@
     this.trades.length = z.trades; this.log.length = z.log; this.fees = z.fees; this.maxDrawdown = z.maxDrawdown; this._peakEq = z.peakEq;
     this._marginCalled = z.marginCalled; this._id = z.id;
     this._entries = this._entries.filter(function (x) { return x.log < z.log; });
-    if (r && z.rules) { r.peak = z.rules.peak; r.dayStart = z.rules.dayStart; r.status = z.rules.status; r.reason = z.rules.reason;
+    if (r && z.rules) { r.best = z.rules.best; r.balStart = z.rules.balStart; r.peak = z.rules.peak; r.dayStart = z.rules.dayStart; r.status = z.rules.status; r.reason = z.rules.reason;
                         r.dayLocked = z.rules.dayLocked; r._days = z.rules.days; r.dayCount = z.rules.dayCount; }
   };
 
   return {
-    version: "1.3.0",
+    version: "1.4.0",
     instruments: Inst,
     createSession: function (opts) { return new Session(opts); },
     Session: Session,

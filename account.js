@@ -30,12 +30,12 @@
     "bxt-sim-v1", "bxt-converter-v1", "bxt-bt-v1",
     "bxt-cal",
     "bxt-candle-clash", "daily-direction-v1", "cc-nick", "cc-player-key",
-    "bxt-theme", "bxt-trader-type", "bxt-tests-v1", "bxt-review-v1", "bxt-plan-v1", "bxt-cert-name", "bxt-mastery-v1", "bxt-saved-v1", "bxt-market", "bxt-streak-v1", "bxt-realdays-v1", "bxt-days-v1", "bxt-view-v1"
+    "bxt-theme", "bxt-trader-type", "bxt-tests-v1", "bxt-review-v1", "bxt-plan-v1", "bxt-cert-name", "bxt-mastery-v1", "bxt-saved-v1", "bxt-market", "bxt-streak-v1", "bxt-realdays-v1", "bxt-days-v1", "bxt-view-v1", "bxt-replay-eval-v1"
   ];
   var LABELS = {
     "bxt-journal-v1": "Backtesting journal", "bxt-eval-tracker-v1": "Eval tracker", "bxt-eval-accounts-v1": "Prop firm accounts",
     "bxt-risk-calc-v2": "Risk calculator", "bxt-sim-v1": "Eval pass simulator", "bxt-bt-v1": "Strategy backtester",
-    "daily-direction-v1": "Candle Clash", "bxt-cal": "News calendar filters", "bxt-plan-v1": "Trading plan", "bxt-review-v1": "Review pile", "bxt-tests-v1": "Level tests", "bxt-mastery-v1": "Lesson mastery", "bxt-saved-v1": "Saved for later", "bxt-market": "Your market", "bxt-streak-v1": "Daily streak", "bxt-days-v1": "End of day notes", "bxt-view-v1": "Terminal layout"
+    "daily-direction-v1": "Candle Clash", "bxt-cal": "News calendar filters", "bxt-plan-v1": "Trading plan", "bxt-review-v1": "Review pile", "bxt-tests-v1": "Level tests", "bxt-mastery-v1": "Lesson mastery", "bxt-saved-v1": "Saved for later", "bxt-market": "Your market", "bxt-streak-v1": "Daily streak", "bxt-days-v1": "End of day notes", "bxt-view-v1": "Terminal layout", "bxt-replay-eval-v1": "Practice evaluations"
   };
 
   // Sign-in providers, in the order they show. `id` is Supabase's name for it.
@@ -146,6 +146,8 @@
       var L = JSON.parse(local), S = JSON.parse(server);
       if ((k === "bxt-journal-v1" || k === "bxt-journal-tests-v1") && Array.isArray(L) && Array.isArray(S)) return JSON.stringify(byId(L, S));
       if (k === "bxt-streak-v1" && L && S && L.d && S.d) { var u = {}; [L.d, S.d].forEach(function (d) { Object.keys(d).forEach(function (x) { u[x] = 1; }); }); return JSON.stringify({ d: u }); }  // a day done on either device counts
+      if (k === "bxt-replay-eval-v1" && L && S && L.open && S.open) { var oo = Object.assign({}, S.open), seen = {}; Object.keys(L.open).forEach(function (x) { if (!oo[x] || (L.open[x].at || 0) >= (oo[x].at || 0)) oo[x] = L.open[x]; });
+        return JSON.stringify({ open: oo, past: (L.past || []).concat(S.past || []).filter(function (x) { var i = x.key + x.began; return seen[i] ? false : (seen[i] = true); }).sort(function (a, b) { return b.at - a.at; }).slice(0, 20) }); }
       if (k === "bxt-days-v1" && L && S && L.d && S.d) { var dd = Object.assign({}, S.d); Object.keys(L.d).forEach(function (x) { if (!dd[x] || (L.d[x].at || 0) >= (dd[x].at || 0)) dd[x] = L.d[x]; }); return JSON.stringify({ d: dd }); }  // the newer answers for each day win
       if (k === "bxt-eval-tracker-v1" && L && S && typeof L === "object" && typeof S === "object") {
         // A different account was open on each device: never mix their trades. Keep this one open, file the other in the list.

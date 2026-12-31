@@ -666,3 +666,11 @@ Bull Run. Short title with a gold pen stroke, one line, the address. No fake but
 - **Sign in on /terminal**: the page loads `account.js` itself and has `.topbar .bar` for its button. `window.BXSynced` redraws the page when newer progress arrives, instead of reloading.
 - **Sections** (`bxt-view-v1`): `SEC` lists them, `SETS` holds the first-visit choices (learning, practising, prop, everything). A new section needs an entry in `SEC`, a `data-t` tab for phones and a link in `#jump`.
 - **Phones** (600px and under) show one tab at a time: Today, Market, Trades, Learn. Keep each tab short.
+
+## Trading simulator, pass simulator and consistency calculator (31 Dec 2026)
+- **/replay is now "Trading simulator"** because people search for that, not "replay". Candles come from `replay-data.js`: NQ from `data/nq` (up to 1,100 candles a chart, starting at a London or New York open), Bitcoin, Ether and gold (PAXG) fetched live from Binance's public feed, or the visitor's own CSV (read in the browser, kept in IndexedDB `bxt-replay`).
+- Don't add ES or other exchange data scraped from Yahoo: it isn't ours to republish. The own-data button covers those markets.
+- **Evaluations carry on** between charts and visits: `bxt-replay-eval-v1` (`open` by rules key, `past` last 20). A new chart is the next trading day. An open trade is closed, or saved at its current price, so losses can't be dodged. Rewinds are counted, and a finished attempt can't be rewound.
+- Firm rules come from `firms.js` (`cons`, `min`, `fdd`, `split`, `act` are new). The engine's `consistency` and `carry` rules are tested in `engine/test/eval.test.js`; file reading in `engine/test/data.test.js`.
+- **/simulator** counts the best-day rule and minimum days, and plays the funded account up to a first payout. After changing `simulate()` run `node _build/firm_odds.mjs`; the guide pages must still agree.
+- **/consistency-rule-calculator** is built by `_build/consistency.py`.

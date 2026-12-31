@@ -111,10 +111,12 @@ html body .sm-hero{margin-top:1.4rem}
 .how p, .how li { color: var(--body-ink); }
 .how ol, .how ul { padding-left: 1.2rem; }
 .how li { margin: .35rem 0; }
+.sm-pay { margin: 1.4rem 0; } .sm-pay-g { display: grid; gap: 1.2rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; margin: .8rem 0; }
+#payRows { list-style: none; padding: 0; margin: .5rem 0 .8rem; } #payRows li { display: grid; grid-template-columns: 1fr auto; gap: .3rem .6rem; padding: .4rem 0; } #payRows b { font-weight: 600; } #payRows i { grid-column: 1/-1; height: 10px; border-radius: 5px; width: var(--w); background: var(--green); }
 </style>
   <link rel="stylesheet" href="/site-extras.css?v=60">
   <link rel="stylesheet" href="/site-fx.css?v=6">
-  <script src="/site-extras.js?v=102" defer></script>
+  <script src="/site-extras.js?v=103" defer></script>
   <script src="/site-fx.js?v=5" defer></script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bxtrades.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://bxtrades.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Pass simulator", "item": "https://bxtrades.com/simulator"}]}</script>
   <script type="application/ld+json" data-extras="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pass simulator", "url": "https://bxtrades.com/simulator", "description": "Free prop firm evaluation simulator. Enter your win rate, reward to risk and risk per trade, pick a firm.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://bxtrades.com/#boris"}}</script>
@@ -182,6 +184,8 @@ html body .sm-hero{margin-top:1.4rem}
 <label class="f">Profit target<div class="inp"><span>$</span><input id="target" inputmode="decimal"></div></label>
 <label class="f">Phase 2 target<div class="inp"><span>$</span><input id="target2" inputmode="decimal" placeholder="0 = one phase"></div></label>
 <label class="f">Max drawdown<div class="inp"><span>$</span><input id="dd" inputmode="decimal"></div></label>
+<label class="f">Best day limit<div class="inp"><input id="cons" inputmode="decimal" placeholder="0 = none"><span>%</span></div></label>
+<label class="f">Fewest trading days<div class="inp"><input id="min" inputmode="numeric" placeholder="0 = none"><span>days</span></div></label>
 <label class="f">Daily loss limit<div class="inp"><span>$</span><input id="dll" inputmode="decimal" placeholder="0 = none"></div></label>
 <label class="f">Drawdown type
 <select class="sel" id="ddType" aria-label="Drawdown type">
@@ -246,6 +250,22 @@ html body .sm-hero{margin-top:1.4rem}
 </section>
 </div>
 
+<!-- ===== GETTING PAID ===== -->
+<section class="box sm-pay" id="payBox">
+<h2>Passing isn't getting paid</h2>
+<p class="hint">After you pass, you still have to make money on the funded account without losing it. This plays that part too.</p>
+<div class="sm-pay-g"><div aria-live="polite"><p class="px-big"><span id="payPct">–</span></p><p class="px-sub">chance of a first payout from one attempt</p>
+<p class="hint">Out of 100 people with your numbers:</p><ul id="payRows"></ul><p class="px-note" id="payNote"></p></div>
+<div class="fields">
+<label class="f">Profit you want to take out<div class="inp"><span>$</span><input id="payAt" inputmode="decimal"></div></label>
+<label class="f">Share you keep<div class="inp"><input id="keep" inputmode="decimal"><span>%</span></div></label>
+<label class="f">Fee when you pass<div class="inp"><span>$</span><input id="act" inputmode="decimal" placeholder="0 = none"></div></label>
+<label class="f">Drawdown once funded
+<select class="sel" id="fdd" aria-label="Drawdown type once funded"><option value="eod">End-of-day trailing</option><option value="intraday">Intraday trailing</option><option value="static">Static (doesn't move)</option></select></label>
+</div></div>
+<p class="hint">It uses the same drawdown size as the evaluation. Firms add their own payout rules, such as winning days, a buffer or a payout cap. Those aren't included, so your real odds are lower.</p>
+</section>
+
 <!-- ===== HOW IT WORKS ===== -->
 <section class="how">
 <h2>How it works</h2>
@@ -266,7 +286,7 @@ html body .sm-hero{margin-top:1.4rem}
 <h2>What it doesn't know</h2>
 <ul>
 <li>It treats every trade as independent. Real traders tilt after losses, and markets have streaky weeks. Read the result as a <strong>best case</strong>.</li>
-<li>Consistency rules (like "your best day can't be more than half your profit") and minimum trading days aren't included.</li>
+<li>If your best day is too big a share of your profit, it keeps trading until the rule fits, like a real evaluation. It assumes you don't trade smaller to get there.</li>
 <li>Firms change their rules often. The presets are a starting point, so check your firm's current rules and type them in.</li>
 <li>Your win rate is a guess until you have a lot of trades. 10 trades can't tell you your real win rate; 100 is a start.</li>
 </ul>
@@ -285,7 +305,7 @@ html body .sm-hero{margin-top:1.4rem}
       <div><h2>Plan a trade</h2><ul>
         <li><a href="/plan">Trading plan builder</a></li><li><a href="/risk">Risk calculator</a></li><li><a href="/today">Today</a></li><li><a href="/calendar">News calendar</a></li><li><a href="/sessions">Session clock</a></li></ul></div>
       <div><h2>Practise and review</h2><ul>
-        <li><a href="/replay">Replay simulator</a></li><li><a href="/backtester">Strategy backtester</a></li><li><a href="/bullrun">Bull Run</a></li><li><a href="/playground">Playgrounds</a></li><li><a href="/terminal">BX Terminal</a></li><li><a href="/journal">Trade journal</a></li><li><a href="/templates">Free templates</a></li><li><a href="/backtests">Backtests</a></li></ul></div>
+        <li><a href="/replay">Trading simulator</a></li><li><a href="/backtester">Strategy backtester</a></li><li><a href="/bullrun">Bull Run</a></li><li><a href="/playground">Playgrounds</a></li><li><a href="/terminal">BX Terminal</a></li><li><a href="/journal">Trade journal</a></li><li><a href="/templates">Free templates</a></li><li><a href="/backtests">Backtests</a></li></ul></div>
       <div><h2>Learn</h2><ul>
         <li><a href="/learn/">Free course</a></li><li><a href="/progress">My progress</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/cheatsheet">Cheat sheets</a></li><li><a href="/videos">Videos</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
       <div><h2>Prop firms and more</h2><ul>
@@ -301,7 +321,7 @@ html body .sm-hero{margin-top:1.4rem}
   </footer>
 
 <script src="script.js?v=41"></script>
-<script src="/firms.js?v=1"></script>
+<script src="/firms.js?v=2"></script>
 <script>
 (function () {
   // ---------- Firm presets: the numbers live in /firms.js ----------
@@ -310,7 +330,7 @@ html body .sm-hero{margin-top:1.4rem}
   Object.keys(BXFirms.list).forEach(function (k) {
     var f = BXFirms.list[k], z = {}; if (f.old) return;
     Object.keys(f.sizes).forEach(function (n) { var r = f.sizes[n]; z[n] = [r[0], r[1], r[2], r[4] || 0]; });
-    FIRMS[k] = { name: f.name, ddType: f.dd, lock: f.lock, softDll: f.soft, days: f.days, note: f.note, sizes: z };
+    FIRMS[k] = { name: f.name, ddType: f.dd, lock: f.lock, softDll: f.soft, days: f.days, cons: f.cons || 0, min: f.min || 0, fdd: f.fdd || f.dd, split: f.split || 90, act: f.act || 0, note: f.note, sizes: z };
   });
   FIRMS.custom = { name: "Custom or other firm", ddType: "eod", lock: true, softDll: false,
     note: "Typical starting values. Type in your own firm's rules.",
@@ -318,7 +338,7 @@ html body .sm-hero{margin-top:1.4rem}
 
   var KEY = "bxt-sim-v1";
   var defaults = { firm: "topstep", size: 50000, target: 3000, dd: 2000, dll: 1000, target2: 0, ddType: "eod", softDll: true, lock: true,
-    win: 45, rr: 2, risk: 250, tpd: 2, be: 0, cost: 10, days: 120, fee: 0, rules: BXFirms.v };
+    win: 45, rr: 2, risk: 250, tpd: 2, be: 0, cost: 10, days: 120, cons: 55, min: 2, payAt: 2000, keep: 90, act: 149, fdd: "eod", fee: 0, rules: BXFirms.v };
   var s = Object.assign({}, defaults);
   try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) s = Object.assign(s, { rules: 0 }, saved); } catch (e) {}
   if (!FIRMS[s.firm]) s.firm = "topstep";
@@ -345,14 +365,14 @@ html body .sm-hero{margin-top:1.4rem}
   // ---------- The simulation ----------
   function simulate(p, n, sd, keep) {
     var r = rng(sd), start = p.size;
-    var out = { pass: 0, dd: 0, dll: 0, open: 0, days: [], streaks: [], paths: [] };
+    var out = { held: 0, pass: 0, dd: 0, dll: 0, open: 0, days: [], streaks: [], paths: [] };
     var winP = p.win / 100, beP = p.be / 100;
     function floorOf(peak) {
       if (p.ddType === "static") return start - p.dd;
       var f = peak - p.dd; return p.lock ? Math.min(f, start) : f;
     }
     for (var i = 0; i < n; i++) {
-      var bal = start, peak = start, res = null, day = 0, streak = 0, worst = 0, phase = 1;
+      var bal = start, peak = start, res = null, day = 0, streak = 0, worst = 0, phase = 1, best = 0, began = 0, held = false;
       var path = i < keep ? [bal] : null;
       for (var d = 1; d <= p.days && !res; d++) {
         day = d; var dayStart = bal;
@@ -365,16 +385,20 @@ html body .sm-hero{margin-top:1.4rem}
           if (path) path.push(bal);
           if (p.ddType === "intraday" && bal > peak) peak = bal;
           if (bal <= floorOf(peak)) { res = "dd"; break; }
-          if (bal - start >= (phase === 1 ? p.target : p.target2)) {
-            if (phase === 1 && p.target2 > 0) { phase = 2; bal = start; peak = start; dayStart = start; if (path) path.push(bal); break; }
+          var got = bal - start, hit = got >= (phase === 1 ? p.target : p.target2);
+          // target reached, but the best day is too big a share of the profit or it's too soon: stop for today and carry on tomorrow
+          if (hit && (d - began < p.min || (p.cons > 0 && Math.max(best, bal - dayStart) > p.cons / 100 * got + 0.01))) { if (d - began >= p.min) held = true; break; }
+          if (hit) {
+            if (phase === 1 && p.target2 > 0) { phase = 2; bal = start; peak = start; dayStart = start; best = 0; began = d; if (path) path.push(bal); break; }
             res = "pass"; break;
           }
           if (p.dll > 0 && dayStart - bal >= p.dll) { if (p.softDll) break; res = "dll"; break; }
         }
         if (!res && p.ddType === "eod" && bal > peak) peak = bal;
+        if (bal - dayStart > best) best = bal - dayStart;
       }
       if (!res) res = "open";
-      out[res]++;
+      out[res]++; if (held) out.held++;
       if (res === "pass") out.days.push(day);
       out.streaks.push(worst);
       if (path) out.paths.push({ pts: path, res: res });
@@ -382,6 +406,27 @@ html body .sm-hero{margin-top:1.4rem}
     out.days.sort(function (a, b) { return a - b; });
     out.streaks.sort(function (a, b) { return a - b; });
     return out;
+  }
+
+  // ---------- After you pass ----------
+  // A fresh funded account of the same size, traded the same way, until it reaches the payout amount or is lost.
+  function funded(p, n, sd) {
+    var r = rng(sd), start = p.size, winP = p.win / 100, beP = p.be / 100, paid = 0;
+    for (var i = 0; i < n; i++) {
+      var bal = start, peak = start, over = false;
+      for (var d = 0; d < 120 && !over; d++) {
+        var open = bal;
+        for (var t = 0; t < p.tpd; t++) {
+          var u = r(); bal += (u < winP ? p.risk * p.rr : u < winP + beP ? 0 : -p.risk) - p.cost;
+          if (p.fdd === "intraday" && bal > peak) peak = bal;
+          if (bal <= (p.fdd === "static" ? start - p.dd : Math.min(peak - p.dd, start))) { over = true; break; }
+          if (p.dll > 0 && open - bal >= p.dll) { if (!p.softDll) over = true; break; }
+        }
+        if (!over && bal - start >= p.payAt) { paid++; over = true; }
+        if (p.fdd === "eod" && bal > peak) peak = bal;
+      }
+    }
+    return paid / n;
   }
 
   // ---------- Building the form ----------
@@ -398,18 +443,18 @@ html body .sm-hero{margin-top:1.4rem}
   }
   function applySize(size) {
     var p = FIRMS[s.firm].sizes[size]; if (!p) return;
-    s.size = +size; s.target = p[0]; s.dd = p[1]; s.dll = p[2]; s.target2 = p[3] || 0;
+    s.size = +size; s.target = p[0]; s.dd = p[1]; s.dll = p[2]; s.payAt = p[1]; s.target2 = p[3] || 0; s.act = +size === 50000 ? FIRMS[s.firm].act || 0 : 0;
   }
   function applyFirm(k) {
     s.firm = k; var f = FIRMS[k];
-    s.ddType = f.ddType; s.softDll = f.softDll; s.lock = f.lock; if (f.days) s.days = f.days;
+    s.ddType = f.ddType; s.softDll = f.softDll; s.lock = f.lock; if (f.days) s.days = f.days; s.cons = f.cons || 0; s.min = f.min || 0; s.fdd = f.fdd || f.ddType; s.keep = f.split || 90;
     applySize(f.sizes[s.size] ? s.size : (f.sizes[50000] ? 50000 : +Object.keys(f.sizes)[0]));
   }
-  var FIELDS = ["target", "target2", "dd", "dll", "win", "rr", "risk", "tpd", "be", "cost", "days", "fee"];
+  var FIELDS = ["target", "target2", "dd", "dll", "cons", "min", "win", "rr", "risk", "tpd", "be", "cost", "days", "fee", "payAt", "keep", "act"];
   function fill() {
     firmEl.value = s.firm;
-    FIELDS.forEach(function (id) { $(id).value = id === "fee" ? (s.fee || "") : s[id]; });
-    $("ddType").value = s.ddType; $("softDll").checked = s.softDll; $("lock").checked = s.lock;
+    FIELDS.forEach(function (id) { $(id).value = /^(fee|cons|min|act)$/.test(id) ? (s[id] || "") : s[id]; });
+    $("ddType").value = s.ddType; $("fdd").value = s.fdd; $("softDll").checked = s.softDll; $("lock").checked = s.lock;
     $("firmNote").textContent = FIRMS[s.firm].note + (s.firm === "custom" ? "" : " Rules checked " + BXFirms.checked + ".") + (FIRMS[s.firm].days === 120 ? " We use 120 trading days to stand in for no time limit." : "") + " Check the firm's current rules before you pay.";
     Array.prototype.forEach.call(sizesEl.querySelectorAll("button"), function (b) {
       var p = FIRMS[s.firm].sizes[b.dataset.v];
@@ -424,6 +469,7 @@ html body .sm-hero{margin-top:1.4rem}
   });
   FIELDS.forEach(function (id) { $(id).addEventListener("input", function () { s[id] = num(this.value); fill2(); schedule(); }); });
   $("ddType").addEventListener("change", function () { s.ddType = this.value; schedule(); });
+  $("fdd").addEventListener("change", function () { s.fdd = this.value; schedule(); });
   $("softDll").addEventListener("change", function () { s.softDll = this.checked; schedule(); });
   $("lock").addEventListener("change", function () { s.lock = this.checked; schedule(); });
   $("rerun").addEventListener("click", function () { seed = Math.floor(Math.random() * 1e9); run(); });
@@ -442,6 +488,8 @@ html body .sm-hero{margin-top:1.4rem}
       ddType: s.ddType, softDll: s.softDll, lock: s.lock,
       win: Math.min(Math.max(s.win, 0), 100), be: Math.min(Math.max(s.be, 0), 100 - Math.min(Math.max(s.win, 0), 100)),
       rr: Math.max(s.rr, 0), risk: Math.max(risk, 1), tpd: Math.min(Math.max(Math.round(s.tpd), 1), 20),
+      fdd: s.fdd, payAt: Math.max(s.payAt || 0, 1),
+      cons: s.cons > 0 && s.cons < 100 ? s.cons : 0, min: Math.max(Math.round(s.min || 0), 0),
       cost: Math.max(s.cost, 0), days: Math.min(Math.max(Math.round(s.days), 1), 250) };
   }
 
@@ -461,7 +509,7 @@ html body .sm-hero{margin-top:1.4rem}
     $("passLine").innerHTML = "Out of <strong>" + N.toLocaleString("en-GB") + "</strong> simulated evaluations, you passed <strong>" +
       r.pass.toLocaleString("en-GB") + "</strong>.";
 
-    $("rulesSum").textContent = money(p.target) + " target, " + money(p.dd) + " drawdown";
+    $("rulesSum").textContent = money(p.target) + " target, " + money(p.dd) + " drawdown" + (p.cons ? ", " + p.cons + "% best day" : "");
     var parts = [["p", r.pass], ["d", r.dd], ["l", r.dll], ["o", r.open]];
     var bars = $("split").children;
     parts.forEach(function (x, i) { bars[i].style.width = (x[1] / N * 100) + "%"; });
@@ -486,12 +534,13 @@ html body .sm-hero{margin-top:1.4rem}
     if (p.risk + p.cost >= p.dd) w.push({ c: "bad", t: "One loss is as big as the whole drawdown. A single losing trade fails the account." });
     else if (lives <= p90) w.push({ c: "bad", t: "Your drawdown only fits " + lives + " full losses, but losing streaks of " + p90 + " showed up in 1 in 10 attempts. A normal bad run could end it." });
     if (p.dll > 0 && p.risk + p.cost > p.dll) w.push({ c: "bad", t: "One loss is bigger than the daily loss limit." });
+    if (r.held / N >= 0.02) w.push({ c: "", t: "The best-day rule got in the way in " + Math.round(r.held / N * 100) + "% of attempts: they hit the target, but one day was more than " + p.cons + "% of the profit, so they had to keep trading. Smaller, steadier days avoid it." });
     if (r.open / N > 0.3) w.push({ c: "", t: Math.round(r.open / N * 100) + "% of attempts ran out of days. Your edge is small for this target, or you're not taking enough trades." });
     w.push({ c: "", t: "Losing streaks: half of attempts had a run of " + med + " or more losses in a row, and 1 in 10 had " + p90 + " or more. That's normal maths, not bad luck." });
     $("warns").innerHTML = w.map(function (x) { return '<li class="' + x.c + '">' + x.t + "</li>"; }).join("");
 
     lastPass = pass;
-    sweep(p); help(p, pass); fee(pass);
+    sweep(p); help(p, pass); fee(pass); pay(p, pass);
     draw();
   }
 
@@ -500,8 +549,18 @@ html body .sm-hero{margin-top:1.4rem}
     var o = $("feeOut"); o.hidden = !(s.fee > 0); if (o.hidden) return;
     if (pass < 0.005) { o.innerHTML = "With these numbers you'd almost never pass, so every attempt is likely money gone."; return; }
     var tries = 1 / pass, still = Math.pow(1 - pass, 3);
-    o.innerHTML = "On average it takes <strong>" + (tries < 10 ? Math.round(tries * 10) / 10 : Math.round(tries)) + " attempts</strong> to pass once, so about <strong>" + money(tries * s.fee) + "</strong> in fees. " +
+    o.innerHTML = "On average it takes <strong>" + (tries < 10 ? Math.round(tries * 10) / 10 : Math.round(tries)) + (tries < 1.05 ? " attempt" : " attempts") + "</strong> to pass once, so about <strong>" + money(tries * s.fee) + "</strong> in fees. " +
       (still >= 0.005 ? Math.round(still * 100) + "% of people with these numbers would still fail three in a row." : "");
+  }
+
+  // ---------- Passing isn't getting paid ----------
+  function pay(p, pass) {
+    var f = funded(p, N, seed + 3), both = pass * f, n = function (x) { var v = Math.round(x * 100); return x > 0 && !v ? "Under 1" : v; };
+    $("payPct").textContent = (both > 0 && both < .005 ? "<1" : Math.round(both * 100)) + "%";
+    $("payRows").innerHTML = [["Start the evaluation", 1], ["Pass it", pass], ["Get a first payout", both]].map(function (x) { return "<li><span>" + x[0] + "</span><b>" + n(x[1]) + "</b><i style='--w:" + Math.max(x[1] * 100, .6).toFixed(1) + "%'></i></li>"; }).join("");
+    var got = Math.round(s.payAt * Math.min(Math.max(s.keep, 0), 100) / 100), spend = both > 0 ? ((s.fee || 0) + pass * (s.act || 0)) / both : 0;
+    $("payNote").innerHTML = both < .005 ? "With these numbers a payout is very unlikely, so any fees are probably money gone." :
+      "A first payout would be about <strong>" + money(got) + "</strong> after the firm's share." + (spend > 0 ? " On average you'd spend about <strong>" + money(spend) + "</strong> in fees to get one" + (s.fee > 0 ? "" : ", before the price of each attempt") + (spend > got ? ". That's more than it pays." : ".") : "") + (s.fee > 0 ? "" : " Add the price of one attempt above to see the full cost.");
   }
 
   // ---------- Change one thing at a time ----------
