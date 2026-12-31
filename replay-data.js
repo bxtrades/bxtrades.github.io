@@ -11,7 +11,14 @@
   var ONLINE = {
     BTCUSD: { sym: "BTCUSDT", base: "1m", from: Date.UTC(2022, 0, 3), name: "Bitcoin" },
     ETHUSD: { sym: "ETHUSDT", base: "1m", from: Date.UTC(2022, 0, 3), name: "Ether" },
-    XAUUSD: { sym: "PAXGUSDT", base: "5m", from: Date.UTC(2023, 0, 2), name: "Gold (PAXG token)" }
+    SOLUSD: { sym: "SOLUSDT", base: "1m", from: Date.UTC(2022, 0, 3), name: "Solana" },
+    XRPUSD: { sym: "XRPUSDT", base: "1m", from: Date.UTC(2022, 0, 3), name: "XRP" },
+    BNBUSD: { sym: "BNBUSDT", base: "1m", from: Date.UTC(2022, 0, 3), name: "BNB" },
+    DOGEUSD: { sym: "DOGEUSDT", base: "1m", from: Date.UTC(2022, 0, 3), name: "Dogecoin" },
+    ADAUSD: { sym: "ADAUSDT", base: "1m", from: Date.UTC(2022, 0, 3), name: "Cardano" },
+    LINKUSD: { sym: "LINKUSDT", base: "1m", from: Date.UTC(2022, 0, 3), name: "Chainlink" },
+    XAUUSD: { sym: "PAXGUSDT", base: "5m", from: Date.UTC(2023, 0, 2), name: "Gold", note: "PAXG, a token backed by gold", group: "Forex and gold" },
+    EURUSD: { sym: "EURUSDT", base: "5m", from: Date.UTC(2023, 0, 2), name: "Euro / US dollar", note: "EUR against the USDT dollar token", group: "Forex and gold" }
   };
   var API = "https://data-api.binance.vision/api/v3/klines";
   var fmt = {}; [["ny", "America/New_York"], ["ldn", "Europe/London"]].forEach(function (z) { fmt[z[0]] = new Intl.DateTimeFormat("en-GB", { timeZone: z[1], weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }); });
@@ -140,9 +147,9 @@
     parse: parse, tfsFrom: tfsFrom, slice: slice, openOn: openOn, online: ONLINE,
     /* The market list, in the shape the page expects. The visitor's own file comes last. */
     markets: function () {
-      var out = ["NQ", "MNQ"].map(function (id) { return { id: id, inst: id, label: id + " · " + Inst.get(id).name, type: "future", base: "5m", timeframes: tfsFrom("5m"), tf: "5m" }; });
-      Object.keys(ONLINE).forEach(function (id) { var o = ONLINE[id]; out.push({ id: id, inst: id, label: o.name, type: Inst.get(id).type, base: o.base, timeframes: tfsFrom(o.base), tf: "5m", online: true }); });
-      if (own) out.push({ id: "OWN", inst: own.inst, label: "My data: " + own.name, type: Inst.get(own.inst).type, base: own.tf, timeframes: tfsFrom(own.tf), tf: own.sec < 300 ? "5m" : own.tf, own: true });
+      var out = ["NQ", "MNQ"].map(function (id) { return { id: id, inst: id, code: id, name: id === "NQ" ? "Nasdaq 100 futures" : "Nasdaq 100 micro futures", note: id === "NQ" ? "$20 a point" : "$2 a point", group: "Futures", type: "future", base: "5m", timeframes: tfsFrom("5m"), tf: "5m" }; });
+      Object.keys(ONLINE).forEach(function (id) { var o = ONLINE[id]; out.push({ id: id, inst: id, code: id, name: o.name, note: o.note || "Prices from Binance", group: o.group || "Crypto", type: Inst.get(id).type, base: o.base, timeframes: tfsFrom(o.base), tf: "5m", online: true }); });
+      if (own) out.push({ id: "OWN", inst: own.inst, code: own.inst, name: own.name, note: own.c.length.toLocaleString("en-GB") + " candles from your file", group: "My data", type: Inst.get(own.inst).type, base: own.tf, timeframes: tfsFrom(own.tf), tf: own.sec < 300 ? "5m" : own.tf, own: true });
       return out;
     },
     pick: function (id, want) {

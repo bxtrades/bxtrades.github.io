@@ -9,6 +9,10 @@
  *   chart.setData(candles, mode, seconds);  // [{t,o,h,l,c}], call again as candles are revealed
  *   chart.setMarkers([{ t, price, side: "buy" | "sell" }]);
  *   chart.setLines([{ price, label, kind: "entry" | "stop" | "target" }]);
+ *   chart.setSeries([{ v: [one value or null per candle], colour, width, dash }]);   indicator lines
+ *   chart.setBands([{ a: time, b: time, colour, label }]);                              shaded sessions
+ *   chart.setVolume(true);                                                              bars along the bottom
+ *   A line with an id can be dragged: opts.onLine(id, price, done). opts.onHover(index or null) follows the pointer.
  *   chart.setTool("cursor" | "line" | "hline" | "vline" | "zone" | "measure" | "long" | "short" | "fib" | "erase");
  *   chart.undo(); chart.clearDrawings(); chart.removeSelected(); chart.resetView();
  *
@@ -40,7 +44,7 @@
     opts = opts || {};
     var g = canvas.getContext("2d");
     var st = { candles: [], lines: [], drawings: [], tool: "cursor", barW: 9, right: 0, autoY: true, y0: 0, y1: 1,
-               hover: null, draft: null, sel: -1, markers: [], dt: 300, fmt: { decimals: 2, tick: 0.01, pointSize: 1, pointName: "point" } };
+               hover: null, series: [], bands: [], vol: false, over: undefined, draft: null, sel: -1, markers: [], dt: 300, fmt: { decimals: 2, tick: 0.01, pointSize: 1, pointName: "point" } };
     var W = 0, H = 0, AX = 84, TX = 28, plotW = 0, plotH = 0, queued = false, fitted = false;
     var ptrs = {}, drag = null;
 
@@ -85,7 +89,7 @@
       measureSize();
       var n = st.candles.length;
       st.barW = clamp(plotW / 70, 4, 16);
-      st.right = n - 1 + 6;                    // a little empty space after the newest candle
+      st.right = n - 1 + Math.max(6, Math.round(100 / st.barW));                    // a little empty space after the newest candle
       st.autoY = true; fitted = true;
     }
     function autoRange() {
@@ -95,7 +99,7 @@
       if (lo === Infinity) { lo = 0; hi = 1; }
       st.lines.forEach(function (l) { lo = Math.min(lo, l.price); hi = Math.max(hi, l.price); });
       var pad = (hi - lo) * 0.1 || st.fmt.tick * 10;
-      st.y0 = lo - pad; st.y1 = hi + pad;
+      st.y0 = lo - pad * (st.vol ? 1.6 : 1); st.y1 = hi + pad * 1.9;       // room for the price readout above and volume below
     }
 
     /* ---------- drawing ---------- */
@@ -224,7 +228,7 @@
       var step = Math.max(nice((st.y1 - st.y0) / Math.max(2, plotH / 52)), st.fmt.tick), labels = [];
       for (var v = Math.ceil(st.y0 / step) * step; v <= st.y1; v += step) {
         var gy = Math.round(yOf(v)) + 0.5;
-        g.strokeStyle = rule; g.globalAlpha = 0.6; g.lineWidth = 1; g.beginPath(); g.moveTo(0, gy); g.lineTo(plotW, gy); g.stroke(); g.globalAlpha = 1;
+        g.strokeStyle = rule; g.globalAlpha = 0.5; g.lineWidth = 1; g.beginPath(); g.moveTo(0, gy); g.lineTo(plotW, gy); g.stroke(); g.globalAlpha = 1;
         labels.push(v);
       }
       // time labels
@@ -237,6 +241,20 @@
       }
 
       g.save(); g.beginPath(); g.rect(0, 0, plotW, plotH); g.clip();
+      // shaded sessions, behind everything
+      st.bands.forEach(function (b) {
+        var x0 = xOf(iAt(b.a) - 0.5), x1 = xOf(iAt(b.b) + 0.5); if (x1 < 0 || x0 > plotW) return;
+        g.globalAlpha = 0.09; g.fillStyle = b.colour; g.fillRect(x0, 0, x1 - x0, plotH); g.globalAlpha = 1;
+        g.font = "600 11px " + mono; var bw0 = g.measureText(b.label).width, seen = Math.min(x1, plotW) - Math.max(x0, 0);
+        if (seen > bw0 + 12) { g.fillStyle = muted; g.textAlign = "left"; g.textBaseline = "alphabetic"; g.fillText(b.label, Math.max(x0, 0) + 6, plotH * (st.vol ? 0.82 : 1) - 8 - (b.row || 0) * 15); }
+      });
+      // volume along the bottom fifth
+      if (st.vol) {
+        var va = Math.max(0, Math.floor(iOf(0))), vb = Math.min(n - 1, Math.ceil(iOf(plotW))), vm = 0;
+        for (k = va; k <= vb; k++) vm = Math.max(vm, st.candles[k].v || 0);
+        if (vm > 0) { g.globalAlpha = 0.28; for (k = va; k <= vb; k++) { var vc = st.candles[k], vh = (vc.v || 0) / vm * plotH * 0.18, vw = Math.max(1, Math.floor(st.barW * 0.7));
+          g.fillStyle = vc.c >= vc.o ? green : red; g.fillRect(Math.round(xOf(k)) - Math.floor(vw / 2), plotH - vh, vw, vh); } g.globalAlpha = 1; }
+      }
       // candles
       var bw = Math.max(1, Math.floor(st.barW * 0.7));
       for (k = Math.max(0, Math.floor(iOf(0)) - 1); k < n && k <= Math.ceil(iOf(plotW)) + 1; k++) {
@@ -246,6 +264,16 @@
         var top = yOf(Math.max(c.o, c.c)), hgt = Math.max(1, Math.abs(yOf(c.o) - yOf(c.c)));
         g.fillRect(x - Math.floor(bw / 2), top, bw, hgt);
       }
+      // indicator lines
+      st.series.forEach(function (s) {
+        g.strokeStyle = s.colour; g.lineWidth = s.width || 1.6; g.setLineDash(s.dash || []); g.lineJoin = "round"; g.beginPath();
+        var on = false, prev = null;
+        for (k = Math.max(0, Math.floor(iOf(0)) - 1); k < n && k <= Math.ceil(iOf(plotW)) + 1; k++) {
+          var sv = s.v[k]; if (sv == null || (s.steps && prev != null && prev !== sv)) on = false; prev = sv; if (sv == null) continue;
+          if (on) g.lineTo(xOf(k), yOf(sv)); else g.moveTo(xOf(k), yOf(sv)); on = true;
+        }
+        g.stroke(); g.setLineDash([]);
+      });
       st.drawings.forEach(function (d) { drawOne(d, false); });
       if (st.draft) drawOne(st.draft, true);
       if (st.drawings[st.sel]) handles(st.drawings[st.sel]).forEach(function (hd) {       // grab points on the selected drawing
@@ -263,7 +291,7 @@
       st.lines.forEach(function (l) {
         var col = colours[l.kind] || ink;
         hLine(l.price, col, l.kind === "entry" ? [] : [6, 4], 1.5);
-        if (l.label) pill(6, clamp(yOf(l.price), 12, plotH - 12), l.label, col, l.kind === "entry" ? paper : "#fff");
+        if (l.label) pill(plotW - 6, clamp(yOf(l.price), 12, plotH - 12), l.label, col, l.kind === "entry" ? paper : "#fff", true);
       });
       // last price line
       var last = n ? st.candles[n - 1] : null;
@@ -402,8 +430,13 @@
       if (!d) return null;
       return handles(d).filter(function (hd) { return Math.hypot(p.x - hd.x, p.y - hd.y) < reach; })[0] || null;
     }
+    /* The stop, target or order line under the pointer, if it can be dragged. */
+    function lineAt(p, reach) {
+      return st.lines.filter(function (l) { return l.id != null && Math.abs(yOf(l.price) - p.y) <= reach; }).sort(function (a, b) { return Math.abs(yOf(a.price) - p.y) - Math.abs(yOf(b.price) - p.y); })[0] || null;
+    }
     function setCursor(p) {
       var z = zone(p);
+      if (z === "plot" && st.tool === "cursor" && (drag ? drag.mode === "line" : !handleAt(p, 10) && lineAt(p, 6))) { canvas.style.cursor = "ns-resize"; return; }
       var over = z === "plot" && st.tool === "cursor" && !drag ? (handleAt(p, 10) ? "pointer" : hit(p) >= 0 ? "move" : null) : null;
       canvas.style.cursor = z === "price" ? "ns-resize" : z === "time" ? "ew-resize" : over ? over : st.tool === "cursor" ? (drag ? "grabbing" : "grab") : st.tool === "erase" ? "pointer" : "crosshair";
     }
@@ -427,6 +460,8 @@
       else if (st.tool === "cursor") {
         // a drawing under the pointer is picked up; empty chart is dragged around
         var reach = e.pointerType === "touch" ? 18 : 10, hd = handleAt(p, reach), k2 = hd ? st.sel : hit(p);
+        var ln = !hd && lineAt(p, e.pointerType === "touch" ? 14 : 6);
+        if (ln) { drag = { mode: "line", id: ln.id }; setCursor(p); redraw(); return; }
         if (hd) drag = { mode: "handle", h: hd };
         else if (k2 >= 0) {
           st.sel = k2;
@@ -470,6 +505,7 @@
           st.barW = clamp(drag.barW * Math.exp((drag.x - p.x) * 0.006), 2, 60); limitRight();
         } else if (drag.mode === "draw" && st.draft) st.draft.b = point(p);
         else if (drag.mode === "handle") drag.h.set(point(p));
+        else if (drag.mode === "line") { drag.price = snap(pOf(clamp(p.y, 2, plotH - 2))); if (opts.onLine) opts.onLine(drag.id, drag.price, false); }
         else if (drag.mode === "moveDraw" && st.drawings[st.sel]) {
           var dsel = st.drawings[st.sel], di = Math.round(iOf(p.x) - drag.i), dpr = pOf(p.y) - drag.p;   // whole candles at a time
           ["a", "b", "s", "g"].forEach(function (key) {
@@ -477,10 +513,17 @@
           });
         }
       }
-      setCursor(p); redraw();
+      hovered(); setCursor(p); redraw();
     });
+    function hovered() {
+      if (!opts.onHover) return;
+      var h = st.hover, i = h && h.x <= plotW && h.y <= plotH ? Math.round(iOf(h.x)) : null;
+      if (i != null && (i < 0 || i >= st.candles.length)) i = null;
+      if (i !== st.over) { st.over = i; opts.onHover(i); }
+    }
     function end(e) {
       delete ptrs[e.pointerId];
+      if (drag && drag.mode === "line" && drag.price != null && opts.onLine) { var dl = drag; drag = null; opts.onLine(dl.id, dl.price, e.type !== "pointercancel"); }
       if (drag && drag.mode === "draw" && st.draft) {
         var p = local(e);
         if (Math.hypot(p.x - drag.x, p.y - drag.y) > 5) { st.drawings.push(st.draft); st.sel = st.drawings.length - 1; st.draft = null; drag = null; setTool("cursor"); if (opts.onSelect) opts.onSelect(true); }
@@ -491,7 +534,7 @@
     }
     canvas.addEventListener("pointerup", end);
     canvas.addEventListener("pointercancel", end);
-    canvas.addEventListener("pointerleave", function () { st.hover = null; redraw(); });
+    canvas.addEventListener("pointerleave", function () { st.hover = null; hovered(); redraw(); });
     canvas.addEventListener("wheel", function (e) {
       e.preventDefault();
       var p = local(e), px = e.deltaMode === 1 ? 30 : 1;
@@ -549,6 +592,10 @@
       },
       setMarkers: function (m) { st.markers = m || []; redraw(); },
       setLines: function (lines) { st.lines = (lines || []).filter(function (l) { return l && isFinite(l.price); }); redraw(); },
+      setSeries: function (s) { st.series = s || []; redraw(); },
+      setBands: function (b) { st.bands = b || []; redraw(); },
+      setVolume: function (on) { st.vol = !!on; redraw(); },
+      dragging: function () { return drag && drag.mode === "line" ? drag.id : null; },
       setTool: function (name) { setTool(name, true); },
       getTool: function () { return st.tool; },
       undo: function () { st.drawings.pop(); st.sel = -1; if (opts.onSelect) opts.onSelect(false); redraw(); },

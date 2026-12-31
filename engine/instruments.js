@@ -63,6 +63,14 @@
              overnightFinancing: { long: 2.5, short: 0.5 }, rollover: { tz: NY, time: "17:00" }, sessionHours: FX };
   }
 
+  // Smaller coins. Cheap ones count moves in pips of 0.0001, because "0.0021 points" is hard to think in.
+  function coin(id, name, tick, spread, step, pips) {
+    return { id: id, name: name, type: "crypto", currency: "USD", tickSize: tick, pointSize: pips ? 0.0001 : 1, pointName: pips ? "pip" : "point",
+             valuePerPoint: pips ? 0.0001 : 1, sizeUnit: "coins", minSize: step, sizeStep: step, spread: spread, slippage: 0,
+             commission: { type: "percent", value: 0.1 }, margin: { type: "percent", value: 100 },
+             overnightFinancing: 0, rollover: { tz: "UTC", time: "00:00" }, sessionHours: "24/7" };
+  }
+
   var PROFILES = [
     future("NQ",  "Nasdaq 100 futures (E-mini)",  0.25, 20,  2.00, 1000),
     future("MNQ", "Nasdaq 100 futures (Micro)",   0.25, 2,   0.60, 100),
@@ -86,6 +94,9 @@
       valuePerPoint: 1, sizeUnit: "coins", minSize: 0.0001, sizeStep: 0.0001, spread: 1, slippage: 0,
       commission: { type: "percent", value: 0.1 }, margin: { type: "percent", value: 100 },
       overnightFinancing: 0, rollover: { tz: "UTC", time: "00:00" }, sessionHours: "24/7" },
+
+    coin("SOLUSD", "Solana / US dollar", 0.01, 0.02, 0.01), coin("BNBUSD", "BNB / US dollar", 0.01, 0.1, 0.001), coin("LINKUSD", "Chainlink / US dollar", 0.001, 0.003, 0.1),
+    coin("XRPUSD", "XRP / US dollar", 0.0001, 1, 1, true), coin("ADAUSD", "Cardano / US dollar", 0.0001, 1, 1, true), coin("DOGEUSD", "Dogecoin / US dollar", 0.00001, 0.2, 1, true),
 
     { id: "ETHUSD", name: "Ether / US dollar", type: "crypto", currency: "USD", tickSize: 0.01, pointSize: 1, pointName: "point",
       valuePerPoint: 1, sizeUnit: "coins", minSize: 0.001, sizeStep: 0.001, spread: 0.1, slippage: 0,
