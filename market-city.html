@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Market City: see 2,665 companies as a 3D city | BXTrades</title>
+<meta name="description" content="Walk around a 3D city where companies are towers. Taller means more sales, green is growing, red is shrinking. 2,665 companies, free.">
+<link rel="canonical" href="https://bxtrades.com/market-city">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BXTrades"><meta property="og:title" content="Market City | BXTrades"><meta property="og:description" content="Walk around a 3D city where companies are towers. Taller means more sales, green is growing, red is shrinking. 2,665 companies, free."><meta property="og:url" content="https://bxtrades.com/market-city"><meta property="og:image" content="https://bxtrades.com/images/og/market-city.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://bxtrades.com/images/og/market-city.jpg?v=1">
+<link rel="icon" href="/images/bx-icon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2"><meta name="theme-color" content="#0d1512">
+<script>window.goatcounter={referrer:function(){var r=document.referrer,u=navigator.userAgent||"";if(r)return r;if(/musical_ly|Bytedance|TikTok/i.test(u))return "https://tiktok.com";if(/Instagram/i.test(u))return "https://instagram.com";if(/Snapchat/i.test(u))return "https://snapchat.com";return ""}}</script>
+<script data-goatcounter="https://bxtrades.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d1512;--card:#16201b;--line:#2f3b35;--ink:#f1ebdd;--soft:#b9b4a5;--hi:#e8c25a;--up:#5ad79b;--down:#ff8272;--serif:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0}
+p{margin:0}.up{color:var(--up)}.down{color:var(--down)}[hidden]{display:none!important}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#c:active{cursor:grabbing}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="3D city of companies. Arrow keys turn it, plus and minus zoom. Use the company list to open a fact card."></canvas>
+
+<style>
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#labels button{position:absolute;left:0;top:0;pointer-events:auto;display:grid;justify-items:center;padding:5px 9px;min-height:44px;border-radius:9px;background:#0d1512d9;font-size:14px;line-height:1.25;white-space:nowrap;will-change:transform}
+#labels b{font-weight:600}#labels button.on{background:var(--hi);color:#17150c}#labels button.on span{color:inherit}
+#labels span{font-size:13px;font-variant-numeric:tabular-nums}
+header{position:fixed;z-index:2;left:0;right:0;top:0;padding:18px 20px 34px;background:linear-gradient(#0d151280 40%,#0d151200);pointer-events:none;display:flex;justify-content:space-between;gap:16px;align-items:start}
+#back{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-12px 0 -4px;color:var(--soft);text-decoration:none;font-size:15px}#back:hover{color:var(--ink)}header h1{font-size:clamp(30px,4.4vw,46px)}header p{color:var(--soft);margin-top:6px;max-width:34ch;text-shadow:0 1px 8px var(--bg)}
+header>div:last-child{pointer-events:auto;display:flex;gap:8px;flex:none}
+.pill{min-height:44px;padding:0 16px;border-radius:12px;background:#16201bee;border:1px solid var(--line);font-weight:500}.pill:hover{border-color:var(--soft)}
+#big{position:fixed;left:0;right:0;top:15%;text-align:center;pointer-events:none;padding:0 20px}
+#big b{display:block;font:600 clamp(40px,8vw,76px)/1 var(--serif);text-shadow:0 2px 24px var(--bg)}
+#big span{display:inline-block;margin-top:10px;font-size:18px;text-shadow:0 1px 10px var(--bg),0 0 4px var(--bg)}
+#wm{position:fixed;left:0;right:0;bottom:12%;text-align:center;font:600 26px var(--serif);display:none;pointer-events:none;text-shadow:0 1px 12px var(--bg)}
+body.film header,body.film #dock,body.film #card{display:none}body.film #wm{display:block}body.film #labels button{pointer-events:none}
+body.replay header p{visibility:hidden}
+@media(max-width:640px){header{padding:14px 16px}header p{font-size:14px;max-width:24ch}#big{top:19%}}
+</style>
+<noscript><p style="position:fixed;inset:40% 20px auto;text-align:center">Market City needs JavaScript switched on.</p></noscript><div id="labels"></div>
+<header><div id="hd"><a id="back" href="/"><svg viewBox="0 0 8 12" width="8" height="12" aria-hidden="true"><path d="M6.5 1l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>BXTrades</a><h1>Market City</h1><p id="sum">Loading companies</p></div>
+<div><button class="pill go" id="findB">Search</button></div></header>
+<div id="big" hidden aria-live="off"><b id="bigD"></b><span id="bigE"></span></div>
+<div id="wm">bxtrades.com</div>
+
+<style>
+#dock{position:fixed;left:0;right:0;bottom:0;padding:26px 20px 12px;background:linear-gradient(#0d151200,#0d1512f2 34%)}
+#dock>div{max-width:1100px;margin:auto}
+.row{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+.row>*{flex:none}.row+.row{margin-top:8px}
+.row .pill[aria-pressed=true]{background:var(--ink);color:#161a17;border-color:var(--ink)}
+#play{width:48px;height:48px;border-radius:50%;background:var(--hi);color:#17150c;display:grid;place-items:center}
+#play svg{width:20px;fill:currentColor}
+#tl{flex:1 1 0;height:44px;margin:0;accent-color:var(--hi);cursor:pointer}
+#now{width:84px;text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.city{display:flex;align-items:center;gap:10px;border-color:var(--hi);color:var(--hi)}.city svg{width:12px;fill:none;stroke:currentColor;stroke-width:2}#csw{font-size:14px;color:var(--soft)}
+
+.seg{display:inline-flex;gap:2px;padding:3px;margin-bottom:10px;border-radius:14px;background:#0f1814e6;border:1px solid var(--line);max-width:100%}.seg button{min-height:44px;padding:0 18px;border-radius:11px;color:var(--soft);font-weight:500}.seg button[aria-selected=true]{background:var(--hi);color:#17150c;font-weight:600}
+.grp{display:inline-flex;border:1px solid var(--line);border-radius:12px;background:#16201bee;overflow:hidden}.grp button{min-height:44px;padding:0 14px;color:var(--soft)}.grp button+button{border-left:1px solid var(--line)}.grp button[aria-pressed=true]{background:#2f3d36;color:var(--ink);font-weight:500}.lab{font-size:14px;color:var(--soft);padding-left:8px}
+@media(max-width:640px){.seg{display:flex}.seg button{flex:1;padding:0 4px;font-size:15px}[data-in=city]{flex-wrap:wrap}[data-in=city] #csw{display:none}#modes,#scenes{width:100%}#modes button,#scenes button{flex:1 1 auto;padding:0 6px;font-size:14px;white-space:nowrap}}
+#dock p{font-size:13px;color:var(--soft);margin-top:8px}
+select{min-height:44px;padding:0 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:16px}
+</style>
+<div id="dock"><div>
+<div class="seg" role="tablist" aria-label="Controls"><button role="tab" data-seg="city">City</button><button role="tab" data-seg="time">Timeline</button><button role="tab" data-seg="find">Research</button><button role="tab" data-seg="play">Explore</button></div>
+<div class="row" data-in="city"><button class="pill city" id="cityB"><span></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button><span class="lab" id="csw">Colour by</span><div class="grp" id="modes"></div></div>
+<div data-in="time"><div class="row"><button id="play" aria-label="Play"></button><input type="range" id="tl" min="0" step="0.01" aria-label="Year"><span id="now"></span></div><div class="row"><div class="grp" id="scenes"></div></div></div>
+<div class="row" data-in="find"><button class="pill" id="scB">Screener</button><button class="pill" id="cmpB">Compare</button><button class="pill" id="pfB">Portfolio</button><button class="pill" id="waB">Watchlist</button><button class="pill" id="noB">Notes</button></div>
+<div class="row" data-in="play"><button class="pill" id="myB">Mystery tower</button><button class="pill" id="trB">Tour</button><button class="pill" id="filmB">Film</button><button class="pill" id="wxB">Weather</button></div>
+<p><span id="tot">Thousands of</span> companies, from official reports filed with the US regulator (SEC) up to 31 Dec 2026. No share prices. Education only, not financial advice.</p>
+</div></div>
+
+<style>
+#card{position:fixed;z-index:3;right:16px;top:78px;bottom:166px;width:min(400px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:18px;overflow-y:auto;padding:20px;overscroll-behavior:contain}
+#card.wide{width:min(560px,calc(100vw - 32px))}
+#card h2{font-size:30px}#card .x{position:sticky;float:right;top:0;width:44px;height:44px;margin:-8px -8px 0 0;border-radius:50%;background:var(--card);font-size:24px;line-height:1}
+#card .pr{font-size:20px;margin:8px 0 14px;font-variant-numeric:tabular-nums}#card .pr small{font-size:14px;color:var(--soft);display:block}
+#card h3{font-size:16px;font-weight:600;margin:20px 0 6px}#card .s{color:var(--soft);font-size:15px}
+.tabs{display:flex;gap:4px;margin-top:14px}.tabs button{min-height:44px;padding:0 14px;border-radius:10px;color:var(--soft)}.tabs button[aria-pressed=true]{background:#26322c;color:var(--ink)}
+.ch{display:block;width:100%;height:150px;touch-action:pan-y}.ch text{font-size:13px;fill:var(--soft)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:16px}.g b{display:block;font:600 24px/1.2 var(--serif)}.g span{font-size:14px;color:var(--soft);display:block;line-height:1.35}
+.yr{display:grid;grid-template-columns:44px 1fr;gap:4px 10px;align-items:center;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
+.yr div{position:relative;height:24px;display:flex;align-items:center;gap:8px;white-space:nowrap}.yr i{display:block;height:100%;border-radius:4px;background:#54695e;position:relative;flex:none;min-width:2px}.yr u{position:absolute;inset:0 auto 0 0;background:var(--hi);border-radius:4px}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.cta .pill,.cta a{display:inline-flex;align-items:center;color:inherit;text-decoration:none}
+.cm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.cm select{width:100%;font-weight:600}
+.cr{margin-top:14px;font-variant-numeric:tabular-nums}.cr>span{font-size:14px;color:var(--soft)}.cr div{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;line-height:1.5}.cr i{display:block;height:10px;border-radius:5px;min-width:2px}
+@media(max-width:640px){#card,#card.wide{left:0;right:0;bottom:0;top:auto;width:auto;max-height:62%;border-radius:20px 20px 0 0;border-width:1px 0 0;padding:18px 18px 28px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips .pill{padding:0 14px}.chips small{color:var(--soft);font-size:13px}.chips [aria-pressed=true],.chips [aria-pressed=true] small{background:var(--ink);color:#161a17}.chips :disabled{opacity:.4;cursor:default}
+.srch{display:flex;gap:8px;margin-top:18px}.srch input{flex:1;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#0f1814;color:var(--ink);font:inherit}
+#res{margin-top:10px}#res>.pill{margin:4px 0 10px}.rw{display:flex;border-bottom:1px solid var(--line)}.rw button:first-child{flex:1;text-align:left;padding:10px 4px}.rw b{display:block;font-weight:600}.rw span{font-size:14px;color:var(--soft)}.rw .ad{width:52px;display:grid;place-items:center}
+.rw i{width:28px;height:28px;border-radius:50%;border:2px solid var(--soft);display:grid;place-items:center;font-style:normal}.rw i::before{content:"+";font-size:19px;line-height:1}.rw [aria-pressed=true] i{background:var(--hi);border-color:var(--hi);color:#17150c}.rw [aria-pressed=true] i::before{content:"✓";font-size:14px;font-weight:600}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}dt{color:var(--soft);flex:none}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.cm input{width:100%;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid;background:#0f1814;color:var(--ink);font:600 16px "IBM Plex Sans",system-ui,sans-serif}.tabs{overflow-x:auto}
+.go{background:var(--hi)!important;color:#17150c!important;border-color:var(--hi)!important;font-weight:600}.go:disabled{opacity:.4}#csw{padding-left:8px}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:12px}.tot>b{font:600 clamp(32px,7vw,42px)/1 var(--serif)}.cur{display:flex;gap:4px}.cur button{width:44px;height:44px;border-radius:50%;color:var(--soft)}.cur [aria-pressed=true]{background:#26322c;color:var(--ink)}#pcity{margin-top:16px;width:100%}
+.vl{text-align:right;padding:10px 4px;font-variant-numeric:tabular-nums;flex:none}.vl b{display:block;font-weight:600}.vl span{font-size:14px;color:var(--soft)}.vl .up{color:var(--up)}.vl .down{color:var(--down)}.hd .ad{width:44px;font-size:20px;color:var(--soft)}
+.bar{display:grid;grid-template-columns:minmax(90px,150px) 1fr 44px;gap:10px;align-items:center;padding:5px 0;font-size:15px}.bar div{height:10px;border-radius:5px;background:#0f1814}.bar i{display:block;height:100%;border-radius:5px;background:var(--hi);min-width:3px}.bar b{text-align:right}
+#ph{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ph input:first-child,#ph button{grid-column:1/-1}#ph input,#card textarea{width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0f1814;color:var(--ink);font:inherit}#card textarea{resize:vertical;display:block}#hm{min-height:24px;margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
+.nt{display:block;width:100%;text-align:left;padding:12px 4px;border-bottom:1px solid var(--line)}.nt b{display:block}.nt span{color:var(--soft);white-space:pre-wrap}.own{margin-top:12px;padding:12px 14px;border-radius:12px;background:#26322c}
+.qc{list-style:none;margin:0 0 6px;padding:0}.qc li{padding:5px 0 5px 28px;position:relative}.qc li::before{position:absolute;left:0;font-weight:600}.qc .y::before{content:"✓";color:var(--up)}.qc .n::before{content:"–";color:var(--soft)}#wb[aria-pressed=true]{border-color:var(--hi);color:var(--hi)}
+.fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.fl label{font-size:14px;color:var(--soft)}.fl select{width:100%;margin-top:4px;color:var(--ink)}
+#big.tr{top:auto;bottom:16%;background:linear-gradient(#0d151200,#0d1512cc 30%,#0d1512cc 70%,#0d151200);padding:34px 20px}#big.tr>b{font-size:clamp(32px,6vw,54px)}#big.tr span{max-width:46ch}#big.tr span b{font-weight:600}body.tour #wm{bottom:7%;font-size:20px}
+body[data-sky=day] header{background:linear-gradient(#0d1512d9 50%,#0d151200)}body[data-sky=day] #dock{background:linear-gradient(#0d151200,#0d1512f2 22%)}body[data-sky=day] #big b,body[data-sky=day] #big span,body[data-sky=day] #wm{text-shadow:0 1px 3px #0d1512,0 2px 18px #0d1512}
+.bc{display:flex;align-items:flex-end;gap:3px;height:150px;margin-top:12px}.bc div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.bc i{width:100%;background:#54695e;border-radius:3px 3px 0 0;position:relative;min-height:2px}.bc u{position:absolute;inset:auto 0 0 0;background:var(--hi);border-radius:2px 2px 0 0}.bc .neg{background:#a4564d}.bc span{font-size:13px;color:var(--soft);height:22px;padding-top:4px;white-space:nowrap}
+.pay{display:flex;align-items:center;gap:8px;margin:10px 0}.pay input{width:130px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#0f1814;color:var(--ink);font:inherit}.clue{padding:10px 0;border-bottom:1px solid var(--line)}.clue small{display:block;font-size:14px;color:var(--soft)}.gs{padding:6px 0}.gs b{font-weight:600}
+#bn{margin-top:16px}.secs{margin-top:10px}.secs small{color:var(--soft);font-size:13px}.secs [aria-pressed=true] small{color:#161a17}.yr em{font-style:normal}#card .tabs{flex-wrap:wrap}
+</style>
+<section id="card" hidden aria-live="polite"></section>
+
+<script src="/vendor/three-0.160.0.min.js"></script>
+<script>{
+const D={},$=i=>document.getElementById(i),N=17;
+const yName=i=>i>=N?'Latest':String(2009+i);
+const SEC={tech:'Tech',media:'Internet and media',shop:'Shops, cars and travel',food:'Food and household',money:'Banks and insurance',health:'Health',industry:'Industry and defence',energy:'Oil and gas',power:'Power and water',property:'Property',materials:'Materials'};
+const BASE={big:'Biggest by sales',prof:'Most profitable',grow:'Fastest growing',abr:'Outside the US',fresh:'Newest reports',my:'My own',pf:'Portfolio'},MAX=150;
+const CUR={CNY:'Chinese yuan',JPY:'Japanese yen',CHF:'Swiss francs',EUR:'euros',GBP:'pounds',CAD:'Canadian dollars',HKD:'Hong Kong dollars',TWD:'Taiwan dollars',INR:'Indian rupees',KRW:'Korean won',BRL:'Brazilian reais',ZAR:'South African rand',DKK:'Danish kroner',SEK:'Swedish kronor'};let ORD=[];const AL={};
+const SC=[['Latest',N,N],['Watch them grow',0,N],['Covid years',10,12],['AI boom',13,N]];
+const EV=[[1,'Tesla joins the market','TSLA'],[3,'Facebook joins the market','META'],[11,'Covid lockdowns'],[13,'ChatGPT launches in November']];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let IDS=[],t=N,playing=null,sel=null,mode='grow',film=false,cmp=null,scene=0,panel=false;
+const cfg={base:'big',n:10,secs:[],my:[]};
+try{const s=JSON.parse(localStorage.getItem('marketcity-v2'));if(s&&BASE[s.base]){cfg.base=s.base;cfg.n=[10,25,50,100].includes(s.n)?s.n:10;cfg.secs=(s.secs||[]).filter(x=>SEC[x]);cfg.my=s.my||[]}}catch{}
+const save=()=>{try{localStorage.setItem('marketcity-v2',JSON.stringify(cfg))}catch{}};
+const ALL=()=>ORD;
+const pool=()=>{const b=cfg.base,by=f=>[...ORD].sort((x,y)=>f(D[y])-f(D[x]));
+ return b==='prof'?by(c=>c.ni??-1e9).filter(i=>D[i].ni>0):b==='grow'?by(c=>c.g??-1e9).filter(i=>D[i].v>=1&&D[i].g>0&&D[i].g<900):b==='abr'?ORD.filter(i=>D[i].co!=='United States'):b==='fresh'?ORD.filter(i=>D[i].v>=1).sort((x,y)=>(D[y].f||'').localeCompare(D[x].f||'')||D[y].v-D[x].v):ORD};
+const choose=()=>cfg.base==='pf'?pf.filter(h=>D[h.id]).sort((a,b)=>worth(b)-worth(a)).map(h=>h.id):cfg.base==='my'?ALL().filter(i=>cfg.my.includes(i)):pool().filter(i=>!cfg.secs.length||cfg.secs.includes(D[i].s)).slice(0,cfg.n);
+const cityName=()=>cfg.base==='pf'?'My portfolio':cfg.base==='my'?'My city':BASE[cfg.base]+(cfg.secs.length===1?': '+SEC[cfg.secs[0]]:cfg.secs.length?`: ${cfg.secs.length} sectors`:cfg.n<100?`: top ${cfg.n}`:'');
+
+const near0=(a,i)=>{for(;i>=0;i--)if(a[i]!=null)return a[i];return null};
+const val=(id,x)=>{const c=D[id];if(x>=N-.001||!c.p)return c.v;const a=Math.floor(x),p=near0(c.p,a);if(p==null)return null;const q=a+1>=N?c.v:c.p[a+1]??p;return p+(q-p)*(x-a)};
+const pval=(id,x)=>{const c=D[id];if(x>=N-.001||!c.o)return c.ni;const a=Math.floor(x),p=near0(c.o,a);if(p==null)return null;const q=a+1>=N?c.ni??p:c.o[a+1]??p;return p+(q-p)*(x-a)};
+const chg=(id,x=t)=>{const a=val(id,x),b=x<1?null:val(id,x-1);return a==null||!b?null:(a/b-1)*100};
+const mar=id=>D[id].ni==null?null:D[id].ni/D[id].v*100;
+const live=()=>t>=N-.001,em=()=>mode==='gain'&&cfg.base!=='pf'?'grow':mode;
+const move=id=>live()?({grow:D[id].g,qtr:D[id].q,keep:mar(id),gain:gainOf(id)})[em()]??null:chg(id);
+const SAY={grow:'sales in its latest year',qtr:'sales in its latest quarter, against a year before',keep:'of its sales kept as profit',gain:'since you bought'};
+const pct=(v,d=1)=>{if(v==null)return'New';const q=Math.abs(v)>=100?0:d;if(Math.abs(v)<.05)return'0%';return(v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString('en-GB',{minimumFractionDigits:q,maximumFractionDigits:q})+'%'};
+const cls=v=>v==null?'':v>0?'up':v<0?'down':'';
+const money=b=>b>=1000?'$'+(b/1000).toFixed(2)+' trillion':b>=10?'$'+Math.round(b)+' billion':b>=1?'$'+b.toFixed(1)+' billion':'$'+Math.round(b*1000)+' million';
+const short=b=>money(b).replace(' trillion','tn').replace(' billion','bn').replace(' million','m');
+const usd=(v,y='$')=>y+v.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+const nice=d=>d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'';
+const shards={},ensure=ids=>Promise.all([...new Set(ids.map(i=>D[i].z))].map(n=>shards[n]??=fetch(`/data/market-city/${n}.json?v=1`).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(a=>a.forEach(c=>Object.assign(D[c.id],c))).catch(e=>{delete shards[n];throw e})));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fin=id=>{const c=D[id],ys=c.p.map((v,i)=>v!=null?2009+i:0).filter(Boolean);if(!ys.length)return null;return{ys,y:c.y,rev:c.v,ni:c.ni,g:c.g,mar:c.ni==null?null:c.ni/c.v}};
+const kept=m=>m==null?'n/a':m>=0?Math.round(m*100)+'c':m>-1?'−'+Math.round(-m*100)+'c':'−$'+(-m).toFixed(2);
+
+/* ---------- city ---------- */
+let R=null,S,city,cam,groups={},labels={},hit=[],ray,th=.55,ph=1.13,rad=90,tgt,goal,auto=!still,W=1,H=1,rim=22,tall=23,capMax=1,mats={};
+const fogU={value:null},Uw={fogc:{value:null},topc:{value:null},glo:{value:null},amb:{value:null},snow:{value:0},mist:{value:0},flash:{value:0},far:{value:60},st:{value:0}};
+const SKIES={night:[[.004,.0075,.006],[.004,.008,.016],[.05,.032,.01],[1,1,1],.28],sunset:[[.15,.05,.034],[.018,.02,.075],[.8,.27,.06],[3,1.7,1.5],.42],day:[[.36,.5,.62],[.07,.2,.46],[.2,.2,.17],[7.5,8,8],1.15]},WX={auto:'Follow the city',clear:'Clear',rain:'Rain',storm:'Storm',snow:'Snow',fog:'Fog',fire:'Fireworks'},SK={night:'Night',sunset:'Sunset',day:'Day'};
+let sky={w:'auto',s:'night'},want={wet:0,fire:0,snow:0,mist:0,storm:0},bolt=0;try{const q=JSON.parse(localStorage.getItem('marketcity-sky'));if(q&&WX[q.w]&&SKIES[q.s])sky=q}catch{}
+let signs=[];
+const HT=c=>c?Math.max(.5,tall*Math.sqrt(c/capMax)):0,homeY=()=>7*Math.pow(Math.max(1,rim/22),.5);
+function init(){
+ const T=THREE;R=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,2));
+ S=new T.Scene();S.background=new T.Color(0x0d1512);cam=new T.PerspectiveCamera(38,1,1,1500);tgt=new T.Vector3(0,7,0);goal=tgt.clone();ray=new T.Raycaster();fogU.value=new T.Vector2(38,92);{const k=SKIES[sky.s];['fogc','topc','glo','amb'].forEach((n,i)=>Uw[n].value=new T.Vector3(...k[i]))}
+ const vs=`varying vec3 P;varying vec3 Nn;void main(){vec4 w=modelMatrix*vec4(position,1.);P=w.xyz;Nn=normal;gl_Position=projectionMatrix*viewMatrix*w;}`;
+ const fs=`precision highp float;varying vec3 P;varying vec3 Nn;uniform vec3 col;uniform vec2 fog;uniform vec3 fogc,amb;uniform float lit,glow,seed,hero,top,den,snow,mist,flash,far;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7))+seed)*43758.5453);}
+ void main(){vec3 n=normalize(Nn);float L=.35+.65*max(0.,dot(n,normalize(vec3(.5,.7,.6))));
+ vec3 base=mix(vec3(.055,.085,.072),vec3(.07,.12,.10),hero)*L*.5*(amb+flash*7.);base=mix(base,col*(base.g*1.5+.02),hero*.82*clamp((amb.g-1.)/5.,0.,1.));vec3 c=base;
+ if(abs(n.y)<.5){vec3 tg=normalize(cross(vec3(0,1,0),n));float u=dot(P,tg);vec2 g=vec2(u*(hero>.5?2.2:1.7),P.y*1.5)*den;vec2 id=floor(g),f=fract(g);
+  vec2 fw=fwidth(g);float bl=clamp(max(fw.x,fw.y)*1.3-.25,0.,1.);
+  float w=step(.18,f.x)*step(f.x,.82)*step(.25,f.y)*step(f.y,.8);float r=h(id+floor(n.xz*9.));float on=step(1.-lit,r);
+  float v=mix(w*on*(.55+.45*h(id+3.)),lit*.3,bl);vec3 wc=mix(vec3(.75,.48,.17),col,hero);c+=wc*v*mix(.5,1.,hero);
+  c+=col*hero*(.03+.10*glow)*smoothstep(0.,1.,P.y/max(top,1.));}
+ else if(n.y>.5){c=mix(base*1.1,col*.55,hero*.85);c=mix(c,vec3(.13,.15,.18)*min(amb,vec3(5.))+flash*.3,snow*(hero>.5?.55:.85));}
+ float vd=distance(P,cameraPosition);c=mix(c,fogc+mist*vec3(.02,.026,.026)*min(amb,vec3(4.)),mist*min(.93,smoothstep(far*.6,far*1.9,vd)+exp(-P.y*.22)*.55));
+ c=mix(c,fogc,smoothstep(fog.x,fog.y,length(P.xz)));gl_FragColor=vec4(c,1.);
+ #include <colorspace_fragment>
+ }`;
+ mats.make=(hero,seed,den=1)=>new T.ShaderMaterial({vertexShader:vs,fragmentShader:fs,uniforms:{fog:fogU,fogc:Uw.fogc,amb:Uw.amb,snow:Uw.snow,mist:Uw.mist,flash:Uw.flash,far:Uw.far,den:{value:den},col:{value:new T.Color(1,1,1)},lit:{value:hero?.72:.3},glow:{value:0},seed:{value:seed},hero:{value:hero},top:{value:1}}});
+ const pc=document.createElement('canvas');pc.width=pc.height=128;const p2=pc.getContext('2d'),pg=p2.createRadialGradient(64,64,6,64,64,64);pg.addColorStop(0,'#fff');pg.addColorStop(.35,'#ffffff55');pg.addColorStop(1,'#fff0');p2.fillStyle=pg;p2.fillRect(0,0,128,128);mats.pool=new T.CanvasTexture(pc);
+ try{post()}catch(e){console.error(e);fx=null}
+ resize();addEventListener('resize',resize);controls();requestAnimationFrame(tick)}
+// Headlights and tail lights along the avenues, and stars above
+const clock={value:0};
+function dots(n,fill,size){const T=THREE,A=new Float32Array(n*3),B=new Float32Array(n*3),K=new Float32Array(n*3),F=new Float32Array(n*2);for(let i=0;i<n;i++){const q=fill(i);A.set(q.a,i*3);B.set(q.b||q.a,i*3);K.set(q.c,i*3);F.set([Math.random(),q.v||0],i*2)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(A,3));g.setAttribute('to',new T.BufferAttribute(B,3));g.setAttribute('tint',new T.BufferAttribute(K,3));g.setAttribute('f',new T.BufferAttribute(F,2));
+ const m=new T.Points(g,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:clock,size:{value:size}},vertexShader:`attribute vec3 to,tint;attribute vec2 f;uniform float t,size;varying vec3 c;varying float a;void main(){float k=fract(f.x+t*f.y);c=tint;a=f.y>0.?smoothstep(0.,.05,k)*smoothstep(1.,.95,k):.35+.5*f.x;vec4 p=modelViewMatrix*vec4(mix(position,to,k),1.);gl_Position=projectionMatrix*p;gl_PointSize=f.y>0.?clamp(size/-p.z,1.6,9.):size*(.6+f.x);}`,fragmentShader:`varying vec3 c;varying float a;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(c*c,a*smoothstep(.5,.15,d));\n#include <colorspace_fragment>\n}`}));m.frustumCulled=false;city.add(m);return m}
+function cars(ds){const L=[];for(const d of ds){const a=d.x-d.w/2-2.3,b=d.x+d.w/2+2.3,y=d.z0-2.3,z=d.z1+2.3;L.push([a,y,b,y],[a,z,b,z],[a,y,a,z],[b,y,b,z])}
+ if(L.length)dots(Math.min(700,L.length*16),i=>{const[x0,z0,x1,z1]=L[i%L.length],f=i&4,len=Math.hypot(x1-x0,z1-z0),h=z0===z1,o=f?.4:-.4,p=[x0+(h?0:o),.35,z0+(h?o:0)],q=[x1+(h?0:o),.35,z1+(h?o:0)];return{a:f?p:q,b:f?q:p,c:f?[1,.93,.75]:[1,.2,.12],v:(2.2+Math.random()*2)/len}},420);
+ const S=rim*9;mats.stars=dots(420,()=>{const u=Math.random()*6.283,e=.02+Math.random()*.6;return{a:[Math.cos(u)*Math.cos(e)*S,Math.sin(e)*S,Math.sin(u)*Math.cos(e)*S],c:[.95,.92,.82]}},2.4)}
+// Put each sector in its own district, then pack the districts into rows
+function plan(ids){const C=8,G=4.5,STRIP=3.6,by={};ids.forEach(i=>(by[D[i].s]??=[]).push(i));
+ const ds=Object.entries(by).map(([s,l])=>{const c=l.length<4?l.length:Math.ceil(Math.sqrt(l.length*1.25)),r=Math.ceil(l.length/c);return{s,l,c,r,w:Math.max(c*C,SEC[s].length*.8),d:r*C+STRIP}}).sort((a,b)=>b.d-a.d||b.w-a.w);
+ const wide=Math.max(...ds.map(d=>d.w),Math.sqrt(ds.reduce((a,d)=>a+(d.w+G)*(d.d+G),0))*1.08),rows=[];
+ for(const d of ds){let r=rows.find(r=>r.w+d.w+G<=wide+1);if(!r)rows.push(r={w:0,d:d.d,l:[]});r.l.push(d);r.w+=d.w+G}
+ rows.sort((a,b)=>b.d-a.d);const o=[];rows.forEach((r,i)=>i%2?o.push(r):o.unshift(r));
+ const Z=o.reduce((a,r)=>a+r.d+G,-G);let z=-Z/2;const pos={};let far=12;
+ for(const r of o){let x=-(r.w-G)/2;for(const d of r.l){d.x=x+d.w/2;d.z0=z;d.z1=z+d.d;
+   d.l.forEach((id,k)=>{const row=Math.floor(k/d.c),n=row===d.r-1?d.l.length-row*d.c:d.c;pos[id]=[d.x+(k%d.c-(n-1)/2)*C,z+(row+.5)*C]});
+   far=Math.max(far,Math.hypot(Math.abs(d.x)+d.w/2,Math.max(-d.z0,d.z1)));x+=d.w+G}z+=r.d+G}
+ return{ds,pos,far}}
+let turn=0;
+async function build(){
+ const want=choose(),me=++turn;try{await ensure(want)}catch(e){console.error(e);$('sum').textContent='Some company data didn’t load. Check your connection and try again.';return}
+ if(me!==turn)return;IDS=want;sel=IDS.includes(sel)?sel:null;$('cityB').firstChild.textContent=cityName();
+ $('labels').innerHTML='';labels={};
+ for(const id of IDS){const b=document.createElement('button');b.innerHTML='<b></b><span></span>';b.firstChild.textContent=D[id].n;b.onclick=()=>open(id);$('labels').append(b);labels[id]=b;b.style.visibility='hidden'}
+ if(R)raise();ui();if(panel&&$('bn'))note()}
+function raise(){const T=THREE,old=groups;
+ if(city){S.remove(city);city.traverse(o=>{if(o.material===solidMat)return;o.geometry?.dispose();if(o.material){if(o.material.map&&o.material.map!==mats.pool)o.material.map.dispose();o.material.dispose()}})}
+ city=new T.Group();S.add(city);groups={};hit=[];
+ const{ds,pos,far}=IDS.length?plan(IDS):{ds:[],pos:{},far:18};rim=Math.max(18,far);capMax=Math.max(1,...IDS.map(i=>size(i,N)));const k=Math.max(1,rim/24);tall=23*Math.pow(Math.max(1,rim/24),.5);fogU.value.set(rim*1.5,rim*3.5);
+ // ground: blocks, districts and lit avenues
+ const GS=rim*7,Q=2048,gc=document.createElement('canvas');gc.width=gc.height=Q;const g=gc.getContext('2d'),X=v=>(v/GS+.5)*Q,U=v=>v/GS*Q,sp=5*k;g.fillStyle='#101a16';g.fillRect(0,0,Q,Q);g.fillStyle='#182520';
+ for(let x=0;x<GS/2;x+=sp)for(const s of[-1,1]){g.fillRect(X(s*x)-U(.5*k),0,U(k),Q);g.fillRect(0,X(s*x)-U(.5*k),Q,U(k))}
+ const lamp=(x,z,w,d)=>{g.fillStyle='#26301f';g.fillRect(X(x),X(z),U(w),U(d));const along=w>d,n=Math.round((along?w:d)*1.5);for(let i=0;i<n;i++){g.fillStyle=Math.random()<.5?'#e8c25a99':'#f1ebdd77';const o=Math.random()*(along?w:d),l=(Math.random()<.5?.3:.62)*(along?d:w);g.fillRect(X(along?x+o:x+l),X(along?z+l:z+o),Math.max(1.5,U(.3)),Math.max(1.5,U(.3)))}};
+ for(const d of ds){const a=d.x-d.w/2;g.fillStyle='#131f1a';g.fillRect(X(a),X(d.z0),U(d.w),U(d.d));lamp(a-3.4,d.z0-3.4,d.w+6.8,2.2);lamp(a-3.4,d.z1+1.2,d.w+6.8,2.2);lamp(a-3.4,d.z0-3.4,2.2,d.d+6.8);lamp(a+d.w+1.2,d.z0-3.4,2.2,d.d+6.8)}
+ const rg=g.createRadialGradient(Q/2,Q/2,U(rim*1.3),Q/2,Q/2,U(rim*3.3));rg.addColorStop(0,'#0000');rg.addColorStop(1,'#000');g.globalCompositeOperation='destination-out';g.fillStyle=rg;g.fillRect(0,0,Q,Q);g.globalCompositeOperation='source-over';
+ const gt=new T.CanvasTexture(gc);gt.colorSpace=T.SRGBColorSpace;gt.anisotropy=8;const gr=new T.Mesh(new T.PlaneGeometry(GS,GS),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{map:{value:gt},amb:Uw.amb,snow:Uw.snow,mist:Uw.mist,flash:Uw.flash,far:Uw.far,fogc:Uw.fogc},vertexShader:`varying vec2 u;varying vec3 P;void main(){u=uv;vec4 w=modelMatrix*vec4(position,1.);P=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,fragmentShader:`uniform sampler2D map;uniform vec3 amb,fogc;uniform float snow,mist,flash,far;varying vec2 u;varying vec3 P;void main(){vec4 t=texture2D(map,u);float l=max(t.r,t.g);vec3 c=t.rgb*(l>.06?vec3(1.):amb*.8+.2+flash*5.);c=mix(c,vec3(.07,.085,.105)*min(amb,vec3(5.))+flash*.2,snow*.72*(1.-smoothstep(.03,.12,l)));float d=distance(P,cameraPosition);c=mix(c,fogc+mist*vec3(.02,.026,.026)*min(amb,vec3(4.)),mist*min(.93,smoothstep(far*.6,far*1.9,d)+.5));gl_FragColor=vec4(c,t.a);\n#include <colorspace_fragment>\n}`}));gr.renderOrder=-1;gr.rotation.x=-Math.PI/2;city.add(gr);
+ cars(ds);heavens();
+ // the ordinary buildings around the districts, and little ones between the towers
+ let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,P=[],Nr=[],box=(x,z,w,d,h)=>{const b=new T.BoxGeometry(w,h,d).toNonIndexed();b.translate(x,h/2,z);P.push(...b.attributes.position.array);Nr.push(...b.attributes.normal.array);b.dispose()};
+ const inside=(x,z,m)=>ds.some(d=>Math.abs(x-d.x)<d.w/2+m&&z>d.z0-m&&z<d.z1+m),lim=rim*3.1;
+ for(let x=sp/2;x<lim;x+=sp)for(let z=sp/2;z<lim;z+=sp)for(const[a,b]of[[1,1],[-1,1],[1,-1],[-1,-1]])for(const[ox,oz]of[[-1.1,-1.1],[1.1,-1.1],[-1.1,1.1],[1.1,1.1]]){const X=a*x+ox*k,Z=b*z+oz*k,d=Math.hypot(X,Z);if(d>lim||rnd()<.25||inside(X,Z,3.6+.8*k))continue;box(X,Z,1.7*k*(.7+rnd()*.3),1.7*k*(.7+rnd()*.3),k*(d<rim*1.15?.5+rnd():1+rnd()*rnd()*5.5))}
+ for(const id of IDS){const[x,z]=pos[id];for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]])if(rnd()<.8)box(x+a*3.25,z+b*3.25,.8+rnd()*.5,.8+rnd()*.5,.4+rnd()*1.1)}
+ const bg=new T.BufferGeometry();bg.setAttribute('position',new T.Float32BufferAttribute(P,3));bg.setAttribute('normal',new T.Float32BufferAttribute(Nr,3));city.add(new T.Mesh(bg,mats.make(0,1,1/Math.pow(k,.8))));
+ // district names on the ground
+ signs=[];const mine=city,paint=()=>{if(mine===city)for(const d of ds){const c=document.createElement('canvas'),q=c.getContext('2d'),F='600 84px "Source Serif 4",Georgia,serif';q.font=F;c.width=Math.ceil(q.measureText(SEC[d.s]).width)+20;c.height=112;q.font=F;q.textAlign='center';q.textBaseline='middle';q.fillStyle='#e9e2d0';q.fillText(SEC[d.s],c.width/2,58);const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=8;let h=3,w=h*c.width/112;if(w>d.w+3){h*=(d.w+3)/w;w=d.w+3}const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(d.x,.05,d.z1-1.5);city.add(m);signs.push(m)}};
+ document.fonts.load('600 84px "Source Serif 4"').then(paint,paint);
+ IDS.forEach((id,i)=>{const[x,z]=pos[id],sd=[...id].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7),n=[4,6,8,4,6][sd%5],kind=(sd>>4)%6,w=4.5+(sd>>7)%3*.35,tw=n===4?0:(sd>>9)%4*.15,G=new T.Group();G.position.set(x,0,z);const m=mats.make(1,sd%97),body=new T.Group();
+  const part=(r,y0,y1)=>{const q=new T.CylinderGeometry(r*.97,r,y1-y0,n,1).toNonIndexed();q.rotateY((n===4?Math.PI/4:0)+tw);q.translate(0,(y0+y1)/2,0);q.computeVertexNormals();const k=new T.Mesh(q,m);k.userData.id=id;body.add(k);hit.push(k)};
+  const r=w*(n===4?.68:.55);if(kind===0){part(r,0,.62);part(r*.8,.62,.86);part(r*.55,.86,1)}else if(kind===1){part(r,0,.9);part(r*.6,.9,1)}else if(kind===2){part(r*1.1,0,.18);part(r*.92,.18,1)}
+  else if(kind===3){const q=new T.CylinderGeometry(r*.9,r,1,4,22).toNonIndexed(),p=q.attributes.position;q.computeVertexNormals();const nn=q.attributes.normal;for(let i=0;i<p.count;i++){const a=(p.getY(i)+.5)*1.05+.785,c=Math.cos(a),e=Math.sin(a),X=p.getX(i),Z=p.getZ(i);p.setX(i,X*c-Z*e);p.setZ(i,X*e+Z*c);if(Math.abs(nn.getY(i))<.5){const b=Math.atan2(nn.getX(i),nn.getZ(i)),f=Math.round((b-.785)/1.5708)*1.5708+.785,x=Math.sin(f),z=Math.cos(f);nn.setXYZ(i,x*c-z*e,0,x*e+z*c)}}q.translate(0,.5,0);const k=new T.Mesh(q,m);k.userData.id=id;body.add(k);hit.push(k)}
+  else if(kind===4){part(r,0,.3);part(r*.86,.3,.55);part(r*.72,.55,.78);part(r*.58,.78,1)}
+  else{const two=(dx,y)=>{const q=new T.BoxGeometry(r*.72,y,r*1.15).toNonIndexed();q.translate(dx,y/2,0);const k=new T.Mesh(q,m);k.userData.id=id;body.add(k);hit.push(k)};two(-r*.46,1);two(r*.46,.9);const q=new T.BoxGeometry(r*.5,.07,r*.6).toNonIndexed();q.translate(0,.62,0);const k=new T.Mesh(q,m);k.userData.id=id;body.add(k)}
+  const gl=new T.Mesh(new T.PlaneGeometry(w*4,w*4),new T.MeshBasicMaterial({map:mats.pool,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));gl.rotation.x=-Math.PI/2;gl.position.y=.07;
+  const mast=topper(id),ring=new T.Mesh(new T.RingGeometry(w*.84,w*.92,48),new T.MeshBasicMaterial({color:0xe8c25a}));ring.rotation.x=-Math.PI/2;ring.position.y=.09;
+  const plot=new T.Mesh(new T.RingGeometry(w*.62,w*.68,4,1,Math.PI/4),new T.MeshBasicMaterial({color:0x6a645a}));plot.rotation.x=-Math.PI/2;plot.position.y=.06;
+  G.add(body,gl,mast,ring,plot);city.add(G);groups[id]={G,m,body,gl,mast,ring,plot,h:old[id]?.h||0,x,z,w}});
+ if(!sel){goal.set(0,homeY(),0);zoom=1}else focus(sel)}
+const UP=[.05,.85,.33],DN=[1,.11,.07],FL=[.85,.6,.3];
+function paintTowers(k){for(const id of IDS){const o=groups[id],v=move(id),h=HT(size(id,t)),rng=live()?({grow:28,qtr:35,keep:28,gain:45})[em()]:32;
+ o.h+=(h-o.h)*k;const a=v==null?0:Math.min(1,Math.abs(v)/rng),c=v>=0?UP:DN,f=.6+.4*a;const u=o.m.uniforms;for(let i=0;i<3;i++){const q='rgb'[i],g=FL[i]+(c[i]-FL[i])*(v?f:0);u.col.value[q]+=(g-u.col.value[q])*k}
+ u.glow.value=a;u.top.value=o.h;o.body.visible=o.gl.visible=o.mast.visible=h>0;o.body.scale.y=Math.max(.01,o.h);o.mast.position.y=o.h;moveTop(o.mast,clock.value);o.gl.material.color.copy(u.col.value);o.gl.material.opacity=.2+.4*a;o.ring.visible=sel===id||!!cmp&&cmp.includes(id);o.plot.visible=!(h>0)}}
+function resize(){W=innerWidth;H=innerHeight;R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();fit()}
+const far=()=>(W/H<.75?4.5:W/H<1.15?3.9:3.45)*Math.pow(rim,.985);
+let zoom=1,lt=0,thG=null,slow=0,frames=0,pr=2;
+function tick(now){requestAnimationFrame(tick);const raw=(now-lt)/1000||0,dt=Math.min(.05,raw);lt=now;
+ if(raw<.5){slow+=raw;if(++frames===50){if(slow/50>.034&&!lockFx){if(pr>1.5)pr=1.4;else if(fxOn)fxOn=false;else pr=1;R.setPixelRatio(Math.min(devicePixelRatio,pr));resize()}slow=frames=0}}
+ if(playing){t+=dt*playing.sp;if(t>=playing.b){t=playing.b;stop()}ui()}
+ if(!still)clock.value+=dt;if(auto)th+=dt*.05;const k=still?1:1-Math.exp(-dt*6);if(thG!=null){th+=(thG-th)*k*(tour?.25:.6);if(Math.abs(thG-th)<.01)thG=null}paintTowers(k);tgt.lerp(goal,k*(tour?.28:.6));rad+=(far()*zoom-rad)*k*(tour?.3:.7);
+ const c=!$('card').hidden&&!film,sm=W<=640;cam.setViewOffset(W,H,c&&!sm?Math.min(210,W*.24):0,tour?H*.17:film?0:sm&&c?H*.25:sm?H*.05:H*.085,W,H);
+ cam.position.set(tgt.x+rad*Math.sin(ph)*Math.sin(th),tgt.y+rad*Math.cos(ph),tgt.z+rad*Math.sin(ph)*Math.cos(th));cam.lookAt(tgt);const turnR=Math.cos(th)<0?Math.PI:0;for(const m of signs)m.rotation.z=turnR;if(beam){const o=groups[sel];beam.visible=!!o&&o.h>0;if(o)beam.position.set(o.x,o.h+tall*1.1,o.z)}skyStep(dt);if(tour&&performance.now()-tour.at>5200)nextStop();draw();place()}
+const V=()=>V.v||(V.v=new THREE.Vector3());
+function place(){const few=IDS.length<=14,max=W<=640?9:22,items=IDS.map((id,r)=>{const o=groups[id],v=V().set(o.x,o.h+(o.h>0?Math.min(4.4,o.mast.userData.h)+.4:2),o.z),d=v.distanceTo(cam.position);v.project(cam);return{id,r,x:(v.x+1)/2*W,y:(1-v.y)/2*H,d,s:sel===id||!!cmp?.includes(id)}}).sort((a,b)=>b.s-a.s||(few?a.d-b.d:a.r-b.r)),put=[],hd=$('hd').getBoundingClientRect();
+ for(const i of items){const b=labels[i.id],h=46;if(!b._w)b._w=b.offsetWidth||80;const w=b._w;let x=Math.round(i.x-w/2),y=Math.max(12,Math.round(i.y-h)),ok=!(tour&&!i.s)&&!(!film&&!i.s&&x<hd.right&&y<hd.bottom)&&i.x>-20&&i.x<W+20&&i.y>-10&&i.y<H+40&&(few||i.s||put.length<max&&groups[i.id].body.visible);
+  for(let n=0;n<7&&ok;n++){const q=put.find(p=>x<p.x+p.w+4&&x+w+4>p.x&&y<p.y+h+3&&y+h+3>p.y);if(!q)break;if(!few){ok=false;break}y=q.y-h-4}
+  if(ok)put.push({x,y,w});b.style.visibility=ok?'':'hidden';b.style.transform=`translate(${x}px,${y}px)`}}
+function controls(){const c=$('c'),P=new Map;let moved=0,pd=0;
+ c.addEventListener('pointerdown',e=>{P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1)moved=0;try{c.setPointerCapture(e.pointerId)}catch{}if(P.size===2){const[a,b]=[...P.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+ c.addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];P.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);if(moved<6)return;thG=null;if(!film)auto=false;
+  if(P.size===1){th-=dx*.006;ph=Math.max(.35,Math.min(1.45,ph-dy*.004))}else{const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);setZ(zoom*pd/d);pd=d}});
+ const up=e=>{const one=P.size===1&&P.delete(e.pointerId);P.delete(e.pointerId);if(e.type==='pointerup'&&one&&moved<6)tap(e)};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+ c.addEventListener('wheel',e=>{e.preventDefault();setZ(zoom*Math.exp(e.deltaY*.001))},{passive:false});
+ c.addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowLeft')th-=.12;else if(k==='ArrowRight')th+=.12;else if(k==='ArrowUp')ph=Math.max(.35,ph-.07);else if(k==='ArrowDown')ph=Math.min(1.45,ph+.07);else if(k==='+'||k==='=')setZ(zoom*.88);else if(k==='-')setZ(zoom*1.14);else return;auto=false;e.preventDefault()})}
+const setZ=z=>zoom=Math.max(.15,Math.min(1.5,z));
+function tap(e){if(film)return setFilm(false);ray.setFromCamera(new THREE.Vector2(e.clientX/W*2-1,1-e.clientY/H*2),cam);
+ const m=ray.intersectObjects(hit.filter(h=>groups[h.userData.id].body.visible))[0];m?open(m.object.userData.id):close()}
+function focus(id){const o=groups[id];if(!o)return;const h=HT(size(id,t));goal.set(o.x,Math.max(3.5,h*.6+1),o.z);zoom=Math.min(1,(27+h*1.7)*(W<H?1.35:1)/far());auto=false;const g=Math.atan2(o.x,o.z)+.35;thG=th+Math.atan2(Math.sin(g-th),Math.cos(g-th))}
+
+/* ---------- landmark rooftops: each type of business gets its own ---------- */
+const FIX={SPCX:'rocket',RKLB:'rocket',ANT:'orb',MSTR:'coin',COIN:'coin',ABNB:'house',TSLA:'car',AMZN:'box',WMT:'cart',COST:'cart',DIS:'screen',NFLX:'screen'};
+const kindOf=id=>FIX[id]||D[id].w||'spire';
+const G3={};let solidMat=null;
+function solid(parts){const T=THREE,P=[],Nn=[],C=[],E=[];for(const[g0,hex,glow=0,x=0,y=0,z=0,rx=0,ry=0,rz=0]of parts){const g=g0.index?g0.toNonIndexed():g0,c=new T.Color(hex);g.rotateX(rx);g.rotateY(ry);g.rotateZ(rz);g.translate(x,y,z);g.computeVertexNormals();P.push(...g.attributes.position.array);Nn.push(...g.attributes.normal.array);for(let i=0;i<g.attributes.position.count;i++){C.push(c.r,c.g,c.b);E.push(glow)}}
+ const b=new T.BufferGeometry();b.setAttribute('position',new T.Float32BufferAttribute(P,3));b.setAttribute('normal',new T.Float32BufferAttribute(Nn,3));b.setAttribute('c',new T.Float32BufferAttribute(C,3));b.setAttribute('e',new T.Float32BufferAttribute(E,1));return b}
+function shapes(k){const T=THREE,B=(w,h,d)=>new T.BoxGeometry(w,h,d),Y=(a,b,h,n=12)=>new T.CylinderGeometry(a,b,h,n),O=(r,t,a=6.2832)=>new T.TorusGeometry(r,t,8,28,a),Q=(r)=>new T.IcosahedronGeometry(r,1),W='#efe8d6',GD='#e8b83a',DK='#3b4a43',BL='#58b7e8',range=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+ const M={ // still part, moving part, how it moves, height
+ rocket:[solid([[Y(1.5,1.7,.3),DK],[B(.25,5,.25),'#a33',0,1.5,2.5],...range(5,i=>[B(1,.1,.1),'#a33',0,1,1+i*.9])]),solid([[Y(.55,.6,3.4),W,.12,0,2.1],[new T.ConeGeometry(.55,1.3,12),'#e2543f',.3,0,4.45],[Y(.57,.57,.25),DK,0,0,3],...range(3,i=>[B(.08,1.1,.8),'#e2543f',.2,Math.sin(i*2.094)*.75,.95,Math.cos(i*2.094)*.75,0,i*2.094]),[new T.ConeGeometry(.42,1.7,10),'#ffb43c',1,0,-.45,0,Math.PI]]),'launch',5.4],
+ plane:[solid([[Y(.08,.1,1.6),DK,0,0,.8]]),solid([[Y(.28,.2,3.2),W,.15,4,2,0,Math.PI/2],[new T.ConeGeometry(.28,.6,12),W,.15,4,2,1.9,Math.PI/2],[B(3.6,.08,.7),'#cfd8d3',.1,4,2,.1],[B(1.3,.07,.4),'#cfd8d3',.1,4,2.1,-1.35],[B(.07,.8,.5),'#e2543f',.3,4,2.45,-1.35],[Q(.1),'#ff5a4a',1,5.8,2,.1],[Q(.1),'#7dffb5',1,2.2,2,.1]]),'spin',3],
+ turbine:[solid([[Y(.1,.2,4),W,.1,0,2],[B(.35,.35,.8),W,.1,0,4,0]]),solid([[Q(.22),W,.2],...range(3,i=>{const g=B(.2,2.3,.06);g.translate(0,1.25,0);g.rotateZ(i*2.0944);return[g,W,.25]})]),'rotor',6.2],
+ derrick:[solid([...range(4,i=>{const a=i*1.5708+.785,g=Y(.06,.08,4.2,5);g.translate(0,2.1,0);g.rotateX(.3);g.rotateY(a+3.1416);return[g,'#c9a25a',.1,Math.sin(a)*1.35,0,Math.cos(a)*1.35]}),...range(3,i=>[B(1.9-i*.5,.07,1.9-i*.5),'#c9a25a',.1,0,.9+i*1.1]),[B(.6,.3,.6),DK,0,0,4.1]]),solid([[new T.ConeGeometry(.32,1.1,8),'#ff9a2e',1,0,4.85]]),'flame',5.2],
+ chip:[solid([[Y(.3,.5,.8,6),DK,0,0,.4]]),solid([[B(2.9,2.9,.35),'#1f3a30',.1,0,2.5],[B(1.5,1.5,.45),'#7dffb5',.55,0,2.5],[B(.9,.9,.5),'#0e1a15',0,0,2.5],...range(24,i=>{const s=Math.floor(i/6),o=(i%6-2.5)*.45;return[B(s%2?.35:.12,s%2?.12:.35,.1),GD,.4,s===1?1.6:s===3?-1.6:o,2.5+(s===0?1.6:s===2?-1.6:s%2?o:0)]})]),'spin',4.5],
+ dna:[solid([[Y(1,1.2,.25),DK,0,0,.12]]),solid(range(13,i=>i).flatMap(i=>{const a=i*.55,y=.5+i*.34,x=Math.cos(a)*.95,z=Math.sin(a)*.95;return[[Q(.2),'#6fd3ff',.5,x,y,z],[Q(.2),'#ff8fb0',.5,-x,y,-z],[B(1.75,.06,.06),W,.15,0,y,0,0,-a]]})),'spin',5],
+ plus:[solid([[Y(.15,.2,.9),DK,0,0,.45]]),solid([[B(.95,2.9,.7),'#6fd3ff',.5,0,2.4],[B(2.9,.95,.7),'#6fd3ff',.5,0,2.4]]),'spin',4.2],
+ bank:[solid([[B(3.6,.25,2.6),W,.05,0,.12],[B(3.2,.25,2.2),W,.05,0,.36],...range(5,i=>[Y(.16,.18,1.7,10),W,.12,-1.3+i*.65,1.33,.85]),...range(5,i=>[Y(.16,.18,1.7,10),W,.12,-1.3+i*.65,1.33,-.85]),[B(2.5,1.6,1),GD,.45,0,1.3],[B(3.2,.28,2.2),W,.08,0,2.3],(()=>{const q=Y(1.9,1.9,2.2,3);q.rotateX(-Math.PI/2);q.scale(1,.42,1);return[q,W,.1,0,2.84]})()]),null,'',4.2],
+ umbrella:[solid([[Y(.07,.07,3.2),DK,0,0,1.6]]),solid([[new T.SphereGeometry(1.8,12,6,0,6.2832,0,1.4),'#e2543f',.25,0,1.9]]),'spin',3.9],
+ coin:[solid([[Y(.9,1.1,.3),DK,0,0,.15]]),solid([[Y(1.5,1.5,.3,32),GD,.35,0,2.1,0,Math.PI/2],[O(1.25,.09),'#fff0b8',.7,0,2.1,.15],[O(1.25,.09),'#fff0b8',.7,0,2.1,-.15],[B(.35,1.3,.42),'#fff0b8',.6,0,2.1]]),'spin',3.9],
+ gold:[solid(range(6,i=>{const r=i<3?0:i<5?1:2,o=i<3?i-1:i<5?i-3.5:0,g=Y(.38,.56,2.1,4);g.rotateY(.785);g.scale(1,.22,1);const b=B(.85,.5,2.1);return[b,GD,.4,o*.98,.25+r*.55,0]})),null,'',2],
+ crystal:[solid([[new T.OctahedronGeometry(.95),'#9fd6c8',.35,0,1.5,0],[new T.OctahedronGeometry(.6),'#d6a06f',.35,1.05,.8,.3],[new T.OctahedronGeometry(.5),'#c9d2e8',.35,-.95,.7,.5],[Y(1.5,1.7,.3,7),DK,0,0,.15]]),null,'',2.7],
+ car:[solid([[Y(1.9,2,.2,24),DK,0,0,.1]]),solid([[B(1.3,.5,2.9),'#e2543f',.15,0,.75],[B(1.1,.5,1.5),'#223',.1,0,1.2,-.1],...range(4,i=>[Y(.33,.33,.25,14),'#111',0,i%2?.68:-.68,.5,i<2?.9:-.9,0,0,Math.PI/2]),[B(.3,.14,.06),'#fff3cf',1,.42,.8,1.46],[B(.3,.14,.06),'#fff3cf',1,-.42,.8,1.46],[B(1.1,.1,.06),'#ff3a2a',1,0,.85,-1.46]]),'spin',1.9],
+ cup:[solid([[Y(1,.72,2.3,20),W,.12,0,1.15],[Y(.93,.82,.95,20),'#9a5b34',.15,0,1.2],[Y(1.08,1.08,.2,20),DK,0,0,2.35],[Y(.07,.07,1.5,6),'#e2543f',.4,.3,3,0,0,0,-.18]]),null,'',3.9],
+ bag:[solid([[B(2.1,2.3,1.1),'#d9975a',.15,0,1.15],[B(.9,.9,1.14),W,.3,0,1.1],[O(.5,.06,Math.PI),W,.2,0,2.3,.4],[O(.5,.06,Math.PI),W,.2,0,2.3,-.4]]),null,'',3],
+ cart:[solid([[B(2,.9,1.3),'#9fb0a8',.15,0,1.4],[B(1.8,.12,1.1),'#9fb0a8',.1,0,.6],[B(.5,.7,.5),'#e2543f',.3,-.45,2],[B(.5,.9,.5),GD,.3,.3,2.1],[Q(.35),'#7fc97a',.3,.75,1.95,.3],...range(4,i=>[Y(.18,.18,.12,12),'#111',0,i%2?.75:-.75,.25,i<2?.45:-.45,Math.PI/2]),[B(.1,.9,1.3),DK,0,-1.15,2]]),null,'',2.9],
+ box:[solid([[B(1.7,1.3,1.5),'#c9975f',.12,-.5,.65],[B(1.72,.14,.3),W,.3,-.5,1.3],[B(1.2,1,1.2),'#b98650',.12,1.1,.5,.2],[B(1.1,.9,1),'#d6a871',.12,-.3,1.8,0,0,.3]]),null,'',2.6],
+ house:[solid([[B(2.1,1.4,1.9),W,.08,0,.7],[new T.ConeGeometry(1.85,1.2,4),'#a8503c',.12,0,2,0,0,.785],[B(.5,.8,.06),GD,.8,0,.45,.97],[B(.4,.4,.06),GD,.9,.68,.85,.97],[B(.4,.4,.06),GD,.9,-.68,.85,.97],[B(.3,.8,.3),DK,0,.6,2.2]]),null,'',2.9],
+ screen:[solid([[B(.18,1.2,.18),DK,0,-1,.6],[B(.18,1.2,.18),DK,0,1,.6],[B(3.7,2.3,.2),DK,0,0,2.2],[B(3.4,2,.06),'#c33a55',.55,0,2.2,.12],[B(3.4,2,.06),'#c33a55',.55,0,2.2,-.12],[Y(.55,.55,.1,3),W,1,0,2.2,.17,Math.PI/2,0,Math.PI/2],[Y(.55,.55,.1,3),W,1,0,2.2,-.17,Math.PI/2,0,-Math.PI/2]]),null,'',3.6],
+ dish:[solid([[Y(.12,.25,1.8),DK,0,0,.9]]),solid([[new T.SphereGeometry(1.7,18,7,0,6.2832,2.25,.9),W,.15,0,3,0,-.9],[Y(.05,.05,1.5,6),W,.1,0,2.45,.55,.65],[Q(.14),'#ff5a4a',1,0,3,1]]),'spin',3.7],
+ phone:[solid([[Y(.8,1,.25),DK,0,0,.12]]),solid([[B(1.7,3.2,.2),'#20262a',.1,0,1.95],[B(1.5,2.9,.05),'#8fd0ff',.5,0,1.95,.11],[B(1.5,2.9,.05),'#8fd0ff',.5,0,1.95,-.11],...range(12,i=>[B(.28,.28,.05),['#ffd66b','#ff8f7a','#7dffb5','#fff'][i%4],.8,(i%4-1.5)*.37,2.9-Math.floor(i/4)*.42,.15])]),'spin',3.9],
+ orb:[solid([[Y(.5,.8,.4,8),DK,0,0,.2]]),solid([[Q(.72),'#ffe2a0',1,0,0],[O(1.35,.05),BL,.8,0,0,0,1.1],[O(1.7,.045),W,.5,0,0,0,1.9,.6],[Q(.13),BL,1,1.35,0,0]]),'float',4],
+ crane:[solid([[B(.3,4,.3),GD,.15,0,2]]),solid([[B(4.2,.2,.2),GD,.2,.9,4.1],[B(.6,.5,.5),DK,0,-1.1,3.9],[B(.03,1.5,.03),W,.3,2.4,3.3],[B(.5,.35,.5),'#c9975f',.15,2.4,2.5],[Q(.13),'#ff5a4a',1,2.95,4.3]]),'spin',4.6],
+ case:[solid([[B(2.3,1.7,.9),'#b06a3c',.15,0,.95],[B(.2,1.72,.92),GD,.3,-.65,.95],[B(.2,1.72,.92),GD,.3,.65,.95],[O(.4,.08,Math.PI),DK,0,0,1.8]]),null,'',2.4],
+ gear:[solid([[Y(.15,.25,.9),DK,0,0,.45]]),solid([[O(1,.26),'#b9c2bd',.2],[Y(.3,.3,.4,12),DK,0,0,0,0,Math.PI/2],...range(10,i=>{const g=B(.42,.5,.4);g.translate(0,1.42,0);g.rotateZ(i*.6283);return[g,'#b9c2bd',.2]}),[B(1.9,.16,.2),'#b9c2bd',.2],[B(.16,1.9,.2),'#b9c2bd',.2]]),'rotor2',4],
+ spire:[solid([[Y(.03,.16,3.4,6),GD,.4,0,1.7],[Q(.14),'#ff5a4a',1,0,3.45]]),null,'',3.6]};
+ return M[k]}
+function topper(id){const T=THREE,k=kindOf(id),[a,b,how,h]=G3[k]??=shapes(k);solidMat??=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{amb:Uw.amb,flash:Uw.flash},vertexShader:`attribute vec3 c;attribute float e;varying vec3 vc;varying float ve;varying vec3 n;void main(){vc=c;ve=e;n=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform vec3 amb;uniform float flash;varying vec3 vc;varying float ve;varying vec3 n;void main(){float L=.16+.6*max(0.,dot(normalize(n),normalize(vec3(.5,.7,.6))));gl_FragColor=vec4(vc*mix(L*(.65+.35*min(amb,vec3(3.5))+flash),vec3(1.25),ve),1.);
+ #include <colorspace_fragment>
+ }`});
+ const g=new T.Group();g.add(new T.Mesh(a,solidMat));let m=null;if(b){m=new T.Mesh(b,solidMat);g.add(m)}g.userData={m,how,off:Math.random()*20,h};return g}
+function moveTop(g,c){const{m,how,off}=g.userData;if(!m)return;const q=c+off;
+ if(how==='spin')m.rotation.y=q*.5;else if(how==='rotor'){m.position.set(0,4,.5);m.rotation.z=q*1.6}else if(how==='rotor2'){m.position.y=2.3;m.rotation.z=q*.6}else if(how==='float'){m.position.y=2.3+Math.sin(q*1.3)*.2;m.rotation.set(0,q*.7,Math.sin(q*.5)*.25)}else if(how==='flame')m.scale.set(1,1+.04*Math.sin(q*9),1);
+ else if(how==='launch'){const s=(c+6)%18,u=Math.max(0,s-12);m.position.y=s<12?0:u*u*2.6;m.visible=u<4.6;if(s<1.5)m.visible=true}}
+
+/* ---------- glow, sky and weather ---------- */
+let fx=null,fxOn=true,lockFx=false,beam=null,tour=null;const wet={value:0},fire={value:0};
+function post(){const T=THREE,q=new T.PlaneGeometry(2,2),sc=new T.Scene(),c=new T.OrthographicCamera(-1,1,1,-1,0,1),me=new T.Mesh(q);sc.add(me);me.frustumCulled=false;
+ const rt=(s)=>new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:s||0,depthBuffer:!!s}),v=`varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}`,mk=(f,un)=>new T.ShaderMaterial({vertexShader:v,fragmentShader:f,uniforms:un,depthTest:false,depthWrite:false});
+ fx={sc,c,me,a:rt(4),b:[rt(),rt(),rt(),rt()],
+ cut:mk(`varying vec2 u;uniform sampler2D s;uniform float lo;void main(){vec3 c=min(texture2D(s,u).rgb,vec3(3.));float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(lo,lo+.62,l),1.);}`,{s:{value:null},lo:{value:SKIES[sky.s][4]}}),
+ blur:mk(`varying vec2 u;uniform sampler2D s;uniform vec2 d;void main(){vec3 c=texture2D(s,u).rgb*.227;c+=(texture2D(s,u+d*1.385).rgb+texture2D(s,u-d*1.385).rgb)*.316;c+=(texture2D(s,u+d*3.231).rgb+texture2D(s,u-d*3.231).rgb)*.0703;gl_FragColor=vec4(c,1.);}`,{s:{value:null},d:{value:new T.Vector2()}}),
+ mix:mk(`varying vec2 u;uniform sampler2D s,g,h;void main(){vec3 c=texture2D(s,u).rgb+texture2D(g,u).rgb*.5+texture2D(h,u).rgb*.75;vec2 p=u-.5;c*=1.-dot(p,p)*.75;c=c/(1.+max(0.,max(c.r,max(c.g,c.b))-.85)*.6);gl_FragColor=vec4(c,1.);
+ #include <colorspace_fragment>
+ }`,{s:{value:null},g:{value:null},h:{value:null}})};fit()}
+function fit(){if(!fx)return;const z=R.getDrawingBufferSize(new THREE.Vector2());fx.a.setSize(z.x,z.y);[4,4,12,12].forEach((n,i)=>fx.b[i].setSize(Math.max(2,z.x/n|0),Math.max(2,z.y/n|0)))}
+function draw(){if(!fx||!fxOn){R.setRenderTarget(null);return R.render(S,cam)}const{b}=fx,go=(m,to)=>{fx.me.material=m;R.setRenderTarget(to);R.render(fx.sc,fx.c)},bl=(x,y)=>{const u=fx.blur.uniforms,w=x.width,h=x.height;u.s.value=x.texture;u.d.value.set(1/w,0);go(fx.blur,y);u.s.value=y.texture;u.d.value.set(0,1/h);go(fx.blur,x)};
+ R.setRenderTarget(fx.a);R.render(S,cam);fx.cut.uniforms.s.value=fx.a.texture;go(fx.cut,b[0]);bl(b[0],b[1]);fx.cut.uniforms.s.value=fx.a.texture;go(fx.cut,b[2]);bl(b[2],b[3]);bl(b[2],b[3]);
+ const u=fx.mix.uniforms;u.s.value=fx.a.texture;u.g.value=b[0].texture;u.h.value=b[2].texture;go(fx.mix,null)}
+function heavens(){const T=THREE,Z=rim*10;const d=new T.Mesh(new T.SphereGeometry(Z,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{fogc:Uw.fogc,topc:Uw.topc,glo:Uw.glo,mist:Uw.mist,flash:Uw.flash},vertexShader:`varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform vec3 fogc,topc,glo;uniform float mist,flash;varying vec3 p;void main(){float y=max(p.y,0.);vec3 c=mix(fogc,topc,smoothstep(0.,.5,y));c+=glo*exp(-y*(glo.r>.4?7.:16.))*smoothstep(0.,.02,p.y)*(1.-mist*.8);c+=flash*vec3(.22,.26,.36)*(.4+.6*smoothstep(-.2,.9,sin(p.x*5.+p.z*3.)));gl_FragColor=vec4(c,1.);
+ #include <colorspace_fragment>
+ }`}));d.renderOrder=-2;city.add(d);
+ const a=-2.35,r=Z*.9,mx=Math.sin(a)*r,mz=Math.cos(a)*r,my=Z*.13,mo=new T.Mesh(new T.CircleGeometry(Z*.03,40),mats.orb=new T.MeshBasicMaterial({color:'#f6ecd0',transparent:true})),ha=new T.Mesh(new T.PlaneGeometry(Z*.3,Z*.3),new T.MeshBasicMaterial({map:mats.pool,transparent:true,opacity:.22,blending:T.AdditiveBlending,depthWrite:false,color:'#f6ecd0'}));for(const m of[ha,mo]){m.position.set(mx,my,mz);m.lookAt(0,0,0);city.add(m)}
+ // rain falls when most of the city is down
+ const n=1400,A=new Float32Array(n*6),F=new Float32Array(n*2),HH=tall*1.9;for(let i=0;i<n;i++){const x=(Math.random()-.5)*rim*3.2,z=(Math.random()-.5)*rim*3.2,y=Math.random()*HH;A.set([x,y,z,x,y,z],i*6);F.set([0,1],i*2)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(A,3));g.setAttribute('f',new T.BufferAttribute(F,1));const rn=new T.LineSegments(g,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:clock,w:wet,st:Uw.st,h:{value:HH}},vertexShader:`attribute float f;uniform float t,h,st;varying float a;void main(){a=f;vec3 p=position;p.y=mod(p.y-t*h*.75,h)+f*h*(.035+.03*st);p.x+=f*(.25+1.6*st);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,fragmentShader:`uniform float w;varying float a;void main(){gl_FragColor=vec4(.55,.68,.75,w*.3*(1.-a*.7));}`}));rn.frustumCulled=false;city.add(rn);
+ {const n=2200,A=new Float32Array(n*3),F=new Float32Array(n);for(let i=0;i<n;i++){A.set([(Math.random()-.5)*rim*3.2,Math.random()*HH,(Math.random()-.5)*rim*3.2],i*3);F[i]=Math.random()}const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(A,3));g.setAttribute('f',new T.BufferAttribute(F,1));const sn=new T.Points(g,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:clock,w:Uw.snow,h:{value:HH}},vertexShader:`attribute float f;uniform float t,h;void main(){vec3 p=position;p.y=mod(p.y-t*h*(.05+.05*f),h);p.x+=sin(t*.7+f*40.)*1.3;p.z+=cos(t*.5+f*70.)*1.3;vec4 m=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;gl_PointSize=clamp((180.+160.*f)/-m.z,1.5,8.);}`,fragmentShader:`uniform float w;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(.85,.9,.95,w*.85*smoothstep(.5,.15,d));}`}));sn.frustumCulled=false;city.add(sn)}
+ // fireworks when most of it is up
+ const B=11,K=70,N2=B*K,O=new Float32Array(N2*3),V2=new Float32Array(N2*3),C2=new Float32Array(N2*3),P2=new Float32Array(N2),cs=[[1,.72,.2],[.2,1,.5],[1,.95,.8],[.35,.75,1]];for(let b=0;b<B;b++){const u=Math.random()*6.28,q=rim*(.2+Math.random()*.9),o=[Math.sin(u)*q,tall*(1.1+Math.random()*.55),Math.cos(u)*q],ph0=Math.random();for(let i=0;i<K;i++){const j=b*K+i,y=1-2*(i+.5)/K,e=Math.sqrt(1-y*y),h=i*2.4;O.set(o,j*3);V2.set([Math.cos(h)*e,y,Math.sin(h)*e],j*3);C2.set(cs[b%4],j*3);P2[j]=ph0}}
+ const f=new T.BufferGeometry();f.setAttribute('position',new T.BufferAttribute(O,3));f.setAttribute('v',new T.BufferAttribute(V2,3));f.setAttribute('c',new T.BufferAttribute(C2,3));f.setAttribute('p',new T.BufferAttribute(P2,1));const fw=new T.Points(f,new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{t:clock,w:fire,s:{value:tall*.28}},vertexShader:`attribute vec3 v,c;attribute float p;uniform float t,s;varying vec3 k;varying float a;void main(){float q=fract(t*.24+p);vec3 P=position+v*s*(1.-pow(1.-q,3.))-vec3(0.,q*q*s*.5,0.);a=pow(1.-q,1.6)*step(.02,q);k=c;vec4 m=modelViewMatrix*vec4(P,1.);gl_Position=projectionMatrix*m;gl_PointSize=clamp(520./-m.z,2.,11.);}`,fragmentShader:`uniform float w;varying vec3 k;varying float a;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(k*1.6,a*w*smoothstep(.5,.1,d));}`}));fw.frustumCulled=false;city.add(fw);
+ const bc=document.createElement('canvas');bc.width=4;bc.height=128;const bx=bc.getContext('2d'),gr=bx.createLinearGradient(0,0,0,128);gr.addColorStop(0,'#fff0');gr.addColorStop(1,'#ffffffaa');bx.fillStyle=gr;bx.fillRect(0,0,4,128);const bt=new T.CanvasTexture(bc);beam=new T.Mesh(new T.CylinderGeometry(1.1,2.6,tall*2.2,28,1,true),new T.MeshBasicMaterial({map:bt,color:'#e8c25a',transparent:true,opacity:.13,side:T.DoubleSide,blending:T.AdditiveBlending,depthWrite:false}));beam.visible=false;city.add(beam)}
+function weather(){let w=sky.w,say='';if(w==='auto'){w='clear';if(IDS.length){const m=IDS.map(move),u=m.filter(v=>v>0).length/m.length,d=m.filter(v=>v<0).length/m.length;if(d>=.7){w='rain';say=em()==='keep'&&live()?'Raining: most made a loss.':'Raining: most are shrinking.'}else if(u>.94){w='fire';say=em()==='keep'&&live()?'Fireworks: nearly all made a profit.':'Fireworks: nearly all are growing.'}}}
+ want={wet:+(w==='rain'||w==='storm'),fire:+(w==='fire'),snow:+(w==='snow'),mist:w==='fog'?1:w==='storm'?.3:w==='snow'?.25:w==='rain'?.12:0,storm:+(w==='storm')};if(still){if(w!=='fog')want.mist=0;want.wet=want.fire=want.storm=0}return still?'':say}
+function skyStep(dt){const k=still?1:1-Math.exp(-dt*1.6),q=SKIES[sky.s];['fogc','topc','glo','amb'].forEach((n,i)=>{const v=Uw[n].value;v.x+=(q[i][0]-v.x)*k;v.y+=(q[i][1]-v.y)*k;v.z+=(q[i][2]-v.z)*k});
+ const go=(u,v)=>u.value+=(v-u.value)*k;go(wet,want.wet);go(fire,want.fire);go(Uw.snow,want.snow);go(Uw.mist,want.mist);go(Uw.st,want.storm);Uw.far.value=rad;
+ // distant lightning: one soft glow, several seconds apart
+ if(want.storm){bolt-=dt;if(bolt<0)bolt=6+Math.random()*6}else bolt=3;const since=bolt>0&&want.storm?Uw.flash.value*Math.exp(-dt*2.4):0;Uw.flash.value=want.storm&&bolt>0&&bolt<dt*1.5?.55:since;
+ const day=Math.min(1,Math.max(0,(Uw.amb.value.x-1)/6.5));if(mats.stars)mats.stars.visible=Uw.amb.value.x<2.6&&want.mist<.9;if(mats.orb){mats.orb.color.setRGB(.92+day*3,.84+day*2.6,.62+day*1.9);mats.orb.opacity=1-Uw.mist.value*.8}
+ if(fx){fx.cut.uniforms.lo.value+=(q[4]-fx.cut.uniforms.lo.value)*k}}
+function skyPanel(){const k=sheet('sky');const ch=(a,o,v)=>Object.entries(o).map(([i,l])=>`<button class="pill" data-${a}="${i}" aria-pressed="${v===i}">${l}</button>`).join('');
+ k.innerHTML=top(`<h2>Weather</h2><h3>Conditions</h3><div class="chips">${ch('wx',WX,sky.w)}</div><p class="s" style="margin-top:10px">Follow the market brings rain when most towers are down and fireworks when most are up.${still?' Your device asks for less motion, so moving weather stays off.':''}</p><h3>Time of day</h3><div class="chips">${ch('sk',SK,sky.s)}</div>`);
+ const set=()=>{put('sky',sky);document.body.dataset.sky=sky.s;ui();skyPanel()};k.querySelectorAll('[data-wx]').forEach(b=>b.onclick=()=>{sky.w=b.dataset.wx;set()});k.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{sky.s=b.dataset.sk;set()})}
+document.body.dataset.sky=sky.s;
+
+/* ---------- my portfolio, watchlist and notes (kept on this device) ---------- */
+const FXR={USD:1,GBP:1.27071,EUR:1.0585},HS={GBP:'£',USD:'$',EUR:'€'};
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('marketcity-'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('marketcity-'+k,JSON.stringify(v))}catch{}};
+let pf=get('pf',[]),watch=get('watch',[]),notes=get('notes',{}),home=get('home','GBP'),pay=get('pay',30000),ptab='hold';
+if(!Array.isArray(pf))pf=[];if(!Array.isArray(watch))watch=[];if(!HS[home])home='GBP';if(!(pay>0))pay=30000;
+const held=id=>pf.find(h=>h.id===id),inHome=v=>v/FXR[home],hm=v=>(v<0?'−':'')+HS[home]+Math.abs(v).toLocaleString('en-GB',{maximumFractionDigits:Math.abs(v)<1000?2:0,minimumFractionDigits:Math.abs(v)<1000?2:0});
+const worth=h=>inHome(h.q*(h.p||h.c||0)),gainOf=id=>{const h=held(id);return h&&h.c>0&&h.p>0?(h.p/h.c-1)*100:null};
+// The part of a year's sales and profit that belongs to the shares someone typed in
+const slice=h=>{const c=D[h.id];return c.sh?{v:inHome(c.v*1e9*h.q/c.sh),n:c.ni==null?null:inHome(c.ni*1e9*h.q/c.sh)}:null};
+const size=(id,x)=>cfg.base==='pf'?(held(id)?worth(held(id)):0):cfg.base==='prof'?Math.max(0,pval(id,x)||0):val(id,x)||0;
+const keepPf=()=>{put('pf',pf);if(cfg.base==='pf')build()};
+function who(v){v=String(v).trim().toLowerCase();return v&&(ORD.find(i=>D[i].n.toLowerCase()===v||i.toLowerCase()===v)||find(v,1)[0])}
+function addHold(id,q,c,p){const h=held(id);if(h){h.q=q;h.c=c;h.p=p}else pf.push({id,q,c,p})}
+function parse(txt){let ok=0;const miss=[];for(const l of txt.split('\n')){const s=l.trim();if(!s)continue;const m=s.match(/^(.+?)[\s,;\t]+([\d.]+)(?:[\s,;\t@$]+([\d.]+))?(?:[\s,;\t@$]+([\d.]+))?[\s,]*$/),id=m&&who(m[1].replace(/[,;]$/,''));if(id&&+m[2]>0){addHold(id,+m[2],+m[3]||0,+m[4]||0);ok++}else miss.push(s)}return{ok,miss}}
+const sheet=(k,wide=true)=>{sel=null;cmp=null;const fresh=panel!==k;panel=k;const c=$('card');c.className=wide?'wide':'';c.hidden=false;if(fresh)c.scrollTop=0;if(goal){goal.set(0,homeY(),0);zoom=1}return c};
+async function folio(msg=''){const mine=pf.filter(h=>D[h.id]&&h.q>0);try{await ensure(mine.map(h=>h.id))}catch(e){console.error(e);return}const k=sheet('pf'),T=[['hold','Holdings'],['watch',`Watchlist ${watch.length||''}`],['notes',`Notes ${Object.keys(notes).length||''}`]];
+ const tot=mine.reduce((a,h)=>a+worth(h),0),P=mine.filter(h=>gainOf(h.id)!=null),g=P.reduce((a,h)=>a+inHome(h.q*(h.p-h.c)),0),cost=P.reduce((a,h)=>a+inHome(h.q*h.c),0),srt=[...mine].sort((a,b)=>worth(b)-worth(a)),by={};mine.forEach(h=>by[D[h.id].s]=(by[D[h.id].s]||0)+worth(h));const S2=Object.entries(by).sort((a,b)=>b[1]-a[1]),sl=mine.map(slice).filter(Boolean),sv=sl.reduce((a,s)=>a+s.v,0),sn=sl.reduce((a,s)=>a+(s.n||0),0),left=mine.length-sl.length;
+ const row=(id,a,b)=>`<div class="rw hd"><button data-open="${id}"><b>${esc(D[id].n)}</b><span>${a}</span></button><div class="vl">${b}</div><button class="ad" data-x="${id}" aria-label="Remove ${esc(D[id].n)}">×</button></div>`;
+ k.innerHTML=top(`<h2>My portfolio</h2><div class="tabs">${T.map(([v,l])=>`<button data-pt="${v}" aria-pressed="${ptab===v}">${l}</button>`).join('')}</div>`+(ptab==='hold'?`
+ ${mine.length?`<div class="tot"><b>${hm(tot)}</b><div class="cur">${Object.keys(HS).map(c=>`<button data-cur="${c}" aria-pressed="${home===c}" aria-label="Show in ${c}">${HS[c]}</button>`).join('')}</div></div><p class="s">Worked out from the prices you typed.</p>
+ ${sl.length?`<h3>Your slice of these businesses</h3><p>Owning a share means owning a tiny piece of the company. In their latest years, the pieces you own brought in <b>${hm(sv)}</b> of sales and ${sn<0?'lost':'made'} <b class="${cls(sn)}">${hm(Math.abs(sn))}</b> ${sn<0?'':'of profit'}.</p><p class="s">That money stays in the company unless it pays some out.${left?` ${left} of your holdings ${left===1?'isn’t':'aren’t'} counted, because their share count works differently.`:''}</p>`:''}
+ ${P.length?`<div class="g"><div><b class="${cls(g)}">${g>0?'+':''}${hm(g)}</b><span>${cost?pct(g/cost*100)+' ':''}since you bought</span></div></div>`:''}
+ <button class="pill go" id="pcity">${cfg.base==='pf'?'You’re looking at it as a city':'See it as a city'}</button>
+ <h3>Your holdings</h3>${srt.map(h=>{const v=gainOf(h.id),c=D[h.id];return row(h.id,`${h.q.toLocaleString('en-GB')} share${h.q===1?'':'s'}${h.c>0?' at '+usd(h.c):''}`,`<b>${worth(h)?hm(worth(h)):'No price'}</b><span class="${cls(v??c.g)}">${v!=null?pct(v):c.g==null?'':'Sales '+pct(c.g,0)}</span>`)}).join('')}
+ ${tot?`<h3>Where your money sits</h3>${S2.map(([s,v])=>`<div class="bar"><span>${SEC[s]}</span><div><i style="width:${v/tot*100}%"></i></div><b>${Math.round(v/tot*100)}%</b></div>`).join('')}<p class="s">Your biggest holding, ${esc(D[srt[0].id].n)}, is ${Math.round(worth(srt[0])/tot*100)}% of the total.</p>`:''}`:`<p style="margin-top:14px">Add what you own to see your slice of each company’s sales and profit, then walk around it as a city.</p>`}
+ <h3>Add a holding</h3><form id="ph"><input id="hn" list="names" placeholder="Company or ticker" aria-label="Company" autocomplete="off"><input id="hq" inputmode="decimal" placeholder="Shares" aria-label="Number of shares" autocomplete="off"><input id="hc" inputmode="decimal" placeholder="Price paid each, $" aria-label="Price paid for each share, in dollars" autocomplete="off"><input id="hp" inputmode="decimal" placeholder="Price now, $ (optional)" aria-label="Price now for each share, in dollars" autocomplete="off" style="grid-column:1/-1"><button class="pill go">Add</button></form>
+ <p class="s" id="hm" role="status">${esc(msg)}</p>
+ <details><summary>Paste or copy a whole list</summary><p class="s">One per line: company, shares, price paid, price now. For example: AAPL, 10, 150</p><textarea id="pt" rows="5" aria-label="List of holdings">${esc(mine.map(h=>`${h.id}, ${h.q}, ${h.c||''}${h.p?', '+h.p:''}`).join('\n'))}</textarea><div class="cta"><button class="pill" id="pin">Use this list</button><button class="pill" id="pcp">Copy</button></div></details>
+ ${mine.length?'':'<div class="cta"><button class="pill" id="pex">Try an example</button></div>'}<p class="s" style="margin-top:16px">Saved on this device only, so nobody else can see it, and clearing your browser wipes it. Market City has no share prices, so check your broker for what it’s worth today.</p>`
+ :ptab==='watch'?(watch.filter(i=>D[i]).map(i=>row(i,`${SEC[D[i].s]}, report filed ${nice(D[i].f)}`,`<b>${short(D[i].v)}</b><span class="${cls(D[i].g)}">${D[i].g==null?'n/a':'Sales '+pct(D[i].g,0)}</span>`)).join('')||'<p style="margin-top:14px">Nothing here yet. Open a company and tap Watch.</p>')+(watch.length?'<div class="cta"><button class="pill go" id="wcity">See them as a city</button></div>':'')
+ :(Object.keys(notes).filter(i=>D[i]).map(i=>`<button class="nt" data-open="${i}"><b>${esc(D[i].n)}</b><span>${esc(notes[i])}</span></button>`).join('')||'<p style="margin-top:14px">No notes yet. Open a company and write what you think of it.</p>')));
+ const on=(q,f)=>k.querySelectorAll(q).forEach(b=>b.onclick=()=>f(b));on('[data-pt]',b=>{ptab=b.dataset.pt;folio()});on('[data-open]',b=>open(b.dataset.open));on('[data-cur]',b=>{home=b.dataset.cur;put('home',home);folio()});
+ on('[data-x]',b=>{const i=b.dataset.x,nm=D[i].n;if(ptab==='watch'){watch=watch.filter(x=>x!==i);put('watch',watch);folio()}else{pf=pf.filter(h=>h.id!==i);keepPf();folio(nm+' removed.')}});
+ if($('pcity'))$('pcity').onclick=()=>{cfg.base='pf';mode=P.length?'gain':'grow';t=N;scene=0;stop();save();build();close()};if($('wcity'))$('wcity').onclick=()=>{cfg.my=watch.filter(i=>D[i]).slice(0,MAX);cfg.base='my';cfg.secs=[];save();build();close()};
+ const num=i=>parseFloat($(i).value.replace(/[,$]/g,''))||0;
+ if($('ph'))$('ph').onsubmit=e=>{e.preventDefault();const id=who($('hn').value),q=num('hq'),c=num('hc');if(!id||!(q>0)){$('hm').textContent=!id?'I couldn’t find that company. Try its ticker.':'Enter how many shares you own.';return}addHold(id,q,c,num('hp'));keepPf();folio(`${D[id].n} saved.${c?'':' Add a price paid to give its tower a height.'}`)};
+ if($('pin'))$('pin').onclick=()=>{const b=pf;pf=[];const r=parse($('pt').value);if(!r.ok){pf=b;$('hm').textContent='I couldn’t read any lines in that list.';return}keepPf();folio(`${r.ok} saved.${r.miss.length?' Not found: '+r.miss.join('; '):''}`)};
+ if($('pcp'))$('pcp').onclick=()=>navigator.clipboard.writeText($('pt').value).then(()=>$('hm').textContent='Copied.',()=>{$('pt').select();$('hm').textContent='Press Ctrl+C or Cmd+C to copy it.'});
+ if($('pex'))$('pex').onclick=()=>{parse('AAPL, 12, 180\nNVDA, 40, 62\nMSFT, 5, 390\nKO, 25, 58\nWMT, 20, 70\nDIS, 15, 95');keepPf();folio('Example loaded. These aren’t suggestions, just made-up holdings.')}}
+
+/* ---------- screener ---------- */
+const F0={sec:'',size:'',co:'',pr:'',g:'',q:'',d:'',sort:'v'};let flt={...F0},smore=30;
+const FS=[['sec','Sector',[['','Any'],...Object.entries(SEC)]],['size','Yearly sales',[['','Any'],['l','Over $50bn'],['m','$5bn to $50bn'],['s','Under $5bn']]],['co','Based in',[['','Anywhere'],['us','United States'],['uk','United Kingdom'],['x','Elsewhere']]],['pr','Profit last year',[['','Any'],['1','Made a profit'],['0','Made a loss'],['20','Kept over 20c per $1']]],['g','Yearly sales growth',[['','Any'],['0','Growing'],['10','Over 10%'],['25','Over 25%'],['-','Shrinking']]],['q','Latest quarter',[['','Any'],['0','Growing'],['25','Over 25%'],['-','Shrinking']]],['d','Cash and debt',[['','Any'],['1','More cash than debt'],['0','More debt than cash']]],['sort','Sort by',[['v','Sales'],['ni','Profit'],['g','Yearly growth'],['q','Latest quarter growth'],['m','Profit kept per $1'],['f','Newest report']]]];
+function screen(){const f=flt,gr=(v,w)=>!w||v!=null&&(w==='-'?v<0:v>+w),ok=i=>{const c=D[i],m=mar(i);return(!f.sec||c.s===f.sec)&&(!f.size||(f.size==='l'?c.v>50:f.size==='m'?c.v<=50&&c.v>=5:c.v<5))&&(!f.co||(f.co==='us'?c.co==='United States':f.co==='uk'?c.co==='United Kingdom':!['United States','United Kingdom'].includes(c.co)))&&(!f.pr||m!=null&&(f.pr==='1'?m>0:f.pr==='0'?m<0:m>20))&&gr(c.g,f.g)&&gr(c.q,f.q)&&(!f.d||c.c!=null&&c.b!=null&&(f.d==='1'?c.c>c.b:c.c<c.b))},k=f.sort==='f'?i=>Date.parse(D[i].f)||0:f.sort==='m'?i=>mar(i)??-1e9:i=>D[i][f.sort]??-1e9;return ORD.filter(ok).sort((a,b)=>k(b)-k(a))}
+const shown=i=>{const c=D[i],s=flt.sort;return s==='q'?[c.q==null?'n/a':pct(c.q,0),'latest quarter',c.q]:s==='ni'?[c.ni==null?'n/a':(c.ni<0?'−':'')+short(Math.abs(c.ni)),'profit',c.ni]:s==='m'?[c.ni==null?'n/a':kept(c.ni/c.v),'kept per $1',c.ni]:s==='f'?[nice(c.f).replace(/ \d{4}$/,''),'filed',0]:[c.g==null?'n/a':pct(c.g,0),'sales growth',c.g]};
+function screener(){const k=sheet('sc');k.innerHTML=top(`<h2>Screener</h2><p class="s" style="margin-top:6px">A sieve for ${ORD.length.toLocaleString('en-GB')} companies. It finds ones that fit, and doesn’t say which are good.</p>${[['The company',['sec','size','co']],['How it’s doing',['g','q','pr','d']],['Order',['sort']]].map(([n,g])=>`<h3>${n}</h3><div class="fl">${FS.filter(f=>g.includes(f[0])).map(([id,l,o])=>`<label>${l}<select id="f-${id}">${o.map(([v,n])=>`<option value="${v}"${flt[id]===v?' selected':''}>${n}</option>`).join('')}</select></label>`).join('')}</div>`).join('')}<div id="sr"></div>`);
+ const list=()=>{const l=screen();$('sr').innerHTML=`<div class="cta"><button class="pill go" id="sb"${l.length?'':' disabled'}>Build a city from ${l.length>50?'the top 50':'these '+l.length}</button><button class="pill" id="sx">Reset</button></div><p class="s" style="margin:14px 0 4px">${l.length.toLocaleString('en-GB')} match${l.length===1?'es':''}.</p>`+l.slice(0,smore).map(i=>{const[a,b,v]=shown(i);return`<div class="rw hd"><button data-open="${i}"><b>${esc(D[i].n)}</b><span>${esc(D[i].i)}, ${short(D[i].v)} sales</span></button><div class="vl"><b class="${cls(v)}">${a}</b><span>${b}</span></div></div>`}).join('')+(l.length>smore?`<button class="pill" id="sm" style="margin-top:12px">Show more</button>`:'');
+  $('sr').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(b.dataset.open));$('sb').onclick=()=>{cfg.my=l.slice(0,50);cfg.base='my';cfg.secs=[];save();build();close()};$('sx').onclick=()=>{flt={...F0};screener()};if($('sm'))$('sm').onclick=()=>{smore+=60;list()}};
+ FS.forEach(([id])=>$('f-'+id).onchange=e=>{flt[id]=e.target.value;smore=30;list()});list()}
+
+/* ---------- mystery tower: one company to guess each day, the same for everyone ---------- */
+async function mystery(msg=''){const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),no=day-20818,P=ORD.filter(i=>!D[i].e&&D[i].co==='United States'&&D[i].g!=null&&D[i].ni!=null).slice(0,130),id=P[(Math.imul(day,2654435761)>>>0)%P.length];
+ try{await ensure([id])}catch(e){console.error(e);return}let g=get('guess',null);if(!g||g.day!==day)g={day,l:[]};const c=D[id],won=g.l.includes(id),over=won||g.l.length>=5,n=Math.min(5,g.l.length+1),hide=s=>c.n.split(/[\s&'’.-]+/).filter(w=>w.length>3).reduce((a,w)=>a.replace(new RegExp(w,'gi'),'…'),s);
+ const C=[['Its kind of business',SEC[c.s]],['Sales in its latest year',`${money(c.v)}, ${c.g<0?'down':'up'} ${Math.abs(Math.round(c.g))}%`],['Profit kept from each $1 of sales',kept(c.ni/c.v)],['Its head office',esc(c.hq)],['What it does',esc(hide(c.d))]],k=sheet('my',false);
+ k.innerHTML=top(`<h2>Mystery tower</h2><p class="s" style="margin-top:6px">One hidden company a day, the same for everyone. Five guesses, and a new clue after each miss.</p><div style="margin-top:12px">${C.slice(0,over?5:n).map(([a,b])=>`<div class="clue"><small>${a}</small>${b}</div>`).join('')}</div>
+ ${g.l.filter(i=>D[i]).map(i=>`<div class="gs"><b>${esc(D[i].n)}</b> ${i===id?'<span class="up">is the one</span>':`<span class="s">isn’t it. The mystery company has ${c.v>D[i].v?'more':'less'} in sales${D[i].s===c.s?', and it’s the same kind of business':''}.</span>`}</div>`).join('')}
+ ${over?`<p class="own">${won?`You got it in ${g.l.length}.`:'Out of guesses.'} It’s <b>${esc(c.n)}</b>.</p><div class="cta"><button class="pill go" id="mo">Read about it</button><button class="pill" id="ms">Copy my result</button></div><p class="s" style="margin-top:12px">A new one arrives at midnight.</p>`:`<form id="mf" class="srch"><input id="mg" list="names" placeholder="Company or ticker" aria-label="Your guess" autocomplete="off"><button class="pill go">Guess</button></form>`}<p class="s" id="mm" role="status" style="margin-top:8px">${esc(msg)}</p>`);
+ if($('mf'))$('mf').onsubmit=e=>{e.preventDefault();const i=who($('mg').value);if(!i||g.l.includes(i)){$('mm').textContent=i?'You’ve tried that one.':'I couldn’t find that company. Try its ticker.';return}g.l.push(i);put('guess',g);mystery();if($('mg'))$('mg').focus()};
+ if($('mo'))$('mo').onclick=()=>open(id);if($('ms'))$('ms').onclick=()=>{const s=`Market City mystery tower ${no}: ${won?g.l.length:'X'}/5 ${g.l.map(i=>i===id?'🟩':D[i]&&D[i].s===c.s?'🟨':'🟥').join('')}`;navigator.clipboard.writeText(s).then(()=>$('mm').textContent='Copied.',()=>$('mm').textContent=s)}}
+
+/* ---------- guided tour of the biggest movers ---------- */
+function startTour(){if(!R||!IDS.length)return;const l=[...IDS].filter(i=>move(i)!=null).sort((a,b)=>Math.abs(move(b))-Math.abs(move(a))).slice(0,7);if(!l.length)return;close();stop();tour={l,i:-1,at:0};film=true;document.body.classList.add('film','tour');nextStop()}
+function nextStop(){if(!tour)return;if(++tour.i>=tour.l.length)return setFilm(false);tour.at=performance.now();sel=tour.l[tour.i];focus(sel);ui()}
+
+/* ---------- controls ---------- */
+const PI='<svg viewBox="0 0 20 20"><path d="M5 2l13 8-13 8z"/></svg>',PA='<svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>';
+function stop(){playing=null;$('play').innerHTML=PI;$('play').setAttribute('aria-label','Play')}
+function play(a,b){if(a!=null)t=a;const len=b-t;playing={b,sp:len>10?1.25:.8};$('play').innerHTML=PA;$('play').setAttribute('aria-label','Pause');ui()}
+function ui(){const i=Math.round(t),L=live(),big=cfg.base==='prof'?'Taller means more profit.':cfg.base==='pf'?'Taller means more of your money is in it.':'Taller means more sales.';$('tl').value=t;$('csw').textContent=L?'Colour by':'Green grew, red shrank';$('now').textContent=yName(i);document.body.classList.toggle('replay',!L);
+ $('big').hidden=L&&!film;$('bigD').textContent=yName(i);const e=EV.find(e=>(!e[2]||IDS.includes(e[2]))&&e[0]===i);$('big').classList.toggle('tr',!!tour);if(tour){$('big').hidden=false;const q=tour.l[tour.i],v=move(q);$('bigD').textContent=D[q].n;$('bigE').innerHTML=`<b class="${cls(v)}">${v>0?'▲':'▼'} ${pct(Math.abs(v),0).replace('+','')}</b> ${L?SAY[em()]:'sales that year'}. ${esc(D[q].d||'')}`}else $('bigE').textContent=L?'':e?e[1]:'Green grew that year, red shrank';
+ for(const id of IDS){const b=labels[id],v=move(id),s=b.lastChild,x=!L&&val(id,t)==null?'No figures yet':v==null?(L?'n/a':'First figures'):(v>0?'▲ ':v<0?'▼ ':'')+pct(Math.abs(v),0).replace(/^\+/,'');if(s.textContent!==x){s.textContent=x;b._w=0}s.className=cls(v)}
+ if(L&&IDS.length){const m=IDS.map(move),u=m.filter(v=>v>0).length,d=m.filter(v=>v<0).length,g=em();$('sum').textContent=`${g==='keep'?`${u} made a profit, ${d} made a loss.`:g==='gain'?`Since you bought: ${u} up, ${d} down.`:`${g==='qtr'?'Latest quarter':'Latest year'}: ${u} growing, ${d} shrinking.`} ${big} ${weather()}`}else if(L&&!IDS.length)$('sum').textContent=cfg.base==='pf'?'Your portfolio is empty. Add a holding to raise its first tower.':'Your city is empty. Add a company to raise its tower.';if(!L||!IDS.length)weather();
+ document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===scene));document.querySelectorAll('[data-m]').forEach(b=>{b.hidden=!L||b.dataset.m==='gain'&&cfg.base!=='pf';b.setAttribute('aria-pressed',b.dataset.m===em())})}
+$('modes').innerHTML=[['grow','Yearly growth'],['qtr','Latest quarter'],['keep','Profit or loss'],['gain','My gain']].map(m=>`<button data-m="${m[0]}">${m[1]}</button>`).join('');
+$('scenes').innerHTML=SC.map((s,i)=>`<button data-s="${i}">${s[0]}</button>`).join('');
+function segTo(s){document.querySelectorAll('[data-seg]').forEach(b=>b.setAttribute('aria-selected',b.dataset.seg===s));document.querySelectorAll('[data-in]').forEach(d=>d.hidden=d.dataset.in!==s);if(s!=='time'&&!live()&&!film){t=N;scene=0;stop();ui()}}
+document.querySelectorAll('[data-seg]').forEach(b=>b.onclick=()=>segTo(b.dataset.seg));segTo('city');
+const pfTab=v=>()=>{if(panel==='pf'&&ptab===v)return close();ptab=v;folio()};$('waB').onclick=pfTab('watch');$('noB').onclick=pfTab('notes');
+$('scB').onclick=()=>panel==='sc'?close():screener();$('pfB').onclick=pfTab('hold');$('trB').onclick=startTour;$('myB').onclick=()=>panel==='my'?close():mystery();$('wxB').onclick=()=>panel==='sky'?close():skyPanel();
+document.addEventListener('click',e=>{const s=e.target.closest('[data-s]'),m=e.target.closest('[data-m]');
+ if(s){scene=+s.dataset.s;const[,a,b]=SC[scene];if(!scene){t=N;stop();ui()}else{close();still?(t=b,stop(),ui()):play(a,b)}}if(m){mode=m.dataset.m;ui()}});
+$('findB').onclick=()=>{builder();$('q').focus()};
+$('tl').max=N;$('tl').oninput=e=>{stop();t=+e.target.value;scene=live()?0:-1;ui()};
+$('play').onclick=()=>{if(playing)return stop();if(scene<1)scene=1;const[,a,b]=SC[scene];t>=b-.01||t<a?play(a,b):play(null,b)};
+function setFilm(v){if(tour){tour=null;document.body.classList.remove('tour');sel=null;if(!v){film=false;document.body.classList.remove('film');close();return ui()}}film=v;document.body.classList.toggle('film',v);if(v){close();auto=true;if(scene<1)scene=1;play(SC[scene][1],SC[scene][2])}else ui()}
+$('filmB').onclick=()=>setFilm(true);addEventListener('keydown',e=>{if(e.key==='Escape')film?setFilm(false):close()});
+function close(){sel=null;cmp=null;panel=false;$('card').hidden=true;if(goal){goal.set(0,homeY(),0);zoom=1}}
+
+/* ---------- build your city ---------- */
+const chip=(k,v,on,l,off)=>`<button class="pill" data-${k}="${v}" aria-pressed="${!!on}"${off?' disabled':''}>${l}</button>`;
+let secX=0,qv='',more=40;
+const note=()=>{const e=$('bn');if(e)e.textContent=cfg.base==='my'?`${IDS.length} in your city${cfg.my.length>=MAX?', which is the limit':''}. It’s remembered on this device.`:`${IDS.length} tower${IDS.length===1?'':'s'} standing. Tap one to read about it.`};
+function find(q,any){const w=q.toLowerCase().split(/\s+/).filter(Boolean),hit=[];for(const i of ORD){const c=D[i];if(!any&&cfg.base==='my'&&cfg.secs.length&&!cfg.secs.includes(c.s))continue;const n=c.n.toLowerCase(),t=i.toLowerCase();if(!w.length){hit.push([5,i]);continue}
+  if(t===q||c.alt&&c.alt.some(a=>a.toLowerCase()===q))hit.push([0,i]);else if(n.startsWith(q))hit.push([1,i]);else if(w.every(x=>c.k.includes(x)))hit.push([n.includes(q)?2:3,i])}return hit.sort((a,b)=>a[0]-b[0]).map(h=>h[1])}
+function builder(){sel=null;cmp=null;panel=true;const k=$('card');k.className='wide';k.hidden=false;if(goal){goal.set(0,homeY(),0);zoom=1}
+ const my=cfg.base==='my',own=cfg.base==='pf',src=my||own?ALL():pool(),cnt=s=>src.filter(i=>D[i].s===s).length,y=k.scrollTop;
+ k.innerHTML=top(`<h2>Build your city</h2><div class="srch"><input id="q" type="search" placeholder="Name, ticker or type, like gold" aria-label="Search ${ORD.length} companies" autocomplete="off">${my?'<button class="pill" id="clr">Clear city</button>':''}</div>
+ <div id="opts">${[['Ready-made cities',['big','prof','grow','abr','fresh']],['Yours',['my','pf']]].map(([n,l])=>`<h3>${n}</h3><div class="chips">${l.map(v=>`<button class="pill" data-base="${v}" aria-pressed="${cfg.base===v}">${BASE[v]}</button>`).join('')}</div>`).join('')}
+ ${own?'<p class="s" style="margin-top:14px">These are the companies in your portfolio.</p>':my?'':`<h3>How many towers</h3><div class="chips">${[10,25,50,100].map(n=>chip('n',n,cfg.n===n,n===100?'Up to 100':'Top '+n)).join('')}</div><h3>Sectors</h3>`}
+ <div class="${my?'row secs':'chips'}"${own?' hidden':''}>${chip('sec','',!cfg.secs.length,'All')}${Object.entries(SEC).map(([s,l])=>chip('sec',s,cfg.secs.includes(s),`${l} <small>${cnt(s)}</small>`,!cnt(s))).join('')}</div></div>
+ <div id="res"></div><p class="s" id="bn"></p>`);
+ k.scrollTop=y;const sr=k.querySelector('.secs');if(sr){sr.scrollLeft=secX;sr.onscroll=()=>secX=sr.scrollLeft}
+ const again=()=>{save();build();builder()};note();
+ k.querySelectorAll('[data-base]').forEach(b=>b.onclick=()=>{if(b.dataset.base==='pf'&&!pf.length)return folio();cfg.base=b.dataset.base;if(cfg.base==='pf')mode='grow';cfg.secs=[];qv='';again()});
+ k.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{cfg.n=+b.dataset.n;again()});
+ k.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{const s=b.dataset.sec;cfg.secs=!s?[]:cfg.secs.includes(s)?cfg.secs.filter(x=>x!==s):[...cfg.secs,s];more=40;again()});
+ const list=()=>{qv=$('q').value;const q=qv.trim().toLowerCase();$('opts').hidden=!my&&!!q;if(!my&&!q){$('res').innerHTML='';return}const l=find(q),rest=l.filter(i=>!cfg.my.includes(i)),kind=q.length>2?rest.filter(i=>(' '+D[i].i.toLowerCase()+' ').split(/[^a-z]+/).some(w=>w===q||w===q+'s')):[],left=kind.length>2?kind:rest;
+  $('res').innerHTML=(q&&left.length>1?`<button class="pill" id="addall">Add the biggest ${Math.min(10,left.length)} ${left===kind?esc(q)+' companies':'of these '+l.length}</button>`:'')+(l.slice(0,more).map(i=>`<div class="rw"><button data-open="${i}"><b>${esc(D[i].n)}</b><span>${esc(D[i].i||SEC[D[i].s])}, ${short(D[i].v)+' sales'}</span></button><button class="ad" data-add="${i}" aria-pressed="${cfg.my.includes(i)}" aria-label="${esc(D[i].n)} in my city"><i></i></button></div>`).join('')||`<p class="s">No match in these ${ORD.length.toLocaleString('en-GB')} companies. Try a shorter name or the ticker.</p>`)+(l.length>more?`<button class="pill" id="mr">Show more (${(l.length-more).toLocaleString('en-GB')} left)</button>`:'');
+  $('res').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(b.dataset.open));
+  $('res').querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const was=cfg.base;toggle(b.dataset.add);was==='my'?b.setAttribute('aria-pressed',cfg.my.includes(b.dataset.add)):builder()});
+  if($('mr'))$('mr').onclick=()=>{more+=80;list()};if($('addall'))$('addall').onclick=()=>{const t=[...left].sort((a,b)=>D[b].v-D[a].v).slice(0,10);seed();cfg.my=[...new Set([...cfg.my,...t])].slice(0,MAX);save();build();builder()}};
+ $('q').value=qv;$('q').oninput=()=>{more=40;list()};list();if(my)$('clr').onclick=()=>{cfg.my=[];again()}}
+// Adding from an index city turns it into your own, starting from what is already standing
+function seed(){if(cfg.base!=='my'){if(!cfg.my.length||cfg.base==='pf')cfg.my=[...IDS];cfg.base='my';cfg.secs=[]}}
+function toggle(i){const had=cfg.my.includes(i);if(had&&cfg.base==='my')cfg.my=cfg.my.filter(x=>x!==i);else{seed();if(!cfg.my.includes(i)&&cfg.my.length<MAX)cfg.my=[...cfg.my,i]}save();build()}
+$('cityB').onclick=()=>panel===true?close():builder();
+
+/* ---------- cards ---------- */
+const top=html=>`<button class="x" aria-label="Close" onclick="document.dispatchEvent(new Event('shut'))">×</button>`+html;document.addEventListener('shut',close);
+const row=(a,b)=>b==null||b===''?'':`<div><dt>${a}</dt><dd>${b}</dd></div>`;
+function checks(c,f){const o=[];if(f){const n=c.o.filter(v=>v!=null),pos=n.filter(v=>v>0).length,v=c.p.filter(v=>v!=null).slice(-6),up=v.slice(1).filter((x,i)=>x>v[i]).length;if(n.length)o.push([pos===n.length,n.length===1?(pos?'Made a profit in its latest year':'Made a loss in its latest year'):pos===n.length?`Made a profit in all ${n.length} years we have`:`Made a profit in ${pos} of the ${n.length} years we have`]);if(v.length>2)o.push([up===v.length-1,up===v.length-1?`Sales grew in each of the last ${up} years`:`Sales grew in ${up} of the last ${v.length-1} years`])}
+ if(c.q!=null)o.push([c.q>0,c.q>0?'Sales in the latest quarter beat the same quarter a year before':'Sales in the latest quarter were below the same quarter a year before']);if(c.c!=null&&c.b!=null)o.push([c.c>=c.b,c.c>=c.b?'Holds more cash than it has borrowed':'Has borrowed more than the cash it holds']);return o}
+// Yearly sales as bars, with the profit part in yellow
+function bars(c){const a=c.p.findIndex(v=>v!=null),ys=[];for(let i=a;i<c.p.length;i++)if(i<=c.y-2009)ys.push(i);const m=Math.max(...c.p.filter(v=>v!=null)),every=Math.ceil(ys.length/6);return`<div class="bc" role="img" aria-label="Yearly sales from ${2009+a} to ${c.y}, highest ${short(m)}">${ys.map((i,j)=>{const v=c.p[i],n=c.o[i];return`<div title="${2009+i}: ${v==null?'no figure':short(v)+' sales'+(n==null?'':n<0?', lost '+short(-n):', '+short(n)+' profit')}">${v==null?'':`<i class="${n<0?'neg':''}" style="height:${v/m*128}px"><u style="height:${n>0?Math.min(100,n/v*100):0}%"></u></i>`}<span>${(ys.length-1-j)%every?'':'’'+String(2009+i).slice(2)}</span></div>`}).join('')}</div>`}
+const secs=s=>{const f=(v,u)=>{const r=v<10&&v%1>.05?v.toFixed(1):Math.round(v).toLocaleString('en-GB');return`${r} ${u}${r==='1'?'':'s'}`};return s<1?'less than a second':s<90?f(s,'second'):s<5400?f(s/60,'minute'):s<129600?f(s/3600,'hour'):f(s/86400,'day')};
+const payLine=c=>{const p=pay*FXR[home],yr=31557600,T=v=>secs(p/(v*1e9/yr));return`It takes in that much every <b>${T(c.v)}</b>${c.ni>0?`, and keeps that much as profit every <b>${T(c.ni)}</b>`:''}.`};
+let ctab='o';
+async function open(id){try{await ensure([id])}catch(e){console.error(e);return}sel=id;cmp=null;panel=false;if(goal)focus(id);const like=ORD.filter(i=>i!==id&&D[i].i===D[id].i).sort((a,b)=>Math.abs(Math.log(D[a].v/D[id].v))-Math.abs(Math.log(D[b].v/D[id].v))).slice(0,5);
+ const c=D[id],f=fin(id),k=$('card'),q=c.qq,h=held(id),sl=h&&slice(h);k.className='';k.hidden=false;k.scrollTop=0;
+ const doc=c.l&&`https://www.sec.gov/Archives/edgar/data/${c.l[1]}/${c.l[2]}/${c.l[3]}`,old=c.le&&c.le<'2025-06-30';
+ k.innerHTML=top(`<h2>${esc(c.n)}</h2><p class="pr">${money(c.v)} <span class="${cls(c.g)}">${c.g==null?'':pct(c.g,0)}</span><small>${c.e?'Estimated yearly sales: its latest quarter times four, as it’s too new to have filed a full year we can read':`Sales in its ${c.y} financial year, which ended ${nice(c.le)}`}. ${id}, ${esc(c.i)}</small></p><p>${esc(c.d)}</p>${old?'<p class="s" style="margin-top:8px">This is the newest year we could read, so it’s an older figure than most.</p>':''}
+ <div class="tabs" role="tablist">${[['o','Overview'],['n','Numbers'],['m','Mine']].map(([v,l])=>`<button role="tab" data-ct="${v}">${l}</button>`).join('')}</div>
+ <div data-cp="m"><div class="cta" style="margin-top:14px"><button class="pill" id="wb" aria-pressed="${watch.includes(id)}"></button><button class="pill" id="hb">${h?'Edit holding':'Add to portfolio'}</button></div>${h?`<p class="own">You hold ${h.q.toLocaleString('en-GB')}.${sl?` Your slice of its latest year: <b>${hm(sl.v)}</b> of sales${sl.n==null?'':` and ${sl.n<0?'a loss of':''} <b class="${cls(sl.n)}">${hm(Math.abs(sl.n))}</b>${sl.n<0?'':' of profit'}`}.`:''}</p>`:''}
+ <h3><label for="nt">My notes</label></h3><textarea id="nt" rows="3" placeholder="Why it interests you, what worries you, what to check next">${esc(notes[id]||'')}</textarea><p class="s">Saved on this device as you type.</p></div><div data-cp="o"><h3>Money you can picture</h3><div class="pay"><label for="py">Your yearly pay</label><span>${HS[home]}</span><input id="py" inputmode="numeric" value="${pay.toLocaleString('en-GB')}"></div><p id="pl">${payLine(c)}</p>
+ <div class="g">${c.ni!=null?`<div><b class="${cls(c.ni)}">${short(Math.abs(c.ni))}</b><span>${c.ni<0?'Lost':'Profit'} in the same year</span></div><div><b${c.ni<0?' class="down"':''}>${kept(c.ni/c.v)}</b><span>${c.ni<0?'Lost on':'Profit kept from'} each $1 of sales</span></div>`:''}${q?`<div><b>${short(q[1])}</b><span>Sales in the three months to ${nice(q[0])}</span></div>${c.q!=null?`<div><b class="${cls(c.q)}">${pct(c.q,0)}</b><span>Against the same three months a year before</span></div>`:''}`:''}</div>
+ <h3>What could go wrong</h3><p>${esc(c.r)}</p>${like.length?`<h3>Similar companies</h3><div class="chips">${like.map(i=>`<button class="pill" data-like="${i}">${esc(D[i].n)}</button>`).join('')}</div>`:''}</div><div data-cp="n">${f&&f.ys.length>1?`<h3>Is it making more money?</h3><p class="s">Yearly sales${c.cur!=='USD'?` in dollars, converted from ${CUR[c.cur]||c.cur} at today’s rate`:''}, with profit in yellow${c.o.some(v=>v<0)?'. Red years made a loss':''}.</p>${bars(c)}`:''}
+ <h3>Quick checks</h3><ul class="qc">${checks(c,f).map(([y,l])=>`<li class="${y?'y':'n'}">${l}</li>`).join('')}</ul><p class="s">Facts to start your research, not a score.</p>
+   <h3>Key facts</h3><dl>${row('Sector',SEC[c.s])}${row('Based in',c.hq&&esc(c.hq))}${row('Cash it holds',c.c!=null?short(c.c):null)}${row('Long-term borrowing',c.b!=null?short(c.b):null)}${row('Spent on research',c.rd!=null?short(c.rd):null)}${row('Newest report filed',nice(c.f))}</dl>
+ <div class="cta">${doc?`<a class="pill" target="_blank" rel="noopener" href="${doc}">Read the official report</a>`:''}<a class="pill" target="_blank" rel="noopener" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(id)}">Share price</a></div></div><div class="cta"><button class="pill" id="cw">Compare with another</button><button class="pill" id="am"></button></div>`);
+ const ct=v=>{ctab=v;k.querySelectorAll('[data-ct]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.ct===v);b.setAttribute('aria-selected',b.dataset.ct===v)});k.querySelectorAll('[data-cp]').forEach(d=>d.hidden=d.dataset.cp!==v)};ct(ctab);k.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>ct(b.dataset.ct));
+ const wl=()=>{const y=watch.includes(id);$('wb').textContent=y?'Watching':'Watch';$('wb').setAttribute('aria-pressed',y)};wl();$('wb').onclick=()=>{watch=watch.includes(id)?watch.filter(x=>x!==id):[id,...watch];put('watch',watch);wl()};
+ $('hb').onclick=async()=>{ptab='hold';await folio();const h=held(id);$('hn').value=D[id].n;$('hq').value=h?h.q:'';$('hc').value=h?h.c||'':'';$('hp').value=h?h.p||'':'';$('ph').scrollIntoView({block:'center'});$('hq').focus()};
+ $('py').oninput=e=>{const v=parseFloat(e.target.value.replace(/[^\d.]/g,''));if(v>0){pay=v;put('pay',pay);$('pl').innerHTML=payLine(c)}};
+ $('nt').oninput=e=>{const v=e.target.value;if(v.trim())notes[id]=v.slice(0,4000);else delete notes[id];put('notes',notes)};
+ $('cw').onclick=()=>compare(id,like[0]||ORD.find(i=>i!==id&&D[i].s===c.s));
+ const am=()=>$('am').textContent=cfg.base==='my'&&cfg.my.includes(id)?'Remove from my city':'Add to my city';am();$('am').onclick=()=>{const gone=cfg.base==='my'&&cfg.my.includes(id);toggle(id);gone?close():am()};k.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>open(b.dataset.like))}
+async function compare(a,b){try{await ensure([a,b])}catch(e){console.error(e);return}sel=null;panel=false;cmp=[a,b];if(goal){goal.set(0,homeY(),0);zoom=1.05}const k=$('card');k.className='wide';k.hidden=false;k.scrollTop=0;const C=['var(--hi)','#7cc4e8'],E=cmp.map(i=>D[i]);
+ const rows=[['Sales in the latest year',E.map(c=>c.v),short],['Profit in the latest year',E.map(c=>c.ni),v=>(v<0?'−':'')+short(Math.abs(v))],['Profit kept from each $1 of sales',E.map(c=>c.ni==null?null:c.ni/c.v),kept],['Yearly sales growth',E.map(c=>c.g),v=>pct(v,0)],['Latest quarter growth',E.map(c=>c.q),v=>pct(v,0)],['Cash it holds',E.map(c=>c.c),short],['Long-term borrowing',E.map(c=>c.b),short]];
+ const y0=Math.max(...E.map(c=>c.p.findIndex(v=>v!=null))),ok=y0>=0&&E.every(c=>c.p[y0]&&c.y-2009>y0),end=ok?Math.min(...E.map(c=>c.y-2009)):0,Sr=ok?E.map(c=>c.p.slice(y0,end+1).map(v=>v==null?null:v/c.p[y0]*100)):[];
+ k.innerHTML=top(`<h2>Side by side</h2><div class="cm"><input id="ca" list="names" aria-label="First company" style="border-color:${C[0]}" value="${esc(D[a].n)}"><input id="cb" list="names" aria-label="Second company" style="border-color:${C[1]}" value="${esc(D[b].n)}"></div>
+ ${ok?`<h3>Who grew faster?</h3><p class="s">For every $100 each sold in ${2009+y0}, what it sold in later years.</p><svg class="ch" role="img" aria-label="Sales growth of each company since ${2009+y0}"></svg><p class="s" id="cs"></p>`:''}${rows.filter(r=>r[1].some(v=>v!=null)).map(([n,v,f])=>{const m=Math.max(...v.map(x=>Math.abs(x||0)))||1;return`<div class="cr"><span>${n}</span>${v.map((x,i)=>`<div><b>${x==null?'n/a':f(x)}</b><i style="width:${Math.abs(x||0)/m*100}%;background:${C[i]};${x<0?'opacity:.5':''}${x==null?'visibility:hidden':''}"></i></div>`).join('')}</div>`}).join('')}
+ <p class="s" style="margin-top:18px">A bigger bar isn’t always better, and faded bars are below zero. Companies can end their financial years in different months.</p>`);
+ const sv=k.querySelector('.ch');if(sv){const w=sv.clientWidth,H=150,hi=Math.max(...Sr.flat().filter(v=>v!=null)),n=Sr[0].length,X=i=>4+i/(n-1)*(w-8),Y=v=>24+(1-v/hi)*(H-50);sv.innerHTML=Sr.map((s,j)=>`<path fill="none" stroke="${C[j]}" stroke-width="2.5" stroke-linejoin="round" d="${s.map((v,i)=>v==null?'':(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')}"/>`).join('')+`<text x="4" y="${H-4}">${2009+y0}</text><text x="${w-4}" y="${H-4}" text-anchor="end">${2009+end}</text><text x="4" y="14">Highest $${Math.round(hi).toLocaleString('en-GB')}</text>`;$('cs').textContent=cmp.map((i,n)=>`${D[i].n}: $100 became $${Math.round(Sr[n].at(-1)).toLocaleString('en-GB')}`).join('. ')+'.'}
+ for(const q of[$('ca'),$('cb')]){q.onfocus=()=>q.select();q.onchange=()=>{const v=q.value.trim().toLowerCase(),keep=q.id==='ca'?b:a,i=v&&(ORD.find(i=>D[i].n.toLowerCase()===v)||find(v,1)[0]);if(!i||i===keep){q.value=D[q.id==='ca'?a:b].n;return}q.id==='ca'?compare(i,b):compare(a,i)}}}
+$('cmpB').onclick=()=>{const[a,b]=IDS.length>1?IDS:['WMT','AMZN'];compare(a,b)};
+stop();
+try{init()}catch(e){console.error(e);R=null;goal=null;$('labels').hidden=true}
+(async()=>{try{const r=await fetch('/data/market-city/companies.json?v=1'),rd=r.body.getReader(),parts=[];if(!r.ok)throw Error(r.status);let got=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('sum').textContent=`Loading companies, ${Math.round(got/1024)} KB so far`}
+ for(const c of JSON.parse(await new Blob(parts).text())){c.k=[c.n,c.id,c.i,SEC[c.s],c.co].join(' ').toLowerCase();D[c.id]=c;ORD.push(c.id)}
+ ORD.sort((a,b)=>D[b].v-D[a].v);cfg.my=cfg.my.filter(i=>D[i]).slice(0,MAX);$('tot').textContent=ORD.length.toLocaleString('en-GB');const dl=document.createElement('datalist');dl.id='names';dl.innerHTML=ORD.map(i=>`<option value="${esc(D[i].n)}">`).join('');document.body.append(dl);await build();if(!R)$('sum').textContent='This browser can’t show the 3D city. You can still search and compare companies below.'}
+ catch(e){console.error(e);$('sum').textContent='The company data didn’t load. Refresh the page to try again.'}})();
+window.__mc={near:(id,d,y)=>{const o=groups[id];auto=false;thG=null;th=.6;ph=1.2;goal.set(o.x,o.h+(y||2),o.z);tgt.copy(goal);zoom=d/far();rad=d},folio,screener,startTour,lock:()=>{lockFx=true;fxOn=true},kind:kindOf,sky:o=>{Object.assign(sky,o);document.body.dataset.sky=sky.s;ui()},state:()=>({want,fxOn,pf,flash:Uw.flash.value}),open,compare,mystery,close,builder,set:x=>{stop();t=x;scene=-1;ui()},cfg:o=>{Object.assign(cfg,o);return build()},all:()=>ORD,mid:id=>{const o=groups[id],v=new THREE.Vector3(o.x,o.h*.93,o.z).project(cam);return[(v.x+1)/2*W,(1-v.y)/2*H]},ids:()=>IDS,sel:()=>sel};
+}</script></body></html>

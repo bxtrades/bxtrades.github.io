@@ -5,7 +5,7 @@ import html, json
 V = {"style": 43, "extras_css": 60, "extras_js": 103, "script": 41, "pages_css": 37, "site_fx": 6, "site_fx_js": 5, "finish": 8}
 
 NAV = [("/", "Home", "nav-home"), ("/learn/", "Free course", ""), ("/cheatsheet", "Cheat sheets", ""),
-       ("/bullrun", "Bull Run", ""), ("/calendar", "News", ""), ("/tools", "Tools", ""),
+       ("/market-city", "Market City", ""), ("/calendar", "News", ""), ("/tools", "Tools", ""),
        ("https://discord.gg/6UCdDEGptX", "Discord", "nav-dc")]
 
 
@@ -114,7 +114,7 @@ def page(path, title, desc, main, current="", og="og-home.jpg", crumbs=None, hea
   <footer class="site-ft">
     <nav class="ft-dir" aria-label="Site map">
       <div><h2>Plan a trade</h2><ul>
-        <li><a href="/plan">Trading plan builder</a></li><li><a href="/risk">Risk calculator</a></li><li><a href="/today">Today</a></li><li><a href="/calendar">News calendar</a></li><li><a href="/sessions">Session clock</a></li></ul></div>
+        <li><a href="/plan">Trading plan builder</a></li><li><a href="/risk">Risk calculator</a></li><li><a href="/today">Today</a></li><li><a href="/calendar">News calendar</a></li><li><a href="/sessions">Session clock</a></li><li><a href="/market-city">Market City</a></li></ul></div>
       <div><h2>Practise and review</h2><ul>
         <li><a href="/replay">Trading simulator</a></li><li><a href="/backtester">Strategy backtester</a></li><li><a href="/bullrun">Bull Run</a></li><li><a href="/playground">Playgrounds</a></li><li><a href="/terminal">BX Terminal</a></li><li><a href="/journal">Trade journal</a></li><li><a href="/templates">Free templates</a></li><li><a href="/backtests">Backtests</a></li></ul></div>
       <div><h2>Learn</h2><ul>

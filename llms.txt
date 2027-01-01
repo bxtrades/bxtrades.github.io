@@ -10,6 +10,8 @@
 - [Backtesting journal](https://bxtrades.com/journal): log backtests and see stats by setup
 - [Market session clock](https://bxtrades.com/sessions): market sessions in UK time
 - [US news calendar](https://bxtrades.com/calendar): CPI, jobs report, FOMC, PCE and retail sales dates from official US sources
+- [Market City](https://bxtrades.com/market-city): a 3D city of 2,665 companies built from their official reports, with sales, profit, comparisons and a daily guessing game
+- [Bull Run](https://bxtrades.com/bullrun): free daily trading quiz game
 - [All tools](https://bxtrades.com/tools)
 
 ## Learn

@@ -98,7 +98,7 @@
     ["Learn", [["/learn/", "Free course"], ["/learn/find-your-level", "Find your level"], ["/quiz", "Which trader are you?"], ["/cheatsheet", "Cheat sheets"], ["/glossary", "Glossary"], ["/videos", "Videos"]]],
     ["Practise", [["/replay", "Trading simulator"], ["/learn/real-days", "Real days"], ["/bullrun", "Bull Run"], ["/playground", "Playgrounds"], ["/backtester", "Strategy backtester"], ["/review", "Review my mistakes"]]],
     ["Plan and track", [["/terminal", "BX Terminal"], ["/risk", "Risk calculator"], ["/plan", "Trading plan"], ["/journal", "Trade journal"], ["/templates", "Free templates"], ["/backtests", "Backtests"], ["/tools", "All tools"]]],
-    ["Markets today", [["/today", "Today"], ["/calendar", "News calendar"], ["/week-ahead", "Week ahead"], ["/sessions", "Session clock"]]],
+    ["Markets today", [["/today", "Today"], ["/calendar", "News calendar"], ["/week-ahead", "Week ahead"], ["/sessions", "Session clock"], ["/market-city", "Market City"]]],
     ["Prop firms", [["/prop-firms", "Compare firms"], ["/deals", "Deals and discounts"], ["/tracker", "Eval tracker"], ["/prop-calculator", "Prop calculator"], ["/simulator", "Pass simulator"], ["/consistency-rule-calculator", "Consistency calculator"]]],
     ["You and BX", [["/progress", "My progress"], ["/league", "Weekly league"], ["/certificate", "Certificate"], ["/about", "About BX"], ["/vote", "Vote on what's next"], ["/media", "Media kit"]]]
   ];
@@ -119,12 +119,13 @@
   function tile(t) { return '<a class="mm" href="' + t[0] + '" style="--c:' + t[2] + '"' + (t[0].split("#")[0] === here ? ' aria-current="page"' : "") + '><i data-art="' + t[1] + '" aria-hidden="true"></i><span><b>' + t[3] + "</b><small>" + t[4] + "</small></span></a>"; }
   function art(panel) { if (panel.dataset.art || !window.BXArt) return; panel.dataset.art = 1; BXArt(panel); }
 
-  // ----- Tools: the nine people use most -----
+  // ----- Tools: the twelve people use most -----
   var toolsLink = links.querySelector('a[href="/tools"]');
   if (toolsLink) {
     var TL = [["/risk", "risk", "#d0843a", "Risk calculator", "How big to trade"], ["/today", "today", "#e3b02e", "Today", "What's happening now"], ["/calendar", "calendar", "#4f7aa8", "News calendar", "Big news, in your time"],
       ["/journal", "journal", "#3f8f63", "Trade journal", "See what works"], ["/replay", "replay", "#4a8f6c", "Trading simulator", "Practise on real charts"], ["/sessions", "sessions", "#c9693f", "Session clock", "Which markets are open"],
-      ["/plan", "plan", "#3a8a8a", "Trading plan", "Write your rules down"], ["/tracker", "tracker", "#3f8f63", "Eval tracker", "How close you are to passing"], ["/prop-firms", "prop-firms", "#a8506b", "Prop firms", "Six firms side by side"]];
+      ["/plan", "plan", "#3a8a8a", "Trading plan", "Write your rules down"], ["/tracker", "tracker", "#3f8f63", "Eval tracker", "How close you are to passing"], ["/prop-firms", "prop-firms", "#a8506b", "Prop firms", "Six firms side by side"],
+      ["/bullrun", "bullrun", "#c9693f", "Bull Run", "The daily quiz game"], ["/backtester", "backtester", "#3b7a5c", "Strategy backtester", "Test your rules"], ["/terminal", "terminal", "#3f8f63", "BX Terminal", "Your day on one screen"]];
     caretFor(toolsLink);
     makeMenu(toolsLink, "mega-tools", '<div class="mm-grid">' + TL.map(tile).join("") + '</div>' +
       '<div class="mega-foot"><span>All free, no sign-up.</span><a href="/tools">See every tool →</a></div>',
@@ -351,7 +352,7 @@
   });
 })();
 
-// ----- Phone tab bar: Home, Tools, Learn, Bull Run, Discord, always one tap away (phones only, not on /links) -----
+// ----- Phone tab bar: Home, Tools, Learn, Market City, Discord, always one tap away (phones only, not on /links) -----
 (function () {
   var path = location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/") || "/";
   if (path === "/links" || !document.querySelector(".topbar")) return;
@@ -359,14 +360,14 @@
     home: '<path d="M4 11 12 4l8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
     tools: '<rect x="4" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>',
     learn: '<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/>',
-    bullrun: '<path d="M3 20l6.5-11 4 6 2.5-3.5L21 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 6.5c1-1.6 3-1.6 4 0M14 4.5l1.5 1.5L17 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',
+    city: '<path d="M4 20V10h5v10M9 20V4h6v16M15 20v-8h5v8M2.5 20h19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 8v.01M12 12v.01M12 16v.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
     discord: '<path d="M18.6 5.6A15 15 0 0 0 14.9 4.5l-.5 1a13.8 13.8 0 0 0-4.8 0l-.5-1a15 15 0 0 0-3.7 1.1C3.1 9.2 2.5 12.7 2.8 16.2a15 15 0 0 0 4.6 2.3l1-1.6a9.8 9.8 0 0 1-1.6-.8l.4-.3a10.7 10.7 0 0 0 9.4 0l.4.3c-.5.3-1 .6-1.6.8l1 1.6a15 15 0 0 0 4.6-2.3c.4-4-.7-7.5-2.4-10.6zM9.3 14c-.9 0-1.7-.8-1.7-1.9s.7-1.9 1.7-1.9 1.7.9 1.7 1.9-.8 1.9-1.7 1.9zm5.4 0c-.9 0-1.7-.8-1.7-1.9s.7-1.9 1.7-1.9 1.7.9 1.7 1.9-.8 1.9-1.7 1.9z" fill="currentColor"/>'
   };
   var TABS = [
     ["home", "Home", "/", function (p) { return p === "/"; }],
-    ["tools", "Tools", "/tools", function (p) { return /^\/(tools|terminal|risk|today|calendar|sessions|replay|backtester|journal|tracker|prop-calculator|prop-firms|simulator|backtests|cheatsheet|candlestick-patterns-cheat-sheet|chart-patterns-cheat-sheet|smart-money-cheat-sheet|order-types-cheat-sheet|indicators-cheat-sheet|trading-setups-cheat-sheet|news-cheat-sheet|volume-profile-cheat-sheet|futures-contracts-cheat-sheet|prop-firm-eval-cheat-sheet|trading-psychology-cheat-sheet|trading-slang-cheat-sheet|win-rate-cheat-sheet|uk-trading-cheat-sheet)$/.test(p); }],
+    ["tools", "Tools", "/tools", function (p) { return /^\/(tools|bullrun|terminal|risk|today|calendar|sessions|replay|backtester|journal|tracker|prop-calculator|prop-firms|simulator|backtests|cheatsheet|candlestick-patterns-cheat-sheet|chart-patterns-cheat-sheet|smart-money-cheat-sheet|order-types-cheat-sheet|indicators-cheat-sheet|trading-setups-cheat-sheet|news-cheat-sheet|volume-profile-cheat-sheet|futures-contracts-cheat-sheet|prop-firm-eval-cheat-sheet|trading-psychology-cheat-sheet|trading-slang-cheat-sheet|win-rate-cheat-sheet|uk-trading-cheat-sheet)$/.test(p); }],
     ["learn", "Learn", "/learn/", function (p) { return p.indexOf("/learn") === 0 || p === "/glossary" || p === "/videos"; }],
-    ["bullrun", "Bull Run", "/bullrun", function (p) { return p === "/bullrun"; }],
+    ["city", "Market City", "/market-city", function (p) { return p === "/market-city"; }],
     ["discord", "Discord", "https://discord.gg/6UCdDEGptX", function (p) { return p === "/community"; }]
   ];
   var nav = document.createElement("nav");
