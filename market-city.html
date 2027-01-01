@@ -356,7 +356,7 @@ document.body.dataset.sky=sky.s;
 
 /* ---------- 3D without the graphics chip: same city, camera and taps, drawn by hand on a plain canvas ---------- */
 let soft=null,DS=[],FB=[];
-function makeSoft(){const cv=$('c'),x=cv.getContext('2d',{alpha:false});if(!x)throw Error('No canvas');
+function makeSoft(){const cv=$('c'),x=cv.getContext('2d',{alpha:false,willReadFrequently:true});if(!x)throw Error('No canvas');
  const me={scale:Math.min(devicePixelRatio,1.5),q:2,domElement:cv};let w=1,h=1,M=new Float64Array(16),cx=0,cy=0,cz=0,key='',tone=null,lamps=[],runs=[],madeFor=null,stars=[];
  me.setSize=()=>{w=cv.width=Math.max(1,Math.round(W*me.scale));h=cv.height=Math.max(1,Math.round(H*me.scale))};me.setPixelRatio=()=>{};me.setRenderTarget=()=>{};
  me.slower=()=>{if(me.scale>1)me.scale=1;else if(me.q>1)me.q=1;else if(me.scale>.75)me.scale=.75;else if(me.q)me.q=0;else return;me.setSize()};
