@@ -1,5 +1,5 @@
 {
- "checked": "25 December 2026",
+ "checked": "1 January 2027",
  "firms": [
   {
    "id": "topstep",
@@ -22,9 +22,9 @@
    "id": "apex",
    "name": "Apex Trader Funding",
    "plan": "50K EOD Trail",
-   "price": 599,
+   "price": 203,
    "monthly": false,
-   "act": 149,
+   "act": 79,
    "target": 3000,
    "mll": 2000,
    "dd": "eod",
@@ -33,7 +33,7 @@
    "cons": "None",
    "days": 1,
    "split": "100%",
-   "note": "Eval lasts 30 days, no resets. Hitting the daily loss limit pauses your day, it doesn't fail you. Max 6 payouts per funded account. Codes often take 80 to 90% off."
+   "note": "Eval lasts 30 days, no resets. Hitting the daily loss limit pauses your day, it doesn't fail you. Max 6 payouts per funded account. The code on their site takes 50% off."
   },
   {
    "id": "lucid",

@@ -13,22 +13,22 @@
   }
   var NOW = "In this evaluation the drawdown keeps following you up. It doesn't stop at your starting balance until you're funded.";
   window.BXFirms = {
-    checked: "25 December 2026", v: 3,
+    checked: "1 January 2027", v: 4,
     list: {
       topstep: { name: "Topstep – Trading Combine", act: 149, cons: 55, min: 2, dd: "eod", lock: true, soft: true, days: 120,
         note: "The daily loss limit is optional: you choose it when you buy, and hitting it only pauses your day. If you didn't add one, set it to 0. No time limit, but it bills monthly. Your best day has to be under 55% of the profit target.",
         sizes: { 50000: [3000, 2000, 1000, 5], 100000: [6000, 3000, 2000, 10], 150000: [9000, 4500, 3000, 15] } },
-      apex: { name: "Apex Trader Funding – Intraday", split: 100, act: 149, dd: "intraday", lock: false, soft: false, days: 21,
+      apex: { name: "Apex Trader Funding – Intraday", split: 100, act: 79, dd: "intraday", lock: false, soft: false, days: 21,
         note: "No daily loss limit. " + NOW + " The evaluation expires after 30 days (about 21 trading days).",
         sizes: { 25000: [1500, 1000, 0, 4], 50000: [3000, 2000, 0, 6], 100000: [6000, 3000, 0, 8], 150000: [9000, 4000, 0, 12] } },
-      apexeod: { name: "Apex Trader Funding – End of day", split: 100, act: 149, dd: "eod", lock: false, soft: true, days: 21,
+      apexeod: { name: "Apex Trader Funding – End of day", split: 100, act: 79, dd: "eod", lock: false, soft: true, days: 21,
         note: "Hitting the daily loss limit only pauses your day. " + NOW + " The evaluation expires after 30 days (about 21 trading days).",
         sizes: { 25000: [1500, 1000, 500, 4], 50000: [3000, 2000, 1000, 6], 100000: [6000, 3000, 1500, 8], 150000: [9000, 4000, 2000, 12] } },
       lucid: { name: "Lucid Trading – LucidFlex", cons: 40, dd: "eod", lock: true, soft: true, days: 120,
         note: "The daily loss limit is optional and left off here. No time limit. Your best day has to be 40% of your profit or less (50% with the add-on).",
         sizes: { 25000: [1250, 1000, 0, 2], 50000: [3000, 2000, 0, 4], 100000: [6000, 3000, 0, 6], 150000: [9000, 4500, 0, 10] } },
-      tradeify: { name: "Tradeify – Select", cons: 40, dd: "eod", lock: true, soft: true, days: 120,
-        note: "No daily loss limit and no time limit. Your best day has to be 40% of your profit or less, so it takes at least 3 days.",
+      tradeify: { name: "Tradeify – Select", cons: 40, dd: "eod", lock: false, soft: true, days: 120,
+        note: "No daily loss limit and no time limit. " + NOW + " Your best day has to be 40% of your profit or less, so it takes at least 3 days.",
         sizes: { 25000: [1500, 1000, 0, 1], 50000: [3000, 2000, 0, 4], 100000: [6000, 3000, 0, 8], 150000: [9000, 4500, 0, 12] } },
       tradeifyg: { name: "Tradeify – Growth Gauntlet", dd: "eod", lock: false, soft: true, days: 120,
         note: "Replaced the Growth plan for new buyers. Hitting the daily loss limit only pauses your day. " + NOW + " No time limit, no best-day rule and no resets. Tradeify also sells a 10K, limited to 5 micros.",

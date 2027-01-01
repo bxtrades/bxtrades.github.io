@@ -11,8 +11,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shell import page  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CHECKED = "25 December 2026"
-CHECKED_ISO = "2026-12-25"
+CHECKED = "1 January 2027"
+CHECKED_ISO = "2027-01-01"
 esc = html.escape
 
 # One row per firm: its main 50K evaluation. price = list price before any discount code.
@@ -24,10 +24,10 @@ FIRMS = [
          dll="Optional $1,000", dll_k=1, cons="55%", cons_n=55, days=2, split="90%", split_n=90,
          note="Oldest of the six (since 2012). Monthly billing until you pass. The daily loss limit is your choice at checkout, and hitting it only pauses your day.",
          url="https://www.topstep.com/"),
-    dict(id="apex", name="Apex Trader Funding", plan="50K EOD Trail", price=599, monthly=False, act=149,
+    dict(id="apex", name="Apex Trader Funding", plan="50K EOD Trail", price=203, monthly=False, act=79,
          act_note="no-activation-fee version also sold", target=3000, mll=2000, dd="eod", fdd="eod",
          dll="$1,000", dll_k=2, cons="None", cons_n=100, days=1, split="100%", split_n=100,
-         note="Eval lasts 30 days, no resets. Hitting the daily loss limit pauses your day, it doesn't fail you. Max 6 payouts per funded account. Codes often take 80 to 90% off.",
+         note="Eval lasts 30 days, no resets. Hitting the daily loss limit pauses your day, it doesn't fail you. Max 6 payouts per funded account. The code on their site takes 50% off.",
          url="https://apextraderfunding.com/"),
     dict(id="lucid", name="Lucid Trading", plan="LucidFlex 50K", price=128, monthly=False, act=0,
          act_note="", target=3000, mll=2000, dd="eod", fdd="eod",
@@ -130,7 +130,7 @@ FAQ = [
     ("Which prop firm is best?",
      "There isn't one best firm, just the one whose rules fit how you trade. If you hold trades through pullbacks, an end-of-day drawdown matters most. If you have one big day a week, look for a loose best-day rule. If you're on a tight budget, compare the all-in column, not the headline price."),
     ("Why are the prices so different from what I see advertised?",
-     "This table shows list prices. Nearly every firm runs a discount code most of the year, often 40 to 90% off. Apex lists its 50K EOD evaluation at $599 but sells it for under $60 with a code. Compare firms on the same footing, then check what code is live on the day you buy."),
+     "This table shows list prices. Nearly every firm runs a discount code most of the year, often 30 to 50% off. Apex lists its 50K EOD evaluation at $203 but sells it for about $101 with a code. Compare firms on the same footing, then check what code is live on the day you buy."),
     ("What's the difference between end-of-day and intraday drawdown?",
      "Both are a floor under your balance that moves up as you make money. End-of-day only moves up once, at the close, based on where you finished. Intraday moves up with every tick, including profit you never banked. So with intraday, a trade that goes $800 in your favour and comes back to breakeven has still dragged your floor up $800."),
     ("What is a consistency (best-day) rule?",
@@ -355,7 +355,7 @@ MAIN = f'''  <main class="page pf">
 
     <section class="pf-sec">
       <h2>Why the prices look so different online</h2>
-      <p>The table uses list prices so every firm is compared the same way. In real life almost nobody pays list. Apex lists its 50K EOD evaluation at $599 and sells it for under $60 with a code. Monthly firms (Topstep, Take Profit Trader) keep charging every month you haven't passed, so a slow pass costs more there. One-time firms charge once.</p>
+      <p>The table uses list prices so every firm is compared the same way. In real life almost nobody pays list. Apex lists its 50K EOD evaluation at $203 and sells it for about $101 with a code. Monthly firms (Topstep, Take Profit Trader) keep charging every month you haven't passed, so a slow pass costs more there. One-time firms charge once.</p>
     </section>
 
     <section class="pf-sec">

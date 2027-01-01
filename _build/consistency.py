@@ -49,7 +49,7 @@ CSS = """<style>
 .cr-s{max-width:720px}.cr-s h2{font:600 1.4rem/1.25 var(--serif);margin:28px 0 8px}.cr-s details{border-top:1px solid var(--rule);padding:12px 0}.cr-s summary{cursor:pointer;font-weight:600;min-height:28px}
 @media(prefers-reduced-motion:reduce){.cr-bar i{transition:none}}
 </style>"""
-JS = r"""<script src="/firms.js?v=2"></script><script>
+JS = r"""<script src="/firms.js?v=3"></script><script>
 (function () {
   var $ = function (i) { return document.getElementById(i); }, L = BXFirms.list, KEY = "bxt-consistency-v1", touched = false;
   var usd = function (x) { return (x < 0 ? "−" : "") + "$" + Math.abs(x).toLocaleString("en-US", { maximumFractionDigits: Math.abs(x) % 1 > .004 ? 2 : 0, minimumFractionDigits: Math.abs(x) % 1 > .004 ? 2 : 0 }); };
