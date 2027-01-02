@@ -249,8 +249,8 @@ function paintTowers(k){for(const id of IDS){const o=groups[id],v=move(id),h=HT(
 function resize(){W=innerWidth;H=innerHeight;R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();fit()}
 const far=()=>(W/H<.75?4.5:W/H<1.15?3.9:3.45)*Math.pow(rim,.985);
 let zoom=1,lt=0,thG=null,slow=0,frames=0,pr=2;
-function tick(now){if(!R)return;requestAnimationFrame(tick);if(soft&&now-lt<24)return;const raw=(now-lt)/1000||0,dt=Math.min(soft?.12:.05,raw);lt=now;
- if(raw<.5){slow+=raw;if(++frames===50){if(soft){if(!lockFx)slow/50>.05?soft.slower():slow/50<.038&&soft.faster()}else if(slow/50>.034&&!lockFx){if(pr>1.5)pr=1.4;else if(fxOn)fxOn=false;else pr=1;R.setPixelRatio(Math.min(devicePixelRatio,pr));resize()}slow=frames=0}}
+function tick(now){if(!R)return;requestAnimationFrame(tick);if(soft&&(now-lt<(soft.cores()>1?10:24)||soft.waiting()))return;const raw=(now-lt)/1000||0,dt=Math.min(soft?.12:.05,raw);lt=now;
+ if(raw<.5){slow+=raw;if(++frames===50){if(soft){if(!lockFx)slow/50>.05?soft.slower():slow/50<(soft.cores()>1?.026:.038)&&soft.faster()}else if(slow/50>.034&&!lockFx){if(pr>1.5)pr=1.4;else if(fxOn)fxOn=false;else pr=1;R.setPixelRatio(Math.min(devicePixelRatio,pr));resize()}slow=frames=0}}
  if(playing){t+=dt*playing.sp;if(t>=playing.b){t=playing.b;stop()}ui()}
  if(!still)clock.value+=dt;if(auto)th+=dt*.05;const k=still?1:1-Math.exp(-dt*6);if(thG!=null){th+=(thG-th)*k*(tour?.25:.6);if(Math.abs(thG-th)<.01)thG=null}paintTowers(k);tgt.lerp(goal,k*(tour?.28:.6));rad+=(far()*zoom-rad)*k*(tour?.3:.7);
  const c=!$('card').hidden&&!film,sm=W<=640;cam.setViewOffset(W,H,c&&!sm?Math.min(210,W*.24):0,tour?H*.17:film?0:sm&&c?H*.25:sm?H*.05:H*.085,W,H);
@@ -356,26 +356,47 @@ document.body.dataset.sky=sky.s;
 
 /* ---------- 3D without the graphics chip: same city, camera and taps, drawn by hand on a plain canvas ---------- */
 let soft=null,DS=[],FB=[];
+// Paints one horizontal strip of the picture from a list of shapes. Runs in helpers on spare processor cores, or right here if there are none
+function Strip(){const pics=[];return{pics,run(B,n,w,T,E,by,px){const F=new Float32Array(B),U=new Uint32Array(B),V=new Float64Array(8);let p=0;while(p<n){const op=U[p++];
+ if(op===1){const y=U[p++],c=U[p++];px.fill(c,(y-T)*w,(y-T+1)*w)}
+ else if(op===2){const a=U[p++],b=U[p++],c=U[p+2];let y0=Math.max(T,U[p]),y1=Math.min(E,U[p+1]);p+=3;for(let y=y0;y<y1;y++)for(let q=(y-T)*w+a,e=(y-T)*w+b;q<e;q++)px[q]=c}
+ else if(op===3){const a=F[p],b=F[p+1],z=F[p+2],c=U[p+3],al=F[p+4];p+=5;const cr=c&255,cg=c>>8&255,cb=c>>16&255;for(let y=Math.max(T,b);y<Math.min(E,b+z);y++)for(let q=Math.max(0,a);q<Math.min(w,a+z);q++){const t=((y-T)*w+q)*4;by[t]+=(cr-by[t])*al;by[t+1]+=(cg-by[t+1])*al;by[t+2]+=(cb-by[t+2])*al}}
+ else if(op===4){const P=pics[U[p++]],c=U[p++],add=U[p++],k=F[p++],ox=F[p++],oy=F[p++],ux=F[p++],uy=F[p++],vx=F[p++],vy=F[p++];if(!P)continue;const det=ux*vy-uy*vx,ex=Math.abs(ux)+Math.abs(vx),ey=Math.abs(uy)+Math.abs(vy),x0=Math.max(0,Math.floor(ox-ex)),x1=Math.min(w-1,Math.ceil(ox+ex)),cr=c&255,cg=c>>8&255,cb=c>>16&255,tw=P.w,th=P.h,A=P.A,du=vy/det*tw/2,dv=-uy/det*th/2;let y0=Math.max(T,Math.floor(oy-ey)),y1=Math.min(E-1,Math.ceil(oy+ey));
+  if(add){y0&=~1;const W4=w*4;for(let y=y0;y<y1;y+=2){const Y=y+1-oy;let u=((x0+1-ox)*vy-Y*vx)/det*tw/2+tw/2,v=(Y*ux-(x0+1-ox)*uy)/det*th/2+th/2,t=((y-T)*w+x0)*4;for(let q=x0;q<x1;q+=2,u+=du*2,v+=dv*2,t+=8){if(u<0||v<0||u>=tw||v>=th)continue;const a=A[(v|0)*tw+(u|0)]*k;if(a<.012)continue;const r=cr*a,g=cg*a,b=cb*a;for(let z=t,i=0;i<4;i++){by[z]+=r;by[z+1]+=g;by[z+2]+=b;z+=i===1?W4-4:4}}}}
+  else for(let y=y0;y<=y1;y++){const Y=y+.5-oy;let u=((x0+.5-ox)*vy-Y*vx)/det*tw/2+tw/2-.5,v=(Y*ux-(x0+.5-ox)*uy)/det*th/2+th/2-.5,t=((y-T)*w+x0)*4;for(let q=x0;q<=x1;q++,u+=du,v+=dv,t+=4){if(u<0||v<0||u>=tw-1||v>=th-1)continue;const iu=u|0,iv=v|0,fu=u-iu,fv=v-iv,z=iv*tw+iu,a=((A[z]*(1-fu)+A[z+1]*fu)*(1-fv)+(A[z+tw]*(1-fu)+A[z+tw+1]*fu)*fv)*k;if(a<.01)continue;by[t]+=(cr-by[t])*a;by[t+1]+=(cg-by[t+1])*a;by[t+2]+=(cb-by[t+2])*a}}}
+ else{const m=op-10,c=U[p++];let lo=1e9,hi=-1e9,mnx=1e9,mxx=-1e9;for(let i=0;i<m;i++){const a=V[i*2]=F[p++],b=V[i*2+1]=F[p++];if(b<lo)lo=b;if(b>hi)hi=b;if(a<mnx)mnx=a;if(a>mxx)mxx=a}
+  const y0=Math.max(T,Math.ceil(lo-.5)),y1=Math.min(E-1,Math.floor(hi-.5)),cr=c&255,cg=c>>8&255,cb=c>>16&255;
+  for(let y=y0;y<=y1;y++){const yc=y+.5;let xl=1e9,xr=-1e9,sl=1,sr=1;for(let i=0,j=m-1;i<m;j=i++){const ay=V[j*2+1],Y=V[i*2+1];if(ay<=yc===Y<=yc)continue;const k=(V[i*2]-V[j*2])/(Y-ay),q=V[j*2]+(yc-ay)*k,z=k<0?-k:k;if(q<xl){xl=q;sl=z}if(q>xr){xr=q;sr=z}}
+   if(xr<xl)continue;if(sl<1)sl=1;else if(sl>30)sl=30;if(sr<1)sr=1;else if(sr>30)sr=30;
+   let a=Math.floor(Math.max(xl-.85*sl+.5,mnx)),b=Math.ceil(Math.min(xr+.85*sr-.5,mxx));if(a<0)a=0;if(b>=w)b=w-1;const fa=Math.ceil(xl+.15*sl-.5),fb=Math.floor(xr-.15*sr-.5),o=(y-T)*w;
+   for(let q=a;q<=b;q++){if(q>=fa&&q<=fb){const e=fb<b?fb:b;if(e-q>28)px.fill(c,o+q,o+e+1);else for(let z=q;z<=e;z++)px[o+z]=c;q=e;continue}
+    let u=(q+.5-xl)/sl+.85,v=(xr-q-.5)/sr+.85;if(u>1)u=1;if(v>1)v=1;u*=v;if(u<=0)continue;const t=(o+q)*4;by[t]+=(cr-by[t])*u;by[t+1]+=(cg-by[t+1])*u;by[t+2]+=(cb-by[t+2])*u}}}}}}}
+
 function makeSoft(){const cv=$('c'),x=cv.getContext('2d',{alpha:false,willReadFrequently:true});if(!x)throw Error('No canvas');
  const me={scale:Math.min(devicePixelRatio,1.5),q:2,domElement:cv};let best=Math.min(devicePixelRatio,1.5),w=1,h=1,M=new Float64Array(16),cx=0,cy=0,cz=0,key='',tone=null,lamps=[],runs=[],madeFor=null,stars=[];
- let im=null,px=null,by=null;me.setSize=()=>{const big=Math.sqrt(1.15e6/(W*H));if(!me.capped){me.capped=1;me.scale=best=Math.max(.75,Math.min(me.scale,big))}w=cv.width=Math.max(1,Math.round(W*me.scale));h=cv.height=Math.max(1,Math.round(H*me.scale));im=x.createImageData(w,h);by=im.data;px=new Uint32Array(by.buffer)};me.setPixelRatio=()=>{};me.setRenderTarget=()=>{};
+ const CAP=1<<19,local=Strip();let K=1,team=[],busy=0,done=[],edge=[0,1],lists=[],born=0;
+ const mkList=()=>{const b=new ArrayBuffer(CAP*4);return{b,F:new Float32Array(b),U:new Uint32Array(b),n:0}};
+ const cuts=()=>{edge=Array.from({length:K+1},(_,i)=>i===K?h:Math.round(h*(i?.12+.88*i/K:0))&~1);while(lists.length<K)lists.push(mkList());born++};
+ // hand strips to spare cores; if the browser won't allow helpers, everything still runs here
+ const hire=()=>{const n=Math.min(6,(navigator.hardwareConcurrency||2)-2);if(n<2)return;try{const url=URL.createObjectURL(new Blob([Strip+`;const S=Strip();let keep=null;onmessage=e=>{const d=e.data;if(d.pic){S.pics[d.id]=d.pic;return}const t=performance.now(),size=d.w*(d.E-d.T)*4;if(d.back&&d.back.byteLength===size)keep=d.back;const b=keep&&keep.byteLength===size?keep:new ArrayBuffer(size);keep=null;S.run(d.B,d.n,d.w,d.T,d.E,new Uint8ClampedArray(b),new Uint32Array(b));postMessage({b,T:d.T,E:d.E,w:d.w,i:d.i,g:d.g,ms:performance.now()-t},[b])}`],{type:'text/javascript'}));
+   const fire=()=>{for(const t of team)t.terminate();team=[];K=1;busy=0;done=[];cuts()};for(let i=0;i<n;i++){const k=new Worker(url);k.onerror=fire;k.onmessage=e=>{const d=e.data;if(d.g!==born){busy=Math.max(0,busy-1);return}done[d.i]=d;if(--busy===0)me.show()};team.push(k)}K=n;cuts()}catch(e){console.warn(e.message);team=[];K=1}};
+ me.waiting=()=>busy>0&&performance.now()-me.sent<400;me.cores=()=>K;
+ const addPic=p=>{const id=local.pics.push(p)-1;for(const t of team)t.postMessage({pic:p,id});return id};
+ const into=(lo,hi,f)=>{for(let i=0;i<K;i++)if(hi>=edge[i]&&lo<edge[i+1]){const l=lists[i];if(l.n<CAP-32)f(l)}};
+ me.setSize=()=>{const big=Math.sqrt(1.15e6/(W*H));if(!me.capped){me.capped=1;me.scale=best=Math.max(.75,Math.min(me.scale,big))}w=cv.width=Math.max(1,Math.round(W*me.scale));h=cv.height=Math.max(1,Math.round(H*me.scale));cuts()};me.setPixelRatio=()=>{};me.setRenderTarget=()=>{};
  me.slower=()=>{if(me.scale>1)me.scale=1;else if(me.q>1)me.q=1;else if(me.scale>.75)me.scale=.75;else return;me.ok=0;me.drops=(me.drops||0)+1;me.setSize()};
  me.faster=()=>{if(me.drops>4||++me.ok<4||me.q===2&&me.scale===best)return;me.ok=0;if(me.scale<1)me.scale=Math.min(1,best);else if(me.q<2)me.q=2;else me.scale=best;me.setSize()};
  const g1=v=>Math.round(255*(v<=.0031308?Math.max(0,v)*12.92:1.055*Math.pow(Math.min(1,v),1/2.4)-.055)),css=(r,g,b,a)=>a==null?(255<<24|g1(b)<<16|g1(g)<<8|g1(r))>>>0:`rgba(${g1(r)},${g1(g)},${g1(b)},${a})`,ss=(a,b,v)=>{v=Math.max(0,Math.min(1,(v-a)/(b-a)));return v*v*(3-2*v)};
  let X=0,Y=0,Q=0;const P=(a,b,c)=>{Q=M[3]*a+M[7]*b+M[11]*c+M[15];if(Q<.4)return false;X=((M[0]*a+M[4]*b+M[8]*c+M[12])/Q+1)*w/2;Y=(1-(M[1]*a+M[5]*b+M[9]*c+M[13])/Q)*h/2;return true};
  const lum=(nx,ny,nz)=>.35+.65*Math.max(0,(nx*.5+ny*.7+nz*.6)/1.0488);
  const S4=new Float64Array(8),quad=(p,o)=>{for(let i=0;i<4;i++){if(!P(p[o+i*3],p[o+i*3+1]*me.hy+me.oy,p[o+i*3+2]))return 0;S4[i*2]=X;S4[i*2+1]=Y}return(S4[2]-S4[0])*(S4[5]-S4[1])-(S4[3]-S4[1])*(S4[4]-S4[0])+(S4[4]-S4[0])*(S4[7]-S4[1])-(S4[5]-S4[1])*(S4[6]-S4[0])};
- // fill a convex shape with n corners from V (x,y pairs), softening its left and right edges
+ // these add shapes to the strips they touch; Strip() above does the painting
  const VV=new Float64Array(96);
  function poly(V,n,c){let lo=1e9,hi=-1e9,mnx=1e9,mxx=-1e9;for(let i=0;i<n;i++){const a=V[i*2],b=V[i*2+1];if(b<lo)lo=b;if(b>hi)hi=b;if(a<mnx)mnx=a;if(a>mxx)mxx=a}if(mxx<0||mnx>w||hi<0||lo>h)return;
-  const y0=Math.max(0,Math.ceil(lo-.5)),y1=Math.min(h-1,Math.floor(hi-.5)),cr=c&255,cg=c>>8&255,cb=c>>16&255;
-  for(let y=y0;y<=y1;y++){const yc=y+.5;let xl=1e9,xr=-1e9,sl=1,sr=1;for(let i=0,j=n-1;i<n;j=i++){const ay=V[j*2+1],Y2=V[i*2+1];if(ay<=yc===Y2<=yc)continue;const k=(V[i*2]-V[j*2])/(Y2-ay),q=V[j*2]+(yc-ay)*k,z=k<0?-k:k;if(q<xl){xl=q;sl=z}if(q>xr){xr=q;sr=z}}
-   if(xr<xl)continue;if(sl<1)sl=1;else if(sl>30)sl=30;if(sr<1)sr=1;else if(sr>30)sr=30;
-   let a=Math.floor(Math.max(xl-.85*sl+.5,mnx)),b=Math.ceil(Math.min(xr+.85*sr-.5,mxx));if(a<0)a=0;if(b>=w)b=w-1;const fa=Math.ceil(xl+.15*sl-.5),fb=Math.floor(xr-.15*sr-.5),o=y*w;
-   for(let q=a;q<=b;q++){if(q>=fa&&q<=fb){const e=fb<b?fb:b;if(e-q>28)px.fill(c,o+q,o+e+1);else for(let z=q;z<=e;z++)px[o+z]=c;q=e;continue}
-    let u=(q+.5-xl)/sl+.85,v=(xr-q-.5)/sr+.85;if(u>1)u=1;if(v>1)v=1;u*=v;if(u<=0)continue;const t=(o+q)*4;by[t]+=(cr-by[t])*u;by[t+1]+=(cg-by[t+1])*u;by[t+2]+=(cb-by[t+2])*u}}}
- function chip4(V,c){const lo=Math.min(V[1],V[3],V[5],V[7]),hi=Math.max(V[1],V[3],V[5],V[7]);if(hi<0||lo>h)return;let y0=Math.round(lo),y1=Math.round(hi);if(y1<=y0)y1=y0+1;const H2=hi-lo||1,l0=(V[0]+V[6])/2,r0=(V[2]+V[4])/2;let a=Math.round(Math.min(l0,r0)),b=Math.round(Math.max(l0,r0));if(b<=a)b=a+1;if(a<0)a=0;if(b>w)b=w;if(y0<0)y0=0;if(y1>h)y1=h;for(let y=y0;y<y1;y++)for(let q=y*w+a,e=y*w+b;q<e;q++)px[q]=c}
- const dot=(a,b,z,c,al=1)=>{let x0=Math.round(a),y0=Math.round(b);const n=Math.max(1,Math.round(z)),cr=c&255,cg=c>>8&255,cb=c>>16&255;for(let y=y0;y<y0+n;y++)if(y>=0&&y<h)for(let q=x0;q<x0+n;q++)if(q>=0&&q<w){const t=(y*w+q)*4;by[t]+=(cr-by[t])*al;by[t+1]+=(cg-by[t+1])*al;by[t+2]+=(cb-by[t+2])*al}};
+  for(let i=0;i<K;i++)if(hi>=edge[i]&&lo<edge[i+1]){const l=lists[i],F=l.F;let p=l.n;if(p>CAP-32)continue;l.U[p++]=10+n;l.U[p++]=c;for(let j=0;j<n*2;j++)F[p++]=V[j];l.n=p}}
+ function chip4(V,c){const lo=Math.min(V[1],V[3],V[5],V[7]),hi=Math.max(V[1],V[3],V[5],V[7]);if(hi<0||lo>h)return;let y0=Math.round(lo),y1=Math.round(hi);if(y1<=y0)y1=y0+1;const l0=(V[0]+V[6])/2,r0=(V[2]+V[4])/2;let a=Math.round(Math.min(l0,r0)),b=Math.round(Math.max(l0,r0));if(b<=a)b=a+1;if(a<0)a=0;if(b>w)b=w;if(y0<0)y0=0;if(y1>h)y1=h;if(b<=a||y1<=y0)return;
+  for(let i=0;i<K;i++)if(y1>edge[i]&&y0<edge[i+1]){const l=lists[i],U=l.U;let p=l.n;if(p>CAP-32)continue;U[p++]=2;U[p++]=a;U[p++]=b;U[p++]=y0;U[p++]=y1;U[p++]=c;l.n=p}}
+ const dot=(a,b,z,c,al=1)=>{a=Math.round(a);b=Math.round(b);z=Math.max(1,Math.round(z));if(a>=w||a+z<0||b>=h||b+z<0||al<=0)return;into(b,b+z,l=>{l.U[l.n++]=3;l.F[l.n++]=a;l.F[l.n++]=b;l.F[l.n++]=z;l.U[l.n++]=c;l.F[l.n++]=al})};
  const hex=v=>{const n=parseInt(v.slice(1),16);return(255<<24|(n&255)<<16|(n>>8&255)<<8|n>>16)>>>0};
  // small lit squares across the face that is in S4
  const PN=new Float64Array(8),panes=(cols,rows,seed,lit,c,hard)=>{const[ax,ay,bx,by2,dx,dy,ex,ey]=S4;for(let r=0;r<rows;r++){const v0=(r+.24)/rows,v1=(r+.78)/rows;for(let q=0;q<cols;q++){const n=Math.sin((q+1)*127.1+(r+1)*311.7+seed)*43758.5453;if(n-Math.floor(n)>lit)continue;const u0=(q+.22)/cols,u1=(q+.78)/cols;
@@ -384,9 +405,7 @@ function makeSoft(){const cv=$('c'),x=cv.getContext('2d',{alpha:false,willReadFr
  let poolA=null;const pics=new WeakMap;
  // paint a see-through picture flat on the ground, in one colour; add=true makes it glow
  const lay=(T,ax,az,hw,hd,flip,c,k,add)=>{const s=flip?-1:1;if(!P(ax,.05,az))return;const ox=X,oy=Y;if(!P(ax+hw*s,.05,az))return;const ux=X-ox,uy=Y-oy;if(!P(ax,.05,az+hd*s))return;const vx=X-ox,vy=Y-oy,det=ux*vy-uy*vx;if(Math.abs(det)<4)return;
-  const ex=Math.abs(ux)+Math.abs(vx),ey=Math.abs(uy)+Math.abs(vy),x0=Math.max(0,Math.floor(ox-ex)),x1=Math.min(w-1,Math.ceil(ox+ex)),y0=Math.max(0,Math.floor(oy-ey)),y1=Math.min(h-1,Math.ceil(oy+ey)),cr=c&255,cg=c>>8&255,cb=c>>16&255,tw=T.w,th2=T.h,A=T.A,du=vy/det*tw/2,dv=-uy/det*th2/2;
-  if(add){const d2=du*2,e2=dv*2;for(let y=y0;y<y1;y+=2){const Y3=y+1-oy;let u=((x0+1-ox)*vy-Y3*vx)/det*tw/2+tw/2,v=(Y3*ux-(x0+1-ox)*uy)/det*th2/2+th2/2,t=(y*w+x0)*4;const W4=w*4;for(let q=x0;q<x1;q+=2,u+=d2,v+=e2,t+=8){if(u<0||v<0||u>=tw||v>=th2)continue;const a=A[(v|0)*tw+(u|0)]*k;if(a<.012)continue;const R=cr*a,G=cg*a,B3=cb*a;for(let z=t,n=0;n<4;n++){by[z]+=R;by[z+1]+=G;by[z+2]+=B3;z+=n===1?W4-4:4}}}return}
-  for(let y=y0;y<=y1;y++){const Y3=y+.5-oy;let u=((x0+.5-ox)*vy-Y3*vx)/det*tw/2+tw/2-.5,v=(Y3*ux-(x0+.5-ox)*uy)/det*th2/2+th2/2-.5,t=(y*w+x0)*4;for(let q=x0;q<=x1;q++,u+=du,v+=dv,t+=4){if(u<0||v<0||u>=tw-1||v>=th2-1)continue;const iu=u|0,iv=v|0,fu=u-iu,fv=v-iv,z=iv*tw+iu,a=((A[z]*(1-fu)+A[z+1]*fu)*(1-fv)+(A[z+tw]*(1-fu)+A[z+tw+1]*fu)*fv)*k;if(a<.01)continue;if(add){by[t]+=cr*a;by[t+1]+=cg*a;by[t+2]+=cb*a}else{by[t]+=(cr-by[t])*a;by[t+1]+=(cg-by[t+1])*a;by[t+2]+=(cb-by[t+2])*a}}}};
+  const ey=Math.abs(uy)+Math.abs(vy);if(T.id==null)T.id=addPic({w:T.w,h:T.h,A:T.A});into(oy-ey-2,oy+ey+2,l=>{l.U[l.n++]=4;l.U[l.n++]=T.id;l.U[l.n++]=c;l.U[l.n++]=add?1:0;l.F[l.n++]=k;l.F[l.n++]=ox;l.F[l.n++]=oy;l.F[l.n++]=ux;l.F[l.n++]=uy;l.F[l.n++]=vx;l.F[l.n++]=vy})};
  const ground=(p,c)=>{for(let i=0;i<4;i++){if(!P(p[i][0],.03,p[i][1]))return;VV[i*2]=X;VV[i*2+1]=Y}poly(VV,4,c)};
  const ringOn=(o,r,n,c)=>{const m=n===4?4:n,t=.06*r;for(let i=0;i<m;i++){const a=i/m*6.2832,b=(i+1)/m*6.2832;let ok=true;[[a,r],[b,r],[b,r+t],[a,r+t]].forEach(([g,d],j)=>{if(!P(o.x+Math.sin(g)*d,.1,o.z+Math.cos(g)*d))ok=false;VV[j*2]=X;VV[j*2+1]=Y});if(ok)poly(VV,4,c)}};
  function setup(){madeFor=city;lamps=[];runs=[];const R1=(a,b)=>a+Math.random()*(b-a);
@@ -420,10 +439,10 @@ function makeSoft(){const cv=$('c'),x=cv.getContext('2d',{alpha:false,willReadFr
     const wd=Math.abs(S4[6]-S4[0]),ht=Math.abs(S4[3]-S4[1]),cols=Math.min(f.cols,Math.floor(wd/(4.2*me.scale))),rows=Math.min(Math.max(1,Math.round(f.dy*hh*1.05)),Math.floor(ht/(5*me.scale)));if(cols>0&&rows>0)panes(cols,rows,seed+f.L*40+f.a[1]*9,rich?.74:.66,win)}
    const tc=css(c.r*.3+.02,c.g*.3+.02,c.b*.3+.02);for(const t of p.T){let ok=true;for(let i=0;i<9;i+=3){if(!P(t[i],t[i+1]*hh,t[i+2])){ok=false;break}VV[i/3*2]=X;VV[i/3*2+1]=Y}if(ok)poly(VV,3,tc)}}
   if(rich)crown(o,/chip|phone|screen/.test(kindOf(id))?9:/bag|box|house|car/.test(kindOf(id))?3:0)}
- me.render=(sc,cam)=>{if(madeFor!==city)setup();sc.updateMatrixWorld();cam.updateMatrixWorld();M=new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse).elements;cx=cam.position.x;cy=cam.position.y;cz=cam.position.z;tones();
+ me.render=(sc,cam)=>{for(const l of lists)l.n=0;if(madeFor!==city)setup();sc.updateMatrixWorld();cam.updateMatrixWorld();M=new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse).elements;cx=cam.position.x;cy=cam.position.y;cz=cam.position.z;tones();
   const f=Uw.fogc.value,tp=Uw.topc.value,gl=Uw.glo.value,am=Uw.amb.value,fl=Uw.flash.value,mist=Uw.mist.value,now=clock.value;
   // sky: find the horizon straight ahead
-  const dx=tgt.x-cx,dz=tgt.z-cz,dl=Math.hypot(dx,dz)||1;let hz=-h*.2;if(P(cx+dx/dl*4000,0,cz+dz/dl*4000))hz=Y;const ramp=(y0,y1,a,b,c)=>{for(let y=Math.max(0,Math.ceil(y0));y<Math.min(h,y1);y++){const k=c(y);px.fill(css(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k),y*w,y*w+w)}};
+  const dx=tgt.x-cx,dz=tgt.z-cz,dl=Math.hypot(dx,dz)||1;let hz=-h*.2;if(P(cx+dx/dl*4000,0,cz+dz/dl*4000))hz=Y;const ramp=(y0,y1,a,b,c)=>{for(let y=Math.max(0,Math.ceil(y0));y<Math.min(h,y1);y++){const k=c(y);const q=css(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k);into(y,y,l=>{l.U[l.n++]=1;l.U[l.n++]=y;l.U[l.n++]=q})}};
   const A0=[tp.x+fl*.1,tp.y+fl*.12,tp.z+fl*.17],A1=[(tp.x+f.x)/2+gl.x*.06,(tp.y+f.y)/2+gl.y*.06,(tp.z+f.z)/2+gl.z*.06],A2=[f.x+gl.x*.8,f.y+gl.y*.8,f.z+gl.z*.8],m0=hz-h*.225;ramp(0,m0,A0,A1,y=>Math.max(0,Math.min(1,(y-hz+h*.75)/(h*.525))));ramp(m0,hz,A1,A2,y=>(y-m0)/(h*.225));
   if(hz>0&&am.y<2&&mist<.5)for(const s of stars)if(P(cx+s[0]*900,cy+s[1]*900,cz+s[2]*900)&&Y<hz)dot(X,Y,(.8+s[3])*me.scale,hex('#f1ebdd'),.25+.6*s[3]);
   const gg=[.008*am.x+.006,.013*am.y+.008,.0105*am.z+.007],sn=Uw.snow.value*.72,G0=gg.map((v,i)=>v+([.07,.085,.105][i]*Math.min([am.x,am.y,am.z][i],5)-v)*sn);ramp(hz,h,[f.x,f.y,f.z],G0,y=>Math.min(1,(y-hz)/(h*.34)));
@@ -436,14 +455,19 @@ function makeSoft(){const cv=$('c'),x=cv.getContext('2d',{alpha:false,willReadFr
   const near=me.q===2?(am.y<1.2?2.5:1.9):me.q?1.5:1.1,L=[];for(const b of FB){const r=Math.hypot(b[0],b[1]);if(r<rim*near+4)L.push([Math.hypot(b[0]-cx,b[1]-cz),b])}for(const id of IDS){const o=groups[id];if(o.body.visible)L.push([Math.hypot(o.x-cx,o.z-cz),id,o])}L.sort((a,b)=>b[0]-a[0]);
   const many=IDS.length>14,rich=new Set(many?[...IDS].map(i=>[i,Math.hypot(groups[i].x-cx,groups[i].z-cz)]).sort((a,b)=>a[1]-b[1]).slice(0,me.q===2?22:12).map(v=>v[0]):IDS);if(sel)rich.add(sel);
   for(const e of L)e[2]?tower(e[1],e[2],rich.has(e[1])&&me.q):small(e[1],e[0]);
-  x.putImageData(im,0,0);
+  me.over={f:{x:f.x,y:f.y,z:f.z},am:{x:am.x,y:am.y,z:am.z},mist,now};
+  if(K===1){const b=me.one&&me.one.length===w*h*4?me.one:me.one=new Uint8ClampedArray(w*h*4);local.run(lists[0].b,lists[0].n,w,0,h,b,new Uint32Array(b.buffer));done=[{b:b.buffer,T:0,E:h,w}];me.show()}
+  else{busy=K;me.sent=performance.now();for(let i=0;i<K;i++){const l=lists[i],B=l.b.slice(0,l.n*4),back=me.spare?.[i];team[i].postMessage({B,n:l.n,w,T:edge[i],E:edge[i+1],i,g:born,back},back?[B,back]:[B])}me.spare=null}};
+ let turns=0,cost=[];me.show=()=>{for(const d of done)if(d.w===w)x.putImageData(new ImageData(new Uint8ClampedArray(d.b),d.w,d.E-d.T),0,d.T);
+  if(K>1){me.spare=done.map(d=>d.b);done.forEach((d,i)=>cost[i]=(cost[i]||0)+d.ms);if(++turns%24===0){me.ms=cost.map(v=>v/24);const tot=cost.reduce((a,b)=>a+b,0),e=[0];let acc=0,k=1;for(let i=0;i<K;i++){while(k<K&&acc+cost[i]>=tot*k/K){const y=edge[i]+(edge[i+1]-edge[i])*((tot*k/K-acc)/(cost[i]||1));e[k]=Math.round(edge[k]+(y-edge[k])*.6)&~1;k++}acc+=cost[i]}e[K]=h;if(e.length===K+1&&e.every((v,i)=>!i||v>e[i-1]+8))edge=e;cost=[]}}
+  done=[];const{f,am,mist,now}=me.over;
   const so=groups[sel];if(so&&so.h>0&&P(so.x,so.h,so.z)){const bw=w/Q*1.5,gr=x.createLinearGradient(0,Y-h*.8,0,Y);gr.addColorStop(0,'rgba(232,194,90,0)');gr.addColorStop(1,'rgba(232,194,90,.2)');x.fillStyle=gr;x.fillRect(X-bw,Y-h*.8,bw*2,h*.8)}
   // weather, drawn over the top
   if(want.fire&&!still)for(let i=0;i<3;i++){const T=now*.45+i*.37,n=Math.floor(T),k=T-n,a=Math.sin(n*91.7+i*17)*.5+.5,b=Math.sin(n*47.3+i*29)*.5+.5,r=h*.17*(1-Math.pow(1-k,3));x.fillStyle=['#e8c25a','#5ad79b','#7cc4e8','#ff8272'][(n+i)&3];x.globalAlpha=(1-k)*.95;for(let j=0;j<42;j++){const q=j*2.4,d=r*(.35+.65*((j*37%42)/42));x.fillRect(w*(.1+.8*a)+Math.cos(q)*d,h*(.08+.22*b)+Math.sin(q)*d+k*k*h*.05,2.2*me.scale,2.2*me.scale)}x.globalAlpha=1}
   if(mist>.02){const mg=x.createLinearGradient(0,h*.1,0,h);mg.addColorStop(0,css(f.x+.02*am.x,f.y+.026*am.y,f.z+.026*am.z,mist*.75));mg.addColorStop(1,css(f.x+.02*am.x,f.y+.026*am.y,f.z+.026*am.z,mist*.3));x.fillStyle=mg;x.fillRect(0,0,w,h)}
   if(want.wet){x.strokeStyle='rgba(170,200,215,.33)';x.lineWidth=me.scale;x.beginPath();for(let i=0;i<190;i++){const a=(Math.sin(i*12.99)*43758.5%1+1)%1,s=h*(1.1+.5*a),y=(a*h*3+now*s*1.3)%(h*1.1)-h*.05,X0=((i*.6180339)%1)*w*1.1-y*.06;x.moveTo(X0,y);x.lineTo(X0-h*.0025,y+h*.035)}x.stroke()}
   if(want.snow){x.fillStyle='rgba(240,245,250,.8)';for(let i=0;i<170;i++){const a=(Math.sin(i*12.99)*43758.5%1+1)%1,y=(a*h*3+now*h*(.06+.07*a))%h,z=(1.2+2.2*a)*me.scale;x.fillRect((((i*.6180339)%1)*w+Math.sin(now*.7+i)*14*me.scale),y,z,z)}}};
- return me}
+ hire();return me}
 
 /* ---------- my portfolio, watchlist and notes (kept on this device) ---------- */
 const FXR={USD:1,GBP:1.27071,EUR:1.0585},HS={GBP:'£',USD:'$',EUR:'€'};
@@ -613,5 +637,5 @@ try{init()}catch(e){console.error(e);R=null;goal=null;flatOn()}
  catch(e){console.error(e);$('sum').textContent='The company data didn’t load. Refresh the page to try again.'}})();
 function goHash(){const f={portfolio:['find',()=>{ptab='hold';folio()}],search:['city',()=>$('findB').onclick()],compare:['find',()=>$('cmpB').onclick()],screener:['find',screener],mystery:['play',mystery],grow:['time',()=>{scene=1;play(0,N)}]}[location.hash.slice(1)];if(f){segTo(f[0]);f[1]()}}
 addEventListener('hashchange',goHash);
-window.__mc={near:(id,d,y)=>{const o=groups[id];auto=false;thG=null;th=.6;ph=1.2;goal.set(o.x,o.h+(y||2),o.z);tgt.copy(goal);zoom=d/far();rad=d},folio,screener,startTour,lock:()=>{lockFx=true;fxOn=true},kind:kindOf,sky:o=>{Object.assign(sky,o);document.body.dataset.sky=sky.s;ui()},state:()=>({soft:soft&&[soft.scale,soft.q],want,fxOn,pf,flash:Uw.flash.value}),open,compare,mystery,close,builder,set:x=>{stop();t=x;scene=-1;ui()},cfg:o=>{Object.assign(cfg,o);return build()},all:()=>ORD,mid:id=>{const o=groups[id],v=new THREE.Vector3(o.x,o.h*.93,o.z).project(cam);return[(v.x+1)/2*W,(1-v.y)/2*H]},ids:()=>IDS,sel:()=>sel};
+window.__mc={near:(id,d,y)=>{const o=groups[id];auto=false;thG=null;th=.6;ph=1.2;goal.set(o.x,o.h+(y||2),o.z);tgt.copy(goal);zoom=d/far();rad=d},folio,screener,startTour,lock:()=>{lockFx=true;fxOn=true},kind:kindOf,sky:o=>{Object.assign(sky,o);document.body.dataset.sky=sky.s;ui()},state:()=>({soft:soft&&[soft.scale,soft.q,soft.cores(),soft.ms],want,fxOn,pf,flash:Uw.flash.value}),open,compare,mystery,close,builder,set:x=>{stop();t=x;scene=-1;ui()},cfg:o=>{Object.assign(cfg,o);return build()},all:()=>ORD,mid:id=>{const o=groups[id],v=new THREE.Vector3(o.x,o.h*.93,o.z).project(cam);return[(v.x+1)/2*W,(1-v.y)/2*H]},ids:()=>IDS,sel:()=>sel};
 }</script></body></html>
