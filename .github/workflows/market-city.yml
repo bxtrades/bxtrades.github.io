@@ -1,0 +1,33 @@
+# Checks the US regulator every morning for new company reports and updates Market City.
+# The famous investors' lists come out every three months, so those are checked in the days after each deadline.
+name: Market City updates
+on:
+  schedule:
+    - cron: '23 6 * * 2-6'
+    - cron: '41 7 17,20 2,5,8,11 *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/market-city.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: market-city
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: New company reports
+        run: python3 -u scripts/market_city_update.py
+      - name: Famous investors
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '41 7 17,20 2,5,8,11 *'
+        run: python3 -u scripts/market_city_investors.py
+      - name: Save
+        run: |
+          rm -rf scripts/__pycache__
+          git config user.name "BXTrades" && git config user.email "bxtrades1@gmail.com"
+          git add data/market-city scripts/market_city_codes.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Market City: new company reports"
+          git pull --rebase && git push

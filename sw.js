@@ -2,7 +2,7 @@
 // Pages: try the network first (so updates show straight away), fall back to the saved copy.
 // Files like CSS, JS and images: show the saved copy instantly, refresh it in the background.
 // Change VERSION whenever you want every visitor to drop their old saved copies.
-const VERSION = "bxt-v203";
+const VERSION = "bxt-v204";
 const CORE = [
   "/", "/tracker", "/prop-calculator", "/journal", "/terminal",
   "/sessions", "/calendar", "/calendar.css?v=32", "/calendar.js?v=30", "/data/us-calendar.json", "/glossary", "/cheatsheet", "/candlestick-patterns-cheat-sheet", "/risk-management-cheat-sheet", "/trading-sessions-cheat-sheet", "/market-correlation-cheat-sheet", "/chart-patterns-cheat-sheet", "/smart-money-cheat-sheet", "/order-types-cheat-sheet", "/indicators-cheat-sheet", "/trading-setups-cheat-sheet", "/news-cheat-sheet", "/volume-profile-cheat-sheet", "/futures-contracts-cheat-sheet", "/prop-firm-eval-cheat-sheet", "/trading-psychology-cheat-sheet", "/trading-slang-cheat-sheet", "/win-rate-cheat-sheet", "/uk-trading-cheat-sheet", "/cheatsheets.css?v=6", "/links", "/privacy", "/terms", "/404.html",
@@ -29,7 +29,7 @@ self.addEventListener("fetch", e => {
   // Only handle our own site. TradingView, Discord, GoatCounter etc. go straight to the network.
   if (req.method !== "GET" || url.origin !== self.location.origin || url.pathname.endsWith(".mp4")) return;
 
-  const isPage = url.pathname === "/data/results.json" || url.pathname === "/data/recap.json" || req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");
+  const isPage = url.pathname === "/data/results.json" || url.pathname === "/data/recap.json" || url.pathname.startsWith("/data/market-city/") || req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");
   if (isPage) {
     e.respondWith(
       fetch(req, { cache: "no-cache" })
