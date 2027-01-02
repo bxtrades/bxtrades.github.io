@@ -49,9 +49,13 @@ def table(cik, acc):
     return d, base
 
 
+FIX = {'NATL': 'National', 'RY': 'Railway', 'HLDNGS': '', 'PL': '', 'PLC': '', 'TECHNOLOGY': 'Technology', 'SYS': 'Systems', 'INDS': 'Industries', 'ENTMT': 'Entertainment', 'SPA': '', 'SAB': '', 'DE': '', 'CV': '', 'TR': 'Trust', 'SOCIEDAD': '', 'ANONIMA': ''}
+
+
 def pretty(n):
+    n = ' '.join(x for x in (FIX.get(w.strip(',').upper(), w) for w in n.replace(',', ' ').split()) if x)
     n = re.sub(r"(\s+(INC|CORP|CORPORATION|CO|COMPANY|PLC|LTD|LIMITED|NV|N V|SA|AG|SE|HLDGS?|HOLDINGS?|GROUP|GRP|DEL|NEW|L P|LP|CL [ABC])\.?)+$", '', n.strip(), flags=re.I)
-    return ' '.join(w if len(w) < 4 and w not in ('AND', 'OF', 'THE') else w.capitalize() for w in n.split()) if n.isupper() else n
+    return ' '.join(w.capitalize() if w.isupper() and (len(w) > 3 or w in ('AND', 'OF', 'THE')) else w for w in n.split())
 
 
 def main():
@@ -59,7 +63,7 @@ def main():
     for c in json.load(open(D + 'companies.json')) + json.load(open(D + 'funds.json')):
         for k in [c['id']] + c.get('alt', []):
             if not c['id'].endswith('.L'): own.setdefault(k, c['id'])
-    mp = D + 'cusips.json'; CU = json.load(open(mp)) if os.path.exists(mp) else {}
+    mp = 'scripts/market_city_codes.json'; CU = json.load(open(mp)) if os.path.exists(mp) else {}
     got = []
     for l in WHO.split('\n'):
         i, ciks, n, who, d = l.split('|'); q = []
@@ -69,9 +73,9 @@ def main():
                 if r['form'][a] == '13F-HR' and r['reportDate'][a] not in [z[1] for z in q]: q.append((c, r['reportDate'][a], r['filingDate'][a], r['accessionNumber'][a]))
         q.sort(key=lambda z: z[1], reverse=True); got.append((i, n, who, d, q[0], table(q[0][0], q[0][3]), table(q[1][0], q[1][3])[0], q[1][1]))
         print(n, q[0][1], len(got[-1][5][0]))
-    need = sorted({c for g in got for c in list(g[5][0]) + list(g[6]) if c not in CU})
+    need = sorted({c for g in got for c in list(g[5][0]) + list(g[6]) if not CU.get(c)})
     for a in range(0, len(need), 10):
-        js = json.loads(get('https://api.openfigi.com/v3/mapping', json.dumps([{'idType': 'ID_CUSIP', 'idValue': c, 'exchCode': 'US'} for c in need[a:a + 10]]).encode(), {'Content-Type': 'application/json'}, 12))
+        js = json.loads(get('https://api.openfigi.com/v3/mapping', json.dumps([{'idType': 'ID_CINS' if c[0].isalpha() else 'ID_CUSIP', 'idValue': c, 'exchCode': 'US'} for c in need[a:a + 10]]).encode(), {'Content-Type': 'application/json'}, 12))
         for c, r in zip(need[a:a + 10], js): CU[c] = (r.get('data') or [{}])[0].get('ticker', '').replace('/', '.')
         time.sleep(2.5)
     json.dump(CU, open(mp, 'w'), separators=(',', ':'), sort_keys=True)

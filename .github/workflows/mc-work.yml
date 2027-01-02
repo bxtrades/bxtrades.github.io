@@ -15,9 +15,7 @@ jobs:
       - run: |
           mkdir -p tmpw
           python3 -u scripts/market_city_investors.py > tmpw/inv.log 2>&1 || true
-          python3 -u tmpw/test.py > tmpw/test.log 2>&1 || true
-          python3 -u tmpw/overlap.py > tmpw/ov.log 2>&1 || true
+          python3 -u scripts/market_city_update.py 2026-12-01 > tmpw/up.log 2>&1 || true
           rm -rf scripts/__pycache__
-          mv overlap_raw.json tmpw/ || true
           git config user.name BXTrades && git config user.email bxtrades1@gmail.com
-          git add -A && git commit -m "work results" && git push
+          git add -A && git commit -m "work results 2" && git push
