@@ -11,6 +11,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 concurrency: market-city
 jobs:
   update:
@@ -24,6 +25,8 @@ jobs:
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '41 7 17,20 2,5,8,11 *'
         run: python3 -u scripts/market_city_investors.py
       - name: Save
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           rm -rf scripts/__pycache__
           git config user.name "BXTrades" && git config user.email "bxtrades1@gmail.com"
@@ -31,3 +34,5 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Market City: new company reports"
           git pull --rebase && git push
+          # a save made by this robot doesn't rebuild the site on its own, so ask for it
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
