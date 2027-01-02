@@ -171,6 +171,23 @@
       { desktopOnly: true, cls: "mega-bull", onOpen: drawBull });
   }
 
+  // ----- Market City: your portfolio first, then three other ways in (2 Jan 2027) -----
+  var mcLink = links.querySelector('a[href="/market-city"]');
+  if (mcLink) {
+    var drawCity = function (panel) {
+      art(panel); var n = 0;
+      try { n = (JSON.parse(localStorage.getItem("marketcity-pf")) || []).length || 0; } catch (e) {}
+      panel.querySelector("[data-mc-pf]").textContent = n ? "You have " + n + (n === 1 ? " company" : " companies") + " saved on this device" : "Add your shares and see them as a city";
+      panel.querySelector("[data-mc-go]").textContent = n ? "See your portfolio" : "Add your shares";
+    };
+    caretFor(mcLink);
+    makeMenu(mcLink, "mega-city", '<div class="bm">' +
+      '<a class="bm-day" href="/market-city#portfolio"><img src="/images/market-city.webp?v=1" alt="" width="640" height="480" decoding="async" loading="lazy"><span class="bm-t"><b>Track your portfolio</b><span data-mc-pf></span></span><span class="bm-go" data-mc-go></span></a>' +
+      '<div class="bm-m"><a href="/market-city#search" style="--c:#4f7aa8"><i data-art="glossary" aria-hidden="true"></i><span><b>Look up a company</b><small>Its sales, profit and risks</small></span></a><a href="/market-city#grow" style="--c:#3f8f63"><i data-art="tracker" aria-hidden="true"></i><span><b>Watch them grow</b><small>The biggest companies since 2009</small></span></a><a href="/market-city#mystery" style="--c:#6d63a8"><i data-art="quiz" aria-hidden="true"></i><span><b>Mystery tower</b><small>Guess today\'s hidden company</small></span></a></div></div>' +
+      '<div class="mega-foot"><span>2,665 companies, from their official reports.</span><a href="/market-city">Open Market City →</a></div>',
+      { desktopOnly: true, cls: "mega-bull mega-city", onOpen: drawCity });
+  }
+
   // ----- Learn: your next lesson, plus every level with your progress -----
   var learnLink = links.querySelector('a[href="/learn/"]');
   if (learnLink) {
