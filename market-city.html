@@ -357,10 +357,10 @@ document.body.dataset.sky=sky.s;
 /* ---------- 3D without the graphics chip: same city, camera and taps, drawn by hand on a plain canvas ---------- */
 let soft=null,DS=[],FB=[];
 function makeSoft(){const cv=$('c'),x=cv.getContext('2d',{alpha:false,willReadFrequently:true});if(!x)throw Error('No canvas');
- const me={scale:Math.min(devicePixelRatio,1.5),q:2,domElement:cv};let w=1,h=1,M=new Float64Array(16),cx=0,cy=0,cz=0,key='',tone=null,lamps=[],runs=[],madeFor=null,stars=[];
- let im=null,px=null,by=null;me.setSize=()=>{w=cv.width=Math.max(1,Math.round(W*me.scale));h=cv.height=Math.max(1,Math.round(H*me.scale));im=x.createImageData(w,h);by=im.data;px=new Uint32Array(by.buffer)};me.setPixelRatio=()=>{};me.setRenderTarget=()=>{};
+ const me={scale:Math.min(devicePixelRatio,1.5),q:2,domElement:cv};let best=Math.min(devicePixelRatio,1.5),w=1,h=1,M=new Float64Array(16),cx=0,cy=0,cz=0,key='',tone=null,lamps=[],runs=[],madeFor=null,stars=[];
+ let im=null,px=null,by=null;me.setSize=()=>{const big=Math.sqrt(1.15e6/(W*H));if(!me.capped){me.capped=1;me.scale=best=Math.max(.75,Math.min(me.scale,big))}w=cv.width=Math.max(1,Math.round(W*me.scale));h=cv.height=Math.max(1,Math.round(H*me.scale));im=x.createImageData(w,h);by=im.data;px=new Uint32Array(by.buffer)};me.setPixelRatio=()=>{};me.setRenderTarget=()=>{};
  me.slower=()=>{if(me.scale>1)me.scale=1;else if(me.q>1)me.q=1;else if(me.scale>.75)me.scale=.75;else return;me.ok=0;me.drops=(me.drops||0)+1;me.setSize()};
- const best=me.scale;me.faster=()=>{if(me.drops>4||++me.ok<4||me.q===2&&me.scale===best)return;me.ok=0;if(me.scale<1)me.scale=Math.min(1,best);else if(me.q<2)me.q=2;else me.scale=best;me.setSize()};
+ me.faster=()=>{if(me.drops>4||++me.ok<4||me.q===2&&me.scale===best)return;me.ok=0;if(me.scale<1)me.scale=Math.min(1,best);else if(me.q<2)me.q=2;else me.scale=best;me.setSize()};
  const g1=v=>Math.round(255*(v<=.0031308?Math.max(0,v)*12.92:1.055*Math.pow(Math.min(1,v),1/2.4)-.055)),css=(r,g,b,a)=>a==null?(255<<24|g1(b)<<16|g1(g)<<8|g1(r))>>>0:`rgba(${g1(r)},${g1(g)},${g1(b)},${a})`,ss=(a,b,v)=>{v=Math.max(0,Math.min(1,(v-a)/(b-a)));return v*v*(3-2*v)};
  let X=0,Y=0,Q=0;const P=(a,b,c)=>{Q=M[3]*a+M[7]*b+M[11]*c+M[15];if(Q<.4)return false;X=((M[0]*a+M[4]*b+M[8]*c+M[12])/Q+1)*w/2;Y=(1-(M[1]*a+M[5]*b+M[9]*c+M[13])/Q)*h/2;return true};
  const lum=(nx,ny,nz)=>.35+.65*Math.max(0,(nx*.5+ny*.7+nz*.6)/1.0488);
@@ -372,18 +372,20 @@ function makeSoft(){const cv=$('c'),x=cv.getContext('2d',{alpha:false,willReadFr
   for(let y=y0;y<=y1;y++){const yc=y+.5;let xl=1e9,xr=-1e9,sl=1,sr=1;for(let i=0,j=n-1;i<n;j=i++){const ay=V[j*2+1],Y2=V[i*2+1];if(ay<=yc===Y2<=yc)continue;const k=(V[i*2]-V[j*2])/(Y2-ay),q=V[j*2]+(yc-ay)*k,z=k<0?-k:k;if(q<xl){xl=q;sl=z}if(q>xr){xr=q;sr=z}}
    if(xr<xl)continue;if(sl<1)sl=1;else if(sl>30)sl=30;if(sr<1)sr=1;else if(sr>30)sr=30;
    let a=Math.floor(Math.max(xl-.85*sl+.5,mnx)),b=Math.ceil(Math.min(xr+.85*sr-.5,mxx));if(a<0)a=0;if(b>=w)b=w-1;const fa=Math.ceil(xl+.15*sl-.5),fb=Math.floor(xr-.15*sr-.5),o=y*w;
-   for(let q=a;q<=b;q++){if(q>=fa&&q<=fb){const e=fb<b?fb:b;if(e-q>10)px.fill(c,o+q,o+e+1);else for(let z=q;z<=e;z++)px[o+z]=c;q=e;continue}
+   for(let q=a;q<=b;q++){if(q>=fa&&q<=fb){const e=fb<b?fb:b;if(e-q>28)px.fill(c,o+q,o+e+1);else for(let z=q;z<=e;z++)px[o+z]=c;q=e;continue}
     let u=(q+.5-xl)/sl+.85,v=(xr-q-.5)/sr+.85;if(u>1)u=1;if(v>1)v=1;u*=v;if(u<=0)continue;const t=(o+q)*4;by[t]+=(cr-by[t])*u;by[t+1]+=(cg-by[t+1])*u;by[t+2]+=(cb-by[t+2])*u}}}
+ function chip4(V,c){const lo=Math.min(V[1],V[3],V[5],V[7]),hi=Math.max(V[1],V[3],V[5],V[7]);if(hi<0||lo>h)return;let y0=Math.round(lo),y1=Math.round(hi);if(y1<=y0)y1=y0+1;const H2=hi-lo||1,l0=(V[0]+V[6])/2,r0=(V[2]+V[4])/2;let a=Math.round(Math.min(l0,r0)),b=Math.round(Math.max(l0,r0));if(b<=a)b=a+1;if(a<0)a=0;if(b>w)b=w;if(y0<0)y0=0;if(y1>h)y1=h;for(let y=y0;y<y1;y++)for(let q=y*w+a,e=y*w+b;q<e;q++)px[q]=c}
  const dot=(a,b,z,c,al=1)=>{let x0=Math.round(a),y0=Math.round(b);const n=Math.max(1,Math.round(z)),cr=c&255,cg=c>>8&255,cb=c>>16&255;for(let y=y0;y<y0+n;y++)if(y>=0&&y<h)for(let q=x0;q<x0+n;q++)if(q>=0&&q<w){const t=(y*w+q)*4;by[t]+=(cr-by[t])*al;by[t+1]+=(cg-by[t+1])*al;by[t+2]+=(cb-by[t+2])*al}};
  const hex=v=>{const n=parseInt(v.slice(1),16);return(255<<24|(n&255)<<16|(n>>8&255)<<8|n>>16)>>>0};
  // small lit squares across the face that is in S4
- const PN=new Float64Array(8),panes=(cols,rows,seed,lit,c)=>{const[ax,ay,bx,by2,dx,dy,ex,ey]=S4;for(let r=0;r<rows;r++){const v0=(r+.24)/rows,v1=(r+.78)/rows;for(let q=0;q<cols;q++){const n=Math.sin((q+1)*127.1+(r+1)*311.7+seed)*43758.5453;if(n-Math.floor(n)>lit)continue;const u0=(q+.22)/cols,u1=(q+.78)/cols;
-  for(let i=0;i<4;i++){const u=i===1||i===2?u1:u0,v=i<2?v0:v1,A=ax+(bx-ax)*v,B=ay+(by2-ay)*v;PN[i*2]=A+(ex+(dx-ex)*v-A)*u;PN[i*2+1]=B+(ey+(dy-ey)*v-B)*u}poly(PN,4,c)}}};
+ const PN=new Float64Array(8),panes=(cols,rows,seed,lit,c,hard)=>{const[ax,ay,bx,by2,dx,dy,ex,ey]=S4;for(let r=0;r<rows;r++){const v0=(r+.24)/rows,v1=(r+.78)/rows;for(let q=0;q<cols;q++){const n=Math.sin((q+1)*127.1+(r+1)*311.7+seed)*43758.5453;if(n-Math.floor(n)>lit)continue;const u0=(q+.22)/cols,u1=(q+.78)/cols;
+  for(let i=0;i<4;i++){const u=i===1||i===2?u1:u0,v=i<2?v0:v1,A=ax+(bx-ax)*v,B=ay+(by2-ay)*v;PN[i*2]=A+(ex+(dx-ex)*v-A)*u;PN[i*2+1]=B+(ey+(dy-ey)*v-B)*u}hard?chip4(PN,c):poly(PN,4,c)}}};
  const alpha=(img,hh)=>{const c=document.createElement('canvas');c.height=hh;c.width=Math.max(2,Math.round(img.width*hh/img.height));const q=c.getContext('2d');q.drawImage(img,0,0,c.width,c.height);const d=q.getImageData(0,0,c.width,c.height).data,A=new Float32Array(c.width*c.height);for(let i=0;i<A.length;i++)A[i]=d[i*4+3]/255;return{w:c.width,h:c.height,A}};
  let poolA=null;const pics=new WeakMap;
  // paint a see-through picture flat on the ground, in one colour; add=true makes it glow
  const lay=(T,ax,az,hw,hd,flip,c,k,add)=>{const s=flip?-1:1;if(!P(ax,.05,az))return;const ox=X,oy=Y;if(!P(ax+hw*s,.05,az))return;const ux=X-ox,uy=Y-oy;if(!P(ax,.05,az+hd*s))return;const vx=X-ox,vy=Y-oy,det=ux*vy-uy*vx;if(Math.abs(det)<4)return;
   const ex=Math.abs(ux)+Math.abs(vx),ey=Math.abs(uy)+Math.abs(vy),x0=Math.max(0,Math.floor(ox-ex)),x1=Math.min(w-1,Math.ceil(ox+ex)),y0=Math.max(0,Math.floor(oy-ey)),y1=Math.min(h-1,Math.ceil(oy+ey)),cr=c&255,cg=c>>8&255,cb=c>>16&255,tw=T.w,th2=T.h,A=T.A,du=vy/det*tw/2,dv=-uy/det*th2/2;
+  if(add){const d2=du*2,e2=dv*2;for(let y=y0;y<y1;y+=2){const Y3=y+1-oy;let u=((x0+1-ox)*vy-Y3*vx)/det*tw/2+tw/2,v=(Y3*ux-(x0+1-ox)*uy)/det*th2/2+th2/2,t=(y*w+x0)*4;const W4=w*4;for(let q=x0;q<x1;q+=2,u+=d2,v+=e2,t+=8){if(u<0||v<0||u>=tw||v>=th2)continue;const a=A[(v|0)*tw+(u|0)]*k;if(a<.012)continue;const R=cr*a,G=cg*a,B3=cb*a;for(let z=t,n=0;n<4;n++){by[z]+=R;by[z+1]+=G;by[z+2]+=B3;z+=n===1?W4-4:4}}}return}
   for(let y=y0;y<=y1;y++){const Y3=y+.5-oy;let u=((x0+.5-ox)*vy-Y3*vx)/det*tw/2+tw/2-.5,v=(Y3*ux-(x0+.5-ox)*uy)/det*th2/2+th2/2-.5,t=(y*w+x0)*4;for(let q=x0;q<=x1;q++,u+=du,v+=dv,t+=4){if(u<0||v<0||u>=tw-1||v>=th2-1)continue;const iu=u|0,iv=v|0,fu=u-iu,fv=v-iv,z=iv*tw+iu,a=((A[z]*(1-fu)+A[z+1]*fu)*(1-fv)+(A[z+tw]*(1-fu)+A[z+tw+1]*fu)*fv)*k;if(a<.01)continue;if(add){by[t]+=cr*a;by[t+1]+=cg*a;by[t+2]+=cb*a}else{by[t]+=(cr-by[t])*a;by[t+1]+=(cg-by[t+1])*a;by[t+2]+=(cb-by[t+2])*a}}}};
  const ground=(p,c)=>{for(let i=0;i<4;i++){if(!P(p[i][0],.03,p[i][1]))return;VV[i*2]=X;VV[i*2+1]=Y}poly(VV,4,c)};
  const ringOn=(o,r,n,c)=>{const m=n===4?4:n,t=.06*r;for(let i=0;i<m;i++){const a=i/m*6.2832,b=(i+1)/m*6.2832;let ok=true;[[a,r],[b,r],[b,r+t],[a,r+t]].forEach(([g,d],j)=>{if(!P(o.x+Math.sin(g)*d,.1,o.z+Math.cos(g)*d))ok=false;VV[j*2]=X;VV[j*2+1]=Y});if(ok)poly(VV,4,c)}};
@@ -405,7 +407,7 @@ function makeSoft(){const cv=$('c'),x=cv.getContext('2d',{alpha:false,willReadFr
  function small(b,d){const[bx,bz,bw,bd,bh]=b,t=tone[Math.round(fogAt(Math.hypot(bx,bz))*12)];if(!P(bx,bh/2,bz))return;const px=w/Q*bw;if(X<-px*2||X>w+px*2||Y<-h*.2||Y>h*1.3)return;const near=px>11*me.scale&&me.q;
   me.hy=1;me.oy=0;for(let i=0;i<4;i++){const f=BF[i];if(i===0&&cz<bz+bd/2||i===1&&cz>bz-bd/2||i===2&&cx<bx+bw/2||i===3&&cx>bx-bw/2)continue;
    B[0]=B[3]=bx+f[1]*bw/2;B[2]=B[5]=bz+f[2]*bd/2;B[6]=B[9]=bx+f[3]*bw/2;B[8]=B[11]=bz+f[4]*bd/2;B[1]=B[10]=bh;B[4]=B[7]=0;if(!quad(B,0))continue;poly(S4,4,t[f[0]]);
-   if(near)panes(Math.max(2,Math.min(4,Math.round(bw*1.3))),Math.max(1,Math.min(9,Math.round(bh*1.2))),bx*7+i,.34,t.w)}
+   if(near)panes(Math.max(2,Math.min(4,Math.round(bw*1.3))),Math.max(1,Math.min(9,Math.round(bh*1.2))),bx*7+i,.34,t.w,px<30*me.scale)}
   const p=bw/2,q=bd/2;P(bx-p,bh,bz-q);VV[0]=X;VV[1]=Y;P(bx+p,bh,bz-q);VV[2]=X;VV[3]=Y;P(bx+p,bh,bz+q);VV[4]=X;VV[5]=Y;P(bx-p,bh,bz+q);VV[6]=X;VV[7]=Y;poly(VV,4,t.t)}
  const V3=new THREE.Vector3();
  function crown(o,flat){const T=[];let n=0;for(const m of o.mast.children){if(!m.visible)continue;const g=m.geometry,p=g.attributes.position.array,c=g.attributes.c.array,e=g.attributes.e.array,E=m.matrixWorld.elements,cnt=p.length/9,pr=new Float64Array(p.length);
