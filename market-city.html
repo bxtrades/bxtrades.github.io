@@ -155,6 +155,7 @@ body.bad #psum{display:block!important;color:var(--down)}
 *::before,*::after{box-sizing:border-box}.grp.two{display:grid;grid-template-columns:1fr 1fr}
 @media(min-width:1000px){#scenes{display:grid;grid-template-columns:1fr 1fr;width:100%}#rank{padding-bottom:8px}}
 #card #pcity{width:auto;margin:0}.ho>button:first-child,.lk{padding-left:0}
+#card .tabs{overflow:visible}#card{scrollbar-width:thin;scrollbar-color:#ffffff22 transparent}#tv iframe{color-scheme:light;display:block}
 </style>
 <section id="card" hidden aria-live="polite"></section>
 
@@ -192,7 +193,7 @@ const money=b=>b>=1000?'$'+(b/1000).toFixed(2)+' trillion':b>=10?'$'+Math.round(
 const short=b=>money(b).replace(' trillion','tn').replace(' billion','bn').replace(' million','m');
 const usd=(v,y='$')=>y+v.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
 const nice=d=>d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'';
-const shards={},ensure=ids=>Promise.all([...new Set(ids.map(i=>D[i].z))].map(n=>shards[n]??=fetch(`/data/market-city/${n}.json?v=1`).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(a=>a.forEach(c=>Object.assign(D[c.id],c))).catch(e=>{delete shards[n];throw e})));
+const shards={},ensure=ids=>Promise.all([...new Set(ids.map(i=>D[i].z))].map(n=>shards[n]??=fetch(`/data/market-city/${n}.json?v=2`).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(a=>a.forEach(c=>Object.assign(D[c.id],c))).catch(e=>{delete shards[n];throw e})));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const fin=id=>{const c=D[id],ys=c.p.map((v,i)=>v!=null?2009+i:0).filter(Boolean);if(!ys.length)return null;return{ys,y:c.y,rev:c.v,ni:c.ni,g:c.g,mar:c.ni==null?null:c.ni/c.v}};
 const kept=m=>m==null?'n/a':m>=0?Math.round(m*100)+'c':m>-1?'−'+Math.round(-m*100)+'c':'−$'+(-m).toFixed(2);
@@ -690,7 +691,7 @@ function flat(){const f=$('flat'),m=Math.max(1e-9,...IDS.map(i=>size(i,N)));if(f
 let isFlat=false;
 function flatOn(){if(isFlat)return;isFlat=true;document.body.classList.add('flat');if(film)setFilm(false);['trB','filmB','wxB'].forEach(i=>$(i).hidden=true);$('no3d').hidden=false;$('again').onclick=()=>location.reload();let p=performance.now();const go=n=>{const dt=Math.min(.1,(n-p)/1000);p=n;if(playing){t+=dt*playing.sp;if(t>=playing.b){t=playing.b;stop()}ui()}requestAnimationFrame(go)};requestAnimationFrame(go);if(IDS.length)ui()}
 try{init()}catch(e){console.error(e);R=null;goal=null;flatOn()}
-(async()=>{try{const r=await fetch('/data/market-city/companies.json?v=1'),rd=r.body.getReader(),parts=[];if(!r.ok)throw Error(r.status);let got=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('sum').textContent=`Loading companies, ${Math.round(got/1024)} KB so far`}
+(async()=>{try{const r=await fetch('/data/market-city/companies.json?v=2'),rd=r.body.getReader(),parts=[];if(!r.ok)throw Error(r.status);let got=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('sum').textContent=`Loading companies, ${Math.round(got/1024)} KB so far`}
  for(const c of JSON.parse(await new Blob(parts).text())){c.k=[c.n,c.id,c.i,SEC[c.s],c.co].join(' ').toLowerCase();D[c.id]=c;ORD.push(c.id)}
  ORD.sort((a,b)=>D[b].v-D[a].v);cfg.my=cfg.my.filter(i=>D[i]).slice(0,MAX);$('tot').textContent=ORD.length.toLocaleString('en-GB');const dl=document.createElement('datalist');dl.id='names';dl.innerHTML=ORD.map(i=>`<option value="${esc(D[i].n)}">`).join('');document.body.append(dl);await build();goHash();}
  catch(e){console.error(e);$('sum').textContent='The company data didn’t load. Refresh the page to try again.'}})();
