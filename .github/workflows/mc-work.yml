@@ -1,0 +1,23 @@
+name: Market City work
+on:
+  push:
+    branches: [mc-work]
+    paths: ['.github/workflows/mc-work.yml', 'tmpw/**', 'scripts/**']
+permissions:
+  contents: write
+concurrency: mc-work
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p tmpw
+          python3 -u scripts/market_city_investors.py > tmpw/inv.log 2>&1 || true
+          python3 -u tmpw/test.py > tmpw/test.log 2>&1 || true
+          python3 -u tmpw/overlap.py > tmpw/ov.log 2>&1 || true
+          rm -rf scripts/__pycache__
+          mv overlap_raw.json tmpw/ || true
+          git config user.name BXTrades && git config user.email bxtrades1@gmail.com
+          git add -A && git commit -m "work results" && git push

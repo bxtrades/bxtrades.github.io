@@ -9,7 +9,7 @@ def get(u):
             last[0]=time.time()
         try:return urllib.request.urlopen(urllib.request.Request(u,None,UA),timeout=60).read().decode('utf8','replace')
         except Exception:time.sleep(1+a)
-F=[c for c in json.load(open('data/market-city/funds.json')) if c.get('u') and c['s']!='_lev'];HF={};NM={}
+F=[c for c in json.load(open('data/market-city/funds.json')) if c.get('u') and c['s']!='_lev' and c['w']!='case'];HF={};NM={}
 def fh(c):
     x=get(c['u']);d={}
     for b in x.split('<invstOrSec>')[1:]:
